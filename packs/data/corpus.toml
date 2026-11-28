@@ -4,13 +4,21 @@
 [findings]
 "data/codeowners-coverage" = 0
 "data/flag-registry" = 0
+"data/key-name-casing" = 0
+"json/no-duplicate-dependencies" = 0
 "json/no-duplicate-keys" = 0
+"json/no-empty-object-keys" = 2
+"json/no-json-unsafe-values" = 1
+"json/no-top-level-literals" = 0
 "json/package-deps-sorted" = 1
 "json/package-engines" = 7
 "json/package-json-schema" = 0
 "json/package-scripts-sorted" = 9
 "json/tsconfig-schema" = 0
 "json/tsconfig-strict" = 1
+"json/use-package-json-valid-cpu" = 0
+"json/use-package-json-valid-engines" = 0
+"json/use-required-scripts" = 0
 "md/commands-show-output" = 39
 "md/descriptive-link-text" = 10
 "md/fence-language" = 12
@@ -32,6 +40,7 @@
 "md/proper-names" = 0
 "md/reference-links-images" = 0
 "md/relative-links" = 159
+"md/require-frontmatter-fields" = 0
 "md/required-headings" = 0
 "md/single-h1" = 10
 "md/table-column-count" = 0
@@ -47,6 +56,7 @@
 "yaml/gha-workflow-schema" = 0
 "yaml/no-ambiguous-booleans" = 0
 "yaml/no-ambiguous-numbers" = 0
+"yaml/no-boolean-keys" = 38
 "yaml/no-duplicate-keys" = 0
 "yaml/no-undeclared-alias" = 0
 "yaml/todo-marker" = 1

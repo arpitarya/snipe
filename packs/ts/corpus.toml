@@ -24,12 +24,14 @@
 "ts/no-dynamic-delete" = 16
 "ts/no-empty-object-type" = 276
 "ts/no-empty-type-parameters" = 0
+"ts/no-enum" = 12
+"ts/no-evolving-types" = 13
 "ts/no-explicit-any" = 1653
 "ts/no-extra-non-null-assertion" = 0
 "ts/no-extraneous-class" = 73
 "ts/no-floating-promises" = 0
 "ts/no-implicit-any-let" = 22
-"ts/no-import-type-side-effects" = 1
+"ts/no-import-type-side-effects" = 2
 "ts/no-inferrable-types" = 1
 "ts/no-invalid-void-type" = 100
 "ts/no-mergeable-namespace" = 0

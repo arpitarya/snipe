@@ -144,4 +144,14 @@
 #   change's branch commits when it merges them); the change's final landing carries SR-CACHE 8
 #   and the three records the guard named. 2fbece8 is the first commit on main's first-parent line
 #   that holds both; every commit after it passes the replay.
-2fbece87f3fec407834293bc40bce768b2e90cde
+# - 2026-11-24, CI run 45379864846's `lint` (the decider's push; Claude Code, the decider's
+#   standing approval to move it past guard-refused commits): 2fbece8 -> 301d318. Thirteen agent
+#   branch commits since 2fbece8 fail the replay, for the same reason as the moves above (a
+#   change's branch commits are kept when it merges): c5a53f17 (W-182), 21bb9b40 (W-187),
+#   9e0f722d and 1acc2005 (W-176), add09b25, 9f8c721e and 8eb2ebc3 (W-183), 103ca014 (W-185),
+#   88e10780 (W-192), 2a2d62e6 (W-195), 2914534e, 16b97e45 and b9fc6360 (W-184). Each change's
+#   final landing carries its records (SR-RULE-PACKS, SR-ARCHITECTURE, SR-LAW-6, SR-LAW-11,
+#   SR-RULE-FORMAT, SR-MODULE-GRAPH), or `no SR affected`. 301d3183 (W-196, merge main) is the
+#   first commit on main's first-parent line that holds all thirteen; every commit after it
+#   passes the replay (checked locally over 2fbece8..HEAD, 2026-11-24).
+301d318338f3921ce3d6e750689a4853282effff

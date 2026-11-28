@@ -44,6 +44,7 @@
 "js/comma-or-logical-or-case" = 0
 "js/comment-content" = 0
 "js/comment-regex" = 0
+"js/comment-type" = 14
 "js/complexity" = 1
 "js/composite-assertions" = 0
 "js/consistent-arrow-return-style" = 359
@@ -170,6 +171,7 @@
 "js/isolated-functions" = 0
 "js/iteration-fallback-style" = 2
 "js/jsdoc-check-access" = 0
+"js/jsdoc-check-examples" = 0
 "js/jsdoc-check-param-names" = 0
 "js/jsdoc-check-property-names" = 0
 "js/jsdoc-check-syntax" = 0
@@ -288,6 +290,7 @@
 "js/no-boolean-sort-comparator" = 0
 "js/no-break-in-nested-loop" = 6
 "js/no-built-in-override" = 96
+"js/no-bun-modules" = 0
 "js/no-caller" = 0
 "js/no-canvas-to-image" = 0
 "js/no-case-declarations" = 0
@@ -338,6 +341,7 @@
 "js/no-duplicate-in-composite" = 0
 "js/no-duplicate-logical-operands" = 0
 "js/no-duplicate-loops" = 0
+"js/no-duplicate-map-keys" = 0
 "js/no-duplicate-parameterized-test-case" = 0
 "js/no-duplicate-set-values" = 0
 "js/no-duplicate-string" = 77
@@ -361,6 +365,7 @@
 "js/no-error-property-assignment" = 1
 "js/no-eval" = 0
 "js/no-ex-assign" = 0
+"js/no-exported-imports" = 0
 "js/no-exports-in-scripts" = 0
 "js/no-extend-native" = 0
 "js/no-extra-arguments" = 0
@@ -479,14 +484,19 @@
 "js/no-optional-chaining-on-undeclared-variable" = 1
 "js/no-os-command-from-path" = 0
 "js/no-param-reassign" = 7
+"js/no-parameters-only-used-in-recursion" = 0
 "js/no-plusplus" = 85
 "js/no-prevent-default-in-passive-listener" = 0
+"js/no-private-imports" = 0
+"js/no-process-global" = 46
 "js/no-promise-executor-return" = 12
 "js/no-proto" = 0
 "js/no-prototype-builtins" = 0
+"js/no-re-export-all" = 6
 "js/no-redeclare" = 0
 "js/no-redundant-boolean" = 2
 "js/no-redundant-comparison" = 0
+"js/no-redundant-default-export" = 1
 "js/no-redundant-use-strict" = 0
 "js/no-referrer-policy" = 0
 "js/no-regex-spaces" = 0
@@ -497,6 +507,7 @@
 "js/no-return-assign" = 0
 "js/no-same-argument-assert" = 0
 "js/no-same-line-conditional" = 0
+"js/no-secrets" = 19
 "js/no-selector-as-dom-name" = 0
 "js/no-self-assign" = 0
 "js/no-self-compare" = 0
@@ -506,6 +517,7 @@
 "js/no-shadow" = 96
 "js/no-shadow-restricted-names" = 0
 "js/no-shorthand-property-overrides" = 0
+"js/no-shouty-constants" = 0
 "js/no-single-promise-in-promise-methods" = 0
 "js/no-sonar-comments" = 0
 "js/no-sparse-arrays" = 0
@@ -530,6 +542,7 @@
 "js/no-unassigned-vars" = 0
 "js/no-uncalled-method" = 0
 "js/no-undeclared-class-members" = 0
+"js/no-undeclared-classes" = 24
 "js/no-undef" = 61
 "js/no-undef-init" = 2
 "js/no-undefined" = 190
@@ -945,7 +958,12 @@
 "js/updated-loop-counter" = 0
 "js/use-instead" = 0
 "js/use-isnan" = 0
+"js/use-json-import-attributes" = 0
+"js/use-node-assert-strict" = 2
 "js/use-simple-number-keys" = 0
+"js/use-simplified-logic-expression" = 8
+"js/use-static-response-methods" = 0
+"js/use-top-level-regex" = 19
 "js/use-type-alias" = 0
 "js/valid-typeof" = 0
 "js/vars-on-top" = 0

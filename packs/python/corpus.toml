@@ -139,6 +139,7 @@
 "py/convert-typed-dict-functional-to-class" = 0
 "py/create-subprocess-in-async-function" = 0
 "py/custom-type-var-for-self" = 8
+"py/cyclic-import" = 338
 "py/dataclass-enum" = 0
 "py/datetime-min-max" = 0
 "py/datetime-timezone-utc" = 0
@@ -248,6 +249,8 @@
 "py/function-call-in-default-argument" = 4
 "py/function-uses-loop-variable" = 5
 "py/future-annotations-in-stub" = 0
+"py/future-required-type-annotation" = 0
+"py/future-rewritable-type-annotation" = 0
 "py/generator-return-from-iter-method" = 0
 "py/generic-not-last-base-class" = 0
 "py/getattr-with-constant" = 2
@@ -278,7 +281,9 @@
 "py/implicit-return" = 3
 "py/implicit-return-value" = 0
 "py/implicit-string-concatenation-in-collection-literal" = 29
+"py/import-error" = 0
 "py/import-outside-top-level" = 147
+"py/import-private-name" = 44
 "py/import-self" = 1
 "py/import-shadowed-by-loop-var" = 0
 "py/impossible-comparison" = 0
@@ -456,6 +461,7 @@
 "py/no-explicit-stacklevel" = 9
 "py/no-method-argument" = 0
 "py/no-mutable-default" = 0
+"py/no-name-in-module" = 9
 "py/no-print" = 0
 "py/no-return-argument-annotation-in-stub" = 0
 "py/no-self-argument" = 2
@@ -473,6 +479,7 @@
 "py/non-capitalized-section-name" = 7
 "py/non-empty-init-module" = 21
 "py/non-empty-stub-body" = 0
+"py/non-imperative-mood" = 196
 "py/non-iterator-returned" = 0
 "py/non-lowercase-variable-in-function" = 92
 "py/non-octal-permissions" = 0
@@ -529,6 +536,7 @@
 "py/os-stat" = 1
 "py/os-symlink" = 3
 "py/os-unlink" = 1
+"py/outdated-version-block" = 0
 "py/over-indentation" = 0
 "py/overindented-section" = 10
 "py/overindented-section-underline" = 0
@@ -563,6 +571,7 @@
 "py/printf-string-formatting" = 40
 "py/private-member-access" = 331
 "py/private-type-parameter" = 0
+"py/property-docstring-starts-with-verb" = 51
 "py/property-with-parameters" = 0
 "py/property-without-return" = 0
 "py/py-path" = 0
@@ -638,6 +647,7 @@
 "py/reimplemented-operator" = 1
 "py/reimplemented-starmap" = 0
 "py/reimported" = 0
+"py/relative-beyond-top-level" = 28
 "py/relative-imports" = 72
 "py/repeated-append" = 5
 "py/repeated-equality-comparison" = 0
@@ -718,6 +728,7 @@
 "py/timeout-error-alias" = 1
 "py/todo-marker" = 15
 "py/too-few-public-methods" = 231
+"py/too-many-ancestors" = 0
 "py/too-many-boolean-expressions" = 1
 "py/too-many-expressions-in-star-assignment" = 0
 "py/too-many-instance-attributes" = 34
@@ -732,6 +743,7 @@
 "py/trio-sync-call" = 0
 "py/true-false-comparison" = 20
 "py/try-consider-else" = 13
+"py/try-except-in-loop" = 0
 "py/type-alias-without-annotation" = 0
 "py/type-bivariance" = 0
 "py/type-check-without-type-error" = 7
@@ -854,6 +866,7 @@
 "py/unused-static-method-argument" = 4
 "py/unused-unpacked-variable" = 7
 "py/unused-variable" = 9
+"py/unused-wildcard-import" = 3
 "py/use-implicit-booleaness-not-comparison" = 0
 "py/use-implicit-booleaness-not-comparison-to-zero" = 13
 "py/use-implicit-booleaness-not-len" = 1
@@ -882,6 +895,8 @@
 "py/useless-type-doc" = 4
 "py/useless-with-lock" = 0
 "py/using-constant-test" = 0
+"py/using-exception-groups-in-unsupported-version" = 0
+"py/using-generic-type-syntax-in-unsupported-version" = 0
 "py/utf8-encoding-declaration" = 8
 "py/verbose-decimal-constructor" = 19
 "py/verbose-log-message" = 0

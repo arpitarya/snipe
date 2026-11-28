@@ -42,3 +42,4 @@
 "node/prefer-process-get-builtin-module" = 0
 "node/prefer-promises-dns" = 0
 "node/prefer-promises-fs" = 0
+"node/process-exit-as-throw" = 0
