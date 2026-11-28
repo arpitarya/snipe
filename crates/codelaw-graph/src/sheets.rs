@@ -14,13 +14,14 @@
 //! *unreadable*, and the queries stay silent for it rather than guess.
 
 use crate::facts::{FactLang, Span};
-use crate::link::Graph;
+use crate::link::{Graph, Module};
 use crate::modules::{is_ident, mask};
 use crate::query::{GraphFinding, GraphRule, Primitive, file_name, languages_match};
 use crate::resolve::{Target, dirname, join, normalize};
 use codelaw_core::{Language, TextEdit};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::rc::Rc;
 
 /// What a stylesheet says about the project, besides its classes
 /// (`ModuleFacts` holds those).
@@ -196,21 +197,36 @@ fn looks_like_sheet(spec: &str) -> bool {
 }
 
 /// What loads what, and what the graph cannot read.
+///
+/// Files are numbered once, in path order, and everything below works on those
+/// numbers: a scope is asked for every script and stylesheet of a project, so
+/// what it costs per file is what the project pays (W-199's first form paid a
+/// walk over every ancestor and a union of every root's closure per file, which
+/// is cubic on a project of barrels and did not finish at 10,000 files).
 struct Scopes<'g> {
-    graph: &'g Graph,
+    index: BTreeMap<&'g str, usize>,
+    mods: Vec<&'g Module>,
     /// A file → the files it loads: its imports, a page's scripts and links,
     /// a stylesheet's `@import`s.
-    edges: BTreeMap<&'g str, BTreeSet<String>>,
-    parents: BTreeMap<String, BTreeSet<String>>,
+    children: Vec<Vec<usize>>,
+    parents: Vec<Vec<usize>>,
     /// Files that load a stylesheet the graph cannot read.
-    unreadable: BTreeSet<String>,
-    closures: BTreeMap<String, BTreeSet<String>>,
+    unreadable: Vec<bool>,
+    /// A file → the files nobody loads that reach it, once they are worked out.
+    roots: Option<Vec<Option<Rc<Vec<u32>>>>>,
+    /// Scopes, by the set of roots they are made of: two files with the same
+    /// roots load with the same files.
+    scopes: HashMap<Rc<Vec<u32>>, Rc<Scope<'g>>>,
 }
 
 impl<'g> Scopes<'g> {
     fn new(graph: &'g Graph) -> Self {
-        let mut s = Scopes { graph, edges: BTreeMap::new(), parents: BTreeMap::new(), unreadable: BTreeSet::new(), closures: BTreeMap::new() };
-        for m in graph.modules.values() {
+        let mods: Vec<&Module> = graph.modules.values().collect();
+        let index: BTreeMap<&str, usize> = mods.iter().enumerate().map(|(i, m)| (m.path.as_str(), i)).collect();
+        let n = mods.len();
+        let mut s = Scopes { index, mods, children: vec![Vec::new(); n], parents: vec![Vec::new(); n], unreadable: vec![false; n], roots: None, scopes: HashMap::new() };
+        for i in 0..n {
+            let m = s.mods[i];
             let mut to = BTreeSet::new();
             let mut unreadable = false;
             match m.facts.lang {
@@ -254,73 +270,125 @@ impl<'g> Scopes<'g> {
             }
             to.remove(&m.path);
             for t in &to {
-                s.parents.entry(t.clone()).or_default().insert(m.path.clone());
+                if let Some(&j) = s.index.get(t.as_str()) {
+                    s.children[i].push(j);
+                    s.parents[j].push(i);
+                }
             }
-            if unreadable {
-                s.unreadable.insert(m.path.clone());
-            }
-            s.edges.insert(m.path.as_str(), to);
+            s.unreadable[i] = unreadable;
         }
         s
     }
 
-    /// The files nobody loads that reach `f` (itself when nobody loads it).
-    fn roots(&self, f: &str) -> Vec<String> {
-        let mut seen: BTreeSet<String> = BTreeSet::new();
-        let mut todo = vec![f.to_owned()];
+    /// Whether any file loads `f`.
+    fn is_loaded(&self, f: &str) -> bool {
+        self.index.get(f).is_some_and(|&i| !self.parents[i].is_empty())
+    }
+
+    /// The files nobody loads that reach `x`, found by walking up (for a file
+    /// in or below an import cycle, which the one pass in `all_roots` skips).
+    fn roots_by_walk(&self, x: usize) -> Vec<u32> {
+        let mut seen = vec![false; self.mods.len()];
+        let mut order = Vec::new();
+        let mut todo = vec![x];
         let mut roots = Vec::new();
-        while let Some(x) = todo.pop() {
-            if !seen.insert(x.clone()) {
+        while let Some(y) = todo.pop() {
+            if std::mem::replace(&mut seen[y], true) {
                 continue;
             }
-            match self.parents.get(&x) {
-                Some(p) if !p.is_empty() => todo.extend(p.iter().cloned()),
-                _ => roots.push(x),
+            order.push(y as u32);
+            if self.parents[y].is_empty() {
+                roots.push(y as u32);
+            } else {
+                todo.extend(self.parents[y].iter().copied());
             }
         }
         // Every file loads another in a cycle: take them all.
-        if roots.is_empty() { seen.into_iter().collect() } else { roots }
+        let mut out = if roots.is_empty() { order } else { roots };
+        out.sort_unstable();
+        out
     }
 
-    fn closure(&mut self, root: &str) -> &BTreeSet<String> {
-        if !self.closures.contains_key(root) {
-            let mut seen = BTreeSet::new();
-            let mut todo = vec![root.to_owned()];
-            while let Some(x) = todo.pop() {
-                if !seen.insert(x.clone()) {
-                    continue;
+    /// Every file's roots, one pass from the files nobody loads down to the
+    /// ones they reach: a file's roots are its parents' roots together, and
+    /// files with the same roots share one list.
+    fn all_roots(&mut self) {
+        if self.roots.is_some() {
+            return;
+        }
+        let n = self.mods.len();
+        let mut left: Vec<usize> = self.parents.iter().map(Vec::len).collect();
+        let mut sets: Vec<Option<Rc<Vec<u32>>>> = vec![None; n];
+        let mut interned: HashMap<Rc<Vec<u32>>, Rc<Vec<u32>>> = HashMap::new();
+        let mut todo: Vec<usize> = (0..n).rev().filter(|&i| left[i] == 0).collect();
+        while let Some(x) = todo.pop() {
+            let set = match self.parents[x].as_slice() {
+                [] => Rc::new(vec![x as u32]),
+                [only] => sets[*only].clone().unwrap_or_default(),
+                many => {
+                    let mut all: Vec<u32> = many.iter().flat_map(|&p| sets[p].iter().flat_map(|r| r.iter().copied())).collect();
+                    all.sort_unstable();
+                    all.dedup();
+                    Rc::new(all)
                 }
-                if let Some(to) = self.edges.get(x.as_str()) {
-                    todo.extend(to.iter().cloned());
+            };
+            sets[x] = Some(interned.entry(set.clone()).or_insert(set).clone());
+            for &c in &self.children[x] {
+                left[c] -= 1;
+                if left[c] == 0 {
+                    todo.push(c);
                 }
             }
-            self.closures.insert(root.to_owned(), seen);
         }
-        &self.closures[root]
+        for x in 0..n {
+            if sets[x].is_none() {
+                let walked = Rc::new(self.roots_by_walk(x));
+                sets[x] = Some(interned.entry(walked.clone()).or_insert(walked).clone());
+            }
+        }
+        self.roots = Some(sets);
     }
 
     /// Everything that loads with `f`: what each of its entries reaches.
-    fn scope(&mut self, f: &str) -> Scope {
-        let mut files = BTreeSet::new();
-        for r in self.roots(f) {
-            files.extend(self.closure(&r).iter().cloned());
+    fn scope(&mut self, f: &str) -> Rc<Scope<'g>> {
+        let Some(&x) = self.index.get(f) else { return Rc::new(Scope { files: Vec::new(), readable: true }) };
+        self.all_roots();
+        let roots = self.roots.as_ref().and_then(|r| r[x].clone()).unwrap_or_default();
+        if let Some(s) = self.scopes.get(&roots) {
+            return s.clone();
         }
-        let sheets: Vec<String> = files.iter().filter(|p| self.graph.modules.get(*p).is_some_and(|m| m.facts.lang == Some(FactLang::Css))).cloned().collect();
-        let readable = files.iter().all(|p| !self.unreadable.contains(p)) && sheets.iter().all(|p| self.graph.modules.get(p).and_then(|m| m.facts.module.as_ref()).is_none_or(|x| !x.incomplete));
-        Scope { files, readable }
+        let mut seen = vec![false; self.mods.len()];
+        let mut files: Vec<usize> = Vec::new();
+        let mut todo: Vec<usize> = roots.iter().map(|&r| r as usize).collect();
+        while let Some(y) = todo.pop() {
+            if std::mem::replace(&mut seen[y], true) {
+                continue;
+            }
+            files.push(y);
+            todo.extend(self.children[y].iter().copied());
+        }
+        files.sort_unstable();
+        let readable = files.iter().all(|&y| {
+            let m = self.mods[y];
+            !self.unreadable[y] && (m.facts.lang != Some(FactLang::Css) || m.facts.module.as_ref().is_none_or(|x| !x.incomplete))
+        });
+        let scope = Rc::new(Scope { files: files.into_iter().map(|y| self.mods[y]).collect(), readable });
+        self.scopes.insert(roots, scope.clone());
+        scope
     }
 }
 
-struct Scope {
-    files: BTreeSet<String>,
+struct Scope<'g> {
+    /// In path order.
+    files: Vec<&'g Module>,
     /// Every stylesheet in it was read whole.
     readable: bool,
 }
 
-impl Scope {
+impl<'g> Scope<'g> {
     /// The global (not CSS Module) stylesheets in it.
-    fn global_sheets<'g>(&'g self, graph: &'g Graph) -> impl Iterator<Item = &'g crate::link::Module> + 'g {
-        self.files.iter().filter_map(|p| graph.modules.get(p)).filter(|m| m.facts.lang == Some(FactLang::Css) && !graph.config.is_css_module(&m.path))
+    fn global_sheets<'a>(&'a self, graph: &'a Graph) -> impl Iterator<Item = &'g Module> + 'a {
+        self.files.iter().copied().filter(|m| m.facts.lang == Some(FactLang::Css) && !graph.config.is_css_module(&m.path))
     }
 }
 
@@ -385,7 +453,7 @@ fn unused_classes(rule: &GraphRule, graph: &Graph, scopes: &mut Scopes<'_>, lang
             prefixes.extend(f.facts.class_prefixes.iter().map(String::as_str));
         }
         // `@apply` and `composes` in the sheets themselves name classes too.
-        for f in scopes.scope(sheet).files.iter().filter_map(|p| graph.modules.get(p)).filter(|f| f.facts.lang == Some(FactLang::Css)) {
+        for f in scopes.scope(sheet).files.iter().filter(|f| f.facts.lang == Some(FactLang::Css)) {
             tokens.extend(f.facts.class_tokens.iter().map(String::as_str));
         }
         for c in &facts.classes {
@@ -413,11 +481,11 @@ fn undeclared_properties(graph: &Graph, scopes: &mut Scopes<'_>, languages: &[La
             continue;
         }
         // A stylesheet nothing loads is unjudged: whoever loads it may declare.
-        if scopes.parents.get(&m.path).is_none_or(BTreeSet::is_empty) {
+        if !scopes.is_loaded(&m.path) {
             continue;
         }
         let scope = scopes.scope(&m.path);
-        let files: Vec<&crate::link::Module> = scope.files.iter().filter_map(|p| graph.modules.get(p)).collect();
+        let files = &scope.files;
         if !scope.readable || files.iter().any(|f| f.facts.sheet.as_ref().is_some_and(|s| s.dynamic_props)) {
             continue;
         }
