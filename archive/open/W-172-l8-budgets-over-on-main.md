@@ -7,7 +7,7 @@ filed: 2026-11-07
 filed_by: "Claude Code (session 0a172e1f), W-139 step 3"
 updated: 2026-11-09
 updated_by: "Arpit (Cowork, Opus 5.5): the value ruled — peak_memory_10k to 90 MiB"
-ball: agent
+ball: none
 ---
 
 # W-172 — main is over three L8 budgets
@@ -19,7 +19,7 @@ ball: agent
 | 1 | Find what moved each number between `9ae07264` (last green `perf`) and `3b53d1a8` | the cause, not a guess | ✅ 11-07 — a per-rule cost, paid for every rule a project's packs ship (below) |
 | 2 | Make a rule nobody turns on cheap: packs kept in memory, dormant matchers dropped, the settings lookup skipped, `where:` before captures | `mcp_rules_for_path` back under; peak memory down by about half its rise | ✅ 11-07 — built, tests green; numbers below |
 | 3 | Bring `check_cold_10k` and `lsp_after_edit` under (`peak_memory_10k` is by ruling, step 5): what is left is the rules that are **on** — W-139 turned about 130 more on in the recommended presets | all three green | 🔶 11-08 second pass: time side built (below); `peak_memory_10k` still over on the Mac — *What is left* |
-| 4 | CI's proof: the `perf cold` / `perf warm` jobs on a pushed `main` | the reference runner's numbers | ⏳ waits on the decider pushing `main` |
+| 4 | CI's proof: the `perf cold` / `perf warm` jobs on a pushed `main` | the reference runner's numbers | ✅ 2026-11-28 — on the pushed `main` (`eb74e3e8`, three runs: push 11-24, schedule 11-27 and 11-28) every gated L8 operation is within its budget, p95 on `ubuntu-24.04`, run 46100222084: `check_cold_10k` 9,197 ms (13,118), `peak_memory_10k` 71.4 MiB (90), `lsp_after_edit` 4.0 ms (5), `mcp_rules_for_path` 19.3 ms (65), `check_warm_10k` 159 ms (331), `format_warm_10k` 1,258 ms (2,379) |
 | 5 | Amend L8 so `peak_memory_10k` is raised to a value the decider names, instead of optimising the last ~14 MiB | the memory budget met by ruling, not by trade-offs against time | ✅ 11-15 — SR-LAW-8 decision 5a written, `perf/budgets.toml` `peak_memory_10k` 72 → 90 MiB (`set_by` names the ruling), CLAUDE.md's and SR-LAWS's L8 line carry the exception |
 
 ## Ruling, 2026-11-09 — amend L8 for `peak_memory_10k`

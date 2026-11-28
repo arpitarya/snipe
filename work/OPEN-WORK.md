@@ -22,20 +22,21 @@ here. Read that record before changing anything below it.
 
 | what the decider decides | filed |
 |---|---|
+| 🔴 **W-126** the CI run for a Rust or pack change takes 24 minutes; the goal was ~5. The cause is a wait, not work: `corpus` (16 jobs) and `perf` (8) use only the Linux x64 binary (ready at 4m46) but wait for all eight builds (15m, the Windows and macOS legs). Take that one build out of the matrix into its own job, sharing its steps through a composite action so the signer workflow `publish.yml` pins (`ci.yml`) does not change? A Rust-change run would end near 15m. It touches the release path and can only be proven by CI on a pushed branch. Recommended: yes, and Claude pushes nothing — you push the branch. [detail](open/W-126-fast-pipeline.md) | 2026-11-28 |
+| ↳ **blocks:** nothing else in the queue | |
 | 🔴 **W-142** ruled 11-24: the framework packs stay PyPI-only and the names are bound just before the release that carries them. Left for you: say when that release is; Claude then fills the PyPI forms in Chrome, you submit them and publish the npm names once by hand. [detail](open/W-142-framework-pack-names.md) | 2026-10-30 |
 | ↳ **blocks:** nothing else in the queue | |
 
 
 ---
 
-## Open items (11)
+## Open items (9)
 
-### build (3)
+### build (2)
 
 🟣 **W-105** `agent` Type-aware TypeScript: nine rules; helper batched, version watch proven. Ruled 11-24: re-pin to TypeScript 7.1 GA, not the RC; GA was due 2026-11-24 and is not on npm yet (newest `7.1.0-beta`). Merged 10-30. Filed by Arpit (Cowork). [detail](open/W-105-type-aware-engine.md)
 
 
-🟢 **W-172** `agent` L8: time side built (11-08); `peak_memory_10k` raised 72 → 90 MiB by ruling, L8 decision 5a (11-15). Next: CI's next run on a pushed `main` proves `check_cold_10k` and `lsp_after_edit`; close then. Filed by Claude Code (W-139). [detail](open/W-172-l8-budgets-over-on-main.md)
 
 
 
@@ -51,11 +52,10 @@ here. Read that record before changing anything below it.
 🟣 **W-188** waits on **W-105** `agent` The JS value-type rows (built 11-09 on one file's facts) ask the type helper; `jsdoc-no-unnecessary-type-assertion`. Filed by Arpit (Cowork). [detail](open/W-188-js-value-rows-type-aware.md)
 
 
-### ci/cd (4)
+### ci/cd (3)
 
-🟢🧨 **W-169** `agent` `codelaw` segfaulted on the musl build legs now and then; cause found and fixed 11-07. Pushed 11-08: all eight build legs green in `ci` 42454141410 — 1 of 5 runs on the fix; four more needed. Filed by Arpit (Claude Code). [detail](open/W-169-rules-lint-segfault.md)
 
-🟢 **W-126** `agent` `perf` is split and off the critical path (11-08: done 3m27 after the builds). But a Rust/pack-change run took 24m56: Windows builds 9m25, the corpus legs are the tail; goal not met, 1 of 3 runs. Filed by Arpit (Cowork). [detail](open/W-126-fast-pipeline.md)
+🔴 **W-126** `arpit` `perf` is split and off the critical path. Measured 11-28: a Rust/pack-change run takes 24m (goal ~5m); `corpus` and `perf` wait 15m for all eight builds, not the one they use. Left: your yes to splitting it out. Filed by Arpit (Cowork). [detail](open/W-126-fast-pipeline.md)
 
 🟢 **W-95** `agent` VS Code extension: Marketplace live (0.4.0); Open VSX by trusted publishing in `publish.yml` since 11-05, proven by the next release. Left: a VSCodium install after it (Open VSX's darwin-arm64 is 0.3.0). Filed by Arpit (Cowork). [detail](open/W-95-publish-vscode-extension.md)
 

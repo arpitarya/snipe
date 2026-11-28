@@ -32,6 +32,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Mistakes:** none.
 - **Next:** W-192's build — the 23 into the three presets at `error`, `rule-docs.py --write`, `docs-sync.py --write`, close.
 
+## 2026-11-28 — main red on GitHub: the corpus, the guard replay and a cubic graph query; W-169 and W-172 closed  ·  Claude Code (Sonnet 5.5)
+
+- **Asked:** *"I have pushed the changes see what can be picked up now."* then *"implement whatever is in green, including the CI/CD block."*
+- **Done:** read the pushed run (45379864846) and the nightlies of 11-27 and 11-28: all eight build legs green; `lint` and seven `corpus` legs red; `perf graph` cancelled at its 20-minute limit. Fixed three things, unpushed: `records/RULE-SINCE` 2fbece8 → 301d318 (13 agent branch commits; the standing approval, each named in the file), seven `corpus.toml` snapshots regenerated (`cf4c5872`; three existing counts moved, from W-195 and W-196), and `crates/codelaw-graph/src/sheets.rs` — W-199's scope walk was cubic (`graph-rules` 1,000 / 2,000 files: 6.4 s / 55 s → 0.28 s / 0.7 s; 10,000 files: 8.2 s on a debug build; corpus css 82,297 and js 15,775 findings unchanged) (`978f341b`; SR-MODULE-GRAPH 8a's false "once per run" sentence corrected). Closed W-169 (32 of 32 build-leg runs green since 11-08) and W-172 (CI's gated groups within budget). W-126 measured: Rust/pack runs 24m, the cause is `corpus`/`perf` waiting for all eight builds; the lever needs a decision (the signer workflow).
+- **Decided / left open:** W-126 → the decider (inbox): split the Linux x64 build into its own job? W-95 needs a release; W-105/W-188 TypeScript 7.1 GA; W-142 the release date. Not pushed: the fixes are proven locally only; the `perf graph` fix is proven on the reference runner only by a run on a pushed `main`.
+- **Mistakes:** W-199 shipped without its `perf` run (the fork reported it not run); I asserted counts in W-169 from memory and corrected them against the run list before committing; a CHANGELOG line first went into the 0.5.1 section and was moved.
+- **Next:** Arpit pushes `main`; read that run's `lint`, `corpus` and `perf graph`.
+
 ## 2026-11-24 — W-192 closed; the queue has nothing left an agent can close unasked  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement all the items one by one."*

@@ -32,6 +32,11 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 - **Queue clean-up (W-193, W-194):** `py/quoted-type-alias`, `py/split-static-string` and Pylint's 15 docparams rows were already in 0.5.1; their work items are closed.
 - **Housekeeping (W-197):** three stale worktrees from an earlier session were removed; nothing in them was unmerged.
 
+### Fixed
+
+- **The musl crash is gone, proven (W-169):** `codelaw` on the Linux musl builds died now and then with a segmentation fault; the cause was fixed on 2026-11-07, and every one of the 32 `ci` runs since that ran the build legs has all eight green.
+- **The project-graph rules of W-199 no longer slow down with the square of a project (W-199):** `js/no-undeclared-classes`, `css/no-unused-classes` and `css/no-undeclared-custom-properties` worked out each file's entry points again and again; on a project of 2,000 files they took 55 s, now 0.7 s, with the same findings.
+
 ## 0.5.1 — 2026-11-10
 
 **Rule parity: 2,878 rules, fixes that edit several files, and five new packs.** codelaw now answers most of what ESLint and its plugins, typescript-eslint, Ruff, Pylint, Biome, stylelint, html-validate and markdownlint check, each rule written fresh with its examples and a fix; the `testing` and `nextjs` packs (npm) and the `django`, `fastapi`, `airflow`, `numpy` and `pandas` packs (PyPI) are new, and a fix can now rename a name across every file that uses it.

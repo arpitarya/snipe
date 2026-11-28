@@ -5,9 +5,9 @@ description: "`codelaw rules lint packs/<pack>/` segfaults in CI now and then, w
 item: W-169
 filed: 2026-11-05
 filed_by: "Claude Code (session 0a172e1f)"
-updated: 2026-11-08
+updated: 2026-11-28
 updated_by: "Claude Code (CI-green agent, session d73e9989)"
-ball: agent
+ball: none
 ---
 
 # W-169 — `rules lint` segfaults in CI, intermittently
@@ -18,7 +18,7 @@ ball: agent
 |---|---|---|---|
 | 1 | Capture it: run the build legs' `rules lint` under `ulimit -c unlimited` and upload the core and a backtrace (or `RUST_BACKTRACE=full` plus a SIGSEGV handler) as an artifact on failure | the crashing frame, not a guess | ✅ live since the push of 11-07 (`7cdb480b`); caught the crash on its third run (42348986474) |
 | 2 | Fix the cause the backtrace shows; a regression test where it can be reproduced | release builds that do not crash | 🔨 fixed 11-07: name lookups read a NUL-terminated copy; regression tests in `codelaw-lang` |
-| 3 | Five green runs of every build leg in a row | proof it is gone, not hidden | 🔄 **1 of 5** (2026-11-08): `ci` 42454141410 (push of `b20e1a1f`, which holds the fix) — all eight build legs green; the run itself is red for other jobs (§Green runs) |
+| 3 | Five green runs of every build leg in a row | proof it is gone, not hidden | ✅ 2026-11-28 — of the 37 `ci` runs from the fix's first (42454141410, 11-08) to run 46100222084 (11-28), 32 ran all eight build legs and **all 32 are green** (none failed); the other five built none (three `pull_request` runs, two pushes cancelled or skipped before the legs). Among the 32: the pushes of 11-09/10 and 11-24, and the nightlies of 11-08 to 11-28 |
 
 ## Green runs of every build leg, counted on the fixed code (2026-11-08)
 

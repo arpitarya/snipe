@@ -7,7 +7,7 @@ filed: 2026-10-29
 filed_by: "Arpit (Cowork, Opus 5.5)"
 updated: 2026-11-08
 updated_by: "Claude Code (CI-green agent, session d73e9989)"
-ball: agent
+ball: arpit
 ---
 
 # W-126 — A five-minute pipeline
@@ -121,6 +121,17 @@ The decider's push of `b20e1a1f` (event `push`, a Rust **and** pack change: W-13
 **What it says.** The `perf` split works as ruled (11 min → 2m44 for the slowest group, off the critical path). It does **not** yet meet the Rust/pack-change goal: with a Rust change the verdict is bounded by the win32 builds (9m25) and then the corpus (7m09 for `js`), well past ~5 min; and a pack-change run's `corpus python` exceeded 15 min. Neither is a `perf` problem; the next cuts are the Windows builds and the corpus legs' own time (`corpus js` and `corpus python` are the longest; the corpus tests rules, whose number tripled since 11-05).
 
 **Runs counted toward step 4** (definition of done: three of each kind): cached: 2 of 3 (11-05); Rust/pack change: **1 of 3** — this one, 24m56s (16m39s without the python timeout), *not* within the goal; release: 1 of 3 (3m50). Nothing else changed in the count: the 11-07 runs (`7cdb480b`) left `perf` skipped, and `schedule` runs are cached-sha reruns. Not closed.
+
+## Measured, 2026-11-28 — `main` at `eb74e3e8` (Claude Code; `gh run view`, runs 45379864846 push, 45932287172 and 46100222084 nightly)
+
+| what | time | note |
+|---|---|---|
+| the build legs, a Rust and pack change (push 11-24) | linux-x64-gnu **4m46**, linux-x64-musl 6m06, linux-arm64-gnu 6m33, darwin-x64 4m15, linux-arm64-musl 5m09, win32-x64 **11m59**, win32-arm64 **13m21**, darwin-arm64 10m11 (it starts after darwin-x64 ends: the account's macOS concurrency) | the last leg ends 15m25 after the push |
+| everything that `needs: build` | starts at 15m25: `package`, `smoke`, `perf <group>` ×8, `corpus <pack>` ×16 | `corpus python` 8m39 is the tail: **24m16** to the last `corpus` leg |
+| `perf graph` | ran past its 20-minute limit in all three runs (100 s before W-199) | fixed in `978f341b` (the sheets scope was cubic); no number until it runs on a pushed `main` |
+| the L8 gated groups, p95, ubuntu-24.04 | `check_cold_10k` 9,197 ms · `peak_memory_10k` 71.4 MiB · `lsp_after_edit` 4.0 ms · `mcp_rules_for_path` 19.3 ms · `check_warm_10k` 159 ms · `format_warm_10k` 1,258 ms | all within; W-172 closed on them |
+
+**What it says.** The goal (a Rust- or pack-change run near 5 min) is **not met and the lever is not the work, it is the wait:** `corpus <pack>` and `perf <group>` use only `build-linux-x64-gnu` (ready at 4m46) but `needs: build` makes them wait for all eight legs (15m25, set by Windows and macOS). A matrix leg cannot be depended on alone. **The lever:** take linux-x64-gnu out of the matrix into its own job (its steps shared with the matrix by a composite action, so the signer workflow `publish.yml` pins, `--signer-workflow …/ci.yml`, does not change) and point `corpus-pack` and `perf-op` at it: a Rust-change run would end near **15m** (the Windows legs) instead of 24, a pack-change run near 14m. Below that, the Windows builds (rust-cache restore, `lto = "thin"`) are what is left, and a thinner profile would change the shipped binary (L6). Cannot be tried locally: the signer workflow, the attestations and `publish.yml`'s gate read the result; a wrong step order turns the release gate red. Runs counted toward step 4: Rust/pack change **3 of 3 measured, goal not met**.
 
 ## What cannot be bought
 
