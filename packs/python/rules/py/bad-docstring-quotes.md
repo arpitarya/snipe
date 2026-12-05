@@ -13,7 +13,7 @@ A docstring written with `'''` is written with `"""` (PEP 257).
 
 **Why:** One quoting style for every docstring.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: "^'''"

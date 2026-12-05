@@ -13,7 +13,7 @@ The first element of an iterable is taken with `next(iter(x))`, not by building 
 
 **Why:** `list(x)[0]` copies every element only to read one.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   all:

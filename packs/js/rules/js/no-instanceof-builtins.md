@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `instanceof Array` is false for an array from an iframe or another realm; `Array.isArray` is not.
 
-```codelaw
+```snipe
 
 match:
   pattern: $X instanceof Array

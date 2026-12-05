@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The value is thrown away whenever the key exists; a callback runs only when it is needed.
 
-```codelaw
+```snipe
 native: js/prefer-get-or-insert-computed
 ```
 

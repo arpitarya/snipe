@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `utcfromtimestamp` returns a naive datetime that most code then treats as local time; it is deprecated.
 
-```codelaw
+```snipe
 match:
   pattern: datetime.datetime.utcfromtimestamp($T)
 message: "Use `fromtimestamp($T, tz=datetime.timezone.utc)`"

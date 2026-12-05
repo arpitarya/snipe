@@ -13,7 +13,7 @@ A ternary whose condition and first branch are the same is written with `||`.
 
 **Why:** The ternary repeats `a`; `||` says "a, or else b".
 
-```codelaw
+```snipe
 match:
   pattern: "$A ? $A : $B"
 message: "Use `||`"

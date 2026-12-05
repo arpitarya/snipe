@@ -17,7 +17,7 @@ it doesn't render.
 **Why:** Stencil builds the component's documentation and editor hints from these tags, so a missing
 tag hides a slot from its users, and a stale one promises a slot that isn't there.
 
-```codelaw
+```snipe
 native: stencil/enforce-slot-jsdoc
 ```
 

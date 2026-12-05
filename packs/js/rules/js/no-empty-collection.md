@@ -14,7 +14,7 @@ A variable given an empty array, `Map`, `Set`, `WeakMap` or `WeakSet` (in its de
 
 **Why:** Reading a collection that is never filled does nothing, which usually means the code that fills it was lost.
 
-```codelaw
+```snipe
 native: js/no-empty-collection
 ```
 

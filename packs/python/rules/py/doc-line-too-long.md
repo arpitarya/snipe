@@ -15,7 +15,7 @@ A comment on a line of its own, or a line of a string statement (a docstring), i
 
 **Why:** Prose is read in a narrow column; code line length is the formatter's business, but a long comment is the author's.
 
-```codelaw
+```snipe
 native: py/doc-line-too-long
 ```
 

@@ -12,7 +12,7 @@ A string whose only escapes are doubled backslashes (`"C:\\temp"`) is written wi
 
 **Why:** Doubled backslashes are hard to count; `String.raw` shows the text as it is.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '^["''](?:[^\\\n`$"'']|\\\\)*\\\\(?:[^\\\n`$"'']|\\\\)*["'']$'

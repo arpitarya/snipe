@@ -14,7 +14,7 @@ A fixture cleans up after `yield`, not by registering a callback with `request.a
 
 **Why:** A yield fixture reads in order — set up, hand over, tear down — and its cleanup runs only if the setup succeeded.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^request\.addfinalizer$'}

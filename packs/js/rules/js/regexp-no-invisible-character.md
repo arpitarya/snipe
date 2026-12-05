@@ -12,7 +12,7 @@ Invisible characters — a tab, a no-break space, a zero-width space — are wri
 
 **Why:** A reader can't see them, so can't tell what the pattern matches.
 
-```codelaw
+```snipe
 native: js/regexp-no-invisible-character
 ```
 

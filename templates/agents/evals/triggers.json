@@ -1,7 +1,7 @@
 {
   "about": "Trigger evals for every skill in agents/skills (SR-AGENT-SURFACES decision 5): prompts that should fire the skill, and near-misses that should not. Task evals (a fixture repo, a task, a deterministic pass check) are not written yet.",
   "skills": {
-    "codelaw-write": {
+    "snipe-write": {
       "should": [
         "Add a function `clamp` to src/utils/math.ts",
         "Create a new Python module pkg/retry.py with a retry decorator",
@@ -15,21 +15,21 @@
         "Summarise what this repository does"
       ]
     },
-    "codelaw-fix": {
+    "snipe-fix": {
       "should": [
         "fix the lint errors",
-        "codelaw is failing on my branch, can you sort it out?",
-        "The post-edit hook reported 3 codelaw violations in src/app.ts",
-        "make codelaw check pass"
+        "snipe is failing on my branch, can you sort it out?",
+        "The post-edit hook reported 3 snipe violations in src/app.ts",
+        "make snipe check pass"
       ],
       "should_not": [
         "Is `==` allowed here?",
         "Ignore js/no-console on this line, it's intended",
         "Fix the failing unit test in tests/test_api.py",
-        "Set up codelaw in this repo"
+        "Set up snipe in this repo"
       ]
     },
-    "codelaw-explain": {
+    "snipe-explain": {
       "should": [
         "Why did ts/no-var fire on line 12?",
         "What does rule py/no-print want?",
@@ -37,13 +37,13 @@
         "Where does the rule css/no-important come from?"
       ],
       "should_not": [
-        "Fix all the codelaw findings",
+        "Fix all the snipe findings",
         "Make a rule that enforces sorted imports",
         "Explain how this function works",
         "Review this PR against our rules"
       ]
     },
-    "codelaw-author-rule": {
+    "snipe-author-rule": {
       "should": [
         "Make a rule that forbids importing lodash directly",
         "We always put exports at the end of the file, enforce that",
@@ -57,124 +57,124 @@
         "Publish our rules as an npm package"
       ]
     },
-    "codelaw-setup": {
+    "snipe-setup": {
       "should": [
-        "Set up codelaw in this repo",
+        "Set up snipe in this repo",
         "Add a linter that agents follow to this project",
-        "Install codelaw and the right rule packs here",
-        "We want to start using codelaw for our Python service"
+        "Install snipe and the right rule packs here",
+        "We want to start using snipe for our Python service"
       ],
       "should_not": [
-        "Upgrade codelaw to the latest version",
-        "Move us from ESLint to codelaw",
-        "Fix the codelaw errors",
+        "Upgrade snipe to the latest version",
+        "Move us from ESLint to snipe",
+        "Fix the snipe errors",
         "Add a new rule for our naming convention"
       ]
     },
-    "codelaw-migrate": {
+    "snipe-migrate": {
       "should": [
-        "Move this repo from ESLint to codelaw",
-        "Replace Ruff with codelaw and keep the same checks",
-        "Turn our CONTRIBUTING style guide into codelaw rules",
+        "Move this repo from ESLint to snipe",
+        "Replace Ruff with snipe and keep the same checks",
+        "Turn our CONTRIBUTING style guide into snipe rules",
         "Port our markdownlint config"
       ],
       "should_not": [
-        "Set up codelaw in an empty repo",
+        "Set up snipe in an empty repo",
         "Explain eslint's no-var rule",
-        "Upgrade codelaw from 0.1 to 0.2",
+        "Upgrade snipe from 0.1 to 0.2",
         "Fix the lint errors"
       ]
     },
-    "codelaw-debug-rule": {
+    "snipe-debug-rule": {
       "should": [
         "acme/no-moment is a false positive on this dynamic import",
         "The rule didn't catch `var` inside a for loop",
-        "codelaw test is failing for my rule acme/exports-at-end",
+        "snipe test is failing for my rule acme/exports-at-end",
         "The fix for acme/sort-imports produces broken code"
       ],
       "should_not": [
         "Why did js/eqeqeq fire here?",
         "This finding is intended, silence it",
         "Make a new rule that bans default exports",
-        "CI is red on codelaw"
+        "CI is red on snipe"
       ]
     },
-    "codelaw-ci-triage": {
+    "snipe-ci-triage": {
       "should": [
-        "The codelaw job failed in CI, here is the log",
+        "The snipe job failed in CI, here is the log",
         "Here's the SARIF file from code scanning, what broke?",
         "Why is CI red on lint?",
-        "codelaw sync-agents --check failed in the pipeline"
+        "snipe sync-agents --check failed in the pipeline"
       ],
       "should_not": [
-        "Set up codelaw in CI",
+        "Set up snipe in CI",
         "Fix the lint errors in src/app.ts",
         "Review my PR against our rules",
         "The unit tests fail on CI"
       ]
     },
-    "codelaw-review": {
+    "snipe-review": {
       "should": [
         "Review this diff against our rules",
         "Lint review PR 42",
-        "What does codelaw say about the changes on this branch?",
-        "Check my changes with codelaw before I open the PR"
+        "What does snipe say about the changes on this branch?",
+        "Check my changes with snipe before I open the PR"
       ],
       "should_not": [
         "Review this PR for design problems",
-        "Fix the codelaw errors on this branch",
+        "Fix the snipe errors on this branch",
         "Explain rule js/no-var",
         "Why is CI failing?"
       ]
     },
-    "codelaw-suppress": {
+    "snipe-suppress": {
       "should": [
         "This violation is intended, ignore js/eqeqeq here",
-        "Silence codelaw on this line",
+        "Silence snipe on this line",
         "Turn py/no-print off for the scripts/ folder, they are CLI tools",
-        "Leave the code as is but stop codelaw flagging it"
+        "Leave the code as is but stop snipe flagging it"
       ],
       "should_not": [
-        "Fix this codelaw finding",
+        "Fix this snipe finding",
         "The rule is wrong for every optional chain",
         "What does py/no-print want?",
         "Remove the unused suppression comments"
       ]
     },
-    "codelaw-pack": {
+    "snipe-pack": {
       "should": [
-        "Share our codelaw rules across all our repos",
-        "Publish our .codelaw/rules as an npm rule pack",
-        "Create a team codelaw pack for PyPI",
+        "Share our snipe rules across all our repos",
+        "Publish our .snipe/rules as an npm rule pack",
+        "Create a team snipe pack for PyPI",
         "Make our rules reusable in the other services"
       ],
       "should_not": [
-        "Install the codelaw JS rule pack",
+        "Install the snipe JS rule pack",
         "Write a rule that forbids moment",
-        "Upgrade the codelaw packs",
+        "Upgrade the snipe packs",
         "Publish the release of our app"
       ]
     },
-    "codelaw-upgrade": {
+    "snipe-upgrade": {
       "should": [
-        "Upgrade codelaw",
-        "A new codelaw version is out, bump us",
-        "Dependabot opened a PR bumping codelaw to 0.3.0",
-        "Update codelaw and its rule packs"
+        "Upgrade snipe",
+        "A new snipe version is out, bump us",
+        "Dependabot opened a PR bumping snipe to 0.3.0",
+        "Update snipe and its rule packs"
       ],
       "should_not": [
-        "Set up codelaw",
+        "Set up snipe",
         "Upgrade React to 19",
         "Migrate from ESLint",
         "Fix the new lint errors"
       ]
     },
-    "codelaw-rules-from-reviews": {
+    "snipe-rules-from-reviews": {
       "should": [
-        "Turn our PR review comments into codelaw rules",
+        "Turn our PR review comments into snipe rules",
         "What do reviewers keep telling us on merged pull requests?",
         "Mine the last six months of GitLab merge request reviews for conventions",
-        "A reviewer wrote 'codelaw: rule' on my PR, pick it up"
+        "A reviewer wrote 'snipe: rule' on my PR, pick it up"
       ],
       "should_not": [
         "Review this diff against our rules",
@@ -183,15 +183,15 @@
         "Summarise the comments on PR 42"
       ]
     },
-    "codelaw-port-rule": {
+    "snipe-port-rule": {
       "should": [
-        "I want ESLint's no-nested-ternary in codelaw",
-        "Port pylint's global-statement check to codelaw",
-        "codelaw doesn't have stylelint's declaration-no-important, can you add it?",
+        "I want ESLint's no-nested-ternary in snipe",
+        "Port pylint's global-statement check to snipe",
+        "snipe doesn't have stylelint's declaration-no-important, can you add it?",
         "Bring this rule over: https://eslint.org/docs/latest/rules/no-plusplus"
       ],
       "should_not": [
-        "Migrate our .eslintrc to codelaw.toml",
+        "Migrate our .eslintrc to snipe.toml",
         "Make a rule that forbids importing lodash directly",
         "Why did js/eqeqeq fire on this line?",
         "Publish our rules as a pack"

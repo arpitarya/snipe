@@ -14,7 +14,7 @@ A class is named in CapWords: it starts with a capital letter, after any leading
 
 **Why:** PEP 8 names classes in CapWords, so a reader tells a class from a function or a variable at the call site.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

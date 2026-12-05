@@ -13,7 +13,7 @@ A class derived from `Protocol` whose name starts with one underscore is used in
 
 **Why:** A private protocol nothing refers to is dead code.
 
-```codelaw
+```snipe
 native: py/unused-private-protocol
 ```
 

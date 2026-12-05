@@ -13,7 +13,7 @@ When both sides of `||` or `&&` read a member off the same base, they read it th
 
 **Why:** Mixed access on one base makes a reader wonder whether the base can be missing; the consistent form says it once.
 
-```codelaw
+```snipe
 utils:
   base:
     any:

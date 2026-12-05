@@ -14,7 +14,7 @@ An `enum` (a `const enum` too) is not declared; an object with `as const` and a 
 
 **Why:** An enum is TypeScript's own syntax with a runtime shape: it emits code, cannot be erased, and does not work under `erasableSyntaxOnly` or in a runtime that strips types.
 
-```codelaw
+```snipe
 match:
   kind: enum_declaration
   not: { inside: { stopBy: end, kind: ambient_declaration } }

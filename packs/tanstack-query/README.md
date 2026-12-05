@@ -1,16 +1,16 @@
-# @codelaw/rules-tanstack-query
+# @snipe/rules-tanstack-query
 
-codelaw's TanStack Query rules — one of codelaw's first-party rule packs
+snipe's TanStack Query rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@codelaw/rules-tanstack-query`: TanStack Query is a JavaScript library.
+`@snipe/rules-tanstack-query`: TanStack Query is a JavaScript library.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended", "codelaw:react/recommended", "codelaw:tanstack-query/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended", "snipe:react/recommended", "snipe:tanstack-query/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` adds it when `package.json` depends on `@tanstack/react-query`
+`snipe init` adds it when `package.json` depends on `@tanstack/react-query`
 or `react-query`.
 
 ## Presets
@@ -25,7 +25,7 @@ or `react-query`.
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -37,7 +37,7 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 
 Every rule is **reimplemented**, not vendored: the matchers, messages and docs
 are written fresh, and each rule's `ported_from:` names the source rule. The
-rules read the option objects TanStack Query's hooks take, on codelaw's
+rules read the option objects TanStack Query's hooks take, on snipe's
 semantic model (`native:` rules, like `react/exhaustive-deps`). A rule that
 follows a hook (`no-rest-destructuring`, `no-unstable-deps`,
 `stable-query-client`) checks that it is imported from a `@tanstack/*-query`
@@ -69,13 +69,13 @@ without types (W-42). Each rule page quotes the guide's words.
 ## How the ports differ
 
 Every rule matches its source's documented behaviour on the source's own
-examples. Where codelaw differs, the rule's `## Differences from the source`
+examples. Where snipe differs, the rule's `## Differences from the source`
 section says so. The larger ones:
 
 | rule | difference |
 |---|---|
-| `tanstack-query/no-void-query-fn` | upstream asks the TypeScript type checker; codelaw reports a `queryFn` written in place whose body cannot return a value |
-| `tanstack-query/no-rest-destructuring` | upstream also finds a query result by its type under typed linting; codelaw follows direct hook calls only |
+| `tanstack-query/no-void-query-fn` | upstream asks the TypeScript type checker; snipe reports a `queryFn` written in place whose body cannot return a value |
+| `tanstack-query/no-rest-destructuring` | upstream also finds a query result by its type under typed linting; snipe follows direct hook calls only |
 | `tanstack-query/exhaustive-deps` | `allowlist.types` matches the type names in the value's own annotation; nothing is inferred |
 | the two `*-property-order` rules | the reordering is offered only when every moved option is a function, a method or a name |
 

@@ -15,7 +15,7 @@ A module the project lists in `modules` — a heavy one, say `torch` — is impo
 
 **Why:** A module-level import of a slow module costs every program that imports this one, used or not.
 
-```codelaw
+```snipe
 match:
   kind: dotted_name
   pattern: $M

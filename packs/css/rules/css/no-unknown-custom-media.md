@@ -14,7 +14,7 @@ A `(--name)` in a media query is defined by `@custom-media --name` in the same s
 
 **Why:** An undefined custom media matches nothing.
 
-```codelaw
+```snipe
 native: css/no-unknown-custom-media
 ```
 

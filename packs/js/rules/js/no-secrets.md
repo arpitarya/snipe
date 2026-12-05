@@ -17,7 +17,7 @@ A string literal is reported when it has the shape of a known credential — a J
 
 **Why:** A secret in the source is in every clone, every fork and every build of the repository, for good.
 
-```codelaw
+```snipe
 native: js/no-secrets
 ```
 

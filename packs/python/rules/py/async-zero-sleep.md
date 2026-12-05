@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The checkpoint says it yields to the scheduler, which is all a zero sleep does.
 
-```codelaw
+```snipe
 match:
   pattern: $L.sleep(0)
 constraints:

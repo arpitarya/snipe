@@ -13,7 +13,7 @@ A call to `callback`, `cb` or `next` inside a function is returned, or is the la
 
 **Why:** Code after the callback keeps running: the classic bug is `if (err) cb(err);` that goes on to call `cb` a second time with a result.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has:

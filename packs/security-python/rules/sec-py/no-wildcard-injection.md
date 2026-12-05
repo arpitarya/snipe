@@ -15,7 +15,7 @@ A command that runs `tar`, `chown`, `chmod` or `rsync` on `*` is not started thr
 
 **Why:** A file named `--checkpoint-action=exec=sh x.sh` in the folder is expanded by the shell into an option, so whoever can create files there runs commands (CWE-155).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

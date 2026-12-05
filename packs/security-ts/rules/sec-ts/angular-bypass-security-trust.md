@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** Angular sanitizes what it binds; these calls tell it to stop, so markup, a script or a `javascript:` URL in the value runs in the page (CWE-79).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $S.bypassSecurityTrustHtml($V)

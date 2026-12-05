@@ -16,7 +16,7 @@ A declaration ends in no `!` annotation other than `!important`.
 
 **Why:** A misspelt annotation such as `!imprtant` makes the browser drop the whole declaration.
 
-```codelaw
+```snipe
 native: css/annotation-no-unknown
 ```
 

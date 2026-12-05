@@ -14,7 +14,7 @@ The `src` of a `<script>`, `<iframe>`, `<frame>` or `<embed>` element is not set
 
 **Why:** A script source the page computes is code it loads and runs; a value an attacker influences loads code of their choosing (CWE-829).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

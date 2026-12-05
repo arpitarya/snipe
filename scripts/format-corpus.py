@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """format-corpus — fetch W-141's pinned real-world corpus for `format-parity.py`.
 
-    python3 scripts/format-corpus.py [--dir ~/.cache/codelaw-format-corpus]
-    python3 scripts/format-parity.py --binary target/release/codelaw --corpus <dir>/files
+    python3 scripts/format-corpus.py [--dir ~/.cache/snipe-format-corpus]
+    python3 scripts/format-parity.py --binary target/release/snipe --corpus <dir>/files
 
-The corpus is real projects' files, not codelaw's own: every source below is
+The corpus is real projects' files, not snipe's own: every source below is
 pinned (an npm version or a git commit), fetched once into a cache directory
 outside the repository and never vendored (their licences stay with them).
 Up to `PER_LANGUAGE` files of each language are taken, evenly spaced through
@@ -68,7 +68,7 @@ def fetch(name, kind, where, pin, dest: pathlib.Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--dir", default=str(pathlib.Path.home() / ".cache" / "codelaw-format-corpus"))
+    ap.add_argument("--dir", default=str(pathlib.Path.home() / ".cache" / "snipe-format-corpus"))
     args = ap.parse_args()
     root = pathlib.Path(args.dir).expanduser()
     for name, (kind, where, pin, _) in SOURCES.items():

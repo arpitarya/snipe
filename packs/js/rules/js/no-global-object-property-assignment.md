@@ -14,7 +14,7 @@ A property is not added to `window`, `globalThis`, `self` or `global` (the event
 
 **Why:** Globals are shared by every script on the page and collide silently.
 
-```codelaw
+```snipe
 match:
   kind: assignment_expression
   has:

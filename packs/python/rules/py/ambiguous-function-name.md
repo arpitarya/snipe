@@ -14,7 +14,7 @@ Functions aren't named `l`, `O` or `I`.
 
 **Why:** In many fonts they are indistinguishable from `1` and `0`.
 
-```codelaw
+```snipe
 native: py/ambiguous-function-name
 ```
 

@@ -13,7 +13,7 @@ Annotations in a stub are not quoted.
 
 **Why:** Stubs are never executed, so forward references need no quotes.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '^"[A-Za-z_][\w.\[\], |]*"$'

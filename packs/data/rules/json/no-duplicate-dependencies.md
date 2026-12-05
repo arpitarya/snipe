@@ -15,7 +15,7 @@ A package name appears in only one of `dependencies`, `devDependencies`, `peerDe
 
 **Why:** Two entries for one package can ask for two versions, and which one the package manager installs is not what the file's reader would guess.
 
-```codelaw
+```snipe
 native: json/no-duplicate-dependencies
 ```
 

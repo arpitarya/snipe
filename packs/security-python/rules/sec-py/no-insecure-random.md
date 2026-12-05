@@ -14,7 +14,7 @@ A password, token, key, nonce or code is not made with the `random` module.
 
 **Why:** `random` is a predictable generator, so a few outputs reveal the rest (CWE-338).
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: assignment }

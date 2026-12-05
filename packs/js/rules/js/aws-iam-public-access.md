@@ -14,7 +14,7 @@ An AWS CDK policy does not use `AnyPrincipal` or `StarPrincipal`.
 
 **Why:** A wildcard principal makes the resource public.
 
-```codelaw
+```snipe
 
 match:
   kind: new_expression

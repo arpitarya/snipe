@@ -15,7 +15,7 @@ Children go between an element's tags (or as the third argument of `createElemen
 **Why:** Passing `children` as a prop works, but hides the element's content where readers don't
 look for it.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_attribute

@@ -13,7 +13,7 @@ A regular expression has the `v` flag, the stricter successor of `u`.
 
 **Why:** It adds set operations and rejects more mistakes.
 
-```codelaw
+```snipe
 native: js/regexp-require-unicode-sets-regexp
 ```
 

@@ -15,7 +15,7 @@ irregular whitespace as an escape (`\u00A0`, `&#x00A0;`), and comments use ordin
 **Why:** Irregular whitespace is invisible in most editors. In a template, regular expression or JSX
 text it silently becomes part of the value, so the text looks right and compares wrong.
 
-```codelaw
+```snipe
 native: js/no-irregular-whitespace
 ```
 
@@ -80,7 +80,7 @@ const label = <p>Total:&#x00A0;1</p>;
 ## Differences from the source
 
 - **Between tokens the formatter owns it.** ESLint also reports irregular whitespace between tokens;
-  here that is layout, and `codelaw format` replaces it with a space (SR-FORMATTER decision 3), so
+  here that is layout, and `snipe format` replaces it with a space (SR-FORMATTER decision 3), so
   this rule does not report it.
 - **Strings are skipped**, as ESLint's `skipStrings` default does.
 - **The fix escapes, it doesn't delete:** `\uXXXX` in a template or regular expression, `&#xXXXX;`

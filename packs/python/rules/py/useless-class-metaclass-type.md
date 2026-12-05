@@ -12,7 +12,7 @@ A class does not pass `metaclass=type`.
 
 **Why:** `type` is already every class's metaclass.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   regex: '^metaclass\s*=\s*type$'

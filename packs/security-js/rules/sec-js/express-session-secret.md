@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** A secret in the source is in every clone and every build; anyone who has it forges a session cookie, and `secure: false` lets the cookie travel over plain HTTP (CWE-798, CWE-614).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

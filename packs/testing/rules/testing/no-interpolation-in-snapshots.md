@@ -15,7 +15,7 @@ An inline snapshot (`toMatchInlineSnapshot`, `toThrowErrorMatchingInlineSnapshot
 
 **Why:** Jest rewrites inline snapshots in place on `-u`, and it cannot write an interpolation back; the value can drift from what was meant.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

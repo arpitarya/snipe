@@ -13,7 +13,7 @@ A ternary whose two branches call the same function with one argument is written
 
 **Why:** The call is written once and the difference stands out.
 
-```codelaw
+```snipe
 match:
   pattern: "$C ? $F($A) : $F($B)"
 message: "Move the ternary into the call"

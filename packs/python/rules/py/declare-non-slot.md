@@ -14,7 +14,7 @@ A class with a non-empty literal `__slots__` annotates a name without a value (`
 
 **Why:** The annotation promises an instance attribute the layout has no room for, so the first assignment raises `AttributeError`.
 
-```codelaw
+```snipe
 native: py/declare-non-slot
 ```
 

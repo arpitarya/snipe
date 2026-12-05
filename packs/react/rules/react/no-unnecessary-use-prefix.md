@@ -15,13 +15,13 @@ later), and functions passed to a test mock (`vi.mock`, `jest.mock`, `mock.modul
 
 **Why:** The `use` prefix tells React's tools — and readers — that the Rules of Hooks apply; on a plain function it forbids calling it in a condition or a loop for no reason.
 
-```codelaw
+```snipe
 native: react/no-unnecessary-use-prefix
 ```
 
 ## How to fix
 
-1. `codelaw fix` drops the `use` prefix and renames every call; for an exported one, check the diff and accept it with `codelaw fix --unsafe`.
+1. `snipe fix` drops the `use` prefix and renames every call; for an exported one, check the diff and accept it with `snipe fix --unsafe`.
 2. If the function should be a hook, make it call one instead (keep its name).
 
 ## Examples

@@ -14,7 +14,7 @@ A JSDoc `@throws` tag carries a description of when the error is thrown.
 
 **Why:** An error type alone does not tell callers what condition leads to it.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

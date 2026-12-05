@@ -13,7 +13,7 @@ Every name imported from `__future__` is a feature Python defines.
 
 **Why:** An unknown feature is a `SyntaxError` when the module is compiled.
 
-```codelaw
+```snipe
 native: py/undefined-future-feature
 ```
 

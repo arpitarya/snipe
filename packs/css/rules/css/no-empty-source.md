@@ -14,7 +14,7 @@ A stylesheet (or `<style>` element) holds something besides whitespace.
 
 **Why:** An empty stylesheet is a wasted request or a file left behind.
 
-```codelaw
+```snipe
 native: css/no-empty-source
 ```
 

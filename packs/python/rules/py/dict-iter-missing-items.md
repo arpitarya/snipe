@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Iterating a dict gives its keys, so unpacking each key into two names fails, or splits a string key into characters.
 
-```codelaw
+```snipe
 native: py/dict-iter-missing-items
 ```
 

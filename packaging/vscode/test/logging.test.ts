@@ -26,13 +26,13 @@ test("debug info carries versions, binary, candidates, settings and the log", ()
     vscode: "1.90.0",
     os: "darwin arm64",
     server: "0.2.0",
-    binary: { path: "/x/codelaw", source: "venv" },
-    tried: [{ source: "venv", path: "/x/codelaw", verdict: "used" }],
+    binary: { path: "/x/snipe", source: "venv" },
+    tried: [{ source: "venv", path: "/x/snipe", verdict: "used" }],
     folders: ["/x"],
     settings: { logLevel: "info" },
     log: ["line one"],
   });
-  for (const want of ["extension: 0.2.0", "vscode: 1.90.0", "darwin arm64", "/x/codelaw (venv)", "venv: /x/codelaw - used", 'codelaw.logLevel: "info"', "line one"]) {
+  for (const want of ["extension: 0.2.0", "vscode: 1.90.0", "darwin arm64", "/x/snipe (venv)", "venv: /x/snipe - used", 'snipe.logLevel: "info"', "line one"]) {
     assert.ok(text.includes(want), want);
   }
 });

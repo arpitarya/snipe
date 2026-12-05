@@ -14,7 +14,7 @@ Code doesn't assign a new value to a name bound by `import`.
 
 **Why:** Imported bindings are read-only: assigning to one throws a TypeError.
 
-```codelaw
+```snipe
 match:
   kind: identifier
 where:

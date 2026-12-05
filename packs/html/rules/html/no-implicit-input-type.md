@@ -13,7 +13,7 @@ An `<input>` has a `type` attribute.
 
 **Why:** The default, `text`, is easy to leave by accident where `email`, `number` or `search` was meant.
 
-```codelaw
+```snipe
 native: html/no-implicit-input-type
 ```
 

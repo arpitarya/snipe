@@ -14,7 +14,7 @@ A `data-testid` value is made of letters, digits, `-` and `_` only (a project pa
 
 **Why:** Test ids are an API between components and tests; one shape makes them predictable to query and to search for.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

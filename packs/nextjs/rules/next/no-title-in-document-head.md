@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** A title in the document applies to every page and cannot change per page; `next/head` in each page sets it.
 
-```codelaw
+```snipe
 match:
   any: [{kind: jsx_opening_element}, {kind: jsx_self_closing_element}]
   has: { field: name, regex: '^title$' }

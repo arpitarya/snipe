@@ -14,7 +14,7 @@ A `var` that is read or written earlier in the file than its declaration — als
 
 **Why:** Hoisting makes the early use read `undefined` instead of failing, which hides the mistake.
 
-```codelaw
+```snipe
 native: js/no-variable-usage-before-declaration
 ```
 

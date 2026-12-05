@@ -12,7 +12,7 @@ In `except E as e:`, re-raising the caught exception is written `raise`, not `ra
 
 **Why:** A bare `raise` keeps the traceback exactly; `raise e` adds a line to it.
 
-```codelaw
+```snipe
 match:
   kind: raise_statement
   pattern: raise $E

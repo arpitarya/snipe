@@ -13,7 +13,7 @@ Successive pairs are taken with `itertools.pairwise(x)`, not `zip(x, x[1:])`.
 
 **Why:** `pairwise` says what is meant and does not copy the sequence.
 
-```codelaw
+```snipe
 match:
   pattern: zip($X, $X[1:])
 constraints:

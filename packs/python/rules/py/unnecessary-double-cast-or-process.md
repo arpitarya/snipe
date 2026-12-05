@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The inner call copies the iterable only for the outer one to copy it again.
 
-```codelaw
+```snipe
 match:
   pattern: $F($G($X))
 constraints:

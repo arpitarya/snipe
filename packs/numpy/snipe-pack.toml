@@ -1,0 +1,6 @@
+name = "snipe-rules-numpy"
+version = "0.5.1"
+min_snipe = "0.4.0"
+languages = ["python"]
+presets = ["numpy/recommended"]
+description = "snipe's rules for NumPy code, from Ruff's `NPY` rules (Ruff 0.16.9); PyPI only (SR-RULE-PACKS)"

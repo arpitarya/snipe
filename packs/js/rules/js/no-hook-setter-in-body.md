@@ -14,7 +14,7 @@ A `useState` setter is not called as a statement of the component's own body: ea
 
 **Why:** Setting state while rendering loops until React stops it with an error.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   pattern: "$SET($$$A);"

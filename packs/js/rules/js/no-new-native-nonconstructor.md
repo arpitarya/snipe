@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** `new Symbol()` and `new BigInt()` throw a TypeError.
 
-```codelaw
+```snipe
 match:
   pattern: new $C($$$ARGS)
 constraints:

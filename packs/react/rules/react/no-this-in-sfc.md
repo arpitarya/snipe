@@ -14,7 +14,7 @@ A function component does not use `this`.
 
 **Why:** A function component has no instance; `this` is `undefined` there, so `this.props` throws.
 
-```codelaw
+```snipe
 utils:
   comp-fn:
     any:

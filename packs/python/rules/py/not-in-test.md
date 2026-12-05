@@ -12,7 +12,7 @@ A membership test is negated as `x not in y`, not `not x in y`.
 
 **Why:** `not x in y` reads as `(not x) in y`; `not in` says what is meant.
 
-```codelaw
+```snipe
 native: py/not-in-test
 ```
 

@@ -1,5 +1,5 @@
-// The thin VS Code extension (SR-EDITOR decision 4): it finds a codelaw
-// binary, starts `codelaw lsp`, and adds commands and a status-bar item.
+// The thin VS Code extension (SR-EDITOR decision 4): it finds a snipe
+// binary, starts `snipe lsp`, and adds commands and a status-bar item.
 // It holds no lint or format logic; every verdict comes from the server.
 // How a finding looks — badges, gutter glyphs, chips, the card's actions,
 // the sidebar, the counts — is drawn from the server's `data` (W-137,
@@ -17,7 +17,7 @@ import { CardArgs } from "./findings";
 import { openManifests, Sidebar } from "./sidebar";
 import { Counts, Tabs } from "./status";
 
-const FIX_ALL = "source.fixAll.codelaw";
+const FIX_ALL = "source.fixAll.snipe";
 const LANGUAGES = [
   "javascript",
   "javascriptreact",
@@ -35,12 +35,12 @@ const LANGUAGES = [
 ];
 // The plain-text config files a finding may sit in, by name (SR-LAW-3
 // decision 10): opened under any language id, so matched by pattern. Keep
-// in step with `TEXT_CONFIG_FILES` in crates/codelaw-core/src/text_config.rs.
+// in step with `TEXT_CONFIG_FILES` in crates/snipe-core/src/text_config.rs.
 const TEXT_CONFIG = "**/{.nvmrc,.node-version,.python-version,.tool-versions,Dockerfile,CODEOWNERS,yarn.lock}";
-// codelaw's own config (W-157, SR-EDITOR decision 9): the server completes
+// snipe's own config (W-157, SR-EDITOR decision 9): the server completes
 // and checks it, under any language id — VS Code has no TOML language of its
 // own. `pyproject.toml` and `package.json` come as `toml` and `json`.
-const CONFIG = "**/codelaw.toml";
+const CONFIG = "**/snipe.toml";
 
 let client: LanguageClient | undefined;
 let binary: Found | undefined;
@@ -57,7 +57,7 @@ const recent = new Ring(200);
 const stderrTail = new Ring(10);
 
 /**
- * One log line, kept only when `codelaw.logLevel` allows it (SR-EDITOR
+ * One log line, kept only when `snipe.logLevel` allows it (SR-EDITOR
  * decision 7). Paths, rule ids, counts and timings only; never source text.
  * A debug line goes out at the channel's info level behind `[debug]`,
  * because the channel itself hides debug unless VS Code's own log level is
@@ -79,7 +79,7 @@ function log(at: Level, message: string): void {
  */
 function clientChannel(): vscode.OutputChannel {
   return {
-    name: "codelaw",
+    name: "snipe",
     append: (value: string) => log("debug", value),
     appendLine: (value: string) => {
       const { level: at, text } = fromClientLine(value);
@@ -94,17 +94,17 @@ function clientChannel(): vscode.OutputChannel {
 }
 
 function config() {
-  return vscode.workspace.getConfiguration("codelaw");
+  return vscode.workspace.getConfiguration("snipe");
 }
 
 async function start(context: vscode.ExtensionContext): Promise<void> {
   const folders = (vscode.workspace.workspaceFolders ?? []).map((f) => f.uri.fsPath);
-  log("info", `codelaw extension ${context.extension.packageJSON.version} on VS Code ${vscode.version}, ${process.platform} ${process.arch}`);
+  log("info", `snipe extension ${context.extension.packageJSON.version} on VS Code ${vscode.version}, ${process.platform} ${process.arch}`);
   log("info", `workspace folders: ${folders.join(", ") || "none"}`);
   if (!config().get<boolean>("enable", true)) {
-    status.text = "codelaw: off";
+    status.text = "snipe: off";
     status.show();
-    log("info", "codelaw.enable is false: not starting the server");
+    log("info", "snipe.enable is false: not starting the server");
     return;
   }
   const trace = traceBinary(locateLookup(context));
@@ -112,8 +112,8 @@ async function start(context: vscode.ExtensionContext): Promise<void> {
   for (const t of tried) log("info", `binary candidate ${t.source}: ${t.path} - ${t.verdict}`);
   binary = trace.found;
   if (!binary) {
-    status.text = "$(warning) codelaw";
-    status.tooltip = "No codelaw binary: install codelaw in the project (npm or Python) or set codelaw.path";
+    status.text = "$(warning) snipe";
+    status.tooltip = "No snipe binary: install snipe in the project (npm or Python) or set snipe.path";
     status.show();
     log("error", String(status.tooltip));
     return;
@@ -142,7 +142,7 @@ async function start(context: vscode.ExtensionContext): Promise<void> {
     outputChannel: clientChannel(),
     initializationOptions: { logLevel: level },
     middleware: {
-      // Keep each finding as published; a finding codelaw fixes on save,
+      // Keep each finding as published; a finding snipe fixes on save,
       // or one the baseline holds, loses its own squiggle for the
       // extension's green or dotted grey line (decision 8).
       handleDiagnostics: (uri, diagnostics, next) => {
@@ -159,27 +159,27 @@ async function start(context: vscode.ExtensionContext): Promise<void> {
       provideCodeLenses: (doc, token, next) => (settings().views.manifests === "badges" ? next(doc, token) : []),
     },
     synchronize: {
-      // `codelaw.logLevel` changes reach the server without a restart.
-      configurationSection: "codelaw",
+      // `snipe.logLevel` changes reach the server without a restart.
+      configurationSection: "snipe",
       // Config, rules and baseline: the server reloads (SR-EDITOR decision 1).
-      fileEvents: vscode.workspace.createFileSystemWatcher("**/{codelaw.toml,pyproject.toml,package.json,.codelaw/**}"),
+      fileEvents: vscode.workspace.createFileSystemWatcher("**/{snipe.toml,pyproject.toml,package.json,.snipe/**}"),
     },
   };
-  client = new LanguageClient("codelaw", "codelaw", server, options);
+  client = new LanguageClient("snipe", "snipe", server, options);
   client.onDidChangeState((e) => log("debug", `client state ${State[e.oldState]} -> ${State[e.newState]}`));
   try {
     await client.start();
   } catch (e) {
     log("error", `the server failed to start: ${e instanceof Error ? e.message : String(e)}`);
-    status.text = "$(warning) codelaw";
-    status.tooltip = "The codelaw server failed to start: see codelaw: Show output";
+    status.text = "$(warning) snipe";
+    status.tooltip = "The snipe server failed to start: see snipe: Show output";
     status.show();
     return;
   }
   const info = client.initializeResult?.serverInfo;
   serverVersion = info?.version;
-  log("info", `server ${info?.name ?? "codelaw"} ${info?.version ?? "(no version)"} is running`);
-  status.text = "codelaw";
+  log("info", `server ${info?.name ?? "snipe"} ${info?.version ?? "(no version)"} is running`);
+  status.text = "snipe";
   status.tooltip = `${binary.path} (${binary.source})`;
   status.show();
   // The workspace's manifests are always checked, so the sidebar lists
@@ -223,7 +223,7 @@ async function fixAllEdits(doc: vscode.TextDocument): Promise<vscode.TextEdit[]>
   return action?.edit?.get(doc.uri) ?? [];
 }
 
-/** codelaw's formatting edits, only when the server offers formatting. */
+/** snipe's formatting edits, only when the server offers formatting. */
 async function formatEdits(doc: vscode.TextDocument): Promise<vscode.TextEdit[]> {
   if (!client?.initializeResult?.capabilities.documentFormattingProvider) return [];
   const editor = vscode.window.visibleTextEditors.find((e) => e.document === doc);
@@ -255,30 +255,30 @@ async function ruleToExplain(arg?: string | CardArgs): Promise<string | undefine
     const at = editor.selection.active;
     const d = vscode.languages
       .getDiagnostics(editor.document.uri)
-      .find((x) => x.source === "codelaw" && x.range.contains(at));
+      .find((x) => x.source === "snipe" && x.range.contains(at));
     if (d?.code) return String(typeof d.code === "object" ? d.code.value : d.code);
   }
   return vscode.window.showInputBox({ prompt: "Rule id", placeHolder: "e.g. js/no-var" });
 }
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
-  output = vscode.window.createOutputChannel("codelaw", { log: true });
+  output = vscode.window.createOutputChannel("snipe", { log: true });
   level = parseLevel(config().get("logLevel"));
   status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right);
-  status.command = "codelaw.showOutput";
+  status.command = "snipe.showOutput";
   context.subscriptions.push(
     output,
     status,
-    vscode.commands.registerCommand("codelaw.fixAll", () => applyToActive("fix all", fixAllEdits, "codelaw: nothing to fix")),
-    vscode.commands.registerCommand("codelaw.format", () =>
-      applyToActive("format", formatEdits, client?.initializeResult?.capabilities.documentFormattingProvider ? "codelaw: already formatted" : "codelaw: this codelaw does not format yet"),
+    vscode.commands.registerCommand("snipe.fixAll", () => applyToActive("fix all", fixAllEdits, "snipe: nothing to fix")),
+    vscode.commands.registerCommand("snipe.format", () =>
+      applyToActive("format", formatEdits, client?.initializeResult?.capabilities.documentFormattingProvider ? "snipe: already formatted" : "snipe: this snipe does not format yet"),
     ),
-    vscode.commands.registerCommand("codelaw.explainRule", async (arg?: string | CardArgs) => {
+    vscode.commands.registerCommand("snipe.explainRule", async (arg?: string | CardArgs) => {
       const id = await ruleToExplain(arg);
       if (!id) return;
       if (!binary) {
-        log("error", `explain ${id}: there is no codelaw binary (see the candidates above)`);
-        void vscode.window.showWarningMessage("codelaw: no binary found; see codelaw: Show output");
+        log("error", `explain ${id}: there is no snipe binary (see the candidates above)`);
+        void vscode.window.showWarningMessage("snipe: no binary found; see snipe: Show output");
         return;
       }
       const cwd = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
@@ -288,12 +288,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         output.show(true);
       });
     }),
-    vscode.commands.registerCommand("codelaw.restartServer", async () => {
+    vscode.commands.registerCommand("snipe.restartServer", async () => {
       await stop();
       await start(context);
     }),
-    vscode.commands.registerCommand("codelaw.showOutput", () => output.show()),
-    vscode.commands.registerCommand("codelaw.copyDebugInfo", async () => {
+    vscode.commands.registerCommand("snipe.showOutput", () => output.show()),
+    vscode.commands.registerCommand("snipe.copyDebugInfo", async () => {
       const settings: Record<string, unknown> = {};
       for (const k of ["enable", "path", "fixOnSave", "formatOnSave", "logLevel", "trace.server", "view.code", "view.manifests", "view.markers", "sidebar", "badges.clean"]) settings[k] = config().get(k);
       const text = renderDebugInfo({
@@ -309,7 +309,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       });
       await vscode.env.clipboard.writeText(text);
       log("info", "debug info copied to the clipboard");
-      void vscode.window.showInformationMessage("codelaw: debug info copied to the clipboard");
+      void vscode.window.showInformationMessage("snipe: debug info copied to the clipboard");
     }),
     vscode.workspace.onWillSaveTextDocument((e) => {
       if (!client || e.reason !== vscode.TextDocumentSaveReason.Manual) return;
@@ -318,11 +318,11 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       else if (c.get<boolean>("formatOnSave")) e.waitUntil(formatEdits(e.document));
     }),
     vscode.workspace.onDidChangeConfiguration(async (e) => {
-      if (e.affectsConfiguration("codelaw.logLevel")) {
+      if (e.affectsConfiguration("snipe.logLevel")) {
         level = parseLevel(config().get("logLevel"));
         log("info", `log level is now ${level}`);
       }
-      if (e.affectsConfiguration("codelaw.enable") || e.affectsConfiguration("codelaw.path")) {
+      if (e.affectsConfiguration("snipe.enable") || e.affectsConfiguration("snipe.path")) {
         await stop();
         await start(context);
       }
@@ -336,7 +336,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 function activateLook(context: vscode.ExtensionContext): void {
   painter = new Painter(store, cleanLines);
   const sidebar = new Sidebar(store);
-  const view = vscode.window.createTreeView("codelaw.findings", { treeDataProvider: sidebar, showCollapseAll: true });
+  const view = vscode.window.createTreeView("snipe.findings", { treeDataProvider: sidebar, showCollapseAll: true });
   sidebar.view = view;
   const counts = new Counts(store);
   const tabs = new Tabs(store);
@@ -361,7 +361,7 @@ function activateLook(context: vscode.ExtensionContext): void {
       if (e.contentChanges.length) p.forget(e.document.uri);
     }),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (["codelaw.view", "codelaw.badges", "codelaw.fixOnSave", "codelaw.sidebar"].some((k) => e.affectsConfiguration(k))) {
+      if (["snipe.view", "snipe.badges", "snipe.fixOnSave", "snipe.sidebar"].some((k) => e.affectsConfiguration(k))) {
         p.paintAll();
         sidebar.refresh();
       }

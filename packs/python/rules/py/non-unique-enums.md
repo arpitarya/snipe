@@ -14,7 +14,7 @@ Two members of an `Enum` class do not share a value.
 
 **Why:** The second becomes an alias of the first, which is rarely meant.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: assignment, has: {field: right, pattern: $V, any: [{kind: integer}, {kind: string}, {kind: float}]}}

@@ -14,7 +14,7 @@ A class of this file derives from another class of this file that is decorated `
 
 **Why:** `final` says no subclass is allowed; type checkers reject it and the class's own design assumed it.
 
-```codelaw
+```snipe
 native: py/subclassed-final-class
 ```
 

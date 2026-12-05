@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-spell` (npm) · `codelaw-rules-spell` (PyPI) |
+| **Pack** | `@snipe/rules-spell` (npm) · `snipe-rules-spell` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, Python, JSON, YAML, TOML, Markdown, CSS, SCSS, HTML |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
 | **Options** | `locale` |
-| **Fix** | `auto` — `codelaw fix` applies it; it never changes what the code does |
+| **Fix** | `auto` — `snipe fix` applies it; it never changes what the code does |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 
@@ -25,29 +25,29 @@ The fix writes the locale's spelling, in the word's case.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-spell
-pip install codelaw-rules-spell
+npm install --save-dev @snipe/rules-spell
+pip install snipe-rules-spell
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:spell/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:spell/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:spell/recommended"]
+extends = ["snipe:spell/recommended"]
 
 [rules]
 "spell/locale-variant" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -99,7 +99,7 @@ locale = "en-US"
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/spell/rules/spell/locale-variant.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/spell/rules/spell/locale-variant.cases.md`): the options, the input, and what snipe reports.
 
 #### the other locale's spelling, fixed in its case
 
@@ -114,7 +114,7 @@ Colour and behaviour, then the color.
 
 **Reports** at `1:1`, `1:12`.
 
-**After `codelaw fix`:**
+**After `snipe fix`:**
 
 ```md
 Color and behavior, then the color.
@@ -133,7 +133,7 @@ The color centre and organize.
 
 **Reports** at `1:5`.
 
-**After `codelaw fix`:**
+**After `snipe fix`:**
 
 ```md
 The colour centre and organize.
@@ -174,7 +174,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -188,13 +188,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "spell/locale-variant" = { severity = "warn", options = { locale = "en-US" } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "spell/locale-variant": {"severity": "warn", "options": {"locale": "en-US"}}
     }
@@ -204,19 +204,19 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore spell/locale-variant: <reason>`
-- **Python:** `# codelaw-ignore spell/locale-variant: <reason>`
+- **JavaScript:** `// snipe-ignore spell/locale-variant: <reason>`
+- **Python:** `# snipe-ignore spell/locale-variant: <reason>`
 - **JSON** has no comments: switch the rule off for the file with a scope, or use the baseline.
-- **Markdown:** `<!-- codelaw-ignore spell/locale-variant: <reason> -->`
-- **CSS:** `/* codelaw-ignore spell/locale-variant: <reason> */`
-- **Dated:** `// codelaw-ignore spell/locale-variant expires=2026-12-31 by=you@example.com: <reason>`
+- **Markdown:** `<!-- snipe-ignore spell/locale-variant: <reason> -->`
+- **CSS:** `/* snipe-ignore spell/locale-variant: <reason> */`
+- **Dated:** `// snipe-ignore spell/locale-variant expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule spell/locale-variant --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule spell/locale-variant --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -224,15 +224,15 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain spell/locale-variant       # what it wants, why, how to fix
-codelaw check --rule spell/locale-variant  # only this rule
-codelaw config --print --for <file>        # the resolved setting, and where it came from
+snipe explain spell/locale-variant       # what it wants, why, how to fix
+snipe check --rule spell/locale-variant  # only this rule
+snipe config --print --for <file>        # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Run `codelaw fix`: each word becomes the locale's spelling.
-2. For a quotation or a proper name (`Colour Science Ltd`), excuse the line: `// codelaw-ignore spell/locale-variant: <reason>`, or add the word to `[spell] words`.
+1. Run `snipe fix`: each word becomes the locale's spelling.
+2. For a quotation or a proper name (`Colour Science Ltd`), excuse the line: `// snipe-ignore spell/locale-variant: <reason>`, or add the word to `[spell] words`.
 
 ## Examples
 

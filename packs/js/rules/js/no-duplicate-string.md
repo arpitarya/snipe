@@ -15,7 +15,7 @@ A string of ten or more characters written `threshold` (3) or more times in a fi
 
 **Why:** One constant changes in one place, and its name says what the text is.
 
-```codelaw
+```snipe
 native: js/no-duplicate-string
 ```
 

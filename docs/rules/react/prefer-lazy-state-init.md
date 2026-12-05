@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-react` (npm) · `codelaw-rules-react` (PyPI) |
+| **Pack** | `@snipe/rules-react` (npm) · `snipe-rules-react` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
-| **Turned on by** | `codelaw:react/recommended` at `warn` |
+| **Turned on by** | `snipe:react/recommended` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (wrapping changes behaviour when the value is itself a function, and moves the call's side effects to the first render only) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (wrapping changes behaviour when the value is itself a function, and moves the call's side effects to the first render only) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Ported from** | `@eslint-react/use-state` |
@@ -28,26 +28,26 @@ hooks, of `Boolean`, `String` and `Number`, of a method (`JSON.parse(…)`), and
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-react
-pip install codelaw-rules-react
+npm install --save-dev @snipe/rules-react
+pip install snipe-rules-react
 ```
 
-**Then extend a preset that turns it on** — `codelaw:react/recommended` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:react/recommended` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:react/recommended"]
+extends = ["snipe:react/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -61,7 +61,7 @@ extends = ["codelaw:react/recommended"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -72,7 +72,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -86,13 +86,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "react/prefer-lazy-state-init" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "react/prefer-lazy-state-init": {"severity": "warn"}
     }
@@ -102,15 +102,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore react/prefer-lazy-state-init: <reason>`
-- **Dated:** `// codelaw-ignore react/prefer-lazy-state-init expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore react/prefer-lazy-state-init: <reason>`
+- **Dated:** `// snipe-ignore react/prefer-lazy-state-init expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule react/prefer-lazy-state-init --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule react/prefer-lazy-state-init --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -118,9 +118,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain react/prefer-lazy-state-init       # what it wants, why, how to fix
-codelaw check --rule react/prefer-lazy-state-init  # only this rule
-codelaw config --print --for <file>                # the resolved setting, and where it came from
+snipe explain react/prefer-lazy-state-init       # what it wants, why, how to fix
+snipe check --rule react/prefer-lazy-state-init  # only this rule
+snipe config --print --for <file>                # the resolved setting, and where it came from
 ```
 
 ## Examples
@@ -208,7 +208,7 @@ function Editor() {
 ## Differences from the source
 
 - This is the lazy-initialisation part of @eslint-react's `use-state`; its other two checks — that the call is destructured, and that the setter is named `set` + the value's name — are naming conventions, not ported here.
-- Upstream reports each call in the argument; codelaw reports the argument once, naming the first call, and offers one fix for it.
+- Upstream reports each call in the argument; snipe reports the argument once, naming the first call, and offers one fix for it.
 
 ---
 

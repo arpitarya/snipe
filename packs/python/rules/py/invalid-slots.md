@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python raises `TypeError` when the class is created.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   inside: {kind: expression_statement, inside: {kind: block, inside: {kind: class_definition}}}

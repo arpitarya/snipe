@@ -17,7 +17,7 @@ values a reducer assigns into its state are plain objects, arrays and primitives
 `JSON.stringify` breaks them, and Redux Toolkit's serializability check warns at run time. *Style
 Guide, Priority A: Do Not Put Non-Serializable Values in State or Actions.*
 
-```codelaw
+```snipe
 native: redux-toolkit/no-non-serializable-state
 ```
 

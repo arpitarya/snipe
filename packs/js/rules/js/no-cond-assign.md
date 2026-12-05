@@ -14,7 +14,7 @@ in a second pair of parentheses to say it's meant.
 
 **Why:** `if (a = b)` assigns and tests the result, which is almost always a mistyped `===`.
 
-```codelaw
+```snipe
 match:
   kind: assignment_expression
   pattern: $L = $R

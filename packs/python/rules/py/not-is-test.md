@@ -12,7 +12,7 @@ An identity test is negated as `x is not y`, not `not x is y`.
 
 **Why:** `not x is y` reads as `(not x) is y`; `is not` says what is meant.
 
-```codelaw
+```snipe
 native: py/not-is-test
 ```
 

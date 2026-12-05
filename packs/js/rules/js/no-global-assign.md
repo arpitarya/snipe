@@ -15,7 +15,7 @@ Code doesn't assign to JavaScript's built-in globals such as `Object`, `undefine
 **Why:** Built-in globals are read-only or shared by every module, so assigning to one is a bug or a
 hazard.
 
-```codelaw
+```snipe
 match:
   kind: identifier
 where:

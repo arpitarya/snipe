@@ -12,7 +12,7 @@ Keyframe selectors are percentages (`0%`, `100%`) unless every selector of the `
 
 **Why:** Mixing `from` with `50%` makes the timeline harder to read.
 
-```codelaw
+```snipe
 native: css/keyframe-selector-notation
 ```
 

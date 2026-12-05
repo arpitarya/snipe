@@ -105,7 +105,7 @@ Sources: CodeQL's query list (read for ideas; MIT, nothing copied), Ruff's `S` r
 | DoD | what | state |
 |---|---|---|
 | 1 · | every rule has examples, cases, `security:` metadata and a fix | ⏳ |
-| 2 · | `codelaw test packs/security-python` green | ⏳ |
+| 2 · | `snipe test packs/security-python` green | ⏳ |
 | 3 · | README's table accounts for every Bandit check (ported / covered elsewhere / not ported and why) | ⏳ |
 | 4 · | `recommended` under 5% false positives on the corpus | ⏳ |
 
@@ -122,7 +122,7 @@ SR-RULE-PACKS (the pack's row; PyPI only).
 - **No copyleft copying (L2):** Bandit, eslint-plugin-security and Ruff's `S` rules (Apache-2.0 / MIT) may be ported with `ported_from:` and NOTICE; eslint-plugin-no-unsanitized (MPL-2.0), njsscan (LGPL) and Semgrep's rules (Semgrep Rules License) are **reference only** — read, never copied.
 - **Pattern-level, not taint analysis:** every rule fires on a dangerous sink with a non-literal argument, or with a known request source in the same function (W-53's predicate). False positives go to `security-*/strict` at `warn`; `recommended` holds only high-confidence rules at `error`.
 - Every rule carries `security:` metadata (CWE, OWASP, severity) from W-53; L4: every `manual` fix names the safe API in its steps.
-- Bandit's `B` ids belong in `ported_from:` only — codelaw's ids stay `sec-py/*`.
+- Bandit's `B` ids belong in `ported_from:` only — snipe's ids stay `sec-py/*`.
 
 ## Reference
 

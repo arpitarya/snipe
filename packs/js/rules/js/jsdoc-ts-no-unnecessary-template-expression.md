@@ -13,7 +13,7 @@ A template-literal type has no `${'text'}` with a string literal in it (the text
 
 **Why:** An interpolated literal says in a longer way what the template already says, and a template with one placeholder is just that placeholder.
 
-```codelaw
+```snipe
 native: js/jsdoc-ts-no-unnecessary-template-expression
 ```
 

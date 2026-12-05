@@ -1,0 +1,6 @@
+name = "@snipe/rules-data"
+version = "0.5.1"
+min_snipe = "0.1.0"
+languages = ["json", "yaml", "toml", "markdown"]
+presets = ["data/recommended", "md/recommended", "data/package-json", "data/tsconfig", "data/pyproject", "data/github-actions", "data/conventions", "data/markers", "data/codeowners"]
+description = "snipe's rules for JSON, YAML, TOML and Markdown (SR-RULE-PACKS)"

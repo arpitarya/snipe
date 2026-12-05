@@ -14,7 +14,7 @@ A component doesn't define `hostData()`.
 
 **Why:** `hostData()` is deprecated; the host element's attributes are set by rendering `<Host>`.
 
-```codelaw
+```snipe
 native: stencil/host-data-deprecated
 ```
 

@@ -15,7 +15,7 @@ A `from .. import x` is reported when it has more dots than the file has package
 
 **Why:** Python raises `ImportError: attempted relative import beyond top-level package` (or `with no known parent package`) when the import runs.
 
-```codelaw
+```snipe
 graph:
   python:
     imports: beyond_top

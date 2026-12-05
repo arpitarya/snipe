@@ -1,14 +1,14 @@
-# Releasing codelaw
+# Releasing snipe
 
 **One release, both registries, one version** ([L6](records/0008_LAW-6-python-and-node-packages.md)
 decision 9). What ships is [SR-PACKAGES](records/0107_packages.md) §1: npm
-`codelaw` + eight `@codelaw/cli-*` + nineteen `@codelaw/rules-*` (`js`, `ts`,
+`snipe` + eight `@snipe/cli-*` + nineteen `@snipe/rules-*` (`js`, `ts`,
 `react`, `node`, `stencil`, `html`, `css`, `scss`, `css-modules`, `data`, `tanstack-query`,
-`redux-toolkit`, `security-js`, `security-ts`, `security-html`, `spell`, `deps`, `nextjs`, `testing`), PyPI `codelaw`
-(eight wheels) + seventeen `codelaw-rules-*` (`js`, `react`, `html`, `css`, `scss`,
+`redux-toolkit`, `security-js`, `security-ts`, `security-html`, `spell`, `deps`, `nextjs`, `testing`), PyPI `snipe`
+(eight wheels) + seventeen `snipe-rules-*` (`js`, `react`, `html`, `css`, `scss`,
 `python`, `data`, `security-js`, `security-html`, `security-python`, `spell`, `deps`,
 `django`, `fastapi`, `airflow`, `numpy`, `pandas`). Which pack goes where is `FIRST_PARTY_PACKS` in
-`crates/codelaw-rules/src/pack.rs`; `python3 scripts/package.py names` prints
+`crates/snipe-rules/src/pack.rs`; `python3 scripts/package.py names` prints
 every name.
 
 **Publishing is only `.github/workflows/publish.yml`**, run by a published
@@ -35,7 +35,7 @@ dependencies, the licence in every package, **the same binary on npm and PyPI**
 for each platform, and each pack **byte-equal** on both registries.
 `scripts/smoke.sh` publishes them to a **staging index** — a throwaway npm
 registry and PyPI simple index on `127.0.0.1` (`scripts/staging-index.py`, the
-Python standard library only) — installs `codelaw` from it by name, as a user
+Python standard library only) — installs `snipe` from it by name, as a user
 does (npm, npx, pip, uvx), and checks that npm (no Python on `PATH`) and PyPI
 (no Node on `PATH`) give byte-equal output — on each of the eight platforms, the
 musl two in a clean Alpine container. Nothing reaches a real registry before
@@ -51,7 +51,7 @@ on the release commit. A version older than npm's current `latest` (a backport)
 goes to the dist-tag `release-<major>.<minor>`, so `latest` stays on the newest line.
 
 **The GitHub Action (W-97).** `action.yml` at the root makes every release tag
-an Action: `uses: arpitarya/codelaw@v0.3.0` installs codelaw 0.3.0, because
+an Action: `uses: arpitarya/snipe@v0.3.0` installs snipe 0.3.0, because
 `version.py --set` writes the Action's default `version` and `--check` fails
 when it disagrees. So a release tag is never moved or re-pointed — it is the
 Action's contract too ([SR-PACKAGES](records/0107_packages.md) decision 15).
@@ -62,15 +62,15 @@ release (`gh release create` cannot tick it; use the web form or edit the
 release after).
 
 **After each release (W-97):** move the Action's moving tag — `git tag -f v0
-v<x> && git push -f origin v0`, so `uses: arpitarya/codelaw@v0` installs the
-newest codelaw (a tag push runs no workflow). The pre-commit mirror,
-[`codelaw-pre-commit`](https://github.com/arpitarya/codelaw-pre-commit),
+v<x> && git push -f origin v0`, so `uses: arpitarya/snipe@v0` installs the
+newest snipe (a tag push runs no workflow). The pre-commit mirror,
+[`snipe-pre-commit`](https://github.com/arpitarya/snipe-pre-commit),
 follows by itself: its `bump.yml` runs daily (and by hand, `gh workflow run
-bump.yml -R arpitarya/codelaw-pre-commit`), reads codelaw's latest version
-from PyPI, rewrites the `codelaw==<x>` pin, commits and pushes tag `v<x>`. The
-Action's proof is `arpitarya/codelaw-action-test` (`uses: …@v0` on one known
-finding); re-run it after moving `v0`: `gh workflow run codelaw.yml -R
-arpitarya/codelaw-action-test`.
+bump.yml -R arpitarya/snipe-pre-commit`), reads snipe's latest version
+from PyPI, rewrites the `snipe==<x>` pin, commits and pushes tag `v<x>`. The
+Action's proof is `arpitarya/snipe-action-test` (`uses: …@v0` on one known
+finding); re-run it after moving `v0`: `gh workflow run snipe.yml -R
+arpitarya/snipe-action-test`.
 
 ## One time, by hand (the decider)
 
@@ -78,19 +78,19 @@ In this order. npm binds a trusted publisher only to a package that already
 exists, so the first npm publish cannot come from CI. PyPI can: a *pending*
 publisher creates the project on its first upload.
 
-**Done for npm on 2026-10-24** (steps 1–3, 0.1.0, [W-29](archive/open/W-29-first-npm-publish.md)). **Step 5 done 2026-10-24** (both environments, tag rule `v*`, [W-18](work/open/W-18-release-hardening.md)). Step 4 (PyPI) done 2026-10-29 for `codelaw` and the six first packs ([W-38](archive/open/W-38-pypi-0-2-0-by-hand.md)); the later packs follow W-88 and W-89.
-Steps 2–3 come back for **every pack name new to npm**: the three dev-server plugins `@codelaw/vite-plugin`, `@codelaw/webpack-plugin` and `@codelaw/next` ([W-49](archive/open/W-49-dev-server-plugins.md), closed; SR-PACKAGES decision 3a), and at 0.2.0,
-`@codelaw/rules-ts`, `-react`, `-node` and `-stencil` ([W-31](archive/open/W-31-registry-pack-split.md)), and
-at the first release with the security packs `@codelaw/rules-security-js`, `-security-ts` and
+**Done for npm on 2026-10-24** (steps 1–3, 0.1.0, [W-29](archive/open/W-29-first-npm-publish.md)). **Step 5 done 2026-10-24** (both environments, tag rule `v*`, [W-18](work/open/W-18-release-hardening.md)). Step 4 (PyPI) done 2026-10-29 for `snipe` and the six first packs ([W-38](archive/open/W-38-pypi-0-2-0-by-hand.md)); the later packs follow W-88 and W-89.
+Steps 2–3 come back for **every pack name new to npm**: the three dev-server plugins `@snipe/vite-plugin`, `@snipe/webpack-plugin` and `@snipe/next` ([W-49](archive/open/W-49-dev-server-plugins.md), closed; SR-PACKAGES decision 3a), and at 0.2.0,
+`@snipe/rules-ts`, `-react`, `-node` and `-stencil` ([W-31](archive/open/W-31-registry-pack-split.md)), and
+at the first release with the security packs `@snipe/rules-security-js`, `-security-ts` and
 `-security-html` ([W-53](work/open/W-53-security-packs-groundwork.md)), and at the first release with W-77
-the skills package `@codelaw/skills` (`codelaw-skills-<v>.tgz`; it depends on `codelaw` at
-the same version, so publish it after `codelaw` is on npm at that version), and at
-the first release with W-103 the spell pack `@codelaw/rules-spell` —
+the skills package `@snipe/skills` (`snipe-skills-<v>.tgz`; it depends on `snipe` at
+the same version, so publish it after `snipe` is on npm at that version), and at
+the first release with W-103 the spell pack `@snipe/rules-spell` —
 publish just those tarballs by hand from the 0.2.0 `dist`, then run
 `npm-trust.sh` again (a name already trusted answers E409, which counts as
 trusted; `--fux-index` adds the Fux index packages); `publish.yml` then skips the versions already on npm.
 
-1. **npm:** create the `@codelaw` organisation (account with 2FA).
+1. **npm:** create the `@snipe` organisation (account with 2FA).
 2. **npm, first publish by hand** — from the `dist` artifact of a green
    `ci.yml` run on `main` (`gh run download <run-id> -n dist`). **First run
    `python3 scripts/law-gate.py dist`; publish nothing unless it passes** (L7,
@@ -98,24 +98,24 @@ trusted; `--fux-index` adds the Fux index packages); `publish.yml` then skips th
    `for t in npm/*.tgz; do npm publish "$t" --access public; done`. npm opens a
    browser sign-in to approve the writes.
 3. **npm trusted publishers:** `scripts/npm-trust.sh` (npm 12, your login) —
-   every package trusts `arpitarya/codelaw` · `publish.yml` · environment `npm`,
+   every package trusts `arpitarya/snipe` · `publish.yml` · environment `npm`,
    with *Allow npm publish* ticked.
-4. **PyPI** — owner `arpitarya`, repository `codelaw`, workflow `publish.yml`,
+4. **PyPI** — owner `arpitarya`, repository `snipe`, workflow `publish.yml`,
    environment `pypi` for every project. PyPI allows **one** pending publisher per
    repository · workflow · environment, so:
-   - `codelaw`: a pending publisher at <https://pypi.org/manage/account/publishing/>
+   - `snipe`: a pending publisher at <https://pypi.org/manage/account/publishing/>
      (done 2026-10-25); the first release's `publish.yml` creates the project.
-   - `codelaw-rules-{js,react,html,css,python,data}`, and with W-53
-     `codelaw-rules-{security-js,security-html,security-python}` (wheels
-     `codelaw_rules_security_*.whl`), and with W-103 `codelaw-rules-spell`: the first version by hand,
-     `twine upload dist/pypi/codelaw_rules_*.whl` from the release's `dist`
+   - `snipe-rules-{js,react,html,css,python,data}`, and with W-53
+     `snipe-rules-{security-js,security-html,security-python}` (wheels
+     `snipe_rules_security_*.whl`), and with W-103 `snipe-rules-spell`: the first version by hand,
+     `twine upload dist/pypi/snipe_rules_*.whl` from the release's `dist`
      with your account token, then a trusted publisher on each project's
      *Settings → Publishing*; `publish.yml` skips versions already uploaded.
      ([W-38](archive/open/W-38-pypi-0-2-0-by-hand.md); the decider, 2026-10-25.)
-   - `codelaw-skills` (W-77, `codelaw_skills-<v>-py3-none-any.whl`): the same
+   - `snipe-skills` (W-77, `snipe_skills-<v>-py3-none-any.whl`): the same
      way — the first version by hand with `twine upload`, then a trusted
-     publisher. Its `Requires-Dist: codelaw==<v>` means pip installs it only
-     once that `codelaw` is on PyPI too.
+     publisher. Its `Requires-Dist: snipe==<v>` means pip installs it only
+     once that `snipe` is on PyPI too.
    - **2026-10-29: the ten projects still missing were created by CI** through
      pending publishers, one at a time (W-119, `only=pypi-new`); that path was
      temporary and is gone (W-125). A new project from now on is the `twine`
@@ -133,9 +133,9 @@ trusted; `--fux-index` adds the Fux index packages); `publish.yml` then skips th
 
 After this, no release needs a token, a code or your machine.
 
-**An npm name that does not exist yet is skipped, not failed (W-142, 2026-11-10).** `publish.yml`'s `NPM_NOT_YET` lists the npm packages whose first publish by hand has not been done — `@codelaw/rules-testing`, `-nextjs`, `-tailwind`, their `-fux-index` companions and `@codelaw/provider-tailwind` at 0.5.1. The `trust` and `npm` jobs skip a listed name only while `npm view <name>` answers 404, and name it in the job summary; after the first publish and `scripts/npm-trust.sh`, delete the name from the list. Until then `codelaw init` can name a pack that npm does not have.
+**An npm name that does not exist yet is skipped, not failed (W-142, 2026-11-10).** `publish.yml`'s `NPM_NOT_YET` lists the npm packages whose first publish by hand has not been done — `@snipe/rules-testing`, `-nextjs`, `-tailwind`, their `-fux-index` companions and `@snipe/provider-tailwind` at 0.5.1. The `trust` and `npm` jobs skip a listed name only while `npm view <name>` answers 404, and name it in the job summary; after the first publish and `scripts/npm-trust.sh`, delete the name from the list. Until then `snipe init` can name a pack that npm does not have.
 
-**A PyPI project that does not exist yet is skipped, not failed (W-116).** The `pypi` job uploads a wheel only if its project is on PyPI or holds a pending publisher the decider added — `PENDING` in its `exists` step: `codelaw` (`codelaw-rules-deps` and its Fux index until v0.4.2 and v0.4.3 created them; drop a name once its project exists) (W-134, ruled 2026-10-30: CI creates it, never a local upload); every skipped project is named in the job summary. For a new project: add its pending publisher on pypi.org (step 4's form), add it to `PENDING`, and the Release creates it — or, after the Release, `gh workflow run publish.yml -R arpitarya/codelaw --ref v<x> -f only=pypi -f package=<project>` uploads that one wheel from the tag's `dist`.
+**A PyPI project that does not exist yet is skipped, not failed (W-116).** The `pypi` job uploads a wheel only if its project is on PyPI or holds a pending publisher the decider added — `PENDING` in its `exists` step: `snipe` (`snipe-rules-deps` and its Fux index until v0.4.2 and v0.4.3 created them; drop a name once its project exists) (W-134, ruled 2026-10-30: CI creates it, never a local upload); every skipped project is named in the job summary. For a new project: add its pending publisher on pypi.org (step 4's form), add it to `PENDING`, and the Release creates it — or, after the Release, `gh workflow run publish.yml -R arpitarya/snipe --ref v<x> -f only=pypi -f package=<project>` uploads that one wheel from the tag's `dist`.
 
 **`perf` (L8) is split and only partly waited on (W-126, the decider 2026-10-30):** `ci.yml` runs it as `perf-plan`, eight `perf <group>` jobs on `build linux-x64-gnu`'s binary, and `perf`, the merged report; nothing `needs` them. A group with no budget the decider set is `continue-on-error`, so it never holds the run or this gate. A group holding a set budget fails the run on a breach — L8 decision 7 limits the ruling to unset budgets — and so this gate refuses that commit.
 
@@ -143,7 +143,7 @@ After this, no release needs a token, a code or your machine.
 
 ## The optional Fux index packages (W-34) — published by `publish.yml` since B-063
 
-L6 decision 12: each pack that holds rules has a companion `@codelaw/rules-<name>-fux-index` (npm, fifteen today) and `codelaw-rules-<name>-fux-index` (PyPI, ten), which `codelaw init` never installs. `ci.yml`'s `fux-index` job builds them, beside `package`, with a pinned fux (`FUX_VERSION` in `scripts/fux-index.py`; `python3 scripts/fux-index.py assemble --out dist`, then `check dist`; `names` prints the twenty-five) into **`dist/fux-index/`** and uploads that folder as the artifact `fux-index`. **They are not in `dist/npm` or `dist/pypi`; `publish.yml` uploads them as a set of their own (B-063, 2026-10-30):** the job attests them on `main`, the gate downloads `fux-index` beside `dist`, runs `fux-index.py check` and verifies each file's attestation; `trust` checks their npm names with the rest; `npm` uploads them as its last tier; `pypi` uploads the wheels whose project exists. A new pack's index name is reserved by hand first (below), or the release stops at `trust`.
+L6 decision 12: each pack that holds rules has a companion `@snipe/rules-<name>-fux-index` (npm, fifteen today) and `snipe-rules-<name>-fux-index` (PyPI, ten), which `snipe init` never installs. `ci.yml`'s `fux-index` job builds them, beside `package`, with a pinned fux (`FUX_VERSION` in `scripts/fux-index.py`; `python3 scripts/fux-index.py assemble --out dist`, then `check dist`; `names` prints the twenty-five) into **`dist/fux-index/`** and uploads that folder as the artifact `fux-index`. **They are not in `dist/npm` or `dist/pypi`; `publish.yml` uploads them as a set of their own (B-063, 2026-10-30):** the job attests them on `main`, the gate downloads `fux-index` beside `dist`, runs `fux-index.py check` and verifies each file's attestation; `trust` checks their npm names with the rest; `npm` uploads them as its last tier; `pypi` uploads the wheels whose project exists. A new pack's index name is reserved by hand first (below), or the release stops at `trust`.
 
 **The pin moves by pull request, never by hand-edit on main (W-91; D-34).** `.github/workflows/fux-bump.yml` runs daily and on `gh workflow run fux-bump.yml` (`-f version=<v>` pins an exact release instead: a rollback, or a test of the job). `python3 scripts/fux-index.py latest` compares PyPI's fux-engine with `FUX_VERSION`; on a newer one the job runs `bump <v>`, `assemble` and `check` with that fux, commits on `deps/fux-<v>` and opens one PR, or updates the open one (and closes an older `deps/fux-*` PR as superseded). It uses `GITHUB_TOKEN` only, so it dispatches `ci.yml` on the branch itself: the PR's CI is a `workflow_dispatch` run on its head commit. Merge it when green. **It needs the repository setting *Allow GitHub Actions to create and approve pull requests* (Settings → Actions → General)**; while that is off the job pushes the branch and fails naming it.
 
@@ -151,9 +151,9 @@ L6 decision 12: each pack that holds rules has a companion `@codelaw/rules-<name
 
 ## The VS Code extension (W-95) — published by `publish.yml` from v0.3.0
 
-SR-PACKAGES decision 6: `codelaw.codelaw-vscode` ships as eight platform `.vsix` files, each with that platform's binary as `bin/codelaw`. `ci.yml`'s `vscode` job compiles and tests `packaging/vscode`, writes them with `python3 scripts/vsix.py build --bins out/bin --out dist` (the standard library; no `vsce`) and checks them with `scripts/vsix.py check dist --bins out/bin`, into **`dist/vscode/`**, uploaded as the artifact **`vscode`** — beside `dist`, never in it, **`publish.yml`'s `vscode` job (environment `vscode`, tag rule `v*`) uploads them with `curl` once npm trusts the workflow, beside the npm and PyPI uploads**: to the Visual Studio Marketplace by trusted publishing (the GitHub OIDC token, audience `marketplace.visualstudio.com`, exchanged at `/_apis/gallery/token` for a short-lived credential — no token stored), and to Open VSX by trusted publishing too (the OIDC token, audience `https://open-vsx.org`, exchanged at `POST /api/-/trusted-publishing/token` for a token scoped to `codelaw.codelaw-vscode` for minutes — no `OVSX_PAT`; the trusted publisher names `publish.yml` and environment `vscode`). The job is `continue-on-error`: a listing problem never fails or withdraws the engine's release — read its summary. The first release proves the upload endpoints and whether the deleted `codelaw.codelaw` can be listed again. To try one: `gh run download <run-id> -n vscode`, then `code --install-extension codelaw-<target>-<v>.vsix` (`darwin-arm64`, `linux-x64`, `alpine-x64`, `win32-x64`, …).
+SR-PACKAGES decision 6: `snipe.snipe-vscode` ships as eight platform `.vsix` files, each with that platform's binary as `bin/snipe`. `ci.yml`'s `vscode` job compiles and tests `packaging/vscode`, writes them with `python3 scripts/vsix.py build --bins out/bin --out dist` (the standard library; no `vsce`) and checks them with `scripts/vsix.py check dist --bins out/bin`, into **`dist/vscode/`**, uploaded as the artifact **`vscode`** — beside `dist`, never in it, **`publish.yml`'s `vscode` job (environment `vscode`, tag rule `v*`) uploads them with `curl` once npm trusts the workflow, beside the npm and PyPI uploads**: to the Visual Studio Marketplace by trusted publishing (the GitHub OIDC token, audience `marketplace.visualstudio.com`, exchanged at `/_apis/gallery/token` for a short-lived credential — no token stored), and to Open VSX by trusted publishing too (the OIDC token, audience `https://open-vsx.org`, exchanged at `POST /api/-/trusted-publishing/token` for a token scoped to `snipe.snipe-vscode` for minutes — no `OVSX_PAT`; the trusted publisher names `publish.yml` and environment `vscode`). The job is `continue-on-error`: a listing problem never fails or withdraws the engine's release — read its summary. The first release proves the upload endpoints and whether the deleted `snipe.snipe` can be listed again. To try one: `gh run download <run-id> -n vscode`, then `code --install-extension snipe-<target>-<v>.vsix` (`darwin-arm64`, `linux-x64`, `alpine-x64`, `win32-x64`, …).
 
-**The decider's one-time steps are done** (W-95): the GitHub environment `vscode` (tag rule `v*`, like `npm` and `pypi`), the Marketplace publisher `codelaw` with its Trusted Publishing policy, and the Open VSX namespace `codelaw` (ownership granted) with its trusted publisher — both naming `publish.yml` and environment `vscode`. No registry token is stored. `@vscode/vsce` and `ovsx` are allowed here by L2 decision 8 (D-46, D-47); the job needs neither.
+**The decider's one-time steps are done** (W-95): the GitHub environment `vscode` (tag rule `v*`, like `npm` and `pypi`), the Marketplace publisher `snipe` with its Trusted Publishing policy, and the Open VSX namespace `snipe` (ownership granted) with its trusted publisher — both naming `publish.yml` and environment `vscode`. No registry token is stored. `@vscode/vsce` and `ovsx` are allowed here by L2 decision 8 (D-46, D-47); the job needs neither.
 
 ## Every release
 
@@ -171,7 +171,7 @@ SR-PACKAGES decision 6: `codelaw.codelaw-vscode` ships as eight platform `.vsix`
    ([W-85](archive/open/W-85-npm-first-publish.md).)
 1. **Bump:** `python3 scripts/version.py --set 0.2.0` — Cargo.toml, Cargo.lock
    and the nineteen pack manifests; every npm and PyPI manifest is generated from
-   it — the skills package's and its `codelaw-skills.json` too (W-77). Commit and push to `main`.
+   it — the skills package's and its `snipe-skills.json` too (W-77). Commit and push to `main`.
 2. **Wait for `ci.yml` to go green on that commit, on `main`.** `publish.yml`
    refuses anything else.
 3. **Publish:** `gh release create v0.2.0 --title "v0.2.0 — <what it is>"
@@ -190,7 +190,7 @@ SR-PACKAGES decision 6: `codelaw.codelaw-vscode` ships as eight platform `.vsix`
 
    ```bash
    git tag v0.2.0 <green-commit> && git push origin v0.2.0
-   gh workflow run publish.yml -R arpitarya/codelaw --ref v0.2.0   # npm only
+   gh workflow run publish.yml -R arpitarya/snipe --ref v0.2.0   # npm only
    # … PyPI's hand uploads and trusted publishers (W-38) …
    gh release create v0.2.0 --verify-tag --title "v0.2.0 — the rule packs, one per ecosystem" --notes-file notes.md   # both; npm skipped
    ```

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `entries()` builds a pair per element; when one half is thrown away, the loop says more than it means.
 
-```codelaw
+```snipe
 native: js/prefer-array-iterable-methods
 ```
 

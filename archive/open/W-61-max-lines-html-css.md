@@ -17,8 +17,8 @@ ball: done
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Write `html/max-lines` and `css/max-lines` pages with options and cases | the spec | ✅ |
-| 2 | Implement as `native:` rules (`crates/codelaw-native/src/size_lines.rs`: one text scanner for CSS/SCSS and HTML; W-58's counter is tree-based and did not exist yet) | one implementation for both | ✅ |
-| 3 | Add both to the `size` presets: `codelaw:html/size`, `codelaw:css/size` | one line to turn them on | ✅ |
+| 2 | Implement as `native:` rules (`crates/snipe-native/src/size_lines.rs`: one text scanner for CSS/SCSS and HTML; W-58's counter is tree-based and did not exist yet) | one implementation for both | ✅ |
+| 3 | Add both to the `size` presets: `snipe:html/size`, `snipe:css/size` | one line to turn them on | ✅ |
 | 4 | Docs: USAGE's size-limits section gains HTML and CSS rows | users find it | ✅ (USAGE has a `Size limits` section with the two rows; W-58 adds its three) |
 
 **Arpit, 2026-10-26:** *"I want max lines rule for HTML CSS files as well. Research and create a work item for it. The CSS pack should work with SCSS, and CSS modules as well."*
@@ -27,7 +27,7 @@ ball: done
 
 ## Goal
 
-**Prior art:** none of stylelint, html-validate, HTMLHint or Biome has a file-length rule for CSS or HTML (ESLint's `max-lines` is JS-only), so codelaw sets its own defaults.
+**Prior art:** none of stylelint, html-validate, HTMLHint or Biome has a file-length rule for CSS or HTML (ESLint's `max-lines` is JS-only), so snipe sets its own defaults.
 
 ### `css/max-lines` — `.css`, `.scss` (W-62), `*.module.css`/`*.module.scss` (W-63)
 
@@ -56,8 +56,8 @@ ball: done
 | DoD | what | state |
 |---|---|---|
 | 1 · | cases: blank, comment, SCSS `//`, embedded `<script>`/`<style>`, every option | ✅ unit tests in `size_lines.rs` (cases cannot set options) |
-| 2 · | `codelaw test packs/html packs/css` green | ✅ |
-| 3 · | a scope gives `_*.scss` partials their own limit | ✅ `[scope.partials] files = ["**/_*.scss"]` with `css/max-lines` at a higher `max`; test `css_and_html_size_data_and_a_partials_scope` in `crates/codelaw-cli/tests/size_limits.rs` |
+| 2 · | `snipe test packs/html packs/css` green | ✅ |
+| 3 · | a scope gives `_*.scss` partials their own limit | ✅ `[scope.partials] files = ["**/_*.scss"]` with `css/max-lines` at a higher `max`; test `css_and_html_size_data_and_a_partials_scope` in `crates/snipe-cli/tests/size_limits.rs` |
 | 4 · | the measured value and the limit in JSON and SARIF (`data`: `{lines, max}`) | ✅ `NativeRule::data_of` on `MaxLines`; the same test, plus a unit test in `size_lines.rs` |
 
 ## Blockers

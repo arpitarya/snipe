@@ -14,7 +14,7 @@ A `for` loop's target doesn't reuse a name read in the iterable expression.
 
 **Why:** After the loop the name holds the last item, not the collection, which breaks later uses.
 
-```codelaw
+```snipe
 native: py/loop-variable-overrides-iterator
 ```
 

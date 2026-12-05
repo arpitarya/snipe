@@ -49,7 +49,7 @@ SR-ARCHITECTURE decision 15b (the file context): a new bullet, *the file's execu
 
 ## Built (2026-11-15)
 
-`FileContext::is_executable` (`crates/codelaw-native/src/lib.rs`; the engine's answer in `crates/codelaw-engine/src/files.rs`, `Question::Executable`), `py/shebang-not-executable` (EXE001) and `py/shebang-missing-executable-file` (EXE002) in `crates/codelaw-native/src/py_exec.rs`. Rule-tester snippets give a file the bit with `+x` at the end of its header (`# run.py +x`); a snippet with no header has no bit to read.
+`FileContext::is_executable` (`crates/snipe-native/src/lib.rs`; the engine's answer in `crates/snipe-engine/src/files.rs`, `Question::Executable`), `py/shebang-not-executable` (EXE001) and `py/shebang-missing-executable-file` (EXE002) in `crates/snipe-native/src/py_exec.rs`. Rule-tester snippets give a file the bit with `+x` at the end of its header (`# run.py +x`); a snippet with no header has no bit to read.
 
 ## Reference
 

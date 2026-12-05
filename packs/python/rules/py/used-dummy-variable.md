@@ -13,7 +13,7 @@ A local variable of a function (or a comprehension) whose name starts with an un
 
 **Why:** Readers and linters treat `_name` as a throwaway, so a read of it is a surprise.
 
-```codelaw
+```snipe
 native: py/used-dummy-variable
 ```
 

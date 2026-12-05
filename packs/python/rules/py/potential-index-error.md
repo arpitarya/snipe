@@ -14,7 +14,7 @@ Indexing a tuple or list literal with an integer literal outside its length — 
 
 **Why:** The expression always raises `IndexError`.
 
-```codelaw
+```snipe
 native: py/potential-index-error
 ```
 

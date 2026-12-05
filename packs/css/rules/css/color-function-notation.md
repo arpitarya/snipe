@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** The modern syntax is the one newer colour functions (`lab()`, `oklch()`) share.
 
-```codelaw
+```snipe
 native: css/color-function-notation
 ```
 

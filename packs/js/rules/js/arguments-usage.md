@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A rest parameter is a real array, is named, and works in arrow functions.
 
-```codelaw
+```snipe
 
 match:
   kind: identifier

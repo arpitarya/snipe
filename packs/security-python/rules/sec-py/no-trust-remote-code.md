@@ -13,7 +13,7 @@ since: 0.2.0
 
 **Why:** The repository's Python files are downloaded and run on your machine, so whoever can push to it runs code in your process (CWE-94).
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: call }

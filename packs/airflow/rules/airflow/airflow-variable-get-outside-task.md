@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Top-level code runs every time the scheduler parses the file, so each read hits the metadata database over and over.
 
-```codelaw
+```snipe
 match:
   pattern: Variable.get($$$A)
   not: { inside: { kind: function_definition, stopBy: end } }

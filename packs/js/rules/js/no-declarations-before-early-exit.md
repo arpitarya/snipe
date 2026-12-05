@@ -12,7 +12,7 @@ A `let` or `const` whose every use comes after the next guard — an `if` where 
 
 **Why:** Work done before an exit that doesn't need it is wasted, and the reader has to carry the name past the guard.
 
-```codelaw
+```snipe
 native: js/no-declarations-before-early-exit
 ```
 

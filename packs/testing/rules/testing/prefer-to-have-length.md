@@ -13,7 +13,7 @@ An assertion on `x.length` uses `expect(x).toHaveLength(n)`, not `expect(x.lengt
 
 **Why:** `toHaveLength` reports the value itself when it fails, not just two numbers, and says what is being checked.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

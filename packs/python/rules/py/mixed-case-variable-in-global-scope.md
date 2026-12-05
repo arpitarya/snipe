@@ -14,7 +14,7 @@ A name assigned at module level is not mixedCase: `defaultTimeout = 5` is report
 
 **Why:** PEP 8 names module variables in lowercase and constants in capitals; mixedCase is neither.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^_*[a-z][a-z0-9_]*[A-Z]'

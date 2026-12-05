@@ -14,7 +14,7 @@ A class component does not call `this.setState` directly in `componentDidMount`.
 
 **Why:** A state update in `componentDidMount` triggers a second render before the browser paints, and is usually state that could be computed.
 
-```codelaw
+```snipe
 match:
   pattern: this.setState($$$A)
   inside:

@@ -3,10 +3,10 @@
 
 L6 decision 12 and SR-PACKAGES decision 14: every rule pack has a companion
 that holds a Fux index of the pack's `rules/` and nothing else —
-`@codelaw/rules-<name>-fux-index` on npm for each npm pack and
-`codelaw-rules-<name>-fux-index` on PyPI for each PyPI pack, at the pack's
-version. Pure data, zero runtime dependencies; Fux reads it, codelaw's engine
-never does (L5: codelaw is complete with no Fux).
+`@snipe/rules-<name>-fux-index` on npm for each npm pack and
+`snipe-rules-<name>-fux-index` on PyPI for each PyPI pack, at the pack's
+version. Pure data, zero runtime dependencies; Fux reads it, snipe's engine
+never does (L5: snipe is complete with no Fux).
 
     fux-index.py assemble --out dist     build every index package into dist/fux-index/
     fux-index.py check dist              the checks on what was assembled
@@ -14,7 +14,7 @@ never does (L5: codelaw is complete with no Fux).
     fux-index.py latest [--pypi-json F]  `newer <v>` or `current <v>`: PyPI's fux-engine against FUX_VERSION (W-91)
     fux-index.py bump <v>                rewrite FUX_VERSION to <v>, the one line a bump changes (W-91)
 
-**Fux is a build-time tool of codelaw's CI only**, pinned at FUX_VERSION so
+**Fux is a build-time tool of snipe's CI only**, pinned at FUX_VERSION so
 the index bytes are reproducible (a Fux release that changes the segment
 format rebuilds every index package; moving this pin is the deliberate act).
 `assemble` refuses any other `fux`, builds each segment twice in two fresh
@@ -62,7 +62,7 @@ def fail(msg: str) -> None:
 
 
 def description(name: str) -> str:
-    return f"A Fux index of codelaw's {name} rules, for fux_search. Optional; install beside codelaw-rules-{name}."
+    return f"A Fux index of snipe's {name} rules, for fux_search. Optional; install beside snipe-rules-{name}."
 
 
 def segment_digest(directory: pathlib.Path) -> str:
@@ -96,8 +96,8 @@ def build_segment(fux: str, name: str, v: str, dest: pathlib.Path) -> dict:
     The scratch repository is the pack folder in miniature, so a rule's id is
     `file:rules/<path>`, a path inside the installed pack (SR-PKG-INDEX decision 11)."""
     on_npm, on_pypi = name in package.NPM_PACKS, name in package.PYPI_PACKS
-    npm_name = f"@codelaw/rules-{name}"
-    pypi_name = f"codelaw-rules-{name}"
+    npm_name = f"@snipe/rules-{name}"
+    pypi_name = f"snipe-rules-{name}"
     with tempfile.TemporaryDirectory(prefix="fux-index-") as tmp:
         work = pathlib.Path(tmp)
         shutil.copytree(ROOT / "packs" / name / "rules", work / "rules")
@@ -122,15 +122,15 @@ def tree(d: pathlib.Path) -> dict:
 
 
 def readme(name: str, v: str) -> str:
-    npm = f"@codelaw/rules-{name}"
-    pypi = f"codelaw-rules-{name}"
+    npm = f"@snipe/rules-{name}"
+    pypi = f"snipe-rules-{name}"
     on = [r for r, ok in (("npm", name in package.NPM_PACKS), ("PyPI", name in package.PYPI_PACKS)) if ok]
     lines = [
         f"# {npm}{SUFFIX}" if "npm" in on else f"# {pypi}{SUFFIX}",
         "",
-        f"An optional [Fux](https://github.com/arpitarya/fux) index of codelaw's `{name}` rules, at {v}.",
+        f"An optional [Fux](https://github.com/arpitarya/fux) index of snipe's `{name}` rules, at {v}.",
         "It is data only (the shards, `identifiers.toml` and `fux-index.json`), has no dependencies and is not",
-        "installed by `codelaw init`. codelaw itself never reads it; install it only if your repository uses Fux.",
+        "installed by `snipe init`. snipe itself never reads it; install it only if your repository uses Fux.",
         "",
         f"It indexes the files of `{npm if 'npm' in on else pypi}` at the same version, so install that pack too.",
         "Pin it in `.fux/config/plugins.toml` with `fux setup --index <PyPI name> --index-npm <npm name>`:",
@@ -140,7 +140,7 @@ def readme(name: str, v: str) -> str:
         lines.append(f"- npm: `{npm}{SUFFIX}`")
     if "PyPI" in on:
         lines.append(f"- PyPI: `{pypi}{SUFFIX}`")
-    lines += ["", f"Built with fux {FUX_VERSION} from `packs/{name}/rules/` of the codelaw repository (MIT).", ""]
+    lines += ["", f"Built with fux {FUX_VERSION} from `packs/{name}/rules/` of the snipe repository (MIT).", ""]
     return "\n".join(lines)
 
 
@@ -208,9 +208,9 @@ def check(out: pathlib.Path) -> None:
             if man.get(field):
                 bad.append(f"{t.name}: has {field} — an index package is pure data with zero dependencies (L6 decision 12)")
     for w in sorted((top / "pypi").glob("*.whl")):
-        m = re.match(r"^(codelaw_rules_[a-z_]+_fux_index)-([^-]+)-py3-none-any\.whl$", w.name)
+        m = re.match(r"^(snipe_rules_[a-z_]+_fux_index)-([^-]+)-py3-none-any\.whl$", w.name)
         if not m:
-            bad.append(f"pypi: {w.name} is not an index wheel codelaw publishes")
+            bad.append(f"pypi: {w.name} is not an index wheel snipe publishes")
             continue
         dist, wv = m.groups()
         if wv != pv:
@@ -228,7 +228,7 @@ def check(out: pathlib.Path) -> None:
             prefix = dist + "/"
             short = next((p for p in package.PYPI_PACKS if package.pack_module(p) + "_fux_index" == dist), dist)
             pypi[short] = {n[len(prefix):]: z.read(n) for n in names if n.startswith(prefix) and not n.endswith("/")}
-    want_npm = {f"@codelaw/rules-{n}{SUFFIX}" for n in indexed(package.NPM_PACKS)}
+    want_npm = {f"@snipe/rules-{n}{SUFFIX}" for n in indexed(package.NPM_PACKS)}
     if set(npm) != want_npm:
         bad.append(f"npm names: missing {sorted(want_npm - set(npm))}, not allowed {sorted(set(npm) - want_npm)}")
     want_pypi = set(indexed(package.PYPI_PACKS))
@@ -240,7 +240,7 @@ def check(out: pathlib.Path) -> None:
     for name in indexed(package.PACKS):
         copies = {}
         if name in package.NPM_PACKS:
-            copies["npm"] = {k: x for k, x in npm.get(f"@codelaw/rules-{name}{SUFFIX}", {}).items() if k != "package.json"}
+            copies["npm"] = {k: x for k, x in npm.get(f"@snipe/rules-{name}{SUFFIX}", {}).items() if k != "package.json"}
         if name in package.PYPI_PACKS:
             copies["PyPI"] = pypi.get(name, {})
         for reg, files in copies.items():
@@ -261,9 +261,9 @@ def check(out: pathlib.Path) -> None:
             c = man.get("content", {})
             want = {"version": v}
             if name in package.NPM_PACKS:
-                want["npm"] = f"@codelaw/rules-{name}"
+                want["npm"] = f"@snipe/rules-{name}"
             if name in package.PYPI_PACKS:
-                want["pypi"] = f"codelaw-rules-{name}"
+                want["pypi"] = f"snipe-rules-{name}"
             if c != want:
                 bad.append(f"{name} ({reg}): manifest content {c} is not the pack it indexes {want}")
             if man.get("docs") != rule_count(name):
@@ -374,9 +374,9 @@ def main() -> None:
         bump(args.version)
     else:
         for n in indexed(package.NPM_PACKS):
-            print(f"npm @codelaw/rules-{n}{SUFFIX}")
+            print(f"npm @snipe/rules-{n}{SUFFIX}")
         for n in indexed(package.PYPI_PACKS):
-            print(f"pypi codelaw-rules-{n}{SUFFIX}")
+            print(f"pypi snipe-rules-{n}{SUFFIX}")
 
 
 if __name__ == "__main__":

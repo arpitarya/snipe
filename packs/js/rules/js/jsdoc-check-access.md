@@ -13,7 +13,7 @@ A JSDoc block's `@access` names `package`, `private`, `protected` or `public`, a
 
 **Why:** Documentation tools ignore or mis-file a member whose access level is misspelt or stated twice, so the published API says something the author did not mean.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

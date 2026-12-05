@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Objects used as dictionaries are better as `Map`; deleting dynamic keys is slow and defeats typing.
 
-```codelaw
+```snipe
 match:
   kind: unary_expression
   regex: '^delete\b'

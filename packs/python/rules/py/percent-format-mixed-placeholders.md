@@ -14,7 +14,7 @@ A `%` format string uses either positional placeholders (`%s`) or named ones (`%
 
 **Why:** Python can't fill both from one right-hand side and raises `TypeError`.
 
-```codelaw
+```snipe
 native: py/percent-format-mixed-placeholders
 ```
 

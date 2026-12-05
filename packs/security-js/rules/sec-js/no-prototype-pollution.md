@@ -14,7 +14,7 @@ An object is not written by a key that comes from the request (`target[key] = va
 
 **Why:** A key of `__proto__` or `constructor` writes onto `Object.prototype`, so every object in the process gains the attacker's property: privilege flags, crashes, even code paths (CWE-1321).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

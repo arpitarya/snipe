@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The class form reads as a type, and supports docstrings and inheritance.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has:

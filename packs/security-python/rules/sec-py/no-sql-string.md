@@ -15,7 +15,7 @@ A SQL statement is not built with an f-string, `%`, `+` or `.format`; the values
 
 **Why:** A value that is part of the statement text can change the statement (CWE-89).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

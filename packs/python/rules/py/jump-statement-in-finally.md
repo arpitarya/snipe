@@ -14,7 +14,7 @@ A `finally` block doesn't leave through `return`, `break` or `continue`.
 
 **Why:** Leaving `finally` that way silently discards any exception in flight.
 
-```codelaw
+```snipe
 native: py/jump-statement-in-finally
 ```
 

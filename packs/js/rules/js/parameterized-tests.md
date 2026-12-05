@@ -14,7 +14,7 @@ Three or more tests in one block (a file or a `describe` body) whose callbacks h
 
 **Why:** Copy-pasted tests that change a number or a string say the same thing three times: one table of cases is shorter, and a new case is one more row.
 
-```codelaw
+```snipe
 native: js/parameterized-tests
 ```
 

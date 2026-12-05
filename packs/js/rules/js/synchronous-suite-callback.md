@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Tests silently go missing from the run.
 
-```codelaw
+```snipe
 match:
   kind: arrow_function
   regex: '^async\b'

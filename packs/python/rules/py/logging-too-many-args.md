@@ -14,7 +14,7 @@ A `logging` call (`logging.info`, `logger.warning`, …, on `logging` or a recei
 
 **Why:** logging formats the message only when it is emitted, and then reports `not all arguments converted` instead of the message.
 
-```codelaw
+```snipe
 native: py/logging-too-many-args
 ```
 

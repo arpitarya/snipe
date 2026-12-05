@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python calls `__getnewargs__` for a builtin operation and raises `TypeError` when the value has the wrong type.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   has: {nthChild: 1, any: [{kind: string, not: {has: {kind: interpolation}}}, {kind: integer}, {kind: float}, {kind: none}, {kind: list}, {kind: dictionary}]}

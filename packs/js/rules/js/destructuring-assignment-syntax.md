@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One destructuring names the source once and the properties together.
 
-```codelaw
+```snipe
 match:
   kind: lexical_declaration
   any:

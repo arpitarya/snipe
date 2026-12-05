@@ -13,7 +13,7 @@ A `referrerpolicy` attribute or `<meta name="referrer">` is not `unsafe-url` or 
 
 **Why:** Both send the full URL of the page, query string included, to other sites, and a URL often holds a token or an identifier.
 
-```codelaw
+```snipe
 native: sec-html/referrer-policy
 ```
 

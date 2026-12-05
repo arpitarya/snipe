@@ -13,7 +13,7 @@ A name bound by tuple unpacking in a function and never read is prefixed `_`.
 
 **Why:** The underscore says the value is deliberately ignored.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^[a-z][a-zA-Z0-9_]*$'

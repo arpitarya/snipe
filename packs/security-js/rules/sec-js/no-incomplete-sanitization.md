@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** `"<<b>".replace("<", "&lt;")` leaves the second `<`; and stripping `../` once turns `....//` back into `../` (CWE-116).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

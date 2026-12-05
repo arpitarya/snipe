@@ -14,7 +14,7 @@ A class overrides a method that an ancestor in this file declares `@final`. Read
 
 **Why:** `final` says no override is allowed; the base class relies on its own method running as written.
 
-```codelaw
+```snipe
 native: py/overridden-final-method
 ```
 

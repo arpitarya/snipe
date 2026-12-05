@@ -13,7 +13,7 @@ A value with a flow-relative keyword uses it: `float: left` is `inline-start`, `
 
 **Why:** The layout then follows the writing direction.
 
-```codelaw
+```snipe
 native: css/value-keyword-layout-mappings
 ```
 

@@ -13,7 +13,7 @@ A variable initialised with an array (a literal, `Array()`, `Array.from()`/`Arra
 
 **Why:** `includes()` scans the whole array each time; `Set.has()` is a lookup.
 
-```codelaw
+```snipe
 native: js/prefer-set-has
 ```
 

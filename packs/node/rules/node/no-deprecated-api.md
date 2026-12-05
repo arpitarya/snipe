@@ -16,7 +16,7 @@ Code doesn't use Node.js APIs the documentation deprecates — `new Buffer()`, `
 
 **Why:** Deprecated APIs are unsafe, slow or due for removal, and each has a documented replacement.
 
-```codelaw
+```snipe
 native: node/no-deprecated-api
 ```
 
@@ -24,7 +24,7 @@ native: node/no-deprecated-api
 
 1. Replace the call with the API the message names.
 
-`codelaw fix` renames the aliases itself, and drops an import nothing else reads.
+`snipe fix` renames the aliases itself, and drops an import nothing else reads.
 
 ## Examples
 

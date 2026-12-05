@@ -13,7 +13,7 @@ After `const { a } = obj` (or `const { a: b } = obj`, or from `this`), a later `
 
 **Why:** Reading the same value two ways makes the reader check whether they differ.
 
-```codelaw
+```snipe
 native: js/consistent-destructuring
 ```
 

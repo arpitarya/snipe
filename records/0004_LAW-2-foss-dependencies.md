@@ -3,12 +3,12 @@ type: Standing Record
 kind: law
 name: SR-LAW-2
 title: "SR-LAW-2 (0004) — L2, every dependency is free, open source and permissive"
-description: "Nothing codelaw depends on is paid, proprietary or source-available, and nothing is copyleft; every dependency, in every scope, is released under a permissive OSI-approved licence."
+description: "Nothing snipe depends on is paid, proprietary or source-available, and nothing is copyleft; every dependency, in every scope, is released under a permissive OSI-approved licence."
 status: accepted
 date: 2026-10-18
 feature: the licence and cost of every dependency
 owns:
-  - crates/codelaw-cli/tests/licences.rs
+  - crates/snipe-cli/tests/licences.rs
 laws: [L0, L2]
 timestamp: 2026-10-29T05:00:00Z
 content_sha: ""
@@ -18,7 +18,7 @@ content_sha: ""
 
 ## §1 — For humans
 
-**Nothing paid, nothing proprietary.** codelaw depends only on software that
+**Nothing paid, nothing proprietary.** snipe depends only on software that
 is free of charge and released under an open source licence. A paid library,
 a paid SDK and a paid hosted service are all out.
 
@@ -61,7 +61,7 @@ flowchart LR
 
 ### Context
 
-codelaw ships as a native binary, statically linked, through npm and PyPI
+snipe ships as a native binary, statically linked, through npm and PyPI
 into other people's repositories. A paid dependency makes every user a
 customer of someone else; a copyleft one binds the terms of every user's
 distribution. The decider ruled on 2026-10-18: dependencies are free and open
@@ -88,15 +88,15 @@ source, nothing paid — and no copyleft anywhere, dev tooling included.
 5. **A hosted service the code or the build calls is a dependency** under
    decision 3: a paid API or SaaS is refused.
 6. **A multi-licensed dependency qualifies** only if one of its licences for
-   the resolved version satisfies decisions 1 and 2, and codelaw takes it
+   the resolved version satisfies decisions 1 and 2, and snipe takes it
    under that licence.
 7. **A licence that changes** to one this law refuses: the dependency is
    pinned below that version or removed, in the change that notices.
-8. **One scoped exception: the VS Code extension's registry tools** (the decider, 2026-10-29 (voice; written on *"file it."*): on `@vscode/vsce`, *"Let's add it as an exception. And only to be used for checking the VS Code extension and publishing the VS Code extension. That's it, nothing else."*; asked whether `ovsx` takes the same terms, *"Yes."*). `@vscode/vsce` (MIT, but its tree holds `@vscode/vsce-sign` under Microsoft's proprietary licence — decision 3) and `ovsx` (EPL-2.0, weak copyleft — decision 2) are allowed **only** to publish the codelaw VS Code extension and to check what a registry holds of it — `vsce` on the Visual Studio Marketplace, `ovsx` on Open VSX — and only in `publish.yml`'s extension job and a check command beside it. Never in the engine, a package, a test, `ci.yml` or a consumer's repo; any other use of either is refused under decisions 2 and 3. Each is ratified by name in [L11](0013_LAW-11-dependencies.md) §3 (D-46, D-47).
+8. **One scoped exception: the VS Code extension's registry tools** (the decider, 2026-10-29 (voice; written on *"file it."*): on `@vscode/vsce`, *"Let's add it as an exception. And only to be used for checking the VS Code extension and publishing the VS Code extension. That's it, nothing else."*; asked whether `ovsx` takes the same terms, *"Yes."*). `@vscode/vsce` (MIT, but its tree holds `@vscode/vsce-sign` under Microsoft's proprietary licence — decision 3) and `ovsx` (EPL-2.0, weak copyleft — decision 2) are allowed **only** to publish the snipe VS Code extension and to check what a registry holds of it — `vsce` on the Visual Studio Marketplace, `ovsx` on Open VSX — and only in `publish.yml`'s extension job and a check command beside it. Never in the engine, a package, a test, `ci.yml` or a consumer's repo; any other use of either is refused under decisions 2 and 3. Each is ratified by name in [L11](0013_LAW-11-dependencies.md) §3 (D-46, D-47).
 
 ### Consequences
 
-- **How L2 is enforced:** `crates/codelaw-cli/tests/licences.rs`, in
+- **How L2 is enforced:** `crates/snipe-cli/tests/licences.rs`, in
   `cargo test`, over three scopes (decision 4):
   - every resolved Cargo package, transitive ones included, every platform's;
   - every npm lockfile under `.github/workflows`, `scripts/` and `packaging/`
@@ -109,11 +109,11 @@ source, nothing paid — and no copyleft anywhere, dev tooling included.
     `package.json` dependencies, and each one found must be declared in its
     `BUILD_TOOLS` table with its licence, its source and what it installs in
     turn. An undeclared install, or a declared one nothing installs, fails.
-    codelaw's own packages — `codelaw`, `@codelaw/*`, `codelaw-rules-*` and,
-    since W-77 (2026-10-27), `codelaw-skills` — are not third-party and are
+    snipe's own packages — `snipe`, `@snipe/*`, `snipe-rules-*` and,
+    since W-77 (2026-10-27), `snipe-skills` — are not third-party and are
     not declared there.
 - **npm itself is `Artistic-2.0`,** allowed by decision 2 since the
-  decider's ruling of 2026-10-22: codelaw runs npm to publish and ships none
+  decider's ruling of 2026-10-22: snipe runs npm to publish and ships none
   of it. `licences.rs` keeps an `AWAITING_RULING` list for the next licence
   decision 2 does not name; it is empty and may not grow without the decider.
 - **The staging index the install smoke uses** (W-18, 2026-10-22) is built,
@@ -124,7 +124,7 @@ source, nothing paid — and no copyleft anywhere, dev tooling included.
   decision 4 makes in scope.
 - **The CSS grammar fork** (W-21, 2026-10-22) is third-party code vendored
   into the repo, so decision 4 covers it: `tree-sitter-css` 0.25.0, MIT, kept
-  with its upstream `LICENSE` in `crates/codelaw-lang/grammars/tree-sitter-css`
+  with its upstream `LICENSE` in `crates/snipe-lang/grammars/tree-sitter-css`
   ([SR-ARCHITECTURE](0108_architecture.md) decision 3). `licences.rs` sees it
   as a path crate declaring `MIT`. The tree-sitter CLI that regenerates it
   (`tree-sitter-cli` 0.25.10, MIT) is a manual step no build, CI or release
@@ -141,7 +141,7 @@ source, nothing paid — and no copyleft anywhere, dev tooling included.
 - Copyleft allowed in dev tooling that never ships — rejected by the ruling
   (*no copyleft anywhere*).
 - Any OSI licence, copyleft included, in the shipped binary — rejected: it
-  would put codelaw's own distribution under the GPL.
+  would put snipe's own distribution under the GPL.
 - No third-party dependencies at all — offered as a reading of the ask and
   rejected by the ruling.
 
@@ -160,7 +160,7 @@ source, nothing paid — and no copyleft anywhere, dev tooling included.
 **Reopen this decision if:** any resolved dependency carries a licence that is
 not both OSI-approved and permissive.
 
-**How to check it:** `cargo test -p codelaw-cli --test licences` — every test passes, and the `⚠ L2` lines it prints name what still awaits a ruling.
+**How to check it:** `cargo test -p snipe-cli --test licences` — every test passes, and the `⚠ L2` lines it prints name what still awaits a ruling.
 
 ---
 

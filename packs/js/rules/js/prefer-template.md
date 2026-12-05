@@ -13,7 +13,7 @@ A string is not built by adding a string literal and another value with `+`.
 
 **Why:** A template literal shows the shape of the result at a glance.
 
-```codelaw
+```snipe
 native: js/prefer-template
 ```
 

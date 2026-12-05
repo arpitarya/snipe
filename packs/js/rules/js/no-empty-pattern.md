@@ -13,7 +13,7 @@ A destructuring pattern names at least one binding.
 
 **Why:** `const {} = obj` binds nothing; it's usually a mistyped default such as `{ a = {} }`.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: object_pattern

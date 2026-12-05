@@ -3,7 +3,7 @@ id: js/jsdoc-require-param-type
 title: "@param has a type"
 languages: [javascript, jsx]
 fix: manual
-fix_reason: "the type is the author's to name; codelaw cannot infer it"
+fix_reason: "the type is the author's to name; snipe cannot infer it"
 fix_exception: value
 stability: preview
 ported_from: [eslint-plugin-jsdoc/require-param-type]
@@ -14,7 +14,7 @@ In JavaScript, a JSDoc `@param` tag gives the parameter's `{type}`. TypeScript f
 
 **Why:** The JSDoc type is the only type a JavaScript parameter has; editors and `checkJs` read it.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

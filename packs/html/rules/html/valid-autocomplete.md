@@ -15,7 +15,7 @@ since: 0.1.0
 
 **Why:** Browsers ignore an invalid value, so autofill and password managers can't help the user.
 
-```codelaw
+```snipe
 native: html/valid-autocomplete
 ```
 

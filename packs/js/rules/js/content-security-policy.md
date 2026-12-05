@@ -13,7 +13,7 @@ helmet is not configured with `contentSecurityPolicy: false`.
 
 **Why:** Without a CSP, injected script runs with the page's full rights.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

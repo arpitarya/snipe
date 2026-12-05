@@ -14,7 +14,7 @@ Code doesn't assign a new value to a `const`.
 
 **Why:** Assigning to a `const` throws a TypeError at run time.
 
-```codelaw
+```snipe
 match:
   kind: identifier
 where:

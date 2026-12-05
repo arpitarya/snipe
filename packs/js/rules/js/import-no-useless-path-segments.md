@@ -13,7 +13,7 @@ A relative import path with segments that change nothing — `//`, `/./`, a trai
 
 **Why:** The shortest path to a file is the easiest to read and to keep right when files move.
 
-```codelaw
+```snipe
 native: js/import-no-useless-path-segments
 ```
 

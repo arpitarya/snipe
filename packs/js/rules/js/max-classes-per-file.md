@@ -14,7 +14,7 @@ A file declares at most one class (the upstream default, `max: 1`). The second a
 
 **Why:** A file per class keeps each one findable by its file name and its imports explicit.
 
-```codelaw
+```snipe
 
 match:
   any: [{kind: class_declaration}, {kind: class}]

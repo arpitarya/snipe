@@ -14,7 +14,7 @@ The test of an `if`, an `elif`, a conditional expression or a comprehension's `i
 
 **Why:** `if is_ready:` with the parentheses forgotten runs the branch every time.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $F

@@ -1,6 +1,6 @@
-@codelaw/rules-tanstack-query
+@snipe/rules-tanstack-query
 
-The rules are reimplementations written for codelaw. Their `ported_from:`
+The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the @tanstack/eslint-plugin-query 5.104.5 rules whose documented
 behaviour they reproduce; no code or documentation text from it is included.
 Its licence:

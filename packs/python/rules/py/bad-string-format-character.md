@@ -14,7 +14,7 @@ A `%`-format string uses only valid conversions (`%s`, `%d`, `%r`, `%f`, …).
 
 **Why:** An unknown conversion raises ValueError when the string is formatted.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   all:

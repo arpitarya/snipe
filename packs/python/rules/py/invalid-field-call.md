@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Elsewhere `field()` returns an inert `Field` object and does nothing.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^(dataclasses\.)?field$'}

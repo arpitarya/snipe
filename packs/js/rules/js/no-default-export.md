@@ -14,13 +14,13 @@ Modules export by name; `export default` is not used.
 **Why:** A named export has one name everywhere, so it can be found, renamed and auto-imported
 reliably.
 
-```codelaw
+```snipe
 native: js/no-default-export
 ```
 
 ## How to fix
 
-1. Accept the fix: `codelaw fix --unsafe` exports the value by name and changes every `import x from` of this module to `import { name as x } from` (the diff names each file).
+1. Accept the fix: `snipe fix --unsafe` exports the value by name and changes every `import x from` of this module to `import { name as x } from` (the diff names each file).
 2. An anonymous default export has no name to give: name it, then run the fix again.
 
 ## Examples

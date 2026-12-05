@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** An iterator helper is a recipe, not an action: dropping its result drops the work, and the code reads as if it had run.
 
-```codelaw
+```snipe
 native: js/no-unused-iterator-helper
 ```
 

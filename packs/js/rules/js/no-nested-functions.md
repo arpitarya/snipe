@@ -14,7 +14,7 @@ A function is not nested inside more than four others (SonarJS's default thresho
 
 **Why:** Each level adds a scope a reader has to hold in mind; past four, the code is hard to follow and to test.
 
-```codelaw
+```snipe
 utils:
   fn:
     any:

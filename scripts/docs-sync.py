@@ -11,12 +11,12 @@ the docs to:
              (through `scripts/package.py`). They fill README.md's pack and
              fix-class tables, the counts in its prose, USAGE.md's install loops, `packaging/README.md`'s
              registry table and each pack README's preset table.
-  commands   the subcommands of `codelaw --help` — from the binary with
-             `--codelaw BIN`, otherwise from the `Command` enum in
-             `crates/codelaw-cli/src/main.rs` (clap's names). Every one has a
+  commands   the subcommands of `snipe --help` — from the binary with
+             `--snipe BIN`, otherwise from the `Command` enum in
+             `crates/snipe-cli/src/main.rs` (clap's names). Every one has a
              row in USAGE.md's command table, and no row names one that is
              gone. `--write` adds a missing row from the help line.
-  checks     with `--codelaw BIN` only: `codelaw test packs/<pack>` for every
+  checks     with `--snipe BIN` only: `snipe test packs/<pack>` for every
              pack, summed into README.md's "N example checks".
   roadmap    each row of README.md's roadmap names a record; no row is
              "designed" or 🔜 for a record the register marks `built: yes`.
@@ -34,7 +34,7 @@ once, so a reworded sentence fails the check instead of going stale.
 
     python3 scripts/docs-sync.py --check                      # CI (lint): exit 1 on drift
     python3 scripts/docs-sync.py --write                      # rewrite what can be computed
-    python3 scripts/docs-sync.py --check --codelaw target/debug/codelaw
+    python3 scripts/docs-sync.py --check --snipe target/debug/snipe
 
 Stdlib only, Python 3.9 syntax (work/MACHINE.md).
 """
@@ -58,9 +58,9 @@ CHANGELOG = ROOT / "CHANGELOG.md"
 PKG_README = ROOT / "packaging" / "README.md"
 IMPLEMENTATION = ROOT / "work" / "IMPLEMENTATION.md"
 REGISTER = ROOT / "records" / "README.md"
-MAIN_RS = ROOT / "crates" / "codelaw-cli" / "src" / "main.rs"
-NPM_API = ROOT / "packaging" / "npm" / "codelaw" / "index.d.ts"
-PY_API = ROOT / "packaging" / "python" / "python" / "codelaw" / "__init__.py"
+MAIN_RS = ROOT / "crates" / "snipe-cli" / "src" / "main.rs"
+NPM_API = ROOT / "packaging" / "npm" / "snipe" / "index.d.ts"
+PY_API = ROOT / "packaging" / "python" / "python" / "snipe" / "__init__.py"
 FIX_CLASSES = ("auto", "suggest", "manual")
 WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
          "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
@@ -103,10 +103,10 @@ def read_packs():
             fix = re.search(r"^fix:\s*(\S+)", fm, re.M)
             if not rid or not fix or fix.group(1) not in FIX_CLASSES:
                 sys.exit("docs-sync: {} lacks `id:` or a `fix:` class".format(f.relative_to(ROOT)))
-            block = re.search(r"```codelaw\r?\n(.*?)```", text, re.S)
+            block = re.search(r"```snipe\r?\n(.*?)```", text, re.S)
             native = bool(block and re.search(r"^native:", block.group(1), re.M))
             rules.append((rid.group(1), fix.group(1), native))
-        manifest = (pdir / "codelaw-pack.toml").read_text(encoding="utf-8")
+        manifest = (pdir / "snipe-pack.toml").read_text(encoding="utf-8")
         listed = re.search(r"^presets\s*=\s*\[(.*?)\]", manifest, re.M | re.S)
         presets = []
         for preset in re.findall(r'"([^"]+)"', listed.group(1) if listed else ""):
@@ -115,7 +115,7 @@ def read_packs():
             head, body = ptext.split("[rules]", 1) if "[rules]" in ptext else (ptext, "")
             own[preset] = set(re.findall(r'^\s*"([^"]+)"\s*=', body, re.M))
             ext = re.search(r"^extends\s*=\s*\[(.*?)\]", head, re.M | re.S)
-            extends[preset] = re.findall(r'"codelaw:([^"]+)"', ext.group(1)) if ext else []
+            extends[preset] = re.findall(r'"snipe:([^"]+)"', ext.group(1)) if ext else []
             presets.append((preset, 0, desc.group(1) if desc else ""))
         packs[name] = {"rules": rules, "presets": presets}
 
@@ -167,7 +167,7 @@ def example_checks(binary):
         run = subprocess.run([binary, "test", str(ROOT / "packs" / name)], capture_output=True, text=True)
         m = re.search(r"(\d+) rules · (\d+) checks · (\d+) failed", run.stdout + run.stderr)
         if not m or run.returncode != 0 or m.group(3) != "0":
-            sys.exit("docs-sync: `codelaw test packs/{}` did not pass".format(name))
+            sys.exit("docs-sync: `snipe test packs/{}` did not pass".format(name))
         total += int(m.group(2))
     return total
 
@@ -277,7 +277,7 @@ def sync_readme(packs, subcommands, checks):
     doc.anchor(r"!\[rules: (\d+)\]\(https://img\.shields\.io/badge/rules-(\d+)-informational\)", [total, total])
     doc.anchor(r"\*\*Standard rules included\*\* \| (\d+) rules reimplemented", [total])
     doc.anchor(r"all ([\w-]+) rule packs work today", [word(len(packs))])
-    doc.anchor(r"([\w-]+) first-party packs: ([\w-]+) on npm as `@codelaw/rules-<pack>`, (\w+) on PyPI",
+    doc.anchor(r"([\w-]+) first-party packs: ([\w-]+) on npm as `@snipe/rules-<pack>`, (\w+) on PyPI",
                [word(len(packs), True), word(len(npm)), word(len(pypi))])
     doc.anchor(r"### Fix classes across all (\d+) rules", [total])
     doc.anchor(r"\| ([\w-]+) rule packs: (\d+) rules \|", [word(len(packs), True), total])
@@ -318,8 +318,8 @@ def sync_usage(subcommands):
     """USAGE.md: the from-source install loops and the command table (moved from README.md)."""
     doc = Doc(USAGE)
     npm, pypi = package.NPM_PACKS, package.PYPI_PACKS
-    doc.anchor(r'for p in ([a-z -]+); do\n  ln -s "\$OLDPWD/codelaw/packs/\$p" "node_modules/', [" ".join(npm)])
-    doc.anchor(r'for p in ([a-z -]+); do\n  ln -s "\$OLDPWD/codelaw/packs/\$p" "\.codelaw-packs/',
+    doc.anchor(r'for p in ([a-z -]+); do\n  ln -s "\$OLDPWD/snipe/packs/\$p" "node_modules/', [" ".join(npm)])
+    doc.anchor(r'for p in ([a-z -]+); do\n  ln -s "\$OLDPWD/snipe/packs/\$p" "\.snipe-packs/',
                [" ".join(p for p in pypi if p not in npm)])
 
     # commands: every subcommand has a row; no row names one that is gone
@@ -327,13 +327,13 @@ def sync_usage(subcommands):
     if rows is not None:
         documented = set()
         for r in rows[2:]:
-            documented.update(re.findall(r"`codelaw ([a-z][a-z0-9-]*)", r[0]))
+            documented.update(re.findall(r"`snipe ([a-z][a-z0-9-]*)", r[0]))
         names = [n for n, _ in subcommands]
         for gone in sorted(documented - set(names)):
-            doc.problem("the command table names `codelaw {}`, which `codelaw --help` does not list".format(gone))
+            doc.problem("the command table names `snipe {}`, which `snipe --help` does not list".format(gone))
         missing = [(n, h) for n, h in subcommands if n not in documented]
         if missing:
-            doc.put_table(span, rows + [["`codelaw {}`".format(n), h] for n, h in missing])
+            doc.put_table(span, rows + [["`snipe {}`".format(n), h] for n, h in missing])
 
     return doc
 
@@ -361,8 +361,8 @@ def sync_packaging_readme():
         def line(names):
             return " · ".join("`{}`".format(n) for n in names)
         doc.put_table(span, rows[:2] + [
-            ["npm", "`@codelaw/rules-<name>`", line(package.NPM_PACKS)],
-            ["PyPI", "`codelaw-rules-<name>`", line(package.PYPI_PACKS)],
+            ["npm", "`@snipe/rules-<name>`", line(package.NPM_PACKS)],
+            ["PyPI", "`snipe-rules-<name>`", line(package.PYPI_PACKS)],
         ])
     for name in api_names():
         if not re.search(r"\b{}\b".format(re.escape(name)), doc.text):
@@ -402,17 +402,17 @@ def main():
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="write nothing; exit 1 on drift")
     mode.add_argument("--write", action="store_true", help="rewrite every computed figure and table")
-    ap.add_argument("--codelaw", metavar="BIN", help="read the subcommands from BIN --help and count the example checks")
+    ap.add_argument("--snipe", metavar="BIN", help="read the subcommands from BIN --help and count the example checks")
     args = ap.parse_args()
 
     packs = read_packs()
-    if args.codelaw:
-        subcommands = subcommands_from_binary(args.codelaw)
+    if args.snipe:
+        subcommands = subcommands_from_binary(args.snipe)
         source = [n for n, _ in subcommands_from_source()]
         if [n for n, _ in subcommands] != source:
             sys.exit("docs-sync: {} --help lists {}, main.rs {}: rebuild the binary".format(
-                args.codelaw, [n for n, _ in subcommands], source))
-        checks = example_checks(args.codelaw)
+                args.snipe, [n for n, _ in subcommands], source))
+        checks = example_checks(args.snipe)
     else:
         subcommands, checks = subcommands_from_source(), None
 

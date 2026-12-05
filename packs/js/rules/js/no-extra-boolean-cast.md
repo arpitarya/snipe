@@ -12,7 +12,7 @@ A condition (`if`, `while`, `do … while`, `? :`) doesn't convert its value wit
 
 **Why:** A condition is already evaluated as a boolean, so `!!` only adds noise.
 
-```codelaw
+```snipe
 match:
   pattern: "!!$X"
   any:

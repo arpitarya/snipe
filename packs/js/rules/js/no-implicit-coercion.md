@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The explicit call says which conversion is meant; `+x` in particular is easy to misread.
 
-```codelaw
+```snipe
 
 match:
   any:

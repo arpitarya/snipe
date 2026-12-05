@@ -1,17 +1,17 @@
-# @codelaw/rules-tailwind
+# @snipe/rules-tailwind
 
-codelaw's Tailwind CSS rules — one of codelaw's first-party rule packs
+snipe's Tailwind CSS rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm as
-`@codelaw/rules-tailwind` and on PyPI as `codelaw-rules-tailwind`, the same
+`@snipe/rules-tailwind` and on PyPI as `snipe-rules-tailwind`, the same
 files on both. Its rules use the namespace `tailwind`.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended", "codelaw:tailwind/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended", "snipe:tailwind/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` adds it when `package.json` depends on `tailwindcss` (or
+`snipe init` adds it when `package.json` depends on `tailwindcss` (or
 `@tailwindcss/vite`, `/postcss`, `/cli`), or the repo holds a
 `tailwind.config.*` or a stylesheet that imports "tailwindcss".
 
@@ -20,9 +20,9 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 Three rules — `no-unknown-classes`, `no-conflicting-classes` and
 `enforces-canonical-classname` — and the formatter's class sorting read a class
 table. The pack holds no copy of Tailwind's classes or order: the table is built
-from **the project's own `tailwindcss`** by `@codelaw/provider-tailwind`, an npm
+from **the project's own `tailwindcss`** by `@snipe/provider-tailwind`, an npm
 package this pack depends on (pinned to the same version) and names in its
-manifest (`providers`). codelaw runs it with Node and keeps the table in its
+manifest (`providers`). snipe runs it with Node and keeps the table in its
 cache until Tailwind, its stylesheet or the provider changes.
 
 Without the provider, or without `node_modules/tailwindcss` (a PyPI install with
@@ -42,7 +42,7 @@ instead. The other five rules read only the classes as written and always run.
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 

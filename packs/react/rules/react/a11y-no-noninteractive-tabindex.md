@@ -13,7 +13,7 @@ A non-interactive element with no interactive role does not get a `tabIndex` of 
 
 **Why:** Tabbing to something that does nothing wastes keyboard users' time and confuses screen-reader users.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

@@ -13,7 +13,7 @@ An XML parser is not asked to expand entities: no `noent: true`.
 
 **Why:** Entity expansion lets a document read files from the server or fetch URLs (XXE, CWE-611), and expand into gigabytes (CWE-776).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: 'libxmljs.parseXml($X, { noent: $V })'

@@ -14,7 +14,7 @@ A class component sets its initial state in the constructor (`this.state = …`)
 
 **Why:** One place for initial state; this is the style for codebases that write constructors.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: field_definition }, { kind: public_field_definition }]
   regex: '^state\s*='

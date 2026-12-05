@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `new Promise.resolve(x)` throws a `TypeError` at run time: the statics are not constructors.
 
-```codelaw
+```snipe
 match:
   pattern: new Promise.$M($$$ARGS)
 constraints:

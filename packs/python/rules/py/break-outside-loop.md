@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** Outside a loop it is a `SyntaxError`.
 
-```codelaw
+```snipe
 native: py/break-outside-loop
 ```
 

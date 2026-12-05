@@ -16,7 +16,7 @@ ball: agent
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Add `config --print [--for]`, `config --schema` and ship `codelaw.schema.json` | every value traceable; editors validate | ✅ |
+| 1 | Add `config --print [--for]`, `config --schema` and ship `snipe.schema.json` | every value traceable; editors validate | ✅ |
 | 2 | Add `match --explain`, `fix --trace`, `--timings`, `--format sarif` | the debug and CI surfaces | ✅ |
 | 3 | Add `rules --for <file> --format json`, then `rulesFor`/`rules_for` and `format` in the npm and Python APIs | the API SR-PACKAGES names | ✅ |
 | 4 | Test that every config key is defined in exactly one record and present in the schema | SR-CONFIG's veto (was B-022) | ✅ |
@@ -33,11 +33,11 @@ Every command and flag SR-CLI-MCP lists exists, except those owned by other item
 
 | DoD | what | state |
 |---|---|---|
-| 1 · config | `config --print` shows each value's source; `codelaw.schema.json` ships in npm `codelaw` and via `config --schema`. | ✅ `tests/debug.rs` `config_print_…`; `scripts/package.py` ships and checks the schema |
+| 1 · config | `config --print` shows each value's source; `snipe.schema.json` ships in npm `snipe` and via `config --schema`. | ✅ `tests/debug.rs` `config_print_…`; `scripts/package.py` ships and checks the schema |
 | 2 · debug | `match --explain`, `fix --trace`, `--timings`. | ✅ `fix --trace` traces the engine's own loop (one run, `fix_loop_with`); MCP `trace_rule` carries `for.match` |
 | 3 · SARIF | `--format sarif` validates against the SARIF 2.1.0 schema. | ✅ `tests/debug.rs` `sarif_is_valid_sarif_2_1_0` (`boon`) |
 | 4 · API | `rulesFor`/`rules_for` and `format` (after W-07) in both APIs, same JSON. | ✅ `format --format json`; `tests/api.rs` runs node and python3 |
-| 5 · schema test | Config keys ↔ records ↔ schema, one test. | ✅ `crates/codelaw-config/tests/schema.rs` |
+| 5 · schema test | Config keys ↔ records ↔ schema, one test. | ✅ `crates/snipe-config/tests/schema.rs` |
 
 ## Blockers
 

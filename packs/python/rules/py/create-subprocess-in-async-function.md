@@ -14,7 +14,7 @@ An `async def` does not call `subprocess.Popen` or `os.popen`: it blocks the eve
 
 **Why:** While the call blocks, no other task on the loop runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^(subprocess\.Popen|os\.popen)$'}

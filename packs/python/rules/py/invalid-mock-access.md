@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Without the call the attribute is just read, and the test asserts nothing.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: attribute, nthChild: 1, pattern: $A, regex: '\.(assert_any_call|assert_called|assert_called_once|assert_called_once_with|assert_called_with|assert_has_calls|assert_not_called|assert_awaited|assert_awaited_once|assert_awaited_with|assert_awaited_once_with|assert_any_await|assert_has_awaits|assert_not_awaited)$'}

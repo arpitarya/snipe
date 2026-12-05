@@ -14,7 +14,7 @@ An increment or decrement is a statement on its own (or a `for` update), not par
 
 **Why:** Whether the old or the new value is used depends on `i++` versus `++i`, which is easy to misread.
 
-```codelaw
+```snipe
 match:
   kind: update_expression
   not:

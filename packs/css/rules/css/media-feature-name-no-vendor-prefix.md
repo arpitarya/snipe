@@ -14,7 +14,7 @@ Media queries use no vendor-prefixed `device-pixel-ratio` feature.
 
 **Why:** The standard `resolution` feature covers it in every current browser.
 
-```codelaw
+```snipe
 native: css/media-feature-name-no-vendor-prefix
 ```
 

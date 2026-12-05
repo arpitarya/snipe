@@ -14,7 +14,7 @@ A `break` without a label, whose target — the nearest enclosing loop or `switc
 
 **Why:** Inside nested control flow a reader has to count braces to see which statement a bare `break` leaves; a helper function or a label makes the target plain.
 
-```codelaw
+```snipe
 utils:
   target:
     any:

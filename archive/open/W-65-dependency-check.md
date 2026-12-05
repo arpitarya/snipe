@@ -17,7 +17,7 @@ ball: none
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Give `DEPENDENCIES.md` a machine-readable block per unit (members, ecosystem, scope, transitive package list or its hash at ratification) | the check has something exact to compare | ✅ |
-| 2 | `crates/codelaw-cli/tests/dependencies.rs` (beside `licences.rs`): read `Cargo.lock` + every `Cargo.toml`, `packaging/**/package.json` + `package-lock.json`, `packaging/python/pyproject.toml` build requirements, `.github/workflows/*.yml` `uses:` | every dependency found | ✅ |
+| 2 | `crates/snipe-cli/tests/dependencies.rs` (beside `licences.rs`): read `Cargo.lock` + every `Cargo.toml`, `packaging/**/package.json` + `package-lock.json`, `packaging/python/pyproject.toml` build requirements, `.github/workflows/*.yml` `uses:` | every dependency found | ✅ |
 | 3 | Fail when a dependency belongs to no unit; when a `ratified` unit's transitive set changed; when a `pending` unit's pin moved to a version adding packages | L11 decisions 1, 4, 5 enforced | ✅ |
 | 4 | Fold the scripts check: `scripts/*.py`, `.claude/hooks/*.py` import only the standard library | the dependency-free parts stay so | ✅ |
 | 5 | Run it in `ci.yml`; SR-LAW-11's `owns:` gains `DEPENDENCIES.md` and the test, the Ownership table both rows, the register `built: yes` | the law is gated | ✅ |

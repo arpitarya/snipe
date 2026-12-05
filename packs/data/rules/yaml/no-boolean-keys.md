@@ -13,7 +13,7 @@ A mapping key that is an unquoted `yes`, `no`, `on`, `off`, `true` or `false` (i
 
 **Why:** YAML 1.1 loaders (PyYAML, Ruby's Psych) turn `no:` into the key `false`, so `country: no` style data silently changes its keys.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: block_mapping_pair

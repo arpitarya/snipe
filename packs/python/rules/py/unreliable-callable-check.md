@@ -13,7 +13,7 @@ Code tests whether an object can be called with `callable(x)`, not by looking fo
 
 **Why:** `hasattr(x, "__call__")` can be fooled by `__getattr__` and misses some callables.
 
-```codelaw
+```snipe
 native: py/unreliable-callable-check
 ```
 

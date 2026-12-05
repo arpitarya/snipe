@@ -2,7 +2,7 @@
 id: data/flag-registry
 title: "The feature-flag registry is valid and holds only flags still read"
 languages: [toml]
-files: [".codelaw/flags.toml"]
+files: [".snipe/flags.toml"]
 scope: project
 severity: error
 fix: auto
@@ -10,7 +10,7 @@ stability: preview
 options:
   presets:
     type: "string[]"
-    description: "`[flags] presets`, for this rule only: the SDKs whose reads codelaw knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith)"
+    description: "`[flags] presets`, for this rule only: the SDKs whose reads snipe knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith)"
   accessors:
     type: "string[]"
     description: "`[flags] accessors`, for this rule only: calls with one `$NAME` slot that read a flag"
@@ -23,7 +23,7 @@ options:
 since: 0.5.0
 ---
 
-`.codelaw/flags.toml` registers each feature flag the code reads, with who owns it and when it goes:
+`.snipe/flags.toml` registers each feature flag the code reads, with who owns it and when it goes:
 
 ```toml
 [[flag]]
@@ -46,7 +46,7 @@ The rule is on when the root config has a `[flags]` table (SR-MODULE-GRAPH decis
 
 **Why:** an entry for a flag the code no longer reads is a promise nobody keeps, and it hides the entries that matter.
 
-```codelaw
+```snipe
 graph:
   flags: registry
 message: "This flag registry entry is invalid or has no read left"
@@ -56,7 +56,7 @@ fix:
 
 ## How to fix
 
-1. Run `codelaw fix`: an entry with no read left is removed.
+1. Run `snipe fix`: an entry with no read left is removed.
 2. Otherwise edit the entry: give it a `name`, an `expires` date (or `never` and a `reason`), `keep = "on"` or `"off"` only, and no other keys.
 
 ## Examples
@@ -66,7 +66,7 @@ fix:
 #### Don't
 
 ```toml files options={"accessors":["isFeatureOn($NAME)"]}
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -83,7 +83,7 @@ export const on = isFeatureOn("new-checkout");
 #### Do
 
 ```toml files options={"accessors":["isFeatureOn($NAME)"]}
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"

@@ -15,7 +15,7 @@ A `tsconfig.json` matches SchemaStore's schema for it: every compiler option is 
 
 **Why:** `tsc` reports an unknown option only when it runs, and many editors and bundlers that read `tsconfig.json` skip it silently, so a misspelt `"stirct": true` leaves the project less strict than it looks.
 
-```codelaw
+```snipe
 target: $
 assert: { schema: schemas/tsconfig }
 message: "$ERROR"
@@ -25,7 +25,7 @@ message: "$ERROR"
 
 1. Read the message: it names the option and what the schema expects, and suggests the option meant when the name is misspelt.
 2. Correct the name or the value; remove an option TypeScript no longer has.
-3. Run `codelaw check` on the file again until it is clean.
+3. Run `snipe check` on the file again until it is clean.
 
 ## Examples
 

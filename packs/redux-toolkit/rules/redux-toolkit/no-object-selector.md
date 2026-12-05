@@ -17,7 +17,7 @@ reference after every dispatched action, so the component re-renders on all of t
 Priority B: Call useSelector Multiple Times in Function Components.* An equality function such as
 `shallowEqual` as the second argument avoids it, and is left alone.
 
-```codelaw
+```snipe
 native: redux-toolkit/no-object-selector
 ```
 

@@ -3,15 +3,15 @@ type: Standing Record
 kind: component
 name: SR-PY-INFERENCE
 title: "SR-PY-INFERENCE (0120) — Python rules that need more than syntax: four lazy layers over the per-file model, no type checker"
-description: "How codelaw answers the Python rules whose question is not about syntax — scope facts, definite assignment, an in-file class hierarchy, the type of a value a literal or an annotation gives — without a type checker: queries on the per-file semantic model, a flow pass on one scope, a class table built from the tree, and literal typing; each lazy, each only when a rule asks; the rows that need a real checker stay open with their question. Built (W-174, 2026-11-08 and 2026-11-09): the scope-facts and flow layers, the class table with an attribute table, and the literal-typing rows; 37 of 38 rows, the last awaiting a re-rule."
+description: "How snipe answers the Python rules whose question is not about syntax — scope facts, definite assignment, an in-file class hierarchy, the type of a value a literal or an annotation gives — without a type checker: queries on the per-file semantic model, a flow pass on one scope, a class table built from the tree, and literal typing; each lazy, each only when a rule asks; the rows that need a real checker stay open with their question. Built (W-174, 2026-11-08 and 2026-11-09): the scope-facts and flow layers, the class table with an attribute table, and the literal-typing rows; 37 of 38 rows, the last awaiting a re-rule."
 status: accepted
 date: 2026-11-08
 feature: "Python scope, flow, class-hierarchy and value-type rules"
 owns:
-  - crates/codelaw-native/src/py_scope.rs
-  - crates/codelaw-native/src/py_flow.rs
-  - crates/codelaw-native/src/py_classes.rs
-  - crates/codelaw-native/src/py_values.rs
+  - crates/snipe-native/src/py_scope.rs
+  - crates/snipe-native/src/py_flow.rs
+  - crates/snipe-native/src/py_classes.rs
+  - crates/snipe-native/src/py_values.rs
 laws: [L0, L2, L3, L4, L5, L8, L11]
 timestamp: 2026-11-08T00:00:00Z
 content_sha: ""
@@ -22,7 +22,7 @@ ratifies: "W-174 (2026-11-08): the plan was the item's own — the proposal, the
 
 ## §1 — For humans
 
-**The decision in one line.** [SR-TYPES](0117_types.md) gives TypeScript rules a type program. Python has none, and codelaw ships none. The Python rules that need more than syntax are answered in **four layers, cheapest first, each built only when a rule that needs it is on**: questions about *scope* (answered by the per-file model), about *flow* (is this name bound on every path to this read), about an *in-file class hierarchy*, and about the type of a *literal or an annotated name*. A row that needs what only a real type checker knows stays unbuilt, with its exact question written down.
+**The decision in one line.** [SR-TYPES](0117_types.md) gives TypeScript rules a type program. Python has none, and snipe ships none. The Python rules that need more than syntax are answered in **four layers, cheapest first, each built only when a rule that needs it is on**: questions about *scope* (answered by the per-file model), about *flow* (is this name bound on every path to this read), about an *in-file class hierarchy*, and about the type of a *literal or an annotated name*. A row that needs what only a real type checker knows stays unbuilt, with its exact question written down.
 
 **Why not a checker.** A Python type checker is a large dependency, not the project's own tool the way a project's TypeScript is, and [L11](0013_LAW-11-dependencies.md) lets no dependency in without the decider. The four layers answer, honestly and with a stated narrowness, more than half of the 38 rows the first Python round could not write; the rest wait on one ruling (decision 8).
 
@@ -68,17 +68,17 @@ flowchart LR
 
    | group | layer | where | what it knows |
    |---|---|---|---|
-   | scope facts | queries on the per-file model | `codelaw-semantic` `SemanticModel::lookup`, `nonlocal_bound`, `scope_starting_at` | which binding a name read at a byte offset finds (own scope only before that offset, enclosing functions and the module whole, class scopes skipped); whether an enclosing function binds a `nonlocal` name; the scope of a `def` or `class` |
-   | flow | `codelaw_semantic::python_flow`, a pass over **one** module or function ([SR-PY-FLOW](0124_python-flow.md)) | `crates/codelaw-semantic/src/py_flow.rs` | for each read of a name the scope binds: bound on every path, on some paths (and whether an `if` or a possibly-empty loop made the difference), or on none |
-   | class hierarchy | a class table the rule builds from the tree | `crates/codelaw-native/src/py_classes.rs` | the classes of **this file**, their bases by name, their methods and decorators, the C3 linearization over them; a base the file imports is opaque |
-   | value type | literal typing | `crates/codelaw-native/src/py_values.rs` | the type a literal, a `dict()`/`set()` call, a comprehension or an annotation (`dict[...]`, `set[...]`) gives a name bound once in its scope |
+   | scope facts | queries on the per-file model | `snipe-semantic` `SemanticModel::lookup`, `nonlocal_bound`, `scope_starting_at` | which binding a name read at a byte offset finds (own scope only before that offset, enclosing functions and the module whole, class scopes skipped); whether an enclosing function binds a `nonlocal` name; the scope of a `def` or `class` |
+   | flow | `snipe_semantic::python_flow`, a pass over **one** module or function ([SR-PY-FLOW](0124_python-flow.md)) | `crates/snipe-semantic/src/py_flow.rs` | for each read of a name the scope binds: bound on every path, on some paths (and whether an `if` or a possibly-empty loop made the difference), or on none |
+   | class hierarchy | a class table the rule builds from the tree | `crates/snipe-native/src/py_classes.rs` | the classes of **this file**, their bases by name, their methods and decorators, the C3 linearization over them; a base the file imports is opaque |
+   | value type | literal typing | `crates/snipe-native/src/py_values.rs` | the type a literal, a `dict()`/`set()` call, a comprehension or an annotation (`dict[...]`, `set[...]`) gives a name bound once in its scope |
 
 3. **The flow pass (`python_flow`)** is [SR-PY-FLOW](0124_python-flow.md)'s: how it walks a scope, what ends a path, what it will not decide. This record names it as the second layer and owns the rules that read it (decision 7).
 4. **The class table.** Built by the rule from the file's `class_definition` nodes the first time a class rule fires on the file. Bases are looked up by name among the file's module-level classes; a base the file imports, a call, or a subscript makes the class's ancestry *open*, and a rule that needs the whole ancestry skips it. Cross-file bases resolve through the project graph ([SR-MODULE-GRAPH](0122_module-graph.md)): not built; the rows that need them stay open (decision 7). A parameter list is read the way the grammar nests it: `*args: T` and `**kwargs: T` are a `typed_parameter` wrapping the splat, and count as the variadic, never as a positional parameter (the first corpus run found Flask's `**kwargs: t.Any` read as one).
 5. **Cost ([L8](0010_LAW-8-performance-budgets.md)).** Nothing here runs unless a rule that needs it is on. The model gains **methods only** — no field is filled while building it, so `check_cold_10k` is unchanged when none of these rules is on. The flow pass runs per scope when one of the three rules that read it fires on that scope; a rule that needs the class table builds it from the tree on that file. The rules are `preview`, so no default run turns them on. The first measured cost is recorded in W-139 once the corpus has run.
 6. **No dependency.** The layers use `tree-sitter` and the per-file model already in the workspace. No type checker, no stub package, no network ([L5](0007_LAW-5-no-model-in-the-engine.md)).
 7. **The rows, by layer.** Built (W-174): scope facts — `nonlocal-without-binding` (PLE0117), `builtin-attribute-shadowing` (A003), `missing-f-string-syntax` (RUF027), `used-dummy-variable` (RUF052), `unused-private-member`; flow — `used-before-assignment`, `possibly-used-before-assignment`, `undefined-loop-variable`, `possibly-unused-variable`, `looping-through-iterator`, `contextmanager-generator-missing-cleanup`; class hierarchy, in-file — the rows listed in W-174's item; value type — the rows listed there. **Second pass (W-174b, 2026-11-09):** `signature-differs`, `access-member-before-definition` (the class table gains each method's `self.x` reads and assignments, in source order), `non-iterator-returned`, `not-async-context-manager`, `redefined-variable-type` (literal typing plus a per-scope flow join: a branch starts from the state before it, and after it a name holds what the last branch that assigned it gave it), `invalid-format-index` and `missing-format-attribute` (a `str.format` field read against a literal's shape and the attribute table of CPython's builtin types). **Left, with the question each needs:** a class from another file (`arguments-differ` and the other override rows against a base the file imports; `abstract-class-instantiated` and `super-init-not-called` for an imported base) — *what are this class's bases' methods*, which the project graph's class facts would answer; a call's return or a receiver's type (`ASYNC212` on a client that is not built in the same scope; every row above answers only what the file itself states, so a value from a call to other code is unknown and never reported); `boolean-datetime` is not a question of inference: Pylint reports it only below Python 3.5, so under the 3.9+ floor it cannot fire — re-rule it `not-applicable` (the decider's, W-174); a rule whose dedupe with an existing rule is unclear is linked, not duplicated (Pylint's `assigning-non-slot` is `py/non-slot-assignment`).
-8. **The question for the decider.** Should Python rows that need a call's return or an imported class's shape be answered by **the project's own type checker, found and asked like the project's TypeScript** ([SR-TYPES](0117_types.md) decision 5: codelaw installs and pins nothing, so [L11](0013_LAW-11-dependencies.md) decision 2 reads it as no dependency)? That means choosing which one (`ty`, pyright, mypy), a versioned protocol, and the CLI/LSP surface it needs; it would be its own work item and its own record, and nothing here assumes it. Until the decider rules, those rows stay open.
+8. **The question for the decider.** Should Python rows that need a call's return or an imported class's shape be answered by **the project's own type checker, found and asked like the project's TypeScript** ([SR-TYPES](0117_types.md) decision 5: snipe installs and pins nothing, so [L11](0013_LAW-11-dependencies.md) decision 2 reads it as no dependency)? That means choosing which one (`ty`, pyright, mypy), a versioned protocol, and the CLI/LSP surface it needs; it would be its own work item and its own record, and nothing here assumes it. Until the decider rules, those rows stay open.
 
 ### Consequences
 
@@ -95,14 +95,14 @@ flowchart LR
 
 ### Reference (required)
 
-- [`crates/codelaw-semantic/src/py_flow.rs`](../crates/codelaw-semantic/src/py_flow.rs) and [`crates/codelaw-native/src/py_flow.rs`](../crates/codelaw-native/src/py_flow.rs): the pass and the rules that read it; `cargo test -p codelaw-native` and `codelaw test packs/python` hold their cases.
+- [`crates/snipe-semantic/src/py_flow.rs`](../crates/snipe-semantic/src/py_flow.rs) and [`crates/snipe-native/src/py_flow.rs`](../crates/snipe-native/src/py_flow.rs): the pass and the rules that read it; `cargo test -p snipe-native` and `snipe test packs/python` hold their cases.
 - [`archive/open/W-174-python-inference.md`](../archive/open/W-174-python-inference.md): the 38 rows, each with its question, and what each slice built.
 
 ### Veto condition
 
 **Reopen this decision if:** a layer runs without a rule that needs it being on; a rule of these layers is `stable` without the corpus counts and promotion that [SR-RULE-AUTHORING](0113_rule-authoring.md) asks; or a type checker, stub package or network call enters the engine for them.
 
-**How to check it:** `grep -L 'stability: preview' packs/python/rules/py/{used-before-assignment,nonlocal-without-binding,looping-through-iterator}.md` prints nothing; `cargo tree -p codelaw-semantic -e normal` lists no type checker; `codelaw bench` `check_cold_10k` is unchanged with the pack's default presets (the rules are in none).
+**How to check it:** `grep -L 'stability: preview' packs/python/rules/py/{used-before-assignment,nonlocal-without-binding,looping-through-iterator}.md` prints nothing; `cargo tree -p snipe-semantic -e normal` lists no type checker; `snipe bench` `check_cold_10k` is unchanged with the pack's default presets (the rules are in none).
 
 ---
 
@@ -114,7 +114,7 @@ flowchart LR
 
 **Code**
 
-- [`crates/codelaw-native/src/py_scope.rs`](../crates/codelaw-native/src/py_scope.rs) · [`py_flow.rs`](../crates/codelaw-native/src/py_flow.rs) · [`py_classes.rs`](../crates/codelaw-native/src/py_classes.rs) · [`py_values.rs`](../crates/codelaw-native/src/py_values.rs)
+- [`crates/snipe-native/src/py_scope.rs`](../crates/snipe-native/src/py_scope.rs) · [`py_flow.rs`](../crates/snipe-native/src/py_flow.rs) · [`py_classes.rs`](../crates/snipe-native/src/py_classes.rs) · [`py_values.rs`](../crates/snipe-native/src/py_values.rs)
 
 **Project docs**
 

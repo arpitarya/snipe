@@ -16,7 +16,7 @@ The document's headings follow `headings`, a list such as `["# Title", "## Usage
 
 **Why:** A set of documents keeps one structure.
 
-```codelaw
+```snipe
 native: md/required-headings
 ```
 

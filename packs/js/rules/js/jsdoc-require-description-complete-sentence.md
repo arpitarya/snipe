@@ -14,7 +14,7 @@ The description of a function's JSDoc block starts with a capital letter and end
 
 **Why:** A description in fragments reads as an unfinished note in hovers and generated docs.
 
-```codelaw
+```snipe
 utils:
   fn-value:
     has:

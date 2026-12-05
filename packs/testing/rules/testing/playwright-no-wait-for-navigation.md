@@ -14,7 +14,7 @@ A test does not call `page.waitForNavigation()`, which Playwright deprecates; it
 
 **Why:** `waitForNavigation` races the action that triggers it, so it can miss the navigation and hang.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

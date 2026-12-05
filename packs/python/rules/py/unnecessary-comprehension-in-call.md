@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The list is built in full only to be consumed once; `any` and `all` can stop early.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

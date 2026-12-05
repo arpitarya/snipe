@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** One call, one lookup, and no branch.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   pattern: |

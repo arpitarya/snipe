@@ -13,7 +13,7 @@ Code imports `assert/strict` rather than the legacy `assert` module.
 
 **Why:** The legacy `assert.equal` compares with `==`, so `assert.equal(1, "1")` passes; the strict module's assertions don't coerce.
 
-```codelaw
+```snipe
 match:
   kind: string_fragment
   regex: ^(node:)?assert$

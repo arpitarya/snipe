@@ -14,7 +14,7 @@ A function's parameters, destructured ones included, all have different names.
 
 **Why:** The later parameter silently hides the earlier one, so one argument can never be read.
 
-```codelaw
+```snipe
 native: js/no-dupe-args
 ```
 

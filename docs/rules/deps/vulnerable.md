@@ -6,19 +6,19 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-deps` (npm) · `codelaw-rules-deps` (PyPI) |
+| **Pack** | `@snipe/rules-deps` (npm) · `snipe-rules-deps` (PyPI) |
 | **Languages** | JSON, TOML |
-| **Turned on by** | `codelaw:deps/recommended` at `error` |
+| **Turned on by** | `snipe:deps/recommended` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the fix moves a range or adds an override to the lowest known-clean version, which changes what installs; a new major can change behaviour, and an override changes the install of the whole tree) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the fix moves a range or adds an override to the lowest known-clean version, which changes what installs; a new major can change behaviour, and an override changes the install of the whole tree) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Files** | only `**/package.json`, `**/pyproject.toml` |
 
 ## What it checks
 
-Every version a project installs — each dependency of a `package.json` or `pyproject.toml`, and every package its lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `uv.lock`, `poetry.lock`) installs through them — is compared with the advisories in `.codelaw/deps-snapshot.json`, which `codelaw deps refresh` wrote from the enabled `[deps] advisory_sources`. The rule reads only that file and the lockfiles; it never reads the network, so `check` gives the same answer offline. With no snapshot, or one that holds no advisories, nothing is reported (`deps/incomplete-scan` says why).
+Every version a project installs — each dependency of a `package.json` or `pyproject.toml`, and every package its lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `uv.lock`, `poetry.lock`) installs through them — is compared with the advisories in `.snipe/deps-snapshot.json`, which `snipe deps refresh` wrote from the enabled `[deps] advisory_sources`. The rule reads only that file and the lockfiles; it never reads the network, so `check` gives the same answer offline. With no snapshot, or one that holds no advisories, nothing is reported (`deps/incomplete-scan` says why).
 
 The finding names the worst advisory, its severity and CVE, how many more there are, and the version to move to: the **lowest known-clean** version above the one in use — a version no merged advisory affects and an advisory source covered — that is not deprecated or yanked and is at least `[deps] min_release_age` old, **inside the major in use first**. When the major has none, the lowest clean version above it is offered and the message says it is a new major. A fixed version no source covered is named but never offered ("not verified clean"); with no fixed version at all, the fix is manual.
 
@@ -44,26 +44,26 @@ Every message ends with the install to run (`npm install`, `uv lock`, …) and t
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-deps
-pip install codelaw-rules-deps
+npm install --save-dev @snipe/rules-deps
+pip install snipe-rules-deps
 ```
 
-**Then extend a preset that turns it on** — `codelaw:deps/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:deps/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:deps/recommended"]
+extends = ["snipe:deps/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -89,7 +89,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -103,13 +103,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "deps/vulnerable" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "deps/vulnerable": {"severity": "warn"}
     }
@@ -119,7 +119,7 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Also configured by `[deps]`
 
-The `deps` pack's rules — `deps/vulnerable`, `deps/incomplete-scan`, `deps/outdated`, `deps/stale-snapshot`, `deps/licence`, `deps/lockfile-sync`, `deps/version-drift` and `deps/runtime-agreement` — read against `.codelaw/deps-snapshot.json`, which `codelaw deps refresh` writes from the registries and the advisory sources (SR-RULE-PACKS decision 15). Root config only.
+The `deps` pack's rules — `deps/vulnerable`, `deps/incomplete-scan`, `deps/outdated`, `deps/stale-snapshot`, `deps/licence`, `deps/lockfile-sync`, `deps/version-drift` and `deps/runtime-agreement` — read against `.snipe/deps-snapshot.json`, which `snipe deps refresh` writes from the registries and the advisory sources (SR-RULE-PACKS decision 15). Root config only.
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
@@ -138,8 +138,8 @@ The `deps` pack's rules — `deps/vulnerable`, `deps/incomplete-scan`, `deps/out
 | `prerelease` | `boolean` | `false` | Offer prereleases. `deps refresh` keeps them in the snapshot only when this is on. |
 | `ignore` | `array` | — | Packages never reported: `npm:<name>` or `pypi:<name>`, or a table with `package`, an optional `advisory` (then only that advisory, by id or alias, is ignored), an `expires` date (the first day it no longer holds), `added_by` and `reason`. |
 | `max_snapshot_age` | `integer or string` | `14` | A snapshot older than this on the as-of date is `deps/stale-snapshot`: days, or a string like "14d". |
-| `advisory_sources` | `array` | — | The advisory sources `codelaw deps refresh` reads and merges, the safer answer winning; each on or off. Unset: `registry` (the npm registry and Python index the project already uses), then `osv` at https://api.osv.dev. |
-| `[deps.agent]` | table | — | What an agent's hooks do with a vulnerable dependency, per advisory severity: `inform` tells the agent the version to move to; `block` also refuses, before it reaches disk, a write that adds one. Never changes a `codelaw check` or CI verdict. |
+| `advisory_sources` | `array` | — | The advisory sources `snipe deps refresh` reads and merges, the safer answer winning; each on or off. Unset: `registry` (the npm registry and Python index the project already uses), then `osv` at https://api.osv.dev. |
+| `[deps.agent]` | table | — | What an agent's hooks do with a vulnerable dependency, per advisory severity: `inform` tells the agent the version to move to; `block` also refuses, before it reaches disk, a write that adds one. Never changes a `snipe check` or CI verdict. |
 | `agent.critical` | `inform` · `block` | `"inform"` |  |
 | `agent.high` | `inform` · `block` | `"inform"` |  |
 | `agent.moderate` | `inform` · `block` | `"inform"` |  |
@@ -175,16 +175,16 @@ lockfile = "info"
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
 - **JSON** has no comments: switch the rule off for the file with a scope, or use the baseline.
-- **TOML:** `# codelaw-ignore deps/vulnerable: <reason>`
-- **Dated:** `# codelaw-ignore deps/vulnerable expires=2026-12-31 by=you@example.com: <reason>`
+- **TOML:** `# snipe-ignore deps/vulnerable: <reason>`
+- **Dated:** `# snipe-ignore deps/vulnerable expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule deps/vulnerable --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule deps/vulnerable --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -192,15 +192,15 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain deps/vulnerable       # what it wants, why, how to fix
-codelaw check --rule deps/vulnerable  # only this rule
-codelaw config --print --for <file>   # the resolved setting, and where it came from
+snipe explain deps/vulnerable       # what it wants, why, how to fix
+snipe check --rule deps/vulnerable  # only this rule
+snipe config --print --for <file>   # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Run `codelaw fix --unsafe` to move the range (or add the override) to the version named, or make the same edit by hand.
-2. Run the install the message names (`npm install`, `pnpm install`, `yarn install`, `uv lock`, `poetry lock`) so the lockfile follows; codelaw never runs installers.
+1. Run `snipe fix --unsafe` to move the range (or add the override) to the version named, or make the same edit by hand.
+2. Run the install the message names (`npm install`, `pnpm install`, `yarn install`, `uv lock`, `poetry lock`) so the lockfile follows; snipe never runs installers.
 3. For a new major, read the package's changelog and update the code that uses it.
 4. With no clean version: replace the package, remove it, or add a dated `[deps] ignore` entry naming the advisory, with a reason.
 
@@ -211,7 +211,7 @@ codelaw config --print --for <file>   # the resolved setting, and where it came 
 #### Don't
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -234,7 +234,7 @@ codelaw config --print --for <file>   # the resolved setting, and where it came 
 #### Do
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -259,7 +259,7 @@ codelaw config --print --for <file>   # the resolved setting, and where it came 
 #### Don't
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -280,7 +280,7 @@ dependencies = ["jinja2>=3.1.2"]
 #### Do
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {

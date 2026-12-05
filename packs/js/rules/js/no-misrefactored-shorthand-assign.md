@@ -13,7 +13,7 @@ A compound assignment does not repeat its target on the right: `a += a + b` is `
 
 **Why:** It adds the target twice — almost always a half-finished refactor from `a = a + b`.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $A += $A + $B

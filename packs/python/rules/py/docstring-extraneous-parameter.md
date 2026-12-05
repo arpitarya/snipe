@@ -14,7 +14,7 @@ A function with no `*args` or `**kwargs` has an `Args` or `Parameters` section t
 
 **Why:** An entry for a parameter that no longer exists is documentation that was not updated with the code.
 
-```codelaw
+```snipe
 native: py/docstring-extraneous-parameter
 ```
 

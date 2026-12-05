@@ -14,7 +14,7 @@ A JSDoc block on a generator that yields a value has a `@yields` tag. A `yield` 
 
 **Why:** What a generator yields is its output; without `@yields` its consumers must read the body to find out.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

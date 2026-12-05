@@ -16,7 +16,7 @@ Every media feature in `@media` and `@custom-media` is one the Media Queries spe
 
 **Why:** A media feature the browser does not know never matches, so the block never applies.
 
-```codelaw
+```snipe
 native: css/media-feature-name-no-unknown
 ```
 

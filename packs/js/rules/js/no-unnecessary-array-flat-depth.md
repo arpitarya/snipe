@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** 1 is the default depth.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.flat(1)"
 message: "`1` is the default depth"

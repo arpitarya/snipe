@@ -15,7 +15,7 @@ The project spells one word two ways: `canceled` in one place, `cancelled` in an
 
 It needs every file's words at once, so it is a project rule: the engine reads each file's prose on the graph stage and caches its words by the file's content.
 
-```codelaw
+```snipe
 graph:
   terms: inconsistent
 message: "a word the project spells another way more often"
@@ -27,9 +27,9 @@ The message names the word, the other spelling and how often the project writes 
 
 ## How to fix
 
-1. Run `codelaw fix --unsafe` to write the spelling the project uses most, or change the word by hand.
+1. Run `snipe fix --unsafe` to write the spelling the project uses most, or change the word by hand.
 2. If the project means one locale, set `[spell] locale` and turn on `spell/locale-variant`, which fixes the other locale's spelling unattended.
-3. For a quotation or a proper name (`Colour Science Ltd`), excuse the line: `// codelaw-ignore spell/inconsistent-term: <reason>`.
+3. For a quotation or a proper name (`Colour Science Ltd`), excuse the line: `// snipe-ignore spell/inconsistent-term: <reason>`.
 
 ## Examples
 

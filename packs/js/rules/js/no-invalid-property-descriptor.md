@@ -14,7 +14,7 @@ A descriptor passed to `Object.defineProperty` or `Reflect.defineProperty` does 
 
 **Why:** A property is either a stored value or a getter and setter, never both.
 
-```codelaw
+```snipe
 utils:
   data-key:
     kind: pair

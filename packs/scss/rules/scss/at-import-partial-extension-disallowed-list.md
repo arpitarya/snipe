@@ -16,7 +16,7 @@ An `@import`'s file extension is not in `list`. With no option set, the rule doe
 
 **Why:** A project loads its partials one way.
 
-```codelaw
+```snipe
 native: scss/at-import-partial-extension-disallowed-list
 ```
 

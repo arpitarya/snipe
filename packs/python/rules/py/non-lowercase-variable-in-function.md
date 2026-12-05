@@ -14,7 +14,7 @@ A variable assigned inside a function has no capital letter: `total`, not `Total
 
 **Why:** PEP 8 names variables in lowercase; capitals in a function read as a class or a module constant.
 
-```codelaw
+```snipe
 utils:
   target:
     any:

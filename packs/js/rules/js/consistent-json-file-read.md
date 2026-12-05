@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Parsing a `Buffer` relies on its `toString()`; naming the encoding makes the conversion explicit.
 
-```codelaw
+```snipe
 match:
   pattern: JSON.parse($$$A)
   has:

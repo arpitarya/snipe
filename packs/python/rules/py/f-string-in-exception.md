@@ -13,7 +13,7 @@ An exception is not raised with an f-string written into the call: `raise ValueE
 
 **Why:** The traceback prints the `raise` line and then the message, so the text appears twice.
 
-```codelaw
+```snipe
 match:
   kind: string
   has: {kind: interpolation}

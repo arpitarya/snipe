@@ -14,7 +14,7 @@ A name or attribute is not compared with itself: `x == x`, `x is x`, `x < x`.
 
 **Why:** The result is fixed (or, for `x != x`, the hidden NaN test `math.isnan` says better).
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   any:

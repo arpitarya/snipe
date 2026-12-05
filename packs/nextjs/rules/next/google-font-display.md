@@ -13,7 +13,7 @@ A Google Fonts stylesheet link sets `display=swap` or `display=optional`.
 
 **Why:** Without it, text stays invisible while the font loads (or swaps late with `block`/`auto`), which hurts first paint.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

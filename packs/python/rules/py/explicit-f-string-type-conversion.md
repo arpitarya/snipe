@@ -13,7 +13,7 @@ Inside an f-string, `str(x)`, `repr(x)` and `ascii(x)` are written as the conver
 
 **Why:** The flag says the same thing without a call, and the f-string reads as one expression.
 
-```codelaw
+```snipe
 match:
   kind: interpolation
   not: {has: {any: [{kind: type_conversion}, {kind: format_specifier}]}}

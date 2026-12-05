@@ -12,7 +12,7 @@ Whether a string is a valid URL is tested with `URL.canParse(input)`, not by con
 
 **Why:** `URL.canParse` answers the question without building an object or throwing.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "try { new URL($$$A); return true; } catch { return false; }"

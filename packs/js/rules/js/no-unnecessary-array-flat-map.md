@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The identity callback adds nothing.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.flatMap(($X) => $X)"
 message: "Use `.flat()`"

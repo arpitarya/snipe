@@ -14,7 +14,7 @@ The format string of a logging call does not end with a `%` that starts no place
 
 **Why:** `logging` reports a formatting error instead of the message.
 
-```codelaw
+```snipe
 match:
   kind: string
   nthChild: 1

@@ -1,6 +1,6 @@
-# The codelaw engine: one Cargo workspace, one binary (SR-PACKAGES decision 1).
+# The snipe engine: one Cargo workspace, one binary (SR-PACKAGES decision 1).
 # Every crate carries this version (L6 decision 9); the layer order is checked
-# by crates/codelaw-cli/tests/layers.rs (SR-ARCHITECTURE decision 1).
+# by crates/snipe-cli/tests/layers.rs (SR-ARCHITECTURE decision 1).
 [workspace]
 resolver = "3"
 members = ["crates/*"]
@@ -12,26 +12,26 @@ rust-version = "1.97"
 publish = false
 
 [workspace.dependencies]
-codelaw-core = { path = "crates/codelaw-core" }
-codelaw-cache = { path = "crates/codelaw-cache" }
-codelaw-config = { path = "crates/codelaw-config" }
-codelaw-lang = { path = "crates/codelaw-lang" }
-codelaw-rules = { path = "crates/codelaw-rules" }
-codelaw-semantic = { path = "crates/codelaw-semantic" }
-codelaw-match = { path = "crates/codelaw-match" }
-codelaw-native = { path = "crates/codelaw-native" }
-codelaw-fix = { path = "crates/codelaw-fix" }
-codelaw-graph = { path = "crates/codelaw-graph" }
-codelaw-adapters = { path = "crates/codelaw-adapters" }
-codelaw-baseline = { path = "crates/codelaw-baseline" }
-codelaw-engine = { path = "crates/codelaw-engine" }
-codelaw-report = { path = "crates/codelaw-report" }
-codelaw-test = { path = "crates/codelaw-test" }
-codelaw-lsp = { path = "crates/codelaw-lsp" }
-codelaw-mcp = { path = "crates/codelaw-mcp" }
-codelaw-agents = { path = "crates/codelaw-agents" }
-codelaw-format = { path = "crates/codelaw-format" }
-codelaw-types = { path = "crates/codelaw-types" }
+snipe-core = { path = "crates/snipe-core" }
+snipe-cache = { path = "crates/snipe-cache" }
+snipe-config = { path = "crates/snipe-config" }
+snipe-lang = { path = "crates/snipe-lang" }
+snipe-rules = { path = "crates/snipe-rules" }
+snipe-semantic = { path = "crates/snipe-semantic" }
+snipe-match = { path = "crates/snipe-match" }
+snipe-native = { path = "crates/snipe-native" }
+snipe-fix = { path = "crates/snipe-fix" }
+snipe-graph = { path = "crates/snipe-graph" }
+snipe-adapters = { path = "crates/snipe-adapters" }
+snipe-baseline = { path = "crates/snipe-baseline" }
+snipe-engine = { path = "crates/snipe-engine" }
+snipe-report = { path = "crates/snipe-report" }
+snipe-test = { path = "crates/snipe-test" }
+snipe-lsp = { path = "crates/snipe-lsp" }
+snipe-mcp = { path = "crates/snipe-mcp" }
+snipe-agents = { path = "crates/snipe-agents" }
+snipe-format = { path = "crates/snipe-format" }
+snipe-types = { path = "crates/snipe-types" }
 
 # Grammars and matcher: pinned (SR-ARCHITECTURE decision 3). All MIT.
 ast-grep-core = { version = "=0.51.0", features = ["tree-sitter"] }
@@ -49,12 +49,12 @@ ast-grep-language = { version = "=0.51.0", default-features = false, features = 
 tree-sitter = "=0.27.0"
 tree-sitter-toml-ng = "=0.7.0"
 tree-sitter-md = "=0.5.3"
-# tree-sitter-scss: codelaw's in-tree copy of 1.0.0 (MIT); L11's list (records/0013_LAW-11-dependencies.md) D-33.
-tree-sitter-scss = { path = "crates/codelaw-lang/grammars/tree-sitter-scss" }
+# tree-sitter-scss: snipe's in-tree copy of 1.0.0 (MIT); L11's list (records/0013_LAW-11-dependencies.md) D-33.
+tree-sitter-scss = { path = "crates/snipe-lang/grammars/tree-sitter-scss" }
 
 bit-set = "0.11"
 blake3 = "1.8"
-# Tests only: validates codelaw.schema.json and SARIF output (SR-CONFIG decision 6,
+# Tests only: validates snipe.schema.json and SARIF output (SR-CONFIG decision 6,
 # SR-CLI-MCP decision 4). MIT OR Apache-2.0.
 boon = "=0.6.1"
 clap = { version = "4.6", features = ["derive"] }
@@ -76,12 +76,12 @@ toml = "1.1"
 
 # L2: Biome reaches the MPL-2.0 `option-ext` through `directories`; this MIT
 # stand-in replaces it (SR-FORMATTER decision 2).
-# tree-sitter-css: codelaw's in-tree fork of 0.25.0 (MIT), which reads range
+# tree-sitter-css: snipe's in-tree fork of 0.25.0 (MIT), which reads range
 # media features, `layer` in `@import` and fractional keyframe percentages;
 # dropped once upstream releases the same (SR-ARCHITECTURE decision 3).
 [patch.crates-io]
-option-ext = { path = "crates/codelaw-format/shims/option-ext" }
-tree-sitter-css = { path = "crates/codelaw-lang/grammars/tree-sitter-css" }
+option-ext = { path = "crates/snipe-format/shims/option-ext" }
+tree-sitter-css = { path = "crates/snipe-lang/grammars/tree-sitter-css" }
 # Oxc's parsers on crates.io name `oxc_allocator` from crates.io; this makes
 # them share the one Oxc's formatters use (SR-LAW-11 D-52, W-141).
 oxc_allocator = { git = "https://github.com/oxc-project/oxc", rev = "7b933d595bf18619a3ceac5d4bf32099d5e0c30b" }

@@ -16,7 +16,7 @@ A number's unit is a CSS unit: `px`, `rem`, `dvh` — not a typo. The `ignore` o
 
 **Why:** An unknown unit drops the declaration.
 
-```codelaw
+```snipe
 native: css/unit-no-unknown
 ```
 

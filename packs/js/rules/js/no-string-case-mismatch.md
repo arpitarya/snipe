@@ -14,7 +14,7 @@ The result of `toUpperCase()` is not compared with a string that holds lowercase
 
 **Why:** The comparison can never be true, so the branch it guards never runs.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $S.toUpperCase() === $L

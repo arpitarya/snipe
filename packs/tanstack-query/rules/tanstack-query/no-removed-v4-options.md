@@ -19,7 +19,7 @@ touched for Mutations"; "Removed `keepPreviousData` in favor of `placeholderData
 "The `isDataEqual` option has been removed"; "Removed custom `context` prop in favor of custom
 `queryClient` instance".*
 
-```codelaw
+```snipe
 native: tanstack-query/no-removed-v4-options
 ```
 

@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#airflow).
 
-- **Installed by `codelaw init` when:** never — installing the pack is the opt-in.
+- **Installed by `snipe init` when:** never — installing the pack is the opt-in.
 - **Rules:** 8 — 0 on, 0 on with `preview = true`, 1 off in an opt-in preset, 7 in no preset.
 
 ## Presets

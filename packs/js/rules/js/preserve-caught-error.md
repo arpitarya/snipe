@@ -14,7 +14,7 @@ error as `{ cause }`.
 
 **Why:** Without the cause, the original error and its stack are lost.
 
-```codelaw
+```snipe
 match:
   pattern: throw new $C($MSG);
   inside:

@@ -14,7 +14,7 @@ Each exception named in a `Raises` section of a docstring is one the function bo
 
 **Why:** An entry for an exception that is never raised misleads the caller into handling it.
 
-```codelaw
+```snipe
 native: py/docstring-extraneous-exception
 ```
 

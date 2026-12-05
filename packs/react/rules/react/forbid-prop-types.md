@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A vague prop type validates almost nothing; `arrayOf` and `shape` say what's expected.
 
-```codelaw
+```snipe
 match:
   kind: member_expression
   regex: '^PropTypes\.(any|array|object)$'

@@ -12,7 +12,7 @@ The lightness of `lab()`, `lch()`, `oklab()` and `oklch()` is written as a perce
 
 **Why:** The functions use different number scales for lightness (0–1 and 0–100); a percentage reads the same in all of them.
 
-```codelaw
+```snipe
 native: css/lightness-notation
 ```
 

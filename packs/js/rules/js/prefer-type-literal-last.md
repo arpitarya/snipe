@@ -12,7 +12,7 @@ In a two-member union, an inline object type comes after the named one: `Other |
 
 **Why:** A multi-line literal in front splits the short names around it; at the end it reads as the detail it is.
 
-```codelaw
+```snipe
 match:
   kind: union_type
   not: { inside: { kind: union_type } }

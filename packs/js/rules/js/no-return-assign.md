@@ -13,7 +13,7 @@ A `return` or an arrow's body is not an assignment, unless wrapped in parenthese
 
 **Why:** `return a = b` is usually a typo for `return a === b`.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: return_statement

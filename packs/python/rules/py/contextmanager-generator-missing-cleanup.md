@@ -14,7 +14,7 @@ A plain generator function (not itself decorated with `@contextmanager`) yields,
 
 **Why:** If the consumer stops before the generator ends, Python raises `GeneratorExit` at the `yield`, the context manager's code after its own `yield` never runs, and the resource stays acquired.
 
-```codelaw
+```snipe
 native: py/contextmanager-generator-missing-cleanup
 ```
 

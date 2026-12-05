@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `ByteString` never matched what its name says (`memoryview` was not one), and it is removed.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: attribute

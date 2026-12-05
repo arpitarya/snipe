@@ -11,7 +11,7 @@ TODO: one paragraph on what the rule requires.
 
 **Why:** TODO: the reason, in one or two sentences.
 
-```codelaw
+```snipe
 {{matcher}}message: "TODO: what is wrong"
 {{fix_line}}```
 

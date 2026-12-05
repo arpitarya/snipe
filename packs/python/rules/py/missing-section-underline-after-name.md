@@ -12,7 +12,7 @@ The line of dashes under a NumPy-style section name comes on the next line, not 
 
 **Why:** Parsers look for the underline on the line right under the name.
 
-```codelaw
+```snipe
 native: py/missing-section-underline-after-name
 ```
 

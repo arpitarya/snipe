@@ -16,7 +16,7 @@ An attribute's name matches `pattern` (lowercase letters, digits, `-` and `:` by
 
 **Why:** Consistent attribute names are easy to search for.
 
-```codelaw
+```snipe
 native: html/attr-pattern
 ```
 

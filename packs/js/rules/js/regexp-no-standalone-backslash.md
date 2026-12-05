@@ -12,7 +12,7 @@ A `\c` not followed by a letter is written `\\c`: without the `u` flag the backs
 
 **Why:** It reads as a broken control escape.
 
-```codelaw
+```snipe
 native: js/regexp-no-standalone-backslash
 ```
 

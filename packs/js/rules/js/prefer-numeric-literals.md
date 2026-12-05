@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** A literal (`0b1111`, `0o17`, `0xf`) is evaluated at parse time and reads as a number.
 
-```codelaw
+```snipe
 
 match:
   kind: call_expression

@@ -13,7 +13,7 @@ A form control doesn't have an `aria-label` equal to the text of its `<label for
 
 **Why:** The label already names the control; the copy drifts out of date when only the visible label is edited.
 
-```codelaw
+```snipe
 native: html/no-redundant-aria-label
 ```
 

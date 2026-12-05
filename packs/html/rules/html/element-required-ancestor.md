@@ -14,7 +14,7 @@ Elements that only work inside a given ancestor are there: `<area>` in a `<map>`
 
 **Why:** Outside it they have no meaning and are rendered as plain text, or not at all.
 
-```codelaw
+```snipe
 native: html/element-required-ancestor
 ```
 

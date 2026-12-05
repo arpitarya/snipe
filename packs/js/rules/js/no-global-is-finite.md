@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The global converts its argument first, so `isFinite('12')` is `true`; `Number.isFinite` checks the value as it is.
 
-```codelaw
+```snipe
 match:
   pattern: $F($$$ARGS)
 constraints:

@@ -13,7 +13,7 @@ With Vitest's `globals: true`, a test file does not import `describe`, `it`, `te
 
 **Why:** The import is dead weight under globals and makes files inconsistent with those that rely on them.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

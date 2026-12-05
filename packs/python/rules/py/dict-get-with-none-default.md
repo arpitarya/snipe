@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `None` is already the default.
 
-```codelaw
+```snipe
 match:
   pattern: $D.get($K, None)
 constraints:

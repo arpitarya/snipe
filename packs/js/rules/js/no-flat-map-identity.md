@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Mapping each item to itself and flattening is what `flat()` does, and says.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $XS.flatMap(($X) => $X)

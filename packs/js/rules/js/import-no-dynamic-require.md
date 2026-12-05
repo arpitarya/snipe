@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A computed path hides the dependency from bundlers and readers, and can load a file the author never meant.
 
-```codelaw
+```snipe
 match:
   pattern: "$R($P)"
 constraints:

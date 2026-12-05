@@ -14,7 +14,7 @@ A password is not hashed with `createHash`, `pbkdf2` is given at least 600 000 i
 
 **Why:** A fast hash lets an attacker who steals the table try billions of passwords a second; the work factor is what makes each guess cost something (CWE-916).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

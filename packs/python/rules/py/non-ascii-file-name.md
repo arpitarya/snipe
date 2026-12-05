@@ -14,7 +14,7 @@ A Python file whose module name — its file name without `.py`, or its folder's
 
 **Why:** An import of a non-ASCII module depends on the file system's Unicode normalisation, which differs between macOS, Windows and Linux.
 
-```codelaw
+```snipe
 native: py/non-ascii-file-name
 ```
 

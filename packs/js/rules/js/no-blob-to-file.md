@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The `File` copies nothing but adds an object and a name the call can take itself.
 
-```codelaw
+```snipe
 native: js/no-blob-to-file
 ```
 

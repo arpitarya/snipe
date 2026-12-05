@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#security-html).
 
-- **Installed by `codelaw init` when:** never — a security pack is chosen, not detected.
+- **Installed by `snipe init` when:** never — a security pack is chosen, not detected.
 - **Rules:** 19 — 0 on, 0 on with `preview = true`, 19 off in an opt-in preset, 0 in no preset.
 
 ## Presets

@@ -12,7 +12,7 @@ A value is not a bare `yes`, `no`, `on` or `off` (in any of their capitalisation
 
 **Why:** YAML 1.2 reads these words as strings, but YAML 1.1 loaders, still common (PyYAML, Ruby's Psych, many tools built on them), read them as booleans: `country: no` becomes `false`.
 
-```codelaw
+```snipe
 native: yaml/no-ambiguous-booleans
 ```
 

@@ -13,7 +13,7 @@ A `@Prop()` isn't marked `private` or `protected`.
 
 **Why:** A prop is set from outside the component; hiding it in TypeScript contradicts that.
 
-```codelaw
+```snipe
 native: stencil/props-must-be-public
 ```
 

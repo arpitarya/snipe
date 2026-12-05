@@ -18,7 +18,7 @@ Three shapes whose signature changed in Airflow 3.0 are reported:
 
 **Why:** Each of these runs on Airflow 2 and breaks, or is read differently, on 3.0.
 
-```codelaw
+```snipe
 native: airflow/airflow3-incompatible-function-signature
 ```
 

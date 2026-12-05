@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `.some()` stops at the first match and returns a boolean.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.filter($F).length > 0"
 message: "Use `.some()`"

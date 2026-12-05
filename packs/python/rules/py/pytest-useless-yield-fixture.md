@@ -12,7 +12,7 @@ A fixture whose last statement is `yield value`, with nothing after it, returns 
 
 **Why:** `yield` signals teardown code that is not there.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: yield, pattern: yield $V, not: {regex: '^yield\s+from'}}

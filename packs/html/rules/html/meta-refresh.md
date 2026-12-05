@@ -16,7 +16,7 @@ A `<meta http-equiv="refresh">` redirects immediately (`0;url=…`); it doesn't 
 
 **Why:** A timed refresh moves on before slower readers and screen-reader users have finished; a reload without a URL repeats forever.
 
-```codelaw
+```snipe
 native: html/meta-refresh
 ```
 

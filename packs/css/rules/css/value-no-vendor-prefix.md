@@ -16,7 +16,7 @@ Values a build tool prefixes, such as `-webkit-flex` or `-moz-calc()`, are writt
 
 **Why:** Prefixing is a build step; hand-written prefixes go stale and duplicate code.
 
-```codelaw
+```snipe
 native: css/value-no-vendor-prefix
 ```
 

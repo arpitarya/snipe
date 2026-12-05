@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The URL is resolved at run time, so a wrong path fails only when the code runs — and a case mismatch only on a case-sensitive file system.
 
-```codelaw
+```snipe
 native: js/no-missing-local-resource
 ```
 

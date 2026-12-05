@@ -15,7 +15,7 @@ A test callback does not `return` a value; an async test is `async` and `await`s
 
 **Why:** A returned promise is easy to lose in a refactor, and then the test passes before the assertion runs; `await` reads plainly.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

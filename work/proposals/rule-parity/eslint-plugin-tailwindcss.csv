@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 classnames-order,layout,,,,,,,auto,yes,,"class order and spacing: the formatter, W-145"
 enforces-canonical-classname,port,,tailwind,tailwind/enforces-canonical-classname,auto,P1,A,auto,yes,,
 enforces-negative-arbitrary-values,port,,tailwind,tailwind/enforces-negative-arbitrary-values,auto,P1,A,auto,yes,,

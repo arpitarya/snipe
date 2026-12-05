@@ -14,7 +14,7 @@ A name exported more than once from the same file — two declarations, a declar
 
 **Why:** A duplicate export is a syntax error in a real module loader, or silently picks one of the two.
 
-```codelaw
+```snipe
 native: js/import-export
 ```
 

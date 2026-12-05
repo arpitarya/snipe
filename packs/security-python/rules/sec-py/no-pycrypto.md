@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** `pycrypto` has had no release since 2013 and carries known flaws, including a weak random generator and a buffer overflow (CWE-1104).
 
-```codelaw
+```snipe
 match:
   any:
     - all: [{ kind: import_statement }, { has: { field: name, regex: '^Crypto(\..*)?$' } }]

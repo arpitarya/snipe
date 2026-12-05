@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The matcher prints the value on failure; the boolean form prints only `false`.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

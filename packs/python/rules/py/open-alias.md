@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** In Python 3 they are the same function.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   regex: '^io\.open$'

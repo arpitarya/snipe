@@ -12,7 +12,7 @@ A URL's text is read from `.href`, not by calling `.toString()` on it. Upstream 
 
 **Why:** `href` is the property `toString()` returns, and it can be assigned too.
 
-```codelaw
+```snipe
 match:
   pattern: "new URL($$$A).toString()"
 message: "Read `.href`"

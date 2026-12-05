@@ -17,7 +17,7 @@ default; the `prefixes` option changes the list).
 
 **Why:** Reserved prefixes may clash with Stencil's own elements.
 
-```codelaw
+```snipe
 native: stencil/ban-prefix
 ```
 

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Both values of `bool` are all of `bool`.
 
-```codelaw
+```snipe
 match:
   any: [{kind: subscript}, {kind: generic_type}]
   regex: '^(typing\.)?Literal\[\s*(True\s*,\s*False|False\s*,\s*True)\s*\]$'

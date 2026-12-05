@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `bool()` raises TypeError on anything else.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   has: {any: [{kind: integer}, {kind: float}, {kind: string}, {kind: none}, {kind: list}, {kind: tuple}, {kind: dictionary}]}

@@ -15,7 +15,7 @@ A `class` or a `def` with type parameters (`class Box[T]:`, `def first[T](items)
 
 **Why:** The file is a `SyntaxError` on the older versions the project says it supports.
 
-```codelaw
+```snipe
 match:
   any:
     - { kind: type_alias_statement }

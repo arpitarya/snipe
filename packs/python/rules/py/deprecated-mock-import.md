@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `mock` has been in the standard library since Python 3.3.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   regex: '^import\s+mock$'

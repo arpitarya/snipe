@@ -13,7 +13,7 @@ In the options of `useMutation`, `onMutate` is written before `onError` and `onS
 **Why:** TypeScript infers the context `onMutate` returns from the order the options are written: written
 after them, `onError` and `onSettled` get an `unknown` context.
 
-```codelaw
+```snipe
 native: tanstack-query/mutation-property-order
 ```
 

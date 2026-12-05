@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** It does nothing.
 
-```codelaw
+```snipe
 native: scss/function-unquote-no-unquoted-strings-inside
 ```
 

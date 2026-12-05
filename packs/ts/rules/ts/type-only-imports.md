@@ -14,7 +14,7 @@ An imported name that the file uses only in type positions is marked `type`.
 **Why:** Type-only imports are erased at compile time, which keeps runtime imports honest and helps
 bundlers drop unused modules.
 
-```codelaw
+```snipe
 native: ts/type-only-imports
 ```
 

@@ -12,7 +12,7 @@ An `and` expression that is an operand of `or` is parenthesized: `(a and b) or c
 
 **Why:** `and` binds tighter than `or`, which few readers remember; the parentheses say which grouping is meant without changing it.
 
-```codelaw
+```snipe
 match:
   kind: boolean_operator
   has: {field: operator, regex: '^and$'}

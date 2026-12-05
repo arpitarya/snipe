@@ -14,7 +14,7 @@ A function whose first parameter is `err` reads it (the upstream default pattern
 
 **Why:** A callback that never looks at `err` carries on with `undefined` results when the operation fails, and the failure is lost.
 
-```codelaw
+```snipe
 match:
   all:
     - any: [{kind: function_declaration}, {kind: function_expression}, {kind: arrow_function}]

@@ -15,7 +15,7 @@ A snapshot assertion in a `test.concurrent` (or `describe.concurrent`) test uses
 
 **Why:** Concurrent tests share the global `expect`, so snapshots can be written into the wrong test's file.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

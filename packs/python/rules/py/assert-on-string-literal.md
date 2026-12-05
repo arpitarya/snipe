@@ -14,7 +14,7 @@ An `assert` tests a condition, not a string literal.
 
 **Why:** A non-empty string is always true and an empty one always false; the assert decides nothing.
 
-```codelaw
+```snipe
 match:
   kind: assert_statement
   has: {kind: string, nthChild: 1}

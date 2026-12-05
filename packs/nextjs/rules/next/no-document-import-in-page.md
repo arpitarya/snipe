@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** Its components only work while the document renders; imported anywhere else they break the page.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   regex: 'from\s*["'']next/document["'']'

@@ -14,7 +14,7 @@ Statements are not labelled, and `break`/`continue` take no label.
 
 **Why:** Labels are rare enough that readers misread them, and they are mostly a `goto` in disguise.
 
-```codelaw
+```snipe
 match:
   kind: labeled_statement
 message: "Unexpected label; move the loop into a function and `return` instead"

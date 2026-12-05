@@ -12,7 +12,7 @@ A decimal integer literal of five or more digits groups them in threes with `_`.
 
 **Why:** Grouped digits can be read at a glance.
 
-```codelaw
+```snipe
 
 match:
   kind: number

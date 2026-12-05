@@ -13,7 +13,7 @@ The whole condition of an `if`, `while` or `do … while` is not a bitwise `&` o
 
 **Why:** In a condition `&` and `|` are almost always a typo for `&&` and `||`; they evaluate both sides and give a number.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   all:

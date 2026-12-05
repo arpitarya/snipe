@@ -13,7 +13,7 @@ In a page that uses AngularJS, `href="{{…}}"` and `src="{{…}}"` are written 
 
 **Why:** The browser requests the literal `{{…}}` before AngularJS fills it in, and an unvetted expression in a URL is an injection point; the `ng-` forms are set only after interpolation.
 
-```codelaw
+```snipe
 native: sec-html/angularjs-url-expression
 ```
 

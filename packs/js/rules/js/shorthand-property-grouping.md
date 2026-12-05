@@ -14,7 +14,7 @@ In an object literal, shorthand properties (`{ a }`) are all at the start or all
 
 **Why:** Grouped, a reader sees at once which values come from variables of the same name.
 
-```codelaw
+```snipe
 match:
   kind: shorthand_property_identifier
   inside: { kind: object }

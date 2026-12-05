@@ -14,7 +14,7 @@ A method overrides one from an ancestor in this file and differs in kind: a `pro
 
 **Why:** Callers written against the base `await` the result or read it without a call; the override breaks both.
 
-```codelaw
+```snipe
 native: py/invalid-overridden-method
 ```
 

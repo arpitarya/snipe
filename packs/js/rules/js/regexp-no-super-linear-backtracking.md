@@ -13,7 +13,7 @@ A repeated group can't match the same text in many ways: `(?:\w|\d)*` (alternati
 
 **Why:** A failing match on a long input can take exponential time — a denial of service.
 
-```codelaw
+```snipe
 native: js/regexp-no-super-linear-backtracking
 ```
 

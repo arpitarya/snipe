@@ -1,5 +1,5 @@
 description = "html/security and the high-confidence HTML security rules, at error"
-extends = ["codelaw:html/security"]
+extends = ["snipe:html/security"]
 
 [rules]
 "sec-html/angularjs-url-expression" = "error"

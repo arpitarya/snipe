@@ -1,4 +1,4 @@
-[mcp_servers.codelaw]
+[mcp_servers.snipe]
 command = "{{command}}"
 args = [{{args}}]
 

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** One `Literal` lists every value.
 
-```codelaw
+```snipe
 match:
   kind: union_type
   all:

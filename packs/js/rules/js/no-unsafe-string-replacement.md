@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Input containing `$&` is rare enough to pass every test and common enough to reach production.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, kind: member_expression, has: { field: property, regex: '^(replace|replaceAll)$' } }

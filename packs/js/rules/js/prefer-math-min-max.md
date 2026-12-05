@@ -13,7 +13,7 @@ A ternary that picks the smaller (or larger) of two values is written `Math.min`
 
 **Why:** The function names the choice.
 
-```codelaw
+```snipe
 match:
   pattern: "$A > $B ? $B : $A"
 message: "Use `Math.min()`"

@@ -16,7 +16,7 @@ a tag still needs one.
 
 **Why:** One prefix keeps a project's elements apart from other libraries'.
 
-```codelaw
+```snipe
 native: stencil/tag-prefix
 ```
 

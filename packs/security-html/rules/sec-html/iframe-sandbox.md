@@ -13,7 +13,7 @@ An `<iframe>` has a `sandbox` attribute, and one that allows scripts does not al
 
 **Why:** A framed page without `sandbox` runs with every power a top-level page has; `allow-scripts` with `allow-same-origin` lets it remove its own sandbox.
 
-```codelaw
+```snipe
 native: sec-html/iframe-sandbox
 ```
 

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Hooks run around every test of the block whatever their position, so one written after a test misleads the reader about what that test sees.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has:

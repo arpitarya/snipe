@@ -12,7 +12,7 @@ The header of a docstring section (`Args:`, `Returns`, `Parameters` …) is inde
 
 **Why:** A header pushed to the right of the docstring's text is read as part of the previous section's content.
 
-```codelaw
+```snipe
 native: py/overindented-section
 ```
 

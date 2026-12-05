@@ -13,7 +13,7 @@ An element with an explicit `role` written as a string uses only the role-specif
 
 **Why:** An attribute the role does not support is ignored, so the state it was meant to announce is never heard.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The call returns the string unchanged.
 
-```codelaw
+```snipe
 match: {pattern: $S.format()}
 constraints:
   S:

@@ -13,7 +13,7 @@ No element carries `autoFocus`.
 
 **Why:** Moving focus on load skips content for screen-reader users and scrolls the page from under everyone else.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^autoFocus\b'

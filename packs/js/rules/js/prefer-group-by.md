@@ -13,7 +13,7 @@ Grouping elements by a key is `Object.groupBy(items, (item) => key)`, not a `red
 
 **Why:** The built-in names the operation; the reduce makes the reader work it out.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$A.reduce(($ACC, $X) => { ($ACC[$K] ??= []).push($X); return $ACC; }, {})"

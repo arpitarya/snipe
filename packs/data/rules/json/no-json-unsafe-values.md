@@ -14,7 +14,7 @@ A number that is too large for a double (`1e999`, read as `Infinity`), too small
 
 **Why:** JSON is an interchange format: a value that one parser keeps and another rounds, replaces or rejects is a bug waiting for the second parser.
 
-```codelaw
+```snipe
 native: json/no-json-unsafe-values
 ```
 

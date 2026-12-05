@@ -14,7 +14,7 @@ An exported function declares its return type.
 
 **Why:** The exported signature is the module's contract; inferring it lets an internal change silently change the API.
 
-```codelaw
+```snipe
 match:
   kind: function_declaration
   inside: { kind: export_statement }

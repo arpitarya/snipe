@@ -14,7 +14,7 @@ A backreference doesn't refer to a group that is optional or in another alternat
 
 **Why:** It silently matches nothing.
 
-```codelaw
+```snipe
 native: js/regexp-no-potentially-useless-backreference
 ```
 

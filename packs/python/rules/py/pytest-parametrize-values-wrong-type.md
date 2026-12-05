@@ -12,7 +12,7 @@ The values of `@pytest.mark.parametrize` are a list, `[1, 2, 3]`, not a tuple. (
 
 **Why:** One spelling across a test suite.
 
-```codelaw
+```snipe
 match:
   kind: tuple
   pattern: $T

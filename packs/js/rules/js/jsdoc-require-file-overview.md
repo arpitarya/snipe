@@ -14,7 +14,7 @@ Every file has a top-level JSDoc block with `@file` (or its aliases `@fileovervi
 
 **Why:** A file overview tells a reader what the module is for before they read its code, and documentation tools group files by it.
 
-```codelaw
+```snipe
 match:
   kind: program
   has: {regex: '[\s\S]'}

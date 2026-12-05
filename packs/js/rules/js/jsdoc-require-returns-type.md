@@ -3,7 +3,7 @@ id: js/jsdoc-require-returns-type
 title: "@returns has a type"
 languages: [javascript, jsx]
 fix: manual
-fix_reason: "the type is the author's to name; codelaw cannot infer it"
+fix_reason: "the type is the author's to name; snipe cannot infer it"
 fix_exception: value
 stability: preview
 ported_from: [eslint-plugin-jsdoc/require-returns-type]
@@ -14,7 +14,7 @@ In JavaScript, a JSDoc `@returns` tag gives the `{type}` of the return value. Ty
 
 **Why:** In JavaScript the JSDoc type is the only declared return type; editors and `checkJs` read it.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

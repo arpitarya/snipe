@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** A second `<Head>` duplicates tags and Next.js warns at run time.
 
-```codelaw
+```snipe
 match:
   any: [{kind: jsx_opening_element}, {kind: jsx_self_closing_element}]
   has: { field: name, regex: '^Head$' }

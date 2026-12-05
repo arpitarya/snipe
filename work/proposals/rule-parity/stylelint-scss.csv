@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 scss/at-each-key-value-single-line,layout,,,,,,,none,,,the formatter owns it (SR-FORMATTER decision 3)
 scss/at-else-closing-brace-newline-after,layout,,,,,,,auto,,,the formatter owns it (SR-FORMATTER decision 3)
 scss/at-else-closing-brace-space-after,layout,,,,,,,auto,,,the formatter owns it (SR-FORMATTER decision 3)
@@ -50,7 +50,7 @@ scss/function-disallowed-list,port,,scss,scss/function-disallowed-list,manual,P2
 scss/function-no-unknown,covered,scss/function-no-unknown,,,,,,none,,,
 scss/function-quote-no-quoted-strings-inside,port,,scss,scss/function-quote-no-quoted-strings-inside,auto,P1,A,auto,yes,,
 scss/function-unquote-no-unquoted-strings-inside,port,,scss,scss/function-unquote-no-unquoted-strings-inside,auto,P1,A,auto,yes,,
-scss/load-no-partial-leading-underscore,port,,scss,scss/load-no-partial-leading-underscore-scss,manual,P1,A,none,yes,,codelaw already has scss/load-no-partial-leading-underscore: check it is not the same rule
+scss/load-no-partial-leading-underscore,port,,scss,scss/load-no-partial-leading-underscore-scss,manual,P1,A,none,yes,,snipe already has scss/load-no-partial-leading-underscore: check it is not the same rule
 scss/load-partial-extension,port,,scss,scss/load-partial-extension,auto,P1,A,auto,yes,,
 scss/map-keys-quotes,port,,scss,scss/map-keys-quotes,manual,P2,C,none,,,
 scss/media-feature-value-dollar-variable,port,,scss,scss/media-feature-value-dollar-variable,manual,P2,C,none,,,

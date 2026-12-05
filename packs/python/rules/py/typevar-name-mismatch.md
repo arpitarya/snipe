@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Type checkers require the name to match; a mismatch is reported and confuses readers.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

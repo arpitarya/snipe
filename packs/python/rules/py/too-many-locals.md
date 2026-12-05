@@ -16,7 +16,7 @@ A function that assigns more than `max` distinct local names (15 by default) is 
 
 **Why:** Each local is one more thing to keep in mind while reading; many of them mean the function does several things.
 
-```codelaw
+```snipe
 native: py/too-many-locals
 ```
 

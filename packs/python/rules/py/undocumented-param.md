@@ -14,7 +14,7 @@ When a docstring has an `Args` (Google) or `Parameters` (NumPy) section, it desc
 
 **Why:** A parameter list that leaves some out is read as the complete one.
 
-```codelaw
+```snipe
 native: py/undocumented-param
 ```
 

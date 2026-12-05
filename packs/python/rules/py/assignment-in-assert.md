@@ -13,7 +13,7 @@ An `assert` does not bind a name with `:=`.
 
 **Why:** Asserts are stripped under `python -O`, so the name would be unbound in optimised runs.
 
-```codelaw
+```snipe
 match:
   kind: named_expression
   inside: {kind: assert_statement, stopBy: end}

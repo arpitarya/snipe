@@ -13,7 +13,7 @@ Inside `@font-face`, `@counter-style`, `@property`, `@font-palette-values`, `@pa
 
 **Why:** An at-rule ignores descriptors it does not define, so a misplaced property silently does nothing.
 
-```codelaw
+```snipe
 native: css/at-rule-descriptor-no-unknown
 ```
 

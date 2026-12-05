@@ -13,7 +13,7 @@ A regular-expression literal has the `u` or `v` flag.
 
 **Why:** Without it, a character outside the Basic Multilingual Plane is two units, so `.` and classes split emoji and other symbols.
 
-```codelaw
+```snipe
 
 match:
   kind: regex

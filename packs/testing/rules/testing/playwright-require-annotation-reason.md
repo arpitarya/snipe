@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** An annotation without a reason is a skipped test nobody can judge; the description shows in the report.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

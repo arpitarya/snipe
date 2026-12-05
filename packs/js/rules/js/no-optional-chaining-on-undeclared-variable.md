@@ -14,7 +14,7 @@ Optional chaining is not applied to a name that is declared nowhere in the file 
 
 **Why:** `?.` guards against `null` and `undefined`, not against a missing variable, which throws a ReferenceError.
 
-```codelaw
+```snipe
 
 match:
   kind: member_expression

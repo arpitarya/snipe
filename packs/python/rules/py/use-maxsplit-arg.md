@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Splitting the whole string to read its first part wastes work.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   pattern: $S.split($P)[0]

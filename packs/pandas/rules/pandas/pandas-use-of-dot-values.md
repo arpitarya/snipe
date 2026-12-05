@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `.values` returns different types depending on the data (an array or an extension array); `.to_numpy()` always returns an array.
 
-```codelaw
+```snipe
 match:
   pattern: $O.values
   not: { inside: { kind: call, field: function } }

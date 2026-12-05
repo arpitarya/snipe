@@ -13,7 +13,7 @@ A `for` loop whose body is only `result.append(expr)`, or one `if` holding only 
 
 **Why:** The comprehension says what the loop builds, and runs faster.
 
-```codelaw
+```snipe
 utils:
   append:
     kind: block

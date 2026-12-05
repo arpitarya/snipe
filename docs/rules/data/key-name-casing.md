@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-data` (npm) · `codelaw-rules-data` (PyPI) |
+| **Pack** | `@snipe/rules-data` (npm) · `snipe-rules-data` (PyPI) |
 | **Languages** | JSON, YAML, TOML |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
 | **Options** | `case`, `ignore` |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (renaming a key changes what every reader of the file sees; the diff is deterministic, the reviewer decides) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (renaming a key changes what every reader of the file sees; the diff is deterministic, the reviewer decides) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.2 |
 | **Ported from** | `eslint-plugin-unicorn/key-name-casing` |
@@ -22,35 +22,35 @@ Every key of a JSON object, a YAML mapping or a TOML table is written in the sty
 
 With no `case` set the rule is silent: it reports nothing, not even that the option is missing, and the engine does not run it on a single node. A `case` that is not one of the five is reported once, on the first key. It is in no preset; a project switches it on under `[rules]`, usually in a `[scope.<name>]` for the files whose keys are its own, since a file that follows another tool's schema keeps that tool's casing (`package.json`'s `devDependencies`, a workflow's `runs-on`).
 
-In `codelaw.toml`, under `[rules]`: `"data/key-name-casing" = { severity = "warn", options = { case = "camelCase", ignore = ["/^[A-Z_]+$/"] } }`.
+In `snipe.toml`, under `[rules]`: `"data/key-name-casing" = { severity = "warn", options = { case = "camelCase", ignore = ["/^[A-Z_]+$/"] } }`.
 
 **Why:** A config file read by hand and by code is easier to read, and to search, when its keys follow one style.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-data
-pip install codelaw-rules-data
+npm install --save-dev @snipe/rules-data
+pip install snipe-rules-data
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:data/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:data/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:data/recommended"]
+extends = ["snipe:data/recommended"]
 
 [rules]
 "data/key-name-casing" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -115,7 +115,7 @@ ignore = ["max_retries", "/^X_/"]
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/data/rules/data/key-name-casing.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/data/rules/data/key-name-casing.cases.md`): the options, the input, and what snipe reports.
 
 #### a snake_case key in camelCase
 
@@ -279,7 +279,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -293,13 +293,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "data/key-name-casing" = { severity = "warn", options = { case = "camelCase" } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "data/key-name-casing": {"severity": "warn", "options": {"case": "camelCase"}}
     }
@@ -309,16 +309,16 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
 - **JSON** has no comments: switch the rule off for the file with a scope, or use the baseline.
-- **YAML:** `# codelaw-ignore data/key-name-casing: <reason>`
-- **Dated:** `# codelaw-ignore data/key-name-casing expires=2026-12-31 by=you@example.com: <reason>`
+- **YAML:** `# snipe-ignore data/key-name-casing: <reason>`
+- **Dated:** `# snipe-ignore data/key-name-casing expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule data/key-name-casing --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule data/key-name-casing --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -326,9 +326,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain data/key-name-casing       # what it wants, why, how to fix
-codelaw check --rule data/key-name-casing  # only this rule
-codelaw config --print --for <file>        # the resolved setting, and where it came from
+snipe explain data/key-name-casing       # what it wants, why, how to fix
+snipe check --rule data/key-name-casing  # only this rule
+snipe config --print --for <file>        # the resolved setting, and where it came from
 ```
 
 ## How to fix

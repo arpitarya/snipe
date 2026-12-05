@@ -17,7 +17,7 @@ same file that returns one — is not listed in the dependency array of `useEffe
 **Why:** The result object is new on every render, so a dependency on it makes the effect run, and the
 callback or memo change, on every render.
 
-```codelaw
+```snipe
 native: tanstack-query/no-unstable-deps
 ```
 

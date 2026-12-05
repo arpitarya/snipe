@@ -14,7 +14,7 @@ A key pair made with Node's `crypto.generateKeyPair` or `generateKeyPairSync` ha
 
 **Why:** Keys shorter than 2048 bits can be factored with resources that are within reach today.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has: { field: key, regex: '^["'']?modulusLength["'']?$' }

@@ -16,7 +16,7 @@ A media feature named in `list` uses only its listed units: `{ "min-width": ["em
 
 **Why:** Breakpoints in one unit compare easily.
 
-```codelaw
+```snipe
 native: css/media-feature-name-unit-allowed-list
 ```
 

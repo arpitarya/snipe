@@ -15,7 +15,7 @@ Code is not built from a string at run time: no `eval`, `new Function`, `Functio
 
 **Why:** Whatever reaches the string runs with the program's full privileges, so a single untrusted byte in it is remote code execution (CWE-94).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: eval($$$ARGS)

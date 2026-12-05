@@ -14,7 +14,7 @@ Elements don't have inline event handlers (`onclick`, `onload`, …) or `javascr
 
 **Why:** Inline script mixes behaviour into markup, can't be cached or tested, and is blocked by a strict Content Security Policy.
 
-```codelaw
+```snipe
 native: html/no-inline-script
 ```
 

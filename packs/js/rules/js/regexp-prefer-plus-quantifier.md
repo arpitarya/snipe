@@ -12,7 +12,7 @@ The quantifier `{1,}` is written `+`.
 
 **Why:** It is the usual form.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-plus-quantifier
 ```
 

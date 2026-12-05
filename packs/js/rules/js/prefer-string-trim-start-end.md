@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The `Start`/`End` names are the standard ones and match `padStart`/`padEnd`.
 
-```codelaw
+```snipe
 match:
   pattern: "$S.trimLeft()"
 message: "Use `.trimStart()`"

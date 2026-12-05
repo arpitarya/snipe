@@ -13,7 +13,7 @@ A class with PEP 695 type parameters (`class A[T]:`) does not also list `Generic
 
 **Why:** Mixing the two styles is a TypeError at class creation.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   regex: '^(typing\.)?Generic\['

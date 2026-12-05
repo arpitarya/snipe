@@ -14,7 +14,7 @@ A `switch` is not nested in another `switch`.
 
 **Why:** Nested `switch` statements are hard to read and their `break`s are easy to confuse.
 
-```codelaw
+```snipe
 
 match:
   kind: switch_statement

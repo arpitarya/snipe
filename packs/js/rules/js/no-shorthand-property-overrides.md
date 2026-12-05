@@ -14,7 +14,7 @@ In the `style={{…}}` prop of an intrinsic JSX element (`<div>`, not a componen
 
 **Why:** A shorthand resets every longhand it covers, so a longhand written before it never applies.
 
-```codelaw
+```snipe
 native: js/no-shorthand-property-overrides
 ```
 

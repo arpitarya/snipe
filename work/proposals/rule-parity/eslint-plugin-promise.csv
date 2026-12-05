@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 always-return,port,,js,js/promise-always-return,manual,P1,A,none,yes,,
 avoid-new,port,,js,js/promise-avoid-new,manual,P2,C,none,,,
 catch-or-return,port,,js,js/promise-catch-or-return,manual,P1,A,none,yes,,

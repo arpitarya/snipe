@@ -13,7 +13,7 @@ A variable made once by lodash's, lodash-es's or underscore's `clone()` (importe
 
 **Why:** The change reaches the original object too, which the clone was made to protect.
 
-```codelaw
+```snipe
 native: js/avoid-mutating-nested-properties-of-shallow-clones
 ```
 

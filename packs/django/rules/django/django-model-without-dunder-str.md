@@ -14,7 +14,7 @@ A concrete Django model defines `__str__`.
 
 **Why:** Without it the admin, the shell and error messages show `Book object (1)`.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   all:

@@ -13,7 +13,7 @@ An `async def` does not call `time.sleep`; it awaits `asyncio.sleep`.
 
 **Why:** `time.sleep` blocks the whole event loop.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: time.sleep($T)

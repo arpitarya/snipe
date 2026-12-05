@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** One lookup per key is done twice, and the loop hides that it uses the values.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `bit_count` counts set bits without building a string.
 
-```codelaw
+```snipe
 match:
   pattern: bin($X).count("1")
 constraints:

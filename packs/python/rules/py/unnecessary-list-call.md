@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The comprehension is already a list.
 
-```codelaw
+```snipe
 match:
   pattern: list($L)
 constraints:

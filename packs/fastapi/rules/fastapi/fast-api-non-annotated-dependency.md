@@ -13,7 +13,7 @@ A route parameter's `Depends`, `Query`, `Path`, `Body`, `Header`, `Cookie`, `For
 
 **Why:** FastAPI recommends `Annotated`: the parameter keeps a real default, the function stays callable outside FastAPI, and the dependency can be reused as a type.
 
-```codelaw
+```snipe
 match:
   kind: typed_default_parameter
   all:

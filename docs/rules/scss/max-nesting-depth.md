@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-scss` (npm) · `codelaw-rules-scss` (PyPI) |
+| **Pack** | `@snipe/rules-scss` (npm) · `snipe-rules-scss` (PyPI) |
 | **Languages** | SCSS |
-| **Turned on by** | `codelaw:scss/strict` at `error` |
+| **Turned on by** | `snipe:scss/strict` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | `max` |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (a too-deep rule whose parent holds nothing else is joined with it (`.d { .e {} }` becomes `.d .e {}`), compiling to the same CSS; the reviewer confirms the flatter source is wanted. Any other nesting is manual) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (a too-deep rule whose parent holds nothing else is joined with it (`.d { .e {} }` becomes `.d .e {}`), compiling to the same CSS; the reviewer confirms the flatter source is wanted. Any other nesting is manual) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Ported from** | `stylelint/max-nesting-depth` |
@@ -24,26 +24,26 @@ A style rule nests at most `max` levels inside other style rules (default 3): `.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-scss
-pip install codelaw-rules-scss
+npm install --save-dev @snipe/rules-scss
+pip install snipe-rules-scss
 ```
 
-**Then extend a preset that turns it on** — `codelaw:scss/strict` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:scss/strict` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:scss/strict"]
+extends = ["snipe:scss/strict"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -115,7 +115,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -129,13 +129,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "scss/max-nesting-depth" = { severity = "warn", options = { max = 6 } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "scss/max-nesting-depth": {"severity": "warn", "options": {"max": 6}}
     }
@@ -145,15 +145,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **SCSS:** `// codelaw-ignore scss/max-nesting-depth: <reason>`
-- **Dated:** `// codelaw-ignore scss/max-nesting-depth expires=2026-12-31 by=you@example.com: <reason>`
+- **SCSS:** `// snipe-ignore scss/max-nesting-depth: <reason>`
+- **Dated:** `// snipe-ignore scss/max-nesting-depth expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule scss/max-nesting-depth --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule scss/max-nesting-depth --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -161,9 +161,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain scss/max-nesting-depth       # what it wants, why, how to fix
-codelaw check --rule scss/max-nesting-depth  # only this rule
-codelaw config --print --for <file>          # the resolved setting, and where it came from
+snipe explain scss/max-nesting-depth       # what it wants, why, how to fix
+snipe check --rule scss/max-nesting-depth  # only this rule
+snipe config --print --for <file>          # the resolved setting, and where it came from
 ```
 
 ## How to fix

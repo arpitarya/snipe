@@ -12,7 +12,7 @@ A `.match()` used only as an `if` condition is written `regex.test(string)`.
 
 **Why:** `test` returns a boolean and builds no match array.
 
-```codelaw
+```snipe
 match:
   pattern: "$S.match($R)"
   inside:

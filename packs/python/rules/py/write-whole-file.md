@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One call opens, writes and closes the file, and says so.
 
-```codelaw
+```snipe
 match:
   kind: with_statement
   all:

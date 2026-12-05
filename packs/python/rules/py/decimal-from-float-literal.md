@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A float literal is converted through binary floating point first, so `Decimal(0.1)` is not one tenth.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

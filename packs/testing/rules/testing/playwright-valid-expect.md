@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `expect(x)` with no matcher, `expect(x).toBe` without the call, or an unawaited `.resolves` all pass without checking anything.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

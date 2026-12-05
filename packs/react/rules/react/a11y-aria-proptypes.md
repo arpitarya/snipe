@@ -13,7 +13,7 @@ An `aria-*` attribute written as a string holds a value its type allows: `true`/
 
 **Why:** An invalid value is ignored, or read as the default, by assistive technology.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   any:

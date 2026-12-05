@@ -13,7 +13,7 @@ Inside a generator, `raise StopIteration` is written `return` (and `raise StopIt
 
 **Why:** Since Python 3.7 a `StopIteration` raised in a generator becomes a `RuntimeError` (PEP 479).
 
-```codelaw
+```snipe
 match:
   kind: raise_statement
   any:

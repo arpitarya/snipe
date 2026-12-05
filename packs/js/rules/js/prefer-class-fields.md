@@ -12,7 +12,7 @@ When the first statement of a class's constructor is `this.name = <literal>` (a 
 
 **Why:** A field declaration shows the object's shape and default at a glance, without reading the constructor.
 
-```codelaw
+```snipe
 native: js/prefer-class-fields
 ```
 

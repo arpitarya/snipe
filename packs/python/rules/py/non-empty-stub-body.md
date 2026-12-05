@@ -13,7 +13,7 @@ A stub function's body is only `...`.
 
 **Why:** A stub declares a signature; a body is never run and only misleads.
 
-```codelaw
+```snipe
 match:
   kind: block
   all:

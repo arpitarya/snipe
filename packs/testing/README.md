@@ -1,18 +1,18 @@
-# @codelaw/rules-testing
+# @snipe/rules-testing
 
-codelaw's rules for test code — Jest, Vitest, Testing Library and Playwright —
-one of codelaw's first-party rule packs
+snipe's rules for test code — Jest, Vitest, Testing Library and Playwright —
+one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@codelaw/rules-testing`: these are Node test frameworks. Its rules use the
+`@snipe/rules-testing`: these are Node test frameworks. Its rules use the
 namespace `testing`.
 
 ```toml
-# codelaw.toml — switch on the presets for the frameworks the project uses
-extends = ["codelaw:js/recommended", "codelaw:testing/vitest", "codelaw:testing/testing-library"]
+# snipe.toml — switch on the presets for the frameworks the project uses
+extends = ["snipe:js/recommended", "snipe:testing/vitest", "snipe:testing/testing-library"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` adds the pack, and the preset for each framework, when
+`snipe init` adds the pack, and the preset for each framework, when
 `package.json` depends on `jest`, `vitest`, any `@testing-library/*` or
 `@playwright/test`.
 
@@ -31,7 +31,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 

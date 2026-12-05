@@ -14,7 +14,7 @@ Elements are not added to the front of an array with `unshift`.
 
 **Why:** Adding to the front shifts every element, so it is O(n), and the order logic is easy to get backwards.
 
-```codelaw
+```snipe
 
 match:
   pattern: $A.unshift($$$X)

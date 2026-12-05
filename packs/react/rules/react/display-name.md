@@ -14,7 +14,7 @@ A component wrapped in `memo` or `forwardRef` is a named function, so it has a d
 **Why:** An anonymous component shows up as `Anonymous` in React DevTools and in error messages,
 which makes both harder to read.
 
-```codelaw
+```snipe
 match:
   all:
     - any:

@@ -13,7 +13,7 @@ A mocked value is typed with `vi.mocked(fn)`, not asserted with `fn as Mock`, `M
 
 **Why:** `vi.mocked` keeps the function's own parameter and return types; an `as` assertion throws them away.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

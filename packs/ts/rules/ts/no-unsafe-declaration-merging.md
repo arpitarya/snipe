@@ -15,7 +15,7 @@ An interface doesn't share its name with a class in the same scope.
 **Why:** The merged interface adds members to the class's type that the class never initialises, and
 the compiler can't tell.
 
-```codelaw
+```snipe
 native: ts/no-unsafe-declaration-merging
 ```
 

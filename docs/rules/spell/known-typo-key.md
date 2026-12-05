@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-spell` (npm) · `codelaw-rules-spell` (PyPI) |
+| **Pack** | `@snipe/rules-spell` (npm) · `snipe-rules-spell` (PyPI) |
 | **Languages** | JSON, YAML, TOML, CSS, SCSS, HTML |
-| **Turned on by** | `codelaw:spell/recommended` at `warn` · `codelaw:spell/strict` at `warn` |
+| **Turned on by** | `snipe:spell/recommended` at `warn` · `snipe:spell/strict` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (restructure: the readers of a key are code that names it, often built from parts or in another repo, which no graph resolves; the rename spans every reader and, for a published key, a release that accepts both (W-162)) |
@@ -23,26 +23,26 @@ A name other files read holds a word on the pack's list of known typos: a JSON, 
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-spell
-pip install codelaw-rules-spell
+npm install --save-dev @snipe/rules-spell
+pip install snipe-rules-spell
 ```
 
-**Then extend a preset that turns it on** — `codelaw:spell/recommended` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:spell/recommended` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:spell/recommended"]
+extends = ["snipe:spell/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -68,7 +68,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -82,13 +82,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "spell/known-typo-key" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "spell/known-typo-key": {"severity": "warn"}
     }
@@ -98,19 +98,19 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
 - **JSON** has no comments: switch the rule off for the file with a scope, or use the baseline.
-- **YAML:** `# codelaw-ignore spell/known-typo-key: <reason>`
-- **CSS:** `/* codelaw-ignore spell/known-typo-key: <reason> */`
-- **SCSS:** `// codelaw-ignore spell/known-typo-key: <reason>`
-- **HTML:** `<!-- codelaw-ignore spell/known-typo-key: <reason> -->`
-- **Dated:** `# codelaw-ignore spell/known-typo-key expires=2026-12-31 by=you@example.com: <reason>`
+- **YAML:** `# snipe-ignore spell/known-typo-key: <reason>`
+- **CSS:** `/* snipe-ignore spell/known-typo-key: <reason> */`
+- **SCSS:** `// snipe-ignore spell/known-typo-key: <reason>`
+- **HTML:** `<!-- snipe-ignore spell/known-typo-key: <reason> -->`
+- **Dated:** `# snipe-ignore spell/known-typo-key expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule spell/known-typo-key --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule spell/known-typo-key --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -118,16 +118,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain spell/known-typo-key       # what it wants, why, how to fix
-codelaw check --rule spell/known-typo-key  # only this rule
-codelaw config --print --for <file>        # the resolved setting, and where it came from
+snipe explain spell/known-typo-key       # what it wants, why, how to fix
+snipe check --rule spell/known-typo-key  # only this rule
+snipe config --print --for <file>        # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
 1. Find every reader of the name: search the project for it (`git grep -n recieve_all`), including code that builds it from parts.
 2. Rename it here and in every reader in one change; for a key or class published to other projects, accept both names for a release before removing the old one.
-3. For a name that is right as it stands (a field another system defines), excuse the line: `# codelaw-ignore spell/known-typo-key: <reason>`.
+3. For a name that is right as it stands (a field another system defines), excuse the line: `# snipe-ignore spell/known-typo-key: <reason>`.
 
 ## Examples
 

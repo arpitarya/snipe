@@ -15,7 +15,7 @@ A class at module level whose name does not start with `_` has a docstring.
 
 **Why:** A docstring is what `help()`, editors and generated documentation show; a public name without one makes its reader guess.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   not: {has: {field: body, has: {nthChild: 1, kind: expression_statement, has: {nthChild: 1, any: [{kind: string}, {kind: concatenated_string}]}}}}

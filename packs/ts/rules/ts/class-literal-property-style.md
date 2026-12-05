@@ -13,7 +13,7 @@ A getter whose whole body returns a literal (`get kind() { return "user"; }`) is
 
 **Why:** A getter that always returns the same literal is a constant; a `readonly` field says so in one line and keeps the literal type.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   regex: '^get\s'

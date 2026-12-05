@@ -14,7 +14,7 @@ An assignment's value is not a one-item tuple made by a trailing comma, `x = 1,`
 
 **Why:** The comma is easy to miss; `x` is a tuple where the reader expects a number.
 
-```codelaw
+```snipe
 match:
   kind: expression_list
   not: {has: {nthChild: 2}}

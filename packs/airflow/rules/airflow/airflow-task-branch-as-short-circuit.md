@@ -14,7 +14,7 @@ A `@task.branch` function, or the callable of a `BranchPythonOperator`, that has
 
 **Why:** A branch decides *which* downstream tasks run; a function that either continues or stops everything downstream is a short-circuit, and the short-circuit form returns the condition itself, which is simpler and what the Airflow UI labels it as.
 
-```codelaw
+```snipe
 native: airflow/airflow-task-branch-as-short-circuit
 ```
 

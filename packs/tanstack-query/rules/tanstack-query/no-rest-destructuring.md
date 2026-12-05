@@ -16,7 +16,7 @@ rest-destructured (`const { data, ...rest } = useQuery(…)`) or spread (`{ ...q
 **Why:** A query result tracks which fields are read and re-renders only when one of them changes. A rest
 element or a spread reads every field, so the component re-renders on every change to the query.
 
-```codelaw
+```snipe
 native: tanstack-query/no-rest-destructuring
 ```
 
@@ -126,4 +126,4 @@ function useTodos() {
 ## Differences from the source
 
 Only direct calls of the hooks, imported from a `@tanstack/*-query` package, are followed. Upstream
-also finds a query result by its type when typed linting is on; codelaw has no type checker.
+also finds a query result by its type when typed linting is on; snipe has no type checker.

@@ -15,7 +15,7 @@ A test body calls `expect` (or `expect.soft`, `expect.poll`), Vitest's `expectTy
 
 **Why:** A test with no assertion passes as long as nothing throws, so it reads as coverage and checks nothing.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

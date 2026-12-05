@@ -14,7 +14,7 @@ A method in a class takes `self` and never uses it, nested functions and compreh
 
 **Why:** A method that does not depend on the instance hides that it is a plain function, and invites calls on objects it does not need.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

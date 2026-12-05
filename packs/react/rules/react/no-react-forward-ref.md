@@ -14,7 +14,7 @@ since: 0.5.1
 
 **Why:** `forwardRef` is deprecated in React 19; a plain function component with a `ref` prop does the same job and shows up in the props type.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, pattern: $FN }

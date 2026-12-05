@@ -14,7 +14,7 @@ A `for` loop's variable is not reassigned inside the loop body.
 
 **Why:** The next iteration overwrites it anyway, and readers lose track of which value it holds.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has: {field: left, kind: identifier, pattern: $X}

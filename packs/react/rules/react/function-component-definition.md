@@ -14,7 +14,7 @@ A named component is written as a function declaration (`function Card() {…}`)
 
 **Why:** One shape for components; a declaration is hoisted and shows its name in stack traces without inference.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   all:

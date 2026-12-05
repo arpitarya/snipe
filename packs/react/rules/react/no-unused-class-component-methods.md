@@ -13,7 +13,7 @@ A method of a class component that is not a lifecycle method is used somewhere i
 
 **Why:** An unused method is dead code that still has to be read and maintained.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   not: { regex: '^(static|get|set|async\s+get)\s' }

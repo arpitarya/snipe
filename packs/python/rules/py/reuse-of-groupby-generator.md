@@ -13,7 +13,7 @@ The group iterator from `itertools.groupby()` is consumed once inside its loop.
 
 **Why:** Each group is a one-shot iterator; a second pass, or a pass inside a nested loop, sees nothing.
 
-```codelaw
+```snipe
 native: py/reuse-of-groupby-generator
 ```
 

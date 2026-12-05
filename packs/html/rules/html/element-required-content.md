@@ -14,7 +14,7 @@ Elements that need a particular child have it: `<html>` has `<head>` and `<body>
 
 **Why:** A page without a `<title>` has no name in tabs, bookmarks and screen readers; a `<details>` without `<summary>` gets a generic label.
 
-```codelaw
+```snipe
 native: html/element-required-content
 ```
 

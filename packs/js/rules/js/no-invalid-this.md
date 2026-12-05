@@ -14,7 +14,7 @@ In strict code (modules, and `.cjs` files with `"use strict"`), `this` outside a
 
 **Why:** Reading a property of `undefined` throws at run time.
 
-```codelaw
+```snipe
 native: js/no-invalid-this
 ```
 

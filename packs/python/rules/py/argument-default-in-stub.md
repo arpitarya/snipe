@@ -13,7 +13,7 @@ A default value in a stub is a literal, a name or `...`: a call, a lambda, a com
 
 **Why:** A stub only declares that a default exists; computed defaults are noise a type checker cannot use.
 
-```codelaw
+```snipe
 match:
   any:
     - {kind: call}

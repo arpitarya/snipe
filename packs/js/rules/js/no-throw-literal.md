@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A thrown literal has no stack trace, and `catch` code expecting `err.message` breaks.
 
-```codelaw
+```snipe
 match:
   kind: throw_statement
   any:

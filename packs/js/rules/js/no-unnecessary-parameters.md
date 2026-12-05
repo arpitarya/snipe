@@ -14,7 +14,7 @@ A parameter that receives the same value, or always its default, at every known 
 
 **Why:** A parameter that never varies is a constant in disguise: it makes every caller repeat it and every reader wonder what else it could be.
 
-```codelaw
+```snipe
 native: js/no-unnecessary-parameters
 ```
 

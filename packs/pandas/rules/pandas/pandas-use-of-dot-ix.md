@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `.ix` guessed between labels and positions and was removed in pandas 1.0.
 
-```codelaw
+```snipe
 match:
   pattern: $O.ix
   inside: { kind: module, stopBy: end, has: { any: [{kind: import_statement}, {kind: import_from_statement}], regex: '^(import|from)\s+pandas\b' } }

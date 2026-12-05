@@ -15,7 +15,7 @@ A stub writes annotations, not `# type:` comments (a `# type: ignore` is not rep
 
 **Why:** Stubs are read by tools that support annotations; type comments are the Python 2 form.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '^#\s*type:'

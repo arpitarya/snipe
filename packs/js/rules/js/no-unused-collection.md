@@ -14,7 +14,7 @@ A local array, `Map`, `Set`, `WeakMap` or `WeakSet` whose every use is a stateme
 
 **Why:** Work spent filling a collection nobody reads is wasted, and often a sign that the read was forgotten.
 
-```codelaw
+```snipe
 native: js/no-unused-collection
 ```
 

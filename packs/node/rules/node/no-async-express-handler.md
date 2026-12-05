@@ -14,7 +14,7 @@ An Express route or middleware (`app.get`, `router.post`, `app.use`, ...) is not
 
 **Why:** Express 4 ignores the promise a handler returns: a rejection is never passed to the error middleware, and the request hangs or the process logs an unhandled rejection.
 
-```codelaw
+```snipe
 match:
   any: [{kind: arrow_function}, {kind: function_expression}]
   regex: ^async\b

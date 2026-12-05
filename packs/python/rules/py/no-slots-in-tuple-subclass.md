@@ -13,7 +13,7 @@ A class whose only base is `tuple` (or `tuple[...]`) defines `__slots__`.
 
 **Why:** Without it every instance carries a `__dict__`.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   has: {field: superclasses, regex: '^\(\s*(typing\.)?(tuple|Tuple)(\[.*\])?\s*\)$'}

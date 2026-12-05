@@ -13,7 +13,7 @@ Two `if` statements in a row, where the second starts on the line the first ends
 
 **Why:** It reads like `else if`, but both conditions are tested and both branches can run.
 
-```codelaw
+```snipe
 native: js/no-same-line-conditional
 ```
 

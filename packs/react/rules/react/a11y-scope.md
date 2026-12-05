@@ -13,7 +13,7 @@ The `scope` attribute is used only on `<th>`.
 
 **Why:** Elsewhere it is invalid and ignored; on a `<td>` it suggests a header that screen readers will not find.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^scope\b'

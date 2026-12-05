@@ -13,7 +13,7 @@ A `for` loop whose condition tests `i < n` counts up, and one that tests `i > n`
 
 **Why:** A counter that moves the wrong way never meets its end condition, so the loop never ends.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   any:

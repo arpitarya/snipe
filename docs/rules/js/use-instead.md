@@ -6,19 +6,19 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
-| **Turned on by** | `codelaw:js/recommended` at `warn` |
+| **Turned on by** | `snipe:js/recommended` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | `replacements` |
-| **Fix** | `auto` — `codelaw fix` applies it; it never changes what the code does |
+| **Fix** | `auto` — `snipe fix` applies it; it never changes what the code does |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Ported from** | `eslint/no-restricted-imports`, `eslint/no-restricted-globals`, `eslint/no-restricted-properties` |
 
 ## What it checks
 
-A project names the function it wants called instead of another, once, and codelaw holds the code to it. The rule is inert until `replacements` is set. A key is a dotted path, matched on a call's callee or a member read, exactly or as a prefix at a `.` boundary (`process.env` matches `process.env.API_URL`), and only where its first name is a global or an import, never a local that shadows it. A file that matches the entry's `allow_in` is exempt.
+A project names the function it wants called instead of another, once, and snipe holds the code to it. The rule is inert until `replacements` is set. A key is a dotted path, matched on a call's callee or a member read, exactly or as a prefix at a `.` boundary (`process.env` matches `process.env.API_URL`), and only where its first name is a global or an import, never a local that shadows it. A file that matches the entry's `allow_in` is exempt.
 
 ```toml
 [rules."js/use-instead".options.replacements]
@@ -33,26 +33,26 @@ A project names the function it wants called instead of another, once, and codel
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**Then extend a preset that turns it on** — `codelaw:js/recommended` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:js/recommended` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/recommended"]
+extends = ["snipe:js/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -68,7 +68,7 @@ extends = ["codelaw:js/recommended"]
 
 | Option | Type | Default | What it does |
 |---|---|---|---|
-| `replacements` | `object` | `{}` | a dotted path to { use, from, drop_in?, allow_in? }: `use` is the function or variable to call instead, `from` the module it comes from, `drop_in` lets `codelaw fix` swap it in and add the import, `allow_in` lists globs of files exempt (the wrapper itself) |
+| `replacements` | `object` | `{}` | a dotted path to { use, from, drop_in?, allow_in? }: `use` is the function or variable to call instead, `from` the module it comes from, `drop_in` lets `snipe fix` swap it in and add the import, `allow_in` lists globs of files exempt (the wrapper itself) |
 
 **Every option at its default** — a starting point to copy:
 
@@ -95,7 +95,7 @@ replacements = {}
 
 *object* · default `{}`
 
-a dotted path to { use, from, drop_in?, allow_in? }: `use` is the function or variable to call instead, `from` the module it comes from, `drop_in` lets `codelaw fix` swap it in and add the import, `allow_in` lists globs of files exempt (the wrapper itself)
+a dotted path to { use, from, drop_in?, allow_in? }: `use` is the function or variable to call instead, `from` the module it comes from, `drop_in` lets `snipe fix` swap it in and add the import, `allow_in` lists globs of files exempt (the wrapper itself)
 
 ```toml
 [rules."js/use-instead".options]
@@ -104,7 +104,7 @@ replacements = { fetch = { use = "apiFetch", from = "@acme/http", drop_in = true
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/js/rules/js/use-instead.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/js/rules/js/use-instead.cases.md`): the options, the input, and what snipe reports.
 
 #### a call is reported
 
@@ -216,7 +216,7 @@ fetch("/a");
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -234,7 +234,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -248,13 +248,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/use-instead" = { severity = "warn", options = { replacements = { fetch = { use = "apiFetch", from = "@acme/http", drop_in = true, allow_in = ["src/lib/http.js"] }, "process.env" = { use = "env", from = "@acme/env" } } } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/use-instead": {"severity": "warn", "options": {"replacements": {"fetch": {"use": "apiFetch", "from": "@acme/http", "drop_in": true, "allow_in": ["src/lib/http.js"]}, "process.env": {"use": "env", "from": "@acme/env"}}}}
     }
@@ -264,15 +264,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/use-instead: <reason>`
-- **Dated:** `// codelaw-ignore js/use-instead expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/use-instead: <reason>`
+- **Dated:** `// snipe-ignore js/use-instead expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/use-instead --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/use-instead --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -280,14 +280,14 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/use-instead       # what it wants, why, how to fix
-codelaw check --rule js/use-instead  # only this rule
-codelaw config --print --for <file>  # the resolved setting, and where it came from
+snipe explain js/use-instead       # what it wants, why, how to fix
+snipe check --rule js/use-instead  # only this rule
+snipe config --print --for <file>  # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. With `drop_in = true`, run `codelaw fix`: the path becomes `use` and the import is added when the file lacks it.
+1. With `drop_in = true`, run `snipe fix`: the path becomes `use` and the import is added when the file lacks it.
 2. Without `drop_in`, change the call by hand: the replacement takes other arguments or returns another shape.
 3. In the wrapper's own file, add the file to `allow_in` rather than the call to the baseline.
 

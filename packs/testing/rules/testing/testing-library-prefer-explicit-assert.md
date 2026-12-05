@@ -14,7 +14,7 @@ A `getBy…` query used only to check that an element exists is wrapped in an as
 
 **Why:** A bare query asserts by throwing, which reads as setup; an `expect` says that the presence is what is tested.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -12,7 +12,7 @@ An array of given elements is written `[a, b]`, not `new Array(a, b)` or `Array(
 
 **Why:** The constructor means two different things depending on how many arguments it gets; the literal means one.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "new $C()"

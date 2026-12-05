@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** A mutation changes data; a public one lets anyone who finds the route change it (CWE-862).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: $C.mutation($F)

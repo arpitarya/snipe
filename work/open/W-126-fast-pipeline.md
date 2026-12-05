@@ -18,7 +18,7 @@ ball: arpit
 |---|---|---|---|
 | 1 | Cut `ci.yml`'s critical path: Windows-ARM64 build and smoke, `package`'s Fux step, `test` | a source-change CI run near 5 min (11 min today) | 🟡 built: Fux job, smoke; build and `test` left (below) |
 | 2 | Take `corpus` off the critical path: one job per pack (matrix), reusing the release binary the build jobs made | a pack-change run near 5 min (16 min today) | ✅ built, not yet measured |
-| 3 | Cut `publish.yml`: verify attestations, trust and uploads in parallel, keeping npm's order (binaries → packs → `codelaw` last) | a release in ~3 min (9 min today) | ✅ built; the next release measures it |
+| 3 | Cut `publish.yml`: verify attestations, trust and uploads in parallel, keeping npm's order (binaries → packs → `snipe` last) | a release in ~3 min (9 min today) | ✅ built; the next release measures it |
 | 4 | Measure again on three runs of each kind; record the times beside L8's (context, not budgets) | proof, not hope | 🔄 cached 2 of 3 (4m25, 4m11 ✅); Rust/pack change 1 of 3 (10m33 — `perf` the tail, 4m12 without it); release 1 of 3 (3m50) |
 | 5 | Ruled 2026-10-30 (below): `perf` split across parallel jobs, and nothing waits on its verdict | a Rust/pack-change run near the other jobs' ~4 min | ✅ ruled |
 | 6 | Agent: `perf` as a matrix, one job per L8 operation (or a few groups), each on the release binary `build linux-x64-gnu` made (not its own `cargo build --release`, 3m09); the run's verdict, `publish.yml`'s gate and branch protection do not wait on it | `perf` off the critical path | ✅ built 11-05; **first run 11-08: `perf` finished 3m27 after the last build leg, 2m44 for its slowest group** (§Measured, 2026-11-08) |
@@ -36,7 +36,7 @@ ball: arpit
 |---|---|---|---|
 | `ci` 40821231098 (`6553a6d`) | builds cached (no Rust change) | **5m44s** | build win32-arm64 1m18 → `package` 1m22 → smoke win32-arm64 **2m52** |
 | `ci` 40817352840 (`390c44b`) | Rust changed | **11m13s** | build win32-arm64 **6m28** → `package` 1m16 → smoke win32-arm64 3m09; `corpus` 11m09 beside it |
-| `ci` 40756572636 (`457764c`, v0.3.0) | packs changed | **16m21s** | `corpus` **14m52** (`codelaw test packs/<pack> --corpus` 641 s + `cargo build --release` 190 s) |
+| `ci` 40756572636 (`457764c`, v0.3.0) | packs changed | **16m21s** | `corpus` **14m52** (`snipe test packs/<pack> --corpus` 641 s + `cargo build --release` 190 s) |
 | `publish` 40759085164 (v0.3.0) | release | **8m59s** | gate **3m27** (attestation check 188 s) → trust 1m17 (60 s) → npm **3m39** (uploads 177 s, one by one) → vscode (waits on npm) |
 
 Recent cached runs on `main` take 4m51–6m30. Other long steps: `test` 2m49–3m46 (`cargo test --workspace` 135–188 s); smoke win32-x64 2m05–2m24 and darwin-x64 up to 2m40 (installing from npm and PyPI, one after the other); `package`'s Fux index packages 37–45 s; checkout on win32-arm64 23–36 s.
@@ -86,7 +86,7 @@ Left: one more cached run; three clean Rust-change and pack-change runs once W-1
 
 | run | kind | wall | critical path | notes |
 |---|---|---|---|---|
-| `ci` 41005346138 (`7604e4a6`) | Rust + packs changed (builds cached) | **10m33** | `perf` **10m29**: `cargo build --release` 3m09 + `codelaw bench` 6m53 | every other job done at **4m12** (smoke win32-arm64 last, 04:57:22); `corpus` all 16 done 3m17 after the start |
+| `ci` 41005346138 (`7604e4a6`) | Rust + packs changed (builds cached) | **10m33** | `perf` **10m29**: `cargo build --release` 3m09 + `snipe bench` 6m53 | every other job done at **4m12** (smoke win32-arm64 last, 04:57:22); `corpus` all 16 done 3m17 after the start |
 | `ci` 41006814384 (`7fafb2f4`) | `ci.yml` + scripts changed (builds cached; `perf` runs on a `ci.yml` change) | **11m29** | `perf` 11m08 | the rest done by 05:20:41 UTC with smoke win32-x64 |
 | `ci` 41007205048 (`c4d519c7`, 0.4.1) | version bump: every crate rebuilt | **18m44** | **queued 7m26** (05:13:19 → 05:20:45, behind 41006814384), then build darwin-x64 6m25 → `package` → smoke win32-x64 (05:31:37); `perf` 11m18 last (05:32:03) | the pipeline's own work 11m18 |
 
@@ -97,12 +97,12 @@ Left: one more cached run; three clean Rust-change and pack-change runs once W-1
 ## Built, 2026-11-05 — `perf` as a matrix (step 6, Claude Code)
 
 - **`perf-plan`** (no `needs`): the W-24 skip, then the groups, listed once in it — `cold` (`check_cold_10k`, `peak_memory_10k`), `warm` (`startup`, `check_warm_10k`, `format_warm_10k`, `lsp_after_edit`, `mcp_rules_for_path`, `check_warm_10k_no_daemon`), `hooks` (`fix_one_file`, `fix_one_file_cold`, `hook_pre`, `watch_*`), `types-cold`, `types-warm`, `spell`, `repos` (`check_*_repo`). Every operation in `perf/budgets.toml` must be in exactly one group, or the job fails. A group is **gated** when it holds a budget the decider set — today `cold` and `warm`.
-- **`perf <group>` ×8** (`graph` added 2026-11-07: W-168's six `graph_*` context rows had left `perf-plan` red on `7cdb480b`, run 42347941992, so no `perf` ran; the group passes `--graph`) (`needs: [perf-plan, build]`, `ubuntu-24.04`): `build linux-x64-gnu`'s binary from its artifact, `codelaw bench --only <group> --budgets perf/budgets.toml`, the same runs and method; the pinned repos only for `spell` and `repos`, Node and `fixtures/types` only for `types-*`; each uploads `perf-bench-<group>`. An ungated group is `continue-on-error`.
+- **`perf <group>` ×8** (`graph` added 2026-11-07: W-168's six `graph_*` context rows had left `perf-plan` red on `7cdb480b`, run 42347941992, so no `perf` ran; the group passes `--graph`) (`needs: [perf-plan, build]`, `ubuntu-24.04`): `build linux-x64-gnu`'s binary from its artifact, `snipe bench --only <group> --budgets perf/budgets.toml`, the same runs and method; the pinned repos only for `spell` and `repos`, Node and `fixtures/types` only for `types-*`; each uploads `perf-bench-<group>`. An ungated group is `continue-on-error`.
 - **`perf`**: merges the groups into one `perf-bench` artifact and one summary table; reports only.
 - **"Not waited on", within L8:** nothing `needs` any of them, and branch protection is off on `main` (no required checks). Seven budgets are set, so by the ruling's own limit (L8 decision 7) `cold` and `warm` still fail the run — and so `publish.yml`'s gate — on a breach; the five ungated groups hold neither. Written into SR-LAW-8 §How L8 is enforced, SR-PACKAGES and RELEASING.md. `publish.yml` unchanged: its gate reads the run's conclusion, which `continue-on-error` legs do not turn red.
 - **The binary:** the wheel's (maturin, zig, manylinux2014, `strip`), from the same `[profile.release]` — the 10-30 ruling chose it over a `cargo build --release` of perf's own; the measurement runs below show whether the set budgets' p95s moved.
 
-**Measuring, 2026-11-05 (Claude Code) — no number yet.** The first runs of the matrix (`ci` 42053047689 on `d5006de0`, push; 42053750244 on `3b53d1a8`, push; 42053908300 on `d5006de0`, dispatch): `perf-plan` green, every `perf <group>` **skipped**. `build linux-arm64-musl` is red: `codelaw rules lint packs/js/` **segfaults** on that platform (a crash, not a failed check — not W-126's; for whoever owns the js pack), and `needs: build` skipped perf with it. **Fixed here:** `perf-op` runs on `!cancelled()`, so only the linux-x64-gnu binary it uses counts. Next: three runs once this commit is pushed.
+**Measuring, 2026-11-05 (Claude Code) — no number yet.** The first runs of the matrix (`ci` 42053047689 on `d5006de0`, push; 42053750244 on `3b53d1a8`, push; 42053908300 on `d5006de0`, dispatch): `perf-plan` green, every `perf <group>` **skipped**. `build linux-arm64-musl` is red: `snipe rules lint packs/js/` **segfaults** on that platform (a crash, not a failed check — not W-126's; for whoever owns the js pack), and `needs: build` skipped perf with it. **Fixed here:** `perf-op` runs on `!cancelled()`, so only the linux-x64-gnu binary it uses counts. Next: three runs once this commit is pushed.
 
 ## Measured, 2026-11-08 — the first run of the `perf` matrix (`ci` 42454141410)
 
@@ -161,5 +161,5 @@ The decider's push of `b20e1a1f` (event `push`, a Rust **and** pack change: W-13
 
 ## Hazards
 
-- npm's order exists so a failed release never leaves `codelaw` pointing at binaries that never arrived — parallel within a tier, never across tiers.
+- npm's order exists so a failed release never leaves `snipe` pointing at binaries that never arrived — parallel within a tier, never across tiers.
 - A loaded machine is not the reference: measure on the runners, three runs each.

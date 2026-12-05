@@ -13,7 +13,7 @@ Consecutive `push` calls on the same array are merged. Upstream also covers `cla
 
 **Why:** One call says the same in one statement.
 
-```codelaw
+```snipe
 
 match:
   kind: expression_statement

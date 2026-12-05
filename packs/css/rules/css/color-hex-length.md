@@ -12,7 +12,7 @@ Hex colours use the short form when there is one: `#fff`, not `#ffffff`.
 
 **Why:** The short form says the same in fewer characters.
 
-```codelaw
+```snipe
 native: css/color-hex-length
 ```
 

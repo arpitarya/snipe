@@ -2,37 +2,37 @@
 type: Standing Record
 kind: component
 name: SR-SPELL
-title: "SR-SPELL (0116) — spelling as its own rule pack: a known-typo check on by default, a dictionary check opt-in, codelaw's own word data"
-description: "The spell pack (@codelaw/rules-spell, codelaw-rules-spell): what text it reads, its rules and their fix classes, where its word data comes from and lives, its config and its budget. Built (W-103, closed 2026-11-05): the pack, its three generated tables (known typos, the dictionary, the locale pairs), the [spell] section and all seven rules, spell/inconsistent-term a project rule on the graph stage; the spell budget 2,500 ms; the npm tarball and the PyPI wheel hold the same bytes. W-112: the words file, codelaw init adding the pack, codelaw spell learn."
+title: "SR-SPELL (0116) — spelling as its own rule pack: a known-typo check on by default, a dictionary check opt-in, snipe's own word data"
+description: "The spell pack (@snipe/rules-spell, snipe-rules-spell): what text it reads, its rules and their fix classes, where its word data comes from and lives, its config and its budget. Built (W-103, closed 2026-11-05): the pack, its three generated tables (known typos, the dictionary, the locale pairs), the [spell] section and all seven rules, spell/inconsistent-term a project rule on the graph stage; the spell budget 2,500 ms; the npm tarball and the PyPI wheel hold the same bytes. W-112: the words file, snipe init adding the pack, snipe spell learn."
 status: accepted
 date: 2026-10-27
 feature: "spell checking — the spell pack"
 owns:
   - packs/spell
-  - crates/codelaw-native/src/spell.rs
+  - crates/snipe-native/src/spell.rs
   - scripts/spell-data.py
   - scripts/spell-typos.txt
   - fixtures/spell
-  - crates/codelaw-cli/tests/spell.rs
-  - crates/codelaw-cli/src/spell_cmd.rs
+  - crates/snipe-cli/tests/spell.rs
+  - crates/snipe-cli/src/spell_cmd.rs
 laws: [L2, L3, L4, L5, L6, L8, L10, L11]
 timestamp: 2026-11-05T21:00:00Z
 content_sha: ""
-ratifies: "Arpit, 2026-10-27 (Cowork, voice), on the CSpell research: the typo list — \"Let's go with B.\" (codelaw builds its own from SCOWL); SCOWL and VarCon — \"Approve both.\"; the software-terms dictionary — \"Approve it.\"; packaging — \"want it as a separate package.\"; defaults and where the data lives — \"Go with the recommendation.\"; writing it up — \"go ahead\". W-103."
+ratifies: "Arpit, 2026-10-27 (Cowork, voice), on the CSpell research: the typo list — \"Let's go with B.\" (snipe builds its own from SCOWL); SCOWL and VarCon — \"Approve both.\"; the software-terms dictionary — \"Approve it.\"; packaging — \"want it as a separate package.\"; defaults and where the data lives — \"Go with the recommendation.\"; writing it up — \"go ahead\". W-103."
 ---
 
 # SR-SPELL — spelling as its own rule pack
 
 ## §1 — For humans
 
-codelaw checks spelling the way CSpell does — in comments, docs, strings and
+snipe checks spelling the way CSpell does — in comments, docs, strings and
 names, split at `camelCase` and `snake_case` — but as a **separate rule pack**,
 `spell`, that a team installs on purpose. It does not wrap CSpell: it is
-codelaw's own code in the engine, and its words are codelaw's own data in the
+snipe's own code in the engine, and its words are snipe's own data in the
 pack, built only from sources the decider ratified by name.
 
 Two tiers. **The known-typo check is on once the pack is installed**: it flags
-only words on codelaw's own list of known misspellings (`recieve` →
+only words on snipe's own list of known misspellings (`recieve` →
 `receive`), so it is almost never wrong and fixes itself. **The dictionary
 check is opt-in**: it flags any word no dictionary knows and only suggests,
 because unknown words in code are often real names.
@@ -40,7 +40,7 @@ because unknown words in code are often real names.
 ```mermaid
 flowchart LR
     T["parsed file<br/>(comments, docs, strings, Markdown,<br/>names where declared, keys)"] --> S["split words<br/>skip URLs, hashes, UUIDs, base64"]
-    S --> K{"on codelaw's<br/>known-typo list?"}
+    S --> K{"on snipe's<br/>known-typo list?"}
     K -->|yes, one fix| A["spell/known-typo — auto fix"]
     K -->|no| D{"dictionary check<br/>turned on?"}
     D -->|no| OK["nothing"]
@@ -72,7 +72,7 @@ flowchart LR
 
 ### Context
 
-The decider asked (2026-10-27) whether CSpell could be built into codelaw, or
+The decider asked (2026-10-27) whether CSpell could be built into snipe, or
 something better. CSpell (MIT, Node) cannot be wrapped: it is a Node package
 with a tree of dictionary packages (L11), some of them GPL/LGPL (L2), and it
 has no unattended fix (L4). `typos` (Rust) fixes known typos with very few
@@ -83,16 +83,16 @@ question its maintainers left open. The forks and the rulings are in
 ### Decision
 
 1. **A first-party pack, `spell`,** namespace `spell`, published on both
-   registries: `@codelaw/rules-spell` on npm and `codelaw-rules-spell` on PyPI
+   registries: `@snipe/rules-spell` on npm and `snipe-rules-spell` on PyPI
    (the decider: *"want it as a separate package"*). Its matchers are `native:`
    rules in the engine ([SR-ARCHITECTURE](0108_architecture.md) decision 15b);
-   its word data is in the pack (decision 6). (`init`'s choice of the `tailwind` pack and its provider, W-145, leaves what it does for spell unchanged.) **`codelaw init` adds it**
+   its word data is in the pack (decision 6). (`init`'s choice of the `tailwind` pack and its provider, W-145, leaves what it does for spell unchanged.) **`snipe init` adds it**
    (reversed 2026-10-28, W-112; until then it never did, as it never adds a
-   security pack): it adds the pack and `codelaw:spell/recommended`, writes
-   `.codelaw/spell/words.txt` from `templates/init/.codelaw/spell/words.txt`
+   security pack): it adds the pack and `snipe:spell/recommended`, writes
+   `.snipe/spell/words.txt` from `templates/init/.snipe/spell/words.txt`
    ([L10](0012_LAW-10-consumer-templates.md)) and fills it with
-   `codelaw spell learn`; `--no-spell` skips all three. The decider,
-   2026-10-28 (voice): *"Let it be part of code law init itself. No flag, no
+   `snipe spell learn`; `--no-spell` skips all three. The decider,
+   2026-10-28 (voice): *"Let it be part of snipe init itself. No flag, no
    nothing. Probably we can have a flag as hyphen hyphen no spell if it is
    not needed."* — and, asked whether `init` should also add the spell pack,
    with `--no-spell` skipping both: *"Yes."*
@@ -101,11 +101,11 @@ question its maintainers left open. The forks and the rulings are in
      is written only when it is not there, and never overwritten. `spell
      learn` runs after the install commands; when a pack the config extends
      is not installed yet (`--no-install`), `init` prints one `note:` saying
-     to run `codelaw spell learn` once the packs are in place, and does not
+     to run `snipe spell learn` once the packs are in place, and does not
      fail. The pack's rules are `preview` (decision 9), so with `init`'s
      config, which does not set `preview = true`, the pack is installed and
      extended but runs nothing until `preview = true` or its rules graduate.
-     `codelaw`, the word in the rules folder's README `init` writes, is
+     `snipe`, the word in the rules folder's README `init` writes, is
      learned on every first run.
    - **Packaging, as built (W-103, 2026-11-05):** both artefacts are
      `scripts/package.py`'s (`stage_pack`, `pack_tarball`, `wheel_for_pack`);
@@ -115,7 +115,7 @@ question its maintainers left open. The forks and the rulings are in
      tarball is 1,033,879 bytes and the wheel 1,052,102, holding the same
      27 files; `typos.json`, `words.json` and `locale.json` have the same
      SHA-256 in both and in the tree.
-   - **Hooks only** (W-146, 2026-11-05): in a repo codelaw already configures,
+   - **Hooks only** (W-146, 2026-11-05): in a repo snipe already configures,
      `init --git-hooks …` (any of `pre-commit`, `post-commit`, `commit-msg`)
      installs only the hooks — the spell pack, its preset and the words file
      are neither added nor touched, `--no-spell` or not.
@@ -133,7 +133,7 @@ question its maintainers left open. The forks and the rulings are in
    never at each use. Each language's selection is a query file the engine
    ships beside its grammars, starting from the grammars' `@spell` captures.
    - **As built (W-103, 2026-10-27):** the selection is a table per language
-     in `crates/codelaw-native/src/spell.rs` — node kinds and the parent
+     in `crates/snipe-native/src/spell.rs` — node kinds and the parent
      each must have (a JSON string that is a pair's key is a name; a YAML
      scalar under a mapping key is a name; a JS template or Python f-string
      with a substitution is not read) — not query files: the engine hands a
@@ -193,7 +193,7 @@ question its maintainers left open. The forks and the rulings are in
      reported `manual` with the rule's steps. There is no `suggest` tier
      naming the other files: that needs the project graph. Imports are not
      reported. `spell/known-typo-key` (`manual`, with `## How to fix`
-     served by `codelaw-fix`, L4 decision 10) covers what other files read:
+     served by `snipe-fix`, L4 decision 10) covers what other files read:
      JSON, YAML and TOML keys; CSS and SCSS classes, ids, custom
      properties, `$variables`, mixins and functions; HTML `id`s — once per
      distinct name per file. Markdown declares no names. Both are in
@@ -224,8 +224,8 @@ question its maintainers left open. The forks and the rulings are in
      `[spell] words` is not counted; with `[spell] locale` set it reports
      nothing, the locale's spelling being `spell/locale-variant`'s. A file's
      words are read once and cached by its content and the rule set
-     (`codelaw_native::spell::term_uses`); a watch re-reads a saved file's.
-6. **The word data is codelaw's own, built from ratified sources only**
+     (`snipe_native::spell::term_uses`); a watch re-reads a saved file's.
+6. **The word data is snipe's own, built from ratified sources only**
    ([L11](0013_LAW-11-dependencies.md) §3: D-42 SCOWL, D-43 VarCon, D-44
    software terms), and lives in the pack's `data/spell/`, not in the engine
    (the decider: *"Go with the recommendation"*):
@@ -288,16 +288,16 @@ question its maintainers left open. The forks and the rulings are in
    `en-GB`, or unset), `[spell] words` (accepted words, checked by
    `spell/suspicious-word`). The
    rules receive it as their options (SR-ARCHITECTURE decision 15b). A line is
-   excused with the existing `codelaw-ignore spell/<rule>: <reason>`; CSpell's
+   excused with the existing `snipe-ignore spell/<rule>: <reason>`; CSpell's
    `cspell:` comments are not read.
    - **As built (W-103, 2026-10-28):** the loader refuses a `[spell] locale`
      other than the two and a `[spell] words` entry that is empty or holds
      whitespace; `[spell]` is root-only. Words compare case-insensitively
      and excuse every `spell/*` rule but `spell/suspicious-word`, which
      reads them where they are written: string entries of `[spell] words`
-     (or a dotted `spell.words`) in the root `codelaw.toml`.
+     (or a dotted `spell.words`) in the root `snipe.toml`.
    - **A words file (W-112, 2026-10-28):** `[spell] words_file`, by default
-     `.codelaw/spell/words.txt` beside the rules folder, relative to the root
+     `.snipe/spell/words.txt` beside the rules folder, relative to the root
      config's folder — the decider: *"I would recommend creating a separate
      file and giving a path in TOML file for that file. The default should be
      next to rules directory."* One word per line; blank lines and lines
@@ -308,13 +308,13 @@ question its maintainers left open. The forks and the rulings are in
      missing at a set path is a config error naming it (*"Sounds right."*).
      The loader reads it, so its words are part of every cache key, and
      `config --print` shows `spell.words_file` with its source.
-     `spell/suspicious-word` reads only `codelaw.toml`; the file's words are
+     `spell/suspicious-word` reads only `snipe.toml`; the file's words are
      checked when `spell learn` adds them (below).
-   - **`codelaw spell learn` (W-112, 2026-10-28):** the decider, *"I want a
+   - **`snipe spell learn` (W-112, 2026-10-28):** the decider, *"I want a
      CLI command which can identify all the spellings within the code base
-     and put it in the words.txt file as default."*, then *"Code law spell
+     and put it in the words.txt file as default."*, then *"Snipe spell
      learn."* It runs `spell/unknown-word` over the project whatever the
-     config turns on — the pack loaded (`codelaw:spell/recommended` when the
+     config turns on — the pack loaded (`snipe:spell/recommended` when the
      config extends no spell preset), preview allowed, the rule on, nothing
      else run, no cache — and takes each word it reports, lower case. A word
      `spell/suspicious-word` would report (a known typo, or no dictionary
@@ -330,14 +330,14 @@ question its maintainers left open. The forks and the rulings are in
    order; every list in the output is sorted.
 9. **Budget** ([L8](0010_LAW-8-performance-budgets.md)): the spell pass reads
    the tree already parsed and caches one verdict per distinct word per run.
-   Its budget — the time it adds to `codelaw check` on the pinned corpus, and
+   Its budget — the time it adds to `snipe check` on the pinned corpus, and
    the bytes the data adds to each pack — is set from measurement in W-103 and
    then never loosened.
    - **The budget: 2,500 ms** for the `spell` operation (`perf/budgets.toml`), set by the decider on 2026-11-05 above L8's method (2,152 ms from a worst p95 of 1,434.2 ms on three `perf` runs); a `spell` p95 over it fails CI.
    - **Measured (W-103, 2026-10-27; not yet a budget):** the generated list
      holds **188,151 entries**, 3,531,613 bytes of JSON; the whole pack is a
      625,127-byte npm tarball and a 636,231-byte wheel. Loading it adds about
-     **9 ms** to a one-file `codelaw check` (median of 15, release build,
+     **9 ms** to a one-file `snipe check` (median of 15, release build,
      28.8 → 37.8 ms, on a machine at load 21: read, parse and hash of the
      table). On 1,108 files of this repository's docs and scripts,
      `spell/known-typo` took 3.5% of the rules phase (2.5 s of 71.7 s summed
@@ -378,14 +378,14 @@ question its maintainers left open. The forks and the rulings are in
    - **Measured with the dictionary (W-103, 2026-10-28; not yet a
      budget):** `words.json` is 868,386 bytes and `locale.json` 489,307
      (285,570 and 114,680 gzipped); the pack is now a 1,028,518-byte npm
-     tarball and a 1,041,014-byte wheel. A one-file `codelaw check` with
+     tarball and a 1,041,014-byte wheel. A one-file `snipe check` with
      the pack on (release build, median of 45, load 7–9) takes 4.5 ms with
      no data, 7.2 ms with the typo list and 8.2 ms with all three tables:
      the dictionary and the locale table add about **1 ms**, so no split
      and no compact format is proposed. Suggestions are cached per thread
      for the run, keyed by the dictionary and the word.
    - **Ruled 2026-10-29 (W-103): its own operation.** The pack is measured as a `spell` operation on the pinned repos with `spell/recommended` on, not inside the shared `perf` workload, so no ruled budget moves; folding it into the shared workload is B-062 (the decider: *"We can, but add an item in the backlog so that we can have a shared benchmark."*).
-   - **The operation, as built (W-103, 2026-10-30; not yet a budget):** `codelaw bench`'s `spell` ([SR-LAW-8](0010_LAW-8-performance-budgets.md) decision 1, [SR-CLI-MCP](0115_cli-and-mcp.md) decision 10) copies the three pinned repos (`djangoproject.com`, `full-stack-fastapi-template`, `html5-boilerplate`) into one project with `spell/recommended` alone and times a cold `check`; `perf/budgets.toml` carries it `unset`, and CI's `perf` job runs it with no change to `ci.yml`. One local run (release build, a developer Mac at load 23, 5 timed runs): median **538 ms**, p95 **584 ms** on 1,004 files, 12 spell findings — reference only. The budget is decision 4's method on three `perf` runs on `main`, by the decider's ruling.
+   - **The operation, as built (W-103, 2026-10-30; not yet a budget):** `snipe bench`'s `spell` ([SR-LAW-8](0010_LAW-8-performance-budgets.md) decision 1, [SR-CLI-MCP](0115_cli-and-mcp.md) decision 10) copies the three pinned repos (`djangoproject.com`, `full-stack-fastapi-template`, `html5-boilerplate`) into one project with `spell/recommended` alone and times a cold `check`; `perf/budgets.toml` carries it `unset`, and CI's `perf` job runs it with no change to `ci.yml`. One local run (release build, a developer Mac at load 23, 5 timed runs): median **538 ms**, p95 **584 ms** on 1,004 files, 12 spell findings — reference only. The budget is decision 4's method on three `perf` runs on `main`, by the decider's ruling.
 10. **English only.** Another language needs a word list under a permissive
     licence and its own ratified row.
 
@@ -414,7 +414,7 @@ question its maintainers left open. The forks and the rulings are in
 - **Wrap or ship CSpell** — rejected: an npm dependency tree (L11), mixed
   dictionary licences (L2), no unattended fix (L4).
 - **`typos`' word list, ratified by name** — rejected by the decider in favour
-  of a list codelaw builds itself: its provenance runs back to a share-alike
+  of a list snipe builds itself: its provenance runs back to a share-alike
   list and the question is open upstream.
 - **A Hunspell-compatible engine (`spellbook`, `zspell`, hunspell)** —
   rejected: MPL or GPL/LGPL code, and affix rules are not needed when every

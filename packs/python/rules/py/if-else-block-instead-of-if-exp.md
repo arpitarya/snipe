@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One line states the one assignment.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   pattern: |

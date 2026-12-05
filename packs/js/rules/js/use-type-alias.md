@@ -14,7 +14,7 @@ A union or intersection type of three or more members, written out the same way 
 
 **Why:** One name for one type keeps the copies from drifting apart.
 
-```codelaw
+```snipe
 native: js/use-type-alias
 ```
 

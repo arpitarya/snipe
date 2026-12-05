@@ -16,7 +16,7 @@ A parameter's default isn't computed by a function call, except calls known to r
 
 **Why:** The call runs once, when the function is defined, so every call shares the same result — a stale timestamp, or one shared object.
 
-```codelaw
+```snipe
 native: py/function-call-in-default-argument
 ```
 

@@ -14,7 +14,7 @@ A JSDoc block on a function that returns a value (a `return` with an expression,
 
 **Why:** The return value is half of a function's contract; leaving it out of the docs leaves callers guessing.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

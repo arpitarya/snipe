@@ -14,7 +14,7 @@ A test does not call `page.waitForTimeout(ms)`. The suggested edit deletes the c
 
 **Why:** A fixed sleep is too short on a slow machine and wasted time on a fast one: the classic flaky test.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

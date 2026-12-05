@@ -15,7 +15,7 @@ A package's `__init__.py` with any statement in it begins with a docstring.
 
 **Why:** A docstring is what `help()`, editors and generated documentation show; a public name without one makes its reader guess.
 
-```codelaw
+```snipe
 match:
   kind: module
   not: {has: {nthChild: 1, kind: expression_statement, has: {nthChild: 1, any: [{kind: string}, {kind: concatenated_string}]}}}

@@ -13,7 +13,7 @@ The two branches of an `if`/`else` don't start (or end) with the same statement.
 
 **Why:** The repeated statement belongs outside the `if`.
 
-```codelaw
+```snipe
 native: js/branches-sharing-code
 ```
 

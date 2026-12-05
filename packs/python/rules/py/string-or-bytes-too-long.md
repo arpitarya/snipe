@@ -13,7 +13,7 @@ A string or bytes literal longer than 50 characters in a stub is written `...`.
 
 **Why:** Long values are implementation detail, not interface.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: ^.{53,}$

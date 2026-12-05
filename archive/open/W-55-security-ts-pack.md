@@ -56,8 +56,8 @@ Sources: CodeQL's query list (read for ideas; MIT, nothing copied), Ruff's `S` r
 
 | DoD | what | state |
 |---|---|---|
-| 1 · | `codelaw test packs/security-ts` green | ✅ 2026-10-26 — 16 rules · 198 checks · 0 failed |
-| 2 · | a TS fixture gets `sec-js/*` and `sec-ts/*` findings from one preset | ✅ 2026-10-26 — `crates/codelaw-cli/tests/security.rs` already installs both packs; checked by hand on a TS file, see the foot of the item |
+| 1 · | `snipe test packs/security-ts` green | ✅ 2026-10-26 — 16 rules · 198 checks · 0 failed |
+| 2 · | a TS fixture gets `sec-js/*` and `sec-ts/*` findings from one preset | ✅ 2026-10-26 — `crates/snipe-cli/tests/security.rs` already installs both packs; checked by hand on a TS file, see the foot of the item |
 
 ## Blockers
 
@@ -81,6 +81,6 @@ SR-RULE-PACKS (the pack's row; npm only).
 ## What landed (2026-10-26)
 
 - 16 rules (10 in `sec-ts/recommended`, 6 more in `strict`; 3 `suggest`, 13 `manual`), written syntax-only, each page saying what it cannot see.
-- A TypeScript file with `eval(code)` and `const body = req.body as CreateUserDto;` got `sec-js/no-eval` and `sec-ts/no-unchecked-cast-of-input` from `extends = ["codelaw:sec-ts/strict"]` with both packs installed (DoD 2).
+- A TypeScript file with `eval(code)` and `const body = req.body as CreateUserDto;` got `sec-js/no-eval` and `sec-ts/no-unchecked-cast-of-input` from `extends = ["snipe:sec-ts/strict"]` with both packs installed (DoD 2).
 - **Engine behaviour learned:** in tree-sitter-typescript the decorators of an exported class belong to the `export_statement`, not the `class_declaration`, so a rule about a decorated class matches the export (or an unexported class), not the class alone.
-- **Not done here:** `crates/codelaw-cli/tests/security_ts.rs` was not written, because a new test binary would grow `target/` past the disk ceiling; the pack's own examples and cases (`codelaw test packs/security-ts`) and the corpus counts are the tests.
+- **Not done here:** `crates/snipe-cli/tests/security_ts.rs` was not written, because a new test binary would grow `target/` past the disk ceiling; the pack's own examples and cases (`snipe test packs/security-ts`) and the corpus counts are the tests.

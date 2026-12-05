@@ -13,7 +13,7 @@ A `const FOO = "FOO";` that is not exported and is read exactly once is reported
 
 **Why:** The name already says the value; the indirection adds a line and a lookup for the reader and nothing else.
 
-```codelaw
+```snipe
 native: js/no-shouty-constants
 ```
 

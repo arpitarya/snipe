@@ -14,7 +14,7 @@ A class component does not call `this.setState` directly in `componentDidUpdate`
 
 **Why:** A state update in `componentDidUpdate` renders again and, unguarded, loops.
 
-```codelaw
+```snipe
 match:
   pattern: this.setState($$$A)
   inside:

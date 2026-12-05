@@ -14,7 +14,7 @@ A `<button>` has a `type` attribute (`button`, `submit` or `reset`).
 
 **Why:** Without one a button submits its form, so a button meant to open a menu also sends the form, also when the user presses Enter.
 
-```codelaw
+```snipe
 native: html/button-type
 ```
 

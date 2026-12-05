@@ -14,7 +14,7 @@ A module exports `const` bindings, functions and classes, not `let` or `var`.
 
 **Why:** An exported `let` changes under every importer when the module reassigns it, which is rarely what they expect.
 
-```codelaw
+```snipe
 match:
   kind: export_statement
   has:

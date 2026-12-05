@@ -15,7 +15,7 @@ An `<input type="image">` has non-empty `alt` text.
 
 **Why:** The `alt` is the button's only name for screen readers and when the image doesn't load.
 
-```codelaw
+```snipe
 native: html/input-image-alt
 ```
 

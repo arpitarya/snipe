@@ -14,7 +14,7 @@ A function declaration's name is camelCase (PascalCase is allowed for components
 
 **Why:** One naming style makes code read the same everywhere.
 
-```codelaw
+```snipe
 
 match:
   kind: function_declaration

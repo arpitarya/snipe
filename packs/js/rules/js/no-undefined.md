@@ -13,7 +13,7 @@ The identifier `undefined` is not used (taste preset).
 
 **Why:** `undefined` can be shadowed by a local variable; leaving a value out, or `void 0`, cannot.
 
-```codelaw
+```snipe
 
 match:
   kind: undefined

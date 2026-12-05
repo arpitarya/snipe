@@ -62,14 +62,14 @@ WORD = re.compile(r"^[a-z]+$")
 
 def cache_dir() -> Path:
     base = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
-    return Path(base) / "codelaw" / "imperatives"
+    return Path(base) / "snipe" / "imperatives"
 
 
 def fetch() -> bytes:
     path = cache_dir() / FILE
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(URL, headers={"User-Agent": "codelaw-data-imperatives"})
+        req = urllib.request.Request(URL, headers={"User-Agent": "snipe-data-imperatives"})
         with urllib.request.urlopen(req, timeout=60) as r:
             data = r.read()
         if hashlib.sha256(data).hexdigest() != SHA256:

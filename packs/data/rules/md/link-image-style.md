@@ -21,7 +21,7 @@ With `autolink`, `inline`, `full`, `collapsed`, `shortcut` or `url_inline` set t
 
 **Why:** One style of link reads alike across documents.
 
-```codelaw
+```snipe
 native: md/link-image-style
 ```
 

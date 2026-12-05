@@ -16,7 +16,7 @@ A selector's specificity is at most `max` (`0,4,0` by default).
 
 **Why:** A very specific selector can only be overridden by a more specific one.
 
-```codelaw
+```snipe
 native: css/selector-max-specificity
 ```
 

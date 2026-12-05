@@ -17,7 +17,7 @@ whose result is thrown away.
 
 **Why:** `useMemo` caches the value its callback returns, calling it with no arguments: an `async` callback caches a promise, a parameter is always `undefined`, and a callback that returns nothing is a side effect in render, which belongs in `useEffect`.
 
-```codelaw
+```snipe
 native: react/use-memo
 ```
 
@@ -104,5 +104,5 @@ function useTotal(items) {
 
 ## Differences from the source
 
-- Upstream also reports a `useMemo` callback that reassigns a variable from outside it, and a callback given by name (`useMemo(fn, deps)`) rather than written in place; codelaw does neither.
+- Upstream also reports a `useMemo` callback that reassigns a variable from outside it, and a callback given by name (`useMemo(fn, deps)`) rather than written in place; snipe does neither.
 - An unused result is reported only when the call is a statement of its own; upstream follows the value through the function.

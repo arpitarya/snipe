@@ -13,7 +13,7 @@ A class that extends `Error` does not call `Error.captureStackTrace(this, …)`.
 
 **Why:** `super()` already captures the stack.
 
-```codelaw
+```snipe
 
 match:
   kind: expression_statement

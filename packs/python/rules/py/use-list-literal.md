@@ -12,7 +12,7 @@ An empty list is written `[]`, not `list()`.
 
 **Why:** The literal is faster and reads as the value.
 
-```codelaw
+```snipe
 match:
   pattern: list()
 message: "Write `[]`"

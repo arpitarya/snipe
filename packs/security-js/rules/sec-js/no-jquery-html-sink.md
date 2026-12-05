@@ -30,7 +30,7 @@ jQuery's `.html(x)` is not given a value that is not a literal, and `$(x)`, `.ap
 
 **Why:** These calls parse their argument as HTML, so markup in a value built into it runs in the page (CWE-79).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

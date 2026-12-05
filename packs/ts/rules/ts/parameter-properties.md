@@ -14,7 +14,7 @@ Class properties are declared in the class body, not as constructor parameter pr
 
 **Why:** A parameter property hides a field declaration in the constructor's signature, and is not plain JavaScript.
 
-```codelaw
+```snipe
 match:
   kind: required_parameter
   has: { kind: accessibility_modifier }

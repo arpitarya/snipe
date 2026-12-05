@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `max` names the comparison.
 
-```codelaw
+```snipe
 match:
   pattern: $A if $A > $B else $B
 message: "Write `max($A, $B)`"

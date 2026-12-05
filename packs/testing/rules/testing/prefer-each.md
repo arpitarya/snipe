@@ -15,7 +15,7 @@ Tests generated in a loop are written with `test.each` / `describe.each`.
 
 **Why:** `each` names every case in the report and can run one case alone; a loop does neither.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

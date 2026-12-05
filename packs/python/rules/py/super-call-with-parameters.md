@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The arguments repeat what Python already knows, and break if the class is renamed.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: super($C, $S)

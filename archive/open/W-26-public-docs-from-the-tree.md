@@ -17,7 +17,7 @@ ball: agent
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | A script (`scripts/docs-sync.py --check/--write`) that counts rules and fix classes per pack from the rule files and rewrites the README's and the pack READMEs' figures between markers | the counts were hand-fixed to 419 on 2026-10-22 and will drift again; the registry trigger becomes a CI check | ✅ 2026-10-24 |
-| 2 | The README's command table from `codelaw --help` — one row per subcommand, `graph`, `config`, `match`, `hook`, `sync-agents`, `baseline`, `deprecate`, `daemon`, `cache stats/clean` included; the npm/Python API section names `format` and `rulesFor`/`rules_for` | a consumer sees every command that ships | ✅ 2026-10-24 |
+| 2 | The README's command table from `snipe --help` — one row per subcommand, `graph`, `config`, `match`, `hook`, `sync-agents`, `baseline`, `deprecate`, `daemon`, `cache stats/clean` included; the npm/Python API section names `format` and `rulesFor`/`rules_for` | a consumer sees every command that ships | ✅ 2026-10-24 |
 | 3 | Move the roadmap rows that landed to ✅: agent hooks and `init --agents` (W-10), project-wide rules and baselines (W-11, W-13), SARIF (W-16) | the roadmap is the truth of what is built | ✅ 2026-10-24 |
 | 4 | `CHANGELOG.md` *Unreleased*: add what landed and is not there — W-10 (`hook`, `sync-agents`, `init --agents`), W-12 (`target:` rules), W-14 (adapters), W-15 (`daemon`, warm sockets), W-16 (`config`, `match`, SARIF, `--timings`), W-19 (`bench`), W-23 (`.editorconfig`, `--import-config`, ignore markers) and the rules added since 2026-10-20 | a release note that matches the release | ✅ 2026-10-24 |
 | 5 | Say how a consumer turns on the three `graph/*` rules that are in no preset — a `*/project` preset per pack, or a README row per pack | three shipped rules stop being unreachable | ✅ 2026-10-24 |
@@ -35,7 +35,7 @@ Every number, command and roadmap row in `README.md`, `CHANGELOG.md` and `packag
 | DoD | what | state |
 |---|---|---|
 | 1 · counts | `scripts/docs-sync.py --check` passes in `ci.yml`'s `lint` job and fails when a rule file is added without re-running `--write` | ✅ 2026-10-24 |
-| 2 · commands | every subcommand in `codelaw --help` has a README row; the check compares them | ✅ 2026-10-24 |
+| 2 · commands | every subcommand in `snipe --help` has a README row; the check compares them | ✅ 2026-10-24 |
 | 3 · roadmap | no roadmap row says "designed" for a record the register marks `built: yes` | ✅ 2026-10-24 |
 | 4 · changelog | *Unreleased* names every item `work/IMPLEMENTATION.md` dates after the last release entry | ✅ 2026-10-24 |
 | 5 · graph | `graph/no-unused-exports` (js, python) and `graph/no-unused-css-classes` are reachable from a documented preset or a README row | ✅ 2026-10-24 |

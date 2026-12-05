@@ -15,7 +15,7 @@ An object literal names each key once; `a`, `'a'` and `["a"]` are the same key, 
 
 **Why:** The later value silently replaces the earlier one.
 
-```codelaw
+```snipe
 native: js/no-dupe-keys
 ```
 

@@ -13,7 +13,7 @@ The intersection, difference or union of two sets is computed with `a.intersecti
 
 **Why:** The methods name the operation and skip the intermediate array.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "new Set([...$A].filter(($X) => $B.has($X)))"

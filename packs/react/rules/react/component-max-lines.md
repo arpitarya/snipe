@@ -19,7 +19,7 @@ A React component spans at most `max` lines (200 by default), from its first lin
 
 **Why:** A component that long renders several things, and a change to one of them re-reads all of them. Split out the parts that have a name of their own.
 
-```codelaw
+```snipe
 native: react/component-max-lines
 ```
 
@@ -27,7 +27,7 @@ native: react/component-max-lines
 
 1. Find a block of markup with its own name (a row, a header, a modal) and move it into a component of its own, passing in what it reads as props.
 2. Move state and effects that belong to one part into a custom hook (`useTableSort`).
-3. If the component is long on purpose, name it in `ignore_names`, or freeze it with `codelaw baseline add --rule react/component-max-lines`.
+3. If the component is long on purpose, name it in `ignore_names`, or freeze it with `snipe baseline add --rule react/component-max-lines`.
 
 ## Examples
 

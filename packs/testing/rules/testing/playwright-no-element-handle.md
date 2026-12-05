@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** An element handle points at one DOM node, which goes stale when the page re-renders; a locator finds the element again each time and auto-waits.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

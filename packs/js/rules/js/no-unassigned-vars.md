@@ -15,7 +15,7 @@ A variable declared without a value is assigned somewhere before it's read.
 **Why:** A variable that is read but never assigned always holds `undefined`, which is a bug or dead
 code.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   has: { field: name, kind: identifier, pattern: $N }

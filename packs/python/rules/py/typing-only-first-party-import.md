@@ -13,7 +13,7 @@ An import of one of the project's own modules (a relative import, or a top-level
 
 **Why:** An import used only to describe types is paid for at start-up and can make an import cycle; under `TYPE_CHECKING` only the type checker reads it.
 
-```codelaw
+```snipe
 native: py/typing-only-first-party-import
 ```
 

@@ -16,7 +16,7 @@ Every pseudo-element is in the `list` option. With no option set, the rule does 
 
 **Why:** A project keeps to the subset of CSS it has agreed on.
 
-```codelaw
+```snipe
 native: css/selector-pseudo-element-allowed-list
 ```
 

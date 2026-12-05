@@ -14,7 +14,7 @@ A `useState` setter is not called with the state variable it sets: `setCount(cou
 
 **Why:** React bails out when the value is the same, so the call is a slip for another value.
 
-```codelaw
+```snipe
 match:
   pattern: "$SET($V)"
   inside:

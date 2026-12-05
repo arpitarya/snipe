@@ -15,7 +15,7 @@ each slice holds (`users`), not the reducer that manages it (`usersReducer`).
 **Why:** The key is the field every selector reads: `state.usersReducer.list` reads as code, not data.
 *Style Guide, Priority B: Name State Slices Based On the Stored Data.*
 
-```codelaw
+```snipe
 native: redux-toolkit/slice-key-names
 ```
 

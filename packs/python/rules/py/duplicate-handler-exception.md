@@ -12,7 +12,7 @@ An `except` tuple names each exception once.
 
 **Why:** A repeated exception is redundant and often a typo for a different one.
 
-```codelaw
+```snipe
 native: py/duplicate-handler-exception
 ```
 

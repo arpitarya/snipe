@@ -89,7 +89,7 @@ holds if it outranks the session that wants to exceed it — so it is a law.
    change that records the ruling in the worklog. Going past it with approval
    is not changing it.
 
-7. **codelaw's Rust builds share one folder and carry no debug info.** Agents build
+7. **snipe's Rust builds share one folder and carry no debug info.** Agents build
    with `CARGO_PROFILE_DEV_DEBUG=0` and `CARGO_PROFILE_TEST_DEBUG=0` (`.claude/settings.json`)
    into one `CARGO_TARGET_DIR` (`.claude/settings.local.json`), so parallel lanes
    share one build folder instead of building one each.

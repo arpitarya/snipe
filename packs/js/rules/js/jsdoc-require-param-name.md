@@ -14,7 +14,7 @@ A JSDoc `@param` tag names the parameter it documents.
 
 **Why:** A `@param` with only a type cannot be matched to a parameter, so tools ignore it.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

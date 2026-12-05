@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** The cache keeps a reference to every `self` it sees, so instances are never freed.
 
-```codelaw
+```snipe
 native: py/cached-instance-method
 ```
 

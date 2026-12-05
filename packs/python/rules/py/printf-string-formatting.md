@@ -13,7 +13,7 @@ A string literal formatted with `%` (`"%s is %s" % (a, b)`) is written with `.fo
 
 **Why:** `.format` is clearer for long strings, and the f-string rewrite (`py/f-string`) starts from it.
 
-```codelaw
+```snipe
 native: py/printf-string-formatting
 ```
 

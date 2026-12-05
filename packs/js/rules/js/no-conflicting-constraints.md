@@ -14,7 +14,7 @@ A JSX `<input type="number">` or `type="range"` with `min` above `max`, and a `<
 
 **Why:** No value can satisfy both bounds, so the field can never be valid.
 
-```codelaw
+```snipe
 native: js/no-conflicting-constraints
 ```
 

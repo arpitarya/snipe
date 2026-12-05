@@ -1,18 +1,18 @@
 ---
 type: Proposal
-title: Guide the agent while it writes — `codelaw hook --pre` and a repo-specific brief
-description: "W-05's research outcome: which agents can be checked before a write lands, how codelaw rebuilds and judges the proposed file, and why the brief is cut by what is specific to this repo, not by construct."
+title: Guide the agent while it writes — `snipe hook --pre` and a repo-specific brief
+description: "W-05's research outcome: which agents can be checked before a write lands, how snipe rebuilds and judges the proposed file, and why the brief is cut by what is specific to this repo, not by construct."
 status: graduated
 timestamp: 2026-10-27T08:30:00+05:30
 ---
 
 # Guide the agent while it writes — W-05's proposal
 
-**For the decider to pick.** Three rulings close W-05 (§6); the build item follows. Researched 2026-10-27 (Cowork, Opus 5.5): the agents' hook docs (sources §7) and codelaw's own 652 rules (§3).
+**For the decider to pick.** Three rulings close W-05 (§6); the build item follows. Researched 2026-10-27 (Cowork, Opus 5.5): the agents' hook docs (sources §7) and snipe's own 652 rules (§3).
 
 ## 1 · In one line
 
-**Build `codelaw hook --pre` now — every major agent can show codelaw a write before it lands — and cut the brief by what is specific to this repository, not by syntax construct, because the construct plan does not survive the data.**
+**Build `snipe hook --pre` now — every major agent can show snipe a write before it lands — and cut the brief by what is specific to this repository, not by syntax construct, because the construct plan does not survive the data.**
 
 ## 2 · Which agents can be checked before a write (step 1)
 
@@ -52,22 +52,22 @@ The plan was: map each rule to the constructs it judges (function, class, import
 
 ## 4 · The proposal
 
-### 4a · `codelaw hook --pre` — build it
+### 4a · `snipe hook --pre` — build it
 
-1. **Rebuild the file the way the agent would.** Read the file on disk, apply the payload exactly as the tool does (exact match, uniqueness, `replace_all`/`allow_multiple`, `edits[]` in order, CRLF kept; Codex's `apply_patch` parsed per file, add/update/delete/move). If the old text is not found, **allow** — the tool will fail on its own; never block on a mismatch codelaw caused.
-2. **Judge only what the edit adds.** Check the rebuilt buffer under its path with the `ci` profile (as `codelaw hook` does today) and compare with the file on disk: only **new** diagnostics count.
+1. **Rebuild the file the way the agent would.** Read the file on disk, apply the payload exactly as the tool does (exact match, uniqueness, `replace_all`/`allow_multiple`, `edits[]` in order, CRLF kept; Codex's `apply_patch` parsed per file, add/update/delete/move). If the old text is not found, **allow** — the tool will fail on its own; never block on a mismatch snipe caused.
+2. **Judge only what the edit adds.** Check the rebuilt buffer under its path with the `ci` profile (as `snipe hook` does today) and compare with the file on disk: only **new** diagnostics count.
 3. **Verdict.** A new `error` → deny, with `--format agent` lines: rule id, line, the one-line fix (L4). New `warning`s → allow, with them as context where the agent supports it. `auto` fixes are named, never applied through the agent's input; the post-write hook applies them on disk.
 4. **One verdict, one adapter per agent** for the output: `permissionDecision` JSON (Claude Code, Codex, Copilot, VS Code), `decision`/`reason` (Gemini), `permission`/`agent_message` (Cursor), exit 2 + stderr (Windsurf, Kiro). Payload fixtures pinned per agent version (the SR-AGENT-SURFACES veto already covers drift).
-5. **Fail open, loudly.** On a crash, a timeout or an unknown payload the write is **allowed** and a line goes to stderr — Copilot treats any non-zero exit as a deny, so codelaw must exit 0 on its own errors. The post-write hook still runs.
+5. **Fail open, loudly.** On a crash, a timeout or an unknown payload the write is **allowed** and a line goes to stderr — Copilot treats any non-zero exit as a deny, so snipe must exit 0 on its own errors. The post-write hook still runs.
 6. **Speed.** Today's `fix_one_file` is p95 76 ms on the runner and the check itself 3–6 ms (`watch_rerun`); the rest is loading the project. Target the same < 100 ms warm class through the warm process (W-15 daemon); Windsurf's < 100 ms guidance is the tightest.
-7. **`codelaw init --agents` writes it** next to the post-write hook, for the agents above whose payload is confirmed; the others get it once a fixture is captured.
+7. **`snipe init --agents` writes it** next to the post-write hook, for the agents above whose payload is confirmed; the others get it once a fixture is captured.
 
 ### 4b · The brief — cut by what is specific to this repository
 
-An agent already knows ESLint's and Ruff's ported correctness rules; what it cannot know is **this repo's choices**. So `codelaw brief --for <paths>` / MCP `brief_for_task(paths)` returns, deterministically and in this order:
+An agent already knows ESLint's and Ruff's ported correctness rules; what it cannot know is **this repo's choices**. So `snipe brief --for <paths>` / MCP `brief_for_task(paths)` returns, deterministically and in this order:
 
-1. the repo's **own rules** (`.codelaw/rules/`) that apply to the path;
-2. pack rules whose **options this repo sets** in `codelaw.toml` (naming patterns, size limits, `use-instead`, approved calls, sanitizers) — a choice the model cannot guess;
+1. the repo's **own rules** (`.snipe/rules/`) that apply to the path;
+2. pack rules whose **options this repo sets** in `snipe.toml` (naming patterns, size limits, `use-instead`, approved calls, sanitizers) — a choice the model cannot guess;
 3. rules with **open baseline entries or exceptions under the path** (SR-BASELINE) — what this code has actually got wrong;
 4. the path's **security** rules (`security: true`, 162 rules) whose fix is `manual`;
 5. a closing line: *"the other N rules are standard (ESLint/Ruff/…); `hook --pre` will refuse a violation with its fix"*.
@@ -77,7 +77,7 @@ Same inputs → same list (L5); no ranking, no free text. `constructs` stays an 
 ### 4c · Records (step 5) — drafted when the rulings land
 
 - **SR-AGENT-SURFACES:** a fourth surface kind, **Gate** (pre-write, can block), beside Instruct · Query · Enforce; the agent matrix gains the pre-write column above, with its sources.
-- **SR-CLI-MCP:** `codelaw hook --pre`, `codelaw brief --for`, MCP `brief_for_task`; fail-open stated.
+- **SR-CLI-MCP:** `snipe hook --pre`, `snipe brief --for`, MCP `brief_for_task`; fail-open stated.
 - **SR-LAW-8:** a `hook_pre` operation (one rebuilt file, warm), target < 100 ms, budget set by the ruled method from CI.
 - **Glossary:** *gate*, *brief*, *rebuilt buffer*.
 
@@ -106,4 +106,4 @@ Same inputs → same list (L5); no ranking, no free text. `constructs` stays an 
 
 Claude Code hooks — code.claude.com/docs/en/hooks; tools reference — code.claude.com/docs/en/tools-reference · Codex hooks — developers.openai.com/codex/hooks; changelog — developers.openai.com/codex/changelog · Copilot hooks — docs.github.com/en/copilot/reference/hooks-reference · VS Code agent hooks — code.visualstudio.com/docs/agent-customization/hooks · Kiro hooks — kiro.dev/docs/hooks/ · Cursor hooks — cursor.com/docs/hooks; 1.7 changelog — cursor.com/changelog/1-7 · Gemini CLI hooks — geminicli.com/docs/hooks/reference/ · Windsurf/Devin hooks — docs.devin.ai/desktop/cascade/hooks · MCP elicitation and tools — modelcontextprotocol.io/specification/2025-06-18. Unconfirmed cells are marked; check them against the docs when capturing each fixture.
 
-**Plain words:** every big coding agent can now let codelaw look at a change before it is saved and say "no, here is the fix". Most send only "replace this with that", so codelaw rebuilds the whole file first. And instead of reciting all ~170 standard rules before every edit, it tells the agent only what is special about this repo.
+**Plain words:** every big coding agent can now let snipe look at a change before it is saved and say "no, here is the fix". Most send only "replace this with that", so snipe rebuilds the whole file first. And instead of reciting all ~170 standard rules before every edit, it tells the agent only what is special about this repo.

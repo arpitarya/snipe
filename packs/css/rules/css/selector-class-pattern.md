@@ -15,13 +15,13 @@ Class names in selectors match a pattern, kebab-case by default.
 
 **Why:** A consistent naming scheme makes names predictable across a codebase.
 
-```codelaw
+```snipe
 native: css/selector-class-pattern
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the class in its stylesheet and in every page and script that uses it (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the class in its stylesheet and in every page and script that uses it (the diff names each file).
 2. A pattern that isn't kebab-case, or a new name already taken, offers no rename: rename the class and its users by hand.
 
 ## Examples

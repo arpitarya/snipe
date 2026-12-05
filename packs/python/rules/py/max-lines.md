@@ -26,7 +26,7 @@ count: `1204 lines (max 1000; blank lines and comments not counted)`.
 limit is a prompt to split, not a goal in itself: raise `max` for a module that is long on purpose, or leave generated
 code to `[files] lint_generated = false`. Only the host file is measured, never a code block in Markdown.
 
-```codelaw
+```snipe
 native: py/max-lines
 ```
 
@@ -34,7 +34,7 @@ native: py/max-lines
 
 1. Find a cohesive group of names (one class and its helpers, one feature's functions) and move it to a new module in the same package.
 2. Import it back in the old module, or re-export it from the package's `__init__.py`, so callers do not change.
-3. If the module is long on purpose, raise `max` for it in an `[[overrides]]` entry, or freeze it with `codelaw baseline add --rule py/max-lines`.
+3. If the module is long on purpose, raise `max` for it in an `[[overrides]]` entry, or freeze it with `snipe baseline add --rule py/max-lines`.
 
 ## Examples
 

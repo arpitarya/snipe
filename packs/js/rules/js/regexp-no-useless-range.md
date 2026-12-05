@@ -12,7 +12,7 @@ A range in a class covers at least three characters: `[a-a]` is `[a]`, `[a-b]` i
 
 **Why:** A tiny range hides two plain characters.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-range
 ```
 

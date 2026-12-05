@@ -1,18 +1,18 @@
-# `@codelaw/rules-security-ts`
+# `@snipe/rules-security-ts`
 
-codelaw's TypeScript-only security rules: 16 of them for Angular, NestJS, Next.js server actions, tRPC, Prisma, TypeORM, Drizzle, Kysely, MikroORM and the type assertions that
-hide unchecked input. One of codelaw's first-party rule packs ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@codelaw/rules-security-ts` (L6 decision 11). The `sec-js/*` rules already run on TypeScript, so this pack is thin on purpose: it holds only what a
+snipe's TypeScript-only security rules: 16 of them for Angular, NestJS, Next.js server actions, tRPC, Prisma, TypeORM, Drizzle, Kysely, MikroORM and the type assertions that
+hide unchecked input. One of snipe's first-party rule packs ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
+`@snipe/rules-security-ts` (L6 decision 11). The `sec-js/*` rules already run on TypeScript, so this pack is thin on purpose: it holds only what a
 TypeScript code base adds. Its presets **extend** `security-js`'s, so one preset gives a TypeScript file both sets, and it needs
-`@codelaw/rules-security-js` installed beside it.
+`@snipe/rules-security-js` installed beside it.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended", "codelaw:ts/recommended", "codelaw:sec-ts/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended", "snipe:ts/recommended", "snipe:sec-ts/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` does not add it: a security pack is chosen, not detected.
+`snipe init` does not add it: a security pack is chosen, not detected.
 
 ## Presets
 
@@ -27,7 +27,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -38,14 +38,14 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 <!-- /rule-docs:fix-ladder -->
 
 `recommended` holds the 10 high-confidence rules, at `error`; `strict` adds the 6 heuristic ones, at `warn`, so a team can start without noise.
-3 rules offer a suggested fix; the other 13 are `manual`, and each names the safe API in its `How to fix` steps, which the `codelaw-fix` skill walks through.
+3 rules offer a suggested fix; the other 13 are `manual`, and each names the safe API in its `How to fix` steps, which the `snipe-fix` skill walks through.
 
 ## Rules
 
 Every rule carries `security: { cwe, owasp, severity }` ([SR-RULE-FORMAT](../../records/0112_rule-format.md) decision 2a), so
 
 - its finding names the CWE (`sec-ts/<rule> (CWE-79) …`);
-- `codelaw rules --tag cwe:79` and `--tag owasp:A05` find it, and `codelaw rules --security-coverage` puts it in the OWASP Top 10:2025 matrix;
+- `snipe rules --tag cwe:79` and `--tag owasp:A05` find it, and `snipe rules --security-coverage` puts it in the OWASP Top 10:2025 matrix;
 - SARIF carries its `security` and `external/cwe/cwe-<n>` tags and a `security-severity` that GitHub code scanning ranks by
   ([SR-CLI-MCP](../../records/0115_cli-and-mcp.md) decision 4).
 
@@ -82,7 +82,7 @@ Every rule carries `security: { cwe, owasp, severity }` ([SR-RULE-FORMAT](../../
 
 ## Syntax, not types
 
-codelaw reads one file's syntax; it has no type checker. So 'typed `any`' means the word `any` is written there (`sec-ts/no-any-request-handler`), and 'a validator in
+snipe reads one file's syntax; it has no type checker. So 'typed `any`' means the word `any` is written there (`sec-ts/no-any-request-handler`), and 'a validator in
 the function' means a call to one of the rule's `validators` appears in the function or one around it (`sec-ts/no-unchecked-cast-of-input`,
 `sec-ts/next-server-action-validation`): zod, valibot, yup, joi, class-validator, superstruct and typia matched by the module they are imported from, and a schema's
 `parse`, `safeParse` or `validate`; add your own with `validators = [{ name = "checkInput", module = "@acme/validation" }]`, or make it the only one with
@@ -102,5 +102,5 @@ None of these rules uses `from_source:`: they match a call, a decorator or a set
 ## Not ported, and why
 
 Nothing here is ported from another tool's rules: eslint-plugin-security has no TypeScript-specific rules, and typescript-eslint's security-relevant rules (`no-explicit-any`, `no-unsafe-*`) need type
-information. The catalogue was written from the Angular security guide, NestJS's validation and security docs, Next.js's data-security guide, Prisma's raw-query docs and the OWASP cheat sheets, in codelaw's own words;
+information. The catalogue was written from the Angular security guide, NestJS's validation and security docs, Next.js's data-security guide, Prisma's raw-query docs and the OWASP cheat sheets, in snipe's own words;
 CodeQL's JavaScript queries (MIT) were read for ideas and nothing is copied. Rule sets under a copyleft or source-available licence (eslint-plugin-no-unsanitized, njsscan, Semgrep's rules) were not used (L2).

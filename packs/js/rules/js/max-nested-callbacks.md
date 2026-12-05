@@ -14,7 +14,7 @@ A function passed as an argument is not nested inside more than ten others (ESLi
 
 **Why:** Past that depth the code is a pyramid no reader can hold; promises, `async`/`await` or named functions flatten it.
 
-```codelaw
+```snipe
 utils:
   cb:
     any: [{ kind: arrow_function }, { kind: function_expression }]

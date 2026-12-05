@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A literal is checked when the file parses, and needs no double escaping.
 
-```codelaw
+```snipe
 
 match:
   any:

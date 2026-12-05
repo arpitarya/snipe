@@ -15,7 +15,7 @@ getter and a setter may share a name.
 
 **Why:** The later declaration replaces the earlier one, so one of them is dead code.
 
-```codelaw
+```snipe
 native: js/no-dupe-class-members
 ```
 

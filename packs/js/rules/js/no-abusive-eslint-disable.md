@@ -14,11 +14,11 @@ A comment that disables linting names the rules it disables.
 
 **Why:** A blanket disable hides every finding on the line, including ones nobody meant to accept.
 
-```codelaw
+```snipe
 
 match:
   kind: comment
-  regex: '^(//|/\*)\s*(eslint-disable|eslint-disable-line|eslint-disable-next-line|codelaw-ignore|codelaw-ignore-next-line)\s*(\*/)?$'
+  regex: '^(//|/\*)\s*(eslint-disable|eslint-disable-line|eslint-disable-next-line|snipe-ignore|snipe-ignore-next-line)\s*(\*/)?$'
 message: "Name the rules this comment turns off"
 ```
 

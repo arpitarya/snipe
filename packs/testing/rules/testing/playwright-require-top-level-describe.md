@@ -15,7 +15,7 @@ Every test and hook in a file is inside a `describe` block. Opt-in. The Playwrig
 
 **Why:** A top-level `describe` names the unit under test in every report line, and scopes the file's hooks.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -24,9 +24,9 @@ Filed at the end of session `90dc7c5f-b596-4ab7-912c-20a6994cb940`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-139-jsdoc` — 513 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-139-jsnat` — 513 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-174b` — 513 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-139-jsdoc` — 513 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-139-jsnat` — 513 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-174b` — 513 modified, staged, deleted or untracked files
 
 **Arpit, 2026-11-14 (voice docket):** *"If we don't need it, let's remove them and drop all of those."* — then, in text: *"file it"*.
 

@@ -15,7 +15,7 @@ A stub compares `sys.version_info` only with `<` or `>=`.
 
 **Why:** With `<` and `>=` the two branches split the versions cleanly; `<=`, `>`, `==` and `!=` leave the boundary version on the wrong side or out.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   has: {nthChild: 1, regex: '^sys\.version_info'}

@@ -12,7 +12,7 @@ A method that the class body turns into a classmethod by assignment, `from_text 
 
 **Why:** The decorator says what the method is where it is defined; an assignment further down says it after the reader has read the method as an ordinary one.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

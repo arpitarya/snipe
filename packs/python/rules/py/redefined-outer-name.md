@@ -14,7 +14,7 @@ A variable or parameter inside a function does not take the name of a variable, 
 
 **Why:** Inside the function the outer name is hidden, and an edit that meant the outer one gets the inner.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

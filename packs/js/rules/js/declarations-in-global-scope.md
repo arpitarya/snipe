@@ -14,7 +14,7 @@ A script (a file with no `import` or `export`) does not declare `var` variables 
 
 **Why:** In a classic script these become properties of the global object, shared with every other script on the page.
 
-```codelaw
+```snipe
 
 match:
   any: [{kind: variable_declaration}, {kind: function_declaration}]

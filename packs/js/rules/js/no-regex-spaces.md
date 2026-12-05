@@ -12,7 +12,7 @@ A regular expression writes several spaces as ` {n}`, not as a run of spaces.
 
 **Why:** A run of spaces is impossible to count by eye.
 
-```codelaw
+```snipe
 native: js/no-regex-spaces
 ```
 

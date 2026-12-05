@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The inner parentheses group nothing.
 
-```codelaw
+```snipe
 match:
   kind: argument_list
   has: {kind: parenthesized_expression, pattern: ($X), not: {has: {any: [{kind: generator_expression}, {kind: yield}, {kind: named_expression}]}}}

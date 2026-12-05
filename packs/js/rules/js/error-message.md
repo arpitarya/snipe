@@ -14,7 +14,7 @@ A built-in error is created with a non-empty message.
 
 **Why:** An error without a message says nothing in a log or a stack trace.
 
-```codelaw
+```snipe
 
 match:
   any:

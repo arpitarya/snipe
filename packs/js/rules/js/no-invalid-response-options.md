@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The call looks harmless and throws every time it runs.
 
-```codelaw
+```snipe
 match:
   kind: new_expression
   pattern: "new Response($B, $O)"

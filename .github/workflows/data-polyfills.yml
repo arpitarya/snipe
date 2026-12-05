@@ -1,7 +1,7 @@
-# data-polyfills — codelaw's polyfill table kept current (L6 decision 15;
+# data-polyfills — snipe's polyfill table kept current (L6 decision 15;
 # L11 D-53; W-175). Weekly, and by hand:
 #
-#     gh workflow run data-polyfills.yml -R arpitarya/codelaw
+#     gh workflow run data-polyfills.yml -R arpitarya/snipe
 #
 # `scripts/data-polyfills-check.py --refresh` reads core-js-compat's latest
 # published tarball from the npm registry (stdlib `urllib`: nothing is

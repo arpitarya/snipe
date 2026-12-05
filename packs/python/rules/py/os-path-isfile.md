@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `pathlib` keeps paths as objects, and its methods compose; mixing the two styles makes path code harder to read.
 
-```codelaw
+```snipe
 match:
   pattern: 'os.path.isfile($P)'
 message: "Use pathlib: `Path.is_file`"

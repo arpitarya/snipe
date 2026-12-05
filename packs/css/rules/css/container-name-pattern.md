@@ -15,13 +15,13 @@ Names given in `container-name`, `container` and `@container` match a pattern, k
 
 **Why:** A consistent naming scheme makes names predictable across a codebase.
 
-```codelaw
+```snipe
 native: css/container-name-pattern
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the container and every `@container` query that uses it (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the container and every `@container` query that uses it (the diff names each file).
 2. A pattern that isn't kebab-case, or a new name already taken, offers no rename: rename it by hand.
 
 ## Examples

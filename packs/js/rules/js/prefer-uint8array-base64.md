@@ -13,7 +13,7 @@ Bytes are encoded with `bytes.toBase64()` and decoded with `Uint8Array.fromBase6
 
 **Why:** The built-ins skip the binary string in between, and spreading a large array into `fromCharCode` can overflow the stack.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "btoa(String.fromCharCode(...$B))"

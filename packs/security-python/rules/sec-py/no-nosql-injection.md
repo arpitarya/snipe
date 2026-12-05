@@ -14,7 +14,7 @@ A value from the request is not used whole as a `pymongo` filter, and a `$where`
 
 **Why:** A JSON body such as `{"$ne": null}` or `{"$gt": ""}` in a query field matches every document, and `$where` runs JavaScript (CWE-943). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

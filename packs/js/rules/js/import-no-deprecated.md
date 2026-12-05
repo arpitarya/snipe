@@ -11,11 +11,11 @@ ported_from: [eslint-plugin-import/no-deprecated, eslint-plugin-import-x/no-depr
 since: 0.5.0
 ---
 
-An import of a name whose declaration carries a JSDoc `@deprecated` tag, and each use of the imported binding, is reported with the tag's note (`Deprecated: use fresh`). The tag is read on the declaration the name ends at, through re-exports; `ns.x` of a namespace import is reported at `x`. A tag on the module as a whole is not read. The graph's `graph/no-deprecated-usage` is another rule: it reads codelaw's own deprecations registry.
+An import of a name whose declaration carries a JSDoc `@deprecated` tag, and each use of the imported binding, is reported with the tag's note (`Deprecated: use fresh`). The tag is read on the declaration the name ends at, through re-exports; `ns.x` of a namespace import is reported at `x`. A tag on the module as a whole is not read. The graph's `graph/no-deprecated-usage` is another rule: it reads snipe's own deprecations registry.
 
 **Why:** a deprecated name is on its way out, and every import of it is a place that breaks when it goes.
 
-```codelaw
+```snipe
 graph:
   import:
     deprecated: jsdoc

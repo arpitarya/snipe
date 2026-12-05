@@ -13,7 +13,7 @@ A `TypeAlias`-annotated assignment or a `type` statement whose name starts with 
 
 **Why:** A private alias nothing refers to is dead code.
 
-```codelaw
+```snipe
 native: py/unused-private-type-alias
 ```
 

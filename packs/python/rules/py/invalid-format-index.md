@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `'{0[1]}'.format('a')` raises `IndexError` or `TypeError` when the line runs.
 
-```codelaw
+```snipe
 native: py/invalid-format-index
 ```
 

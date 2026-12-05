@@ -13,7 +13,7 @@ Loops do not use `continue`.
 
 **Why:** A `continue` jumps over the rest of the loop body; an `if` around it states the condition where it applies.
 
-```codelaw
+```snipe
 match:
   kind: continue_statement
   any:

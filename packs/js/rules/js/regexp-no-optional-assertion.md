@@ -12,7 +12,7 @@ An assertion isn't the whole of an optional group: `(?:\b)?` asserts nothing, si
 
 **Why:** The assertion looks like a check and isn't one.
 
-```codelaw
+```snipe
 native: js/regexp-no-optional-assertion
 ```
 

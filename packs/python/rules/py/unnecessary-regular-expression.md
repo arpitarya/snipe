@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A regex costs a compile and reads as if a pattern were involved.
 
-```codelaw
+```snipe
 match:
   pattern: re.sub($P, $R, $S)
 constraints:

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The constant is computed once and exactly.
 
-```codelaw
+```snipe
 match:
   pattern: "Math.sqrt(2)"
 message: "Use `Math.SQRT2`"

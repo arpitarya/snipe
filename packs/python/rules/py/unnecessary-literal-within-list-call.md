@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The outer call copies a list just built.
 
-```codelaw
+```snipe
 match:
   pattern: list([$$$A])
 message: "Drop the `list()` call"

@@ -14,7 +14,7 @@ A version string is not parsed with `map(int, v.split("."))`.
 
 **Why:** Versions like `1.2.0rc1` or `2.0.post1` raise ValueError; a version parser handles them.
 
-```codelaw
+```snipe
 match:
   pattern: map(int, $V.split("."))
 constraints:

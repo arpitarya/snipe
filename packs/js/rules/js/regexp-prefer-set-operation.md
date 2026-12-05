@@ -12,7 +12,7 @@ Under the `v` flag, `(?!a)\w` is written `[\w--a]`.
 
 **Why:** One class says it, without a lookaround.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-set-operation
 ```
 

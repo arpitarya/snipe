@@ -14,7 +14,7 @@ An `<img>` with empty `alt` has no `title`.
 
 **Why:** `alt=""` marks the image as decorative, while a `title` suggests it carries information; screen readers handle the mix inconsistently.
 
-```codelaw
+```snipe
 native: html/img-title
 ```
 

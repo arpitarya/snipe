@@ -16,7 +16,7 @@ A function with more than `max` statements (50 by default) is reported on its na
 
 **Why:** A long function does many things; each one named in its own function can be read, tested and reused alone.
 
-```codelaw
+```snipe
 native: py/too-many-statements
 ```
 

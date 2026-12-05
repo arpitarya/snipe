@@ -18,7 +18,7 @@ ball: done
 |---|---|---|---|
 | 1 | Walk `DEPENDENCIES.md` one unit at a time (docket style): what it does, what replacing it would cost, a recommendation | an informed ruling per unit | ✅ 2026-10-26, by voice: 32 cards |
 | 2 | Write each ruling into its row (`ratified YYYY-MM-DD` with his words, or `remove`) | the list is the truth | ✅ 29 ratified, 3 remove |
-| 3 | Each `remove` opens its own work item: codelaw's replacement first (L7 keeps every formatter), then the dependency goes | no gap in what codelaw does | ✅ one item for all three: W-67 |
+| 3 | Each `remove` opens its own work item: snipe's replacement first (L7 keeps every formatter), then the dependency goes | no gap in what snipe does | ✅ one item for all three: W-67 |
 
 **Arpit, 2026-10-26:** *"tell me what all dependencies do we have. We will ratify them one by one."*
 

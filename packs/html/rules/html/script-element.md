@@ -13,7 +13,7 @@ A `<script>` is closed with `</script>`, also when it has `src`; `<script … />
 
 **Why:** HTML ignores the `/>`, so the browser reads everything up to the next `</script>` as script and the content in between disappears.
 
-```codelaw
+```snipe
 native: html/script-element
 ```
 

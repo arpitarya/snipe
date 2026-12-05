@@ -14,7 +14,7 @@ The builtin `eval()` is not called.
 
 **Why:** `eval` runs any expression it is given; with input from outside, that is code injection.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, kind: identifier, regex: '^eval$', pattern: $F}

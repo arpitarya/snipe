@@ -13,7 +13,7 @@ A Google or NumPy docstring with a `Yields` section belongs to a function that h
 
 **Why:** Documentation of a yield that is not there misleads the caller.
 
-```codelaw
+```snipe
 native: py/redundant-yields-doc
 ```
 

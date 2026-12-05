@@ -14,7 +14,7 @@ An `if`, `elif`, `while` or conditional expression does not test a literal — a
 
 **Why:** The branch always or never runs; the test usually stands for a forgotten call or name.
 
-```codelaw
+```snipe
 utils:
   const: {any: [{kind: string}, {kind: integer}, {kind: float}, {kind: list}, {kind: dictionary}, {kind: tuple}, {kind: set}, {kind: none}, {kind: lambda}]}
 match:

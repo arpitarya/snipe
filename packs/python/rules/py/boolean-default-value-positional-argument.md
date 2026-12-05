@@ -14,7 +14,7 @@ A parameter whose default is `True` or `False` comes after `*`, so a caller name
 
 **Why:** A bare `True` at a call site says nothing about what it switches on.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: default_parameter

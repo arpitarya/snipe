@@ -12,7 +12,7 @@ The last section of a docstring is followed by a blank line before the closing q
 
 **Why:** The closing quotes are not part of the last section; the blank line says so.
 
-```codelaw
+```snipe
 native: py/missing-blank-line-after-last-section
 ```
 

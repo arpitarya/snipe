@@ -1,4 +1,4 @@
-// SR-EDITOR decision 4: codelaw.path, then node_modules/.bin, then
+// SR-EDITOR decision 4: snipe.path, then node_modules/.bin, then
 // .venv/bin (or the selected interpreter's), then the bundled binary.
 
 import { test } from "node:test";
@@ -10,27 +10,27 @@ function lookup(present: string[], over: Partial<Lookup> = {}): Lookup {
   return { folders: ["/repo"], extensionDir: "/ext", platform: "linux", exists: (f) => set.has(f), ...over };
 }
 
-const ALL = ["/repo/node_modules/.bin/codelaw", "/repo/.venv/bin/codelaw", "/py/bin/codelaw", "/ext/bin/codelaw"];
+const ALL = ["/repo/node_modules/.bin/snipe", "/repo/.venv/bin/snipe", "/py/bin/snipe", "/ext/bin/snipe"];
 
-test("the project's npm codelaw comes first", () => {
-  assert.deepEqual(findBinary(lookup(ALL, { python: "/py/bin/python" })), { path: "/repo/node_modules/.bin/codelaw", source: "node_modules" });
+test("the project's npm snipe comes first", () => {
+  assert.deepEqual(findBinary(lookup(ALL, { python: "/py/bin/python" })), { path: "/repo/node_modules/.bin/snipe", source: "node_modules" });
 });
 
 test("then the project's .venv", () => {
-  assert.deepEqual(findBinary(lookup(ALL.slice(1))), { path: "/repo/.venv/bin/codelaw", source: "venv" });
+  assert.deepEqual(findBinary(lookup(ALL.slice(1))), { path: "/repo/.venv/bin/snipe", source: "venv" });
 });
 
 test("then the selected Python interpreter's", () => {
-  assert.deepEqual(findBinary(lookup(ALL.slice(2), { python: "/py/bin/python" })), { path: "/py/bin/codelaw", source: "python" });
+  assert.deepEqual(findBinary(lookup(ALL.slice(2), { python: "/py/bin/python" })), { path: "/py/bin/snipe", source: "python" });
 });
 
 test("then the bundled binary", () => {
-  assert.deepEqual(findBinary(lookup(ALL.slice(2))), { path: "/ext/bin/codelaw", source: "bundled" });
+  assert.deepEqual(findBinary(lookup(ALL.slice(2))), { path: "/ext/bin/snipe", source: "bundled" });
 });
 
-test("codelaw.path wins over everything, relative to the first folder", () => {
-  assert.deepEqual(findBinary(lookup(ALL, { configured: "tools/codelaw" })), { path: "/repo/tools/codelaw", source: "codelaw.path" });
-  assert.deepEqual(findBinary(lookup(ALL, { configured: "/opt/codelaw" })), { path: "/opt/codelaw", source: "codelaw.path" });
+test("snipe.path wins over everything, relative to the first folder", () => {
+  assert.deepEqual(findBinary(lookup(ALL, { configured: "tools/snipe" })), { path: "/repo/tools/snipe", source: "snipe.path" });
+  assert.deepEqual(findBinary(lookup(ALL, { configured: "/opt/snipe" })), { path: "/opt/snipe", source: "snipe.path" });
 });
 
 test("none anywhere is undefined", () => {
@@ -39,16 +39,16 @@ test("none anywhere is undefined", () => {
 
 test("Windows names: .cmd shim, Scripts, .exe", () => {
   const win = (present: string[]) => lookup(present, { folders: ["C:\\repo"], extensionDir: "C:\\ext", platform: "win32" });
-  assert.equal(findBinary(win(["C:\\repo\\node_modules\\.bin\\codelaw.cmd"]))?.path, "C:\\repo\\node_modules\\.bin\\codelaw.cmd");
-  assert.equal(findBinary(win(["C:\\repo\\.venv\\Scripts\\codelaw.exe"]))?.path, "C:\\repo\\.venv\\Scripts\\codelaw.exe");
-  assert.equal(findBinary(win(["C:\\ext\\bin\\codelaw.exe"]))?.source, "bundled");
+  assert.equal(findBinary(win(["C:\\repo\\node_modules\\.bin\\snipe.cmd"]))?.path, "C:\\repo\\node_modules\\.bin\\snipe.cmd");
+  assert.equal(findBinary(win(["C:\\repo\\.venv\\Scripts\\snipe.exe"]))?.path, "C:\\repo\\.venv\\Scripts\\snipe.exe");
+  assert.equal(findBinary(win(["C:\\ext\\bin\\snipe.exe"]))?.source, "bundled");
 });
 
 import { traceBinary } from "../src/binary";
 
 test("the trace names each candidate and why it was or was not used", () => {
-  const t = traceBinary(lookup(["/repo/.venv/bin/codelaw", "/ext/bin/codelaw"], { python: "/py/bin/python" }));
-  assert.deepEqual(t.found, { path: "/repo/.venv/bin/codelaw", source: "venv" });
+  const t = traceBinary(lookup(["/repo/.venv/bin/snipe", "/ext/bin/snipe"], { python: "/py/bin/python" }));
+  assert.deepEqual(t.found, { path: "/repo/.venv/bin/snipe", source: "venv" });
   assert.deepEqual(
     t.tried.map((x) => [x.source, x.verdict]),
     [
@@ -60,11 +60,11 @@ test("the trace names each candidate and why it was or was not used", () => {
   );
 });
 
-test("the trace of nothing found lists every miss; codelaw.path is used even when absent", () => {
+test("the trace of nothing found lists every miss; snipe.path is used even when absent", () => {
   const none = traceBinary(lookup([]));
   assert.equal(none.found, undefined);
   assert.deepEqual(none.tried.map((x) => x.verdict), ["missing", "missing", "missing"]);
-  const set = traceBinary(lookup([], { configured: "/opt/codelaw" }));
-  assert.equal(set.found?.source, "codelaw.path");
+  const set = traceBinary(lookup([], { configured: "/opt/snipe" }));
+  assert.equal(set.found?.source, "snipe.path");
   assert.equal(set.tried[0].verdict, "used (not found on disk)");
 });

@@ -14,7 +14,7 @@ Each item of a `__slots__` list, tuple or set is a non-empty string.
 
 **Why:** Python raises `TypeError` at class creation for anything else.
 
-```codelaw
+```snipe
 match:
   any: [{kind: integer}, {kind: float}, {kind: none}, {kind: 'true'}, {kind: 'false'}, {kind: string, regex: '^[rbuRBU]*(""|'''')$'}]
   inside:

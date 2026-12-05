@@ -20,7 +20,7 @@ An HTML file has at most `max` lines (400 by default). It applies to whole
 
 **Why:** A very long page is hard to read and review and usually holds parts
 that want their own component, partial or include. Neither html-validate nor
-HTMLHint has a rule for it, so these defaults are codelaw's own. The
+HTMLHint has a rule for it, so these defaults are snipe's own. The
 `html/size` preset turns it on.
 
 A line holding markup and a comment counts as markup. With `skip_embedded`,
@@ -28,7 +28,7 @@ only the lines wholly inside a `<script>` or `<style>` body are left out; the
 tag lines count. The finding is reported once, on the first line over the
 limit: "412 lines (max 400; blank lines and comments not counted)".
 
-```codelaw
+```snipe
 native: html/max-lines
 ```
 

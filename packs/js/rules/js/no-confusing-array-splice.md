@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The splice form makes a reader decode three arguments to see a one-element replacement.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -32,7 +32,7 @@ The project graph answers for Python what it answers for JavaScript. Rows: Pylin
 
 | DoD | what | state |
 |---|---|---|
-| 1 · graph | Python import resolution and class bases in the graph, with tests | ✅ `crates/codelaw-graph/src/pynames.rs`, `pynames_tests.rs` (15 tests on virtual repos) |
+| 1 · graph | Python import resolution and class bases in the graph, with tests | ✅ `crates/snipe-graph/src/pynames.rs`, `pynames_tests.rs` (15 tests on virtual repos) |
 | 2 · rules | the six, in an opt-in preset as `js/project` is | ✅ `py/project` (7 rules with `graph/no-unused-exports`), all `preview` |
 | 3 · L8 | the graph's cost measured; nothing on by default that a cold check pays for | ✅ measured, see *What was built* |
 

@@ -12,7 +12,7 @@ A fragment with no `key` is written with the short syntax `<>…</>`, not `<Reac
 
 **Why:** The short syntax is the same fragment with less to read.
 
-```codelaw
+```snipe
 match:
   kind: jsx_element
   all:

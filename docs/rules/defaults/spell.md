@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#spell).
 
-- **Installed by `codelaw init` when:** every repo, unless `--no-spell`.
+- **Installed by `snipe init` when:** every repo, unless `--no-spell`.
 - **Rules:** 7 — 0 on, 3 on with `preview = true`, 3 off in an opt-in preset, 1 in no preset.
 
 ## Presets

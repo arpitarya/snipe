@@ -13,7 +13,7 @@ A DOM element with `onMouseOver` also has `onFocus`, and one with `onMouseOut` a
 
 **Why:** Whatever appears on hover must also appear on keyboard focus, or keyboard users never see it.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

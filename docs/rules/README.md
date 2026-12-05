@@ -8,7 +8,7 @@
 
 ```toml
 preview = true                                   # every pack rule is preview today
-extends = ["codelaw:js/recommended"]             # a preset turns rules on and loads its pack
+extends = ["snipe:js/recommended"]             # a preset turns rules on and loads its pack
 
 [rules]
 "js/no-console" = "warn"                         # 1. a severity: error | warn | info | off
@@ -28,49 +28,49 @@ remap = { error = "warn" }
 
 - **Precedence, last wins:** defaults → `.editorconfig` → root config → nested config → profile rules → scopes → profile scopes → environment → flags.
 - **Strict:** an unknown key, rule id or option, or a value of the wrong type, stops the run with exit 2.
-- **Traceable:** `codelaw config --print --for <file>` shows each value and where it came from.
+- **Traceable:** `snipe config --print --for <file>` shows each value and where it came from.
 - **Full reference:** [SR-CONFIG](../../records/0110_config.md).
 
 ## What a fresh install turns on
 
-**[On and off by default](defaults.md):** every pack, every preset and every rule, and what `codelaw init` writes.
+**[On and off by default](defaults.md):** every pack, every preset and every rule, and what `snipe init` writes.
 
 ## Packs
 
 | Pack | npm | PyPI | Rules | With options |
 |---|---|---|---|---|
-| [js](#js) | `@codelaw/rules-js` | `codelaw-rules-js` | 970 | 64 |
-| [ts](#ts) | `@codelaw/rules-ts` | — | 67 | 2 |
-| [react](#react) | `@codelaw/rules-react` | `codelaw-rules-react` | 163 | 10 |
-| [node](#node) | `@codelaw/rules-node` | — | 41 | 4 |
-| [stencil](#stencil) | `@codelaw/rules-stencil` | — | 18 | 3 |
-| [html](#html) | `@codelaw/rules-html` | `codelaw-rules-html` | 85 | 24 |
-| [css](#css) | `@codelaw/rules-css` | `codelaw-rules-css` | 153 | 83 |
-| [scss](#scss) | `@codelaw/rules-scss` | `codelaw-rules-scss` | 51 | 10 |
-| [css-modules](#css-modules) | `@codelaw/rules-css-modules` | — | 5 | 1 |
-| [data](#data) | `@codelaw/rules-data` | `codelaw-rules-data` | 58 | 20 |
-| [tanstack-query](#tanstack-query) | `@codelaw/rules-tanstack-query` | — | 14 | 1 |
-| [redux-toolkit](#redux-toolkit) | `@codelaw/rules-redux-toolkit` | — | 12 | 1 |
-| [security-js](#security-js) | `@codelaw/rules-security-js` | `codelaw-rules-security-js` | 68 | 4 |
-| [security-ts](#security-ts) | `@codelaw/rules-security-ts` | — | 16 | 3 |
-| [security-html](#security-html) | `@codelaw/rules-security-html` | `codelaw-rules-security-html` | 19 | 1 |
-| [spell](#spell) | `@codelaw/rules-spell` | `codelaw-rules-spell` | 7 | 1 |
-| [deps](#deps) | `@codelaw/rules-deps` | `codelaw-rules-deps` | 8 | 0 |
-| [nextjs](#nextjs) | `@codelaw/rules-nextjs` | — | 22 | 0 |
-| [testing](#testing) | `@codelaw/rules-testing` | — | 174 | 10 |
-| [tailwind](#tailwind) | `@codelaw/rules-tailwind` | `codelaw-rules-tailwind` | 8 | 2 |
-| [python](#python) | — | `codelaw-rules-python` | 915 | 51 |
-| [security-python](#security-python) | — | `codelaw-rules-security-python` | 66 | 0 |
-| [django](#django) | — | `codelaw-rules-django` | 7 | 0 |
-| [fastapi](#fastapi) | — | `codelaw-rules-fastapi` | 3 | 0 |
-| [airflow](#airflow) | — | `codelaw-rules-airflow` | 8 | 0 |
-| [numpy](#numpy) | — | `codelaw-rules-numpy` | 4 | 0 |
-| [pandas](#pandas) | — | `codelaw-rules-pandas` | 12 | 0 |
-| [engine](engine.md) | in `codelaw` | in `codelaw` | 28 | 0 |
+| [js](#js) | `@snipe/rules-js` | `snipe-rules-js` | 970 | 64 |
+| [ts](#ts) | `@snipe/rules-ts` | — | 67 | 2 |
+| [react](#react) | `@snipe/rules-react` | `snipe-rules-react` | 163 | 10 |
+| [node](#node) | `@snipe/rules-node` | — | 41 | 4 |
+| [stencil](#stencil) | `@snipe/rules-stencil` | — | 18 | 3 |
+| [html](#html) | `@snipe/rules-html` | `snipe-rules-html` | 85 | 24 |
+| [css](#css) | `@snipe/rules-css` | `snipe-rules-css` | 153 | 83 |
+| [scss](#scss) | `@snipe/rules-scss` | `snipe-rules-scss` | 51 | 10 |
+| [css-modules](#css-modules) | `@snipe/rules-css-modules` | — | 5 | 1 |
+| [data](#data) | `@snipe/rules-data` | `snipe-rules-data` | 58 | 20 |
+| [tanstack-query](#tanstack-query) | `@snipe/rules-tanstack-query` | — | 14 | 1 |
+| [redux-toolkit](#redux-toolkit) | `@snipe/rules-redux-toolkit` | — | 12 | 1 |
+| [security-js](#security-js) | `@snipe/rules-security-js` | `snipe-rules-security-js` | 68 | 4 |
+| [security-ts](#security-ts) | `@snipe/rules-security-ts` | — | 16 | 3 |
+| [security-html](#security-html) | `@snipe/rules-security-html` | `snipe-rules-security-html` | 19 | 1 |
+| [spell](#spell) | `@snipe/rules-spell` | `snipe-rules-spell` | 7 | 1 |
+| [deps](#deps) | `@snipe/rules-deps` | `snipe-rules-deps` | 8 | 0 |
+| [nextjs](#nextjs) | `@snipe/rules-nextjs` | — | 22 | 0 |
+| [testing](#testing) | `@snipe/rules-testing` | — | 174 | 10 |
+| [tailwind](#tailwind) | `@snipe/rules-tailwind` | `snipe-rules-tailwind` | 8 | 2 |
+| [python](#python) | — | `snipe-rules-python` | 915 | 51 |
+| [security-python](#security-python) | — | `snipe-rules-security-python` | 66 | 0 |
+| [django](#django) | — | `snipe-rules-django` | 7 | 0 |
+| [fastapi](#fastapi) | — | `snipe-rules-fastapi` | 3 | 0 |
+| [airflow](#airflow) | — | `snipe-rules-airflow` | 8 | 0 |
+| [numpy](#numpy) | — | `snipe-rules-numpy` | 4 | 0 |
+| [pandas](#pandas) | — | `snipe-rules-pandas` | 12 | 0 |
+| [engine](engine.md) | in `snipe` | in `snipe` | 28 | 0 |
 
 ## js
 
-Presets: `codelaw:js/recommended` · `codelaw:js/typescript` · `codelaw:js/conventions` · `codelaw:js/project` · `codelaw:js/size` · `codelaw:js/markers` · `codelaw:js/jsdoc` · `codelaw:js/strict` · `codelaw:js/taste` · `codelaw:js/sonarjs` · `codelaw:js/regexp`.
+Presets: `snipe:js/recommended` · `snipe:js/typescript` · `snipe:js/conventions` · `snipe:js/project` · `snipe:js/size` · `snipe:js/markers` · `snipe:js/jsdoc` · `snipe:js/strict` · `snipe:js/taste` · `snipe:js/sonarjs` · `snipe:js/regexp`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1047,7 +1047,7 @@ Presets: `codelaw:js/recommended` · `codelaw:js/typescript` · `codelaw:js/conv
 
 ## ts
 
-Presets: `codelaw:ts/recommended` · `codelaw:ts/conventions` · `codelaw:ts/type-checked`.
+Presets: `snipe:ts/recommended` · `snipe:ts/conventions` · `snipe:ts/type-checked`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1121,7 +1121,7 @@ Presets: `codelaw:ts/recommended` · `codelaw:ts/conventions` · `codelaw:ts/typ
 
 ## react
 
-Presets: `codelaw:react/recommended` · `codelaw:react/a11y` · `codelaw:react/conventions` · `codelaw:react/size`.
+Presets: `snipe:react/recommended` · `snipe:react/a11y` · `snipe:react/conventions` · `snipe:react/size`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1291,7 +1291,7 @@ Presets: `codelaw:react/recommended` · `codelaw:react/a11y` · `codelaw:react/c
 
 ## node
 
-Presets: `codelaw:node/recommended`.
+Presets: `snipe:node/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1339,7 +1339,7 @@ Presets: `codelaw:node/recommended`.
 
 ## stencil
 
-Presets: `codelaw:stencil/recommended` · `codelaw:stencil/conventions`.
+Presets: `snipe:stencil/recommended` · `snipe:stencil/conventions`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1364,7 +1364,7 @@ Presets: `codelaw:stencil/recommended` · `codelaw:stencil/conventions`.
 
 ## html
 
-Presets: `codelaw:html/recommended` · `codelaw:html/a11y` · `codelaw:html/document` · `codelaw:html/conventions` · `codelaw:html/security` · `codelaw:html/size` · `codelaw:html/markers`.
+Presets: `snipe:html/recommended` · `snipe:html/a11y` · `snipe:html/document` · `snipe:html/conventions` · `snipe:html/security` · `snipe:html/size` · `snipe:html/markers`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1456,7 +1456,7 @@ Presets: `codelaw:html/recommended` · `codelaw:html/a11y` · `codelaw:html/docu
 
 ## css
 
-Presets: `codelaw:css/recommended` · `codelaw:css/standard` · `codelaw:css/conventions` · `codelaw:css/project` · `codelaw:css/size` · `codelaw:css/markers`.
+Presets: `snipe:css/recommended` · `snipe:css/standard` · `snipe:css/conventions` · `snipe:css/project` · `snipe:css/size` · `snipe:css/markers`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1616,7 +1616,7 @@ Presets: `codelaw:css/recommended` · `codelaw:css/standard` · `codelaw:css/con
 
 ## scss
 
-Presets: `codelaw:scss/recommended` · `codelaw:scss/strict` · `codelaw:scss/markers`.
+Presets: `snipe:scss/recommended` · `snipe:scss/strict` · `snipe:scss/markers`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1674,7 +1674,7 @@ Presets: `codelaw:scss/recommended` · `codelaw:scss/strict` · `codelaw:scss/ma
 
 ## css-modules
 
-Presets: `codelaw:css-modules/recommended` · `codelaw:css-modules/strict`.
+Presets: `snipe:css-modules/recommended` · `snipe:css-modules/strict`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1686,7 +1686,7 @@ Presets: `codelaw:css-modules/recommended` · `codelaw:css-modules/strict`.
 
 ## data
 
-Presets: `codelaw:data/recommended` · `codelaw:md/recommended` · `codelaw:data/package-json` · `codelaw:data/tsconfig` · `codelaw:data/pyproject` · `codelaw:data/github-actions` · `codelaw:data/conventions` · `codelaw:data/markers` · `codelaw:data/codeowners`.
+Presets: `snipe:data/recommended` · `snipe:md/recommended` · `snipe:data/package-json` · `snipe:data/tsconfig` · `snipe:data/pyproject` · `snipe:data/github-actions` · `snipe:data/conventions` · `snipe:data/markers` · `snipe:data/codeowners`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1751,7 +1751,7 @@ Presets: `codelaw:data/recommended` · `codelaw:md/recommended` · `codelaw:data
 
 ## tanstack-query
 
-Presets: `codelaw:tanstack-query/recommended`.
+Presets: `snipe:tanstack-query/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1772,7 +1772,7 @@ Presets: `codelaw:tanstack-query/recommended`.
 
 ## redux-toolkit
 
-Presets: `codelaw:redux-toolkit/recommended`.
+Presets: `snipe:redux-toolkit/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1791,7 +1791,7 @@ Presets: `codelaw:redux-toolkit/recommended`.
 
 ## security-js
 
-Presets: `codelaw:sec-js/recommended` · `codelaw:sec-js/strict`.
+Presets: `snipe:sec-js/recommended` · `snipe:sec-js/strict`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1866,7 +1866,7 @@ Presets: `codelaw:sec-js/recommended` · `codelaw:sec-js/strict`.
 
 ## security-ts
 
-Presets: `codelaw:sec-ts/recommended` · `codelaw:sec-ts/strict`.
+Presets: `snipe:sec-ts/recommended` · `snipe:sec-ts/strict`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1889,7 +1889,7 @@ Presets: `codelaw:sec-ts/recommended` · `codelaw:sec-ts/strict`.
 
 ## security-html
 
-Presets: `codelaw:sec-html/recommended` · `codelaw:sec-html/strict`.
+Presets: `snipe:sec-html/recommended` · `snipe:sec-html/strict`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1915,7 +1915,7 @@ Presets: `codelaw:sec-html/recommended` · `codelaw:sec-html/strict`.
 
 ## spell
 
-Presets: `codelaw:spell/recommended` · `codelaw:spell/strict`.
+Presets: `snipe:spell/recommended` · `snipe:spell/strict`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1929,7 +1929,7 @@ Presets: `codelaw:spell/recommended` · `codelaw:spell/strict`.
 
 ## deps
 
-Presets: `codelaw:deps/recommended`.
+Presets: `snipe:deps/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1944,7 +1944,7 @@ Presets: `codelaw:deps/recommended`.
 
 ## nextjs
 
-Presets: `codelaw:next/recommended`.
+Presets: `snipe:next/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -1973,7 +1973,7 @@ Presets: `codelaw:next/recommended`.
 
 ## testing
 
-Presets: `codelaw:testing/jest` · `codelaw:testing/vitest` · `codelaw:testing/testing-library` · `codelaw:testing/playwright`.
+Presets: `snipe:testing/jest` · `snipe:testing/vitest` · `snipe:testing/testing-library` · `snipe:testing/playwright`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -2154,7 +2154,7 @@ Presets: `codelaw:testing/jest` · `codelaw:testing/vitest` · `codelaw:testing/
 
 ## tailwind
 
-Presets: `codelaw:tailwind/recommended`.
+Presets: `snipe:tailwind/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -2169,7 +2169,7 @@ Presets: `codelaw:tailwind/recommended`.
 
 ## python
 
-Presets: `codelaw:py/recommended` · `codelaw:py/conventions` · `codelaw:py/project` · `codelaw:py/size` · `codelaw:py/markers` · `codelaw:py/strict` · `codelaw:py/pylint` · `codelaw:py/pydocstyle`.
+Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` · `snipe:py/size` · `snipe:py/markers` · `snipe:py/strict` · `snipe:py/pylint` · `snipe:py/pydocstyle`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -3091,7 +3091,7 @@ Presets: `codelaw:py/recommended` · `codelaw:py/conventions` · `codelaw:py/pro
 
 ## security-python
 
-Presets: `codelaw:sec-py/recommended` · `codelaw:sec-py/strict`.
+Presets: `snipe:sec-py/recommended` · `snipe:sec-py/strict`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -3164,7 +3164,7 @@ Presets: `codelaw:sec-py/recommended` · `codelaw:sec-py/strict`.
 
 ## django
 
-Presets: `codelaw:django/recommended`.
+Presets: `snipe:django/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -3178,7 +3178,7 @@ Presets: `codelaw:django/recommended`.
 
 ## fastapi
 
-Presets: `codelaw:fastapi/recommended`.
+Presets: `snipe:fastapi/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -3188,7 +3188,7 @@ Presets: `codelaw:fastapi/recommended`.
 
 ## airflow
 
-Presets: `codelaw:airflow/recommended`.
+Presets: `snipe:airflow/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -3203,7 +3203,7 @@ Presets: `codelaw:airflow/recommended`.
 
 ## numpy
 
-Presets: `codelaw:numpy/recommended`.
+Presets: `snipe:numpy/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|
@@ -3214,7 +3214,7 @@ Presets: `codelaw:numpy/recommended`.
 
 ## pandas
 
-Presets: `codelaw:pandas/recommended`.
+Presets: `snipe:pandas/recommended`.
 
 | Rule | What it checks | Fix | Options | Turned on by |
 |---|---|---|---|---|

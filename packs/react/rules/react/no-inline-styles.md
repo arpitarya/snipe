@@ -14,7 +14,7 @@ A JSX element does not take a `style={{ … }}` object literal. A `style` set to
 
 **Why:** An inline style builds a new object on every render, cannot use media queries, pseudo-classes or a theme, and sits outside the project's stylesheets.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   all:

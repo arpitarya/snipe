@@ -13,7 +13,7 @@ Values are read with `.loc`, not `.at`.
 
 **Why:** `.loc` does everything `.at` does and more; one accessor reads more consistently.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   all:

@@ -16,7 +16,7 @@ A matcher the project lists by name in `matchers` is reported: `matchers = ["toB
 
 **Why:** A project bans a matcher when a stricter one says more (`toBe(false)` over `toBeFalsy()`).
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -13,7 +13,7 @@ A promise chain used as a statement on its own ends with `.catch()`; otherwise i
 
 **Why:** A rejection in a chain nobody returns, awaits or catches becomes an unhandled rejection — in Node, a crash.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   all:

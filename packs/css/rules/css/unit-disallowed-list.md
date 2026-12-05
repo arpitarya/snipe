@@ -16,7 +16,7 @@ No unit named in the `list` option is used. With no option set, the rule does no
 
 **Why:** A project keeps to the subset of CSS it has agreed on.
 
-```codelaw
+```snipe
 native: css/unit-disallowed-list
 ```
 

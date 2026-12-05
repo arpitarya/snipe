@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The `and`/`or` idiom returns `c` when `b` is falsy, which is rarely meant.
 
-```codelaw
+```snipe
 match:
   pattern: $A and $B or $C
   not: {inside: {kind: boolean_operator}}

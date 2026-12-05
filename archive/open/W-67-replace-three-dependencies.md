@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-67
-description: "Arpit, 2026-10-26 (W-66, by voice): remove strsim, anyhow and postcard — replace each with codelaw's own code, then drop them from Cargo.toml and DEPENDENCIES.md."
+description: "Arpit, 2026-10-26 (W-66, by voice): remove strsim, anyhow and postcard — replace each with snipe's own code, then drop them from Cargo.toml and DEPENDENCIES.md."
 item: W-67
 filed: 2026-10-26
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -10,15 +10,15 @@ updated_by: "Arpit (Cowork, Opus 5.5)"
 ball: agent
 ---
 
-# W-67 — replace `strsim`, `anyhow` and `postcard` with codelaw's own code (L11)
+# W-67 — replace `strsim`, `anyhow` and `postcard` with snipe's own code (L11)
 
 ## At a glance
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | **`strsim` (D-23):** write `levenshtein` and `jaro_winkler` in `codelaw-core` (~60 lines, with tests against known pairs); switch `codelaw-config/src/lib.rs:54`, `codelaw-match/src/schema.rs:340–341`, `codelaw-match/src/target.rs:405` | "did you mean …?" with no crate | ⏳ |
-| 2 | **`anyhow` (D-24):** declared in `crates/codelaw-format/Cargo.toml` and used nowhere in `src/` — delete the line; if a build proves a use, replace it with a plain `Result<_, String>` or a small error enum | one fewer crate, likely for free | ⏳ |
-| 3 | **`postcard` (D-20):** a codelaw cache format in `codelaw-cache` — length-prefixed little-endian fields for the cached types, behind the existing `HEADER`; bump the header's version so old cache files are ignored and rebuilt | the cache with no crate; a bad file is a miss, never a crash | ⏳ |
+| 1 | **`strsim` (D-23):** write `levenshtein` and `jaro_winkler` in `snipe-core` (~60 lines, with tests against known pairs); switch `snipe-config/src/lib.rs:54`, `snipe-match/src/schema.rs:340–341`, `snipe-match/src/target.rs:405` | "did you mean …?" with no crate | ⏳ |
+| 2 | **`anyhow` (D-24):** declared in `crates/snipe-format/Cargo.toml` and used nowhere in `src/` — delete the line; if a build proves a use, replace it with a plain `Result<_, String>` or a small error enum | one fewer crate, likely for free | ⏳ |
+| 3 | **`postcard` (D-20):** a snipe cache format in `snipe-cache` — length-prefixed little-endian fields for the cached types, behind the existing `HEADER`; bump the header's version so old cache files are ignored and rebuilt | the cache with no crate; a bad file is a miss, never a crash | ⏳ |
 | 4 | Drop the three from the workspace `Cargo.toml` and the crates; `Cargo.lock` shrinks; delete rows D-20, D-23, D-24 from `DEPENDENCIES.md` | L11's list matches the tree | ⏳ |
 | 5 | L8: `check_warm_10k` and the cache read/write measured before and after | no slower | ⏳ |
 

@@ -13,7 +13,7 @@ A map's string keys are quoted: `("small": 1px)`.
 
 **Why:** An unquoted key that happens to be a colour name is a colour.
 
-```codelaw
+```snipe
 native: scss/map-keys-quotes
 ```
 

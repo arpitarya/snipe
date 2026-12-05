@@ -13,7 +13,7 @@ An `<a target="_blank">` with an `href` also has `rel="noreferrer"`.
 **Why:** Without it, older browsers give the opened page a handle on this one (`window.opener`), and
 the referrer leaks.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: ^target=["']_blank["']$

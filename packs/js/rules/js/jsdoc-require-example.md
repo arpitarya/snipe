@@ -14,7 +14,7 @@ A JSDoc block on a function, method or function-valued `const` includes an `@exa
 
 **Why:** An example shows how to call the function faster than any description, and is what readers copy.
 
-```codelaw
+```snipe
 utils:
   fn-value:
     has:

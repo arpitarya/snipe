@@ -13,7 +13,7 @@ The result of `.sort()` is not used as a value; `.toSorted()` returns a sorted c
 
 **Why:** `.sort()` sorts the array in place and returns it, so code that uses the result also reorders the original.
 
-```codelaw
+```snipe
 
 match:
   pattern: $A.sort($$$X)

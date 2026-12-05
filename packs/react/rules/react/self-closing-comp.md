@@ -13,7 +13,7 @@ An element with no children is written self-closing: `<Spinner />`, not `<Spinne
 
 **Why:** The closing tag carries no information when there is nothing between the tags.
 
-```codelaw
+```snipe
 match:
   kind: jsx_element
   pattern: $E

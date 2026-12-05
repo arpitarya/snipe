@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Without it a failing command returns quietly; stating `check` makes the choice visible.
 
-```codelaw
+```snipe
 match:
   pattern: subprocess.run($$$A)
   has:

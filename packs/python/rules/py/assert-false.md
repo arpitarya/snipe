@@ -13,7 +13,7 @@ Code that must never be reached raises `AssertionError` instead of using `assert
 
 **Why:** `python -O` removes asserts, so the check silently disappears.
 
-```codelaw
+```snipe
 native: py/assert-false
 ```
 

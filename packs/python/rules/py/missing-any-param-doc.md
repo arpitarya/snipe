@@ -15,7 +15,7 @@ A function that has parameters (besides `self` and `cls`) and a docstring that d
 
 **Why:** A docstring that never mentions the parameters sends the reader to the code.
 
-```codelaw
+```snipe
 native: py/missing-any-param-doc
 ```
 

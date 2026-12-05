@@ -14,7 +14,7 @@ A `.format()` call passes an argument for every `{}`, `{0}` and `{name}` field.
 
 **Why:** A missing argument raises `IndexError` or `KeyError` when the string is formatted.
 
-```codelaw
+```snipe
 native: py/format-missing-argument
 ```
 

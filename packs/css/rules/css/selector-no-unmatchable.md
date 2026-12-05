@@ -14,7 +14,7 @@ A compound selector doesn't name two ids, two types, or anything after a pseudo-
 
 **Why:** It matches nothing, so its rule never applies.
 
-```codelaw
+```snipe
 native: css/selector-no-unmatchable
 ```
 

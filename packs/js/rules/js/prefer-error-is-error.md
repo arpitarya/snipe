@@ -12,7 +12,7 @@ Whether a value is an error is tested with `Error.isError(value)`, not `value in
 
 **Why:** `instanceof` fails for an error made in another realm (an iframe, a worker, a `vm` context); `Error.isError` checks the internal slot every error has.
 
-```codelaw
+```snipe
 match:
   pattern: "$X instanceof Error"
 message: "Test with `Error.isError($X)`"

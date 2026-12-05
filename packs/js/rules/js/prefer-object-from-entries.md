@@ -12,7 +12,7 @@ An object built from a list of key-value pairs is built with `Object.fromEntries
 
 **Why:** `Object.fromEntries` names the operation, and does not copy the object once per pair as the spread form does.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$P.reduce(($O, [$K, $V]) => ({ ...$O, [$K]: $V }), {})"

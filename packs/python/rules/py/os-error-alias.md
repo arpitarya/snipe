@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** They are all aliases of `OSError` since Python 3.3.
 
-```codelaw
+```snipe
 match:
   any: [{kind: identifier}, {kind: attribute}]
   regex: '^(IOError|EnvironmentError|WindowsError|socket\.error|select\.error|mmap\.error)$'

@@ -14,7 +14,7 @@ A seed phrase gives full control of every key derived from it. A string literal 
 
 **Why:** Anyone who reads the repository, or its history, owns the wallet.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

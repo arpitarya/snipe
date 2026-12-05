@@ -13,7 +13,7 @@ An AWS CDK EC2 `Volume` is not created with `encrypted: false`.
 
 **Why:** An unencrypted volume or its snapshots expose the data.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `today()` returns a naive local time.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^datetime\.datetime\.today$'}

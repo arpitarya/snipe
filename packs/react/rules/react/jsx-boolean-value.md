@@ -12,7 +12,7 @@ A prop set to `{true}` is written as the bare prop name: `<Input disabled />`.
 
 **Why:** `disabled` and `disabled={true}` mean the same; one spelling reads faster.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   all:

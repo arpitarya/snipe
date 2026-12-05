@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `codelaw-rules-django` (PyPI) |
+| **Pack** | `snipe-rules-django` (PyPI) |
 | **Languages** | Python |
-| **Turned on by** | `codelaw:django/recommended` at `warn` |
+| **Turned on by** | `snipe:django/recommended` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (swapping the two decorators changes which function is connected; the reviewer confirms the wrapper order was not deliberate (offered only when `@receiver` is the second of exactly those two)) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (swapping the two decorators changes which function is connected; the reviewer confirms the wrapper order was not deliberate (offered only when `@receiver` is the second of exactly those two)) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Ported from** | `ruff/DJ013` |
@@ -24,25 +24,25 @@
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install codelaw-rules-django
+pip install snipe-rules-django
 ```
 
-**Then extend a preset that turns it on** — `codelaw:django/recommended` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:django/recommended` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:django/recommended"]
+extends = ["snipe:django/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -68,7 +68,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -82,13 +82,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "django/django-non-leading-receiver-decorator" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "django/django-non-leading-receiver-decorator": {"severity": "warn"}
     }
@@ -98,15 +98,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **Python:** `# codelaw-ignore django/django-non-leading-receiver-decorator: <reason>`
-- **Dated:** `# codelaw-ignore django/django-non-leading-receiver-decorator expires=2026-12-31 by=you@example.com: <reason>`
+- **Python:** `# snipe-ignore django/django-non-leading-receiver-decorator: <reason>`
+- **Dated:** `# snipe-ignore django/django-non-leading-receiver-decorator expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule django/django-non-leading-receiver-decorator --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule django/django-non-leading-receiver-decorator --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -114,9 +114,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain django/django-non-leading-receiver-decorator       # what it wants, why, how to fix
-codelaw check --rule django/django-non-leading-receiver-decorator  # only this rule
-codelaw config --print --for <file>                                # the resolved setting, and where it came from
+snipe explain django/django-non-leading-receiver-decorator       # what it wants, why, how to fix
+snipe check --rule django/django-non-leading-receiver-decorator  # only this rule
+snipe config --print --for <file>                                # the resolved setting, and where it came from
 ```
 
 ## How to fix

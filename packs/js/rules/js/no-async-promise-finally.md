@@ -14,7 +14,7 @@ The callback passed to `.finally()` is not `async`.
 
 **Why:** The chain waits for its promise, but its result is ignored and a rejection replaces the original outcome, which surprises readers.
 
-```codelaw
+```snipe
 
 match:
   any: [{kind: arrow_function}, {kind: function_expression}]

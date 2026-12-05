@@ -12,7 +12,7 @@ Inside `for k, v in d.items():`, `d[k]` is written `v`.
 
 **Why:** The value is already in hand; the lookup repeats it.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   pattern: $D[$K]

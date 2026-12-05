@@ -12,7 +12,7 @@ Three forms are rewritten: an operand that cannot change the result (`true && x`
 
 **Why:** A literal operand is dead code a reader has to evaluate, and one negation over a group reads as one condition instead of two.
 
-```codelaw
+```snipe
 match:
   any:
     - all: [{ pattern: $A }, { pattern: "true && $X" }]

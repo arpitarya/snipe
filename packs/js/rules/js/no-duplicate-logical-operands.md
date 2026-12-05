@@ -12,7 +12,7 @@ The two operands of `&&`, `||` or `??` are not the same expression. Operands tha
 
 **Why:** The repeat is redundant at best and usually a typo for a different operand.
 
-```codelaw
+```snipe
 
 match:
   kind: binary_expression

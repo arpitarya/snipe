@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Each iteration waits for the last; independent work runs far faster with `Promise.all`.
 
-```codelaw
+```snipe
 match:
   kind: await_expression
   any:

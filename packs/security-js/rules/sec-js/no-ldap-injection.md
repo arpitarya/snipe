@@ -14,7 +14,7 @@ The `filter` of an LDAP search is a literal or built with the library's filter c
 
 **Why:** A value in a filter can add clauses: `*)(uid=*))(|(uid=*` matches every entry, or bypasses a login (CWE-90).
 
-```codelaw
+```snipe
 match:
   kind: pair
   regex: '(?s)^["'']?filter["'']?\s*:\s*(`[^`]*\$\{|["''][^"'']*["'']\s*\+|[A-Za-z_$][\w$.]*\s*\+)'

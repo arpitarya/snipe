@@ -12,7 +12,7 @@ A class added when a condition holds and removed otherwise is set with `el.class
 
 **Why:** `toggle`'s second argument does exactly this in one call.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "if ($C) { $E.classList.add($N); } else { $E.classList.remove($N); }"

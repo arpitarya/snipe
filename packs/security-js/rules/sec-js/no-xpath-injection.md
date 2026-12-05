@@ -14,7 +14,7 @@ An XPath expression passed to `xpath.select`, `xpath.evaluate` or `document.eval
 
 **Why:** A value in the expression can close the predicate and add its own, so `' or '1'='1` reads every node (CWE-643).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: xpath.select($Q)

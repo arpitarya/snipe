@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One pass finds the smallest item; sorting does much more work.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   pattern: sorted($X)[0]

@@ -16,7 +16,7 @@ A nested selector matches the regular expression in `pattern`. With no option se
 
 **Why:** A project allows only some kinds of nesting (`^&:` for states).
 
-```codelaw
+```snipe
 native: css/selector-nested-pattern
 ```
 

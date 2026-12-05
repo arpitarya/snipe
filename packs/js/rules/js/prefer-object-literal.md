@@ -14,7 +14,7 @@ An object declared empty (`const o = {}`) and then given a property in the next 
 
 **Why:** The literal shows the object's shape in one place, where it is made.
 
-```codelaw
+```snipe
 match:
   kind: lexical_declaration
   pattern: "const $O = {};"

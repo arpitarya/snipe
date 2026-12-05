@@ -12,7 +12,7 @@ A method's first parameter (`self` or `cls`) has no default value.
 
 **Why:** The receiver is always passed; a default is dead code that confuses readers.
 
-```codelaw
+```snipe
 match:
   kind: default_parameter
   has: {field: name, regex: '^(self|cls)$', pattern: $P}

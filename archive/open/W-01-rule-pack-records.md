@@ -26,9 +26,9 @@ ball: agent
 
 **Rulings, same session (Cowork):**
 - **Separately published,** not just separate in source.
-- **Mirror every pack on both registries:** npm `@codelaw/rules-<name>`, PyPI `codelaw-rules-<name>`.
+- **Mirror every pack on both registries:** npm `@snipe/rules-<name>`, PyPI `snipe-rules-<name>`.
 - **A fifth pack, `rules-data`,** for JSON, YAML, TOML and Markdown.
-- **`codelaw init` installs the packs for the languages it detects;** the engine package itself carries no rules.
+- **`snipe init` installs the packs for the languages it detects;** the engine package itself carries no rules.
 
 **Model:** Opus: it amends a law and rewrites the reasoning of a record that previously rejected this exact option; no test catches a bad rewrite.
 
@@ -40,14 +40,14 @@ The records describe five separately published rule packs plus a rule-free engin
 
 | DoD | what | state |
 |---|---|---|
-| 1 · L6 | SR-LAW-6 law text and decision 10 name the packs: npm `codelaw` + `@codelaw/cli-*` + `@codelaw/rules-{js,html,css,python,data}`; PyPI `codelaw` + `codelaw-rules-{js,html,css,python,data}`. Decision 3 ("complete alone") narrows to the engine: every language, formatter, MCP, LSP; rules come from packs. The ruling is named. | ✅ 2026-10-19 |
-| 2 · versions | One version for the engine and all five packs, released together (L6 decision 9 extended); a pack declares `min_codelaw`. | ✅ 2026-10-19 |
-| 3 · SR-RULE-PACKS | Rewritten: the five packs, their languages and presets (table below), resolution of `extends = ["codelaw:js/recommended"]` from either registry, third-party packs unchanged. The old "embedded in the binary" choice moves to *Alternatives considered* with the ruling as the reason. | ✅ 2026-10-19 |
-| 4 · SR-PACKAGES | Distribution table gains the 10 pack packages; crate `codelaw-rules-builtin` is removed; packs live in `packs/<name>/` in the source repo. | ✅ 2026-10-19 |
+| 1 · L6 | SR-LAW-6 law text and decision 10 name the packs: npm `snipe` + `@snipe/cli-*` + `@snipe/rules-{js,html,css,python,data}`; PyPI `snipe` + `snipe-rules-{js,html,css,python,data}`. Decision 3 ("complete alone") narrows to the engine: every language, formatter, MCP, LSP; rules come from packs. The ruling is named. | ✅ 2026-10-19 |
+| 2 · versions | One version for the engine and all five packs, released together (L6 decision 9 extended); a pack declares `min_snipe`. | ✅ 2026-10-19 |
+| 3 · SR-RULE-PACKS | Rewritten: the five packs, their languages and presets (table below), resolution of `extends = ["snipe:js/recommended"]` from either registry, third-party packs unchanged. The old "embedded in the binary" choice moves to *Alternatives considered* with the ruling as the reason. | ✅ 2026-10-19 |
+| 4 · SR-PACKAGES | Distribution table gains the 10 pack packages; crate `snipe-rules-builtin` is removed; packs live in `packs/<name>/` in the source repo. | ✅ 2026-10-19 |
 | 5 · SR-CONFIG / SR-CONSUMER-LAYOUT | `extends` syntax for first-party presets; installed packs shown in the consumer tree; `init` adds the detected packs as dev dependencies. | ✅ 2026-10-19 |
-| 6 · SR-RULE-FORMAT | New frontmatter `ported_from:` (e.g. `[eslint/no-dupe-keys, ruff/F601]`); new `codelaw` block form `native: <id>` for rules the engine implements in Rust. | ✅ 2026-10-19 |
+| 6 · SR-RULE-FORMAT | New frontmatter `ported_from:` (e.g. `[eslint/no-dupe-keys, ruff/F601]`); new `snipe` block form `native: <id>` for rules the engine implements in Rust. | ✅ 2026-10-19 |
 | 7 · SR-ARCHITECTURE | Adds the per-file **semantic model** (scopes, bindings, references) for JS/TS and Python, the `native:` rule hook, and pack data tables (CSS properties, HTML elements). | ✅ 2026-10-19 |
-| 8 · SR-AGENT-SURFACES | `codelaw-setup` installs packs; `codelaw-migrate` maps ESLint/Ruff/stylelint configs through `ported_from`. | ✅ 2026-10-19 |
+| 8 · SR-AGENT-SURFACES | `snipe-setup` installs packs; `snipe-migrate` maps ESLint/Ruff/stylelint configs through `ported_from`. | ✅ 2026-10-19 |
 | 9 · bookkeeping | Register, SR-LAWS, `CLAUDE.md` L6 line, glossary ("rule pack", "native rule", "semantic model"), worklog, INTERVIEW. | ✅ 2026-10-19 |
 | 10 · accept | SR-RULE-PACKS set to `accepted` once rewritten (ruled 2026-10-19: "go with the recommendations" — accept after the rewrite). | ✅ 2026-10-19 |
 
@@ -55,12 +55,12 @@ The records describe five separately published rule packs plus a rule-free engin
 
 | Package (npm · PyPI) | Languages | Presets |
 |---|---|---|
-| `codelaw` · `codelaw` | none: the engine; ships only `codelaw/*` meta diagnostics and `graph/no-deprecated-usage` | — |
-| `@codelaw/rules-js` · `codelaw-rules-js` | JS, JSX, TS, TSX, incl. Node, React, Stencil | `js/recommended`, `ts/recommended`, `react/recommended`, `node/recommended`, `stencil/recommended`, `js/strict` |
-| `@codelaw/rules-html` · `codelaw-rules-html` | HTML (and HTML in Markdown/templates) | `html/recommended`, `html/a11y`, `html/document` |
-| `@codelaw/rules-css` · `codelaw-rules-css` | CSS | `css/recommended`, `css/standard` |
-| `@codelaw/rules-python` · `codelaw-rules-python` | Python | `py/recommended`, `py/strict` |
-| `@codelaw/rules-data` · `codelaw-rules-data` | JSON, YAML, TOML, Markdown | `data/recommended`, `md/recommended`, `package-json`, `tsconfig`, `pyproject`, `github-actions` |
+| `snipe` · `snipe` | none: the engine; ships only `snipe/*` meta diagnostics and `graph/no-deprecated-usage` | — |
+| `@snipe/rules-js` · `snipe-rules-js` | JS, JSX, TS, TSX, incl. Node, React, Stencil | `js/recommended`, `ts/recommended`, `react/recommended`, `node/recommended`, `stencil/recommended`, `js/strict` |
+| `@snipe/rules-html` · `snipe-rules-html` | HTML (and HTML in Markdown/templates) | `html/recommended`, `html/a11y`, `html/document` |
+| `@snipe/rules-css` · `snipe-rules-css` | CSS | `css/recommended`, `css/standard` |
+| `@snipe/rules-python` · `snipe-rules-python` | Python | `py/recommended`, `py/strict` |
+| `@snipe/rules-data` · `snipe-rules-data` | JSON, YAML, TOML, Markdown | `data/recommended`, `md/recommended`, `package-json`, `tsconfig`, `pyproject`, `github-actions` |
 
 Graph rules live with their language: `graph/no-unused-exports` in js and python, `graph/no-unused-css-classes` in css.
 
@@ -74,7 +74,7 @@ Done in one session. Where the result differs from the plan above:
 
 - **`rules-data` presets are namespaced** `data/package-json`, `data/tsconfig`, `data/pyproject` and `data/github-actions`, so every first-party preset maps to its pack by namespace (SR-RULE-PACKS decision 4). `json`, `yaml` and `toml` map to `rules-data` too.
 - **Each pack gains an opt-in `conventions` preset** for the v0 starter rules that match no source rule (SR-RULE-PACKS decision 8; placed by W-03).
-- **Crates: 20.** `codelaw-rules-builtin` is out; `codelaw-semantic` and `codelaw-native` are in (SR-PACKAGES decision 1).
+- **Crates: 20.** `snipe-rules-builtin` is out; `snipe-semantic` and `snipe-native` are in (SR-PACKAGES decision 1).
 - **SR-ARCHITECTURE gains decisions 15a–15c,** lettered so that no existing reference is renumbered. SR-RULE-PACKS decisions were renumbered; every citation of them (SR-ARCHITECTURE 18, SR-CONFIG, SR-RULE-FORMAT 9, SR-RULE-AUTHORING 6) was repointed.
 - **`native:` is reserved** for first-party packs and ejected copies of their rules (SR-RULE-PACKS decision 10).
 - **SR-RULE-PACKS accepted** on the 2026-10-19 ruling (DoD 10).
@@ -85,9 +85,9 @@ SR-LAW-6 (law text, decisions 3, 9, 10) · SR-RULE-PACKS · SR-PACKAGES decision
 
 ## Hazards
 
-- **L6 decision 3 completeness:** after the split, `pip install codelaw` alone lints nothing. The DoD must say so plainly and make `init` the documented path.
-- **L3 independence still holds:** a Python-only repo installs `codelaw` and `codelaw-rules-python` from PyPI and never touches npm. Keep that sentence in L3's enforcement section.
-- **The SR-PACKAGES crate table** loses `codelaw-rules-builtin`; check every record that cites it (`grep -rn rules-builtin records docs`).
+- **L6 decision 3 completeness:** after the split, `pip install snipe` alone lints nothing. The DoD must say so plainly and make `init` the documented path.
+- **L3 independence still holds:** a Python-only repo installs `snipe` and `snipe-rules-python` from PyPI and never touches npm. Keep that sentence in L3's enforcement section.
+- **The SR-PACKAGES crate table** loses `snipe-rules-builtin`; check every record that cites it (`grep -rn rules-builtin records docs`).
 
 ## Reference
 

@@ -13,7 +13,7 @@ A cookie options object does not set `secure: false`.
 
 **Why:** A cookie without `Secure` is sent over unencrypted connections, where it can be read.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

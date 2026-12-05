@@ -13,7 +13,7 @@ A logging call's message is not built with `%`; the values are passed as argumen
 
 **Why:** Logging formats lazily; `%` formats every time, even when the message is dropped.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   pattern: $S % $V

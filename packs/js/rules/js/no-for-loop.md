@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `for…of` says the loop visits each item, with no index to get wrong.
 
-```codelaw
+```snipe
 native: js/no-for-loop
 ```
 

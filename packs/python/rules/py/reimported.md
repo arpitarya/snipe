@@ -12,7 +12,7 @@ An `import` statement identical to an earlier one in the same block is removed.
 
 **Why:** The second import does nothing.
 
-```codelaw
+```snipe
 match:
   any: [{kind: import_statement}, {kind: import_from_statement}]
   pattern: $I

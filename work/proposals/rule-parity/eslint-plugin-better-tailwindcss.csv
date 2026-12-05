@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 enforce-canonical-classes,layout,,,,,,,auto,yes,,the formatter owns it (SR-FORMATTER decision 3)
 enforce-consistent-class-order,layout,,,,,,,auto,yes,,"class order and spacing: the formatter, W-145"
 enforce-consistent-important-position,layout,,,,,,,auto,,,"class order and spacing: the formatter, W-145"

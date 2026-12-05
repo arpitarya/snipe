@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `yield_fixture` is deprecated; `fixture` supports `yield` itself.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   regex: '^pytest\.yield_fixture$'

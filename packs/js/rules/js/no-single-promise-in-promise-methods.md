@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The wrapper only adds an array around one value.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

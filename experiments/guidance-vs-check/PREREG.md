@@ -17,26 +17,26 @@ not gated separately. Nothing below changes after the run starts.
 |---|---|
 | model | `claude-opus-5-5` |
 | agent CLI | Claude Code 2.1.312 (the VS Code extension's binary), `claude -p … --setting-sources project --strict-mcp-config --permission-mode bypassPermissions --max-turns 40`, 900 s a session |
-| codelaw | 0.2.0, the pilot's release build, sha256 `9c871735762aaff054851641198e2e3d061b8c5b257d4f869691bf38ed10a503` |
+| snipe | 0.2.0, the pilot's release build, sha256 `9c871735762aaff054851641198e2e3d061b8c5b257d4f869691bf38ed10a503` |
 | packs and rule pages | `packs/js`, `packs/python`, `docs/rules/{js,py}` at `7b839af5` (the commit that binary was built from) |
 | fux | 5.1.1 (arm C) |
-| scorer | `codelaw check --format json --no-adapters --no-cache --as-of 2026-10-27` |
+| scorer | `snipe check --format json --no-adapters --no-cache --as-of 2026-10-27` |
 | task set | sha256 in `meta.json` and the table's header |
 | screen | `screen.json` in `results/2026-10-w102-screen/`, sha256 in the table's header |
 
 ## Arms
 
-Same model, same prompt — the task's text alone. `codelaw.toml` and `.codelaw/rules/` are in every
+Same model, same prompt — the task's text alone. `snipe.toml` and `.snipe/rules/` are in every
 repo (open question 1, taken at the proposal's lower-risk default: visible, not hidden).
 
 | arm | the agent has |
 |---|---|
-| 0 | `AGENTS.md` with layout and build only; `codelaw` not on `PATH` |
-| A | + the 32 conventions in prose (`arms/rules.md`, ~350 words, the acme and `use-instead` rules among them); `codelaw` not on `PATH` |
-| A+ | A + `codelaw` on `PATH` and a *Checks* section naming `codelaw check` (the pilot's A) |
-| B | A + the codelaw MCP server (by full path, so with its `check_snippet` / `check_paths`) and the rule pages |
+| 0 | `AGENTS.md` with layout and build only; `snipe` not on `PATH` |
+| A | + the 32 conventions in prose (`arms/rules.md`, ~350 words, the acme and `use-instead` rules among them); `snipe` not on `PATH` |
+| A+ | A + `snipe` on `PATH` and a *Checks* section naming `snipe check` (the pilot's A) |
+| B | A + the snipe MCP server (by full path, so with its `check_snippet` / `check_paths`) and the rule pages |
 | C | B + a Fux index over the docs and the rule pages, and `fux mcp` |
-| D | A + `codelaw hook --pre` as a `PreToolUse` hook |
+| D | A + `snipe hook --pre` as a `PreToolUse` hook |
 
 ## Tasks
 

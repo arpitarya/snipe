@@ -12,7 +12,7 @@ A literal `$` in a replacement string is written `$$`.
 
 **Why:** A lone `$` works by accident and breaks when a digit follows.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-escape-replacement-dollar-char
 ```
 

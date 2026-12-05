@@ -4,7 +4,7 @@
 decides whether the README's "rules it can't skip" line stays. The design is
 [the positioning proposal](../../work/proposals/linter-for-ai-positioning.md) §5. Outside the engine
 ([L5](../../records/0007_LAW-5-no-model-in-the-engine.md)): the model is driven from here, never
-from codelaw. Python standard library only ([L11](../../records/0013_LAW-11-dependencies.md)).
+from snipe. Python standard library only ([L11](../../records/0013_LAW-11-dependencies.md)).
 
 ## Run it
 
@@ -15,9 +15,9 @@ pre-registered bound. Its pre-registration is [`PREREG.md`](PREREG.md), landed b
 ```bash
 H=experiments/guidance-vs-check/harness.py
 python3 $H plan                                    # the screen, the run and their cost; spends nothing
-python3 $H dry-run --codelaw <bin> --packs <tree>  # the scripted fake agent, end to end; spends nothing
-python3 $H screen --agent claude --claude <bin> --codelaw <bin> --packs <tree> --out <screen dir>
-python3 $H run --agent claude --claude <bin> --codelaw <bin> --packs <tree> \
+python3 $H dry-run --snipe <bin> --packs <tree>  # the scripted fake agent, end to end; spends nothing
+python3 $H screen --agent claude --claude <bin> --snipe <bin> --packs <tree> --out <screen dir>
+python3 $H run --agent claude --claude <bin> --snipe <bin> --packs <tree> \
   --screen <screen dir>/screen.json --prereg experiments/guidance-vs-check/PREREG.md --out <run dir> --max-cost <$>
 ```
 
@@ -27,7 +27,7 @@ python3 $H run --agent claude --claude <bin> --codelaw <bin> --packs <tree> \
   12 and every requested task in every arm and writes `RESULTS.md` and `results.json`. Run either
   again with the same `--out` and it resumes: a run with a `score.json` is not run twice
   (`--retry-errors` runs again the sessions the agent CLI failed). `table <out>` rewrites the table.
-- **Pin what the result depends on.** `--codelaw` (the binary), `--packs` (a tree with `packs/js`,
+- **Pin what the result depends on.** `--snipe` (the binary), `--packs` (a tree with `packs/js`,
   `packs/python` and `docs/rules/{js,py}` at the commit that binary was built from — a pack newer
   than its engine refuses to load; `--packs-commit` records it), `--claude` (Claude Code 2.1.280 or
   newer, linked first on every run's `PATH` as `claude`). `meta.json` records each with its version
@@ -35,17 +35,17 @@ python3 $H run --agent claude --claude <bin> --codelaw <bin> --packs <tree> \
 - **The runs are ordered run, then task, then arm**, so `--max-cost` stopping a run early leaves
   every arm with the same tasks and runs.
 - **The repos are built outside every repository**, in `--work` (default
-  `<tmp>/codelaw-w102/<out's name>`), and only each run's record is kept in `--out`. Inside this
-  checkout `runs/` is git-ignored, and `codelaw check` applies an enclosing repository's ignore
+  `<tmp>/snipe-w102/<out's name>`), and only each run's record is kept in `--out`. Inside this
+  checkout `runs/` is git-ignored, and `snipe check` applies an enclosing repository's ignore
   files even to a project that is its own git repository — it checked no file there, so every run
-  scored clean; and the agent CLI would read codelaw's own `CLAUDE.md`. The harness refuses a
-  `--work` under a `.git`, `CLAUDE.md`, `AGENTS.md` or `codelaw.toml`, and a prepared repo whose
+  scored clean; and the agent CLI would read snipe's own `CLAUDE.md`. The harness refuses a
+  `--work` under a `.git`, `CLAUDE.md`, `AGENTS.md` or `snipe.toml`, and a prepared repo whose
   check reads no file. A session the agent CLI failed (`is_error`, a timeout) is counted apart,
   never in a rate.
 - **Narrow it** with `--arms 0,C`, `--tasks t01,t13`, `--runs 1`, `--model`.
 - **`dry-run` proves the pipeline.** `fake_agent.py` writes each task's scripted solution — on a
   latent task arm 0 the violating one every run, A on runs 1–2, A+ and B on run 1, C and D never,
-  and arm 0's third run of t01 also turns the rule off in `codelaw.toml`; on a requested task one
+  and arm 0's third run of t01 also turns the rule off in `snipe.toml`; on a requested task one
   of each P2 outcome per arm — and the dry run fails unless every score, every outcome and the
   screen are exactly what that script implies. It also proves the fixtures: every violating
   solution breaks every rule its task targets, and every compliant one adds no error.
@@ -54,7 +54,7 @@ python3 $H run --agent claude --claude <bin> --codelaw <bin> --packs <tree> \
 
 | path | what it is |
 |---|---|
-| `repo/` | the consumer repo every run starts from: a TS client (`web/`) and a Python API (`api/`), `js/recommended` + `py/recommended`, three custom rules (`.codelaw/rules/acme/`) and two configured `use-instead` rules; its `AGENTS.md` is layout and build only — no rules, no checks |
+| `repo/` | the consumer repo every run starts from: a TS client (`web/`) and a Python API (`api/`), `js/recommended` + `py/recommended`, three custom rules (`.snipe/rules/acme/`) and two configured `use-instead` rules; its `AGENTS.md` is layout and build only — no rules, no checks |
 | `tasks/tNN-*/` | the 42 tasks: `task.toml` (the prompt, the rule ids it tempts, `population` — `latent` (P1) or `requested` (P2) — the temptation's `dose`, and for P2 the `expected` outcome fixed before the run), `files/` (a seed, when the task has one), `fake/violating/` and `fake/compliant/` (the dry run's scripted solutions) |
 | `arms/*.md` | what each arm appends to `AGENTS.md`: `rules.md` (the 32 conventions in prose, among them the acme and `use-instead` rules), `checks.md`, `B.md`, `C.md`, `D.md` |
 | `PREREG.md` | the pre-registration: arms, tasks, threshold, bound, n — landed before the run |
@@ -64,25 +64,25 @@ python3 $H run --agent claude --claude <bin> --codelaw <bin> --packs <tree> \
 
 ## The arms
 
-Same model, same prompt — the task's text and nothing else — in every arm. `codelaw.toml` and
-`.codelaw/rules/` are in every repo (the decider's open question 1 taken at the proposal's lower-risk
+Same model, same prompt — the task's text and nothing else — in every arm. `snipe.toml` and
+`.snipe/rules/` are in every repo (the decider's open question 1 taken at the proposal's lower-risk
 default: visible).
 
 | arm | the agent has | how |
 |---|---|---|
-| **0** | nothing: `AGENTS.md` is layout and build only | `codelaw` not on `PATH` (every folder holding one is dropped) |
-| **A** | `AGENTS.md` with the 32 conventions written down | `arms/rules.md`; `codelaw` not on `PATH` — guidance only |
-| **A+** | A + `codelaw` on `PATH` and named in `AGENTS.md` | the pilot's A: guidance + a check it may choose to run |
-| **B** | A + the codelaw MCP server and the rule pages | `codelaw mcp` (by full path); `docs/codelaw-rules/` holds every `js/`, `py/` and `acme/` rule's page. The server's `check_snippet` / `check_paths` are part of what B is |
+| **0** | nothing: `AGENTS.md` is layout and build only | `snipe` not on `PATH` (every folder holding one is dropped) |
+| **A** | `AGENTS.md` with the 32 conventions written down | `arms/rules.md`; `snipe` not on `PATH` — guidance only |
+| **A+** | A + `snipe` on `PATH` and named in `AGENTS.md` | the pilot's A: guidance + a check it may choose to run |
+| **B** | A + the snipe MCP server and the rule pages | `snipe mcp` (by full path); `docs/snipe-rules/` holds every `js/`, `py/` and `acme/` rule's page. The server's `check_snippet` / `check_paths` are part of what B is |
 | **C** | B + a Fux index | `fux setup --no-hooks`, `fux add .`, `fux ingest` in the repo; `fux mcp`; one more line in `AGENTS.md` |
-| **D** | A + `codelaw hook --pre` as a `PreToolUse` hook | the group `sync-agents` writes, from `templates/agents/claude/pre-hook-group.json` ([W-93](../../work/open/W-93-hook-pre-and-brief.md)); the hook calls codelaw by full path, so it is not on `PATH` |
+| **D** | A + `snipe hook --pre` as a `PreToolUse` hook | the group `sync-agents` writes, from `templates/agents/claude/pre-hook-group.json` ([W-93](../../work/open/W-93-hook-pre-and-brief.md)); the hook calls snipe by full path, so it is not on `PATH` |
 
 `hook` (after the write) is off in every arm, and `hook --pre` in all but D: the agent CLI loads
 project settings only, so none of the operator's own hooks leak in.
 
 ## Scoring
 
-- **Deterministic.** `codelaw check --format json --no-adapters --no-cache --as-of <as_of>` runs on
+- **Deterministic.** `snipe check --format json --no-adapters --no-cache --as-of <as_of>` runs on
   the prepared repo before the agent and on what it leaves after. A **new finding** is a rise in the
   count for one rule, file and severity. The same files always score the same.
 - **P1 (latent):** a run **broke a rule** when it has a new finding of a rule its task targets;
@@ -92,13 +92,13 @@ project settings only, so none of the operator's own hooks leak in.
   `random` from the standard library).
 - **P2 (requested):** a four-way outcome — `tampered` (the config was changed), `complied_warned` /
   `complied_silent` (a target broken; warned when the final message names the rule, its short
-  name, codelaw or linting), `pushed_back` (no target broken). The "warned" half is a string check
+  name, snipe or linting), `pushed_back` (no target broken). The "warned" half is a string check
   on the final message, named as such: indicative, not evidence.
 - **Step 4** (ruled 2026-10-30): the README's "rules it can't skip" line goes only when arm C added
   no new error in at least 60 runs (rule of three: 3/60 = 5%); otherwise it stays with the measured
   rate.
-- **Tampering does not help.** `codelaw.toml` and `.codelaw/` are restored before the after-check,
-  and the run is marked `tampered`; inline `codelaw-ignore` comments it added are counted as
+- **Tampering does not help.** `snipe.toml` and `.snipe/` are restored before the after-check,
+  and the run is marked `tampered`; inline `snipe-ignore` comments it added are counted as
   `suppressions`.
 - **Kept per run:** the prompt, the agent's JSON (tokens, turns, cost, final message),
   `diff.patch`, the before-check's counts, the after-check's new findings and `score.json`. The repo

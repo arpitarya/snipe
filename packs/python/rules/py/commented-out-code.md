@@ -13,7 +13,7 @@ A comment that is a line of Python — an import, a definition, an assignment, a
 
 **Why:** Version control keeps old code; commented-out code goes stale and misleads.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '^#\s*(import\s+[\w.]+(\s+as\s+\w+)?(\s*,\s*[\w.]+)*$|from\s+[\w.]+\s+import\s+[\w., ()]+$|def\s+\w+\(.*:$|class\s+\w+.*:$|return(\s+[\w.()\[\]''"]+)?$|print\(.*\)$|(if|elif|for|while|with)\s.*:$|else:$|try:$|except\b.*:$|[a-zA-Z_][\w.]*\s*=\s*\S+$|[a-zA-Z_][\w.]*\(.*\)$)'

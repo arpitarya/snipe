@@ -1,17 +1,17 @@
-# `@codelaw/rules-security-js` · `codelaw-rules-security-js`
+# `@snipe/rules-security-js` · `snipe-rules-security-js`
 
-codelaw's JavaScript (Node, the browser, Express) security rules: 66 of them, each mapped to a CWE and an OWASP Top 10:2025 category, each with
-a fix class and examples in all four languages. One of codelaw's first-party rule packs
-([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm as `@codelaw/rules-security-js` and on PyPI as
-`codelaw-rules-security-js`: a Python repository with JavaScript in it gets them too.
+snipe's JavaScript (Node, the browser, Express) security rules: 66 of them, each mapped to a CWE and an OWASP Top 10:2025 category, each with
+a fix class and examples in all four languages. One of snipe's first-party rule packs
+([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm as `@snipe/rules-security-js` and on PyPI as
+`snipe-rules-security-js`: a Python repository with JavaScript in it gets them too.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended", "codelaw:sec-js/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended", "snipe:sec-js/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` does not add it: a security pack is chosen, not detected. The rules run on JS, JSX, TS and TSX
+`snipe init` does not add it: a security pack is chosen, not detected. The rules run on JS, JSX, TS and TSX
 files; the TypeScript-only rules (Angular, NestJS, Prisma, typed casts) are in
 [`security-ts`](../security-ts/README.md), which extends this pack.
 
@@ -28,7 +28,7 @@ files; the TypeScript-only rules (Angular, NestJS, Prisma, typed casts) are in
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -40,14 +40,14 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 
 `recommended` holds the 55 high-confidence rules, at `error`; `strict` adds the 11 heuristic ones, at `warn`, so a team can
 start without noise. 17 rules offer a mechanical fix (`auto` 0, `suggest` 17); the other
-49 are `manual`, and each names the safe API in its `How to fix` steps, which the `codelaw-fix` skill walks through.
+49 are `manual`, and each names the safe API in its `How to fix` steps, which the `snipe-fix` skill walks through.
 
 ## Rules
 
 Every rule carries `security: { cwe, owasp, severity }` ([SR-RULE-FORMAT](../../records/0112_rule-format.md) decision 2a), so
 
 - its finding names the CWE (`sec-js/<rule> (CWE-79) …`);
-- `codelaw rules --tag cwe:79` and `--tag owasp:A05` find it, and `codelaw rules --security-coverage` puts it in the OWASP Top 10:2025 matrix;
+- `snipe rules --tag cwe:79` and `--tag owasp:A05` find it, and `snipe rules --security-coverage` puts it in the OWASP Top 10:2025 matrix;
 - SARIF carries its `security` and `external/cwe/cwe-<n>` tags and a `security-severity` that GitHub code scanning ranks by
   ([SR-CLI-MCP](../../records/0115_cli-and-mcp.md) decision 4).
 
@@ -162,7 +162,7 @@ Every other rule fires on a dangerous sink with a value that is not a literal, o
 
 - **Not a scanner for the whole program.** They read one file at a time and one function at a time; a value that crosses a function boundary is not seen.
 - **Not a proof of safety.** A clean run means no known-bad shape was found, not that the code is safe. `strict` rules are heuristics and warn.
-- **Not for generated code or tests without care.** Turn rules off for a folder with an `[[overrides]]` entry in `codelaw.toml`; `sec-js/no-hardcoded-secret` and
+- **Not for generated code or tests without care.** Turn rules off for a folder with an `[[overrides]]` entry in `snipe.toml`; `sec-js/no-hardcoded-secret` and
   `sec-js/no-insecure-random` fire in test helpers too.
 - **Deviations from the first catalogue (W-54).** `sec-js/no-cleartext-http` is `manual`: an edit primitive cannot rewrite the text inside a URL. `sec-js/no-bidi-characters`
   is `suggest`, not `auto`: only a comment is removed whole, and a string or regular expression with a hidden character is left for you.

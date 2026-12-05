@@ -16,7 +16,7 @@ A class with no base (or only `object`) that defines fewer than `min` public met
 
 **Why:** A class with one public method is usually a function with extra steps, and a class with none is usually a record better written as a dataclass.
 
-```codelaw
+```snipe
 native: py/too-few-public-methods
 ```
 

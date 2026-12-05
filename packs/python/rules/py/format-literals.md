@@ -13,7 +13,7 @@ A `"…".format(…)` string whose fields are all explicit positions (`{0}`, `{1
 
 **Why:** Implicit positions are what most `.format` calls use, and an explicit number is one more thing to keep in step with the arguments.
 
-```codelaw
+```snipe
 native: py/format-literals
 ```
 

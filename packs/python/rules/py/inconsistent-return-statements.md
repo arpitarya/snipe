@@ -14,7 +14,7 @@ A function does not mix `return value` with a bare `return`.
 
 **Why:** A bare `return` returns `None`; mixed with value returns it reads like a forgotten value.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

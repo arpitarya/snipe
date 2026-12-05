@@ -14,7 +14,7 @@ An inline link whose label is empty or only spaces — `[](https://example.com)`
 
 **Why:** A link with no text is invisible or meaningless to anyone not reading the URL.
 
-```codelaw
+```snipe
 match:
   kind: inline_link
   any:

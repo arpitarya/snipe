@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** The native locators read like the page is used, survive markup changes that keep the accessible name, and give a clearer error when nothing matches.
 
-```codelaw
+```snipe
 native: testing/playwright-prefer-native-locators
 ```
 

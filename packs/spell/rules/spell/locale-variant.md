@@ -15,14 +15,14 @@ With `[spell] locale` set, a word of prose (as `spell/known-typo` reads it) is t
 
 The fix writes the locale's spelling, in the word's case.
 
-```codelaw
+```snipe
 native: spell/locale-variant
 ```
 
 ## How to fix
 
-1. Run `codelaw fix`: each word becomes the locale's spelling.
-2. For a quotation or a proper name (`Colour Science Ltd`), excuse the line: `// codelaw-ignore spell/locale-variant: <reason>`, or add the word to `[spell] words`.
+1. Run `snipe fix`: each word becomes the locale's spelling.
+2. For a quotation or a proper name (`Colour Science Ltd`), excuse the line: `// snipe-ignore spell/locale-variant: <reason>`, or add the word to `[spell] words`.
 
 ## Examples
 

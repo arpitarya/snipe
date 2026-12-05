@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `hexdigest` is the same in one call.
 
-```codelaw
+```snipe
 match:
   pattern: $H.digest().hex()
 message: "Write `$H.hexdigest()`"

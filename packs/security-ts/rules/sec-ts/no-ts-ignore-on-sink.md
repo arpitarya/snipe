@@ -14,7 +14,7 @@ A `@ts-ignore`, a `@ts-expect-error` or an `as any` is not placed on a line that
 
 **Why:** The type error is often the compiler saying the value is not what the sink needs; silencing it on the sink line removes the one check that was running (CWE-20).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -12,7 +12,7 @@ A replacement refers to a named group with `$<name>`, not `$n`.
 
 **Why:** The name survives a reordering of the groups.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-named-replacement
 ```
 

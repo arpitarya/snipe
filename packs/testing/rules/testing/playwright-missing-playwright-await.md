@@ -13,7 +13,7 @@ A web-first assertion (`toBeVisible`, `toHaveText`, `toHaveURL`, …), a `.resol
 
 **Why:** Each returns a promise; without `await` the test ends before the retrying assertion has finished, and its failure is lost.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

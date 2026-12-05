@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** `origin: true` reflects whatever origin asks, so any website can send the visitor's cookies to your API and read the answer (CWE-942).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: cors($$$ARGS)

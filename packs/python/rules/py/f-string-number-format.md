@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The format spec says what is meant, without building and slicing a second string.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   pattern: '$F($X)[2:]'

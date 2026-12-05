@@ -13,7 +13,7 @@ Binary floating point can't hold most decimals exactly: `0.1 + 0.2 === 0.3` is f
 
 **Why:** The comparison fails for values that print the same.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   any:

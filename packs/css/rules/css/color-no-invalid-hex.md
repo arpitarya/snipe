@@ -14,7 +14,7 @@ A hex colour has 3, 4, 6 or 8 hexadecimal digits.
 
 **Why:** An invalid colour drops the whole declaration.
 
-```codelaw
+```snipe
 native: css/color-no-invalid-hex
 ```
 

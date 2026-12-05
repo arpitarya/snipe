@@ -14,7 +14,7 @@ A boolean literal is not compared with `==`/`===`, nor used as a constant operan
 
 **Why:** The literal adds nothing the operand does not already say, or makes the result constant.
 
-```codelaw
+```snipe
 
 match:
   kind: binary_expression

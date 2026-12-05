@@ -30,7 +30,7 @@ ball: agent
 
 | DoD | what | state |
 |---|---|---|
-| 1 · rules | both, with cases and fix classes | ✅ both `auto` (TC008 `fix_target` 3.10); `codelaw test packs/python` 0 failed |
+| 1 · rules | both, with cases and fix classes | ✅ both `auto` (TC008 `fix_target` 3.10); `snipe test packs/python` 0 failed |
 
 ## Blockers
 

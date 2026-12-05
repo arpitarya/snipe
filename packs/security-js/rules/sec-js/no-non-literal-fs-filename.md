@@ -15,7 +15,7 @@ since: 0.3.0
 
 **Why:** A path computed at run time is where traversal bugs come from; flagging every one lets a reviewer check that each is safe (CWE-22). This is the broad cousin of `sec-js/no-path-traversal`.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $FS.readFile($P)

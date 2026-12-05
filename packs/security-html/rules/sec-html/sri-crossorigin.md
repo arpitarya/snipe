@@ -13,7 +13,7 @@ A `<script>` or `<link>` from another origin that has `integrity` also has `cros
 
 **Why:** Without `crossorigin` the browser fetches the file without CORS and cannot read it to check the hash, so the `integrity` protects nothing.
 
-```codelaw
+```snipe
 native: sec-html/sri-crossorigin
 ```
 

@@ -15,7 +15,7 @@ A function with a `yield` (or `yield from`) and no return annotation has the typ
 
 **Why:** A caller reads the docstring to learn what type the generator produces.
 
-```codelaw
+```snipe
 native: py/missing-yield-type-doc
 ```
 

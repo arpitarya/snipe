@@ -14,7 +14,7 @@ An `async def` does not call a function that opens a file — `open`, `io.open`,
 
 **Why:** While the call blocks, no other task on the loop runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^(open|io\.open|io\.open_code|codecs\.open|tempfile\.(TemporaryFile|NamedTemporaryFile|SpooledTemporaryFile))$'}

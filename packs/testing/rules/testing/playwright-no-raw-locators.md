@@ -15,7 +15,7 @@ A test locates elements with Playwright's user-facing locators (`getByRole`, `ge
 
 **Why:** CSS and XPath tie the test to markup; user-facing locators survive refactors and check accessibility on the way.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

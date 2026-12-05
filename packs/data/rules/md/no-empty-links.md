@@ -13,7 +13,7 @@ A link has a destination: not `()`, `(<>)` or a bare `(#)`.
 
 **Why:** An empty link looks clickable but goes nowhere, usually because a URL was never filled in.
 
-```codelaw
+```snipe
 match:
   kind: inline_link
   any:

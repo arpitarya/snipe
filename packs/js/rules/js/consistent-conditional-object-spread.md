@@ -13,7 +13,7 @@ A conditional object spread is written `...(cond && {â€¦})`, not `...(cond ? {â€
 
 **Why:** Spreading `false`, `null` or `undefined` into an object adds nothing, so the empty branch is noise.
 
-```codelaw
+```snipe
 
 match:
   kind: spread_element

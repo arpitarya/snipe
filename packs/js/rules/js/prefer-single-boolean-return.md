@@ -14,7 +14,7 @@ An `if … else` that only returns `true` in one branch and `false` in the other
 
 **Why:** The condition already is the boolean.
 
-```codelaw
+```snipe
 
 match:
   kind: if_statement

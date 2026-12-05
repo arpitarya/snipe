@@ -66,7 +66,7 @@ def check() -> int:
             if not str(s).startswith("https://"):
                 problems.append(f"{fid}: source {s!r} is not an https URL")
             if any(r in str(s) for r in REFUSED):
-                problems.append(f"{fid}: source {s} is caniuse or MDN's compat data, which codelaw does not use (L2)")
+                problems.append(f"{fid}: source {s} is caniuse or MDN's compat data, which snipe does not use (L2)")
     for p in problems:
         print(f"✘ data-browsers: {p}")
     if problems:
@@ -76,7 +76,7 @@ def check() -> int:
 
 
 def fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "codelaw-data-browsers-check"})
+    req = urllib.request.Request(url, headers={"User-Agent": "snipe-data-browsers-check"})
     with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 - fixed vendor URLs
         return r.read().decode("utf-8", "replace")
 

@@ -14,7 +14,7 @@ A `className` or `class` attribute is not a template literal with a `${…}` in 
 
 **Why:** Tailwind finds class names by scanning the source for whole names: `bg-${color}` never appears in it, so the style is not generated.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   all:

@@ -13,7 +13,7 @@ Two `if` statements in a row that compare the same identifier with `===` against
 
 **Why:** The chain says the cases exclude each other and stops testing after a match.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   pattern: "if ($X === $B) $S"

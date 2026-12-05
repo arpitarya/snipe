@@ -13,7 +13,7 @@ A call to one of trio's async functions (`trio.sleep`, `trio.open_file`, …) in
 
 **Why:** Without `await` the coroutine is created and dropped; nothing runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

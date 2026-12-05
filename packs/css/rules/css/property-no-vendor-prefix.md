@@ -16,7 +16,7 @@ Properties a build tool prefixes, such as `-webkit-transform`, are written witho
 
 **Why:** Prefixing is a build step; hand-written prefixes go stale and duplicate code.
 
-```codelaw
+```snipe
 native: css/property-no-vendor-prefix
 ```
 

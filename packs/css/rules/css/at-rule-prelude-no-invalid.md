@@ -16,7 +16,7 @@ The prelude of an at-rule — what comes between its name and its block — has 
 
 **Why:** A browser drops an at-rule whose prelude is invalid, with everything inside it.
 
-```codelaw
+```snipe
 native: css/at-rule-prelude-no-invalid
 ```
 
@@ -72,4 +72,4 @@ native: css/at-rule-prelude-no-invalid
 
 ## Differences from the source
 
-Checks `@property`, `@font-palette-values`, `@position-try`, `@counter-style`, `@keyframes`, `@layer`, `@import`, `@namespace`, `@charset` and the at-rules that take no prelude; `@supports`, `@container`, `@page` and `@scope` preludes are not checked, as stylelint checks them with the CSSTree grammar codelaw does not ship.
+Checks `@property`, `@font-palette-values`, `@position-try`, `@counter-style`, `@keyframes`, `@layer`, `@import`, `@namespace`, `@charset` and the at-rules that take no prelude; `@supports`, `@container`, `@page` and `@scope` preludes are not checked, as stylelint checks them with the CSSTree grammar snipe does not ship.

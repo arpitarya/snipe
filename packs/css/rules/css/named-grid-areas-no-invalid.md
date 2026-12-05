@@ -14,7 +14,7 @@ In `grid-template-areas` (and `grid-template`, `grid`), every row string has at 
 
 **Why:** The browser drops an invalid `grid-template-areas` declaration, and the grid loses all its named areas.
 
-```codelaw
+```snipe
 native: css/named-grid-areas-no-invalid
 ```
 

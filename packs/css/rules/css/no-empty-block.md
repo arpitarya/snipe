@@ -4,7 +4,7 @@ title: "No empty blocks"
 languages: [css, scss]
 fix: auto
 on_edit: false
-fix_reason: "Deletes a placeholder still being filled in, so save and the agent hook leave it for codelaw fix."
+fix_reason: "Deletes a placeholder still being filled in, so save and the agent hook leave it for snipe fix."
 stability: stable
 ported_from: [stylelint/block-no-empty]
 since: 0.1.0
@@ -14,7 +14,7 @@ No rule or at-rule has an empty block. A block holding only a comment is not emp
 
 **Why:** An empty block does nothing; it is usually left over from an edit or a placeholder that was never filled.
 
-```codelaw
+```snipe
 native: css/no-empty-block
 ```
 

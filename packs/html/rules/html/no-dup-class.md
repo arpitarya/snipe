@@ -12,7 +12,7 @@ A `class` attribute lists each class once.
 
 **Why:** The repeat does nothing, and suggests a merge went wrong.
 
-```codelaw
+```snipe
 native: html/no-dup-class
 ```
 

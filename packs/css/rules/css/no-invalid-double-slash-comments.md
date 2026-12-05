@@ -14,7 +14,7 @@ The sheet has no `//` comments: CSS has only `/* … */` comments.
 
 **Why:** CSS reads `//` as part of a selector or property, so the rule or declaration after it is dropped.
 
-```codelaw
+```snipe
 native: css/no-invalid-double-slash-comments
 ```
 

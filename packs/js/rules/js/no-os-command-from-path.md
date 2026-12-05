@@ -14,7 +14,7 @@ A child process is not started with a bare command name.
 
 **Why:** Whoever controls `PATH` (an environment variable, a writable directory on it) decides which program runs.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

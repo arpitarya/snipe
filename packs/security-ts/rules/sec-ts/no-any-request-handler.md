@@ -14,7 +14,7 @@ A route handler's request parameter or `@Body()`, `@Query()`, `@Param()` and `@H
 
 **Why:** `any` turns the type checker off for everything that came from the client, so a wrong shape is not caught where it enters (CWE-20). This reads the written type only; without type information it cannot see an `any` that is inferred.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: required_parameter

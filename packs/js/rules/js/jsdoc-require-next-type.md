@@ -3,7 +3,7 @@ id: js/jsdoc-require-next-type
 title: "@next has a type"
 languages: [javascript, jsx, typescript, tsx]
 fix: manual
-fix_reason: "the type is the author's to name; codelaw cannot infer it"
+fix_reason: "the type is the author's to name; snipe cannot infer it"
 fix_exception: value
 stability: preview
 ported_from: [eslint-plugin-jsdoc/require-next-type]
@@ -14,7 +14,7 @@ A JSDoc `@next` tag starts with the `{type}` of the value sent in with `next()`.
 
 **Why:** Without the type, tools and readers cannot check what callers may pass to `next()`.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

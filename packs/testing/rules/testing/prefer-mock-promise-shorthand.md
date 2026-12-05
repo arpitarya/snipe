@@ -13,7 +13,7 @@ A mock that returns a settled promise uses the shorthand: `mockResolvedValue(x)`
 
 **Why:** The shorthand says what the mock does in one word, and builds a fresh promise for each call.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -12,7 +12,7 @@ since: 0.3.0
 
 **Why:** `@import` puts everything it loads in one global scope; two files can silently overwrite each other's variables and mixins, and a file imported twice is compiled twice.
 
-```codelaw
+```snipe
 native: scss/no-import
 ```
 

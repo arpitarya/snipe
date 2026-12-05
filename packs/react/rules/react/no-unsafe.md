@@ -14,7 +14,7 @@ Class components do not define `UNSAFE_componentWillMount`, `UNSAFE_componentWil
 
 **Why:** These methods misbehave under concurrent rendering, which is why React renamed them.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   has: { field: name, regex: '^UNSAFE_component(WillMount|WillReceiveProps|WillUpdate)$', pattern: $N }

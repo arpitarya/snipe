@@ -14,7 +14,7 @@ A Cypress or Playwright interaction (`click`, `type`, `check`, `fill`, `hover`, 
 
 **Why:** Forcing skips the checks that the element is visible and enabled, so the test passes where a user could not act.
 
-```codelaw
+```snipe
 match:
   pattern: "$X.$M($$$A)"
   has:

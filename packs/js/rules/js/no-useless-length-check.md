@@ -12,7 +12,7 @@ An array's length is not checked before `every()` or `some()` when the check cha
 
 **Why:** The check repeats what the method already returns for an empty array.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$A.length === 0 || $A.every($$$F)"

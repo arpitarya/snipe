@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The empty parentheses add nothing.
 
-```codelaw
+```snipe
 native: scss/at-mixin-argumentless-call-parentheses
 ```
 

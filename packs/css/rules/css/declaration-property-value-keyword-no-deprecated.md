@@ -15,7 +15,7 @@ Values use no keyword the specifications deprecated, such as `overflow: overlay`
 
 **Why:** Deprecated keywords are aliased or dropped by browsers and may stop working.
 
-```codelaw
+```snipe
 native: css/declaration-property-value-keyword-no-deprecated
 ```
 

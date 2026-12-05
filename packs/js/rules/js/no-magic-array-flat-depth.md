@@ -14,7 +14,7 @@ The depth given to `.flat()` is not a number other than 1 or `Infinity`.
 
 **Why:** A bare depth like 3 hides why the data nests that deep.
 
-```codelaw
+```snipe
 
 match:
   pattern: $A.flat($N)

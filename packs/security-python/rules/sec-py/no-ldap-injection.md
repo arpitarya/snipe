@@ -14,7 +14,7 @@ An LDAP search filter is not made with an f-string, `%`, `+` or `.format`.
 
 **Why:** A value with `*`, `)` or `(` in it changes which entries the filter matches, which can turn a login check into a match-all (CWE-90).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

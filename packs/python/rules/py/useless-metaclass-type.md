@@ -12,7 +12,7 @@ A class body does not assign `__metaclass__ = type`.
 
 **Why:** In Python 3 every class is already of type `type`, and `__metaclass__` is ignored.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   regex: '^__metaclass__\s*=\s*type$'

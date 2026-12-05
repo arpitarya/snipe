@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # A crash of the shipped binary in CI, captured (W-169): `build <key>`'s
-# `codelaw test` / `codelaw rules lint` loop segfaulted now and then, exit 139
+# `snipe test` / `snipe rules lint` loop segfaulted now and then, exit 139
 # with nothing printed, and passed on a rerun. This keeps the evidence.
 #
 #   scripts/crash-capture.sh arm DIR
 #       before the binary runs: the kernel writes every core into DIR
 #       (Linux: kernel.core_pattern; macOS: kern.corefile; Windows: WER's
-#       LocalDumps for codelaw.exe). The step that runs the binary must also
+#       LocalDumps for snipe.exe). The step that runs the binary must also
 #       say `ulimit -c unlimited` — a limit is the shell's, not this script's.
 #   scripts/crash-capture.sh collect DIR BINARY TARGET [MATURIN FLAGS…]
 #       after a failure: DIR gets the shipped binary, a symbolized twin and
@@ -27,7 +27,7 @@
 # the --zig legs — treats as stripping everything; so `--strip false` alone
 # gave a twin as stripped as the shipped binary (W-169, run 42348986474).
 # `-C strip=none` on the final crate alone keeps the symbol table and relinks
-# only codelaw-cli; a profile override (`profile.release.strip`) instead
+# only snipe-cli; a profile override (`profile.release.strip`) instead
 # rebuilds every crate and moved the code.
 set -euo pipefail
 cmd="${1:?usage: crash-capture.sh arm DIR | collect DIR BINARY TARGET [MATURIN FLAGS…]}"
@@ -50,12 +50,12 @@ arm() {
       sudo sysctl -q -w kern.coredump=1
       sudo sysctl -q -w kern.corefile="$dir/core.%P" ;;
     windows)
-      local key='HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\codelaw.exe'
+      local key='HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\snipe.exe'
       MSYS_NO_PATHCONV=1 reg add "$key" /v DumpFolder /t REG_EXPAND_SZ /d "$(cygpath -w "$dir")" /f >/dev/null
       MSYS_NO_PATHCONV=1 reg add "$key" /v DumpType /t REG_DWORD /d 2 /f >/dev/null
       MSYS_NO_PATHCONV=1 reg add "$key" /v DumpCount /t REG_DWORD /d 10 /f >/dev/null ;;
   esac
-  echo "✔ a crash of codelaw writes its core into $dir"
+  echo "✔ a crash of snipe writes its core into $dir"
 }
 
 # The same maturin build as the shipped wheel, unstripped, into $dir/twin.
@@ -75,7 +75,7 @@ collect() {
   local report="$dir/backtrace.txt"
   shopt -s nullglob
   if [ "$os" = macos ]; then
-    for r in "$HOME"/Library/Logs/DiagnosticReports/codelaw*; do cp "$r" "$dir/"; done
+    for r in "$HOME"/Library/Logs/DiagnosticReports/snipe*; do cp "$r" "$dir/"; done
   fi
   local cores=("$dir"/core.* "$dir"/*.dmp)
   if [ "${#cores[@]}" = 0 ]; then

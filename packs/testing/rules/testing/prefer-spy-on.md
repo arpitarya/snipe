@@ -13,7 +13,7 @@ A method is mocked with `jest.spyOn(obj, "m").mockImplementation(…)` (or `vi.s
 
 **Why:** A spy can be restored with `mockRestore()` or `restoreAllMocks`; an assigned mock replaces the method for every later test in the file.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

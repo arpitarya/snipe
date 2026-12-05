@@ -14,7 +14,7 @@ A module whose only export is one named value exports it as `default`. Type-only
 
 **Why:** A project that picks this style gives each one-thing module the obvious import. Off unless a project opts in.
 
-```codelaw
+```snipe
 utils:
   named:
     kind: export_statement

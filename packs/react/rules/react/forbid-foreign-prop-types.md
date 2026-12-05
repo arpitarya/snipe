@@ -14,7 +14,7 @@ Code does not read another component's `propTypes` (`Other.propTypes.size`); ass
 
 **Why:** Production builds strip `propTypes`, so code that reads them breaks only in production.
 
-```codelaw
+```snipe
 match:
   kind: member_expression
   regex: '\.propTypes$'

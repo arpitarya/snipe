@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `innerText` depends on CSS and forces layout; `textContent` reads the text directly.
 
-```codelaw
+```snipe
 match:
   pattern: "$E.innerText"
 message: "Use `.textContent`"

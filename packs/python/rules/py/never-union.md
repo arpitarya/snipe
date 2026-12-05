@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `T | Never` is `T`; the extra member suggests a meaning it does not have.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   has: {field: operator, regex: '^\|$'}

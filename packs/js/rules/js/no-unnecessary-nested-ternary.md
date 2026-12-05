@@ -12,7 +12,7 @@ A ternary nested in another that shares one of its results is one ternary with a
 
 **Why:** The repeated branch and the nesting hide a plain `&&` or `||`.
 
-```codelaw
+```snipe
 utils:
   operand:
     any:

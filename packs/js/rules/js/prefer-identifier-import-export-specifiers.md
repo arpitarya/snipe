@@ -12,7 +12,7 @@ A string-literal name in an import or export specifier, or a quoted import-attri
 
 **Why:** The string form exists for names an identifier can't spell; using it elsewhere makes a reader look for a reason.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '^["''][A-Za-z_$][A-Za-z0-9_$]*["'']$'

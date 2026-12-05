@@ -16,7 +16,7 @@ Every property is a known CSS property. Custom properties, vendor-prefixed prope
 
 **Why:** The browser drops a declaration whose property it does not know, so a typo silently loses the style.
 
-```codelaw
+```snipe
 native: css/no-unknown-property
 ```
 

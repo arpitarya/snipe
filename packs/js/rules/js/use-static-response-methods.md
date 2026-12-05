@@ -13,7 +13,7 @@ since: 0.5.1
 
 **Why:** The static method says what the response is, sets the JSON content type, and drops the manual serialisation.
 
-```codelaw
+```snipe
 match:
   any:
     - all: [{ pattern: $A }, { pattern: new Response(JSON.stringify($X)) }]

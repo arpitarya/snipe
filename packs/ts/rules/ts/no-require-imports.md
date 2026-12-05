@@ -13,7 +13,7 @@ Modules are loaded with `import`, not `require()`.
 
 **Why:** `require()` is untyped and invisible to TypeScript's module checks.
 
-```codelaw
+```snipe
 match:
   pattern: require($$$ARGS)
   any:

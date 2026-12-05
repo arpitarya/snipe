@@ -13,7 +13,7 @@ A `for` loop's target names are read in the loop body, or start with `_` to say 
 
 **Why:** An unused loop variable often means the body uses the wrong name.
 
-```codelaw
+```snipe
 native: py/unused-loop-control-variable
 ```
 

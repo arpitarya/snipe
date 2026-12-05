@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The string is evaluated like `eval`: slow, invisible to tools, and an injection risk.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

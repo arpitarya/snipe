@@ -13,7 +13,7 @@ A block `{ … }` is not written on its own unless it scopes a `let`, `const`, `
 
 **Why:** A bare block does nothing in modern JavaScript except scope those; otherwise it only suggests a missing `if`.
 
-```codelaw
+```snipe
 match:
   kind: statement_block
   pattern: "{ $$$S }"

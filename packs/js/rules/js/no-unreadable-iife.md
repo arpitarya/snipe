@@ -14,7 +14,7 @@ An arrow function that is called at once does not return a parenthesized express
 
 **Why:** Reading it means pairing the parentheses before knowing what is called with what.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

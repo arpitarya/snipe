@@ -14,7 +14,7 @@ An object or class that defines a setter for a property also defines its getter 
 
 **Why:** A write-only property reads back as `undefined`, which is almost never what the author meant.
 
-```codelaw
+```snipe
 
 match:
   kind: method_definition

@@ -14,7 +14,7 @@ A comparison does not have a literal on both sides: `1 == 1`, `"a" < "b"`.
 
 **Why:** Its result is fixed when the code is written.
 
-```codelaw
+```snipe
 utils:
   lit: {any: [{kind: integer}, {kind: float}, {kind: string, not: {has: {kind: interpolation}}}, {kind: 'true'}, {kind: 'false'}, {kind: none}]}
 match:

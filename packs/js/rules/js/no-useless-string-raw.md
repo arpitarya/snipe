@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Without a backslash, `String.raw` returns the same string as a plain template, and the tag only makes the reader look for an escape that is not there.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

@@ -14,7 +14,7 @@ A name in `import { x } from "./m"` or `export { x } from "./m"` that the module
 
 **Why:** a name the module does not export is `undefined` at run time in a bundler's loose mode and a link error in a real ES module loader, and it fails only where the import is evaluated.
 
-```codelaw
+```snipe
 graph:
   import:
     names: unexported
@@ -25,7 +25,7 @@ fix:
 
 ## How to fix
 
-1. Accept the fix where one is offered: `codelaw fix --unsafe` imports the export nearest in spelling and keeps the local name (`import { near as old }`).
+1. Accept the fix where one is offered: `snipe fix --unsafe` imports the export nearest in spelling and keeps the local name (`import { near as old }`).
 2. Otherwise import a name the module exports, or add the export to the module.
 
 ## Examples

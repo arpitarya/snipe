@@ -14,7 +14,7 @@ A `<meta http-equiv="Content-Security-Policy">` does not allow `'unsafe-inline'`
 
 **Why:** Each of them lets injected script run, which is what the policy exists to stop.
 
-```codelaw
+```snipe
 native: sec-html/csp-meta-unsafe
 ```
 

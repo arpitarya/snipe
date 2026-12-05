@@ -15,7 +15,7 @@ since: 0.3.0
 **Why:** Awaiting anything else does nothing but delay the code after it; it usually means a call
 that was thought to be asynchronous is not, or a Promise was unwrapped twice.
 
-```codelaw
+```snipe
 match:
   pattern: await $X
 type:

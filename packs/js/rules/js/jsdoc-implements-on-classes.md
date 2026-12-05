@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A function does not implement an interface; tools that read the tag either ignore it or treat the function as a class it is not.
 
-```codelaw
+```snipe
 utils:
   fn-value:
     has:

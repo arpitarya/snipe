@@ -15,7 +15,7 @@ In the constructor of a class that extends another, `this` and `super.x` are use
 
 **Why:** Before `super()` runs, `this` is not initialised and touching it throws a ReferenceError.
 
-```codelaw
+```snipe
 native: js/no-this-before-super
 ```
 

@@ -21,7 +21,7 @@ Names are read as written: `abstractmethod` or `abc.abstractmethod`, `lru_cache`
 
 **Why:** In the wrong order the method is not abstract, the cache is shared across instances, or Python raises when the class is created.
 
-```codelaw
+```snipe
 utils:
   abstract: {kind: decorator, regex: '^@\s*(abc\.)?abstractmethod\s*$'}
   propertyish: {kind: decorator, regex: '^@\s*((builtins\.)?property|[\w.]+\.(setter|getter|deleter))\s*$'}

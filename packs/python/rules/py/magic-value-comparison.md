@@ -14,7 +14,7 @@ A comparison has a number literal on one side, other than `0`, `1`, `0.0` and `1
 
 **Why:** A bare number in a test says nothing about why that value; a named constant says it once and is changed in one place.
 
-```codelaw
+```snipe
 utils:
   number: {any: [{kind: integer}, {kind: float}]}
   magic:

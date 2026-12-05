@@ -14,7 +14,7 @@ A call passes `True` or `False` as a positional argument: `render(page, True)`. 
 
 **Why:** `True` in a call reads as nothing; `force=True` reads as what it does.
 
-```codelaw
+```snipe
 match:
   any: [{kind: "true"}, {kind: "false"}]
   inside:

@@ -16,7 +16,7 @@ Every `<script src>` and `<link rel="stylesheet">` (and `modulepreload`, and `pr
 
 **Why:** Subresource Integrity makes the browser refuse a file that changed on the CDN or in transit.
 
-```codelaw
+```snipe
 native: html/require-sri
 ```
 

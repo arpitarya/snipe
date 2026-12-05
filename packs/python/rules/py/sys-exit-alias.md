@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `exit` and `quit` are added by `site` for the interactive shell and may be missing (`python -S`, frozen apps).
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^(exit|quit)$'

@@ -15,7 +15,7 @@ A `@Prop()` or `@Method()` isn't named after an HTML global attribute or an `HTM
 
 **Why:** The element already has a member of that name, so the component's version clashes with it.
 
-```codelaw
+```snipe
 native: stencil/reserved-member-names
 ```
 

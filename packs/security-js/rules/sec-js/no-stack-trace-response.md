@@ -13,7 +13,7 @@ A response is not given an error object or its `stack`.
 
 **Why:** A stack trace names files, versions, queries and sometimes values, which is the map an attacker uses for the next step (CWE-209).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

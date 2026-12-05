@@ -13,7 +13,7 @@ A parameter, a return type or a variable outside a function is annotated with a 
 
 **Why:** With the import, annotations are not evaluated, so the shorter built-in forms work on the older version and the `typing` import can go.
 
-```codelaw
+```snipe
 native: py/future-rewritable-type-annotation
 ```
 

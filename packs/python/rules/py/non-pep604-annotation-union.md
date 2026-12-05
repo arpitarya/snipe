@@ -13,7 +13,7 @@ A two-member `Union[X, Y]` annotation is written `X | Y` (Python 3.10+).
 
 **Why:** The operator is shorter and needs no import.
 
-```codelaw
+```snipe
 match:
   kind: generic_type
   regex: ^(typing\.)?Union\[

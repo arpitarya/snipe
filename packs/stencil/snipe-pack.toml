@@ -1,0 +1,6 @@
+name = "@snipe/rules-stencil"
+version = "0.5.1"
+min_snipe = "0.1.0"
+languages = ["typescript", "tsx"]
+presets = ["stencil/recommended", "stencil/conventions"]
+description = "snipe's Stencil rules, from @stencil/eslint-plugin; npm only (SR-RULE-PACKS)"

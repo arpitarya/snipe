@@ -14,7 +14,7 @@ An AWS CDK API Gateway method is not given `AuthorizationType.NONE`.
 
 **Why:** An unauthenticated endpoint is callable by anyone who finds it.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

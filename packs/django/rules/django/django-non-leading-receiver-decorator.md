@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Django connects whatever `@receiver` wraps; below another decorator it connects the undecorated function and the other decorator never runs.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   regex: '^@(\w+\.)*receiver\b'

@@ -15,7 +15,7 @@ since: 0.3.0
 data. *Suspense: "you therefore can't conditionally enable / disable the Query"; "`placeholderData`
 also doesn't exist for this Query"; "you can't change `throwOnError`".*
 
-```codelaw
+```snipe
 native: tanstack-query/no-unsupported-suspense-options
 ```
 
@@ -154,6 +154,6 @@ function Todo({ id }) {
 ## Differences from the source
 
 The source is TanStack Query v5's Suspense guide, not a lint rule; TypeScript reports these options too,
-because v5's types leave them out of the suspense hooks' options. codelaw reports them in JavaScript as
+because v5's types leave them out of the suspense hooks' options. snipe reports them in JavaScript as
 well. Only option objects written in place are read, and the hook must be imported from a
 `@tanstack/*-query` package.

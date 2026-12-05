@@ -14,7 +14,7 @@ A JSX `key` is not computed by `Math.random()`, `Date.now()`, `crypto.randomUUID
 
 **Why:** Keys tell React which element is which across renders; a key that changes every time destroys state and costs a rebuild.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^key\s*='

@@ -14,7 +14,7 @@ A method `m` of a class and an assignment `self.m = …` in a method of the same
 
 **Why:** The instance attribute shadows the method, so calling `obj.m()` calls whatever was assigned, or fails.
 
-```codelaw
+```snipe
 native: py/method-hidden
 ```
 

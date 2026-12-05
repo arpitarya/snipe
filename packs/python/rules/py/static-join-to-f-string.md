@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The f-string shows the result's shape and costs no call.
 
-```codelaw
+```snipe
 native: py/static-join-to-f-string
 ```
 

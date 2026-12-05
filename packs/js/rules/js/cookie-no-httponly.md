@@ -13,7 +13,7 @@ A cookie options object does not set `httpOnly: false`.
 
 **Why:** A cookie readable from JavaScript is stolen by any XSS on the page.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

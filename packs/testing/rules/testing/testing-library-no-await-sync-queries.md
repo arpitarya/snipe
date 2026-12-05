@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Awaiting a synchronous query suggests it waits for the element, which it does not; `findBy` is the waiting form.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

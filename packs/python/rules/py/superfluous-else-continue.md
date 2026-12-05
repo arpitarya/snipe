@@ -13,7 +13,7 @@ An `else` or `elif` that follows an `if` branch ending in `continue` — every b
 
 **Why:** After `continue` the code below only runs when the branch did not; the `else` adds a level of nesting for nothing.
 
-```codelaw
+```snipe
 utils:
   ends:
     kind: block

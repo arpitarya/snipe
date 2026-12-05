@@ -14,7 +14,7 @@ A variable in a `while`, `do…while` or `for` condition that nothing in the loo
 
 **Why:** An unchanged condition is almost always a missing increment or the wrong variable.
 
-```codelaw
+```snipe
 native: js/no-unmodified-loop-condition
 ```
 

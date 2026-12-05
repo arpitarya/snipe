@@ -13,7 +13,7 @@ A regular expression passed to a query has no `g` flag: `getByText(/save/i)`, no
 
 **Why:** A global regular expression keeps `lastIndex` between calls, so the same query alternately matches and fails.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -1,7 +1,7 @@
-# data-confusables — codelaw's confusables table kept current (L6 decision 15;
+# data-confusables — snipe's confusables table kept current (L6 decision 15;
 # L11 D-54; W-182). Weekly, and by hand:
 #
-#     gh workflow run data-confusables.yml -R arpitarya/codelaw
+#     gh workflow run data-confusables.yml -R arpitarya/snipe
 #
 # `scripts/data-confusables-check.py --refresh` reads Unicode's latest
 # `confusables.txt` from unicode.org (stdlib `urllib`: nothing is installed

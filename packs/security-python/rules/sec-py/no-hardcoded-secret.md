@@ -16,7 +16,7 @@ A password, key or token is not a string literal in the code, and a cloud access
 
 **Why:** The source goes to every clone, build log and backup, so the secret does too, and revoking it means a release (CWE-798).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

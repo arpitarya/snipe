@@ -12,7 +12,7 @@ The body of an `if`, `else`, `for`, `while` or `do` is a block in braces (the up
 
 **Why:** Without braces, a second statement added under the first looks guarded and is not.
 
-```codelaw
+```snipe
 
 match:
   any:

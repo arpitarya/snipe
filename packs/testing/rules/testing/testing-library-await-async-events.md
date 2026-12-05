@@ -13,7 +13,7 @@ A `userEvent.<action>(…)` call — asynchronous since user-event 14 — is awa
 
 **Why:** Without `await` the assertion after the event runs before the event has been dispatched, so it checks the old state.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

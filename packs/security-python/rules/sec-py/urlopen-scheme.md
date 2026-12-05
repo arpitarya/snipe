@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** `urlopen` also opens `file://` and `ftp://` URLs, so a value that is not checked can read local files (CWE-22, CWE-918).
 
-```codelaw
+```snipe
 match:
   any:
     - { pattern: 'urlopen($X)' }

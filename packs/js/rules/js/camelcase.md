@@ -13,7 +13,7 @@ A variable, function or parameter declared with a lower-case first letter is nam
 
 **Why:** One naming convention lets a reader tell a local from a property from a constant at a glance.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

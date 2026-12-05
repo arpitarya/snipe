@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** A subprocess call is where a command line is built from data, and the injection rules (`sec-py/no-shell`) only see the call. Listing the import points a reviewer at each module that can start a process (CWE-78).
 
-```codelaw
+```snipe
 native: sec-py/suspicious-subprocess-import
 ```
 

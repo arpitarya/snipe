@@ -14,7 +14,7 @@ An `if` and the `elif` right after it with identical one-statement bodies are me
 
 **Why:** Two branches that do the same thing are one branch.
 
-```codelaw
+```snipe
 match:
   kind: elif_clause
   has: {field: consequence, pattern: $BODY}

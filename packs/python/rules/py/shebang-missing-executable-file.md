@@ -16,7 +16,7 @@ The bit is read from the file's mode (`FileContext::is_executable`, SR-ARCHITECT
 
 **Why:** Run directly, an executable file with no shebang is handed to the shell, not to Python.
 
-```codelaw
+```snipe
 native: py/shebang-missing-executable-file
 ```
 

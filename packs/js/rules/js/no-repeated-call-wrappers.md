@@ -14,7 +14,7 @@ A local function (a declaration, or a `const`/`let` holding a function or arrow)
 
 **Why:** The wrapper is part of what the function produces; written at every call it repeats and can be forgotten.
 
-```codelaw
+```snipe
 native: js/no-repeated-call-wrappers
 ```
 

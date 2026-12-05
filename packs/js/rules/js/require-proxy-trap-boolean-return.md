@@ -13,7 +13,7 @@ A `set`, `deleteProperty` or `defineProperty` trap of a `new Proxy` handler retu
 
 **Why:** A trap that returns nothing returns `undefined`, which strict-mode code takes as failure and throws a `TypeError`.
 
-```codelaw
+```snipe
 utils:
   boundary:
     any:

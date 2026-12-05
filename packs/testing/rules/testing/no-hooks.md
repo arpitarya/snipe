@@ -15,7 +15,7 @@ A test file has no `beforeAll`, `beforeEach`, `afterEach` or `afterAll`: each te
 
 **Why:** Setup in hooks is shared state that each test reads implicitly; a helper the test calls makes it explicit.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

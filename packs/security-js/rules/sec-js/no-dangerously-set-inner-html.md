@@ -32,7 +32,7 @@ React's `dangerouslySetInnerHTML` is given a literal, or a value that went throu
 
 **Why:** The name is the warning: the value becomes the element's HTML, so markup an attacker supplies runs in the page (CWE-79).
 
-```codelaw
+```snipe
 match:
   pattern:
     context: '({ __html: $V })'

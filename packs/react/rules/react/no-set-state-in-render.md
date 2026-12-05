@@ -16,7 +16,7 @@ declaration — the second element of `const [value, setValue] = useState(…)` 
 
 **Why:** Setting state during render schedules another render, which sets the state again: the component renders forever, or React stops it with an error.
 
-```codelaw
+```snipe
 native: react/no-set-state-in-render
 ```
 
@@ -114,5 +114,5 @@ function Counter({ start }: { start: number }) {
 
 ## Differences from the source
 
-- The React Compiler follows a setter through aliases and helper functions called during render; codelaw sees only a direct call of the setter's own name in the body of the function that declared it.
+- The React Compiler follows a setter through aliases and helper functions called during render; snipe sees only a direct call of the setter's own name in the body of the function that declared it.
 - A call inside `useMemo`'s callback (which upstream also reports) is not reported: it is in a nested function.

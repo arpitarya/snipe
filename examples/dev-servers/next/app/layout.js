@@ -1,4 +1,4 @@
-export const metadata = { title: "codelaw example" };
+export const metadata = { title: "snipe example" };
 
 export default function RootLayout({ children }) {
   return (

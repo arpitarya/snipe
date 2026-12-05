@@ -14,7 +14,7 @@ An attribute with a fixed set of values (`type`, `dir`, `loading`, …) uses one
 
 **Why:** Browsers fall back to a default for a value they don't know, so a typo silently changes behaviour.
 
-```codelaw
+```snipe
 native: html/attribute-allowed-values
 ```
 

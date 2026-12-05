@@ -14,7 +14,7 @@ A `for` statement that is directly in the body of another loop iterates a name t
 
 **Why:** An iterator runs out. The second pass of the outer loop finds the inner loop empty.
 
-```codelaw
+```snipe
 native: py/looping-through-iterator
 ```
 

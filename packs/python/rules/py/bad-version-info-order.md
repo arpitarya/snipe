@@ -15,7 +15,7 @@ An `if sys.version_info < (...)` that has an `else` is written `if sys.version_i
 
 **Why:** Stubs read newest first; the `>=` form also matches what the other checks in typeshed do.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   all:

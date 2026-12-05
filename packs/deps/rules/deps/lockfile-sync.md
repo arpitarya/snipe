@@ -4,7 +4,7 @@ title: "The lockfile matches its manifest"
 languages: [json, toml]
 files: ["**/package.json", "**/pyproject.toml"]
 fix: manual
-fix_reason: "only the package manager can write its lockfile, and codelaw never runs installers"
+fix_reason: "only the package manager can write its lockfile, and snipe never runs installers"
 fix_exception: value
 stability: preview
 since: 0.5.0
@@ -24,7 +24,7 @@ A dependency's finding is on its manifest line; one about the whole file on its 
 
 **Why:** The lockfile is what installs. A manifest it does not match says one thing and ships another.
 
-```codelaw
+```snipe
 native: deps/lockfile-sync
 ```
 

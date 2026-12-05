@@ -16,7 +16,7 @@ ball: done
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | `scripts/rule-docs.py` also writes `llms.txt` (index) and `llms-full.txt` (every rule page) and a `rules.json` catalogue (id, pack, languages, fix kind, options schema, one-line do/don't) | agents and search can read codelaw's rules with no install | ✅ |
+| 1 | `scripts/rule-docs.py` also writes `llms.txt` (index) and `llms-full.txt` (every rule page) and a `rules.json` catalogue (id, pack, languages, fix kind, options schema, one-line do/don't) | agents and search can read snipe's rules with no install | ✅ |
 | 2 | `--check` keeps them current in CI; linked from the README | they never drift | ✅ |
 
 **Arpit, 2026-10-27 (voice):** *"Yes to all four."* — on W-36's R1 (README fixes), R2 (file gaps G1–G8), R3 (reopen type-aware TS) and R4 (run the with/without-Fux experiment). [Proposal](../proposals/linter-for-ai-positioning.md).

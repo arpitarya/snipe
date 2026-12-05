@@ -14,7 +14,7 @@ The builtins `map` and `filter` are not called; a comprehension says the same (P
 
 **Why:** A comprehension reads in one pass and needs no lambda.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, kind: identifier, regex: '^(map|filter)$', pattern: $F}

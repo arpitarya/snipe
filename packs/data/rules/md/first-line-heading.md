@@ -17,7 +17,7 @@ The first block of a document, after any front matter and HTML comments, is a le
 
 **Why:** The first heading names the document for readers, search results and tools that build navigation from it.
 
-```codelaw
+```snipe
 native: md/first-line-heading
 ```
 

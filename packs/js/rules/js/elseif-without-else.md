@@ -14,7 +14,7 @@ An `if … else if` chain ends with a final `else`.
 
 **Why:** The last `else` says what happens in the remaining case, instead of leaving the reader to wonder.
 
-```codelaw
+```snipe
 
 match:
   kind: if_statement

@@ -14,7 +14,7 @@ An exception a function raises (`raise Name`, `raise Name(...)`, or a bare `rais
 
 **Why:** Callers read the docstring to learn what they must handle.
 
-```codelaw
+```snipe
 native: py/docstring-missing-exception
 ```
 

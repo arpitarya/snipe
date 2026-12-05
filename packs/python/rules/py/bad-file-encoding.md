@@ -14,7 +14,7 @@ A file does not declare a source encoding other than UTF-8 in a `# -*- coding: â
 
 **Why:** UTF-8 is Python's default; another encoding makes the file hard to read with every other tool.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '^#.*coding[:=]\s*([-\w.]+)'

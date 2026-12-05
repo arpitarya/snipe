@@ -16,9 +16,9 @@ ball: agent
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Add `codelaw-lsp` and `codelaw lsp`: diagnostics, code actions for fixes, formatting | the editor sees what `check` sees | ✅ diagnostics, quick fixes, fix all, hover, document formatting (2026-10-21) |
+| 1 | Add `snipe-lsp` and `snipe lsp`: diagnostics, code actions for fixes, formatting | the editor sees what `check` sees | ✅ diagnostics, quick fixes, fix all, hover, document formatting (2026-10-21) |
 | 2 | Convert positions to UTF-16 at the LSP boundary only | SR-ARCHITECTURE decision 13 | ✅ |
-| 3 | Publish the thin `codelaw.codelaw` extension (Marketplace + Open VSX) | one-click install | ✅ built in `packaging/vscode` · ⏳ packaging and publishing (release pipeline, decider) |
+| 3 | Publish the thin `snipe.snipe` extension (Marketplace + Open VSX) | one-click install | ✅ built in `packaging/vscode` · ⏳ packaging and publishing (release pipeline, decider) |
 | 4 | Extend the CLI/MCP parity test to the LSP | three doors, one answer | ✅ CLI vs LSP; MCP's own parity test landed with W-08 |
 
 **Arpit, 2026-10-20:** *"Review the code. What are the blockers and what is pending?"* — then *"create work items for what all things are pending."*
@@ -27,16 +27,16 @@ ball: agent
 
 ## Goal
 
-`codelaw lsp` gives the same diagnostics and fixes as `check`/`fix`, never writes files itself, and the extension runs the project's own codelaw first.
+`snipe lsp` gives the same diagnostics and fixes as `check`/`fix`, never writes files itself, and the extension runs the project's own snipe first.
 
 ## Definition of done
 
 | DoD | what | state |
 |---|---|---|
-| 1 · server | `codelaw lsp`: publishDiagnostics, codeAction (auto/suggest fixes), formatting via W-07. | ✅ diagnostics, code actions, and document formatting through `Project::format_source`, advertised (2026-10-21) |
+| 1 · server | `snipe lsp`: publishDiagnostics, codeAction (auto/suggest fixes), formatting via W-07. | ✅ diagnostics, code actions, and document formatting through `Project::format_source`, advertised (2026-10-21) |
 | 2 · positions | A test on multi-byte and astral characters round-trips UTF-16 positions. | ✅ `position.rs` unit tests and `tests/server.rs` |
 | 3 · no writes | The server returns `WorkspaceEdit`s only (SR-ARCHITECTURE decision 12). | ✅ tested: the repo is byte-identical after fixes; the crate has no write path |
-| 4 · extension | `codelaw.codelaw` finds `node_modules/.bin`, then `.venv/bin`, then a bundled binary (SR-EDITOR). | ✅ `packaging/vscode/src/binary.ts`, tested under `node --test` |
+| 4 · extension | `snipe.snipe` finds `node_modules/.bin`, then `.venv/bin`, then a bundled binary (SR-EDITOR). | ✅ `packaging/vscode/src/binary.ts`, tested under `node --test` |
 | 5 · gate | `scripts/law-gate.py` no longer lists `lsp`. | ✅ |
 
 ## Closed 2026-10-21

@@ -12,7 +12,7 @@ The indexes `0 … n - 1` as an array are `Array.from({ length: n }, (_, index) 
 
 **Why:** `Array.from` with a length builds the array in one step, without a sparse array and an iterator in between.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "[...Array($N).keys()]"

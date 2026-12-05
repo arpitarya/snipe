@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The length is the default end.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.slice($S, $A.length)"
 message: "The end is the default; drop it"

@@ -14,7 +14,7 @@ A style set from code does not transition `all` properties: `transition: "all 0.
 
 **Why:** `all` animates every property that changes, layout ones included, which costs frames and animates changes nobody meant to.
 
-```codelaw
+```snipe
 utils:
   all-value: { regex: '^["''`]all(\s|["''`])' }
 match:

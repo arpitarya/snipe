@@ -1,0 +1,9 @@
+extends = ["snipe:js/recommended", "snipe:py/recommended", "snipe:data/recommended"]
+preview = true
+
+[format]
+check = false
+
+[flags]
+presets = ["launchdarkly", "unleash", "split", "openfeature", "growthbook", "flagsmith"]
+warn_days = 14

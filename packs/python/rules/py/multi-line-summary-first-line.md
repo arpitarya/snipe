@@ -12,7 +12,7 @@ A docstring of more than one line starts its summary right after the opening quo
 
 **Why:** One place for the summary keeps docstrings consistent; `inspect.getdoc` reads both the same.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

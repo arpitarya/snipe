@@ -14,7 +14,7 @@ A class component does not call `this.setState` directly in `componentWillUpdate
 
 **Why:** `componentWillUpdate` runs just before a render; updating state there loops or is lost.
 
-```codelaw
+```snipe
 match:
   pattern: this.setState($$$A)
   inside:

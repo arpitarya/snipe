@@ -13,7 +13,7 @@ A function marked `@overload` has no docstring: the implementation carries it.
 
 **Why:** Only the implementation's docstring is what `help()` shows; text on an overload is never read.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   nthChild: 1

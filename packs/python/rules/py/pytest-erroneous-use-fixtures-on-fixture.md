@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** It has no effect there; a fixture requests other fixtures as parameters.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   regex: '^@pytest\.mark\.usefixtures\b'

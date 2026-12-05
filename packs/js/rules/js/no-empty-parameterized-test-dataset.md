@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A test with no cases passes without checking anything.
 
-```codelaw
+```snipe
 match:
   pattern: "$T.each([])"
 constraints:

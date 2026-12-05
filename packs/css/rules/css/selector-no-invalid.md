@@ -14,7 +14,7 @@ A selector parses: no unbalanced brackets, no empty selector in a list, no trail
 
 **Why:** An invalid selector drops the whole rule.
 
-```codelaw
+```snipe
 native: css/selector-no-invalid
 ```
 

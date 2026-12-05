@@ -13,13 +13,13 @@ since: 0.5.0
 
 A call that passes an argument CPython's documentation deprecates by name (`xml.etree.ElementTree.iterparse(…, parser=…)`, `select.epoll(flags=…)`, `email.utils.localtime(isdst=…)`), by keyword, or by position when the table knows it and no `*args` makes the position uncertain; reported when the project's target is at or past the version that deprecates it. Only a parameter the documentation deprecates by itself is in the table: `Passing x positionally is deprecated` is not.
 
-**The table** is the data package `@codelaw/data-python-deprecations` / `codelaw-data-python-deprecations` (generated from CPython's library reference, the Python Software Foundation License; L6 decision 15), read only when this rule is on. Without the package the rule reports nothing. It lists only names the documentation deprecates as a whole, by the Python version that deprecates them (and the one that removes them): a deprecation of one way of calling a function is not in it.
+**The table** is the data package `@snipe/data-python-deprecations` / `snipe-data-python-deprecations` (generated from CPython's library reference, the Python Software Foundation License; L6 decision 15), read only when this rule is on. Without the package the rule reports nothing. It lists only names the documentation deprecates as a whole, by the Python version that deprecates them (and the one that removes them): a deprecation of one way of calling a function is not in it.
 
 **The target** is the project's oldest supported Python (`[targets] python`, else `requires-python`; SR-CONFIG decision 11f). A name is reported once the target has reached the version that deprecates it, as Pylint's `py-version` does; with no target the rule does nothing.
 
 **Why:** A deprecated argument is ignored or warns, and is removed in a later Python: the call then raises `TypeError`.
 
-```codelaw
+```snipe
 native: py/deprecated-argument
 ```
 
@@ -52,4 +52,4 @@ for event, element in ET.iterparse(path, events=("end",)):
 
 ## Differences from the source
 
-Pylint's table of deprecated arguments is its own and larger; codelaw's holds the few arguments the documentation deprecates by themselves. A function whose deprecation depends on how it is called (`asyncio.ensure_future` without a loop) is not reported.
+Pylint's table of deprecated arguments is its own and larger; snipe's holds the few arguments the documentation deprecates by themselves. A function whose deprecation depends on how it is called (`asyncio.ensure_future` without a loop) is not reported.

@@ -14,7 +14,7 @@ An `<a>` has text, an element or an `aria-label` inside it.
 
 **Why:** A link with nothing in it is announced as "link" and nothing more.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: jsx_self_closing_element

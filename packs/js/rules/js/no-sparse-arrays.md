@@ -14,7 +14,7 @@ An array literal has no empty slots such as `[1, , 2]`.
 **Why:** A hole is usually a typo, and holes behave differently from `undefined` in many array
 methods.
 
-```codelaw
+```snipe
 native: js/no-sparse-arrays
 ```
 

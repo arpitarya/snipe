@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `queueMicrotask` says what it does and does not create a promise.
 
-```codelaw
+```snipe
 match:
   pattern: "Promise.resolve().then($F)"
   inside: { kind: expression_statement }

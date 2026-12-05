@@ -14,7 +14,7 @@ the constructor.
 
 **Why:** A direct assignment doesn't trigger a re-render, and a later `setState` may overwrite it.
 
-```codelaw
+```snipe
 match:
   kind: assignment_expression
   any:

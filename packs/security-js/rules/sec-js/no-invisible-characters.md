@@ -14,7 +14,7 @@ Source code and comments hold no HANGUL FILLER (U+3164) or HALFWIDTH HANGUL FILL
 
 **Why:** These characters render as empty space, so a reviewer sees nothing where a token lives: `admin` and `admㅤin` are two names that look alike, and the one reviewed is not the one used.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $C

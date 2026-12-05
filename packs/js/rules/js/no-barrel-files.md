@@ -14,7 +14,7 @@ A file does not consist only of re-exports (`export … from`).
 
 **Why:** Barrel files make every importer load every module behind them and slow down tools.
 
-```codelaw
+```snipe
 
 match:
   kind: program

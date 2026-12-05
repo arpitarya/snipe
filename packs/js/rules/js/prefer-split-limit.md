@@ -12,7 +12,7 @@ A `split` whose result is read at one small index, or destructured into one name
 
 **Why:** Without a limit `split` cuts the whole string, however long, to return parts nobody reads.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$S.split($D)[$I]"

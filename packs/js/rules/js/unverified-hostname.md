@@ -14,7 +14,7 @@ A TLS option object does not override `checkServerIdentity` with a function that
 
 **Why:** Such a function accepts a certificate for any host name.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

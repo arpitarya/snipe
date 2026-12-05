@@ -13,7 +13,7 @@ A call to `callback` or `cb` does not pass a string or template literal as its e
 
 **Why:** Error-first callbacks expect an `Error` (or `null`); a string has no stack trace and breaks `err instanceof Error` and `err.message`.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, kind: identifier, regex: ^(callback|cb)$ }

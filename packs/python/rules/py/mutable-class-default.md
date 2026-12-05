@@ -13,7 +13,7 @@ A class attribute whose default is a list, dict or set literal and whose annotat
 
 **Why:** The one value is shared by every instance; annotating it `ClassVar` makes that visible to readers and type checkers.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

@@ -13,7 +13,7 @@ A file doesn't `@use`, `@forward` or `@import` the same URL twice.
 
 **Why:** The second load is a mistake: Sass refuses a repeated `@use`.
 
-```codelaw
+```snipe
 native: scss/no-duplicate-load-rules
 ```
 

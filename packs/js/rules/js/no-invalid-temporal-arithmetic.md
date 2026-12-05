@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The call throws every time it runs.
 
-```codelaw
+```snipe
 utils:
   instant:
     any:

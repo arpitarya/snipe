@@ -12,7 +12,7 @@ An inline `<svg>` has `focusable="false"`.
 
 **Why:** Older browsers put an `<svg>` in the tab order, so keyboard users stop on a picture.
 
-```codelaw
+```snipe
 native: html/svg-focusable
 ```
 

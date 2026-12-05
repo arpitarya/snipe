@@ -13,7 +13,7 @@ Adjacent `:not()` pseudo-classes are written as one `:not()` with a selector lis
 
 **Why:** Selectors level 4 takes a list in `:not()`; one call reads more simply.
 
-```codelaw
+```snipe
 native: css/selector-not-notation
 ```
 

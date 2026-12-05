@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The file yields its lines without reading them all into a list first.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: $F.readlines()

@@ -14,7 +14,7 @@ A string does not hold an `http://`, `ftp://` or `telnet://` URL to a host other
 
 **Why:** Clear-text protocols can be read and changed by anyone on the network path.
 
-```codelaw
+```snipe
 match:
   kind: string_fragment
   regex: ^(http|ftp|telnet)://

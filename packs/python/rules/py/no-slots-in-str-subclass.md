@@ -13,7 +13,7 @@ A class whose only base is `str` defines `__slots__`.
 
 **Why:** Without it every instance carries a `__dict__`, which costs memory and allows stray attributes on what should be a string.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   has: {field: superclasses, regex: '^\(\s*str\s*\)$'}

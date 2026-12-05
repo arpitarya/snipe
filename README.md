@@ -1,4 +1,4 @@
-# codelaw
+# snipe
 
 <div align="center">
 
@@ -16,7 +16,7 @@ JavaScript · TypeScript · React · Stencil · Python · JSON · YAML · TOML �
 ![engine: Rust](https://img.shields.io/badge/engine-Rust-b7410e)
 ![no AI in the engine](https://img.shields.io/badge/AI%20in%20the%20engine-none-success)
 
-[The story](#the-story) · [Four moments](#one-set-of-rules-four-moments) · [vs ESLint, Prettier, Biome](#if-you-know-eslint-and-prettier--or-biome--you-know-codelaw) · [See it](#see-it) · [Rule packs](#rule-packs) · [Get started](#get-started) · [**Usage guide**](USAGE.md) · [Roadmap](#roadmap) · [FAQ](#faq)
+[The story](#the-story) · [Four moments](#one-set-of-rules-four-moments) · [vs ESLint, Prettier, Biome](#if-you-know-eslint-and-prettier--or-biome--you-know-snipe) · [See it](#see-it) · [Rule packs](#rule-packs) · [Get started](#get-started) · [**Usage guide**](USAGE.md) · [Roadmap](#roadmap) · [FAQ](#faq)
 
 </div>
 
@@ -33,7 +33,7 @@ JavaScript · TypeScript · React · Stencil · Python · JSON · YAML · TOML �
 
 Your rules live in five tools, five config files and one wiki page — and only some of those places can say no.
 
-**codelaw puts every rule in one Markdown file that people, CI and AI agents all read, and one engine that enforces it.** The agent gets the rules before it writes, each edit is checked before it lands, and anything left is fixed after. Your editor, your pre-commit hook and your CI run the very same check — with no AI anywhere in it.
+**snipe puts every rule in one Markdown file that people, CI and AI agents all read, and one engine that enforces it.** The agent gets the rules before it writes, each edit is checked before it lands, and anything left is fixed after. Your editor, your pre-commit hook and your CI run the very same check — with no AI anywhere in it.
 
 ---
 
@@ -41,19 +41,19 @@ Your rules live in five tools, five config files and one wiki page — and only 
 
 | moment | what happens | where it stands |
 |---|---|---|
-| **Before** the AI writes | it asks what applies to these files and gets the handful of rules that matter here — this repo's own, the ones it configures, the ones this code has got wrong — not a wall of standard ones | ✅ today: the MCP tool `brief_for_task` (or `codelaw brief --for <path>`), `rules_for_path` for the full list, and the skills `codelaw init --agents` installs |
-| **While** the AI writes | every edit is checked before it reaches disk; a bad line is refused with the reason and the fix | ✅ today: `codelaw hook --pre`, the pre-write hook of Claude Code, Codex, Copilot, VS Code, Kiro, Cursor, Gemini and Windsurf; it fails open |
-| **After** the AI writes | anything that slips through is fixed on save, in the hook and in CI | ✅ today: `codelaw hook`, `codelaw check`, `codelaw fix`, and fix-on-save in the editor extension |
-| **Without AI** | a person, an editor, a pre-commit hook or a CI job runs `check`, `fix` and `format` — the way you run ESLint and Prettier, or Biome | ✅ today: the CLI, `codelaw lsp`, `--format sarif` for code scanning |
+| **Before** the AI writes | it asks what applies to these files and gets the handful of rules that matter here — this repo's own, the ones it configures, the ones this code has got wrong — not a wall of standard ones | ✅ today: the MCP tool `brief_for_task` (or `snipe brief --for <path>`), `rules_for_path` for the full list, and the skills `snipe init --agents` installs |
+| **While** the AI writes | every edit is checked before it reaches disk; a bad line is refused with the reason and the fix | ✅ today: `snipe hook --pre`, the pre-write hook of Claude Code, Codex, Copilot, VS Code, Kiro, Cursor, Gemini and Windsurf; it fails open |
+| **After** the AI writes | anything that slips through is fixed on save, in the hook and in CI | ✅ today: `snipe hook`, `snipe check`, `snipe fix`, and fix-on-save in the editor extension |
+| **Without AI** | a person, an editor, a pre-commit hook or a CI job runs `check`, `fix` and `format` — the way you run ESLint and Prettier, or Biome | ✅ today: the CLI, `snipe lsp`, `--format sarif` for code scanning |
 
-*no AI inside codelaw — the same verdict on every machine, with or without an agent* ([SR-LAW-5](records/0007_LAW-5-no-model-in-the-engine.md)).
+*no AI inside snipe — the same verdict on every machine, with or without an agent* ([SR-LAW-5](records/0007_LAW-5-no-model-in-the-engine.md)).
 
 ```mermaid
 flowchart LR
-    R["your rules<br/>one Markdown file each"] --> E["codelaw engine<br/>one binary · no AI"]
+    R["your rules<br/>one Markdown file each"] --> E["snipe engine<br/>one binary · no AI"]
     E --> A["AI agents<br/>MCP · hooks"]
-    E --> D["editors<br/>codelaw lsp"]
-    E --> P["people · pre-commit<br/>codelaw check / fix / format"]
+    E --> D["editors<br/>snipe lsp"]
+    E --> P["people · pre-commit<br/>snipe check / fix / format"]
     E --> C["CI<br/>exit code · SARIF"]
 ```
 
@@ -61,8 +61,8 @@ flowchart LR
 <summary><b>ASCII version</b></summary>
 
 ```text
-   your rules (one .md each) --> codelaw engine (one binary, no AI) --+--> AI agents   (MCP, hooks)
-                                                                       +--> editors     (codelaw lsp)
+   your rules (one .md each) --> snipe engine (one binary, no AI) --+--> AI agents   (MCP, hooks)
+                                                                       +--> editors     (snipe lsp)
                                                                        +--> people, pre-commit (check / fix / format)
                                                                        +--> CI          (exit code, SARIF)
 ```
@@ -74,29 +74,29 @@ Every door gets the same answer, because they all call the same engine.
 ---
 
 > [!IMPORTANT]
-> **codelaw is a preview.** 0.5.1 is on npm and PyPI — the engine, the eight platform binaries and every rule pack below except those added since (`nextjs`, `testing` and `tailwind` on npm; `django`, `fastapi`, `airflow`, `numpy`, `pandas` and `tailwind` on PyPI, which wait for their first publish), seventeen on npm and twelve on PyPI. The linter, the fixer, the formatter, the MCP server, the language server and all twenty-seven rule packs work today. The VS Code extension is on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=codelaw.codelaw-vscode) as `codelaw.codelaw-vscode`; Open VSX follows. [Roadmap](#roadmap) lists what is built and what is not.
+> **snipe is a preview.** 0.5.1 is on npm and PyPI — the engine, the eight platform binaries and every rule pack below except those added since (`nextjs`, `testing` and `tailwind` on npm; `django`, `fastapi`, `airflow`, `numpy`, `pandas` and `tailwind` on PyPI, which wait for their first publish), seventeen on npm and twelve on PyPI. The linter, the fixer, the formatter, the MCP server, the language server and all twenty-seven rule packs work today. The VS Code extension is on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=snipe.snipe-vscode) as `snipe.snipe-vscode`; Open VSX follows. [Roadmap](#roadmap) lists what is built and what is not.
 
 ---
 
-## If you know ESLint and Prettier — or Biome — you know codelaw
+## If you know ESLint and Prettier — or Biome — you know snipe
 
 **The moves are the ones you already make:** a config file at the root, `check` to report, `fix` to repair, `format` to lay out, fix-on-save in the editor, a non-zero exit in CI. Like Biome, it is one Rust binary that is both the linter and the formatter.
 
 **What changes is where the rules live and who can use them:**
 
-| | the usual stack | codelaw |
+| | the usual stack | snipe |
 |---|---|---|
 | **Tools** | ESLint, Prettier, Ruff, stylelint, markdownlint, … | one binary |
-| **Config** | one file per tool | one `codelaw.toml` (or `[tool.codelaw]` in `pyproject.toml`, `"codelaw"` in `package.json`) |
+| **Config** | one file per tool | one `snipe.toml` (or `[tool.snipe]` in `pyproject.toml`, `"snipe"` in `package.json`) |
 | **Languages in one run** | one family per tool | nine: JS, TS, Python, JSON, YAML, TOML, Markdown, CSS (with SCSS), HTML |
-| **Your team's own rule** | code against a plugin API, where the tool has one | one Markdown file in `.codelaw/rules/`: pattern, message, fix, examples |
+| **Your team's own rule** | code against a plugin API, where the tool has one | one Markdown file in `.snipe/rules/`: pattern, message, fix, examples |
 | **What a finding gives you** | a message, sometimes a fix | always a way out: an automatic fix, a diff to review, or numbered steps |
 | **A rule's documentation** | kept apart from the code that runs it | the rule file itself, tested against its own examples |
-| **AI agents** | read your instructions file | ask codelaw for the rules, and are checked after every edit |
+| **AI agents** | read your instructions file | ask snipe for the rules, and are checked after every edit |
 
 You keep the rules you know: **2,220 rules are reimplemented from ESLint and its plugins, typescript-eslint, Biome, Oxlint, Ruff, Pylint, Bandit, stylelint, html-validate and markdownlint**, and none of those tools needs to be installed.
 
-**A warning on your laptop, an error in CI** — one config, no second file for the pipeline. codelaw runs the `ci` profile when `CI` is set, `local` otherwise, and an AI agent's hook runs `ci`, so an agent never leaves behind what CI would fail. A glob can be told never to fail the run, or never to warn ([usage guide](USAGE.md#warn-on-a-laptop-fail-in-ci)):
+**A warning on your laptop, an error in CI** — one config, no second file for the pipeline. snipe runs the `ci` profile when `CI` is set, `local` otherwise, and an AI agent's hook runs `ci`, so an agent never leaves behind what CI would fail. A glob can be told never to fail the run, or never to warn ([usage guide](USAGE.md#warn-on-a-laptop-fail-in-ci)):
 
 ```toml
 [profile.local.rules]
@@ -119,7 +119,7 @@ remap = { error = "warn" }
 A TypeScript file and a Python file with a few common mistakes:
 
 ```console
-$ codelaw check
+$ snipe check
 
 app/main.py
   1:1  error  Import one module per `import` statement  py/multiple-imports-on-one-line [auto]
@@ -135,13 +135,13 @@ src/math.ts
       1. Replace x === NaN or x == NaN with Number.isNaN(x).
       2. Replace x !== NaN or x != NaN with !Number.isNaN(x).
 
-✖ 8 problems (8 errors, 0 warnings, 0 infos) · 1 auto fix with `codelaw fix` · 6 suggestions with `codelaw fix --unsafe` · 4 files checked
+✖ 8 problems (8 errors, 0 warnings, 0 infos) · 1 auto fix with `snipe fix` · 6 suggestions with `snipe fix --unsafe` · 4 files checked
 ```
 
 Apply the fixes, including the suggestions you have reviewed. `--dry-run` shows what would change without writing:
 
 ```console
-$ codelaw fix --unsafe
+$ snipe fix --unsafe
 fixed app/main.py (py/multiple-imports-on-one-line ×1, py/no-bare-except ×1, py/no-mutable-default ×1, py/none-comparison ×1, py/unused-import ×2)
 fixed src/math.ts (js/no-var ×1, js/prefer-const ×1)
 
@@ -156,7 +156,7 @@ src/math.ts
 Seven findings fixed themselves. The one left says exactly what to do. Here is `app/main.py` before and after:
 
 <table>
-<tr><th>before</th><th>after <code>codelaw fix --unsafe</code></th></tr>
+<tr><th>before</th><th>after <code>snipe fix --unsafe</code></th></tr>
 <tr><td>
 
 ```python
@@ -191,18 +191,18 @@ def greet(names=None):
 
 ---
 
-## Why teams pick codelaw
+## Why teams pick snipe
 
 | | |
 |---|---|
 | 🧰 **One tool, nine languages** | JS, TS, Python, JSON, YAML, TOML, Markdown, CSS (and its dialect SCSS) and HTML, from one binary in one run. A Python-only repo doesn't need Node, and a JS-only repo doesn't need Python. |
 | 📝 **A rule is a Markdown file** | Front matter for metadata, one fenced block for the matcher and fix, and `Do` / `Don't` examples. People read it, agents read it, and the engine runs it. |
-| 🧪 **The docs are the tests** | `codelaw test` runs every rule against its own examples, so a rule's docs can't drift from what it does. |
+| 🧪 **The docs are the tests** | `snipe test` runs every rule against its own examples, so a rule's docs can't drift from what it does. |
 | 🔧 **Every finding comes with a fix** | `auto` fixes apply themselves, `suggest` fixes come as a reviewable diff, and `manual` findings list the exact steps. No rule just says "this is wrong". |
 | 🧱 **Fixes can restructure code** | Fix primitives move and regroup code, for example gathering every `export` into one block at the end of the file. A plain node-for-node replace can't do that. |
 | 🔁 **Deterministic** | Same files and config in, same output out, with or without an AI agent. Every fix is re-parsed and checked before it's written, and a fix that would break the file is rolled back. |
 | 🤖 **Built for AI coding agents** | `--format agent` gives one line per finding with its fix, ready to feed back to an agent after every edit. |
-| 📦 **Standard rules included** | 2974 rules reimplemented or written new: 2,220 ported from ESLint and its plugins, typescript-eslint, Biome, Oxlint, Ruff, Pylint, Bandit, stylelint, html-validate and markdownlint, and 175 of codelaw's own — so your team's rules sit on top of a familiar base. |
+| 📦 **Standard rules included** | 2974 rules reimplemented or written new: 2,220 ported from ESLint and its plugins, typescript-eslint, Biome, Oxlint, Ruff, Pylint, Bandit, stylelint, html-validate and markdownlint, and 175 of snipe's own — so your team's rules sit on top of a familiar base. |
 
 **For the person who owns the codebase:** the review comment you keep writing becomes a rule file, once. From then on a person, a CI job and every AI agent get the same answer — and the answer can be audited, because it is a file in your repo and not a model's opinion.
 
@@ -210,7 +210,7 @@ def greet(names=None):
 
 ## Rule packs
 
-Twenty-seven first-party packs: twenty on npm as `@codelaw/rules-<pack>`, eighteen on PyPI as `codelaw-rules-<pack>`. A pack on both registries holds the same files on both.
+Twenty-seven first-party packs: twenty on npm as `@snipe/rules-<pack>`, eighteen on PyPI as `snipe-rules-<pack>`. A pack on both registries holds the same files on both.
 
 <!-- docs-sync:packs -->
 
@@ -227,13 +227,13 @@ Twenty-seven first-party packs: twenty on npm as `@codelaw/rules-<pack>`, eighte
 | [`scss`](packs/scss/README.md) | ✅ | ✅ | 51 | `scss/recommended` · `scss/strict` · `scss/markers` | stylelint-scss, and Dart Sass's module-system migrations |
 | [`data`](packs/data/README.md) | ✅ | ✅ | 58 | `data/recommended` · `md/recommended` · `data/package-json` · `data/tsconfig` · `data/pyproject` · `data/github-actions` · `data/conventions` · `data/markers` · `data/codeowners` | markdownlint 0.42, plus JSON/YAML/TOML correctness checks |
 | [`tanstack-query`](packs/tanstack-query/README.md) | ✅ | — | 14 | `tanstack-query/recommended` | @tanstack/eslint-plugin-query 5 recommended (all 7), and 6 rules from TanStack Query v5's guides |
-| [`redux-toolkit`](packs/redux-toolkit/README.md) | ✅ | — | 12 | `redux-toolkit/recommended` | codelaw's own, from the Redux Style Guide's Priority A and B rules |
-| [`security-js`](packs/security-js/README.md) | ✅ | ✅ | 68 | `sec-js/recommended` · `sec-js/strict` | eslint-plugin-security, Bandit and Ruff `S` ports and codelaw's own, mapped to CWE and OWASP 2025: injection, XSS, traversal, SSRF, crypto, secrets, cookies, TLS, Electron, prompt injection |
+| [`redux-toolkit`](packs/redux-toolkit/README.md) | ✅ | — | 12 | `redux-toolkit/recommended` | snipe's own, from the Redux Style Guide's Priority A and B rules |
+| [`security-js`](packs/security-js/README.md) | ✅ | ✅ | 68 | `sec-js/recommended` · `sec-js/strict` | eslint-plugin-security, Bandit and Ruff `S` ports and snipe's own, mapped to CWE and OWASP 2025: injection, XSS, traversal, SSRF, crypto, secrets, cookies, TLS, Electron, prompt injection |
 | [`security-ts`](packs/security-ts/README.md) | ✅ | — | 16 | `sec-ts/recommended` · `sec-ts/strict` | extends `security-js`; Angular, NestJS, Next.js server actions, tRPC, Prisma/TypeORM/Drizzle raw queries and unchecked type assertions, read from syntax |
 | [`security-html`](packs/security-html/README.md) | ✅ | ✅ | 19 | `sec-html/recommended` · `sec-html/strict` | 19 rules (inline handlers, `javascript:` URLs, mixed content, iframes, CSP, forms, template sinks); extends `html/security` |
 | [`security-python`](packs/security-python/README.md) | — | ✅ | 66 | `sec-py/recommended` · `sec-py/strict` | Bandit and Ruff `S` ported, plus Django, Flask, FastAPI, ML-loader and LLM rules, each mapped to CWE and OWASP 2025 (W-57) |
 | [`css-modules`](packs/css-modules/README.md) | ✅ | — | 5 | `css-modules/recommended` · `css-modules/strict` | eslint-plugin-css-modules, and the CSS Modules specification |
-| [`spell`](packs/spell/README.md) | ✅ | ✅ | 7 | `spell/recommended` · `spell/strict` | codelaw's own spell checker: known typos from a list generated from SCOWL, fixed unattended; an opt-in dictionary (SCOWL, software terms) and locale check (VarCon); not added by `init` (W-103) |
+| [`spell`](packs/spell/README.md) | ✅ | ✅ | 7 | `spell/recommended` · `spell/strict` | snipe's own spell checker: known typos from a list generated from SCOWL, fixed unattended; an opt-in dictionary (SCOWL, software terms) and locale check (VarCon); not added by `init` (W-103) |
 | [`deps`](packs/deps/README.md) | ✅ | ✅ | 8 | `deps/recommended` | — |
 | [`nextjs`](packs/nextjs/README.md) | ✅ | — | 22 | `next/recommended` | @next/eslint-plugin-next 16 recommended (all 22); added by `init` when `package.json` depends on `next` (W-139) |
 | [`django`](packs/django/README.md) | — | ✅ | 7 | `django/recommended` | flake8-django, through Ruff's `DJ` (7 of 7); opt in (W-139) |
@@ -246,14 +246,14 @@ Twenty-seven first-party packs: twenty on npm as `@codelaw/rules-<pack>`, eighte
 
 <!-- /docs-sync:packs -->
 
-- **Reimplemented, not wrapped.** Each rule is written fresh in codelaw's format, and its `ported_from:` field names the original. You don't need ESLint, Ruff or stylelint installed.
+- **Reimplemented, not wrapped.** Each rule is written fresh in snipe's format, and its `ported_from:` field names the original. You don't need ESLint, Ruff or stylelint installed.
 - **Before and after the parity build (W-139):** 689 rules on 2026-10-30, 2,878 today; 2,319 of the 2,590 rules on the ruled port list are built or linked, and the other 271 are ruled — layout the formatter owns, rules that do nothing until configured, data tables that need a package, engine work — each filed as its own work item. Pack by pack, in [the rule-parity proposal](work/proposals/rule-parity.md) §13 and §14.
 - **Differences are written down.** Each pack's README lists where a port behaves differently from the original, and which rules weren't ported and why.
-- **Layout rules are left out on purpose.** Indentation, spacing and quotes are the formatter's job (`codelaw format`).
-- **49,545 example checks, all green.** `codelaw test packs/<pack>` runs them.
+- **Layout rules are left out on purpose.** Indentation, spacing and quotes are the formatter's job (`snipe format`).
+- **49,545 example checks, all green.** `snipe test packs/<pack>` runs them.
 - **`*/conventions` presets are opt-in**: house-style rules such as `js/exports-at-end` and `py/no-print`.
 - **`*/size` presets are opt-in too**: `js/size` and `py/size` turn on max lines per file, max lines per function and max parameters for JavaScript, TypeScript and Python; `html/size` and `css/size` a line limit per file. Each rule has options for the limit and for what counts.
-- **`*/project` presets are opt-in too**: the rules that read the whole repo, `graph/no-unused-exports` (`js/project`, `py/project`) and `graph/no-unused-css-classes` (`css/project`). `codelaw graph why-unused <symbol>` says why a finding held.
+- **`*/project` presets are opt-in too**: the rules that read the whole repo, `graph/no-unused-exports` (`js/project`, `py/project`) and `graph/no-unused-css-classes` (`css/project`). `snipe graph why-unused <symbol>` says why a finding held.
 - **Every rule, for people and for agents:** one page per rule in [`docs/rules/`](docs/rules/README.md); [`llms.txt`](llms.txt), [`llms-full.txt`](docs/rules/llms-full.txt) (every rule in one file) and [`rules.json`](docs/rules/rules.json) (id, pack, languages, fix kind, options schema, presets, fix steps, a don't/do example) for an agent to read with nothing installed. All four are generated from the rule files and checked in CI.
 - **The counts on this page are checked.** `python3 scripts/docs-sync.py --check` fails CI when a pack's rules, presets or fix classes and this page disagree.
 
@@ -263,8 +263,8 @@ Twenty-seven first-party packs: twenty on npm as `@codelaw/rules-<pack>`, eighte
 
 | class | rules | what happens |
 |---|---|---|
-| `auto` | 734 | `codelaw fix` applies it. It's safe and meaning-preserving. |
-| `suggest` | 1021 | `codelaw fix --unsafe` applies it. Review the diff, because it can change behaviour. |
+| `auto` | 734 | `snipe fix` applies it. It's safe and meaning-preserving. |
+| `suggest` | 1021 | `snipe fix --unsafe` applies it. Review the diff, because it can change behaviour. |
 | `manual` | 1219 | The finding lists numbered steps, for a person or an agent to follow. |
 
 <!-- /docs-sync:fix-classes -->
@@ -289,7 +289,7 @@ Application code logs with `logger.info(…)`, never `console.log(…)`.
 
 **Why:** the logger adds levels and request ids, and is silenced in tests.
 
-```codelaw
+```snipe
 match:
   pattern: console.log($$$ARGS)
 message: "Use `logger.info` instead of `console.log`"
@@ -316,13 +316,13 @@ logger.info("user", id);
 Then test it against its own examples:
 
 ```console
-$ codelaw test acme/no-console-log
+$ snipe test acme/no-console-log
 ✔ acme/no-console-log  12 checks · local
 
 1 rules · 12 checks · 0 failed
 ```
 
-- **No plugin to build or publish:** a file in `.codelaw/rules/<namespace>/` is picked up on the next run.
+- **No plugin to build or publish:** a file in `.snipe/rules/<namespace>/` is picked up on the next run.
 - **The examples are the tests:** every `Don't` must fire and fix to its `Do`.
 - **The full workflow** — `new-rule`, `test`, `tree`, `rules lint` — is in the [usage guide](USAGE.md#write-your-own-rules).
 
@@ -330,24 +330,24 @@ $ codelaw test acme/no-console-log
 
 ## Get started
 
-**Three steps: install, `codelaw init`, `codelaw check`.**
+**Three steps: install, `snipe init`, `snipe check`.**
 
-- **Install.** codelaw 0.5.1 and its packs are on npm and PyPI, the VS Code extension on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=codelaw.codelaw-vscode); the [usage guide](USAGE.md#install) has the exact commands.
-- **`codelaw init`** detects your languages and writes `codelaw.toml` with the matching presets.
-- **`codelaw check`** reports every finding with its fix; **`codelaw fix`** applies the safe ones and formats.
-- **With an AI agent:** `codelaw init --agents claude,codex,copilot,kiro,cowork` installs the skills package — `@codelaw/skills` (npm) or `codelaw-skills` (PyPI), at codelaw's exact version — and writes the hooks and instruction files from it ([usage guide](USAGE.md#with-ai-agents)).
+- **Install.** snipe 0.5.1 and its packs are on npm and PyPI, the VS Code extension on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=snipe.snipe-vscode); the [usage guide](USAGE.md#install) has the exact commands.
+- **`snipe init`** detects your languages and writes `snipe.toml` with the matching presets.
+- **`snipe check`** reports every finding with its fix; **`snipe fix`** applies the safe ones and formats.
+- **With an AI agent:** `snipe init --agents claude,codex,copilot,kiro,cowork` installs the skills package — `@snipe/skills` (npm) or `snipe-skills` (PyPI), at snipe's exact version — and writes the hooks and instruction files from it ([usage guide](USAGE.md#with-ai-agents)).
 
 **→ [The usage guide](USAGE.md)**: install, configure, write rules, wire up agents, editors, pre-commit and CI, and every command.
 
 ---
 
-## Is codelaw for you?
+## Is snipe for you?
 
 **Built for codebases where people and AI write side by side:** years of human code, and an agent adding to it, held to the same rules.
 
 **The more of your code an agent writes, the more you need rules it can't skip.** Good docs and search help an agent get it right the first time; a check is what proves it did.
 
-**Choose codelaw when:**
+**Choose snipe when:**
 
 - your repo mixes front end, Python and config files, and you want **one** tool, one config and one report;
 - your team has conventions no off-the-shelf rule covers, and you want to write them **without building a plugin**;
@@ -356,7 +356,7 @@ $ codelaw test acme/no-console-log
 **Stay with what you have, for now, when:**
 
 - you need **type-aware** rules, such as floating promises or `no-unsafe-*`. tree-sitter has no type information, so these stay with typescript-eslint, pyright or mypy;
-- you need **byte-for-byte Prettier output** for HTML or Markdown. codelaw's formatter matches Prettier on every JS, TS and JSON file measured, but on only 62 % of HTML files and 42 % of Markdown files ([SR-FORMATTER](records/0105_formatter.md));
+- you need **byte-for-byte Prettier output** for HTML or Markdown. snipe's formatter matches Prettier on every JS, TS and JSON file measured, but on only 62 % of HTML files and 42 % of Markdown files ([SR-FORMATTER](records/0105_formatter.md));
 - you need a **stable, published** tool in production CI. 0.5.1 is a preview.
 
 ---
@@ -372,12 +372,12 @@ $ codelaw test acme/no-console-log
 | ✅ | Twenty-seven rule packs: 2974 rules | [SR-RULE-PACKS](records/0101_rule-packs.md) | built, `preview` |
 | ✅ | `--format agent`, `--format json` and `--format sarif`; `--timings` | [SR-CLI-MCP](records/0115_cli-and-mcp.md) | built |
 | ✅ | Watch mode: `check --watch` and `fix --watch` re-check on every save | [SR-CLI-MCP](records/0115_cli-and-mcp.md) | built |
-| ✅ | npm package (`npx codelaw`) | [SR-PACKAGES](records/0107_packages.md) | 0.5.1 published from CI with provenance, seventeen packs |
-| ✅ | PyPI package (`uvx codelaw`) | [SR-PACKAGES](records/0107_packages.md) | 0.5.1: `codelaw` and twelve packs live, trusted (checked from a fresh venv and `uvx` at 0.4.3, W-38) |
-| ✅ | Formatter (`codelaw format`, and the last step of `fix`): Prettier-style JS/TS/JSON, Black-style Python | [SR-FORMATTER](records/0105_formatter.md) | built |
-| ✅ | MCP server (`codelaw mcp`) | [SR-CLI-MCP](records/0115_cli-and-mcp.md) | built |
-| ✅ | Language server (`codelaw lsp`): diagnostics, quick fixes, formatting | [SR-EDITOR](records/0114_editor.md) | built; the VS Code extension is [on the Marketplace](https://marketplace.visualstudio.com/items?itemName=codelaw.codelaw-vscode) for all eight platforms (0.5.1); Open VSX waits on W-117 |
-| ✅ | Agent hooks (`codelaw hook`), `init --agents`, `sync-agents` | [SR-AGENT-SURFACES](records/0102_agent-surfaces.md) | built |
+| ✅ | npm package (`npx snipelint`) | [SR-PACKAGES](records/0107_packages.md) | 0.5.1 published from CI with provenance, seventeen packs |
+| ✅ | PyPI package (`uvx snipe`) | [SR-PACKAGES](records/0107_packages.md) | 0.5.1: `snipe` and twelve packs live, trusted (checked from a fresh venv and `uvx` at 0.4.3, W-38) |
+| ✅ | Formatter (`snipe format`, and the last step of `fix`): Prettier-style JS/TS/JSON, Black-style Python | [SR-FORMATTER](records/0105_formatter.md) | built |
+| ✅ | MCP server (`snipe mcp`) | [SR-CLI-MCP](records/0115_cli-and-mcp.md) | built |
+| ✅ | Language server (`snipe lsp`): diagnostics, quick fixes, formatting | [SR-EDITOR](records/0114_editor.md) | built; the VS Code extension is [on the Marketplace](https://marketplace.visualstudio.com/items?itemName=snipe.snipe-vscode) for all eight platforms (0.5.1); Open VSX waits on W-117 |
+| ✅ | Agent hooks (`snipe hook`), `init --agents`, `sync-agents` | [SR-AGENT-SURFACES](records/0102_agent-surfaces.md) | built |
 | ✅ | Project-wide rules (`graph/no-unused-exports`, `graph/no-unused-css-classes`, the `node/no-*-import` rules) | [SR-MODULE-GRAPH](records/0122_module-graph.md) | built, `preview` |
 | ✅ | Baselines and deprecations (`baseline`, `deprecate`) | [SR-BASELINE](records/0104_baseline-and-deprecations.md) | built |
 | ✅ | External linters as adapters (oxlint, Ruff, stylelint, html-validate) and the warm `daemon` | [SR-ARCHITECTURE](records/0108_architecture.md) | built |
@@ -391,20 +391,20 @@ The design for each item is a record in [`records/`](records/README.md); the ope
 
 ## FAQ
 
-**How is codelaw different from ESLint and Prettier, or Biome?**
+**How is snipe different from ESLint and Prettier, or Biome?**
 It does the same jobs — lint, fix, format — for nine languages from one binary and one config. The difference is the rule: a Markdown file your team writes without a plugin, that always carries a fix, and that an AI agent can ask for before it writes.
 
 **Is it faster than ESLint and Prettier?**
-Measured on 2026-10-28 on GitHub's `ubuntu-24.04` runner (4 CPUs), on three pinned real repos, each tool with its own recommended preset: codelaw lints JavaScript 2.7–4.2 × faster than ESLint 10.13 (3.3–5.0 × with both caches warm) and checks formatting 2.1–3.7 × faster than Prettier 3.9. Biome, oxlint and Ruff are faster than codelaw on their own languages. Every number, and how the work differs, is in [SR-LAW-8 §Measurements](records/0010_LAW-8-performance-budgets.md); `bench-rivals.yml` re-measures weekly.
+Measured on 2026-10-28 on GitHub's `ubuntu-24.04` runner (4 CPUs), on three pinned real repos, each tool with its own recommended preset: snipe lints JavaScript 2.7–4.2 × faster than ESLint 10.13 (3.3–5.0 × with both caches warm) and checks formatting 2.1–3.7 × faster than Prettier 3.9. Biome, oxlint and Ruff are faster than snipe on their own languages. Every number, and how the work differs, is in [SR-LAW-8 §Measurements](records/0010_LAW-8-performance-budgets.md); `bench-rivals.yml` re-measures weekly.
 
 **Does it work without AI?**
 Yes, completely. The CLI, the editor extension, pre-commit and CI need no agent at all. Agents are one more caller of the same engine.
 
-**Does codelaw use AI?**
+**Does snipe use AI?**
 No. The engine has no model and makes no network calls. Agents are one more caller of the same deterministic engine ([L5](records/0007_LAW-5-no-model-in-the-engine.md)).
 
 **Do I need ESLint, Ruff or stylelint installed?**
-No. The pack rules are reimplemented natively in codelaw.
+No. The pack rules are reimplemented natively in snipe.
 
 **Will a fix ever break my code?**
 Fixes run in passes until nothing more changes, up to ten passes. After each pass the file is re-parsed, and a fix that would introduce a syntax error is rolled back. Fixes that could change behaviour are `suggest`, and they only apply with `--unsafe`.
@@ -413,7 +413,7 @@ Fixes run in passes until nothing more changes, up to ten passes. After each pas
 Because only the first batch has met the promotion criterion on the record: 42 `css` rules are `stable`, each promoted on a named CI corpus run; the rest are `preview` until they meet it. CI runs every pack over 13 pinned third-party repositories on every change and holds each rule's finding count; `scripts/corpus.py promote` then reports which preview rules pass the criterion — at least 3 repositories and 10 files, no false positive among its findings, its fixes verified, one release in preview ([SR-RULE-AUTHORING](records/0113_rule-authoring.md) decision 6a) — and why each other rule is held. A rule with findings waits on a review of them. Set `preview = true` to run the preview rules.
 
 **Can I use it in a Python-only repo without Node?**
-Yes. Nothing in codelaw runs Node or Python. Once released, the PyPI package will be a self-contained binary.
+Yes. Nothing in snipe runs Node or Python. Once released, the PyPI package will be a self-contained binary.
 
 ---
 
@@ -431,4 +431,4 @@ Bug reports, false positives and rule requests are welcome. See [CONTRIBUTING.md
 
 ## Acknowledgements
 
-codelaw's rule packs follow the documented behaviour of [ESLint](https://eslint.org), [typescript-eslint](https://typescript-eslint.io), [Ruff](https://docs.astral.sh/ruff/), [stylelint](https://stylelint.io), [html-validate](https://html-validate.org) and [markdownlint](https://github.com/DavidAnson/markdownlint). Its matcher is built on [ast-grep](https://ast-grep.github.io) and [tree-sitter](https://tree-sitter.github.io).
+snipe's rule packs follow the documented behaviour of [ESLint](https://eslint.org), [typescript-eslint](https://typescript-eslint.io), [Ruff](https://docs.astral.sh/ruff/), [stylelint](https://stylelint.io), [html-validate](https://html-validate.org) and [markdownlint](https://github.com/DavidAnson/markdownlint). Its matcher is built on [ast-grep](https://ast-grep.github.io) and [tree-sitter](https://tree-sitter.github.io).

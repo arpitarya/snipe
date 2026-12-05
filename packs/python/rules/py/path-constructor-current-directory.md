@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The current directory is the default.
 
-```codelaw
+```snipe
 match:
   kind: argument_list
   regex: '^\(\s*["'']\.["'']\s*\)$'

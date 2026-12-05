@@ -14,7 +14,7 @@ A private (`-` or `_`) variable, mixin, function or placeholder is used in the f
 
 **Why:** Nobody else can use it.
 
-```codelaw
+```snipe
 native: scss/no-unused-private-members
 ```
 

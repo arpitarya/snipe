@@ -13,7 +13,7 @@ A `.length` used as the whole condition of an `if` or `while` is compared with 0
 
 **Why:** An explicit comparison says that the count is being checked, not the truthiness of some value.
 
-```codelaw
+```snipe
 
 match:
   pattern: $X.length

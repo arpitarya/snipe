@@ -14,7 +14,7 @@ A `with` whose whole body is another `with` is written as one `with a, b:`.
 
 **Why:** One statement says the resources are held together, with one level less of indentation.
 
-```codelaw
+```snipe
 match:
   kind: with_statement
   has:

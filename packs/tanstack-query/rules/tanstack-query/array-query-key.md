@@ -14,7 +14,7 @@ object written in its place.
 **Why:** TanStack Query hashes and matches keys as arrays, and its types require one. *Query Keys: "Query keys
 have to be an Array at the top level".*
 
-```codelaw
+```snipe
 native: tanstack-query/array-query-key
 ```
 

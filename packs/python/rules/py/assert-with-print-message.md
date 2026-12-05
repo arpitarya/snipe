@@ -12,7 +12,7 @@ An `assert`'s message is the value to show, not `print(...)`.
 
 **Why:** `print` runs, then the message is `None`; the failure shows nothing useful.
 
-```codelaw
+```snipe
 match:
   kind: assert_statement
   pattern: assert $C, print($M)

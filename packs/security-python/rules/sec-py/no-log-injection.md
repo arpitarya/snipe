@@ -14,7 +14,7 @@ A value from the request is not passed to a logger without its line breaks remov
 
 **Why:** A CR or LF in the value writes a line that looks like another log entry, so an attacker can forge audit records (CWE-117). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match: { any: [{ pattern: '$L($V)' }, { pattern: '$L($A, $V)' }] }
 constraints:
   L:

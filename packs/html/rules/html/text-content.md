@@ -15,7 +15,7 @@ A `<button>` has text a screen reader can announce: content, `aria-label`, `aria
 
 **Why:** Without it the button is announced as just "button".
 
-```codelaw
+```snipe
 native: html/text-content
 ```
 

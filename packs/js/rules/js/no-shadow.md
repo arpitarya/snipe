@@ -14,7 +14,7 @@ A name declared in an inner scope is not one already declared in a scope around 
 
 **Why:** Inside the inner scope the outer value can't be reached, and a reader may think it is being used.
 
-```codelaw
+```snipe
 match:
   kind: identifier
 where:

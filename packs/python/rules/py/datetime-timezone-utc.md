@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The alias is shorter and says the same.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   regex: '^datetime\.timezone\.utc$'

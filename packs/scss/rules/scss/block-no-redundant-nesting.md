@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The nesting adds a level and nothing else.
 
-```codelaw
+```snipe
 native: scss/block-no-redundant-nesting
 ```
 

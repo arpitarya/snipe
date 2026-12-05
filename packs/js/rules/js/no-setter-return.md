@@ -13,7 +13,7 @@ A setter body contains no `return <value>`; a bare `return;` to leave early is f
 
 **Why:** The value a setter returns is discarded, so returning one hides a mistake.
 
-```codelaw
+```snipe
 native: js/no-setter-return
 ```
 

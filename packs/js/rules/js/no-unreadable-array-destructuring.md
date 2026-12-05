@@ -13,7 +13,7 @@ An array destructuring pattern does not skip two or more elements in a row.
 
 **Why:** Counting commas to find which element is read is error-prone.
 
-```codelaw
+```snipe
 
 match:
   kind: array_pattern

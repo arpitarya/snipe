@@ -14,7 +14,7 @@ An AWS CDK OpenSearch `Domain` is not created with `encryptionAtRest: { enabled:
 
 **Why:** Unencrypted index data is exposed through disks and snapshots.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

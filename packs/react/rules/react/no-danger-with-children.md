@@ -13,7 +13,7 @@ An element with `dangerouslySetInnerHTML` has no children.
 
 **Why:** React throws when an element has both, since it can't know which content wins.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_element

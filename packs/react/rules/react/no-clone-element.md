@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Cloning hides which props a child really gets, and breaks when the child is wrapped.
 
-```codelaw
+```snipe
 native: react/no-clone-element
 ```
 

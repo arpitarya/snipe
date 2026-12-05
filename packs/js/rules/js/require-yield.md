@@ -13,7 +13,7 @@ A non-empty generator function contains at least one `yield`.
 
 **Why:** A generator without `yield` is either unfinished or should be a plain function.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: generator_function_declaration

@@ -15,7 +15,7 @@ constructed.
 
 **Why:** They are plain objects; calling one throws a TypeError.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $C($$$ARGS)

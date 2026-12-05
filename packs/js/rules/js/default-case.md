@@ -13,7 +13,7 @@ A `switch` has a `default` clause, or a `// no default` comment at its end.
 
 **Why:** Without one, a value no case handles passes silently.
 
-```codelaw
+```snipe
 match:
   kind: switch_statement
   all:

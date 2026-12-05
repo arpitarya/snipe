@@ -14,7 +14,7 @@ Components are not made with `createReactClass` or `React.createClass`.
 
 **Why:** `createReactClass` is a legacy package; classes and functions are what React documents and optimises.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, regex: '^(createReactClass|React\.createClass|createClass)$' }

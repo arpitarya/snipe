@@ -14,7 +14,7 @@ An `async def` does not call a function that runs a process to its end — `subp
 
 **Why:** While the call blocks, no other task on the loop runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^(subprocess\.(run|call|check_call|check_output|getoutput|getstatusoutput)|os\.(system|posix_spawn|posix_spawnp))$'}

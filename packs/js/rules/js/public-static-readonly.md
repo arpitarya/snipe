@@ -13,7 +13,7 @@ A `static` field that is public and has a value is marked `readonly`.
 
 **Why:** A public static field is global state any module can change; `readonly` makes it the constant it usually is.
 
-```codelaw
+```snipe
 match:
   kind: public_field_definition
   has: { field: value, regex: '(?s).' }

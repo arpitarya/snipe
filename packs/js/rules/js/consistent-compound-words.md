@@ -9,11 +9,11 @@ ported_from: [eslint-plugin-unicorn/consistent-compound-words]
 since: 0.5.0
 ---
 
-Words English writes closed — `password`, `callback`, `timeout`, `metadata`, `viewport` — are one word in a camelCase name: `password`, not `passWord`; `isInViewport`, not `isInViewPort`. A declared variable, function or parameter whose name splits one of a fixed list of such words is renamed. The list is codelaw's own and conservative (words also used apart, like `fileName` or `setUp`, are not in it); upstream's is configurable.
+Words English writes closed — `password`, `callback`, `timeout`, `metadata`, `viewport` — are one word in a camelCase name: `password`, not `passWord`; `isInViewport`, not `isInViewPort`. A declared variable, function or parameter whose name splits one of a fixed list of such words is renamed. The list is snipe's own and conservative (words also used apart, like `fileName` or `setUp`, are not in it); upstream's is configurable.
 
 **Why:** The same concept spelled two ways makes search and reading harder.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   any:

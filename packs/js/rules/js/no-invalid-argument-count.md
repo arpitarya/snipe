@@ -15,7 +15,7 @@ A call to one of the language's own functions or constructors with a number of a
 
 **Why:** An extra argument is dropped without a word and a missing one arrives as `undefined`; both usually mean a signature changed and a call site did not.
 
-```codelaw
+```snipe
 native: js/no-invalid-argument-count
 ```
 

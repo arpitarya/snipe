@@ -13,7 +13,7 @@ An assertion that an element is present uses `getBy…` (`expect(screen.getByTex
 
 **Why:** `getBy` throws with a helpful message when the element is missing; `queryBy` returns `null`, which is what an absence check needs.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

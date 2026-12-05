@@ -14,7 +14,7 @@ A prop named `on…` is given a method named `handle…` (`onClick={this.handleC
 
 **Why:** The two prefixes say at a glance which side of an event a name is on: the prop that receives it, the method that handles it.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   any:

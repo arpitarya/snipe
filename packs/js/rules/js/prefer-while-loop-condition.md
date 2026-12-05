@@ -12,7 +12,7 @@ An endless loop (`while (true)`, `for (;;)`) whose body starts by breaking out o
 
 **Why:** The loop's exit is then where a reader looks for it.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "while (true) { if (!$C) break; $$$B }"

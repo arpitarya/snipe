@@ -13,7 +13,7 @@ A call to a `@function` passes its arguments by name: `size($base: 2)`.
 
 **Why:** A named argument says what it is, and survives a reordered signature.
 
-```codelaw
+```snipe
 native: scss/at-function-named-arguments
 ```
 

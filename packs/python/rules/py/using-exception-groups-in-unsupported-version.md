@@ -15,7 +15,7 @@ An `except*` handler is reported when the project's target is below Python 3.11,
 
 **Why:** The file is a `SyntaxError` on the older versions the project says it supports.
 
-```codelaw
+```snipe
 match:
   kind: except_clause
   regex: '^except\s*\*'

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The aliases were deprecated in NumPy 1.20 and removed in 1.24; code using them fails.
 
-```codelaw
+```snipe
 match:
   pattern: np.$T
   inside: { kind: module, stopBy: end, has: { any: [{kind: import_statement}, {kind: import_from_statement}], regex: '^(import|from)\s+numpy\b' } }

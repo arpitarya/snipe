@@ -14,7 +14,7 @@ A `catch` block is not empty (a comment inside counts as handling).
 
 **Why:** An empty `catch` hides failures that someone will later spend hours looking for.
 
-```codelaw
+```snipe
 
 match:
   kind: catch_clause

@@ -16,7 +16,7 @@ A selector holds at most `max` id selectors (1 by default).
 
 **Why:** A selector that specific is hard to override and ties the styles to the markup.
 
-```codelaw
+```snipe
 native: css/selector-max-id
 ```
 

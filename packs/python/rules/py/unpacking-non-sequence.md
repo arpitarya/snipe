@@ -14,7 +14,7 @@ A tuple or list target is not assigned a number, `None` or a boolean.
 
 **Why:** Python raises `TypeError: cannot unpack non-iterable`.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

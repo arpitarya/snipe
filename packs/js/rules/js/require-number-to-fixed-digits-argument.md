@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The default 0 reads as a forgotten argument.
 
-```codelaw
+```snipe
 match:
   pattern: "$N.toFixed()"
 message: "Pass the number of digits to `.toFixed()`"

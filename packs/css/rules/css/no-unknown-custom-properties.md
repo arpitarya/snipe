@@ -14,7 +14,7 @@ A `var(--name)` without a fallback names a custom property declared (or register
 
 **Why:** An undefined variable makes the declaration invalid at computed time.
 
-```codelaw
+```snipe
 native: css/no-unknown-custom-properties
 ```
 

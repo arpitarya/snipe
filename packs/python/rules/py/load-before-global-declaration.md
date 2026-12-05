@@ -14,7 +14,7 @@ A name is not used in a function before the function's `global` statement for it
 
 **Why:** That is a SyntaxError.
 
-```codelaw
+```snipe
 match:
   kind: global_statement
   has: {kind: identifier, pattern: $N}

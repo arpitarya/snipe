@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A computed key or an array pattern inside an object pattern packs two operations into one, and the reader has to unpack them.
 
-```codelaw
+```snipe
 match:
   kind: pair_pattern
   inside: { kind: object_pattern, not: { has: { kind: rest_pattern } } }

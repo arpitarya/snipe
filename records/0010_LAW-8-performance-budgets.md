@@ -3,7 +3,7 @@ type: Standing Record
 kind: law
 name: SR-LAW-8
 title: "SR-LAW-8 (0010) — L8 — performance budgets: measured once, never broken, only tightened"
-description: "codelaw is a high-performance tool: every operation has a time budget set by the decider from measurements, and once set a budget is never exceeded and never loosened — a change that breaks one does not merge."
+description: "snipe is a high-performance tool: every operation has a time budget set by the decider from measurements, and once set a budget is never exceeded and never loosened — a change that breaks one does not merge."
 status: accepted
 date: 2026-10-18
 feature: "speed as a law"
@@ -21,7 +21,7 @@ content_sha: ""
 
 **The law (L8).**
 
-> **codelaw is a high-performance tool, and its speed is a law.** Every operation it offers has a **time budget**. A budget starts **unset**; the decider sets it from measurements. **Once set, a budget is never exceeded and never loosened — except by the decider's own ruling, naming the budget and the new value (decision 5a).** A change that breaks a budget does not merge. Budgets otherwise only ever tighten.
+> **snipe is a high-performance tool, and its speed is a law.** Every operation it offers has a **time budget**. A budget starts **unset**; the decider sets it from measurements. **Once set, a budget is never exceeded and never loosened — except by the decider's own ruling, naming the budget and the new value (decision 5a).** A change that breaks a budget does not merge. Budgets otherwise only ever tighten.
 
 **Ruled by Arpit, 2026-10-18.** Two operations added and decision 8 written on his ruling of 2026-10-27 (W-101, by voice, R1–R8 of [the proposal](../work/proposals/type-aware-rules.md) §3), which took type-aware TypeScript rules into the engine on the design that names their cost to this law — hook paths skip a cold type program, and `check_types_cold` / `check_types_warm` start `unset` (the proposal's §4 item 4 and §5) — and filed this amendment as W-104. It sets no budget. **Written by an agent on that ruling (W-104).** Amended 2026-11-15 on the decider's ruling of 2026-11-09 (W-172, by voice): a budget may be raised, by his ruling, naming the budget and the value — `peak_memory_10k` 72 → 90 MiB (decision 5a). **Written by an agent on that ruling (W-172).**
 
@@ -29,7 +29,7 @@ content_sha: ""
 
 ```mermaid
 flowchart LR
-    M["measure (codelaw bench)"] --> R["decider sets budget"]
+    M["measure (snipe bench)"] --> R["decider sets budget"]
     R --> G["CI perf gate on every change"]
     G -->|within budget| OK["merge"]
     G -->|over budget| NO["blocked: optimise, don't loosen"]
@@ -55,28 +55,28 @@ The decider wants performance to be a key property and accepts that today's numb
 
 ### Decision
 
-1. **The budgets file.** `perf/budgets.toml` in the codelaw repo holds one entry per operation. Every value started `unset`.
+1. **The budgets file.** `perf/budgets.toml` in the snipe repo holds one entry per operation. Every value started `unset`.
 
    | Operation | What is timed |
    |---|---|
-   | `startup` | binary start to first output (`codelaw --version`) |
-   | `check_warm_10k` | `codelaw check` (lint + format check) on the reference repo, warm cache |
+   | `startup` | binary start to first output (`snipe --version`) |
+   | `check_warm_10k` | `snipe check` (lint + format check) on the reference repo, warm cache |
    | `check_cold_10k` | the same with an empty cache |
-   | `format_warm_10k` | `codelaw format --check` on the reference repo, warm cache |
+   | `format_warm_10k` | `snipe format --check` on the reference repo, warm cache |
    | `fix_one_file` | the agent-hook path: fix + format + verify on one changed file |
    | `lsp_after_edit` | edit to published diagnostics in the LSP |
    | `mcp_rules_for_path` | one MCP `rules_for_path` call |
-   | `hook_pre` | the pre-write gate: `codelaw hook --pre` on one agent `Edit` payload — the file rebuilt in memory, judged against the file on disk, the verdict printed (added 2026-10-27, W-93; [SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 9; design target < 100 ms warm, the class of `fix_one_file`, and Windsurf asks a hook for < 100 ms) |
+   | `hook_pre` | the pre-write gate: `snipe hook --pre` on one agent `Edit` payload — the file rebuilt in memory, judged against the file on disk, the verdict printed (added 2026-10-27, W-93; [SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 9; design target < 100 ms warm, the class of `fix_one_file`, and Windsurf asks a hook for < 100 ms) |
    | `peak_memory_10k` | peak resident memory during `check_cold_10k` |
-   | `check_types_cold` | `codelaw check` with the type-aware rules on, no warm program: Node started, the project's TypeScript program loaded once, every type question answered (added 2026-10-27, W-104; [SR-TYPES](0117_types.md)) |
+   | `check_types_cold` | `snipe check` with the type-aware rules on, no warm program: Node started, the project's TypeScript program loaded once, every type question answered (added 2026-10-27, W-104; [SR-TYPES](0117_types.md)) |
    | `check_types_warm` | the same run through a warm process that already holds the program (decision 8) |
-   | `spell` | `codelaw check` with the spell pack's `spell/recommended` alone on the three pinned repos (decision 2) as one project, empty cache — the time the spell pass costs, measured apart so no budget above moves (added 2026-10-30, W-103, on the decider's ruling of 2026-10-29 in [SR-SPELL](0116_spell.md) decision 9; folding it into the shared workload is B-062) |
+   | `spell` | `snipe check` with the spell pack's `spell/recommended` alone on the three pinned repos (decision 2) as one project, empty cache — the time the spell pass costs, measured apart so no budget above moves (added 2026-10-30, W-103, on the decider's ruling of 2026-10-29 in [SR-SPELL](0116_spell.md) decision 9; folding it into the shared workload is B-062) |
 
 2. **The reference workload.**
    - A deterministic, seeded, generated repo of 10,000 files spanning every [L3](0005_LAW-3-languages.md) language, in `fixtures/perf/`.
    - Three pinned real repos.
    - A reference machine named in `budgets.toml`.
-3. **The measurement.** `codelaw bench` runs each operation 10 times, discards the first run, and reports the median and p95. The gate compares **p95** against the budget.
+3. **The measurement.** `snipe bench` runs each operation 10 times, discards the first run, and reports the median and p95. The gate compares **p95** against the budget.
 4. **Setting a budget** is the decider's ruling. The entry records the value, the measured p95 it came from, and the date. Anyone may propose a tighter value; only a ruling sets one. The decider may rule a method in advance; each entry then names that ruling. **Ruled 2026-10-25 (W-19):** min(design target, 1.5 × the worst p95 of the `perf` job's three `ubuntu-24.04` runs on `main`), rounded up; an operation whose design target is below 1.5 × that p95 is not set and goes back to the decider.
 5. **Never broken, never loosened.**
    - No flag, label or override lets a change over budget merge.
@@ -85,12 +85,12 @@ The decider wants performance to be a key property and accepts that today's numb
 5a. **A budget may be raised only by the decider's ruling, naming the budget and the value (W-172, 2026-11-09).** No agent, flag or measurement raises one; the entry in `perf/budgets.toml` names the ruling in `set_by` and keeps the value it replaced in a comment, and the change that raises it names this decision. **Ruled so far:** `peak_memory_10k` **72 → 90 MiB** — the decider, by voice, 2026-11-09, after the levers for staying under 72 were read to him (*"Update the budget. This looks good."*, then *"Amend the [L8]."*; offered 86 (as measured, 86.1 MiB p95 on the reference runner) or 90 (headroom against run-to-run noise): *"Let's go with 90."*). The cause was not a defect: the packs grew from 443 to 1,581 loaded rules (W-139) and the engine reads them all; the time budgets (`check_cold_10k`, `lsp_after_edit`) are not covered by this ruling.
 6. **Until a budget is set,** the gate reports that operation's p95 on every change without blocking, and the design targets in [SR-ARCHITECTURE](0108_architecture.md) guide the work.
 7. **The gate runs on every change to the engine** once the engine exists. Its mechanism is `W-19`.
-8. **A hook never pays for a cold type program.** `codelaw hook` and `codelaw hook --pre` (`fix_one_file`, `hook_pre`) run the type-aware rules only through a warm process that already holds the project's TypeScript program ([SR-TYPES](0117_types.md)); with none, they skip them and say so in a note. So type rules never count against those two budgets, and their own cost is `check_types_cold` and `check_types_warm`.
+8. **A hook never pays for a cold type program.** `snipe hook` and `snipe hook --pre` (`fix_one_file`, `hook_pre`) run the type-aware rules only through a warm process that already holds the project's TypeScript program ([SR-TYPES](0117_types.md)); with none, they skip them and say so in a note. So type rules never count against those two budgets, and their own cost is `check_types_cold` and `check_types_warm`.
 
 #### How L8 is enforced
 
-- The CI perf gate (`W-19`) over `perf/budgets.toml`: `ci.yml`'s `perf` job runs `codelaw bench --budgets perf/budgets.toml` ([SR-CLI-MCP](0115_cli-and-mcp.md) decision 10) on every change to what it times — the engine (`crates/`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`), the packs it loads, `perf/`, the TypeScript `fixtures/types` pins (which `check_types_*` ask; W-105) and `ci.yml` itself — and fails when it exits `1` (decision 7). A push touching none of them skips it; the nightly run and a manual dispatch always run it (W-24, 2026-10-24).
-- **Split across parallel jobs, and waited on only for a set budget (W-126; the decider, 2026-10-30: *"split the operations across parallel machines. And not wait for it on pass or fail."*).** `perf-plan` reads `perf/budgets.toml` and plans eight groups (`cold`, `warm`, `hooks`, `types-cold`, `types-warm`, `spell`, `repos`, and `graph` — the six `graph_*` context rows, `codelaw bench --graph` on its 10k workload, W-168, added 2026-11-07; every operation in exactly one, or it fails); each `perf <group>` job runs `codelaw bench --only <group> --budgets perf/budgets.toml` on `ubuntu-24.04` with the same runs and method (decision 3), on `build linux-x64-gnu`'s release binary (the wheel's, built by maturin with zig for manylinux2014 from the same release profile) rather than its own `cargo build --release`; `perf` merges the reports into one `perf-bench` artifact. Nothing `needs` them. **The ruling's "not waited on" holds only for unset budgets:** a group with no set budget is `continue-on-error` and holds neither the run's verdict nor `publish.yml`'s gate; a group holding a set budget fails the run on a breach (decision 7), so a commit over a set budget is still never released. Setting a budget gates its group with no change to `ci.yml`.
+- The CI perf gate (`W-19`) over `perf/budgets.toml`: `ci.yml`'s `perf` job runs `snipe bench --budgets perf/budgets.toml` ([SR-CLI-MCP](0115_cli-and-mcp.md) decision 10) on every change to what it times — the engine (`crates/`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`), the packs it loads, `perf/`, the TypeScript `fixtures/types` pins (which `check_types_*` ask; W-105) and `ci.yml` itself — and fails when it exits `1` (decision 7). A push touching none of them skips it; the nightly run and a manual dispatch always run it (W-24, 2026-10-24).
+- **Split across parallel jobs, and waited on only for a set budget (W-126; the decider, 2026-10-30: *"split the operations across parallel machines. And not wait for it on pass or fail."*).** `perf-plan` reads `perf/budgets.toml` and plans eight groups (`cold`, `warm`, `hooks`, `types-cold`, `types-warm`, `spell`, `repos`, and `graph` — the six `graph_*` context rows, `snipe bench --graph` on its 10k workload, W-168, added 2026-11-07; every operation in exactly one, or it fails); each `perf <group>` job runs `snipe bench --only <group> --budgets perf/budgets.toml` on `ubuntu-24.04` with the same runs and method (decision 3), on `build linux-x64-gnu`'s release binary (the wheel's, built by maturin with zig for manylinux2014 from the same release profile) rather than its own `cargo build --release`; `perf` merges the reports into one `perf-bench` artifact. Nothing `needs` them. **The ruling's "not waited on" holds only for unset budgets:** a group with no set budget is `continue-on-error` and holds neither the run's verdict nor `publish.yml`'s gate; a group holding a set budget fails the run on a breach (decision 7), so a commit over a set budget is still never released. Setting a budget gates its group with no change to `ci.yml`.
 - Determinism ([L5](0007_LAW-5-no-model-in-the-engine.md)) keeps the measured work identical across runs, so only timing varies.
 
 **How the gate tells a set budget from a proposal (W-19, 2026-10-22).** Each operation is an `[operation.<name>]` table with a `unit` (`ms` or `MiB`) and a `budget`.
@@ -99,14 +99,14 @@ The decider wants performance to be a key property and accepts that today's numb
 - `proposed = <number>`: a proposal awaiting the decider. It is printed beside the p95 and never compared.
 - So the file of proposals the gate runs on today reports and passes; the ruling that writes a number into `budget` turns the gate on for that operation, with no change to CI.
 
-**The reference workload, as built (W-19).** Decision 2's generated repo is written by `codelaw bench` from seed `20261018` (10,000 files, digest `bf9c5bea0d8b31ee`, pinned by a test in `crates/codelaw-cli/src/bench/workload.rs`; it was `8a5682d3ee6bf132` until 2026-10-24, when the pack split (W-31) added `codelaw:js/typescript` to its config — the same rules run, but a number measured before that day was measured on the old digest) and is not committed; [`fixtures/perf/README.md`](../fixtures/perf/README.md) describes it. Its config extends every pack's `recommended` presets with `preview = true`, since every pack rule is preview today. **Named by the decider, 2026-10-24 (W-19):** the reference machine is GitHub's hosted `ubuntu-24.04` runner, and the three pinned real repos are `djangoproject.com`, `full-stack-fastapi-template` and `html5-boilerplate`, at the commits in `scripts/corpus.json`. `codelaw bench --repo <dir>` (repeatable) copies each repo beside the workload with the workload's config and packs and times `check_cold_repo` and `check_warm_repo` on it; the `perf` job fetches the three with `scripts/corpus.py fetch --repo` and passes them (W-19, 2026-10-25). Those rows are context: reported, never gated, until the decider names a budgeted operation on a repo.
+**The reference workload, as built (W-19).** Decision 2's generated repo is written by `snipe bench` from seed `20261018` (10,000 files, digest `bf9c5bea0d8b31ee`, pinned by a test in `crates/snipe-cli/src/bench/workload.rs`; it was `8a5682d3ee6bf132` until 2026-10-24, when the pack split (W-31) added `snipe:js/typescript` to its config — the same rules run, but a number measured before that day was measured on the old digest) and is not committed; [`fixtures/perf/README.md`](../fixtures/perf/README.md) describes it. Its config extends every pack's `recommended` presets with `preview = true`, since every pack rule is preview today. **Named by the decider, 2026-10-24 (W-19):** the reference machine is GitHub's hosted `ubuntu-24.04` runner, and the three pinned real repos are `djangoproject.com`, `full-stack-fastapi-template` and `html5-boilerplate`, at the commits in `scripts/corpus.json`. `snipe bench --repo <dir>` (repeatable) copies each repo beside the workload with the workload's config and packs and times `check_cold_repo` and `check_warm_repo` on it; the `perf` job fetches the three with `scripts/corpus.py fetch --repo` and passes them (W-19, 2026-10-25). Those rows are context: reported, never gated, until the decider names a budgeted operation on a repo.
 
 #### Measurements
 
 **First measurements, 2026-10-22 (W-19). They were taken on a loaded developer Mac and must be re-measured on CI's runner before any budget is set.**
 - **Machine:** Apple M4, 10 cores, 16 GiB, macOS. Three other agents were compiling Rust throughout: load average 18.3 at the start, 9.7 at the end.
 - **Build:** release profile of `W-19-bench` on top of `main` 9a95428.
-- **Runs:** three `codelaw bench` sessions, 10 runs per operation each, first run discarded. Each cell gives the median of the three session medians, then the range of the three session p95s.
+- **Runs:** three `snipe bench` sessions, 10 runs per operation each, first run discarded. Each cell gives the median of the three session medians, then the range of the three session p95s.
 
 | operation | median | p95, across sessions | design target ([SR-ARCHITECTURE](0108_architecture.md) decision 29) | proposed (not set) |
 |---|---|---|---|---|
@@ -124,10 +124,10 @@ The decider wants performance to be a key property and accepts that today's numb
 - **The proposal rule:** the smaller of the design target and 1.5 × the worst p95 observed, rounded up. It is to be applied again to the CI runner's numbers.
 - **What the numbers say:**
   - The daemon barely helps `check_warm_10k`: 350.6 ms through it against 340.4 ms in a process of its own.
-  - `codelaw hook` gains nothing from a primed cache: `fix_one_file` is 53.7 ms warm and 49.7 ms cold. Its time is project and rule-set loading, not checking.
+  - `snipe hook` gains nothing from a primed cache: `fix_one_file` is 53.7 ms warm and 49.7 ms cold. Its time is project and rule-set loading, not checking.
   - Every operation is well inside its design target on this machine.
 
-**The project graph, 2026-11-07 (W-168) — context only, no budget.** None of the operations above builds the graph: the reference workload extends only the `recommended` presets. `codelaw bench --graph` ([SR-CLI-MCP](0115_cli-and-mcp.md) decision 10) times it on its own workload, and its six `graph_*` rows sit in `perf/budgets.toml` as `unset` context rows. Measured on the same loaded Mac (other agents building: load 12–60 for 10k–100k, 4–7 for 500k and 1M): `graph_hook_one_file` 2.0 s at 10k against SR-MODULE-GRAPH decision 5's 300 ms target; `graph_cold` 6.3 s, 56 s and 1,186 s at 10k, 100k and 1M; peak memory 226 MiB, 1.4 GiB and 6.1 GiB. Every size and stage: [`experiments/graph-scale/RESULTS.md`](../experiments/graph-scale/RESULTS.md). Which sizes, if any, get a budget is the decider's (W-168 step 6).
+**The project graph, 2026-11-07 (W-168) — context only, no budget.** None of the operations above builds the graph: the reference workload extends only the `recommended` presets. `snipe bench --graph` ([SR-CLI-MCP](0115_cli-and-mcp.md) decision 10) times it on its own workload, and its six `graph_*` rows sit in `perf/budgets.toml` as `unset` context rows. Measured on the same loaded Mac (other agents building: load 12–60 for 10k–100k, 4–7 for 500k and 1M): `graph_hook_one_file` 2.0 s at 10k against SR-MODULE-GRAPH decision 5's 300 ms target; `graph_cold` 6.3 s, 56 s and 1,186 s at 10k, 100k and 1M; peak memory 226 MiB, 1.4 GiB and 6.1 GiB. Every size and stage: [`experiments/graph-scale/RESULTS.md`](../experiments/graph-scale/RESULTS.md). Which sizes, if any, get a budget is the decider's (W-168 step 6).
 
 **The reference machine's numbers and the budgets set from them, 2026-10-25 (W-19).** Decision 4's ruled method applied to the `perf` job's three runs on `main` on `ubuntu-24.04` (image 20261012.334): A = run 40124005285 (`483b2a1`), B = 40124756694 and C = 40124878075 (both `ae90982`). "Rounded up" is taken to the next whole ms or MiB.
 
@@ -145,13 +145,13 @@ The decider wants performance to be a key property and accepts that today's numb
 - On the runner `check_cold_10k` (8.7 s), `format_warm_10k` (1.6 s) and `mcp_rules_for_path` (43 ms) are past the loaded Mac's proposals; every one but `fix_one_file` still leaves 1.5 × headroom under its design target.
 - `fix_one_file` is 76.3 ms against a 100 ms target: 1.31 × headroom, not 1.5 ×. Its context twin `fix_one_file_cold` is 76.7 ms against < 300 ms.
 
-**Watch mode, first measurements, 2026-10-25 (W-44). Context rows, not L8 operations: no budget, never gated.** A loaded developer Mac (Apple M4, 10 cores; load average 12–28, five other agents compiling), release build, `codelaw bench --runs 11 --only watch_rerun,watch_save_to_print`, two sessions:
+**Watch mode, first measurements, 2026-10-25 (W-44). Context rows, not L8 operations: no budget, never gated.** A loaded developer Mac (Apple M4, 10 cores; load average 12–28, five other agents compiling), release build, `snipe bench --runs 11 --only watch_rerun,watch_save_to_print`, two sessions:
 - `watch_rerun` (the engine's re-check of one saved file over the 10k workload, primed cache): median 2.5 / 4.3 ms, p95 2.9 / 5.7 ms — inside `fix_one_file`'s 100 ms class.
 - `watch_save_to_print` (save to the printed JSON line): median 274 / 233 ms, p95 289 / 273 ms. Most of it is the watch's own waiting by design — up to one 100 ms poll, then the 100 ms settle ([SR-ARCHITECTURE](0108_architecture.md) decision 22a) — and the two looks at ~10,000 files.
 - With `js/project` and `py/project` added to the workload's config, so the graph is linked and its rules run on every save, the save-to-print median is about 15 ms more (268 against 253 ms, measured by hand the same day).
 - Polling 10,000 files every 100 ms costs about a fifth of one core while nothing changes.
 
-**`hook_pre`, first measurements, 2026-10-27 (W-93). A loaded developer Mac; not the reference machine, so no budget is set from them.** Apple M4, 10 cores, release build, load average 16–20 with other agents compiling; three `codelaw bench --only hook_pre,fix_one_file` sessions over the reference workload, 10 runs each, first discarded:
+**`hook_pre`, first measurements, 2026-10-27 (W-93). A loaded developer Mac; not the reference machine, so no budget is set from them.** Apple M4, 10 cores, release build, load average 16–20 with other agents compiling; three `snipe bench --only hook_pre,fix_one_file` sessions over the reference workload, 10 runs each, first discarded:
 
 | operation | median per session | p95 per session | worst × 1.5 | design target |
 |---|---|---|---|---|
@@ -167,9 +167,9 @@ The decider wants performance to be a key property and accepts that today's numb
 |---|---|---|---|---|---|---|
 | `hook_pre` | 61.4 / 77.2 / 77.9 ms | 62.4 / 78.3 / 86.2 ms | 86.2 | 129.3 | < 100 ms warm | **unset** — the guard: the target is below 1.5 × the worst p95; the decider, 2026-10-27 (voice docket): leave it unset, as for `fix_one_file` (*"We can go with unset"*, W-93) |
 
-**Beside the rivals, 2026-10-28 (W-99). Context rows, not L8 operations: no budget, never gated.** `bench-rivals.yml` run 40625881325 on `main` `7b839af`: `ubuntu-24.04` (image 20261023.334.3, 4 CPUs), release build, `scripts/bench-rivals.py` with the tools and rule sets in `perf/rivals.toml` (ESLint 10.13.0 with `@eslint/js` recommended, Prettier 3.9.10 defaults, Biome 2.6.3 recommended, oxlint 1.89.0 default, Ruff 0.17.3 default — L11 D-37…D-41). 10 runs per row, first discarded; spawn to exit. Each cell is the **median ms, cold / warm** (warm = a primed cache in its own process; Biome and oxlint have no cache, so cold only); codelaw is scoped with `--lang` to the rival's languages. The p95s, ranges and exit codes are in the run's `bench-rivals` artifact (`results.json`, `results.md`).
+**Beside the rivals, 2026-10-28 (W-99). Context rows, not L8 operations: no budget, never gated.** `bench-rivals.yml` run 40625881325 on `main` `7b839af`: `ubuntu-24.04` (image 20261023.334.3, 4 CPUs), release build, `scripts/bench-rivals.py` with the tools and rule sets in `perf/rivals.toml` (ESLint 10.13.0 with `@eslint/js` recommended, Prettier 3.9.10 defaults, Biome 2.6.3 recommended, oxlint 1.89.0 default, Ruff 0.17.3 default — L11 D-37…D-41). 10 runs per row, first discarded; spawn to exit. Each cell is the **median ms, cold / warm** (warm = a primed cache in its own process; Biome and oxlint have no cache, so cold only); snipe is scoped with `--lang` to the rival's languages. The p95s, ranges and exit codes are in the run's `bench-rivals` artifact (`results.json`, `results.md`).
 
-| repo (files) | op | rival | rival | codelaw, same languages |
+| repo (files) | op | rival | rival | snipe, same languages |
 |---|---|---|---|---|
 | djangoproject.com (674) | lint | ESLint | 1,201.6 / 381.2 | 450.2 / 75.6 |
 | | lint | Biome | 249.9 | 460.8 / 75.9 |
@@ -193,11 +193,11 @@ The decider wants performance to be a key property and accepts that today's numb
 | | format | Biome | 119.5 | 268.2 / 269.1 |
 | | format | Ruff | 7.8 / 6.8 | 68.3 / 68.1 |
 
-- **Against the JavaScript tools codelaw is faster:** 2.7–4.2 × ESLint cold and 3.3–5.0 × warm; 2.1–3.7 × Prettier cold and 1.9–2.2 × warm (`format --check`).
-- **Against the Rust tools it is slower, cold:** Biome lints 1.1–2.2 × and formats 2.2–5.5 × faster; oxlint lints 1.5–8.6 × faster; Ruff lints 8–12 × and formats 3.5–8.8 × faster. Warm, codelaw's lint (69–79 ms) is under Biome's every-run time on all three repos and 1.3–1.5 × oxlint's.
-- **codelaw's floor is about 68 ms** on every warm row and every small one: loading the project, the packs and the rule set, not checking files (as `fix_one_file`, above). Ruff's is 6 ms.
+- **Against the JavaScript tools snipe is faster:** 2.7–4.2 × ESLint cold and 3.3–5.0 × warm; 2.1–3.7 × Prettier cold and 1.9–2.2 × warm (`format --check`).
+- **Against the Rust tools it is slower, cold:** Biome lints 1.1–2.2 × and formats 2.2–5.5 × faster; oxlint lints 1.5–8.6 × faster; Ruff lints 8–12 × and formats 3.5–8.8 × faster. Warm, snipe's lint (69–79 ms) is under Biome's every-run time on all three repos and 1.3–1.5 × oxlint's.
+- **snipe's floor is about 68 ms** on every warm row and every small one: loading the project, the packs and the rule set, not checking files (as `fix_one_file`, above). Ruff's is 6 ms.
 - **`format --check` gains nothing from a warm cache** (cold and warm within noise on every repo), as the W-99 dry run suggested: the formatter does not consult the cache outside the daemon.
-- **The work differs:** each tool runs its own recommended preset, and codelaw's presets hold more rules than `@eslint/js` recommended, oxlint's correctness category or Ruff's default `E4, E7, E9, F`; Prettier exits 2 on djangoproject.com (files it cannot parse — Django templates) and is timed as it ran.
+- **The work differs:** each tool runs its own recommended preset, and snipe's presets hold more rules than `@eslint/js` recommended, oxlint's correctness category or Ruff's default `E4, E7, E9, F`; Prettier exits 2 on djangoproject.com (files it cannot parse — Django templates) and is timed as it ran.
 
 ### Consequences
 

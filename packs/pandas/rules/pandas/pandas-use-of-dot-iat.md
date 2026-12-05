@@ -13,7 +13,7 @@ Values are read with `.iloc`, not `.iat`.
 
 **Why:** `.iloc` does everything `.iat` does; one accessor reads more consistently.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   all:

@@ -14,7 +14,7 @@ A JSDoc block on an async function that throws, or on a function that returns `P
 
 **Why:** Callers of a promise-returning function need to know which failures to `catch`.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

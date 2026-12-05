@@ -14,7 +14,7 @@ A bare `raise` appears only inside an `except` block (or a function called from 
 
 **Why:** Elsewhere there is no exception to re-raise, and it raises RuntimeError.
 
-```codelaw
+```snipe
 match:
   kind: raise_statement
   regex: '^raise$'

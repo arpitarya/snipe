@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** It is a legacy accessor; `Object.getPrototypeOf` and `Object.setPrototypeOf` are the standard.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: member_expression

@@ -14,7 +14,7 @@ A function does not take or call a `callback` or `cb` parameter: it returns a pr
 
 **Why:** Callbacks spread error handling across every call site and do not compose with `try`/`catch`.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call_expression

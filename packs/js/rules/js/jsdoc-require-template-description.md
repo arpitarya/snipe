@@ -14,7 +14,7 @@ A JSDoc `@template` tag carries a description after the type parameter's name.
 
 **Why:** A bare type-parameter name says nothing about what the type stands for or what it is constrained to.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

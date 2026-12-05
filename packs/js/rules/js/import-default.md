@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** a default import of a module without one is `undefined` (or a link error), and every use of the binding fails far from the import.
 
-```codelaw
+```snipe
 graph:
   import:
     default: missing

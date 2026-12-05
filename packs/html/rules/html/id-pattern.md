@@ -16,7 +16,7 @@ An id matches `pattern`, kebab-case by default.
 
 **Why:** Consistent ids are predictable.
 
-```codelaw
+```snipe
 native: html/id-pattern
 ```
 

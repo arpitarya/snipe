@@ -13,7 +13,7 @@ A `for` loop does not iterate a set literal.
 
 **Why:** A set's order is arbitrary, so the loop's order is too.
 
-```codelaw
+```snipe
 match:
   kind: set
   pattern: "{$A, $$$R}"

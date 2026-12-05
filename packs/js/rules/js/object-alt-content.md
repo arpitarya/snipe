@@ -14,7 +14,7 @@ A JSX `<object>` element has content (fallback text).
 
 **Why:** Screen readers announce the fallback content; an empty object is skipped or announced as unlabelled.
 
-```codelaw
+```snipe
 
 match:
   kind: jsx_self_closing_element

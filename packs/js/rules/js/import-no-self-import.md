@@ -14,7 +14,7 @@ An `import`, `export … from`, `import()` or `require()` of a relative path tha
 
 **Why:** A module that imports itself gets its own half-initialised exports, a cycle in one file.
 
-```codelaw
+```snipe
 native: js/import-no-self-import
 ```
 

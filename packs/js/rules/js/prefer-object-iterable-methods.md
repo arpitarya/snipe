@@ -13,7 +13,7 @@ Reported at the `Object` method name: a `for…of` over `Object.keys(object)`, o
 
 **Why:** Reading `object[key]` for each key looks every value up again, and a pair of which one half is dropped says more than it uses.
 
-```codelaw
+```snipe
 native: js/prefer-object-iterable-methods
 ```
 

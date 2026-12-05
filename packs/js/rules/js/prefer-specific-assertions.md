@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The specific matcher's failure message shows the value, not just `expected null`.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   any:

@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** Both can be forged by collision, so they prove nothing about who wrote the data (CWE-327).
 
-```codelaw
+```snipe
 match:
   all:
     - { pattern: 'hashlib.$H($$$A)' }

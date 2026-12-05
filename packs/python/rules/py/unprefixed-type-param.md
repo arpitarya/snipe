@@ -15,7 +15,7 @@ In a stub, a `TypeVar`, `ParamSpec` or `TypeVarTuple` is assigned to a name star
 
 **Why:** A stub's public names are its API; a type variable is a helper, not something to import.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

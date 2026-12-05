@@ -13,7 +13,7 @@ A `for` loop whose body is only `d[key] = value`, or one `if` holding only that,
 
 **Why:** The comprehension says what the loop builds, and runs faster.
 
-```codelaw
+```snipe
 utils:
   setitem:
     kind: block

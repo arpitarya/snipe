@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The literal shows the dict's contents in one place.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: assignment, pattern: '$D = {}'}

@@ -12,7 +12,7 @@ A string does not hold an irregular whitespace character (no-break space, the en
 
 **Why:** The character looks like a plain space, or like nothing, so a reader can't see it; the escape shows it is there.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '[\x{0B}\x{0C}\x{A0}\x{85}\x{1680}\x{180E}\x{2000}-\x{200B}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]'

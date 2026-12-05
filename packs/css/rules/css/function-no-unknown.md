@@ -16,7 +16,7 @@ A function call in a value names a CSS function: `clamp()`, `color-mix()` — no
 
 **Why:** An unknown function drops the declaration.
 
-```codelaw
+```snipe
 native: css/function-no-unknown
 ```
 

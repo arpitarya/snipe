@@ -15,7 +15,7 @@ When a landmark appears more than once (two `<nav>`, two `<aside>`, …), each h
 
 **Why:** Screen-reader users jump between landmarks by name; two unnamed `<nav>` are indistinguishable.
 
-```codelaw
+```snipe
 native: html/unique-landmark
 ```
 

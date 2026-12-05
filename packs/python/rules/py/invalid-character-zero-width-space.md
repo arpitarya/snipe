@@ -12,7 +12,7 @@ A literal zero-width space character (U+200B) inside a string or an f-string's t
 
 **Why:** The character is invisible in an editor and a diff, and some tools stop at it; the escape shows what the string holds.
 
-```codelaw
+```snipe
 native: py/invalid-character-zero-width-space
 ```
 

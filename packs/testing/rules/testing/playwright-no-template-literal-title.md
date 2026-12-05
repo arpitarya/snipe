@@ -13,7 +13,7 @@ A test or `describe` title is a plain string, not a template literal. A template
 
 **Why:** Titles key reports, retries and `--grep`; an interpolated title changes from run to run.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 better-dom-traversing,port,,js,js/better-dom-traversing,suggest,P1,B,suggest,yes,,
 better-regex,retired,,,,,,,none,,yes,deprecated upstream
 catch-error-name,port,,js,js/catch-error-name,auto,P1,B,auto,yes,,
@@ -126,7 +126,7 @@ no-leading-empty-lines,layout,,,,,,,auto,yes,,the formatter owns it (SR-FORMATTE
 no-length-as-slice-end,retired,,,,,,,none,,yes,deprecated upstream
 no-lonely-if,port,,js,js/no-lonely-if-unicorn,auto,P1,B,auto,yes,,
 no-loop-iterable-mutation,port,,js,js/no-loop-iterable-mutation,manual,P1,B,none,yes,,
-no-loss-of-precision,port,,js,js/no-loss-of-precision-unicorn,manual,P2,B,none,,,codelaw already has js/no-loss-of-precision: check it is not the same rule
+no-loss-of-precision,port,,js,js/no-loss-of-precision-unicorn,manual,P2,B,none,,,snipe already has js/no-loss-of-precision: check it is not the same rule
 no-magic-array-flat-depth,port,,js,js/no-magic-array-flat-depth,manual,P1,B,none,yes,,
 no-manually-wrapped-comments,layout,,,,,,,auto,,,the formatter owns it (SR-FORMATTER decision 3)
 no-mismatched-map-key,port,,js,js/no-mismatched-map-key,manual,P1,B,none,yes,,
@@ -347,7 +347,7 @@ prefer-single-object-destructuring,port,,js,js/prefer-single-object-destructurin
 prefer-single-replace,port,,js,js/prefer-single-replace,auto,P1,B,auto,yes,,
 prefer-smaller-scope,port,,js,js/prefer-smaller-scope,auto,P1,B,auto,yes,,
 prefer-split-limit,port,,js,js/prefer-split-limit,auto,P1,B,auto,yes,,
-prefer-spread,port,,js,js/prefer-spread-unicorn,auto,P1,B,auto,yes,,codelaw already has js/prefer-spread: check it is not the same rule
+prefer-spread,port,,js,js/prefer-spread-unicorn,auto,P1,B,auto,yes,,snipe already has js/prefer-spread: check it is not the same rule
 prefer-string-match-all,port,,js,js/prefer-string-match-all,auto,P1,B,auto,yes,,
 prefer-string-pad-start-end,port,,js,js/prefer-string-pad-start-end,auto,P1,B,auto,yes,,
 prefer-string-raw,port,,js,js/prefer-string-raw,auto,P1,B,auto,yes,,

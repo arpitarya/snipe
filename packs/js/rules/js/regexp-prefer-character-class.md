@@ -12,7 +12,7 @@ Three or more alternatives of one character each are written as a class: `(?:a|b
 
 **Why:** A class is shorter and doesn't backtrack.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-character-class
 ```
 

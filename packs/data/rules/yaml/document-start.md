@@ -12,7 +12,7 @@ Every YAML document begins with an explicit `---` line. Comments and directives 
 
 **Why:** An explicit start marks where a document begins, so a file can grow to hold several documents, and tools that concatenate YAML files keep the boundaries.
 
-```codelaw
+```snipe
 native: yaml/document-start
 ```
 

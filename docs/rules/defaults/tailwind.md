@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#tailwind).
 
-- **Installed by `codelaw init` when:** `tailwindcss` in `package.json`, a `tailwind.config.*`, or a stylesheet that imports it.
+- **Installed by `snipe init` when:** `tailwindcss` in `package.json`, a `tailwind.config.*`, or a stylesheet that imports it.
 - **Rules:** 8 — 0 on, 5 on with `preview = true`, 0 off in an opt-in preset, 3 in no preset.
 
 ## Presets

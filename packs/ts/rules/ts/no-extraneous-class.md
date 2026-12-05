@@ -14,7 +14,7 @@ A class is not empty and does not hold only static members.
 
 **Why:** A class that is never instantiated is a module in disguise; plain exports are simpler.
 
-```codelaw
+```snipe
 match:
   kind: class_declaration
   all:

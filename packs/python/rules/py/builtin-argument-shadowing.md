@@ -15,7 +15,7 @@ A function's parameter is not named after a Python builtin (`id`, `type`, `filte
 
 **Why:** The builtin is hidden inside the function, and a later call to it calls the argument.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

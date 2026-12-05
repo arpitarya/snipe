@@ -13,7 +13,7 @@ helmet is not configured with `referrerPolicy: false` or a leaking policy (`unsa
 
 **Why:** Full URLs, with tokens in their query strings, reach every linked site.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

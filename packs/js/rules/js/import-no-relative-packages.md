@@ -13,7 +13,7 @@ A relative import that resolves to a file of another package — one whose neare
 
 **Why:** A relative path across packages skips the package's entry and its declared dependency, so it breaks once the packages are published or built separately.
 
-```codelaw
+```snipe
 native: js/import-no-relative-packages
 ```
 

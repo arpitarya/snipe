@@ -12,7 +12,7 @@ Two or more `Object.defineProperty(target, key, descriptor)` statements in a row
 
 **Why:** One call states the whole set of properties and repeats the target once.
 
-```codelaw
+```snipe
 native: js/prefer-object-define-properties
 ```
 

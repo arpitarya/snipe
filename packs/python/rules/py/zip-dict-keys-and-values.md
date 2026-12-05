@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `items` gives the pairs directly.
 
-```codelaw
+```snipe
 match:
   pattern: zip($D.keys(), $D.values())
 message: "Write `$D.items()`"

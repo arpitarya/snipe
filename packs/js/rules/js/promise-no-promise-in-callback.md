@@ -15,7 +15,7 @@ A callback whose first parameter is `err` or `error` does not start a `.then()` 
 
 **Why:** Mixing the two styles splits error handling in two places, and a rejection inside the callback goes nowhere.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, kind: member_expression, has: { field: property, regex: '^(then|catch)$' } }

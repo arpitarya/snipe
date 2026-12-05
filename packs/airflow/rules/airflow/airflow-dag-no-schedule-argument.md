@@ -14,7 +14,7 @@ A `DAG(...)` or `@dag(...)` passes `schedule` (or `schedule_interval`/`timetable
 
 **Why:** The default schedule changed between Airflow versions (daily in 2, none in 3); stating it keeps the DAG running when it should.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: { field: function, regex: '^(airflow\.)?(DAG|dag)$' }

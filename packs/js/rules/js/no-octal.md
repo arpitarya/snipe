@@ -14,7 +14,7 @@ Number literals don't start with `0` followed by a digit.
 
 **Why:** `071` is octal (57) in sloppy code and an error in strict code; `0o71` says what it means.
 
-```codelaw
+```snipe
 match:
   kind: number
   regex: ^0[0-9]

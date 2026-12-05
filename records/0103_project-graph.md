@@ -2,11 +2,11 @@
 type: Standing Record
 kind: component
 name: SR-PROJECT-GRAPH
-title: "SR-PROJECT-GRAPH (0103) — the overview of every graph codelaw builds: what each answers, how far it reaches, which record owns it"
-description: "codelaw builds several graphs — the whole-repo module graph, the per-file semantic model, the Python flow pass, the in-file class table, and a JavaScript code-path graph still to be designed; this record is the one place that lists them and says which record holds each one's decisions, and holds none itself."
+title: "SR-PROJECT-GRAPH (0103) — the overview of every graph snipe builds: what each answers, how far it reaches, which record owns it"
+description: "snipe builds several graphs — the whole-repo module graph, the per-file semantic model, the Python flow pass, the in-file class table, and a JavaScript code-path graph still to be designed; this record is the one place that lists them and says which record holds each one's decisions, and holds none itself."
 status: accepted
 date: 2026-10-18
-feature: "the graphs codelaw builds"
+feature: "the graphs snipe builds"
 owns: []
 laws: [L0]
 timestamp: 2026-11-15T12:00:00Z
@@ -14,11 +14,11 @@ content_sha: ""
 ratifies: "W-191 (2026-11-09): Arpit asked for this record to become the overview of all the graphs, each graph with a record of its own."
 ---
 
-# SR-PROJECT-GRAPH — the overview of every graph codelaw builds: what each answers, how far it reaches, which record owns it
+# SR-PROJECT-GRAPH — the overview of every graph snipe builds: what each answers, how far it reaches, which record owns it
 
 ## §1 — For humans
 
-**The decision in one line.** A rule that asks a question one syntax node cannot answer reads a **graph**. codelaw builds five, each answering a different question over a different extent — one scope, one file, the whole repo — and **each has a record of its own**. This record lists them; it decides nothing a listed record owns.
+**The decision in one line.** A rule that asks a question one syntax node cannot answer reads a **graph**. snipe builds five, each answering a different question over a different extent — one scope, one file, the whole repo — and **each has a record of its own**. This record lists them; it decides nothing a listed record owns.
 
 **Read the table before you add a graph:** the question you have may already have an answer one row up or down.
 
@@ -83,13 +83,13 @@ Every rule once read one file at a time. The graphs grew as rules needed more: f
 
 ### Reference (required)
 
-- [`crates/codelaw-graph/src/lib.rs`](../crates/codelaw-graph/src/lib.rs) · [`crates/codelaw-semantic/src/lib.rs`](../crates/codelaw-semantic/src/lib.rs) · [`crates/codelaw-semantic/src/py_flow.rs`](../crates/codelaw-semantic/src/py_flow.rs) · [`crates/codelaw-native/src/py_classes.rs`](../crates/codelaw-native/src/py_classes.rs): where each graph is built.
+- [`crates/snipe-graph/src/lib.rs`](../crates/snipe-graph/src/lib.rs) · [`crates/snipe-semantic/src/lib.rs`](../crates/snipe-semantic/src/lib.rs) · [`crates/snipe-semantic/src/py_flow.rs`](../crates/snipe-semantic/src/py_flow.rs) · [`crates/snipe-native/src/py_classes.rs`](../crates/snipe-native/src/py_classes.rs): where each graph is built.
 
 ### Veto condition
 
 **Reopen this decision if:** a graph is built in the engine that §1's table does not list, or a row names a record that does not exist.
 
-**How to check it:** `for n in SR-MODULE-GRAPH SR-SEMANTIC-MODEL SR-PY-FLOW SR-PY-INFERENCE SR-CODE-PATH-GRAPH; do grep -l "^name: $n$" records/*.md || echo "missing $n"; done` prints no `missing`; and `ls crates | grep -i graph` lists only `codelaw-graph`.
+**How to check it:** `for n in SR-MODULE-GRAPH SR-SEMANTIC-MODEL SR-PY-FLOW SR-PY-INFERENCE SR-CODE-PATH-GRAPH; do grep -l "^name: $n$" records/*.md || echo "missing $n"; done` prints no `missing`; and `ls crates | grep -i graph` lists only `snipe-graph`.
 
 ---
 
@@ -101,7 +101,7 @@ Every rule once read one file at a time. The graphs grew as rules needed more: f
 
 **Code**
 
-- [`crates/codelaw-graph/src/lib.rs`](../crates/codelaw-graph/src/lib.rs) · [`crates/codelaw-semantic/src/lib.rs`](../crates/codelaw-semantic/src/lib.rs) · [`crates/codelaw-native/src/py_classes.rs`](../crates/codelaw-native/src/py_classes.rs)
+- [`crates/snipe-graph/src/lib.rs`](../crates/snipe-graph/src/lib.rs) · [`crates/snipe-semantic/src/lib.rs`](../crates/snipe-semantic/src/lib.rs) · [`crates/snipe-native/src/py_classes.rs`](../crates/snipe-native/src/py_classes.rs)
 
 **Project docs**
 

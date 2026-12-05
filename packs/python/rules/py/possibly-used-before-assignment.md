@@ -14,7 +14,7 @@ A name is read after an `if`, `elif` or `match` in which some branches bind it a
 
 **Why:** When the skipped branch is the one taken, the read raises `UnboundLocalError` or `NameError`.
 
-```codelaw
+```snipe
 native: py/possibly-used-before-assignment
 ```
 

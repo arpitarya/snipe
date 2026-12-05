@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `.at` names the array once and reads as "the last".
 
-```codelaw
+```snipe
 match:
   pattern: "$A[$A.length - 1]"
   not: { inside: { kind: assignment_expression, field: left } }

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The mutation reads as an accident next to a read; `slice` says the code only reads.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$A.splice($S)[$I]"

@@ -12,7 +12,7 @@ The names declared by one `let`, `const` or `var` are in ascending (code-unit) o
 
 **Why:** One order for a list of names makes it easy to scan.
 
-```codelaw
+```snipe
 native: js/sort-vars
 ```
 

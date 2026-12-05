@@ -1,11 +1,11 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 adjacent-overload-signatures,port,,ts,ts/adjacent-overload-signatures,manual,P2,C,none,,,
 array-type,port,,ts,ts/array-type,auto,P2,C,auto,,,
 await-thenable,covered,ts/await-thenable,,,,,,suggest,,,
 ban-ts-comment,covered,ts/ban-ts-comment,,,,,,suggest,yes,,
 ban-tslint-comment,port,,ts,ts/ban-tslint-comment,auto,P2,C,auto,,,
 class-literal-property-style,port,,ts,ts/class-literal-property-style,suggest,P2,C,suggest,,,
-class-methods-use-this,same-as,,,,,,,none,,,extends eslint/class-methods-use-this: counted there (codelaw js rules cover TypeScript)
+class-methods-use-this,same-as,,,,,,,none,,,extends eslint/class-methods-use-this: counted there (snipe js rules cover TypeScript)
 consistent-generic-constructors,port,,ts,ts/consistent-generic-constructors,auto,P2,C,auto,,,
 consistent-indexed-object-style,port,,ts,ts/consistent-indexed-object-style,auto,P2,C,auto,,,
 consistent-return,types,,,,,,,none,,,needs type information: W-105
@@ -13,12 +13,12 @@ consistent-type-assertions,port,,ts,ts/consistent-type-assertions,auto,P2,C,auto
 consistent-type-definitions,port,,ts,ts/consistent-type-definitions,auto,P2,C,auto,,,
 consistent-type-exports,types,,,,,,,auto,,,needs type information: W-105
 consistent-type-imports,covered,ts/type-only-imports*,,,,,,auto,,,
-default-param-last,same-as,,,,,,,none,,,extends eslint/default-param-last: counted there (codelaw js rules cover TypeScript)
+default-param-last,same-as,,,,,,,none,,,extends eslint/default-param-last: counted there (snipe js rules cover TypeScript)
 dot-notation,types,,,,,,,auto,,,needs type information: W-105
 explicit-function-return-type,port,,ts,ts/explicit-function-return-type,manual,P2,C,none,,,
 explicit-member-accessibility,port,,ts,ts/explicit-member-accessibility,auto,P2,C,auto,,,
 explicit-module-boundary-types,port,,ts,ts/explicit-module-boundary-types,manual,P2,C,none,,,
-init-declarations,same-as,,,,,,,none,,,extends eslint/init-declarations: counted there (codelaw js rules cover TypeScript)
+init-declarations,same-as,,,,,,,none,,,extends eslint/init-declarations: counted there (snipe js rules cover TypeScript)
 max-params,covered,js/max-params,,,,,,none,,,
 member-ordering,port,,ts,ts/member-ordering,manual,P2,C,none,,,
 method-signature-style,port,,ts,ts/method-signature-style,auto,P2,C,auto,,,
@@ -33,7 +33,7 @@ no-dupe-class-members,covered,js/no-dupe-class-members,,,,,,none,,,"through its 
 no-duplicate-enum-values,covered,ts/no-duplicate-enum-values,,,,,,none,yes,,
 no-duplicate-type-constituents,types,,,,,,,auto,,,needs type information: W-105
 no-dynamic-delete,port,,ts,ts/no-dynamic-delete,manual,P2,C,none,,,
-no-empty-function,same-as,,,,,,,suggest,,,extends eslint/no-empty-function: counted there (codelaw js rules cover TypeScript)
+no-empty-function,same-as,,,,,,,suggest,,,extends eslint/no-empty-function: counted there (snipe js rules cover TypeScript)
 no-empty-interface,retired,,,,,,,auto,,yes,deprecated upstream
 no-empty-object-type,covered,ts/no-empty-object-type,,,,,,suggest,yes,,
 no-explicit-any,covered,ts/no-explicit-any,,,,,,auto,yes,,
@@ -45,11 +45,11 @@ no-generated-empty-object-type,types,,,,,,,none,,,needs type information: W-105
 no-implied-eval,types,,,,,,,none,,,needs type information: W-105
 no-import-type-side-effects,port,,ts,ts/no-import-type-side-effects,auto,P2,C,auto,,,
 no-inferrable-types,port,,ts,ts/no-inferrable-types,auto,P2,C,auto,,,
-no-invalid-this,same-as,,,,,,,none,,,extends eslint/no-invalid-this: counted there (codelaw js rules cover TypeScript)
+no-invalid-this,same-as,,,,,,,none,,,extends eslint/no-invalid-this: counted there (snipe js rules cover TypeScript)
 no-invalid-void-type,port,,ts,ts/no-invalid-void-type,manual,P2,C,none,,,
 no-loop-func,retired,,,,,,,none,,yes,deprecated upstream
 no-loss-of-precision,retired,,,,,,,none,,yes,deprecated upstream
-no-magic-numbers,same-as,,,,,,,none,,,extends eslint/no-magic-numbers: counted there (codelaw js rules cover TypeScript)
+no-magic-numbers,same-as,,,,,,,none,,,extends eslint/no-magic-numbers: counted there (snipe js rules cover TypeScript)
 no-meaningless-void-operator,types,,,,,,,auto,,,needs type information: W-105
 no-misused-new,covered,ts/no-misused-new,,,,,,none,yes,,
 no-misused-promises,types,,,,,,,none,,,needs type information: W-105
@@ -64,7 +64,7 @@ no-redundant-type-constituents,types,,,,,,,none,,,needs type information: W-105
 no-require-imports,covered,ts/no-require-imports,,,,,,none,yes,,
 no-restricted-imports,retired,,,,,,,none,,yes,deprecated upstream
 no-restricted-types,port,,ts,ts/no-restricted-types,auto,P2,C,auto,,,
-no-shadow,same-as,,,,,,,none,,,extends eslint/no-shadow: counted there (codelaw js rules cover TypeScript)
+no-shadow,same-as,,,,,,,none,,,extends eslint/no-shadow: counted there (snipe js rules cover TypeScript)
 no-this-alias,covered,ts/no-this-alias,,,,,,none,yes,,
 no-type-alias,retired,,,,,,,none,,yes,deprecated upstream
 no-unnecessary-boolean-literal-compare,types,,,,,,,auto,,,needs type information: W-105
@@ -91,8 +91,8 @@ no-unsafe-unary-minus,types,,,,,,,none,,,needs type information: W-105
 no-unused-expressions,covered,ts/no-unused-expressions,,,,,,none,yes,,
 no-unused-private-class-members,covered,js/no-unused-private-class-members,,,,,,none,,,"through its base, eslint/no-unused-private-class-members"
 no-unused-vars,covered,ts/no-unused-vars,,,,,,auto,yes,,
-no-use-before-define,same-as,,,,,,,none,,,extends eslint/no-use-before-define: counted there (codelaw js rules cover TypeScript)
-no-useless-constructor,same-as,,,,,,,suggest,,,extends eslint/no-useless-constructor: counted there (codelaw js rules cover TypeScript)
+no-use-before-define,same-as,,,,,,,none,,,extends eslint/no-use-before-define: counted there (snipe js rules cover TypeScript)
+no-useless-constructor,same-as,,,,,,,suggest,,,extends eslint/no-useless-constructor: counted there (snipe js rules cover TypeScript)
 no-useless-default-assignment,types,,,,,,,suggest,,,needs type information: W-105
 no-useless-empty-export,port,,ts,ts/no-useless-empty-export,auto,P2,C,auto,,,
 no-var-requires,retired,,,,,,,none,,yes,deprecated upstream

@@ -16,7 +16,7 @@ An at-rule named in `list` holds each descriptor listed for it: `{ "font-face": 
 
 **Why:** A project makes sure a `@font-face` says how it loads.
 
-```codelaw
+```snipe
 native: css/at-rule-property-required-list
 ```
 

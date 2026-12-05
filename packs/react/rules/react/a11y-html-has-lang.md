@@ -14,7 +14,7 @@ An `<html>` element carries a `lang` attribute.
 
 **Why:** Screen readers pick their pronunciation from `lang`; without it they guess, often wrongly.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

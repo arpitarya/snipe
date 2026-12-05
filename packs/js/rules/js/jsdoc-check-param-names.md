@@ -14,7 +14,7 @@ The `@param` tags of a block name the function's parameters, in order: a tag wit
 
 **Why:** A `@param` that names no parameter is stale documentation, usually left from a rename, and tools that read the block show the wrong signature.
 
-```codelaw
+```snipe
 native: js/jsdoc-check-param-names
 ```
 

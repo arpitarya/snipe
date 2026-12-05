@@ -14,7 +14,7 @@ A declared name does not begin with the keyword `new` or `class` followed by a c
 
 **Why:** `newUser` reads like `new User` at a glance.
 
-```codelaw
+```snipe
 
 match:
   kind: identifier

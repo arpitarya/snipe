@@ -15,7 +15,7 @@ The reply of an OpenAI, Anthropic or LangChain call does not reach `exec`, `eval
 
 **Why:** A model's output is shaped by its input, so a prompt written by an attacker becomes code, a command, a query or a script (CWE-94).
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: call }

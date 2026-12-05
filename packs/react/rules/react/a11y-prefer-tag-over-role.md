@@ -14,7 +14,7 @@ A `<div>` or `<span>` is not given a role a native element already has (`role="b
 
 **Why:** The native element brings keyboard handling, focus and states for free; a role brings only the announcement.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

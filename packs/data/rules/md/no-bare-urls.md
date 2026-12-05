@@ -12,7 +12,7 @@ A URL in running text is wrapped in angle brackets, `<https://…>`, or written 
 
 **Why:** CommonMark only links a URL in angle brackets; a bare one is plain text in many renderers.
 
-```codelaw
+```snipe
 native: md/no-bare-urls
 ```
 

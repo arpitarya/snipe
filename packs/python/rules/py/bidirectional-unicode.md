@@ -14,7 +14,7 @@ Strings and comments contain no Unicode bidirectional control characters (U+202A
 
 **Why:** They make code display differently from how it runs (the Trojan Source attack).
 
-```codelaw
+```snipe
 match:
   any: [{kind: string_content}, {kind: comment}]
   regex: '[\x{202A}-\x{202E}\x{2066}-\x{2069}]'

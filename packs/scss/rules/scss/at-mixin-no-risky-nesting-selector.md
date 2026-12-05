@@ -14,7 +14,7 @@ Inside a `@mixin`, a nested rule's selector doesn't put `&` after another select
 
 **Why:** What it matches then depends on every place the mixin is included.
 
-```codelaw
+```snipe
 native: scss/at-mixin-no-risky-nesting-selector
 ```
 

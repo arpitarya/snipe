@@ -16,7 +16,7 @@ A comment's text matches the regular expression in `pattern`. With no option set
 
 **Why:** A project keeps markers (`TODO(name):`) greppable.
 
-```codelaw
+```snipe
 native: css/comment-pattern
 ```
 

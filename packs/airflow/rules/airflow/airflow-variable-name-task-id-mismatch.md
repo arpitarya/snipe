@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Two names for one task make the DAG file hard to match with the UI.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

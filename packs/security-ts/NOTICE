@@ -1,6 +1,6 @@
-@codelaw/rules-security-ts
+@snipe/rules-security-ts
 
-Every rule in this pack is written for codelaw, in its own words, from the documentation of the
+Every rule in this pack is written for snipe, in its own words, from the documentation of the
 frameworks it covers (Angular, NestJS, Next.js, tRPC, Prisma, TypeORM, Drizzle, Kysely, MikroORM)
 and the OWASP cheat sheets. No rule is ported from another tool and no source code, pattern or
 documentation text is copied.

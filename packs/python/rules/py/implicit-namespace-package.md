@@ -14,7 +14,7 @@ A `.py` file in a folder that holds no `__init__.py` (or `__init__.pyi`) is repo
 
 **Why:** A missing `__init__.py` makes a folder importable in one tool and invisible in another; an empty one says it is a package everywhere.
 
-```codelaw
+```snipe
 native: py/implicit-namespace-package
 ```
 

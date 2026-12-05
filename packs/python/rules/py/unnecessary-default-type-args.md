@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `None` is the default for the send and return types.
 
-```codelaw
+```snipe
 match:
   kind: generic_type
   regex: ^((typing|collections\.abc)\.)?Generator\[

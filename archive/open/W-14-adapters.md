@@ -16,7 +16,7 @@ ball: agent
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Build `codelaw-adapters` with one manifest per adapter (tested version range, output mapping) | external findings in the same stream | ✅ 2026-10-22: `crates/codelaw-adapters` (manifests, lookup, versions, runner, four parsers); `codelaw-engine/src/adapters.rs` runs them in `check` and `fix`, cached per file |
+| 1 | Build `snipe-adapters` with one manifest per adapter (tested version range, output mapping) | external findings in the same stream | ✅ 2026-10-22: `crates/snipe-adapters` (manifests, lookup, versions, runner, four parsers); `snipe-engine/src/adapters.rs` runs them in `check` and `fix`, cached per file |
 | 2 | Map each adapter's output to the three fix classes | L4 holds for adapter findings | ✅ 2026-10-22: Ruff safe/unsafe/none → auto/suggest/manual, stylelint edit-info → auto, oxlint and html-validate manual with docs; `fix` applies them under the verifier |
 | 3 | Keep adapters out of hook and LSP mode | SR-ARCHITECTURE decision 19 | ✅ 2026-10-22: only the CLI sets `EngineOptions::adapters`; `--no-adapters`; MCP twins carry it |
 
@@ -26,7 +26,7 @@ ball: agent
 
 ## Goal
 
-Installed adapters run from the CLI and CI only, and their findings merge, dedupe and sort with codelaw's own.
+Installed adapters run from the CLI and CI only, and their findings merge, dedupe and sort with snipe's own.
 
 ## Definition of done
 
@@ -34,7 +34,7 @@ Installed adapters run from the CLI and CI only, and their findings merge, dedup
 |---|---|---|
 | 1 · manifests | One manifest per adapter, with its tested version range. | ✅ `tests/manifests.rs` |
 | 2 · mapping | Fixtures per adapter: output → diagnostics with a fix class. | ✅ `tests/mapping.rs` (real output of the four pinned tools); `tests/run.rs` replays it through a stand-in program and runs each real tool where installed (all four checked here through `npx`/`uvx` wrappers) |
-| 3 · fences | Never run in hook or LSP mode; never bundled; each passes L2 (yamllint stays out). | ✅ in code and `crates/codelaw-cli/tests/adapters.rs`; the full workspace test (385 tests) and clippy run passed on merged `main`, 2026-10-22 |
+| 3 · fences | Never run in hook or LSP mode; never bundled; each passes L2 (yamllint stays out). | ✅ in code and `crates/snipe-cli/tests/adapters.rs`; the full workspace test (385 tests) and clippy run passed on merged `main`, 2026-10-22 |
 
 ## Blockers
 

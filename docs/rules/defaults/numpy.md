@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#numpy).
 
-- **Installed by `codelaw init` when:** never — installing the pack is the opt-in.
+- **Installed by `snipe init` when:** never — installing the pack is the opt-in.
 - **Rules:** 4 — 0 on, 0 on with `preview = true`, 4 off in an opt-in preset, 0 in no preset.
 
 ## Presets

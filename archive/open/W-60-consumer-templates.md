@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-60
-description: "Arpit, 2026-10-26: implement L10: one template per file codelaw writes into a consumer's repo, under templates/, with a registry, a slot-only renderer and a test; text moves out of init.rs, sync.rs, git_hooks.rs, rules_cmd.rs and agents/."
+description: "Arpit, 2026-10-26: implement L10: one template per file snipe writes into a consumer's repo, under templates/, with a registry, a slot-only renderer and a test; text moves out of init.rs, sync.rs, git_hooks.rs, rules_cmd.rs and agents/."
 item: W-60
 filed: 2026-10-26
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -16,7 +16,7 @@ ball: agent
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Inventory every consumer write (L10 decision 1): `init.rs` (`codelaw.toml`, `.codelaw/rules/README.md`, `.gitignore` line), `git_hooks.rs` + `src/hooks/*.sh`, `sync.rs` (instruction blocks, hook/MCP settings, Cowork plugin), `agents/` (skills, agents), `rules_cmd.rs` `new-rule`, CI workflows if W-51 has landed | the full list | ⏳ |
+| 1 | Inventory every consumer write (L10 decision 1): `init.rs` (`snipe.toml`, `.snipe/rules/README.md`, `.gitignore` line), `git_hooks.rs` + `src/hooks/*.sh`, `sync.rs` (instruction blocks, hook/MCP settings, Cowork plugin), `agents/` (skills, agents), `rules_cmd.rs` `new-rule`, CI workflows if W-51 has landed | the full list | ⏳ |
 | 2 | Write the renderer: `{{name}}` slots, `\{{` escape, error on unfilled or unknown slot | no dependency | ⏳ |
 | 3 | Move each text to `templates/<area>/<path>`; `agents/` moves to `templates/agents/` (L1: the old path's history stays in git; no archive copy needed for a move) | one place to edit | ⏳ |
 | 4 | Write `templates/README.md`, the registry | what goes where, written by which command | ⏳ |

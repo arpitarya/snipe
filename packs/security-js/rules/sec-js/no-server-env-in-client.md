@@ -14,7 +14,7 @@ A `"use client"` file reads only `NEXT_PUBLIC_*` variables from `process.env`, a
 
 **Why:** Whatever a client file reads is bundled and sent to every browser: a server variable is either `undefined` there or, if the name is public, readable by anyone (CWE-200).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

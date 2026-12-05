@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `today()` uses the machine's local zone, so the date depends on where the code runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^datetime\.date\.today$'}

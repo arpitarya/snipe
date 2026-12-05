@@ -12,7 +12,7 @@ The global object is named `globalThis`, not Node's `global`. Upstream also rewr
 
 **Why:** `globalThis` is the same object in every environment; `global` exists only in Node.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^global$'

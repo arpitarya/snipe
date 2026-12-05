@@ -14,7 +14,7 @@ JSX passes props by name, never by spreading an object (`<Input {...props} />`).
 
 **Why:** A spread hides which props reach the element, and passes along ones it should not see.
 
-```codelaw
+```snipe
 match:
   kind: jsx_expression
   inside: { any: [{ kind: jsx_opening_element }, { kind: jsx_self_closing_element }] }

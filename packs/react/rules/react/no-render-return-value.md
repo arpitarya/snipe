@@ -13,7 +13,7 @@ The value `ReactDOM.render` returns is not stored, returned or passed on.
 
 **Why:** It's a legacy handle that is `null` in some cases and gone in newer APIs.
 
-```codelaw
+```snipe
 match:
   pattern: ReactDOM.render($$$A)
   inside:

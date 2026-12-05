@@ -14,7 +14,7 @@ No JSX attribute is set to a `javascript:` URL.
 
 **Why:** React 19 blocks these URLs, and before that they were an injection path; a click handler does the same job safely.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   has: { kind: string, regex: '^["'']\s*javascript:' }

@@ -14,7 +14,7 @@ A class's `__iter__` returns, on every path, a list, tuple, dict, set, number, s
 
 **Why:** `for x in obj` calls `iter(obj)`, which raises `TypeError: iter() returned non-iterator` as soon as the loop starts.
 
-```codelaw
+```snipe
 native: py/non-iterator-returned
 ```
 

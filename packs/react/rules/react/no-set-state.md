@@ -14,7 +14,7 @@ Components do not call `this.setState`; state lives in a store or a parent.
 
 **Why:** For projects whose state is kept outside components (Redux, a state machine), a local `setState` is state that escaped.
 
-```codelaw
+```snipe
 match:
   pattern: this.setState($$$A)
 message: "Keep state outside the component; don't call `this.setState`"

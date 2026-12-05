@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The first parameter is silently lost under a name nobody asks for.
 
-```codelaw
+```snipe
 match:
   kind: new_expression
   any:

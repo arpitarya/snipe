@@ -13,7 +13,7 @@ When a function's body ends with an `if` (no `else`) holding more than `maximumS
 
 **Why:** A guard that returns early keeps the function's main path at one level of indentation.
 
-```codelaw
+```snipe
 native: js/prefer-early-return
 ```
 

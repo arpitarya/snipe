@@ -13,7 +13,7 @@ Turning a value into a number is `Number(value)`, not `parseFloat(value)` (or `N
 
 **Why:** `Number` rejects input that isn't a number instead of quietly using its first digits.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   any:

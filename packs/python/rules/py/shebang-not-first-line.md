@@ -13,7 +13,7 @@ A `#!` comment appears only on the first line.
 
 **Why:** On any other line the kernel ignores it, so the script is not run the way it says.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '^#!'

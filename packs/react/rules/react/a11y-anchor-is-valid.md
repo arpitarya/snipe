@@ -13,7 +13,7 @@ An `<a>` has an `href` that navigates: not `#`, not `javascript:`, and not missi
 
 **Why:** A link that does not navigate is a button pretending to be a link: it cannot be opened in a new tab and announces the wrong role.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

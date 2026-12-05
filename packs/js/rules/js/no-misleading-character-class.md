@@ -16,7 +16,7 @@ modifier, a flag, a letter with a combining mark — and no astral character wit
 **Why:** A class matches one code point at a time, so `[👍🏻]` matches the thumb or the tone, never
 the pair.
 
-```codelaw
+```snipe
 native: js/no-misleading-character-class
 ```
 

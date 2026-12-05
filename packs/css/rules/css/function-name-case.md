@@ -12,7 +12,7 @@ A function name is written in lower case (`rgb()`, not `RGB()`); the camel-case 
 
 **Why:** One case is easier to search for.
 
-```codelaw
+```snipe
 native: css/function-name-case
 ```
 

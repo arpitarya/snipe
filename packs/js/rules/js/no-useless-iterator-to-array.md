@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `.toArray()` builds an array only for the next step to walk it again.
 
-```codelaw
+```snipe
 native: js/no-useless-iterator-to-array
 ```
 

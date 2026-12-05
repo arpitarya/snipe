@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** A missing delay means 0, which reads as a forgotten argument.
 
-```codelaw
+```snipe
 
 match:
   pattern: $T($F)

@@ -13,7 +13,7 @@ Inside a `.then()` or `.catch()` callback, return the value itself rather than `
 
 **Why:** The callback's return value is already wrapped in a promise, so the extra wrapping is noise, and a returned rejection hides a `throw` the reader would see at once.
 
-```codelaw
+```snipe
 utils:
   callback:
     any: [{kind: arrow_function}, {kind: function_expression}]

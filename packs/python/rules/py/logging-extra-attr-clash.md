@@ -14,7 +14,7 @@ A key in a logging call's `extra={...}` (or `extra=dict(...)`) is not one of `Lo
 
 **Why:** `logging` raises `KeyError` when an extra key would overwrite a record attribute, so the log call itself fails.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   inside:

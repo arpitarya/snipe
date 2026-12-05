@@ -13,7 +13,7 @@ Comments inside JSX are written as `{/* … */}`; `// …` and `/* … */` in JS
 
 **Why:** In JSX, `// note` is text that ends up on the page.
 
-```codelaw
+```snipe
 match:
   kind: jsx_text
   regex: ^\s*(//|/\*)

@@ -15,7 +15,7 @@ A string in a selector does not contain an unescaped line break. With the defaul
 
 **Why:** A raw line break ends a CSS string early, so the selector is invalid and the rule is dropped.
 
-```codelaw
+```snipe
 native: css/string-no-newline
 ```
 

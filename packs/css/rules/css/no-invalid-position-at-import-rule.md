@@ -15,7 +15,7 @@ Every `@import` comes before all other statements except `@charset` and `@layer`
 
 **Why:** Browsers ignore an `@import` that comes later, so the stylesheet is never loaded.
 
-```codelaw
+```snipe
 native: css/no-invalid-position-at-import-rule
 ```
 

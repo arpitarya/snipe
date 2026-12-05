@@ -13,7 +13,7 @@ A statement calling `.forEach` with an arrow function is written as a `for … o
 
 **Why:** A loop can `break`, `continue`, `return` and `await`; a `forEach` callback can do none of them.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has:

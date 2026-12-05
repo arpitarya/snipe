@@ -12,7 +12,7 @@ An attribute set to the empty string when a condition holds and removed otherwis
 
 **Why:** `toggleAttribute` does both halves in one call, and its second argument is the condition.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "if ($C) { $E.setAttribute($N, $V); } else { $E.removeAttribute($N); }"

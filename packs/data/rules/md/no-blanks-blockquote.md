@@ -13,7 +13,7 @@ Two blockquotes aren't separated only by a blank line.
 
 **Why:** Renderers disagree whether that is one quote or two.
 
-```codelaw
+```snipe
 native: md/no-blanks-blockquote
 ```
 

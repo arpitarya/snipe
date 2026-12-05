@@ -14,7 +14,7 @@ A call does not pass the same keyword argument twice.
 
 **Why:** That is a SyntaxError (or a TypeError through `**`).
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   has: {field: name, pattern: $N}

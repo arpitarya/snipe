@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** One spelling across a test suite; a tuple also cannot hide a typo in a comma-separated string.
 
-```codelaw
+```snipe
 match:
   nthChild: 1
   inside: {kind: argument_list, inside: {kind: call, has: {field: function, regex: '^pytest\.mark\.parametrize$'}}}

@@ -16,7 +16,7 @@ component, or a class component's `render()`. Lower-case helpers that return JSX
 
 **Why:** A component defined during render is a new component type on every render: React unmounts the old one and mounts the new one, so its state and its DOM are thrown away each time.
 
-```codelaw
+```snipe
 native: react/no-nested-components
 ```
 
@@ -125,5 +125,5 @@ function List({ items }: { items: string[] }) {
 
 ## Differences from the source
 
-- The React Compiler's `static-components` reports a component made during render only where it is used as JSX; @eslint-react's `no-nested-component-definitions` reports the definition. codelaw reports the definition, like @eslint-react.
+- The React Compiler's `static-components` reports a component made during render only where it is used as JSX; @eslint-react's `no-nested-component-definitions` reports the definition. snipe reports the definition, like @eslint-react.
 - A component made by a call (`const C = styled(…)`, `const C = memo(…)` with no function written there) or passed inline as a JSX prop is not reported.

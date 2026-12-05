@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The code works in tests with fresh buffers and leaks or garbles data with pooled ones.
 
-```codelaw
+```snipe
 utils:
   simple:
     any:

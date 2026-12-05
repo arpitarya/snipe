@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** It says the same in one call and cannot be shadowed by the object's own `hasOwnProperty`.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: Object.prototype.hasOwnProperty.call($O, $K)

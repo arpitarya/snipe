@@ -13,7 +13,7 @@ Loggers are created with `logging.getLogger(name)`, not `logging.Logger(name)`.
 
 **Why:** A directly built logger is outside the hierarchy and ignores configuration.
 
-```codelaw
+```snipe
 match:
   pattern: logging.Logger($$$A)
 message: "Use `logging.getLogger`"

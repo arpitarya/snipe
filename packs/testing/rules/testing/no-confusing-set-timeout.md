@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** It sets the timeout for the whole file whenever it runs, so a call inside a block reads as if it were scoped to that block, and it is not.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

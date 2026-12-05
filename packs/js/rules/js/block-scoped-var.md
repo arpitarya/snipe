@@ -14,7 +14,7 @@ A `var` is hoisted to its function, but code that uses it outside the block it i
 
 **Why:** Code that relies on hoisting out of a block reads as a mistake and breaks when the `var` becomes `let`.
 
-```codelaw
+```snipe
 native: js/block-scoped-var
 ```
 

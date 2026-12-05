@@ -14,7 +14,7 @@ A `.format()` string numbers its fields automatically (`{}`) or explicitly (`{0}
 
 **Why:** Python raises `ValueError: cannot switch from manual field specification to automatic field numbering`.
 
-```codelaw
+```snipe
 native: py/format-mixed-numbering
 ```
 

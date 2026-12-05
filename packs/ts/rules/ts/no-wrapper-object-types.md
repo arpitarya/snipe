@@ -14,7 +14,7 @@ Types use `string`, `number`, `boolean`, `symbol`, `bigint` and `object`, not th
 **Why:** The wrapper types describe boxed objects almost no code uses, and accept values the
 primitive types reject.
 
-```codelaw
+```snipe
 native: ts/no-wrapper-object-types
 ```
 

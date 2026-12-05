@@ -13,7 +13,7 @@ A `<label>` has an `htmlFor`, or wraps the `<input>`, `<select>`, `<textarea>` o
 
 **Why:** An unconnected label is not announced with its field, and clicking it does not focus the field.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

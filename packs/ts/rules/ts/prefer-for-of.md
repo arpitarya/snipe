@@ -13,7 +13,7 @@ A counting `for` loop over `arr.length` whose index is used only to read `arr[i]
 
 **Why:** The index is noise when only the element is wanted; `for…of` cannot go out of bounds or skip an element.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The copy costs memory and time for nothing.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: list($X)

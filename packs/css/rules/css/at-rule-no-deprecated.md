@@ -14,7 +14,7 @@ The sheet uses no at-rule that was removed from or deprecated by the CSS specifi
 
 **Why:** Browsers dropped or never shipped these at-rules, so what they wrap does not apply.
 
-```codelaw
+```snipe
 native: css/at-rule-no-deprecated
 ```
 

@@ -13,7 +13,7 @@ A native interactive element (`<button>`, `<a>`, `<input>`, `<select>`, `<textar
 
 **Why:** The element still takes focus and clicks, but is announced as something that cannot be used.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

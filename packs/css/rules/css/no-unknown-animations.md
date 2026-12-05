@@ -14,7 +14,7 @@ An `animation-name` (or an `animation` shorthand's name) is defined by a `@keyfr
 
 **Why:** A misspelt name runs no animation, silently.
 
-```codelaw
+```snipe
 native: css/no-unknown-animations
 ```
 

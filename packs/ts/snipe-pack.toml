@@ -1,0 +1,6 @@
+name = "@snipe/rules-ts"
+version = "0.5.1"
+min_snipe = "0.1.0"
+languages = ["typescript", "tsx"]
+presets = ["ts/recommended", "ts/conventions", "ts/type-checked"]
+description = "snipe's TypeScript rules, from typescript-eslint; npm only (SR-RULE-PACKS)"

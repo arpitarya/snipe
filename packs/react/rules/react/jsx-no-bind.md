@@ -14,7 +14,7 @@ A JSX prop is not given a function created in place: an arrow function, a functi
 
 **Why:** A new function on every render gives a memoised child a new prop each time, so it re-renders anyway.
 
-```codelaw
+```snipe
 match:
   kind: jsx_expression
   inside: { kind: jsx_attribute, not: { regex: '^(ref|key)\b' } }

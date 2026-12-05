@@ -13,7 +13,7 @@ An `import` of a `.json` file carries the import attribute `with { type: "json" 
 
 **Why:** Browsers and Node require the attribute to load JSON as a module.
 
-```codelaw
+```snipe
 
 match:
   kind: import_statement

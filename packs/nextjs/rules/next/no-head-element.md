@@ -15,7 +15,7 @@ A page uses `<Head>` from `next/head`, not a raw `<head>` element.
 
 **Why:** Next.js manages the document head; a raw `<head>` in a page is duplicated or ignored.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_opening_element

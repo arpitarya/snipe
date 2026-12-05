@@ -1,6 +1,6 @@
-@codelaw/rules-nextjs
+@snipe/rules-nextjs
 
-The rules are reimplementations written for codelaw. Their `ported_from:` fields
+The rules are reimplementations written for snipe. Their `ported_from:` fields
 name the @next/eslint-plugin-next 16.4.3 rules (https://github.com/vercel/next.js,
 MIT License) whose documented behaviour they reproduce; no Next.js code or
 documentation text is included.

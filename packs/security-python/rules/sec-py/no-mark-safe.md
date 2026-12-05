@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** They switch HTML escaping off for that value, so any part of it that came from a user is a script (CWE-79).
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: call }

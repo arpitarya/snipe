@@ -18,7 +18,7 @@ ball: closed
 |---|---|---|---|
 | 1 | Remove the five worktrees whose branch is in `main` (W-62, W-93, W-94, W-103, W-104) with `worktree-cleanup.py --apply` | disk back, no stale branches | ✅ 2026-10-28 — `worktree-cleanup.py --apply` removed 13 worktrees whose branch is in `main` (W-62, W-93, W-94, W-103, W-104 among them, after discarding only their `.fux/index` re-index churn); kept W-90, W-96 (W-111) and W-109-ruling, W-112 (HEAD a merge commit not in `main`; their content is on `main`) |
 | 2 | Remove `.claude/worktrees/W-{58,82,85}` — three folders holding only a `.fux` index, no git worktree | the last ~9 MB | ✅ 2026-10-28 — removed `W-58`, `W-82`, `W-85` and five more `.fux`-only folders (W-103, W-109-close, W-113, W-97-link, fix-schema-1028) |
-| 3 | Check no codelaw, cargo or rust-analyzer process from a dead session still runs | no memory held | ✅ 2026-10-28 — one stray `codelaw check --watch` (a W-103 test, 18 min old) stopped; the rest are VS Code's rust-analyzer |
+| 3 | Check no snipe, cargo or rust-analyzer process from a dead session still runs | no memory held | ✅ 2026-10-28 — one stray `snipe check --watch` (a W-103 test, 18 min old) stopped; the rest are VS Code's rust-analyzer |
 | 4 | Drop `work/NOW.md`'s resource rows for what was removed | NOW shows only what is live | ✅ 2026-10-28 — NOW.md lists only the four worktrees still live |
 
 **Arpit, 2026-10-27 (voice docket; written 2026-10-28):** on `NOW.md`'s stale session row: *"It's not running on my Mac, but make sure uh, no session is active. If active meaning there shouldn't be any working trees left or extra memory that is being consumed. Make sure that it gets cleaned up."*
@@ -38,7 +38,7 @@ ball: closed
 python3 .claude/hooks/worktree-cleanup.py          # the verdicts
 python3 .claude/hooks/worktree-cleanup.py --apply  # removes only the safe ones
 rm -rf .claude/worktrees/W-{58,82,85}
-pgrep -fl 'codelaw|cargo|rust-analyzer'            # anything left from a dead session
+pgrep -fl 'snipe|cargo|rust-analyzer'            # anything left from a dead session
 ```
 
 ## Definition of done

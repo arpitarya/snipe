@@ -12,7 +12,7 @@ A nested selector doesn't start with `& ` (a descendant of the parent is what ne
 
 **Why:** The `&` adds nothing there.
 
-```codelaw
+```snipe
 native: scss/selector-no-redundant-nesting-selector
 ```
 

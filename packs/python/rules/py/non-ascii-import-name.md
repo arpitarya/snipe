@@ -14,7 +14,7 @@ An imported module or name, or its alias, is spelt in ASCII.
 
 **Why:** A non-ASCII name may look like another name, and is hard to type for anyone without that keyboard.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '[^\x00-\x7F]'

@@ -15,7 +15,7 @@ An inline snapshot is at most 50 lines long. (The source's default; it also chec
 
 **Why:** Nobody reviews a 200-line snapshot; it gets updated with `-u` whatever changed, and stops testing anything.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

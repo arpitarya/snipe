@@ -13,7 +13,7 @@ Comparisons with `None` use `is` / `is not`, not `==` / `!=`.
 
 **Why:** `None` is a singleton; `==` calls the other object's `__eq__`, which may not return what you expect.
 
-```codelaw
+```snipe
 native: py/none-comparison
 ```
 

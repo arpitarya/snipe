@@ -14,7 +14,7 @@ A function whose parameters and body (of at least three lines) are the same as a
 
 **Why:** Duplicated code is fixed in one copy and left broken in the other.
 
-```codelaw
+```snipe
 native: js/no-identical-functions
 ```
 

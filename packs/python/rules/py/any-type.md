@@ -14,7 +14,7 @@ A parameter or return type is not annotated `Any` (or `typing.Any`). `*args: Any
 
 **Why:** `Any` turns type checking off for everything the value touches.
 
-```codelaw
+```snipe
 match:
   kind: type
   regex: '^(typing\.)?Any$'

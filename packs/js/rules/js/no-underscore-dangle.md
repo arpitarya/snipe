@@ -14,7 +14,7 @@ A declared variable or function name does not start or end with `_` (`_`, `__dir
 
 **Why:** The underscore suggests privacy that JavaScript does not enforce; `#private` fields and module scope do.
 
-```codelaw
+```snipe
 
 match:
   kind: identifier

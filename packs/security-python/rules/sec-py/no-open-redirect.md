@@ -14,7 +14,7 @@ A value from the request is not passed to `redirect`, `HttpResponseRedirect` or 
 
 **Why:** A link on another site can send your users to a look-alike page that starts from yours (CWE-601). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: call }

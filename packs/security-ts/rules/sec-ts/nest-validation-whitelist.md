@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** Without it a request can carry extra fields (`isAdmin`, `role`) that the DTO never declared and the code copies into a model: mass assignment (CWE-915).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: new $C()

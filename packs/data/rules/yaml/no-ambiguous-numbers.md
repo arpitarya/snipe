@@ -12,7 +12,7 @@ A value is not an unquoted integer with a leading zero (`0755`) or an unquoted b
 
 **Why:** YAML 1.1 reads `0755` as octal (493) and `22:22` as the number 1342; YAML 1.2 reads them as 755 and the string "22:22". The same file means different things to different loaders — the classic case is port mappings in `docker-compose.yml`.
 
-```codelaw
+```snipe
 native: yaml/no-ambiguous-numbers
 ```
 

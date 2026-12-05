@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The code-point methods handle characters outside the Basic Multilingual Plane.
 
-```codelaw
+```snipe
 match:
   pattern: "$S.charCodeAt($$$A)"
 message: "Use `.codePointAt()`"

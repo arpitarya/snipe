@@ -14,7 +14,7 @@ A comment is written in one of the `types` the project allows — by default `si
 
 **Why:** One comment style per codebase is read faster, and a block comment that holds no code is a line comment in a longer coat.
 
-```codelaw
+```snipe
 native: js/comment-type
 ```
 

@@ -12,7 +12,7 @@ A range in a class runs between two digits, two lowercase or two uppercase lette
 
 **Why:** `[A-z]` holds `[`, `\`, `]`, `^`, `_` and a backtick too.
 
-```codelaw
+```snipe
 native: js/regexp-no-obscure-range
 ```
 

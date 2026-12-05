@@ -4,7 +4,7 @@ title: "No capturing group whose capture is never read"
 languages: [javascript, jsx, typescript, tsx]
 fix: auto
 on_edit: false
-fix_reason: "Deletes a name a draft may be about to use, so save and the agent hook leave it for codelaw fix."
+fix_reason: "Deletes a name a draft may be about to use, so save and the agent hook leave it for snipe fix."
 stability: preview
 ported_from: [eslint-plugin-regexp/no-unused-capturing-group]
 since: 0.5.0
@@ -14,7 +14,7 @@ A regular expression used only to test, search or replace with a fixed string ha
 
 **Why:** The group costs and suggests the capture matters.
 
-```codelaw
+```snipe
 native: js/regexp-no-unused-capturing-group
 ```
 

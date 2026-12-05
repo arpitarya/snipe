@@ -14,7 +14,7 @@ A function has a body, or a comment saying why it is empty.
 
 **Why:** An empty function is either unfinished or deliberate, and a reader cannot tell which.
 
-```codelaw
+```snipe
 match:
   kind: statement_block
   regex: '^\{\s*\}$'

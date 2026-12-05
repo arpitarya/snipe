@@ -12,7 +12,7 @@ A literal cast to its own literal type (`"a" as "a"`) uses `as const` instead.
 
 **Why:** `as const` says the same thing once, and stays right when the literal changes.
 
-```codelaw
+```snipe
 native: ts/prefer-as-const
 ```
 

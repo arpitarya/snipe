@@ -13,7 +13,7 @@ A list or tuple literal joined to another sequence with `+` is written as one li
 
 **Why:** One literal builds the result in one step and reads as the shape it has.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   pattern: "[$$$A] + $B"

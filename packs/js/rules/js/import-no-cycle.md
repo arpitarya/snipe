@@ -15,7 +15,7 @@ Each `import`, `export … from` and `import()` of a module of the project whose
 
 **Why:** a module in a cycle sees its partner's exports half-initialised, so a name that works in one import order is `undefined` in another.
 
-```codelaw
+```snipe
 graph:
   cycle:
     form: [import, export, dynamic]

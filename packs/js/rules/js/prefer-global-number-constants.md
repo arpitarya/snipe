@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The globals are the names every reader knows, and they are the same values.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -13,7 +13,7 @@ A `findBy…` or `findAllBy…` query, which returns a promise, is awaited. The 
 
 **Why:** An unawaited `findBy` is a pending promise: assigning it gives a promise, not the element, and its failure is never reported.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

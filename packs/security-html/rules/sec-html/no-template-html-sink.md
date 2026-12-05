@@ -14,7 +14,7 @@ A template does not bind a value as HTML: Angular `[innerHTML]` and `[outerHTML]
 
 **Why:** The value is written into the page as markup, so any part of it a user controls is cross-site scripting.
 
-```codelaw
+```snipe
 native: sec-html/no-template-html-sink
 ```
 

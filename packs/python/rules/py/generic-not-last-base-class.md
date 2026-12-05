@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python builds the method resolution order from the bases in order, and `Generic` placed first can raise `TypeError` when the class is created, or put `Generic` ahead of the class's real bases.
 
-```codelaw
+```snipe
 utils:
   generic: {regex: '^((typing|typing_extensions|t)\.)?Generic(\s*\[[\s\S]*\])?$', any: [{kind: identifier}, {kind: attribute}, {kind: subscript}]}
   positional: {any: [{kind: identifier}, {kind: attribute}, {kind: subscript}, {kind: call}]}

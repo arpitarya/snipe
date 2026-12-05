@@ -15,7 +15,7 @@ A test does not import from a `__mocks__` folder; it imports the real module and
 
 **Why:** Importing the mock directly gives a second copy of it, separate from the one the mocked module returns, so state set on one is not seen by the code under test.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

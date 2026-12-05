@@ -14,7 +14,7 @@ A class decorated `@Controller` carries `@UseGuards`, or the file registers a gl
 
 **Why:** A route with no guard answers anyone; one forgotten controller is an open door (CWE-862). This reads one file: a guard registered in another file (`APP_GUARD` in a module) is not seen, so it warns.
 
-```codelaw
+```snipe
 match:
   all:
     - any:

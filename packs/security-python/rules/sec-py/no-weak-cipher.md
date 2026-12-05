@@ -15,7 +15,7 @@ A weak cipher (DES, 3DES, ARC2, ARC4, Blowfish, CAST5, IDEA) or ECB mode is not 
 
 **Why:** The ciphers have small blocks or known attacks, and ECB encrypts equal blocks to equal output, so the data's structure shows through (CWE-327).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

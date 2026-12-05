@@ -12,7 +12,7 @@ A `global` statement does not appear at module level.
 
 **Why:** Every module-level name is already global; the statement does nothing.
 
-```codelaw
+```snipe
 match:
   kind: global_statement
   inside: {kind: module}

@@ -13,7 +13,7 @@ Functions are not built from strings with `Function` or `new Function`.
 
 **Why:** It is `eval` under another name: slow, unanalysable and an injection risk.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

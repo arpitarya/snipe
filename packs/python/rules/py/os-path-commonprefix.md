@@ -13,7 +13,7 @@ The common directory of paths is `os.path.commonpath`, not `os.path.commonprefix
 
 **Why:** `commonprefix` compares characters: the common prefix of `/usr/lib` and `/usr/local` is `/usr/l`.
 
-```codelaw
+```snipe
 match:
   pattern: os.path.commonprefix($$$A)
 message: "`commonprefix` compares characters; use `os.path.commonpath`"

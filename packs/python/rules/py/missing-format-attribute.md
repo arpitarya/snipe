@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `'{0.real}'.format(1)` works; `'{0.missing}'.format(1)` raises `AttributeError` when the line runs.
 
-```codelaw
+```snipe
 native: py/missing-format-attribute
 ```
 

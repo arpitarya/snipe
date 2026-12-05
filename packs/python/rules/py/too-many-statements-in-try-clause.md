@@ -16,7 +16,7 @@ A `try` with at least one `except` whose body holds more than `max` statements (
 
 **Why:** An `except` should catch the error of the one statement that can raise it; a long `try` catches it from lines that were not meant.
 
-```codelaw
+```snipe
 native: py/too-many-statements-in-try-clause
 ```
 

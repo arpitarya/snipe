@@ -13,7 +13,7 @@ The regular expression passed to `String#replaceAll` or `String#matchAll` has th
 
 **Why:** Without it, both throw a TypeError.
 
-```codelaw
+```snipe
 native: js/regexp-no-missing-g-flag
 ```
 

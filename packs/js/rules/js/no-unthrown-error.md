@@ -13,7 +13,7 @@ A `new …Error(…)` expression is not a statement on its own.
 
 **Why:** Creating an error does nothing; the `throw` was forgotten.
 
-```codelaw
+```snipe
 
 match:
   kind: expression_statement

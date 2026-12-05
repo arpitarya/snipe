@@ -13,7 +13,7 @@ An annotated module or class attribute in a stub is assigned `...` unless the va
 
 **Why:** Type checkers read the annotation; the value only adds noise.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

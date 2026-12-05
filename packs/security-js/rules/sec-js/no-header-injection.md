@@ -13,7 +13,7 @@ A response header is not set from request data unchanged.
 
 **Why:** A value with a carriage return and a line feed in it ends the header and starts another one, or the body: response splitting (CWE-113).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: res.setHeader($N, $V)

@@ -61,8 +61,8 @@ Also widen `sec-html/no-javascript-url`'s attributes: `formaction`, `xlink:href`
 
 | DoD | what | state |
 |---|---|---|
-| 1 · | `codelaw test packs/security-html` green | ✅ |
-| 2 · | the preset enables the five existing `html/*` rules, shown by `codelaw rules --for x.html` | ✅ |
+| 1 · | `snipe test packs/security-html` green | ✅ |
+| 2 · | the preset enables the five existing `html/*` rules, shown by `snipe rules --for x.html` | ✅ |
 
 ## Blockers
 

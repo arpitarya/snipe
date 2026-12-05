@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `iter()` requires an iterator; an iterable return type lets an object through that `for` cannot use.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

@@ -14,7 +14,7 @@ Code calls the asynchronous form of an API, not a method whose name ends in `Syn
 
 **Why:** A `*Sync` call blocks the event loop until the I/O finishes; in a server every request waits behind it.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

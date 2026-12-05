@@ -12,7 +12,7 @@ since: 0.1.0
 
 **Why:** `getattr` with a constant name is no safer than attribute access, only harder to read.
 
-```codelaw
+```snipe
 native: py/getattr-with-constant
 ```
 

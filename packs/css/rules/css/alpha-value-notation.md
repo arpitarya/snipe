@@ -16,7 +16,7 @@ The alpha channel of a colour function is written as a percentage (`50%`, not `0
 
 **Why:** One notation for alpha makes values easier to compare at a glance.
 
-```codelaw
+```snipe
 native: css/alpha-value-notation
 ```
 

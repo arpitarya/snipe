@@ -14,7 +14,7 @@ A JSDoc block on a function, method or function-valued `const` has description t
 
 **Why:** Tags say what the parameters are; only the description says what the function is for, and that is what a reader looks for first.
 
-```codelaw
+```snipe
 utils:
   fn-value:
     has:

@@ -13,7 +13,7 @@ A constructor does not assign `this.x = x` for a parameter property `x`.
 
 **Why:** The parameter property already assigns it.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: assignment_expression, pattern: this.$X = $X}

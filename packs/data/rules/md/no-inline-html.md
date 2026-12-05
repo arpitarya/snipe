@@ -16,7 +16,7 @@ A Markdown document doesn't use raw HTML elements, except those listed in `allow
 
 **Why:** Raw HTML ties the document to renderers that pass it through; many (GitHub among them) strip some of it, and it hides the structure Markdown tools read.
 
-```codelaw
+```snipe
 native: md/no-inline-html
 ```
 

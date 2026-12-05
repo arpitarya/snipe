@@ -14,7 +14,7 @@ A JSDoc type does not write `import("module").Name` inline; the type is brought 
 
 **Why:** Inline `import()` types repeat the module path at every use, are hard to read, and must each be edited when the module moves.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

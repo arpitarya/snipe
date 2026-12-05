@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The negated escape is shorter and plainer.
 
-```codelaw
+```snipe
 native: js/regexp-negation
 ```
 

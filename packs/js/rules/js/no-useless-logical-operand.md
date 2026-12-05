@@ -12,7 +12,7 @@ A leading `true &&` or `false ||` leaves the other operand as the value, so it i
 
 **Why:** The literal makes a reader check whether it does anything; it doesn't.
 
-```codelaw
+```snipe
 utils:
   cond:
     inside:

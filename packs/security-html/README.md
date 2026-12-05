@@ -1,20 +1,20 @@
-# `@codelaw/rules-security-html` · `codelaw-rules-security-html`
+# `@snipe/rules-security-html` · `snipe-rules-security-html`
 
-codelaw's HTML security rules (CSP, mixed content, iframes, forms, template sinks) — one of codelaw's first-party rule packs
-([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm as `@codelaw/rules-security-html` and on PyPI as
-`codelaw-rules-security-html`. Its presets **extend** `codelaw:html/security`,
+snipe's HTML security rules (CSP, mixed content, iframes, forms, template sinks) — one of snipe's first-party rule packs
+([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm as `@snipe/rules-security-html` and on PyPI as
+`snipe-rules-security-html`. Its presets **extend** `snipe:html/security`,
 so the html pack's five security rules (`html/require-sri`,
 `html/target-blank-rel`, `html/no-inline-script`, `html/autocomplete-password`,
 `html/meta-refresh`) run without being copied here; it needs the html pack
-(`@codelaw/rules-html` or `codelaw-rules-html`) installed beside it.
+(`@snipe/rules-html` or `snipe-rules-html`) installed beside it.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:html/recommended", "codelaw:sec-html/recommended"]
+# snipe.toml
+extends = ["snipe:html/recommended", "snipe:sec-html/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` does not add it: a security pack is chosen, not detected.
+`snipe init` does not add it: a security pack is chosen, not detected.
 
 ## Presets
 
@@ -29,7 +29,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -80,7 +80,7 @@ reported twice, once with its CWE. Turn either off in `[rules]` if one report
 is enough.
 
 `suggest` fixes (`https://`, `method="post"`, `sandbox`, `crossorigin`,
-`referrerpolicy`) apply with `codelaw fix --unsafe`. A fix is not applied when
+`referrerpolicy`) apply with `snipe fix --unsafe`. A fix is not applied when
 it would add a finding the file did not have: under `strict`, turning a form
 to POST is refused while `sec-html/form-csrf-token` has nothing to see.
 
@@ -88,8 +88,8 @@ Every rule here carries `security: { cwe, owasp, severity }`
 ([SR-RULE-FORMAT](../../records/0112_rule-format.md) decision 2a), so
 
 - its finding names the CWE (`sec-html/<rule> (CWE-79) …`);
-- `codelaw rules --tag cwe:79` and `--tag owasp:A05` find it, and
-  `codelaw rules --security-coverage` puts it in the OWASP Top 10:2025 matrix;
+- `snipe rules --tag cwe:79` and `--tag owasp:A05` find it, and
+  `snipe rules --security-coverage` puts it in the OWASP Top 10:2025 matrix;
 - SARIF carries its `security` and `external/cwe/cwe-<n>` tags and a
   `security-severity` that GitHub code scanning ranks by
   ([SR-CLI-MCP](../../records/0115_cli-and-mcp.md) decision 4).

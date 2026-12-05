@@ -12,7 +12,7 @@ A fixture with no arguments is decorated `@pytest.fixture`, without empty parent
 
 **Why:** One style across the test suite; the parentheses add nothing.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: pytest.fixture()

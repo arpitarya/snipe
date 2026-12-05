@@ -12,7 +12,7 @@ A docstring that starts with a word of lowercase letters starts it with a capita
 
 **Why:** The summary is a sentence.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

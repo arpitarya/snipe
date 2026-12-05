@@ -14,7 +14,7 @@ Source code, comments, strings and regular expressions hold no bidirectional con
 
 **Why:** These characters reorder how an editor and a review tool show the code, so what a reviewer reads is not what the compiler runs: the Trojan Source attack (CVE-2021-42574).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $C

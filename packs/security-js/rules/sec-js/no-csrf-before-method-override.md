@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** The CSRF middleware decides by the request's method: a `POST` rewritten to `DELETE` after the check was never checked as one that changes state (CWE-352).
 
-```codelaw
+```snipe
 match:
   all:
     - kind: expression_statement

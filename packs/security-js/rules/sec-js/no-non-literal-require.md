@@ -15,7 +15,7 @@ since: 0.3.0
 
 **Why:** A module name built from a value lets that value choose which file runs, so an attacker who reaches it runs code from a path they pick (CWE-829, CWE-95).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: require($X)

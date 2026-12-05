@@ -14,7 +14,7 @@ With `mode: always` (the default), the address in `url()` is quoted; with `never
 
 **Why:** A quoted address can hold any character.
 
-```codelaw
+```snipe
 native: css/function-url-quotes
 ```
 

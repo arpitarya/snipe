@@ -14,7 +14,7 @@ A `@typedef` or `@namespace` whose type is a plain object (`object`, `Object`, `
 
 **Why:** An object type with no listed properties tells the reader and the type checker nothing about its shape.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

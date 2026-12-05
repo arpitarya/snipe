@@ -16,7 +16,7 @@ The `name` of a form control matches `pattern` (lowercase, words joined by `-` o
 
 **Why:** The server reads these names; one style avoids mismatches.
 
-```codelaw
+```snipe
 native: html/name-pattern
 ```
 

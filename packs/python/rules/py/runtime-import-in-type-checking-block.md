@@ -13,7 +13,7 @@ A name imported inside a module-level `if TYPE_CHECKING:` block is used somewher
 
 **Why:** At run time the name does not exist, and the code fails with a `NameError`.
 
-```codelaw
+```snipe
 native: py/runtime-import-in-type-checking-block
 ```
 

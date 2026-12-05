@@ -15,7 +15,7 @@ A regular expression has no quantified group that itself holds a quantifier (`(a
 
 **Why:** A nested quantifier gives the engine exponentially many ways to match a near-miss, so a short string freezes the process (ReDoS, CWE-1333); a pattern the client writes does the same on purpose.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: regex

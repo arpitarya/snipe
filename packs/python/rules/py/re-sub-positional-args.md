@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** Their positions are easy to confuse: `re.sub(p, r, s, re.IGNORECASE)` passes the flag as `count`.
 
-```codelaw
+```snipe
 native: py/re-sub-positional-args
 ```
 

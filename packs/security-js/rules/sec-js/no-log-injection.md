@@ -13,7 +13,7 @@ A log call is not given request data as its message.
 
 **Why:** A value with a newline in it writes a line the attacker composed, so a forged entry sits beside the real ones (CWE-117).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: console.log($V)

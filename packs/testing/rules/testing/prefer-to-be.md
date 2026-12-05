@@ -13,7 +13,7 @@ A comparison with a number, string or boolean literal uses `toBe`, not `toEqual`
 
 **Why:** For a primitive, `toBe` is the exact check and reads as one; the dedicated matchers say what is expected and print better failures.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

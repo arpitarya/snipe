@@ -12,7 +12,7 @@ Under the `v` flag, an intersection's operand isn't a superset of the other, and
 
 **Why:** The operand adds nothing.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-set-operand
 ```
 

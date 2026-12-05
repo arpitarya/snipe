@@ -13,7 +13,7 @@ A function with a `return` of a value other than `None` does not fall off its en
 
 **Why:** A function that returns a value on some paths and silently returns `None` on others is easy to misread; the explicit `return None` says it is on purpose.
 
-```codelaw
+```snipe
 native: py/implicit-return
 ```
 

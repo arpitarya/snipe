@@ -13,13 +13,13 @@ An `import` names the binding it takes (`import { parse } from ...`), not the mo
 
 **Why:** A default import can be given any local name, so the same thing is called different names across the codebase, and renaming the export doesn't reach its importers.
 
-```codelaw
+```snipe
 native: js/no-default-import
 ```
 
 ## How to fix
 
-1. Accept the fix where it is offered: `codelaw fix --unsafe` imports the module's named export for this value.
+1. Accept the fix where it is offered: `snipe fix --unsafe` imports the module's named export for this value.
 2. Otherwise find the named export the module offers (export it by name if it has none), and import it by that name: `import { name } from "module"`.
 
 ## Examples

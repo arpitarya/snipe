@@ -14,7 +14,7 @@ A counter set to `0` before a `for` loop and incremented by one at the end of it
 
 **Why:** `enumerate` keeps the index with the item and can't be skipped by a `continue`.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

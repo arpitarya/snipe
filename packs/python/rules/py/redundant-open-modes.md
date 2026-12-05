@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `"r"` (text read) is the default.
 
-```codelaw
+```snipe
 match:
   pattern: open($P, $M)
 constraints:

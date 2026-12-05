@@ -12,7 +12,7 @@ An `if` whose whole condition is a type check (`typeof`, `instanceof`, `Array.is
 
 **Why:** A `TypeError` says what went wrong — a value of the wrong type — and callers can tell it apart from other failures.
 
-```codelaw
+```snipe
 utils:
   type-check:
     any:

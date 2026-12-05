@@ -15,7 +15,7 @@ A block's description, and a tag's description, says something the documented na
 
 **Why:** A comment that only repeats the name adds noise, and its presence makes a reader think the thing is documented.
 
-```codelaw
+```snipe
 native: js/jsdoc-informative-docs
 ```
 

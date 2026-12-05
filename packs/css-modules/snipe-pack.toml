@@ -1,0 +1,6 @@
+name = "@snipe/rules-css-modules"
+version = "0.5.1"
+min_snipe = "0.1.0"
+languages = ["css", "scss", "javascript", "jsx", "typescript", "tsx"]
+presets = ["css-modules/recommended", "css-modules/strict"]
+description = "snipe's rules for CSS Modules: the join between *.module.css and the JavaScript that reads styles.x; npm only (SR-RULE-PACKS)"

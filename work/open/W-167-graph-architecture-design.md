@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-167
-description: "Arpit, 2026-11-05 (Cowork): design how codelaw builds its project graph so it holds at 100k–1M files — a proposal, measured against W-168's numbers."
+description: "Arpit, 2026-11-05 (Cowork): design how snipe builds its project graph so it holds at 100k–1M files — a proposal, measured against W-168's numbers."
 item: W-167
 filed: 2026-11-05
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -23,7 +23,7 @@ ball: cowork
 | 5 | The decider picks a design | a build item, with its budgets | 🔴 decider decides |
 | 6 | Once the picked design is built: budget `graph_*` at 10k and 100k from three CI `perf` runs (L8 decision 4's method), with `bench --graph` in CI's `perf` group and a 50k+ real repo pinned — W-168 step 6, ruled 2026-11-07 (*"No budget yet (Recommended)"*) | L8 budgets for the graph | ⏳ after step 5's build |
 
-**Arpit, 2026-11-05:** *"add few work items — 1. architecture design for graph generation"* — after *"how does the graph work in code law?"* and *"is it performant for very large repo??"*
+**Arpit, 2026-11-05:** *"add few work items — 1. architecture design for graph generation"* — after *"how does the graph work in snipe?"* and *"is it performant for very large repo??"*
 
 **Model:** Cowork: reading and design, no code (SR-WORK-OPEN-QUEUE rule 37a).
 
@@ -35,7 +35,7 @@ A design for building the project graph that stays fast and bounded in memory fr
 
 | DoD | what | state |
 |---|---|---|
-| 1 · today | `work/proposals/graph-architecture.md` §2 describes today's pipeline from the code (`crates/codelaw-graph`, `crates/codelaw-engine/src/project.rs`), not from the record alone — ground truth over prose | ⏳ |
+| 1 · today | `work/proposals/graph-architecture.md` §2 describes today's pipeline from the code (`crates/snipe-graph`, `crates/snipe-engine/src/project.rs`), not from the record alone — ground truth over prose | ⏳ |
 | 2 · prior art | each system read: what it stores, how it stays incremental, its memory model, its licence (L2) — sources dated | ⏳ |
 | 3 · the numbers | W-168's table per stage (extract, resolve, link, query, cache read/write) at each size; the first stage to break named | ⏳ |
 | 4 · designs | 2–3 options with what each changes — at least: (a) today's design, tuned; (b) a persisted, linked graph reused across runs (not only per-file facts); (c) sharding by workspace package, linked through package boundaries | ⏳ |

@@ -13,7 +13,7 @@ An `else` block does not follow an `if` block that ends in `return`.
 
 **Why:** The `else` only adds nesting; the code after the `if` runs exactly when the condition is false.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   has:

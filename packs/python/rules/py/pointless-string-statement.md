@@ -13,7 +13,7 @@ A string literal that is not a docstring (not the first statement of a module, c
 
 **Why:** It does nothing; a comment says it.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has:

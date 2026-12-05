@@ -13,7 +13,7 @@ A module-level function is decorated `@functools.singledispatch`, not `@functool
 
 **Why:** `singledispatchmethod` expects a method; on a function it dispatches on the second argument.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   regex: '^@functools\.singledispatchmethod$'

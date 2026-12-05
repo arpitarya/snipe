@@ -12,7 +12,7 @@ A keyword in a value (`block`, `none`, a colour name) is written in lower case.
 
 **Why:** CSS keywords are case-insensitive; one case reads alike.
 
-```codelaw
+```snipe
 native: css/value-keyword-case
 ```
 

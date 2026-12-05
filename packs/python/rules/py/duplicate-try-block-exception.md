@@ -14,7 +14,7 @@ Within one `try` statement, each exception class appears in only one `except` cl
 
 **Why:** Only the first matching handler runs, so the later one is dead code.
 
-```codelaw
+```snipe
 native: py/duplicate-try-block-exception
 ```
 

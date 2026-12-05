@@ -12,7 +12,7 @@ The `dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies
 
 **Why:** npm writes these lists sorted, so a hand-added entry out of order turns into an unrelated diff the next time npm touches the file; a sorted list is also quicker to scan.
 
-```codelaw
+```snipe
 target: [dependencies, devDependencies, peerDependencies, optionalDependencies, bundleDependencies, bundledDependencies]
 assert: { sorted: true }
 message: "Sort `$PATH` by package name"

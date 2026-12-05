@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** It can never be false; a different operand was probably meant.
 
-```codelaw
+```snipe
 match:
   pattern: $X or not $X
   inside: {any: [{kind: if_statement}, {kind: elif_clause}, {kind: while_statement}]}

@@ -15,7 +15,7 @@ A variable, loop target, `with` or `except` target, or a function or class defin
 
 **Why:** The builtin is hidden for the rest of the scope, and a later `list(...)` calls the variable.
 
-```codelaw
+```snipe
 utils:
   target:
     any:

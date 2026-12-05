@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** `requests` waits forever by default, so one stuck server holds a worker for good and a flood of slow responses exhausts them (CWE-400).
 
-```codelaw
+```snipe
 match:
   all:
     - { pattern: '$F($$$A)' }

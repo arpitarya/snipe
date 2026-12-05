@@ -13,7 +13,7 @@ A test file imports its test functions from `vitest`, not from Node's built-in `
 
 **Why:** `node:test`'s `test` and `describe` register with Node's runner, not Vitest's, so those tests never run under Vitest.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

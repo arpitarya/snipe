@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** Positions start at 1, so these selectors never match.
 
-```codelaw
+```snipe
 native: css/selector-anb-no-unmatchable
 ```
 

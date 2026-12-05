@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `print` returns `None`, so `.format` on it raises AttributeError.
 
-```codelaw
+```snipe
 match:
   pattern: print($S).format($$$A)
 constraints:

@@ -14,7 +14,7 @@ The template passed to `toMatchInlineSnapshot` or `toThrowErrorMatchingInlineSna
 
 **Why:** The test runner writes and compares the snapshot as literal text; an interpolation is overwritten on the next update.
 
-```codelaw
+```snipe
 match:
   pattern: "$E.$M($S)"
   has: { field: arguments, has: { kind: template_string, has: { kind: template_substitution } } }

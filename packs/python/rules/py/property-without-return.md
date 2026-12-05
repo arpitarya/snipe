@@ -14,7 +14,7 @@ A function decorated `@property` contains a `return` with a value, a `raise` or 
 
 **Why:** Without one, every read of the attribute gives `None`.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

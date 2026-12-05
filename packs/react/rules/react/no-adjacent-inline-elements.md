@@ -13,7 +13,7 @@ Two inline elements (`<a>`, `<span>`, `<b>`, …) that are siblings have somethi
 
 **Why:** With nothing between them, the rendered words run together.
 
-```codelaw
+```snipe
 native: react/no-adjacent-inline-elements
 ```
 

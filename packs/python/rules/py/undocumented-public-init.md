@@ -15,7 +15,7 @@ The `__init__` of a public class has a docstring.
 
 **Why:** A docstring is what `help()`, editors and generated documentation show; a public name without one makes its reader guess.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   has: {field: name, regex: '^__init__$'}

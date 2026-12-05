@@ -13,13 +13,13 @@ Modules import the names they use explicitly instead of `from module import *`.
 
 **Why:** A star import hides where names come from, can silently replace local names, and stops a linter from finding undefined names.
 
-```codelaw
+```snipe
 native: py/no-star-import
 ```
 
 ## How to fix
 
-1. `codelaw fix` replaces the star with the names the file uses, where the module is the project's.
+1. `snipe fix` replaces the star with the names the file uses, where the module is the project's.
 2. For another module, list the names the file uses from it and replace the star with those names.
 
 ## Examples

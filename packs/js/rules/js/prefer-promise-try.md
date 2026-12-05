@@ -12,7 +12,7 @@ A promise made only to run a function and settle with its result, `new Promise((
 
 **Why:** `Promise.try` runs the function now, turns a throw into a rejection and says so in its name.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "new Promise(($R) => $R($F()))"

@@ -13,7 +13,7 @@ The bitwise operators `&`, `|`, `^`, `~`, `<<`, `>>` and `>>>` are not used.
 
 **Why:** In most application code a bitwise operator is a typo for `&&` or `||`.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

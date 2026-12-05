@@ -12,7 +12,7 @@ A non-raw string with an invalid escape such as `\d` is made raw when it has no 
 
 **Why:** Invalid escapes are a SyntaxWarning since Python 3.12 and will become an error.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: ^["']

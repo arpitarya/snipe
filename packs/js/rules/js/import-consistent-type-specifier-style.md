@@ -12,7 +12,7 @@ An import whose every named specifier is marked `type` is written as one `import
 
 **Why:** One marker at the top says the whole import goes away at compile time.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   not:

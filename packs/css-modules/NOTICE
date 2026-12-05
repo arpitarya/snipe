@@ -1,6 +1,6 @@
-@codelaw/rules-css-modules
+@snipe/rules-css-modules
 
-The rules are reimplementations written for codelaw. Their `ported_from:` fields
+The rules are reimplementations written for snipe. Their `ported_from:` fields
 name the eslint-plugin-css-modules rules (https://github.com/atfzl/eslint-plugin-css-modules,
 MIT License) whose documented behaviour they reproduce; no eslint-plugin-css-modules
 code or documentation text is included. `css-modules/composes-valid`, `class-naming` and

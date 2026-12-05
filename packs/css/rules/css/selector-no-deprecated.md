@@ -12,7 +12,7 @@ A selector uses `:is()`, not its deprecated forms `:matches()`, `:-webkit-any()`
 
 **Why:** The old forms are kept only for compatibility.
 
-```codelaw
+```snipe
 native: css/selector-no-deprecated
 ```
 

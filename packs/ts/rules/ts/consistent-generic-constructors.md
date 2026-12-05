@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Writing the type once, on the constructor, avoids repeating the name and lets the variable's type be inferred.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   all:

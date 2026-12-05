@@ -14,7 +14,7 @@ A `<meta name="viewport">` does not set `user-scalable=no` (or `0`) or a `maximu
 
 **Why:** A page that cannot be zoomed locks out people with low vision; WCAG 1.4.4 asks for text that scales to 200%.
 
-```codelaw
+```snipe
 match:
   kind: jsx_self_closing_element
   all:

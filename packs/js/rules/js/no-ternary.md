@@ -14,7 +14,7 @@ The conditional operator `? :` is not used (taste preset).
 
 **Why:** Some teams find a statement easier to read and to set a breakpoint on than an expression.
 
-```codelaw
+```snipe
 
 match:
   kind: ternary_expression

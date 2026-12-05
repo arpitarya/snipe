@@ -13,7 +13,7 @@ The global `isNaN` and `isFinite` are written as `Number` methods. Upstream also
 
 **Why:** The globals convert their argument first, so `isNaN("abc")` is true.
 
-```codelaw
+```snipe
 
 match:
   pattern: $F($X)

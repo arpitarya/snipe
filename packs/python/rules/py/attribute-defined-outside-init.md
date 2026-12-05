@@ -14,7 +14,7 @@ A method assigns `self.<name>` that the class never sets in `__init__`, `__new__
 
 **Why:** An attribute that appears only once some method has run makes the object's shape depend on call order, and an `AttributeError` waits for the code path that reads it first.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

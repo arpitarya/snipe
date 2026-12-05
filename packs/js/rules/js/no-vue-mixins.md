@@ -14,7 +14,7 @@ A Vue component's `mixins: [...]` option merges other objects' data and methods 
 
 **Why:** A name used in the template may come from any mixin, and two mixins can overwrite each other.
 
-```codelaw
+```snipe
 match:
   kind: pair
   all:

@@ -1,6 +1,6 @@
 # The editor's look — design of record
 
-How the VS Code extension shows codelaw's findings, ruled by Arpit on
+How the VS Code extension shows snipe's findings, ruled by Arpit on
 2026-10-30 (Cowork) and built by
 [W-137](../../../archive/open/W-137-editor-findings-look.md). **Build what this
 folder shows, and nothing it does not.** Where this README and an image
@@ -16,23 +16,23 @@ views; only the defaults differ.
 
 | setting | what it covers | default | other value |
 |---|---|---|---|
-| `codelaw.view.code` | findings in JS, TS and Python code | **`squiggles`** | `badges` |
-| `codelaw.view.manifests` | `package.json`, `pyproject.toml`, their lockfiles, `.nvmrc`, `.python-version`, `.tool-versions` | **`badges`** | `squiggles` |
-| `codelaw.view.markers` | TODO, FIXME, HACK and SKIP comments, and skipped-test calls without a reason | **`badges`** | `squiggles` |
+| `snipe.view.code` | findings in JS, TS and Python code | **`squiggles`** | `badges` |
+| `snipe.view.manifests` | `package.json`, `pyproject.toml`, their lockfiles, `.nvmrc`, `.python-version`, `.tool-versions` | **`badges`** | `squiggles` |
+| `snipe.view.markers` | TODO, FIXME, HACK and SKIP comments, and skipped-test calls without a reason | **`badges`** | `squiggles` |
 
-Also: `codelaw.sidebar` (default on) and `codelaw.badges.clean` (show
+Also: `snipe.sidebar` (default on) and `snipe.badges.clean` (show
 "latest" on clean dependencies, default on).
 
 ## The boards
 
 | image | what it fixes |
 |---|---|
-| [D · manifests, badges](png/D-manifests-badges.png) | `codelaw.view.manifests = badges`, the sidebar, the status bar, coloured tab names, the hover card on a dependency |
-| [H · code, squiggles](png/H-code-squiggles-default.png) | `codelaw.view.code = squiggles`: only a wavy underline; the card appears **only while the pointer is over it** |
+| [D · manifests, badges](png/D-manifests-badges.png) | `snipe.view.manifests = badges`, the sidebar, the status bar, coloured tab names, the hover card on a dependency |
+| [H · code, squiggles](png/H-code-squiggles-default.png) | `snipe.view.code = squiggles`: only a wavy underline; the card appears **only while the pointer is over it** |
 | [J · every code use case](png/J-code-every-use-case.png) | which colour each code finding gets |
 | [K · hover cards](png/K-hover-cards.png) | the card for each of twelve use cases — every one is drawn open only so they can be compared |
 | [L · the defaults together](png/L-defaults-together.png) | code squiggles beside TODO/FIXME/SKIP badges in the same files |
-| [E · code, badges](png/E-code-badges-view.png) | `codelaw.view.code = badges` only — **not** the default |
+| [E · code, badges](png/E-code-badges-view.png) | `snipe.view.code = badges` only — **not** the default |
 
 `src/` holds each board as one standalone HTML file — open it in a browser
 for the exact colours, sizes and spacing.
@@ -72,7 +72,7 @@ The same anatomy in every case (board K):
   shown to Arpit and not chosen.
 - **The pop-up notification** ("2 high vulnerabilities… Fix both"): not chosen; ask before adding.
 - **Gutter icons, row tints, badges or CodeLens on ordinary code** while
-  `codelaw.view.code` is `squiggles`.
+  `snipe.view.code` is `squiggles`.
 
 ## Notes for the builder
 

@@ -17,7 +17,7 @@ and so is the one lazy initialisation React documents: `if (ref.current === null
 
 **Why:** React doesn't re-render when a ref changes, so a value read during render can be stale, and a write during render runs again — or not at all — when React renders a component more than once or throws a render away.
 
-```codelaw
+```snipe
 native: react/no-ref-in-render
 ```
 

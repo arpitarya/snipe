@@ -14,7 +14,7 @@ An `async def` does not use `yield from`.
 
 **Why:** That is a SyntaxError.
 
-```codelaw
+```snipe
 match:
   kind: yield
   regex: '^yield\s+from\b'

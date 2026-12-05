@@ -17,10 +17,10 @@ ball: done
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | The decider rules the forks | the design below | ✅ 2026-10-25 — [compare](../compare/ci-profiles-and-dated-exceptions.compare.md) forks 4 and 6 |
-| 2 | Write SR-BASELINE decision 9 and SR-LINTER decision 6's inline form, with the schema, in one change | the record is the spec | ✅ 2026-10-25 — decision 9, decisions 1/2/5/6 rewritten for `expires`; SR-LINTER 6, SR-CONFIG §1 (`[exceptions]`), SR-CLI-MCP 1, SR-ARCHITECTURE 14, SR-RULE-FORMAT 1, SR-RULE-PACKS 1; `codelaw.schema.json` |
-| 3 | `expires` + `warn_days` on baseline, deprecation and inline exceptions; `until` as an alias | warning before the day, error on it | ✅ 2026-10-25 — `crates/codelaw-baseline/src/exception.rs`; `codelaw/expiring-exception`, `codelaw/expired-exception` |
-| 4 | `[exceptions] require_expiry` | dates become mandatory when switched on | ✅ 2026-10-25 — `codelaw/exception-without-expiry` |
-| 5 | `added_by` and its git check | who added it, verified on commit and in CI | ✅ 2026-10-25 — `codelaw/exception-author`; `git diff -U0`, `git blame --porcelain` in `crates/codelaw-engine/src/git.rs` |
+| 2 | Write SR-BASELINE decision 9 and SR-LINTER decision 6's inline form, with the schema, in one change | the record is the spec | ✅ 2026-10-25 — decision 9, decisions 1/2/5/6 rewritten for `expires`; SR-LINTER 6, SR-CONFIG §1 (`[exceptions]`), SR-CLI-MCP 1, SR-ARCHITECTURE 14, SR-RULE-FORMAT 1, SR-RULE-PACKS 1; `snipe.schema.json` |
+| 3 | `expires` + `warn_days` on baseline, deprecation and inline exceptions; `until` as an alias | warning before the day, error on it | ✅ 2026-10-25 — `crates/snipe-baseline/src/exception.rs`; `snipe/expiring-exception`, `snipe/expired-exception` |
+| 4 | `[exceptions] require_expiry` | dates become mandatory when switched on | ✅ 2026-10-25 — `snipe/exception-without-expiry` |
+| 5 | `added_by` and its git check | who added it, verified on commit and in CI | ✅ 2026-10-25 — `snipe/exception-author`; `git diff -U0`, `git blame --porcelain` in `crates/snipe-engine/src/git.rs` |
 | 6 | `baseline add` / `deprecate` take `--expires`, `--warn-days`, `--added-by` (default `git config user.email`) | people never hand-write the entry | ✅ 2026-10-25 |
 | 7 | Docs: USAGE, CHANGELOG, GLOSSARY (`expires`, `exception`) | users can find it | ✅ 2026-10-25 |
 
@@ -31,12 +31,12 @@ ball: done
 ## Goal
 
 ```toml
-# codelaw.toml
+# snipe.toml
 [exceptions]
 require_expiry = true      # default false: an exception without a date is fine
 warn_days      = 3         # default 3
 
-# .codelaw/baseline/js--no-console.toml
+# .snipe/baseline/js--no-console.toml
 [[allow]]
 file     = "src/debug/panel.ts"
 count    = 2
@@ -46,13 +46,13 @@ added_by = "arpit@example.com"
 ```
 
 ```ts
-// codelaw-ignore js/no-console expires=2026-11-15 by=arpit@example.com: needed until the logger lands
+// snipe-ignore js/no-console expires=2026-11-15 by=arpit@example.com: needed until the logger lands
 console.log(state);
 ```
 
 ## Design (becomes SR-BASELINE decision 9; SR-LINTER decision 6 cites it)
 
-**What an exception is:** a baseline entry, a deprecations-registry entry, an inline `codelaw-ignore`. An `[[overrides]]` entry may also carry `expires` (and is then ignored from that day), but `require_expiry` does not apply to overrides — they are configuration, not exceptions.
+**What an exception is:** a baseline entry, a deprecations-registry entry, an inline `snipe-ignore`. An `[[overrides]]` entry may also carry `expires` (and is then ignored from that day), but `require_expiry` does not apply to overrides — they are configuration, not exceptions.
 
 **Keys, the same on every form** (inline: `expires=`, `warn_days=`, `by=` before the colon; the reason after it):
 - `expires` — `YYYY-MM-DD`, the **first day the exception no longer holds**.
@@ -66,14 +66,14 @@ console.log(state);
 | as-of date | result |
 |---|---|
 | before `expires − warn_days` | as today: suppressed (inline) or `info` (baseline) |
-| from `expires − warn_days` | **warning**, `codelaw/expiring-exception`: "expires in 2 days (2026-11-15)" |
-| on or after `expires` | **error**, `codelaw/expired-exception`, at the exception's own line, and the exception stops covering — the rule's findings come back at their own severity |
+| from `expires − warn_days` | **warning**, `snipe/expiring-exception`: "expires in 2 days (2026-11-15)" |
+| on or after `expires` | **error**, `snipe/expired-exception`, at the exception's own line, and the exception stops covering — the rule's findings come back at their own severity |
 
-`codelaw/*` diagnostics are never remapped (W-39), so a `{ error = "warn" }` glob can't hide an expiry.
+`snipe/*` diagnostics are never remapped (W-39), so a `{ error = "warn" }` glob can't hide an expiry.
 
-**`require_expiry = true`:** each exception without `expires` is an error, `codelaw/exception-without-expiry`, at its line. Fix `manual`: "add `expires = …`" — `baseline add --expires` rewrites it.
+**`require_expiry = true`:** each exception without `expires` is an error, `snipe/exception-without-expiry`, at its line. Fix `manual`: "add `expires = …`" — `baseline add --expires` rewrites it.
 
-**`added_by` check** (`codelaw/exception-author`, error):
+**`added_by` check** (`snipe/exception-author`, error):
 - Always: a malformed email.
 - `--staged`: each exception added or changed in the staged diff whose `added_by` is not `git config user.email` (case-insensitive).
 - `--changed-since <ref>`: each exception added or changed since the merge base whose `added_by` is not the `author-mail` of `git blame --porcelain` on that line.
@@ -86,14 +86,14 @@ console.log(state);
 
 | DoD | what | state |
 |---|---|---|
-| 1 · | with `expires = D`, `warn_days = 3`: `--as-of D-4` exit 0, no warning · `--as-of D-3` warning · `--as-of D` exit 1 — for baseline, deprecation and inline forms | ✅ 2026-10-25 — `cargo test -p codelaw-cli --test baseline dated_exceptions_warn_before_and_fail_on_the_day` |
+| 1 · | with `expires = D`, `warn_days = 3`: `--as-of D-4` exit 0, no warning · `--as-of D-3` warning · `--as-of D` exit 1 — for baseline, deprecation and inline forms | ✅ 2026-10-25 — `cargo test -p snipe-cli --test baseline dated_exceptions_warn_before_and_fail_on_the_day` |
 | 2 · | `require_expiry = true` + an undated inline ignore → exit 1; `false` → exit 0 | ✅ 2026-10-25 — `require_expiry_makes_the_date_mandatory` |
 | 3 · | `added_by` of someone else in a staged change → exit 1; matching → exit 0; under `--changed-since` the blame author is used | ✅ 2026-10-25 — `added_by_is_checked_against_git_and_expires_only_moves_earlier` |
 | 4 · | `until = D-1` and `expires = D` give byte-identical output | ✅ 2026-10-25 — `until_is_read_as_expires_the_day_after` (baseline and inline, four as-of dates) |
 | 5 · | `baseline check --since` fails when `expires` moves later | ✅ 2026-10-25 — `added_by_is_checked_against_git_and_expires_only_moves_earlier` |
 | 6 · | SR-BASELINE's UTC+14 / UTC−12 test still byte-identical; L8 budgets unchanged | ✅ 2026-10-25: CI's `perf` on `ubuntu-24.04` — run 40210463091 (`eda3607`, W-40 merged) and run 40214600609 (`bb589ee`, W-39–W-43 merged): every budgeted operation within budget (`check_warm_10k` p95 217.0 ms of 331, `check_cold_10k` 9750.2 of 13118, `startup` 1.6 of 3.0, `peak_memory_10k` 48.9 MiB of 72) |
 
-**Closed 2026-10-25 (Claude Code):** both checked — L8 by CI's `perf` (above); never remapped: `Engine::remap` keeps every `codelaw/*` finding unchanged (`crates/codelaw-engine/src/lib.rs`, the `starts_with("codelaw/")` branch), proved for `codelaw/stale-baseline` by W-39's `profiles.rs`. *Was open:* DoD 6's L8 half waits for ci.yml's `perf` run on the merge; the "never remapped" line (`codelaw/*` diagnostics are never remapped by W-39's `remap`) is checked once W-39 lands, as Blockers says.
+**Closed 2026-10-25 (Claude Code):** both checked — L8 by CI's `perf` (above); never remapped: `Engine::remap` keeps every `snipe/*` finding unchanged (`crates/snipe-engine/src/lib.rs`, the `starts_with("snipe/")` branch), proved for `snipe/stale-baseline` by W-39's `profiles.rs`. *Was open:* DoD 6's L8 half waits for ci.yml's `perf` run on the merge; the "never remapped" line (`snipe/*` diagnostics are never remapped by W-39's `remap`) is checked once W-39 lands, as Blockers says.
 
 ## Blockers
 

@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-spell` (npm) · `codelaw-rules-spell` (PyPI) |
+| **Pack** | `@snipe/rules-spell` (npm) · `snipe-rules-spell` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, Python, JSON, YAML, TOML, Markdown, CSS, SCSS, HTML |
-| **Turned on by** | `codelaw:spell/strict` at `warn` |
+| **Turned on by** | `snipe:spell/strict` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the spelling a project uses most is usually its house style, but a quotation, a product name or a file in the other locale may be right as it is) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the spelling a project uses most is usually its house style, but a quotation, a product name or a file in the other locale may be right as it is) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Scope** | project — reads the whole repository through the project graph, not one file at a time |
@@ -28,26 +28,26 @@ The message names the word, the other spelling and how often the project writes 
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-spell
-pip install codelaw-rules-spell
+npm install --save-dev @snipe/rules-spell
+pip install snipe-rules-spell
 ```
 
-**Then extend a preset that turns it on** — `codelaw:spell/strict` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:spell/strict` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:spell/strict"]
+extends = ["snipe:spell/strict"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -73,7 +73,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -87,13 +87,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "spell/inconsistent-term" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "spell/inconsistent-term": {"severity": "warn"}
     }
@@ -103,19 +103,19 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore spell/inconsistent-term: <reason>`
-- **Python:** `# codelaw-ignore spell/inconsistent-term: <reason>`
+- **JavaScript:** `// snipe-ignore spell/inconsistent-term: <reason>`
+- **Python:** `# snipe-ignore spell/inconsistent-term: <reason>`
 - **JSON** has no comments: switch the rule off for the file with a scope, or use the baseline.
-- **Markdown:** `<!-- codelaw-ignore spell/inconsistent-term: <reason> -->`
-- **CSS:** `/* codelaw-ignore spell/inconsistent-term: <reason> */`
-- **Dated:** `// codelaw-ignore spell/inconsistent-term expires=2026-12-31 by=you@example.com: <reason>`
+- **Markdown:** `<!-- snipe-ignore spell/inconsistent-term: <reason> -->`
+- **CSS:** `/* snipe-ignore spell/inconsistent-term: <reason> */`
+- **Dated:** `// snipe-ignore spell/inconsistent-term expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule spell/inconsistent-term --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule spell/inconsistent-term --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -123,16 +123,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain spell/inconsistent-term       # what it wants, why, how to fix
-codelaw check --rule spell/inconsistent-term  # only this rule
-codelaw config --print --for <file>           # the resolved setting, and where it came from
+snipe explain spell/inconsistent-term       # what it wants, why, how to fix
+snipe check --rule spell/inconsistent-term  # only this rule
+snipe config --print --for <file>           # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Run `codelaw fix --unsafe` to write the spelling the project uses most, or change the word by hand.
+1. Run `snipe fix --unsafe` to write the spelling the project uses most, or change the word by hand.
 2. If the project means one locale, set `[spell] locale` and turn on `spell/locale-variant`, which fixes the other locale's spelling unattended.
-3. For a quotation or a proper name (`Colour Science Ltd`), excuse the line: `// codelaw-ignore spell/inconsistent-term: <reason>`.
+3. For a quotation or a proper name (`Colour Science Ltd`), excuse the line: `// snipe-ignore spell/inconsistent-term: <reason>`.
 
 ## Examples
 

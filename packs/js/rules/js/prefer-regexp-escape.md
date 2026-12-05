@@ -12,7 +12,7 @@ Text is made safe for a regular expression with `RegExp.escape(text)`, not with 
 
 **Why:** The built-in covers every special character and every position; a hand-written class is easy to get subtly wrong.
 
-```codelaw
+```snipe
 match:
   pattern: "$S.$M($RE, $REP)"
 constraints:

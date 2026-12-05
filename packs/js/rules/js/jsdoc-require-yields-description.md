@@ -14,7 +14,7 @@ A JSDoc `@yields` tag carries a description of the yielded values.
 
 **Why:** A type alone rarely says what each yielded value means.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

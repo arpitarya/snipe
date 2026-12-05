@@ -1,13 +1,13 @@
-# PyPI `codelaw`: eight platform wheels, built by maturin's `bin` bindings
-# (SR-PACKAGES decision 5). The binary installs as the `codelaw` command; the
-# `codelaw` module beside it is the Python API. No sdist (L6 decision 7).
+# PyPI `snipe`: eight platform wheels, built by maturin's `bin` bindings
+# (SR-PACKAGES decision 5). The binary installs as the `snipe` command; the
+# `snipe` module beside it is the Python API. No sdist (L6 decision 7).
 # The version is Cargo.toml's, read by maturin (L6 decision 9) — never written here.
 [build-system]
 requires = ["maturin>=1.15,<2"]
 build-backend = "maturin"
 
 [project]
-name = "codelaw"
+name = "snipe"
 dynamic = ["version"]
 description = "A linter and formatter whose rules are Markdown files"
 readme = "README.md"
@@ -24,10 +24,10 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/arpitarya/codelaw"
+Repository = "https://github.com/arpitarya/snipe"
 
 [tool.maturin]
 bindings = "bin"
-manifest-path = "../../crates/codelaw-cli/Cargo.toml"
+manifest-path = "../../crates/snipe-cli/Cargo.toml"
 python-source = "python"
 strip = true

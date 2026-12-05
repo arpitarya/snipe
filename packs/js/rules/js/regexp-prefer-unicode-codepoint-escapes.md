@@ -12,7 +12,7 @@ With the `u` or `v` flag, a surrogate pair written `\uD83D\uDE00` is `\u{1F600}`
 
 **Why:** One escape for one character.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-unicode-codepoint-escapes
 ```
 

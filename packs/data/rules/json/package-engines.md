@@ -15,7 +15,7 @@ A `package.json` says which Node.js versions the package runs on, in `engines.no
 
 **Why:** Without it, npm and package managers can't warn someone installing on an unsupported Node.js, and the package fails later with an error that doesn't say why.
 
-```codelaw
+```snipe
 native: json/package-engines
 ```
 

@@ -12,7 +12,7 @@ An arrow function written and called at once as a statement, only to scope its `
 
 **Why:** The block says the same thing without a function and a call.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   pattern: "(() => { $$$B })();"

@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 boolean-prop-naming,port,,react,react/boolean-prop-naming,manual,P2,C,none,,,
 button-has-type,port,,react,react/button-has-type,manual,P2,C,none,,,
 checked-requires-onchange-or-readonly,port,,react,react/checked-requires-onchange-or-readonly,manual,P2,C,none,,,
@@ -51,8 +51,8 @@ jsx-sort-default-props,retired,,,,,,,none,,yes,deprecated upstream
 jsx-sort-props,port,,react,react/jsx-sort-props,auto,P2,C,auto,,,
 jsx-space-before-closing,retired,,,,,,,auto,,yes,deprecated upstream
 jsx-tag-spacing,layout,,,,,,,auto,,,"formatter-owned, ruled 2026-11-09 (SR-FORMATTER decision 3)"
-jsx-uses-react,skip,,,,,,,none,yes,,marks React used for ESLint's no-unused-vars; codelaw's semantic model reads JSX
-jsx-uses-vars,skip,,,,,,,none,yes,,marks JSX names used for ESLint's no-unused-vars; codelaw's semantic model reads JSX
+jsx-uses-react,skip,,,,,,,none,yes,,marks React used for ESLint's no-unused-vars; snipe's semantic model reads JSX
+jsx-uses-vars,skip,,,,,,,none,yes,,marks JSX names used for ESLint's no-unused-vars; snipe's semantic model reads JSX
 jsx-wrap-multilines,layout,,,,,,,auto,,,"formatter-owned, ruled 2026-11-09 (SR-FORMATTER decision 3)"
 no-access-state-in-setstate,port,,react,react/no-access-state-in-setstate,manual,P2,C,none,,,
 no-adjacent-inline-elements,port,,react,react/no-adjacent-inline-elements,manual,P2,C,none,,,

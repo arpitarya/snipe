@@ -12,7 +12,7 @@ A quantifier isn't lazy when it repeats a fixed number of times (`a{3}?`) or wha
 
 **Why:** Lazy and greedy match the same there.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-lazy
 ```
 

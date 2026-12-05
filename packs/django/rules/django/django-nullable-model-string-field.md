@@ -14,7 +14,7 @@ A Django string field (`CharField`, `TextField`, `SlugField`, `EmailField`, …)
 
 **Why:** A string field then has two empty values, `NULL` and `''`; Django's convention is the empty string.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

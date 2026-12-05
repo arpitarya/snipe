@@ -13,7 +13,7 @@ A named export is not called `default` (`export { x as default }`). The upstream
 
 **Why:** `export { x as default }` is a default export written as a named one, which hides it from readers looking for `export default`.
 
-```codelaw
+```snipe
 
 match:
   any:

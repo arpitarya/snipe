@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The XOR of two small constants is almost never wanted; the power almost always is.
 
-```codelaw
+```snipe
 match:
   pattern: "$A ^ $B"
 constraints:

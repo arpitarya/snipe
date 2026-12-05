@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The negation sits next to the condition it negates, not in front of the whole call.
 
-```codelaw
+```snipe
 utils:
   plain:
     any:

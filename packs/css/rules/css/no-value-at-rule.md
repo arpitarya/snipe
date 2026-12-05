@@ -14,7 +14,7 @@ since: 0.5.1
 
 **Why:** `@value` works only where a CSS Modules loader reads the file; every other tool treats it as an unknown at-rule.
 
-```codelaw
+```snipe
 match:
   kind: at_rule
   has: { kind: at_keyword, regex: '^@value$' }

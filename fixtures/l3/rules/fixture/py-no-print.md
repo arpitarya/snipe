@@ -12,7 +12,7 @@ A fixture rule for the L3 language matrix (SR-LAW-3); it checks nothing real.
 
 **Why:** every language must be checkable alone and together.
 
-```codelaw
+```snipe
 match:
   pattern: print($$$ARGS)
 message: "print($$$ARGS) in library code"

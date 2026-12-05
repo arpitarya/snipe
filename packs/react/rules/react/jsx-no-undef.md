@@ -13,13 +13,13 @@ Every component used as a JSX tag is imported or declared.
 
 **Why:** An undeclared component throws a ReferenceError when it renders.
 
-```codelaw
+```snipe
 native: react/jsx-no-undef
 ```
 
 ## How to fix
 
-1. Where an import is offered, check it and accept it: `codelaw fix --unsafe` (with choices, pick the module).
+1. Where an import is offered, check it and accept it: `snipe fix --unsafe` (with choices, pick the module).
 2. Otherwise import the component, or declare it, or correct the name.
 
 ## Examples

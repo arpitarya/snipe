@@ -13,7 +13,7 @@ When a `<map>` has both `id` and `name`, they are the same.
 
 **Why:** HTML requires them to match; tools that look maps up by `id` and browsers that use `name` would find different maps.
 
-```codelaw
+```snipe
 native: html/map-id-name
 ```
 

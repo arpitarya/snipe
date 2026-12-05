@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Sass finds the file; the extension ties the code to one syntax.
 
-```codelaw
+```snipe
 native: scss/load-partial-extension
 ```
 

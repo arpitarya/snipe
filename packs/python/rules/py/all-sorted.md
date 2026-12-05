@@ -12,7 +12,7 @@ A module's `__all__` lists its names in isort's order: CONSTANTS, then Classes, 
 
 **Why:** A sorted `__all__` is easy to scan and to keep in sync with the module.
 
-```codelaw
+```snipe
 native: py/all-sorted
 ```
 

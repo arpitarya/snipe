@@ -14,7 +14,7 @@ A `for`, `with` or `except` target inside a function is not named like one of th
 
 **Why:** The parameter's value is silently replaced, and code after the block reads the wrong one.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $P

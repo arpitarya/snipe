@@ -14,7 +14,7 @@ An XPath expression is not made with an f-string, `%`, `+` or `.format`; values 
 
 **Why:** A quote in the value ends the string in the expression and the rest of the value is read as XPath (CWE-643).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

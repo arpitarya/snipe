@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble and check every codelaw package (SR-PACKAGES decisions 3-9; L6).
+"""Assemble and check every snipe package (SR-PACKAGES decisions 3-9; L6).
 
 The release publishes exactly what this script assembles, and nothing is
 compiled here: the eight binaries and the eight engine wheels come from the
@@ -12,9 +12,9 @@ build jobs in `.github/workflows/ci.yml`.
     package.py stage-skills OUTDIR           the skills package's folder, as both registries ship it (W-77)
     package.py check dist                    the release checks, against what was assembled
     package.py sync-dev-core                 copy the dev-server plugins' shared source into each package (W-49)
-    package.py names                         every name codelaw publishes (SR-PACKAGES §1)
+    package.py names                         every name snipe publishes (SR-PACKAGES §1)
 
-`--bins` holds one folder per platform key (`linux-x64-gnu/codelaw`, ...),
+`--bins` holds one folder per platform key (`linux-x64-gnu/snipe`, ...),
 `--wheels` the maturin wheels. Python 3.9 syntax (work/MACHINE.md).
 """
 from __future__ import annotations
@@ -41,30 +41,30 @@ import version as versionmod  # noqa: E402
 ROOT = versionmod.ROOT
 LICENCE = "MIT"
 LICENCE_FILES = ("LICENSE",)
-SCHEMA = ROOT / "crates" / "codelaw-config" / "codelaw.schema.json"  # shipped in npm codelaw (SR-PACKAGES decision 3)
-REPO = "https://github.com/arpitarya/codelaw"
-PACK_TABLE = ROOT / "crates" / "codelaw-rules" / "src" / "pack.rs"
+SCHEMA = ROOT / "crates" / "snipe-config" / "snipe.schema.json"  # shipped in npm snipe (SR-PACKAGES decision 3)
+REPO = "https://github.com/arpitarya/snipe"
+PACK_TABLE = ROOT / "crates" / "snipe-rules" / "src" / "pack.rs"
 
 # The skills package (W-77; SR-PACKAGES decision 3b, SR-AGENT-SURFACES decision 8):
-# every agent file codelaw writes, `templates/agents/` byte for byte, plus a
+# every agent file snipe writes, `templates/agents/` byte for byte, plus a
 # manifest naming its version — the same files on npm and PyPI. Its one runtime
-# dependency is codelaw at the exact same version (L11's list, D-35).
+# dependency is snipe at the exact same version (L11's list, D-35).
 SKILLS_SRC = ROOT / "templates" / "agents"
 SKILLS_README = ROOT / "packaging" / "npm" / "skills" / "README.md"
-SKILLS_NPM = "@codelaw/skills"
-SKILLS_PYPI = "codelaw-skills"
-SKILLS_MODULE = "codelaw_skills"
-SKILLS_MANIFEST = "codelaw-skills.json"  # read by crates/codelaw-agents/src/package.rs
-SKILLS_DESC = "codelaw's agent files — skills, steering, instructions, hooks, MCP registration — for the codelaw of the same version"
+SKILLS_NPM = "@snipe/skills"
+SKILLS_PYPI = "snipe-skills"
+SKILLS_MODULE = "snipe_skills"
+SKILLS_MANIFEST = "snipe-skills.json"  # read by crates/snipe-agents/src/package.rs
+SKILLS_DESC = "snipe's agent files — skills, steering, instructions, hooks, MCP registration — for the snipe of the same version"
 
 # The npm-only dev-server plugins (W-49, SR-PACKAGES decision 3a). Each is one folder
 # under packaging/npm/ holding index.js, index.d.ts and README.md; the shared
 # `dev-core/core.js` (and, for Next, the webpack plugin) is copied in by
 # `sync-dev-core`, so each package has no dependency (L6 decision 4).
 DEV_PLUGINS = {
-    "vite-plugin": ("@codelaw/vite-plugin", "codelaw's findings in Vite's overlay and terminal; fails vite build on an error"),
-    "webpack-plugin": ("@codelaw/webpack-plugin", "codelaw's findings as webpack and Rspack errors and warnings; fails the build on an error"),
-    "next": ("@codelaw/next", "withCodelaw(nextConfig): codelaw's findings in next dev, and next build fails on an error"),
+    "vite-plugin": ("@snipe/vite-plugin", "snipe's findings in Vite's overlay and terminal; fails vite build on an error"),
+    "webpack-plugin": ("@snipe/webpack-plugin", "snipe's findings as webpack and Rspack errors and warnings; fails the build on an error"),
+    "next": ("@snipe/next", "withSnipe(nextConfig): snipe's findings in next dev, and next build fails on an error"),
 }
 DEV_SHARED = {  # destination (relative to packaging/npm) -> source
     "vite-plugin/core.js": "dev-core/core.js",
@@ -80,8 +80,8 @@ NPM_DIR = ROOT / "packaging" / "npm"
 # in the project (L11's list); the pack that names it in `providers` depends on it
 # at exactly the release's version. pack.rs's FIRST_PARTY_PROVIDERS is the list.
 PROVIDERS = {
-    "provider-tailwind": ("@codelaw/provider-tailwind", "tailwind", {"tailwindcss": ">=4.0.0"},
-                          "Builds the tailwind pack's class table from the project's own tailwindcss, for codelaw"),
+    "provider-tailwind": ("@snipe/provider-tailwind", "tailwind", {"tailwindcss": ">=4.0.0"},
+                          "Builds the tailwind pack's class table from the project's own tailwindcss, for snipe"),
 }
 
 
@@ -90,7 +90,7 @@ def read_providers() -> dict[str, str]:
     text = PACK_TABLE.read_text(encoding="utf-8")
     body = text[text.index("pub const FIRST_PARTY_PROVIDERS"):]
     body = body[:body.index("];")]
-    got = dict(re.findall(r'\("(@codelaw/provider-[a-z-]+)", "([a-z-]+)"\)', body))
+    got = dict(re.findall(r'\("(@snipe/provider-[a-z-]+)", "([a-z-]+)"\)', body))
     want = {name: pack for name, pack, _, _ in PROVIDERS.values()}
     if got != want:
         sys.exit(f"✗ FIRST_PARTY_PROVIDERS in {PACK_TABLE.relative_to(ROOT)} names {got}, scripts/package.py {want}")
@@ -99,7 +99,7 @@ def read_providers() -> dict[str, str]:
 
 def pack_providers(name: str) -> list[str]:
     """The providers a pack's manifest names (`providers = [...]`)."""
-    text = (ROOT / "packs" / name / "codelaw-pack.toml").read_text(encoding="utf-8")
+    text = (ROOT / "packs" / name / "snipe-pack.toml").read_text(encoding="utf-8")
     m = re.search(r'(?m)^providers = \[([^\]]*)\]', text)
     return re.findall(r'"([^"]+)"', m.group(1)) if m else []
 
@@ -132,7 +132,7 @@ def read_packs() -> tuple[tuple[str, ...], tuple[str, ...]]:
             npm.append(short)
         if kind in ("both", "pypi_only"):
             pypi.append(short)
-    folders = sorted(p.parent.name for p in (ROOT / "packs").glob("*/codelaw-pack.toml"))
+    folders = sorted(p.parent.name for p in (ROOT / "packs").glob("*/snipe-pack.toml"))
     if not npm or sorted(set(npm) | set(pypi)) != folders:
         sys.exit(f"✗ FIRST_PARTY_PACKS in {PACK_TABLE.relative_to(ROOT)} names {sorted(set(npm) | set(pypi))}, packs/ holds {folders}")
     return tuple(npm), tuple(pypi)
@@ -163,7 +163,7 @@ def fail(msg: str) -> None:
 
 
 def exe(key: str) -> str:
-    return "codelaw.exe" if key.startswith("win32") else "codelaw"
+    return "snipe.exe" if key.startswith("win32") else "snipe"
 
 
 def pep440(v: str) -> str:
@@ -176,9 +176,9 @@ def pep440(v: str) -> str:
 
 
 def pack_meta(name: str) -> dict:
-    text = (ROOT / "packs" / name / "codelaw-pack.toml").read_text(encoding="utf-8")
+    text = (ROOT / "packs" / name / "snipe-pack.toml").read_text(encoding="utf-8")
     m = re.search(r'(?m)^description = "([^"]*)"', text)
-    return {"description": m.group(1) if m else f"codelaw's {name} rules"}
+    return {"description": m.group(1) if m else f"snipe's {name} rules"}
 
 
 def write_json(path: pathlib.Path, obj: dict) -> None:
@@ -204,8 +204,8 @@ def base_manifest(name: str, v: str, description: str) -> dict:
 def pack_manifest(name: str, v: str, suffix: str = "", description: str = "") -> dict:
     """A rule pack's package.json (decision 9). `suffix` is `-fux-index` for the
     optional index package beside a pack (L6 decision 12, `scripts/fux-index.py`)."""
-    m = base_manifest(f"@codelaw/rules-{name}{suffix}", v, description or pack_meta(name)["description"])
-    m["keywords"] = ["codelaw", "codelaw-pack", "lint-rules"] + (["fux", "fux-index"] if suffix else [])
+    m = base_manifest(f"@snipe/rules-{name}{suffix}", v, description or pack_meta(name)["description"])
+    m["keywords"] = ["snipe", "snipe-pack", "lint-rules"] + (["fux", "fux-index"] if suffix else [])
     # A pack depends on its own provider, at exactly this version, and on
     # nothing else (L6 decision 4); its index package depends on nothing.
     if not suffix and (providers := pack_providers(name)):
@@ -225,9 +225,9 @@ def prepare_wheel() -> None:
 
 def wheel_binary(wheel: pathlib.Path) -> tuple[str, bytes]:
     with zipfile.ZipFile(wheel) as z:
-        hits = [n for n in z.namelist() if re.search(r"\.data/scripts/codelaw(\.exe)?$", n)]
+        hits = [n for n in z.namelist() if re.search(r"\.data/scripts/snipe(\.exe)?$", n)]
         if len(hits) != 1:
-            fail(f"{wheel.name}: expected one codelaw binary under .data/scripts/, found {hits}")
+            fail(f"{wheel.name}: expected one snipe binary under .data/scripts/, found {hits}")
         return hits[0], z.read(hits[0])
 
 
@@ -259,11 +259,11 @@ def stage_pack(name: str, stage: pathlib.Path) -> pathlib.Path:
 
 
 def pack_tarball(name: str, v: str, src: pathlib.Path, dest: pathlib.Path, suffix: str = "", description: str = "") -> pathlib.Path:
-    """`@codelaw/rules-<name>` as an npm tarball: `package/` is the staged folder plus
+    """`@snipe/rules-<name>` as an npm tarball: `package/` is the staged folder plus
     its package.json. Written here, not by `npm pack`, so it is byte-for-byte the
     same wherever it is built: fixed mtimes and modes, sorted entries, gzip mtime 0."""
     # npm names a scoped package's tarball without the `@` and with `-` for `/`.
-    return data_tarball(pack_manifest(name, v, suffix, description), src, dest / f"codelaw-rules-{name}{suffix}-{v}.tgz")
+    return data_tarball(pack_manifest(name, v, suffix, description), src, dest / f"snipe-rules-{name}{suffix}-{v}.tgz")
 
 
 def data_tarball(manifest: dict, src: pathlib.Path, out: pathlib.Path) -> pathlib.Path:
@@ -285,17 +285,17 @@ def data_tarball(manifest: dict, src: pathlib.Path, out: pathlib.Path) -> pathli
 
 def pack_module(name: str) -> str:
     """The Python package a pack's wheel installs, and its wheel's file-name
-    distribution: `security-js` is `codelaw_rules_security_js` (the engine's
+    distribution: `security-js` is `snipe_rules_security_js` (the engine's
     FirstPartyPack::module; PEP 427 escapes `-` in a wheel name)."""
-    return "codelaw_rules_" + name.replace("-", "_")
+    return "snipe_rules_" + name.replace("-", "_")
 
 
 def wheel_for_pack(name: str, v: str, src: pathlib.Path, dest: pathlib.Path, suffix: str = "", description: str = "") -> pathlib.Path:
-    """One pure py3-none-any wheel: package `codelaw_rules_<name>` holds the pack folder.
-    With `suffix="-fux-index"` it is `codelaw_rules_<name>_fux_index` holding a Fux
+    """One pure py3-none-any wheel: package `snipe_rules_<name>` holds the pack folder.
+    With `suffix="-fux-index"` it is `snipe_rules_<name>_fux_index` holding a Fux
     index segment (L6 decision 12)."""
     dist = pack_module(name) + suffix.replace("-", "_")
-    return data_wheel(dist, f"codelaw-rules-{name}{suffix}", pep440(v), description or pack_meta(name)["description"], src, dest)
+    return data_wheel(dist, f"snipe-rules-{name}{suffix}", pep440(v), description or pack_meta(name)["description"], src, dest)
 
 
 def data_wheel(dist: str, name: str, pv: str, summary: str, src: pathlib.Path, dest: pathlib.Path, requires: tuple[str, ...] = ()) -> pathlib.Path:
@@ -317,7 +317,7 @@ def data_wheel(dist: str, name: str, pv: str, summary: str, src: pathlib.Path, d
         "",
         readme,
     ])
-    wheel_txt = "Wheel-Version: 1.0\nGenerator: codelaw scripts/package.py\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+    wheel_txt = "Wheel-Version: 1.0\nGenerator: snipe scripts/package.py\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
     entries: list[tuple[str, bytes]] = []
     for f in sorted(p for p in src.rglob("*") if p.is_file()):
         entries.append((f"{dist}/{f.relative_to(src).as_posix()}", f.read_bytes()))
@@ -344,7 +344,7 @@ def data_wheel(dist: str, name: str, pv: str, summary: str, src: pathlib.Path, d
 def stage_skills(stage: pathlib.Path) -> pathlib.Path:
     """The skills package's folder: `templates/agents/` byte for byte, the licence,
     the README and the manifest the engine reads its version from (W-77). The same
-    files go to npm (plus package.json) and to PyPI (as `codelaw_skills/`)."""
+    files go to npm (plus package.json) and to PyPI (as `snipe_skills/`)."""
     v = versionmod.read_version()
     d = stage / "skills"
     shutil.copytree(SKILLS_SRC, d, ignore=shutil.ignore_patterns(".*"))
@@ -364,8 +364,8 @@ def skills_manifest(v: str) -> str:
 
 def skills_npm_manifest(v: str) -> dict:
     m = base_manifest(SKILLS_NPM, v, SKILLS_DESC)
-    m["keywords"] = ["codelaw", "agent-skills", "claude-code", "copilot", "kiro", "codex"]
-    m["dependencies"] = {"codelaw": v}  # the one runtime dependency, exact (SR-PACKAGES decision 3b)
+    m["keywords"] = ["snipe", "agent-skills", "claude-code", "copilot", "kiro", "codex"]
+    m["dependencies"] = {"snipelint": v}  # the one runtime dependency, exact (SR-PACKAGES decision 3b)
     return m
 
 
@@ -379,7 +379,7 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
         d.mkdir(parents=True)
     to_pack: list[pathlib.Path] = []
 
-    # @codelaw/cli-<key> ×8: the binary and nothing else (decision 4)
+    # @snipe/cli-<key> ×8: the binary and nothing else (decision 4)
     got = sorted(p.name for p in bins.iterdir() if p.is_dir()) if bins.is_dir() else []
     if got != sorted(TARGETS):
         fail(f"--bins must hold exactly the eight platform folders; missing {sorted(set(TARGETS) - set(got))}, extra {sorted(set(got) - set(TARGETS))}")
@@ -392,31 +392,31 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
         shutil.copyfile(b, d / exe(key))
         (d / exe(key)).chmod(0o755)
         copy_licences(d)
-        (d / "README.md").write_text(f"# @codelaw/cli-{key}\n\nThe codelaw binary for `{triple}`. Install `codelaw`, not this package — npm picks this one for you.\n", encoding="utf-8")
-        m = base_manifest(f"@codelaw/cli-{key}", v, f"The codelaw binary for {key}")
+        (d / "README.md").write_text(f"# @snipe/cli-{key}\n\nThe snipe binary for `{triple}`. Install `snipelint`, not this package — npm picks this one for you.\n", encoding="utf-8")
+        m = base_manifest(f"@snipe/cli-{key}", v, f"The snipe binary for {key}")
         m.update({"os": [os_], "cpu": [cpu], "files": [exe(key), *LICENCE_FILES], "preferUnplugged": True})
         if libc:
             m["libc"] = [libc]
         write_json(d / "package.json", m)
         to_pack.append(d)
 
-    # npm codelaw: launcher, API, types; optionalDependencies only (decision 3)
-    d = stage / "codelaw"
-    shutil.copytree(ROOT / "packaging" / "npm" / "codelaw", d)
+    # npm snipe: launcher, API, types; optionalDependencies only (decision 3)
+    d = stage / "snipe"
+    shutil.copytree(ROOT / "packaging" / "npm" / "snipe", d)
     shutil.copyfile(ROOT / "packaging" / "README.md", d / "README.md")
-    shutil.copyfile(SCHEMA, d / "codelaw.schema.json")  # the config schema (SR-CONFIG decision 6)
+    shutil.copyfile(SCHEMA, d / "snipe.schema.json")  # the config schema (SR-CONFIG decision 6)
     copy_licences(d)
-    m = base_manifest("codelaw", v, "A linter and formatter whose rules are Markdown files")
+    m = base_manifest("snipelint", v, "A linter and formatter whose rules are Markdown files")
     m.update({
         "type": "module",
-        "bin": {"codelaw": "bin/codelaw.js"},
+        "bin": {"snipe": "bin/snipe.js"},
         "main": "index.js",
         "types": "index.d.ts",
-        "exports": {".": {"types": "./index.d.ts", "default": "./index.js"}, "./package.json": "./package.json", "./codelaw.schema.json": "./codelaw.schema.json"},
-        "files": ["bin/", "index.js", "index.d.ts", "codelaw.schema.json", *LICENCE_FILES],
+        "exports": {".": {"types": "./index.d.ts", "default": "./index.js"}, "./package.json": "./package.json", "./snipe.schema.json": "./snipe.schema.json"},
+        "files": ["bin/", "index.js", "index.d.ts", "snipe.schema.json", *LICENCE_FILES],
         "engines": {"node": ">=22"},
         "keywords": ["linter", "formatter", "eslint", "ruff", "prettier"],
-        "optionalDependencies": {f"@codelaw/cli-{k}": v for k in TARGETS},
+        "optionalDependencies": {f"@snipe/cli-{k}": v for k in TARGETS},
     })
     write_json(d / "package.json", m)
     to_pack.append(d)
@@ -437,7 +437,7 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
             "exports": {".": {"types": "./index.d.ts", "default": "./index.js"}, "./package.json": "./package.json"},
             "files": [f.name for f in sorted(d.iterdir()) if f.suffix in (".js", ".ts", ".md")] + list(LICENCE_FILES),
             "engines": {"node": ">=22"},
-            "keywords": ["codelaw", "linter", "dev-server"],
+            "keywords": ["snipe", "linter", "dev-server"],
         })
         write_json(d / "package.json", m)
         to_pack.append(d)
@@ -455,7 +455,7 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
             "exports": {".": "./index.mjs", "./package.json": "./package.json"},
             "files": ["index.mjs", "README.md", *LICENCE_FILES],
             "engines": {"node": ">=22"},
-            "keywords": ["codelaw", "codelaw-provider"],
+            "keywords": ["snipe", "snipe-provider"],
             "peerDependencies": peers,
         })
         write_json(d / "package.json", m)
@@ -469,15 +469,15 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
             wheel_for_pack(name, v, pd, pypi_out)
         if name in NPM_PACKS:
             pack_tarball(name, v, pd, npm_out)
-    # the skills package: the same folder on both, codelaw at exactly v (W-77)
+    # the skills package: the same folder on both, snipe at exactly v (W-77)
     sd = stage_skills(stage)
-    data_tarball(skills_npm_manifest(v), sd, npm_out / f"codelaw-skills-{v}.tgz")
-    data_wheel(SKILLS_MODULE, SKILLS_PYPI, pep440(v), SKILLS_DESC, sd, pypi_out, requires=(f"codelaw=={pep440(v)}",))
+    data_tarball(skills_npm_manifest(v), sd, npm_out / f"snipe-skills-{v}.tgz")
+    data_wheel(SKILLS_MODULE, SKILLS_PYPI, pep440(v), SKILLS_DESC, sd, pypi_out, requires=(f"snipe=={pep440(v)}",))
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda d: npm_pack(d, npm_out), to_pack))
 
-    # PyPI codelaw ×8: maturin's wheels, as built (decision 5)
-    engine = sorted(wheels.glob("codelaw-*.whl")) if wheels.is_dir() else []
+    # PyPI snipe ×8: maturin's wheels, as built (decision 5)
+    engine = sorted(wheels.glob("snipe-*.whl")) if wheels.is_dir() else []
     for w in engine:
         shutil.copyfile(w, pypi_out / w.name)
 
@@ -522,10 +522,10 @@ def check(out: pathlib.Path) -> None:
                 bad.append(f"{t.name}: has no {f}")
         for field in ("dependencies", "peerDependencies", "bundleDependencies", "bundledDependencies"):
             if man["name"] == SKILLS_NPM and field == "dependencies":
-                if man.get(field) != {"codelaw": v}:
-                    bad.append(f"{t.name}: dependencies {man.get(field)} != {{'codelaw': '{v}'}} — the skills package's one dependency is codelaw at exactly its version (SR-PACKAGES decision 3b)")
-            elif field == "dependencies" and man["name"].startswith("@codelaw/rules-") and not man["name"].endswith("-fux-index"):
-                short = man["name"][len("@codelaw/rules-"):]
+                if man.get(field) != {"snipelint": v}:
+                    bad.append(f"{t.name}: dependencies {man.get(field)} != {{'snipelint': '{v}'}} — the skills package's one dependency is snipelint at exactly its version (SR-PACKAGES decision 3b)")
+            elif field == "dependencies" and man["name"].startswith("@snipe/rules-") and not man["name"].endswith("-fux-index"):
+                short = man["name"][len("@snipe/rules-"):]
                 want = {p: v for p in pack_providers(short)} if short in NPM_PACKS else {}
                 if man.get(field, {}) != want:
                     bad.append(f"{t.name}: dependencies {man.get(field)} != {want} — a pack depends only on its own provider, at exactly the release's version (L6 decision 4)")
@@ -535,29 +535,29 @@ def check(out: pathlib.Path) -> None:
                     bad.append(f"{t.name}: peerDependencies {man.get(field)} != {want} (SR-PACKAGES decision 3c)")
             elif man.get(field):
                 bad.append(f"{t.name}: has {field} — every package but {SKILLS_NPM}, a pack with a provider and a provider has zero runtime dependencies (L6 decision 4)")
-        if man["name"] != "codelaw" and man.get("optionalDependencies"):
-            bad.append(f"{t.name}: only codelaw may have optionalDependencies")
+        if man["name"] != "snipelint" and man.get("optionalDependencies"):
+            bad.append(f"{t.name}: only snipe may have optionalDependencies")
         if "scripts" in man:
             bad.append(f"{t.name}: has lifecycle scripts")
-    want_npm = {"codelaw"} | {f"@codelaw/cli-{k}" for k in TARGETS} | {f"@codelaw/rules-{n}" for n in NPM_PACKS} | {n for n, _ in DEV_PLUGINS.values()} | {SKILLS_NPM} | {n for n, _, _, _ in PROVIDERS.values()}
+    want_npm = {"snipelint"} | {f"@snipe/cli-{k}" for k in TARGETS} | {f"@snipe/rules-{n}" for n in NPM_PACKS} | {n for n, _ in DEV_PLUGINS.values()} | {SKILLS_NPM} | {n for n, _, _, _ in PROVIDERS.values()}
     bad.extend(sync_dev_core(check=True))
     if set(npm) != want_npm:
         bad.append(f"npm names: missing {sorted(want_npm - set(npm))}, not allowed {sorted(set(npm) - want_npm)}")
-    if "codelaw" in npm and npm["codelaw"].get("codelaw.schema.json") != SCHEMA.read_bytes():
-        bad.append(f"codelaw: codelaw.schema.json is missing or differs from {SCHEMA.relative_to(ROOT)} (SR-CONFIG decision 6)")
-    if "codelaw" in npm:
-        opt = json.loads(npm["codelaw"]["package.json"]).get("optionalDependencies", {})
-        if opt != {f"@codelaw/cli-{k}": v for k in TARGETS}:
-            bad.append(f"codelaw optionalDependencies are not exactly the eight binaries at {v}: {opt}")
+    if "snipelint" in npm and npm["snipelint"].get("snipe.schema.json") != SCHEMA.read_bytes():
+        bad.append(f"snipe: snipe.schema.json is missing or differs from {SCHEMA.relative_to(ROOT)} (SR-CONFIG decision 6)")
+    if "snipelint" in npm:
+        opt = json.loads(npm["snipelint"]["package.json"]).get("optionalDependencies", {})
+        if opt != {f"@snipe/cli-{k}": v for k in TARGETS}:
+            bad.append(f"snipe optionalDependencies are not exactly the eight binaries at {v}: {opt}")
 
-    # PyPI: codelaw ×8 platform wheels and a pure codelaw-rules-* wheel per PyPI pack, nothing else, no sdist
+    # PyPI: snipe ×8 platform wheels and a pure snipe-rules-* wheel per PyPI pack, nothing else, no sdist
     seen_tags: dict[str, str] = {}
     pypi_packs: dict[str, dict[str, bytes]] = {}
     pypi_skills: dict[str, bytes] | None = None
     for w in sorted((out / "pypi").iterdir()):
-        m = re.match(r"^(codelaw(?:_rules_[a-z_]+|_skills)?)-([^-]+)-([^-]+)-([^-]+)-([^-]+)\.whl$", w.name)
+        m = re.match(r"^(snipe(?:_rules_[a-z_]+|_skills)?)-([^-]+)-([^-]+)-([^-]+)-([^-]+)\.whl$", w.name)
         if not m:
-            bad.append(f"pypi: {w.name} is not a wheel codelaw publishes")
+            bad.append(f"pypi: {w.name} is not a wheel snipe publishes")
             continue
         dist, wv, py, abi, plat = m.groups()
         if wv != pv:
@@ -567,8 +567,8 @@ def check(out: pathlib.Path) -> None:
             names = z.namelist()
             requires = re.findall(r"(?m)^Requires-Dist: *(.*)$", meta)
             if dist == SKILLS_MODULE:
-                if requires != [f"codelaw=={pv}"]:
-                    bad.append(f"{w.name}: Requires-Dist {requires} != ['codelaw=={pv}'] — codelaw at exactly its version (SR-PACKAGES decision 3b)")
+                if requires != [f"snipe=={pv}"]:
+                    bad.append(f"{w.name}: Requires-Dist {requires} != ['snipe=={pv}'] — snipe at exactly its version (SR-PACKAGES decision 3b)")
             elif requires:
                 bad.append(f"{w.name}: has Requires-Dist — zero runtime dependencies")
             if f"License-Expression: {LICENCE}" not in meta:
@@ -576,7 +576,7 @@ def check(out: pathlib.Path) -> None:
             for f in LICENCE_FILES:
                 if not any(n.endswith(f"/licenses/{f}") for n in names):
                     bad.append(f"{w.name}: has no dist-info/licenses/{f}")
-            if dist == "codelaw":
+            if dist == "snipe":
                 key = next((k for k, t in TARGETS.items() if re.fullmatch(t[4], plat)), None)
                 if key is None:
                     bad.append(f"{w.name}: platform {plat} is not one of the eight")
@@ -585,10 +585,10 @@ def check(out: pathlib.Path) -> None:
                     bad.append(f"{w.name}: a second wheel for {key}")
                 seen_tags[key] = w.name
                 _, data = wheel_binary(w)
-                cli = npm.get(f"@codelaw/cli-{key}", {}).get(exe(key))
+                cli = npm.get(f"@snipe/cli-{key}", {}).get(exe(key))
                 if cli is not None and cli != data:
-                    bad.append(f"{w.name}: its binary differs from @codelaw/cli-{key}'s — one binary per platform (L6 decision 2)")
-                for f in ("codelaw/__init__.py", "codelaw/__main__.py", "codelaw/py.typed"):
+                    bad.append(f"{w.name}: its binary differs from @snipe/cli-{key}'s — one binary per platform (L6 decision 2)")
+                for f in ("snipe/__init__.py", "snipe/__main__.py", "snipe/py.typed"):
                     if f not in names:
                         bad.append(f"{w.name}: has no {f}")
             elif dist == SKILLS_MODULE:
@@ -599,11 +599,11 @@ def check(out: pathlib.Path) -> None:
             else:
                 if (py, abi, plat) != ("py3", "none", "any"):
                     bad.append(f"{w.name}: a pack wheel is py3-none-any")
-                short = next((p for p in PYPI_PACKS if pack_module(p) == dist), dist[len("codelaw_rules_"):])
+                short = next((p for p in PYPI_PACKS if pack_module(p) == dist), dist[len("snipe_rules_"):])
                 prefix = f"{dist}/"
                 pypi_packs[short] = {n[len(prefix):]: z.read(n) for n in names if n.startswith(prefix) and not n.endswith("/")}
     if sorted(seen_tags) != sorted(TARGETS):
-        bad.append(f"PyPI codelaw wheels: missing {sorted(set(TARGETS) - set(seen_tags))}")
+        bad.append(f"PyPI snipe wheels: missing {sorted(set(TARGETS) - set(seen_tags))}")
     if sorted(pypi_packs) != sorted(PYPI_PACKS):
         bad.append(f"PyPI packs: missing {sorted(set(PYPI_PACKS) - set(pypi_packs))}, not allowed {sorted(set(pypi_packs) - set(PYPI_PACKS))}")
 
@@ -615,7 +615,7 @@ def check(out: pathlib.Path) -> None:
         tree = {p.relative_to(src).as_posix() for p in src.rglob("*") if p.is_file()}
         copies = {}
         if name in NPM_PACKS:
-            copies["npm"] = {k: x for k, x in npm.get(f"@codelaw/rules-{name}", {}).items() if k != "package.json"}
+            copies["npm"] = {k: x for k, x in npm.get(f"@snipe/rules-{name}", {}).items() if k != "package.json"}
         if name in PYPI_PACKS:
             copies["PyPI"] = pypi_packs.get(name, {})
         for reg, files in copies.items():
@@ -671,7 +671,7 @@ def check(out: pathlib.Path) -> None:
     if bad:
         fail(f"{len(bad)} release check(s) failed:\n  " + "\n  ".join(bad))
     print(f"✔ {len(npm)} npm packages and {len(seen_tags) + len(pypi_packs) + 1} wheels at {v}: only the SR-PACKAGES names, one version, "
-          "zero dependencies but the skills package's codelaw, licensed, one binary per platform, each pack its folder on every registry it is on, "
+          "zero dependencies but the skills package's snipe, licensed, one binary per platform, each pack its folder on every registry it is on, "
           "the skills package templates/agents/ on both, SHA256SUMS true")
 
 
@@ -691,7 +691,7 @@ def main() -> None:
     sub.add_parser("sync-dev-core")
     s = sub.add_parser("stage-skills")
     s.add_argument("outdir", type=pathlib.Path)
-    sub.add_parser("names", help="every name codelaw publishes, one `registry name` per line")
+    sub.add_parser("names", help="every name snipe publishes, one `registry name` per line")
     args = ap.parse_args()
     if args.cmd == "prepare-wheel":
         prepare_wheel()
@@ -708,11 +708,11 @@ def main() -> None:
             fail(f"{args.outdir} exists; stage-skills writes a new folder")
         args.outdir.mkdir(parents=True)
         d = stage_skills(args.outdir)
-        print(f"✔ the skills package at {versionmod.read_version()} in {d} (CODELAW_SKILLS={d} points codelaw at it)")
+        print(f"✔ the skills package at {versionmod.read_version()} in {d} (SNIPE_SKILLS={d} points snipe at it)")
     else:
-        for n in ["codelaw", *[f"@codelaw/cli-{k}" for k in TARGETS], *[f"@codelaw/rules-{x}" for x in NPM_PACKS], *[n for n, _ in DEV_PLUGINS.values()], SKILLS_NPM]:
+        for n in ["snipelint", *[f"@snipe/cli-{k}" for k in TARGETS], *[f"@snipe/rules-{x}" for x in NPM_PACKS], *[n for n, _ in DEV_PLUGINS.values()], SKILLS_NPM]:
             print(f"npm {n}")
-        for n in ["codelaw", *[f"codelaw-rules-{x}" for x in PYPI_PACKS], SKILLS_PYPI]:
+        for n in ["snipelint", *[f"snipe-rules-{x}" for x in PYPI_PACKS], SKILLS_PYPI]:
             print(f"pypi {n}")
 
 

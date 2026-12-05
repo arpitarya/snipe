@@ -14,7 +14,7 @@ A `TypeVar` is not declared with both `covariant=True` and `contravariant=True`.
 
 **Why:** No type can be both; the declaration is an error type checkers report.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

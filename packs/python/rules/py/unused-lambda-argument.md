@@ -14,7 +14,7 @@ A lambda's parameter is used in its body; `_`-prefixed names are left alone.
 
 **Why:** An unused parameter usually means the wrong name was used in the body.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^[a-zA-Z]\w*$'

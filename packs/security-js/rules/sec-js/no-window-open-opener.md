@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** A page opened without `noopener` gets `window.opener` and can navigate the opener to a phishing page (CWE-1022, reverse tabnabbing).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: window.open($U, $T)

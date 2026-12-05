@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `f.call(undefined, a)` is `f(a)` and `obj.m.call(obj, a)` is `obj.m(a)`; the long form hides that.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $F.call(undefined, $$$A)

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `yield from` delegates in one statement.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   pattern: "for $X in $Y:\n    yield $X\n"

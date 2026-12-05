@@ -14,7 +14,7 @@ A `# type: ignore` comment names the errors it silences: `# type: ignore[attr-de
 
 **Why:** A blanket ignore also hides every new error on the line.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: 'type:\s*ignore\s*($|#)'

@@ -15,7 +15,7 @@ A stub compares `sys.version_info` with a tuple of at most two numbers: `(3, 10)
 
 **Why:** Type checkers ignore the patch level, so a three-part check does not mean what it says.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   all:

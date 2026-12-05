@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The `with` form shows the code that raises and lets the test inspect the exception.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

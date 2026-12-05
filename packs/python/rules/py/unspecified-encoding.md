@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Without it the encoding is the locale's, so the same file reads differently on another machine.
 
-```codelaw
+```snipe
 match:
   pattern: open($$$A)
   has:

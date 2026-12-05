@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Without the dot `with_suffix` raises ValueError.
 
-```codelaw
+```snipe
 match:
   kind: string
   has: {kind: string_content, regex: '^[^.]', pattern: $C}

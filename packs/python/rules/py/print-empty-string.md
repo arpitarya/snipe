@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** An empty string adds nothing to the newline `print()` already writes.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

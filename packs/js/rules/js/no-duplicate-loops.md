@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Doing the work in the loop body saves the intermediate array and a second pass.
 
-```codelaw
+```snipe
 native: js/no-duplicate-loops
 ```
 

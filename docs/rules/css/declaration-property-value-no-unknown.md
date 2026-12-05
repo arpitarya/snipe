@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-css` (npm) · `codelaw-rules-css` (PyPI) |
+| **Pack** | `@snipe/rules-css` (npm) · `snipe-rules-css` (PyPI) |
 | **Languages** | CSS, SCSS |
-| **Turned on by** | `codelaw:css/recommended` at `error` |
+| **Turned on by** | `snipe:css/recommended` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the property's keywords within two edits are choices, nearest first; a value with none near is manual) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the property's keywords within two edits are choices, nearest first; a value with none near is manual) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.1.0 |
 | **Ported from** | `stylelint/declaration-property-value-no-unknown`, `stylelint-scss/declaration-property-value-no-unknown` |
@@ -24,26 +24,26 @@ A property whose value is one keyword from a fixed set — `position`, `display`
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-css
-pip install codelaw-rules-css
+npm install --save-dev @snipe/rules-css
+pip install snipe-rules-css
 ```
 
-**Then extend a preset that turns it on** — `codelaw:css/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:css/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:css/recommended"]
+extends = ["snipe:css/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -69,7 +69,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -83,13 +83,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "css/declaration-property-value-no-unknown" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "css/declaration-property-value-no-unknown": {"severity": "warn"}
     }
@@ -99,16 +99,16 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **CSS:** `/* codelaw-ignore css/declaration-property-value-no-unknown: <reason> */`
-- **SCSS:** `// codelaw-ignore css/declaration-property-value-no-unknown: <reason>`
-- **Dated:** `/* codelaw-ignore css/declaration-property-value-no-unknown expires=2026-12-31 by=you@example.com: <reason> */`
+- **CSS:** `/* snipe-ignore css/declaration-property-value-no-unknown: <reason> */`
+- **SCSS:** `// snipe-ignore css/declaration-property-value-no-unknown: <reason>`
+- **Dated:** `/* snipe-ignore css/declaration-property-value-no-unknown expires=2026-12-31 by=you@example.com: <reason> */`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule css/declaration-property-value-no-unknown --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule css/declaration-property-value-no-unknown --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -116,9 +116,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain css/declaration-property-value-no-unknown       # what it wants, why, how to fix
-codelaw check --rule css/declaration-property-value-no-unknown  # only this rule
-codelaw config --print --for <file>                             # the resolved setting, and where it came from
+snipe explain css/declaration-property-value-no-unknown       # what it wants, why, how to fix
+snipe check --rule css/declaration-property-value-no-unknown  # only this rule
+snipe config --print --for <file>                             # the resolved setting, and where it came from
 ```
 
 ## How to fix
@@ -165,7 +165,7 @@ a {
 
 ## Differences from the source
 
-Checks single-keyword values of about forty keyword-valued properties, from a table written for this pack; stylelint validates every value against the full CSSTree grammar, whose data derives from MDN data (CC0), which codelaw does not ship.
+Checks single-keyword values of about forty keyword-valued properties, from a table written for this pack; stylelint validates every value against the full CSSTree grammar, whose data derives from MDN data (CC0), which snipe does not ship.
 
 ---
 

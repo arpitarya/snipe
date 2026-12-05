@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-ts` (npm) |
+| **Pack** | `@snipe/rules-ts` (npm) |
 | **Languages** | TypeScript, TSX |
-| **Turned on by** | `codelaw:ts/type-checked` at `error` |
+| **Turned on by** | `snipe:ts/type-checked` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (`void` marks the Promise as deliberately not awaited; awaiting it instead changes when the code after it runs, which only the author can decide) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (`void` marks the Promise as deliberately not awaited; awaiting it instead changes when the code after it runs, which only the author can decide) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Tags** | `types`, `async` |
@@ -27,25 +27,25 @@ process as an unhandled rejection far from the line that caused it.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-ts
+npm install --save-dev @snipe/rules-ts
 ```
 
-**Then extend a preset that turns it on** — `codelaw:ts/type-checked` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:ts/type-checked` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:ts/type-checked"]
+extends = ["snipe:ts/type-checked"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -59,7 +59,7 @@ extends = ["codelaw:ts/type-checked"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -70,7 +70,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -84,13 +84,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "ts/no-floating-promises" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "ts/no-floating-promises": {"severity": "warn"}
     }
@@ -100,15 +100,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **TypeScript:** `// codelaw-ignore ts/no-floating-promises: <reason>`
-- **Dated:** `// codelaw-ignore ts/no-floating-promises expires=2026-12-31 by=you@example.com: <reason>`
+- **TypeScript:** `// snipe-ignore ts/no-floating-promises: <reason>`
+- **Dated:** `// snipe-ignore ts/no-floating-promises expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule ts/no-floating-promises --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule ts/no-floating-promises --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -116,9 +116,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain ts/no-floating-promises       # what it wants, why, how to fix
-codelaw check --rule ts/no-floating-promises  # only this rule
-codelaw config --print --for <file>           # the resolved setting, and where it came from
+snipe explain ts/no-floating-promises       # what it wants, why, how to fix
+snipe check --rule ts/no-floating-promises  # only this rule
+snipe config --print --for <file>           # the resolved setting, and where it came from
 ```
 
 ## Examples

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Both are forbidden in strict mode and block engine optimisations.
 
-```codelaw
+```snipe
 match:
   kind: member_expression
   regex: '^arguments\.(callee|caller)$'

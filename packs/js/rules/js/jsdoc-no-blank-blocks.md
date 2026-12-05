@@ -12,7 +12,7 @@ A JSDoc block with nothing but whitespace and asterisks is removed.
 
 **Why:** An empty block documents nothing, yet tells tools and readers that the code below is documented.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

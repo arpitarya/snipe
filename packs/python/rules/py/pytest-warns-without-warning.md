@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Without one the call fails, or on older pytest accepts any warning.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

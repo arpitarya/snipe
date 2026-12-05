@@ -13,7 +13,7 @@ A float literal is not compared with `==` or `!=`.
 
 **Why:** Floating-point results carry rounding error; `0.1 + 0.2 == 0.3` is False.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   any:

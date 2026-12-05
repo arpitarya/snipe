@@ -12,7 +12,7 @@ A key is deleted without first checking it is there: `if (map.has(k)) map.delete
 
 **Why:** Deleting a missing key already does nothing; the check only repeats the lookup.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "if ($M.has($K)) $M.delete($K);"

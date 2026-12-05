@@ -12,7 +12,7 @@ A function or class declaration that the module then exports with `export defaul
 
 **Why:** The export is visible where the thing is declared, not at the end of the file.
 
-```codelaw
+```snipe
 match:
   kind: export_statement
   pattern: "export default $N;"

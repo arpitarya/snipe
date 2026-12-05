@@ -14,7 +14,7 @@ A module does not wrap its top-level code in an async immediately-invoked functi
 
 **Why:** Top-level `await` runs the same code without the wrapper, and a rejection is not lost.
 
-```codelaw
+```snipe
 
 match:
   kind: expression_statement

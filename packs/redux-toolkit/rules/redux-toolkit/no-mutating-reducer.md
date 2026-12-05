@@ -17,7 +17,7 @@ method (`push`, `splice`, `sort`, `Object.assign(state, …)`, …) on its `stat
 update, and time-travel debugging shows the wrong history. *Style Guide, Priority A: Do Not Mutate
 State.* Inside `createSlice` the state is an Immer draft, and changing it is how updates are written.
 
-```codelaw
+```snipe
 native: redux-toolkit/no-mutating-reducer
 ```
 

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Without a count, `splice` removes to the end already.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.splice($I, $A.length)"
 message: "The count is the default; drop it"

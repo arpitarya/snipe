@@ -14,7 +14,7 @@ Every visible `<input>`, `<select>` and `<textarea>` has a label: a `<label for>
 
 **Why:** Without a label, screen readers announce the control as "edit text" with no hint of what to enter.
 
-```codelaw
+```snipe
 native: html/input-missing-label
 ```
 

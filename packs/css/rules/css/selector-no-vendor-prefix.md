@@ -16,7 +16,7 @@ Pseudo-classes and pseudo-elements a build tool prefixes, such as `::-moz-placeh
 
 **Why:** Prefixing is a build step; hand-written prefixes go stale and duplicate code.
 
-```codelaw
+```snipe
 native: css/selector-no-vendor-prefix
 ```
 

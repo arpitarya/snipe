@@ -12,7 +12,7 @@ A `Date` is copied with `new Date(date)`, not `new Date(date.getTime())`.
 
 **Why:** The constructor already reads the timestamp of a `Date` it is given; the extra call is noise.
 
-```codelaw
+```snipe
 
 match:
   pattern: new Date($D.getTime())

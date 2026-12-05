@@ -14,7 +14,7 @@ A `for` or `while` loop has an `else` only when its body can `break`.
 
 **Why:** Without a `break` the `else` always runs; its body may as well follow the loop.
 
-```codelaw
+```snipe
 match:
   kind: else_clause
   inside: {any: [{kind: for_statement}, {kind: while_statement}], not: {has: {field: body, has: {stopBy: end, kind: break_statement}}}}

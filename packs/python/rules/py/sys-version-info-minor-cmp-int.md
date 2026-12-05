@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `sys.version_info.minor >= 7` is false on Python 4.0; compare the whole tuple.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   pattern: sys.version_info.minor >= $N

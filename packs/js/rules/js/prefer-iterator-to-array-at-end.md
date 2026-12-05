@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Iterator helpers are lazy: calling `.toArray()` first builds a temporary array and moves the rest of the chain onto `Array`.
 
-```codelaw
+```snipe
 native: js/prefer-iterator-to-array-at-end
 ```
 

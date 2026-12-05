@@ -15,7 +15,7 @@ In a block, every hook comes before the first test.
 
 **Why:** A hook applies to every test in its block, the ones above it too; declaring it after a test hides that.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

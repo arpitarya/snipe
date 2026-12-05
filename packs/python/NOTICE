@@ -1,4 +1,4 @@
-codelaw-rules-python
+snipe-rules-python
 
 data/python/stdlib.json lists the top-level module names of the Python
 standard library: the union of `sys.stdlib_module_names` from CPython 3.10,
@@ -40,7 +40,7 @@ member lists of Ruff's crates/ruff_linter/src/rules/pyupgrade/rules/deprecated_i
 `py/deprecated-import` reads it. Ruff is released under the MIT License, Copyright
 (c) 2022 Charles Marsh (the full text is above).
 
-The rules are reimplementations written for codelaw. Their `ported_from:`
+The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the Ruff rules (https://docs.astral.sh/ruff/, version 0.17.1, MIT
 License, Copyright (c) 2022 Charles Marsh) whose documented behaviour they
 reproduce; Ruff's rules in turn reimplement Pyflakes (MIT), pycodestyle

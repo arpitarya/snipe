@@ -1,0 +1,14 @@
+[package]
+name = "snipe-mcp"
+description = "The MCP server: `snipe mcp` over stdio, a thin translation from JSON-RPC to snipe-engine (SR-CLI-MCP decisions 5-6)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+snipe-core.workspace = true
+snipe-engine.workspace = true
+snipe-native.workspace = true
+snipe-report.workspace = true
+snipe-rules.workspace = true
+serde_json.workspace = true

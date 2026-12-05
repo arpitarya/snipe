@@ -13,7 +13,7 @@ An `if` and the `else if` right after it do not have the same body; their condit
 
 **Why:** Two copies of one body must be changed together; one condition says the same thing.
 
-```codelaw
+```snipe
 utils:
   operand:
     not:

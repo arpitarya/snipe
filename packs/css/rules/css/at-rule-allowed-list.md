@@ -16,7 +16,7 @@ Every at-rule is in the `list` option. With no option set, the rule does nothing
 
 **Why:** A project keeps to the subset of CSS it has agreed on.
 
-```codelaw
+```snipe
 native: css/at-rule-allowed-list
 ```
 

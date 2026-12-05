@@ -14,7 +14,7 @@ A field of a class component's state is read somewhere as `this.state.x`. A comp
 
 **Why:** Unread state re-renders the component for nothing.
 
-```codelaw
+```snipe
 native: react/no-unused-state
 ```
 

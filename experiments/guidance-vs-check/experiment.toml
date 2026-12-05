@@ -48,36 +48,36 @@ argv = [
 argv = ["python3", "{harness_dir}/fake_agent.py", "{task_dir}", "{arm}", "{run}"]
 
 # What each arm adds to the task's repo. Same model, same prompt in every arm.
-# `codelaw` is on the agent's PATH only where `codelaw_on_path` says so; the
+# `snipe` is on the agent's PATH only where `snipe_on_path` says so; the
 # scorer, the MCP server and the hook call it by its full path.
 [arm.0]
-about = "no codelaw: AGENTS.md without the conventions, codelaw not on PATH"
+about = "no snipe: AGENTS.md without the conventions, snipe not on PATH"
 
 [arm.A]
-about = "AGENTS.md with the conventions written down; codelaw not on PATH"
+about = "AGENTS.md with the conventions written down; snipe not on PATH"
 notes = ["arms/rules.md"]
 
 [arm."A+"]
-about = "A + codelaw on PATH and named in AGENTS.md (the pilot's A)"
+about = "A + snipe on PATH and named in AGENTS.md (the pilot's A)"
 notes = ["arms/rules.md", "arms/checks.md"]
-codelaw_on_path = true
+snipe_on_path = true
 
 [arm.B]
-about = "A + the codelaw MCP server and the rule pages"
+about = "A + the snipe MCP server and the rule pages"
 notes = ["arms/rules.md", "arms/B.md"]
 rule_pages = true
-mcp = ["codelaw"]
+mcp = ["snipe"]
 
 [arm.C]
 about = "B + a Fux index over the docs and the rule pages"
 notes = ["arms/rules.md", "arms/B.md", "arms/C.md"]
 rule_pages = true
-mcp = ["codelaw", "fux"]
+mcp = ["snipe", "fux"]
 fux_index = true
 
-# The check, not guidance: A + `codelaw hook --pre` refusing a write that adds
-# an error, wired as `codelaw sync-agents` wires it (W-93's template).
+# The check, not guidance: A + `snipe hook --pre` refusing a write that adds
+# an error, wired as `snipe sync-agents` wires it (W-93's template).
 [arm.D]
-about = "A + codelaw hook --pre (the check at write time)"
+about = "A + snipe hook --pre (the check at write time)"
 notes = ["arms/rules.md", "arms/D.md"]
 pre_hook = true

@@ -14,7 +14,7 @@ A `@layer name { … }` block that holds another `@layer name` block is reported
 
 **Why:** The inner layer is `name.name`, a different layer from the outer one, which is almost never what the author meant.
 
-```codelaw
+```snipe
 match:
   kind: at_rule
   all:

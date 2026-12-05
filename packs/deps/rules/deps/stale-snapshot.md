@@ -11,18 +11,18 @@ stability: preview
 since: 0.3.0
 ---
 
-`.codelaw/deps-snapshot.json` — the registry facts `deps/outdated` reads — was fetched no more than `[deps] max_snapshot_age` (14 days by default) before the as-of date, and can be read. The finding is on the root `package.json`, or the root `pyproject.toml` when there is no root `package.json`, so a project gets one. The age is judged on the as-of date (`--as-of`, `CODELAW_AS_OF`, else `HEAD`'s commit date), never the clock; with no as-of date, only an unreadable snapshot is reported.
+`.snipe/deps-snapshot.json` — the registry facts `deps/outdated` reads — was fetched no more than `[deps] max_snapshot_age` (14 days by default) before the as-of date, and can be read. The finding is on the root `package.json`, or the root `pyproject.toml` when there is no root `package.json`, so a project gets one. The age is judged on the as-of date (`--as-of`, `SNIPE_AS_OF`, else `HEAD`'s commit date), never the clock; with no as-of date, only an unreadable snapshot is reported.
 
 **Why:** An old snapshot hides every release since it was written, so `deps/outdated` says a dependency is current when it isn't.
 
-```codelaw
+```snipe
 native: deps/stale-snapshot
 ```
 
 ## How to fix
 
-1. Run `codelaw deps refresh`: it reads npm and the Python index and writes the snapshot again.
-2. Commit `.codelaw/deps-snapshot.json`, so CI and every teammate judge by the same facts.
+1. Run `snipe deps refresh`: it reads npm and the Python index and writes the snapshot again.
+2. Commit `.snipe/deps-snapshot.json`, so CI and every teammate judge by the same facts.
 
 ## Examples
 
@@ -31,7 +31,7 @@ native: deps/stale-snapshot
 #### Don't
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 { "fetched": "2026-10-25", "packages": [ }
 // package.json
 {
@@ -42,7 +42,7 @@ native: deps/stale-snapshot
 #### Do
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 { "fetched": "2026-10-25", "packages": {} }
 // package.json
 {
@@ -55,7 +55,7 @@ native: deps/stale-snapshot
 #### Don't
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 { "fetched": "2026-10-25", "packages": [ }
 # pyproject.toml
 [project]
@@ -65,7 +65,7 @@ name = "app"
 #### Do
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 { "fetched": "2026-10-25", "packages": {} }
 # pyproject.toml
 [project]

@@ -2,7 +2,7 @@
 
 ### case: a known typo, and a word one edit from a common one
 
-```toml path="codelaw.toml"
+```toml path="snipe.toml"
 [spell]
 words = ["recieve", "lenth", "kubectl"]
 ```
@@ -14,7 +14,7 @@ words = ["recieve", "lenth", "kubectl"]
 
 ### case: only the root config's [spell] words
 
-```toml path="codelaw.toml"
+```toml path="snipe.toml"
 [other]
 words = ["recieve"]
 ```

@@ -14,7 +14,7 @@ An exported `getStaticProps`, `getStaticPaths` or `getServerSideProps` in a page
 
 **Why:** Next.js finds them by name; a misspelled one is never called and the page silently gets no data.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: function_declaration

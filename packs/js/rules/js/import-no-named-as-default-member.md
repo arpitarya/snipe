@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** the default object and the named export are two bindings that usually hold one value; reading through the default keeps the whole object alive and hides the dependency from tree-shaking and from this graph.
 
-```codelaw
+```snipe
 graph:
   import:
     default_member: named

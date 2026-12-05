@@ -24,7 +24,7 @@ somewhere. Parameters before the last used one are allowed (`args: after-used`).
 
 **Why:** An unused declaration is dead code or a sign the code doesn't do what it was meant to.
 
-```codelaw
+```snipe
 native: ts/no-unused-vars
 ```
 

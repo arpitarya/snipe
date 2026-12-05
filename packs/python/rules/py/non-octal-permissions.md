@@ -13,7 +13,7 @@ A file mode passed to `os.chmod`, `os.mkdir`, `os.makedirs`, `os.open`, `Path.ch
 
 **Why:** `644` in decimal is `0o1204`: a different, usually wrong, set of permissions.
 
-```codelaw
+```snipe
 match:
   kind: integer
   regex: '^[0-7]{3,4}$'

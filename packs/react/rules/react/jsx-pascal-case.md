@@ -13,13 +13,13 @@ A component named in JSX is PascalCase: no underscores (`<User_Card>`) and not a
 
 **Why:** JSX reads a capitalised name as a component; one casing for all of them keeps imports and file names predictable.
 
-```codelaw
+```snipe
 native: react/jsx-pascal-case
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the component where it is declared and wherever it is used (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the component where it is declared and wherever it is used (the diff names each file).
 2. A component this project doesn't declare offers no rename: rename it by hand.
 
 ## Examples

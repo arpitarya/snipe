@@ -16,7 +16,7 @@ named `new`.
 **Why:** Both look like constructors but are ordinary methods; constructors in types are written
 `new (): T`.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: method_signature

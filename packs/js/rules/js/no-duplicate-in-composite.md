@@ -12,7 +12,7 @@ A union or intersection does not name the same type twice side by side: `A | A` 
 
 **Why:** The repeat adds nothing and usually hides the type that was meant.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: { context: "type T = $A | $A", selector: union_type }

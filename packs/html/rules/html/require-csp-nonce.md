@@ -14,7 +14,7 @@ An inline `<script>` or a `<style>` has a `nonce` attribute.
 
 **Why:** A Content-Security-Policy with a nonce blocks those without one.
 
-```codelaw
+```snipe
 native: html/require-csp-nonce
 ```
 

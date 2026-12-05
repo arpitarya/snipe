@@ -14,7 +14,7 @@ A JSX element gives each prop once.
 
 **Why:** The last value silently wins, so the first is dead code or a mistake.
 
-```codelaw
+```snipe
 native: react/jsx-no-duplicate-props
 ```
 

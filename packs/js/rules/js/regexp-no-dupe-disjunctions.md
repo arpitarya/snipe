@@ -13,7 +13,7 @@ An alternative doesn't repeat an earlier one, and a single-character alternative
 
 **Why:** It can never match, and it slows the backtracking down.
 
-```codelaw
+```snipe
 native: js/regexp-no-dupe-disjunctions
 ```
 

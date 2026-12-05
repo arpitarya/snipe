@@ -13,7 +13,7 @@ An object type with one member, a call signature — `{(a: string): void}` — i
 
 **Why:** A function type says the same thing in one line; the object form is for a function that also has properties.
 
-```codelaw
+```snipe
 native: js/jsdoc-ts-prefer-function-type
 ```
 

@@ -13,7 +13,7 @@ An anonymous function expression passed as an argument, that does not use `this`
 
 **Why:** An arrow function is shorter and cannot be called with a surprising `this`.
 
-```codelaw
+```snipe
 match:
   kind: function_expression
   not:

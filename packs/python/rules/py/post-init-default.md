@@ -14,7 +14,7 @@ A dataclass's `__post_init__` gives its parameters no default value.
 
 **Why:** `__post_init__` is called with every `InitVar`, so the default is never used; the default belongs on the field.
 
-```codelaw
+```snipe
 match:
   any: [{kind: default_parameter}, {kind: typed_default_parameter}]
   inside:

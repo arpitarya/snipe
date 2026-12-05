@@ -14,7 +14,7 @@ A statement isn't a bare name, number, attribute access or container literal who
 
 **Why:** It has no effect; usually something was meant to be returned, assigned or called.
 
-```codelaw
+```snipe
 native: py/useless-expression
 ```
 

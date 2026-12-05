@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-scss` (npm) · `codelaw-rules-scss` (PyPI) |
+| **Pack** | `@snipe/rules-scss` (npm) · `snipe-rules-scss` (PyPI) |
 | **Languages** | SCSS |
-| **Turned on by** | `codelaw:scss/strict` at `error` |
+| **Turned on by** | `snipe:scss/strict` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | `pattern` |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (renamed to kebab-case here and in every `@extend` of the project, as one fix; a placeholder is global, so an `@extend` elsewhere may mean another one, and the rename is a diff to accept (SR-MULTI-FILE-FIXES)) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (renamed to kebab-case here and in every `@extend` of the project, as one fix; a placeholder is global, so an `@extend` elsewhere may mean another one, and the rename is a diff to accept (SR-MULTI-FILE-FIXES)) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Ported from** | `stylelint-scss/percent-placeholder-pattern` |
@@ -24,26 +24,26 @@ Placeholder selector names match a pattern, kebab-case by default.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-scss
-pip install codelaw-rules-scss
+npm install --save-dev @snipe/rules-scss
+pip install snipe-rules-scss
 ```
 
-**Then extend a preset that turns it on** — `codelaw:scss/strict` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:scss/strict` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:scss/strict"]
+extends = ["snipe:scss/strict"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -115,7 +115,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -129,13 +129,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "scss/percent-placeholder-pattern" = { severity = "warn", options = { pattern = "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "scss/percent-placeholder-pattern": {"severity": "warn", "options": {"pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"}}
     }
@@ -145,15 +145,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **SCSS:** `// codelaw-ignore scss/percent-placeholder-pattern: <reason>`
-- **Dated:** `// codelaw-ignore scss/percent-placeholder-pattern expires=2026-12-31 by=you@example.com: <reason>`
+- **SCSS:** `// snipe-ignore scss/percent-placeholder-pattern: <reason>`
+- **Dated:** `// snipe-ignore scss/percent-placeholder-pattern expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule scss/percent-placeholder-pattern --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule scss/percent-placeholder-pattern --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -161,14 +161,14 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain scss/percent-placeholder-pattern       # what it wants, why, how to fix
-codelaw check --rule scss/percent-placeholder-pattern  # only this rule
-codelaw config --print --for <file>                    # the resolved setting, and where it came from
+snipe explain scss/percent-placeholder-pattern       # what it wants, why, how to fix
+snipe check --rule scss/percent-placeholder-pattern  # only this rule
+snipe config --print --for <file>                    # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the placeholder and every `@extend` of it (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the placeholder and every `@extend` of it (the diff names each file).
 2. A pattern that isn't kebab-case, or a new name already taken, offers no rename: rename it by hand.
 
 ## Examples

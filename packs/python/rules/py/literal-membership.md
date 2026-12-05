@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A set tests membership in constant time and says order does not matter.
 
-```codelaw
+```snipe
 match:
   kind: list
   pattern: "[$A, $$$R]"

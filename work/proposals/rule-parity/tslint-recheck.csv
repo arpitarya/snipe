@@ -1,9 +1,9 @@
-upstream_id,class,codelaw_or_proposed,today
-ban,covered,js/use-instead*,eslint no-restricted-syntax / codelaw js/use-instead
+upstream_id,class,snipe_or_proposed,today
+ban,covered,js/use-instead*,eslint no-restricted-syntax / snipe js/use-instead
 comment-format,layout,,@stylistic/spaced-comment
 comment-type,port,js/comment-type,taste: the opt-in taste preset
 completed-docs,same-as,,eslint-plugin-jsdoc/require-jsdoc
-encoding,layout,,codelaw reads and writes UTF-8 (SR-ARCHITECTURE); eslint unicode-bom is layout
+encoding,layout,,snipe reads and writes UTF-8 (SR-ARCHITECTURE); eslint unicode-bom is layout
 file-header,port,js/file-header,no successor in any tool read; a licence/copyright header check
 import-spacing,layout,,formatting
 invalid-void,same-as,,typescript-eslint/no-invalid-void-type

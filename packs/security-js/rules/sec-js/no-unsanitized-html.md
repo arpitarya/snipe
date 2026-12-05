@@ -31,7 +31,7 @@ A value that is not a literal is not written as HTML: `innerHTML`, `outerHTML`, 
 
 **Why:** The browser parses the value as markup, so a `<script>` or an `onerror=` attribute in it runs in the page: cross-site scripting (CWE-79).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

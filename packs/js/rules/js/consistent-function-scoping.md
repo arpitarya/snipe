@@ -15,7 +15,7 @@ A function declared inside another function — a declaration, a `const f = () =
 
 **Why:** A function recreated on every call of its parent costs allocations and hides that it doesn't depend on the parent.
 
-```codelaw
+```snipe
 native: js/consistent-function-scoping
 ```
 

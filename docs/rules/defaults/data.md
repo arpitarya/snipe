@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#data).
 
-- **Installed by `codelaw init` when:** a JSON, YAML, TOML or Markdown file.
+- **Installed by `snipe init` when:** a JSON, YAML, TOML or Markdown file.
 - **Rules:** 58 — 0 on, 28 on with `preview = true`, 18 off in an opt-in preset, 12 in no preset.
 
 ## Presets

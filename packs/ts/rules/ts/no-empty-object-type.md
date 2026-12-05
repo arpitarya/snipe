@@ -14,7 +14,7 @@ Code doesn't declare an empty interface or use the type `{}`.
 **Why:** `{}` accepts every value except `null` and `undefined`, which is almost never what an
 empty-looking type was meant to say.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: interface_declaration

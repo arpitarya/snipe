@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A row repeated in a table runs the same case again and says nothing new, and usually means the row meant to be different.
 
-```codelaw
+```snipe
 native: js/no-duplicate-parameterized-test-case
 ```
 

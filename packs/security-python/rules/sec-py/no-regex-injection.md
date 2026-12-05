@@ -13,7 +13,7 @@ A value from the request is not used as the pattern of `re.compile`, `re.search`
 
 **Why:** The client can write a pattern that takes exponential time (a ReDoS) or changes what the search matches (CWE-730, CWE-1333). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match: { any: [{ pattern: '$F($P, $$$R)' }, { pattern: '$F($P)' }] }
 constraints: { F: { regex: '^re\.(compile|search|match|fullmatch|findall|finditer|sub|subn|split)$' } }
 where: { $P: { from_source: { tables: [sources/django, sources/flask, sources/fastapi] } } }

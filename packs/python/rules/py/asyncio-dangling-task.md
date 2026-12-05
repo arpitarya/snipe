@@ -14,7 +14,7 @@ The task `asyncio.create_task()` or `asyncio.ensure_future()` returns is stored,
 
 **Why:** The event loop holds only a weak reference to a task; one nobody stores can be garbage-collected before it finishes.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has:

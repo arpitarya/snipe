@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The positive matcher reads directly and waits for the state it names.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

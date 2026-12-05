@@ -16,7 +16,7 @@ A transition or animation duration is at least `min` milliseconds (100 by defaul
 
 **Why:** A shorter one is an unnoticed flicker, usually a unit mistake (`ms` for `s`).
 
-```codelaw
+```snipe
 native: css/time-min-milliseconds
 ```
 

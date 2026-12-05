@@ -12,7 +12,7 @@ A class with no bases is written without empty parentheses.
 
 **Why:** The parentheses say nothing.
 
-```codelaw
+```snipe
 match:
   kind: argument_list
   regex: '^\(\s*\)$'

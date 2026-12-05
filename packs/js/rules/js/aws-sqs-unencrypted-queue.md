@@ -14,7 +14,7 @@ An AWS CDK `Queue` is not created with `QueueEncryption.UNENCRYPTED`.
 
 **Why:** Messages at rest are readable by anyone with access to the storage.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

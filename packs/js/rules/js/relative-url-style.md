@@ -14,7 +14,7 @@ The first argument of `new URL(path, base)` does not start with `./` (the upstre
 
 **Why:** `./x` and `x` resolve to the same URL against a base.
 
-```codelaw
+```snipe
 match:
   kind: new_expression
   has:

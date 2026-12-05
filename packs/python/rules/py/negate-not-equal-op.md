@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The operator says it directly.
 
-```codelaw
+```snipe
 match:
   kind: not_operator
   pattern: not $A != $B

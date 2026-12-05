@@ -12,7 +12,7 @@ The pseudo-elements `::before`, `::after`, `::first-line` and `::first-letter` a
 
 **Why:** Two colons tell pseudo-elements from pseudo-classes; the one-colon form exists only for CSS 2 compatibility.
 
-```codelaw
+```snipe
 native: css/selector-pseudo-element-colon-notation
 ```
 

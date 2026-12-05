@@ -14,7 +14,7 @@ Code under `src/` reports through `logging`, not `print()`.
 
 **Why:** `print` writes to standard output whether or not the caller wants it; a logger can be filtered, redirected and silenced.
 
-```codelaw
+```snipe
 native: py/no-print
 ```
 

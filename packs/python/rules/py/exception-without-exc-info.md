@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `exception` exists to log the traceback; turning that off leaves an `error` call under a misleading name.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

@@ -14,7 +14,7 @@ An inline element (`<a>`, `<strong>`, …) is not separated from neighbouring te
 
 **Why:** `<b>Hi</b>` on one line and `there` on the next renders `Hithere`, which the source does not show.
 
-```codelaw
+```snipe
 match:
   kind: jsx_text
   any:

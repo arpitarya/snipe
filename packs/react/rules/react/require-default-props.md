@@ -14,7 +14,7 @@ Each prop in a component's `propTypes` that is not `.isRequired` has an entry in
 
 **Why:** An optional prop with no default is `undefined` in the component, and every use of it has to guard for that.
 
-```codelaw
+```snipe
 match:
   kind: pair
   all:

@@ -12,7 +12,7 @@ A non-capturing group holding one quantified element isn't quantified again when
 
 **Why:** Two quantifiers where one does reads as a puzzle.
 
-```codelaw
+```snipe
 native: js/regexp-no-trivially-nested-quantifier
 ```
 

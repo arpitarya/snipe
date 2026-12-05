@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A bare check passes for any error, including the `TypeError` of a typo in the test itself.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "expect($F).toThrow()"

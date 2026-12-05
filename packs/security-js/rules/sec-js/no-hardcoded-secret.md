@@ -15,7 +15,7 @@ A cloud key, a token, a private key or a password is not a string literal in the
 
 **Why:** Source goes to every clone, every CI log and every build; a secret in it is as public as the repository will ever be, and removing it later does not unpublish it (CWE-798).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: string

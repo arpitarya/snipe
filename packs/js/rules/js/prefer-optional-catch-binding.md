@@ -12,7 +12,7 @@ A `catch` clause whose parameter is never used omits it.
 
 **Why:** An unused binding is noise; the optional form says the error is deliberately ignored.
 
-```codelaw
+```snipe
 match:
   kind: catch_clause
   has:

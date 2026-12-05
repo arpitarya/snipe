@@ -14,7 +14,7 @@ Assertions use `expect.soft(…)`, so a test reports every failure, not only the
 
 **Why:** In a long end-to-end test, stopping at the first failed check hides the others.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

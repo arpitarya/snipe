@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Collisions for these can be computed, so a signature or integrity check based on them can be forged.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

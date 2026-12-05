@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `None` is the only instance of its type.
 
-```codelaw
+```snipe
 match:
   pattern: isinstance($X, type(None))
 message: "Write `$X is None`"

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A `Map` or `Set` keeps its contents out of its own properties, so the `Object` methods see an empty object.
 
-```codelaw
+```snipe
 native: js/no-object-methods-with-collections
 ```
 

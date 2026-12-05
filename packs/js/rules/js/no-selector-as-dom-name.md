@@ -12,7 +12,7 @@ An id or a class name is passed without its selector prefix: `getElementById("#a
 
 **Why:** These APIs take the name itself; with `#` or `.` they look for an id or class that has that character, and find nothing.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$D.getElementById($ID)"

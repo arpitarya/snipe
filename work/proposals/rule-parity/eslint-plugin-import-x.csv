@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 consistent-type-specifier-style,same-as,,,,,,,auto,,,fork of eslint-plugin-import/consistent-type-specifier-style: counted there
 default,same-as,,,,,,,none,yes,,fork of eslint-plugin-import/default: counted there
 dynamic-import-chunkname,same-as,,,,,,,suggest,,,fork of eslint-plugin-import/dynamic-import-chunkname: counted there

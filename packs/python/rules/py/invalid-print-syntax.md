@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** In Python 3 it shifts the `print` function right, raising `TypeError`.
 
-```codelaw
+```snipe
 native: py/invalid-print-syntax
 ```
 

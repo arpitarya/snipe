@@ -17,7 +17,7 @@ Every class a CSS Module defines is read by a JavaScript or TypeScript file that
 
 A module is left alone when any importer reads it by a computed name (`styles[name]`, `styles[\`btn-${size}\`]`), spreads it, or passes it to a function: the rule cannot tell which classes that reaches, so it reports none rather than guess. A module no file imports is left alone too.
 
-```codelaw
+```snipe
 graph:
   module:
     classes: unused
@@ -31,7 +31,7 @@ fix:
 
 1. Search for the class: `styles.name`, a bracket access, and any `composes` that names it.
 2. If a component builds the name at run time, read it by a plain `styles.name` somewhere, or accept that this module is dynamic.
-3. Otherwise delete the rule (`codelaw fix --unsafe` does it when the class is the rule's only selector).
+3. Otherwise delete the rule (`snipe fix --unsafe` does it when the class is the rule's only selector).
 
 ## Examples
 

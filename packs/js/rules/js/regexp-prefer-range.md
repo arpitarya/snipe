@@ -12,7 +12,7 @@ Three or more consecutive digits or same-case letters in a class are written as 
 
 **Why:** The range is shorter and shows its bounds.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-range
 ```
 

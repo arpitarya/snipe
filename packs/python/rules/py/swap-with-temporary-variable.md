@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Tuple assignment swaps in one statement.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: assignment, pattern: $T = $A}

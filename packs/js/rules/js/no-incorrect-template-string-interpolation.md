@@ -14,7 +14,7 @@ A single- or double-quoted string does not contain `${…}`.
 
 **Why:** The text is printed literally; backticks were meant.
 
-```codelaw
+```snipe
 
 match:
   kind: string

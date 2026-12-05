@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** They are naive; converting `datetime.min` to another zone can overflow.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   regex: '^datetime\.datetime\.(min|max)$'

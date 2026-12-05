@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Disk budget — the repository's disk-budget law (L9 in codelaw, L14 in fux and
+"""Disk budget — the repository's disk-budget law (L9 in snipe, L14 in fux and
 sheetpane; the record that owns this hook says which).
 
 The budget lives in one place, work/MACHINE.md §Disk budget's `budget` row.

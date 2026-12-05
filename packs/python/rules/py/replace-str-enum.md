@@ -14,7 +14,7 @@ A class whose bases are `str` and `enum.Enum` (`Enum` imported from `enum`, or `
 
 **Why:** `StrEnum` says the members are strings in one base, and keeps `f"{Color.RED}"` the value on every Python from 3.11, where `str, Enum` changed to print the member's name.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   all:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The direct comparison says the same and avoids overflow and NaN surprises.
 
-```codelaw
+```snipe
 match:
   pattern: "$A - $B > 0"
 message: "Compare directly"

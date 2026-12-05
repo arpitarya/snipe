@@ -14,7 +14,7 @@ Google Analytics is not loaded with a raw `<script>` tag.
 
 **Why:** A raw tag blocks or races page loading; `@next/third-parties/google` (or `next/script`) loads it at the right time.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

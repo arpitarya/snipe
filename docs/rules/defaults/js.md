@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#js).
 
-- **Installed by `codelaw init` when:** a JavaScript or TypeScript file.
+- **Installed by `snipe init` when:** a JavaScript or TypeScript file.
 - **Rules:** 970 — 0 on, 165 on with `preview = true`, 543 off in an opt-in preset, 262 in no preset.
 
 ## Presets
@@ -13,7 +13,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 |---|---|--:|---|---|
 | `js/recommended` | yes, once the pack is installed | 161 | 146 error, 15 warn | The correctness core of ESLint's recommended preset (@eslint/js 10.0.1), eslint-plugin-promise 7.3.0's recommended, and the rules Biome 2.6.4 recommends that no other tool has (W-139), reimplemented |
 | `js/typescript` | when the repo has TypeScript | 4 | 4 error | The four core rules typescript-eslint's eslint-recommended switches on for TypeScript (8.71.2) |
-| `js/conventions` | no — opt in | 3 | 3 error | House conventions from codelaw's starter catalogue |
+| `js/conventions` | no — opt in | 3 | 3 error | House conventions from snipe's starter catalogue |
 | `js/project` | no — opt in | 8 | 4 error, 4 warn | The rules that read the whole repo, so they build the project graph: exports nothing imports (knip's exports and types), and eslint-plugin-import 2.32.0's recommended rules that read another module (named, default, namespace, no-named-as-default, no-named-as-default-member, W-175), and two Biome rules that read the project (no-private-imports, no-undeclared-classes, W-199) |
 | `js/size` | no — opt in | 5 | 5 warn | Size limits: lines per file and function, parameters, complexity and nesting depth (ESLint's defaults) |
 | `js/markers` | no — opt in | 3 | 3 error | TODO comments with a ticket (and a date when asked), no focused tests, skipped tests with a reason and an expiry |
@@ -21,7 +21,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | `js/strict` | no — opt in | 326 | 326 error | eslint-plugin-unicorn 79.0.0 recommended, reimplemented: the stricter, opinionated rules |
 | `js/taste` | no — opt in | 16 | 16 warn | ESLint's style-only rules and two TSLint ones, which no defect stands behind |
 | `js/sonarjs` | no — opt in | 162 | 162 error | eslint-plugin-sonarjs 4.2.2 recommended, reimplemented from its documented behaviour (LGPL-3.0: no code, text or tests used) |
-| `js/regexp` | no — opt in | 58 | 52 error, 6 warn | eslint-plugin-regexp 3.3.2's recommended rules, reimplemented on codelaw's own regular-expression parser (W-139) |
+| `js/regexp` | no — opt in | 58 | 52 error, 6 warn | eslint-plugin-regexp 3.3.2's recommended rules, reimplemented on snipe's own regular-expression parser (W-139) |
 
 ## Rules
 

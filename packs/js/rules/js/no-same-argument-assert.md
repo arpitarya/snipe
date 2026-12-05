@@ -14,7 +14,7 @@ An equality assertion does not compare an expression with itself.
 
 **Why:** It always passes (or always fails, for `notEqual`), so the test checks nothing.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

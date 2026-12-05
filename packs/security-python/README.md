@@ -1,15 +1,15 @@
-# `codelaw-rules-security-python`
+# `snipe-rules-security-python`
 
-codelaw's Python security rules (Bandit's set, Django, Flask, FastAPI, ML loaders) — one of codelaw's first-party rule packs
-([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as `codelaw-rules-security-python` (L6 decision 11).
+snipe's Python security rules (Bandit's set, Django, Flask, FastAPI, ML loaders) — one of snipe's first-party rule packs
+([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as `snipe-rules-security-python` (L6 decision 11).
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:py/recommended", "codelaw:sec-py/recommended"]
+# snipe.toml
+extends = ["snipe:py/recommended", "snipe:sec-py/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` does not add it: a security pack is chosen, not detected.
+`snipe init` does not add it: a security pack is chosen, not detected.
 
 ## Presets
 
@@ -24,7 +24,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -43,8 +43,8 @@ heuristic ones, at `warn`, so a team can start without noise.
 ([SR-RULE-FORMAT](../../records/0112_rule-format.md) decision 2a), so
 
 - its finding names the CWE (`sec-py/<rule> (CWE-79) …`);
-- `codelaw rules --tag cwe:79` and `--tag owasp:A05` find it, and
-  `codelaw rules --security-coverage` puts it in the OWASP Top 10:2025 matrix;
+- `snipe rules --tag cwe:79` and `--tag owasp:A05` find it, and
+  `snipe rules --security-coverage` puts it in the OWASP Top 10:2025 matrix;
 - SARIF carries its `security` and `external/cwe/cwe-<n>` tags and a
   `security-severity` that GitHub code scanning ranks by
   ([SR-CLI-MCP](../../records/0115_cli-and-mcp.md) decision 4).
@@ -113,7 +113,7 @@ heuristic ones, at `warn`, so a team can start without noise.
 | `sec-py/no-cleartext-http` | `requests` and `httpx` are not called with an `http://` URL, except for localhost | 319 | A04 | manual | recommended |
 | `sec-py/no-stack-trace-response` | A response does not contain `traceback.format_exc()` or the text of the exception | 209 | A10 | manual | recommended |
 
-A rule that says `suggest` has a `fix:` that `codelaw fix --unsafe` applies to
+A rule that says `suggest` has a `fix:` that `snipe fix --unsafe` applies to
 the common shape of the code; a match of another shape stays `manual`, with
 the steps in the rule's *How to fix*. Three rules the catalogue called
 `suggest` are `manual` here, because no edit of the code alone is right:
@@ -160,7 +160,7 @@ through a function of your own.
 This pack accounts for every check of
 [Bandit](https://bandit.readthedocs.io/en/latest/plugins/index.html)
 (Apache-2.0) and the Ruff `S` rules (MIT) that mirror it. The rules are
-written for codelaw; `ported_from:` names the Bandit and Ruff ids they cover
+written for snipe; `ported_from:` names the Bandit and Ruff ids they cover
 ([NOTICE](NOTICE)).
 
 | Bandit | Ruff | status | where |

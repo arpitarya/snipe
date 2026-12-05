@@ -16,7 +16,7 @@ outside the component.
 **Why:** A missing dependency makes the hook keep a stale value; an outside value in the list does
 nothing.
 
-```codelaw
+```snipe
 native: react/exhaustive-deps
 ```
 

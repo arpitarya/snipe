@@ -14,7 +14,7 @@ A `for` loop whose update (`i++`, `i = …`, `x.next()`) changes nothing its con
 
 **Why:** Such a loop never ends, or ends for a reason the reader can't see.
 
-```codelaw
+```snipe
 native: js/misplaced-loop-counter
 ```
 

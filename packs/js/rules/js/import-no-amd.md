@@ -14,7 +14,7 @@ Modules use `import` and `export`, not AMD's `define([deps], factory)` or `requi
 
 **Why:** AMD needs a loader such as RequireJS at run time, and bundlers and type checkers cannot see its dependencies statically.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, regex: ^(define|require)$, pattern: $F }

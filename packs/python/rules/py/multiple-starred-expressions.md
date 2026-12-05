@@ -13,7 +13,7 @@ An unpacking assignment has at most one starred target.
 
 **Why:** Two starred targets are ambiguous and a `SyntaxError`.
 
-```codelaw
+```snipe
 native: py/multiple-starred-expressions
 ```
 

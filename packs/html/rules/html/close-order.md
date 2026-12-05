@@ -14,7 +14,7 @@ Every element whose end tag is required is closed, and no end tag closes an elem
 
 **Why:** Browsers repair mismatched tags by guessing, and the guess often nests content differently from what the author meant.
 
-```codelaw
+```snipe
 native: html/close-order
 ```
 

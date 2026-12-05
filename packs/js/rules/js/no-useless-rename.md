@@ -12,7 +12,7 @@ An import, export or destructuring does not rename a name to itself (`{ a as a }
 
 **Why:** The rename does nothing.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: import_specifier

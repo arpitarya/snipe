@@ -12,7 +12,7 @@ A type assertion is written `x as T`, not `<T>x`.
 
 **Why:** The angle-bracket form cannot be used in TSX and reads like a generic.
 
-```codelaw
+```snipe
 match:
   kind: type_assertion
   all:

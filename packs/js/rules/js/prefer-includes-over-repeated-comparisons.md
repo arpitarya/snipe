@@ -13,7 +13,7 @@ A value compared with `===` against three candidates joined by `||` is tested wi
 
 **Why:** The list names the candidates once and the value once.
 
-```codelaw
+```snipe
 utils:
   operand:
     not:

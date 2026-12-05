@@ -13,7 +13,7 @@ A promise's value is asserted with `await expect(promise).resolves.<matcher>(…
 
 **Why:** `resolves` keeps the promise inside the assertion, so a rejection fails with the assertion's message, and the form matches `rejects`.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

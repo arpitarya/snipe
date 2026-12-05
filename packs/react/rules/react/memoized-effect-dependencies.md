@@ -14,7 +14,7 @@ A value listed in an effect's dependency array is not an object, array or functi
 
 **Why:** A value made on every render is a new dependency on every render, so the effect runs every time.
 
-```codelaw
+```snipe
 utils:
   comp-or-hook:
     any:

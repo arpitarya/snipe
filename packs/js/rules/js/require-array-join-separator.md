@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The default comma is easy to forget and looks like a mistake.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.join()"
 message: "Pass the separator to `.join()`"

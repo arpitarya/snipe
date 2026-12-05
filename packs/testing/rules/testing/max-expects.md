@@ -15,7 +15,7 @@ A test body holds at most five `expect` statements; the sixth is reported. (The 
 
 **Why:** A test that asserts many things stops at the first failure and hides the rest; smaller tests each report their own.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `remove()` needs no reference to the parent.
 
-```codelaw
+```snipe
 match:
   pattern: "$P.removeChild($N)"
 message: "Use `.remove()`"

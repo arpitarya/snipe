@@ -4,4 +4,4 @@ version = "0.0.0"
 requires-python = ">=3.11"
 
 [dependency-groups]
-dev = ["codelaw", "codelaw-rules-data", "codelaw-skills"]
+dev = ["snipe", "snipe-rules-data", "snipe-skills"]

@@ -15,7 +15,7 @@ since: 0.3.0
 
 **Why:** A command string is parsed by a shell, so a value spliced into it can add commands with `;`, `&&` or `$(…)` (CWE-78).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: exec($CMD)

@@ -13,7 +13,7 @@ A parameter that defaults to `None` is annotated `T | None`, not just `T`.
 
 **Why:** PEP 484 removed implicit Optional; type checkers then report every call that passes `None`.
 
-```codelaw
+```snipe
 match:
   kind: typed_default_parameter
   all:

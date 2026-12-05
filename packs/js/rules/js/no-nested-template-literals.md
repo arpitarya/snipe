@@ -14,7 +14,7 @@ A template literal is not nested inside another's `${…}`.
 
 **Why:** Nested backticks are hard to read and to match up.
 
-```codelaw
+```snipe
 
 match:
   kind: template_string

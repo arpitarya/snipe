@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python raises `TypeError: 'X' object does not support the asynchronous context manager protocol` when the block is entered.
 
-```codelaw
+```snipe
 native: py/not-async-context-manager
 ```
 

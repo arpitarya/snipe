@@ -12,7 +12,7 @@ Hexadecimal digits in `\x`, `\u` and `\u{…}` escapes are upper case.
 
 **Why:** Mixed case makes the same character look like two; one case is easier to search for.
 
-```codelaw
+```snipe
 
 match:
   kind: escape_sequence

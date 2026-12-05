@@ -12,7 +12,7 @@ A regular-expression literal does not begin with `=`.
 
 **Why:** It reads like the division-assignment operator `/=`.
 
-```codelaw
+```snipe
 
 match:
   kind: regex

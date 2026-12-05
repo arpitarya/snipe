@@ -2,7 +2,7 @@ import csv,json,collections,os,sys
 M=os.path.dirname(os.path.abspath(__file__))+'/'; P=os.path.dirname(M[:-1])+'/'
 s=json.load(open(P+'summary.json'))
 CL=['covered','port','types','layout','planned','needs-data','out-of-scope','same-as','skip','retired']
-print('TOOLTABLE'); print('| tool | version | rules | '+' | '.join(CL)+' | applicable | codelaw covers |'); print('|---|---|--:|'+'--:|'*len(CL)+'--:|--:|')
+print('TOOLTABLE'); print('| tool | version | rules | '+' | '.join(CL)+' | applicable | snipe covers |'); print('|---|---|--:|'+'--:|'*len(CL)+'--:|--:|')
 T=collections.Counter()
 for t in sorted(s, key=lambda k:-s[k]['total']):
     if t=='prettier': continue
@@ -22,10 +22,10 @@ def tranche(r):
     if r['tool'] in ('ruff','pylint'): return 'A' if r['priority']=='P1' else 'D'
     if r['tool']=='eslint-plugin-unicorn': return 'B'
     return 'A' if r['priority']=='P1' else 'C'
-cl=json.load(open(M+'codelaw.json')); now=collections.Counter(r[0] for r in cl)
+cl=json.load(open(M+'snipe.json')); now=collections.Counter(r[0] for r in cl)
 pp=collections.defaultdict(collections.Counter)
 for r in ports: pp[r['proposed_pack']][tranche(r)]+=1
-print('PACKTABLE'); print('| pack | codelaw today | + A | + B | + C | + D | + E | after all |'); print('|---|--:|--:|--:|--:|--:|--:|--:|')
+print('PACKTABLE'); print('| pack | snipe today | + A | + B | + C | + D | + E | after all |'); print('|---|--:|--:|--:|--:|--:|--:|--:|')
 tot=collections.Counter()
 for pk in sorted(set(now)|set(pp)):
     a=now.get(pk,0); p=pp.get(pk,{})
@@ -38,7 +38,7 @@ for r in ports: TT[tranche(r)][r['tool']]+=1
 print('TRANCHES')
 for k in 'ABCDE': print(k, sum(TT[k].values()), ', '.join(f'{t} {n}' for t,n in TT[k].most_common()))
 fx=collections.Counter(r['proposed_fix'] for r in ports); print('FIX', dict(fx))
-print('UNLINKED', sum(1 for r in allr if r['codelaw'].endswith('*')))
+print('UNLINKED', sum(1 for r in allr if r['snipe'].endswith('*')))
 A=[r for r in ports if tranche(r)=='A']
 print('ALIST')
 for t in sorted({r['tool'] for r in A}): print(f"- **{t}** ({sum(1 for r in A if r['tool']==t)}): "+', '.join(f"`{r['upstream_id']}`" for r in A if r['tool']==t))

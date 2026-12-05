@@ -14,7 +14,7 @@ A `resize` or `scroll` listener that reads layout (`offsetWidth`, `offsetHeight`
 
 **Why:** Layout reads in high-frequency events are a common source of jank.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

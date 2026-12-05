@@ -14,7 +14,7 @@ A `@Method()` isn't marked `private` or `protected`.
 **Why:** A `@Method()` is part of the element's public API; hiding it in TypeScript contradicts
 that.
 
-```codelaw
+```snipe
 native: stencil/methods-must-be-public
 ```
 

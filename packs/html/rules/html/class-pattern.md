@@ -16,7 +16,7 @@ A class name matches `pattern`, kebab-case by default.
 
 **Why:** Consistent names are predictable.
 
-```codelaw
+```snipe
 native: html/class-pattern
 ```
 

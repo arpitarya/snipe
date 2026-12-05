@@ -12,7 +12,7 @@ A regular expression's flags are in alphabetical order: `gim`, not `mig`.
 
 **Why:** One order makes flags easy to compare.
 
-```codelaw
+```snipe
 native: js/regexp-sort-flags
 ```
 

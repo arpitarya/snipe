@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A test whose answer is already known is dead logic, often a sign that a different variable was meant.
 
-```codelaw
+```snipe
 native: js/no-gratuitous-expressions
 ```
 

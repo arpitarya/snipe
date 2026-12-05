@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The description is what a debugger and `String(symbol)` show; without it every symbol looks the same.
 
-```codelaw
+```snipe
 match:
   pattern: Symbol()
   any:

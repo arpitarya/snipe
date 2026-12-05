@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `cElementTree` was removed in Python 3.9.
 
-```codelaw
+```snipe
 match:
   kind: dotted_name
   regex: '^xml\.etree\.cElementTree$'

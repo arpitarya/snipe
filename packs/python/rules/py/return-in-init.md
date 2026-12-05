@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Returning anything but `None` from `__init__` raises TypeError.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: '^return\s+\S'

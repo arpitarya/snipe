@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `if is_ready == True:` compares the function object, not its result, and is always false.
 
-```codelaw
+```snipe
 native: py/comparison-with-callable
 ```
 

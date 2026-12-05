@@ -14,7 +14,7 @@ A `.length` or `.size` is not compared as less than 0.
 
 **Why:** It is never negative, so the branch is dead; usually `=== 0` was meant.
 
-```codelaw
+```snipe
 
 match:
   kind: binary_expression

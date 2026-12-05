@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-deps` (npm) · `codelaw-rules-deps` (PyPI) |
+| **Pack** | `@snipe/rules-deps` (npm) · `snipe-rules-deps` (PyPI) |
 | **Languages** | JSON, TOML |
-| **Turned on by** | `codelaw:deps/recommended` at `error` |
+| **Turned on by** | `snipe:deps/recommended` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (only the package manager can write its lockfile, and codelaw never runs installers) |
+| **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (only the package manager can write its lockfile, and snipe never runs installers) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Files** | only `**/package.json`, `**/pyproject.toml` |
@@ -34,26 +34,26 @@ A dependency's finding is on its manifest line; one about the whole file on its 
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-deps
-pip install codelaw-rules-deps
+npm install --save-dev @snipe/rules-deps
+pip install snipe-rules-deps
 ```
 
-**Then extend a preset that turns it on** — `codelaw:deps/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:deps/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:deps/recommended"]
+extends = ["snipe:deps/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -79,7 +79,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -93,13 +93,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "deps/lockfile-sync" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "deps/lockfile-sync": {"severity": "warn"}
     }
@@ -109,16 +109,16 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
 - **JSON** has no comments: switch the rule off for the file with a scope, or use the baseline.
-- **TOML:** `# codelaw-ignore deps/lockfile-sync: <reason>`
-- **Dated:** `# codelaw-ignore deps/lockfile-sync expires=2026-12-31 by=you@example.com: <reason>`
+- **TOML:** `# snipe-ignore deps/lockfile-sync: <reason>`
+- **Dated:** `# snipe-ignore deps/lockfile-sync expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule deps/lockfile-sync --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule deps/lockfile-sync --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -126,9 +126,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain deps/lockfile-sync       # what it wants, why, how to fix
-codelaw check --rule deps/lockfile-sync  # only this rule
-codelaw config --print --for <file>      # the resolved setting, and where it came from
+snipe explain deps/lockfile-sync       # what it wants, why, how to fix
+snipe check --rule deps/lockfile-sync  # only this rule
+snipe config --print --for <file>      # the resolved setting, and where it came from
 ```
 
 ## How to fix

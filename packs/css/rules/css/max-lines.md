@@ -21,7 +21,7 @@ in a page.
 
 **Why:** A very long stylesheet mixes concerns, is slow to read and review,
 and makes it hard to see which rule wins. Neither stylelint nor Biome has a
-rule for it, so these defaults are codelaw's own. The `css/size` preset turns
+rule for it, so these defaults are snipe's own. The `css/size` preset turns
 it on; give partials their own limit with a scope (for example `files =
 ["**/_*.scss"]` at 150).
 
@@ -29,7 +29,7 @@ A line holding code and a comment counts as code. The finding is reported
 once, on the first line over the limit: "412 lines (max 300; blank lines and
 comments not counted)".
 
-```codelaw
+```snipe
 native: css/max-lines
 ```
 

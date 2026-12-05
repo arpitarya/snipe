@@ -14,7 +14,7 @@ A regular expression literal doesn't match ASCII control characters (`\x00`–`\
 
 **Why:** Control characters rarely appear in text, so matching them is usually an escaping mistake.
 
-```codelaw
+```snipe
 match:
   kind: regex_pattern
   regex: \\x[01][0-9a-fA-F]|\\u00[01][0-9a-fA-F]|[\x00-\x1f]

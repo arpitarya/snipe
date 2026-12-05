@@ -14,7 +14,7 @@ A function expression with a name, assigned to a variable, a property or an obje
 
 **Why:** Stack traces show the function's own name; when it differs from the binding, the trace points nowhere a reader can search.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: variable_declarator

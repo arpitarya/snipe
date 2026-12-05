@@ -14,7 +14,7 @@ A chai `expect(…)` statement ends in an assertion, not in a language chain suc
 
 **Why:** `expect(x).to.be;` asserts nothing and always passes.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   regex: '^expect\((?s:.*)\)(\.(to|be|been|is|that|which|and|has|have|with|at|of|same|but|does|still|also|not|deep|nested|own|ordered|any|all))+;?$'

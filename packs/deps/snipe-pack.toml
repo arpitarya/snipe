@@ -1,0 +1,6 @@
+name = "@snipe/rules-deps"
+version = "0.5.1"
+min_snipe = "0.4.0"
+languages = ["json", "yaml", "toml"]
+presets = ["deps/recommended"]
+description = "snipe's dependency rules: vulnerable packages and the version to move to, latest versions, licences, lockfiles in sync, monorepo version drift, runtime versions that agree (SR-RULE-PACKS)"

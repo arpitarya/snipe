@@ -13,7 +13,7 @@ Built-in constructors are called with `new` (`new Map()`, `new Date()`); `Symbol
 
 **Why:** Some constructors work without `new` and some throw; `new` everywhere is one rule to remember. `Date()` without `new` even returns a string.
 
-```codelaw
+```snipe
 
 match:
   kind: call_expression

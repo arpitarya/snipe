@@ -26,7 +26,7 @@ ball: agent
 
 ## Why this exists
 
-codelaw has a type program for TypeScript only ([SR-TYPES](../../records/0117_types.md), W-105: `type:` questions are a load error outside `typescript`/`tsx`). For Python it has the per-file semantic model (`crates/codelaw-semantic`: scopes, bindings, references, imports), which answers *which binding does this name resolve to* — not *what type is this value*, *which class is this a subclass of*, *what does this call return* or *is this name bound on every path here*. W-139's python strand left these rows unbuilt rather than fake them syntactically (W-139's hazard: *a rule that needs types waits … do not fake it syntactically*). This item is where they wait, so none is orphaned when W-139 closes.
+snipe has a type program for TypeScript only ([SR-TYPES](../../records/0117_types.md), W-105: `type:` questions are a load error outside `typescript`/`tsx`). For Python it has the per-file semantic model (`crates/snipe-semantic`: scopes, bindings, references, imports), which answers *which binding does this name resolve to* — not *what type is this value*, *which class is this a subclass of*, *what does this call return* or *is this name bound on every path here*. W-139's python strand left these rows unbuilt rather than fake them syntactically (W-139's hazard: *a rule that needs types waits … do not fake it syntactically*). This item is where they wait, so none is orphaned when W-139 closes.
 
 ## The rows, by the question they need
 
@@ -43,9 +43,9 @@ codelaw has a type program for TypeScript only ([SR-TYPES](../../records/0117_ty
 
 | step | what we do | state |
 |---|---|---|
-| 1 | Propose the Python counterpart of SR-TYPES: what answers each question above, and its cost against L8 | ✅ [SR-PY-INFERENCE](../../records/0120_python-inference.md) (0120): four lazy layers — scope facts on the per-file model, a flow pass (`codelaw_semantic::python_flow`), an in-file class table, literal typing; no type checker; the one question for the decider is its decision 8 |
+| 1 | Propose the Python counterpart of SR-TYPES: what answers each question above, and its cost against L8 | ✅ [SR-PY-INFERENCE](../../records/0120_python-inference.md) (0120): four lazy layers — scope facts on the per-file model, a flow pass (`snipe_semantic::python_flow`), an in-file class table, literal typing; no type checker; the one question for the decider is its decision 8 |
 | 2 | Build the cheapest layer that answers a group (scope facts first) | ✅ scope facts (`py_scope.rs`), flow (`semantic/py_flow.rs` + `native/py_flow.rs`), class hierarchy in-file (`py_classes.rs`), value types in one file (`py_values.rs`) |
-| 3 | Write each row fresh (Ruff 0.16.9 source and tests; Pylint 4.1.3 behaviour from its functional tests only, never code, L2), its cases and fix class; `codelaw test packs/python` 0 failed | ✅ 37 of 38 rows (below); the last, `boolean-datetime`, ruled not-applicable 2026-11-09 (*Left*) |
+| 3 | Write each row fresh (Ruff 0.16.9 source and tests; Pylint 4.1.3 behaviour from its functional tests only, never code, L2), its cases and fix class; `snipe test packs/python` 0 failed | ✅ 37 of 38 rows (below); the last, `boolean-datetime`, ruled not-applicable 2026-11-09 (*Left*) |
 
 ## Built (2026-11-08) — 30 `preview` rules, in no preset
 
@@ -77,7 +77,7 @@ Not rebuilt: Pylint's `assigning-non-slot` is W-139-ruff's `py/non-slot-assignme
 
 | row | question | state |
 |---|---|---|
-| `boolean-datetime` (W1502) | *is this a `datetime.time`* — and Pylint reports it only below Python 3.5; under codelaw's 3.9+ floor it can never fire | **Ruled not-applicable** — Arpit, 2026-11-09 (voice): *"Not applicable."* Not built; class set to `not-applicable` in `work/proposals/rule-parity/pylint.csv` 2026-11-15; closed |
+| `boolean-datetime` (W1502) | *is this a `datetime.time`* — and Pylint reports it only below Python 3.5; under snipe's 3.9+ floor it can never fire | **Ruled not-applicable** — Arpit, 2026-11-09 (voice): *"Not applicable."* Not built; class set to `not-applicable` in `work/proposals/rule-parity/pylint.csv` 2026-11-15; closed |
 
 Across files: every override, abstract and `__init__` row stops at a base class this file imports; the project graph carrying class facts (bases, methods, decorators) would let `py_classes.rs` follow them. That is the next record step, not built — the shape is W-177's question.
 

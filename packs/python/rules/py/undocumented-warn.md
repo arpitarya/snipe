@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `WARN` is an undocumented alias.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   regex: '^logging\.WARN$'

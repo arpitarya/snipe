@@ -14,7 +14,7 @@ A file does not declare a variable, function, class or parameter named like one 
 
 **Why:** The declaration hides the built-in for the rest of the scope, and code that expects the real one breaks.
 
-```codelaw
+```snipe
 match:
   kind: identifier
 where:

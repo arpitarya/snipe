@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The bitwise trick only works for values in 32-bit range and hides what it is for.
 
-```codelaw
+```snipe
 match:
   pattern: "$X | 0"
 message: "Use `Math.trunc()`"

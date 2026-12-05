@@ -16,7 +16,7 @@ A function returns only values TypeScript knows the type of.
 **Why:** A returned `any` takes the place of the function's declared result: every caller gets an
 unchecked value, however carefully the function is typed.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   has: { pattern: $E, stopBy: neighbor }

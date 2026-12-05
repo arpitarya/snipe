@@ -14,7 +14,7 @@ A file with a default export and no named exports, whose default is a named clas
 
 **Why:** When the file is named after what it exports, an import and the file it comes from are easy to match.
 
-```codelaw
+```snipe
 native: js/file-name-differ-from-class
 ```
 

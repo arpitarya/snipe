@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Reading the state once races the page; a web-first assertion waits for it.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

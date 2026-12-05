@@ -14,7 +14,7 @@ A file holds at least one statement; one with only comments or whitespace is rep
 
 **Why:** An empty file is a leftover or a placeholder that a build still picks up.
 
-```codelaw
+```snipe
 
 match:
   kind: program

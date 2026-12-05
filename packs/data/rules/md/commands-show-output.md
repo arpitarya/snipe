@@ -12,7 +12,7 @@ A code block in which every line is a command starting with `$` drops the `$`. A
 
 **Why:** Readers copy commands straight from the block, and a pasted `$` makes every one of them fail.
 
-```codelaw
+```snipe
 native: md/commands-show-output
 ```
 

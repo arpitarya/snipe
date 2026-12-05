@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** It opens a socket that accepts a logging configuration, which can name any callable to run, so anyone who can connect runs code (CWE-94).
 
-```codelaw
+```snipe
 match:
   kind: call
   all: [{ has: { field: function, regex: '^(logging\.)?config\.listen$' } }]

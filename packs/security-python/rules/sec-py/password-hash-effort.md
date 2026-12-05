@@ -14,7 +14,7 @@ A password is not hashed with a plain `hashlib` digest, `pbkdf2_hmac` runs at le
 
 **Why:** A fast hash lets an attacker who has the table test billions of guesses per second (CWE-916).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

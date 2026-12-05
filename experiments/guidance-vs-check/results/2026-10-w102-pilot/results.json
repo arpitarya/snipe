@@ -2,11 +2,11 @@
   "meta": {
     "agent": "claude",
     "model": "claude-opus-5-5",
-    "codelaw": "codelaw 0.2.0",
+    "snipe": "snipe 0.2.0",
     "started": "2026-10-28T08:59:51",
     "arms": {
       "A": "AGENTS.md only",
-      "B": "A + the codelaw MCP server and the rule pages",
+      "B": "A + the snipe MCP server and the rule pages",
       "C": "B + a Fux index over the docs and the rule pages"
     },
     "runs": 1,
@@ -51,7 +51,7 @@
       "{max_turns}"
     ],
     "fux": "/Users/arpitarya/.local/bin/fux",
-    "work": "/var/folders/jh/xlrx0c9d7_vgkqm9xbjvf7d40000gn/T/codelaw-w102/2026-10-w102"
+    "work": "/var/folders/jh/xlrx0c9d7_vgkqm9xbjvf7d40000gn/T/snipe-w102/2026-10-w102"
   },
   "summary": {
     "A": {

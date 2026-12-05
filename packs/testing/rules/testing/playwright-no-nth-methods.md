@@ -15,7 +15,7 @@ A locator is made unique by what it matches, not narrowed with `.first()`, `.las
 
 **Why:** Position-based locators break when the order of the page changes, and pick the wrong element silently.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

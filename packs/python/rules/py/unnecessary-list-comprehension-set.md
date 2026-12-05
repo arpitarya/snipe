@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The list is built only to be thrown away.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

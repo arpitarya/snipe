@@ -12,7 +12,7 @@ A backspace in a class is written `\x08`, not `[\b]`, which reads as a word boun
 
 **Why:** `\b` means two things; one of them is rare.
 
-```codelaw
+```snipe
 native: js/regexp-no-escape-backspace
 ```
 

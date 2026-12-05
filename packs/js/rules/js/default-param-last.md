@@ -14,7 +14,7 @@ Parameters with default values come after the ones without.
 
 **Why:** A default before a required parameter only applies when the caller passes `undefined` explicitly, so it is effectively never used.
 
-```codelaw
+```snipe
 
 utils:
   defaulted: { any: [{kind: assignment_pattern}, {kind: required_parameter, has: { field: value, regex: "." }}] }

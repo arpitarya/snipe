@@ -12,7 +12,7 @@ since: 0.1.0
 
 **Why:** `setattr` with a constant name is no safer than an assignment, only harder to read.
 
-```codelaw
+```snipe
 native: py/setattr-with-constant
 ```
 

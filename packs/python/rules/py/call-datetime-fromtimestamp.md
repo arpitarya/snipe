@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Without one it returns a naive local time.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: datetime.datetime.fromtimestamp($T)

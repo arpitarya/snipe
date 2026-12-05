@@ -12,7 +12,7 @@ A `for…of` loop over `items || []` (or `items ?? []`) is an `if (items)` aroun
 
 **Why:** The guard says the source may be missing; the fallback hides that inside the loop header.
 
-```codelaw
+```snipe
 utils:
   path:
     any:

@@ -14,7 +14,7 @@ In a stub, a parameter that can take no value is annotated `Never`, not `NoRetur
 
 **Why:** The two mean the same bottom type, but a parameter that "does not return" reads as nonsense; `Never` says what it is.
 
-```codelaw
+```snipe
 match:
   kind: type
   all:

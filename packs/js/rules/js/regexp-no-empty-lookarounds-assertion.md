@@ -14,7 +14,7 @@ A lookaround doesn't match the empty string: `(?=)`, `(?=a*)`. A positive one th
 
 **Why:** The assertion asserts nothing.
 
-```codelaw
+```snipe
 native: js/regexp-no-empty-lookarounds-assertion
 ```
 

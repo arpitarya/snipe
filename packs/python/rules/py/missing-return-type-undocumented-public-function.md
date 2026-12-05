@@ -14,7 +14,7 @@ A public function or method — its name does not start with `_` — has a retur
 
 **Why:** An annotated return type lets a type checker check every caller, and tells the reader what comes back.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

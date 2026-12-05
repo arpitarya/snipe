@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `text` is the current name for the same option.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   all:

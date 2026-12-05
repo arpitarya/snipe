@@ -41,7 +41,7 @@ ball: none
 
 The build landed in `cac70ed3` (and `d7b7b612`, the scss snapshots) but this file was never updated or archived; closed here from the tree.
 
-- **Rules:** `js/complexity`, `py/complexity`, `js/max-depth`, `py/max-depth` (in `js/size`, `py/size`); `react/component-max-lines`, `react/max-props`, `react/max-jsx-depth` (new opt-in `react/size`); `data/codeowners-coverage` (`codelaw-native/src/codeowners.rs`; preset `data/codeowners`; `[codeowners]` in SR-CONFIG); each with cases and a rule page.
+- **Rules:** `js/complexity`, `py/complexity`, `js/max-depth`, `py/max-depth` (in `js/size`, `py/size`); `react/component-max-lines`, `react/max-props`, `react/max-jsx-depth` (new opt-in `react/size`); `data/codeowners-coverage` (`snipe-native/src/codeowners.rs`; preset `data/codeowners`; `[codeowners]` in SR-CONFIG); each with cases and a rule page.
 - **Records:** SR-RULE-PACKS decisions 15–16 and the `react` row; SR-CONFIG `[codeowners]`; SR-ARCHITECTURE; SR-RULE-AUTHORING.
 - **Corpus counts:** `js/complexity` 1, `js/max-depth` 15, `py/complexity` 20, `py/max-depth` 58, `react/max-jsx-depth` 60, `react/component-max-lines` 0, `react/max-props` 0, `data/codeowners-coverage` 0.
 - **Left, to the backlog:** no L8 measurement (B-067); `react/max-jsx-depth`'s 60 corpus findings at depth 6 before `react/size` joins a default preset (B-068, the decider's).

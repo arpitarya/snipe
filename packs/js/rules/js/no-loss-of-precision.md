@@ -15,7 +15,7 @@ A number literal can be represented exactly as a JavaScript number.
 **Why:** A literal with more precision than a double holds is silently rounded, so the code doesn't
 mean what it says.
 
-```codelaw
+```snipe
 native: js/no-loss-of-precision
 ```
 

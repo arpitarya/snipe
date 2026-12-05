@@ -13,7 +13,7 @@ A property with a flow-relative equivalent uses it: `margin-left` is `margin-inl
 
 **Why:** The layout then follows the writing direction.
 
-```codelaw
+```snipe
 native: css/property-layout-mappings
 ```
 

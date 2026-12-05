@@ -14,7 +14,7 @@ Taking the standard-library imports first, then the others, then relative ones, 
 
 **Why:** Imports of one package split by another's hide that two lines import from the same place, and make the block harder to sort.
 
-```codelaw
+```snipe
 native: py/ungrouped-imports
 ```
 

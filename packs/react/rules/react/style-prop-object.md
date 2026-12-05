@@ -13,7 +13,7 @@ The `style` prop is an object (`style={{ color: "red" }}`), not a string, number
 
 **Why:** React throws on a string `style`; it expects a map of properties.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^style\b'

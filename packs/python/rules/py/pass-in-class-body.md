@@ -13,7 +13,7 @@ A stub class body that has other statements has no `pass`.
 
 **Why:** `pass` is only needed in an empty body, and stubs use `...` for that.
 
-```codelaw
+```snipe
 match:
   kind: pass_statement
   inside: {kind: block, has: {nthChild: 2}, inside: {kind: class_definition}}

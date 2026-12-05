@@ -15,7 +15,7 @@ A test does not call `expect` inside an `if`, a `switch`, a `catch`, a `? :` or 
 
 **Why:** A conditional assertion passes when the condition is false, so the test can pass while checking nothing.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

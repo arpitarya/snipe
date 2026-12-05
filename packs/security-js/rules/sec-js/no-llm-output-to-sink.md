@@ -14,7 +14,7 @@ The text a model SDK returns (OpenAI, Anthropic, Vercel AI) is not passed to `ev
 
 **Why:** Model output follows its input, so a prompt injected through a web page, an email or a file can make it write code, markup or SQL that then runs with the program's rights (CWE-94, CWE-79).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: eval($V)

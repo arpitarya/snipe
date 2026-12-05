@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The conversion does nothing.
 
-```codelaw
+```snipe
 match:
   pattern: int($X)
 constraints:

@@ -13,7 +13,7 @@ An `if` whose test is an `isinstance`, `issubclass` or `callable` check, and who
 
 **Why:** `TypeError` is the exception for a value of the wrong type; callers catch it by that name.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $E

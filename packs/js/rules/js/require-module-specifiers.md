@@ -12,7 +12,7 @@ An import does not carry an empty `{}`: `import {} from "m"` is the side-effect 
 
 **Why:** An empty list reads as if names were forgotten; the plain form says the module is loaded for its effects.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "import {} from $S"

@@ -1,5 +1,5 @@
 // How a finding looks (W-137, docs/design/editor): pure functions from a
-// diagnostic's `data` (the server's shape, crates/codelaw-lsp/src/card.rs)
+// diagnostic's `data` (the server's shape, crates/snipe-lsp/src/card.rs)
 // to an icon, a tone, a badge, a view, the sidebar group and the hover
 // card's actions. No vscode import, so the mapping is unit-tested.
 //
@@ -39,12 +39,12 @@ export interface FindingData {
   flag?: string;
   owner?: string;
   baseline?: boolean;
-  /** A `.codelawignore` line exempts it: shown as a baseline finding is. */
+  /** A `.snipeignore` line exempts it: shown as a baseline finding is. */
   ignored?: boolean;
   fixable?: boolean;
 }
 
-/** The baseline or `.codelawignore` holds it: not the person's to fix now. */
+/** The baseline or `.snipeignore` holds it: not the person's to fix now. */
 export function held(data: FindingData): boolean {
   return Boolean(data.baseline || data.ignored);
 }
@@ -144,13 +144,13 @@ export function iconOf(data: FindingData, severity: number): string {
 
 /** The words of a badge; never empty, never colour alone. */
 export function badgeOf(f: Pick<Finding, "data" | "rule">): string {
-  return f.data.badge || f.rule || "codelaw";
+  return f.data.badge || f.rule || "snipe";
 }
 
 /**
- * The squiggle a finding gets: the severity's own, green when codelaw fixes
+ * The squiggle a finding gets: the severity's own, green when snipe fixes
  * it on save (nothing for the person to do), dotted grey when the baseline
- * or `.codelawignore` holds it.
+ * or `.snipeignore` holds it.
  */
 export type Squiggle = "severity" | "fixOnSave" | "baseline";
 
@@ -245,7 +245,7 @@ export function countsOf(findings: Finding[]): Counts {
 /** The advisory sources a scan finding names as unavailable: `osv` in `` `osv` (HTTP 403, on …) ``. */
 export function missingSources(message: string): string[] {
   const after = message.split("unavailable")[0] ?? message;
-  return Array.from(after.matchAll(/`([a-z][a-z0-9_-]*)`/g), (m) => m[1]).filter((s) => !s.includes("/") && s !== "codelaw");
+  return Array.from(after.matchAll(/`([a-z][a-z0-9_-]*)`/g), (m) => m[1]).filter((s) => !s.includes("/") && s !== "snipe");
 }
 
 /** A file's tab: its count and the tone of its worst finding. */
@@ -264,42 +264,42 @@ export interface Action {
 
 /** The hover card's actions for one finding (board K). */
 export function actionsOf(data: FindingData, path: string, fixOnSave: boolean): Action[] {
-  const rule: Action = { title: "Rule page", command: "codelaw.explainRule" };
-  const ignore: Action = { title: "Ignore with expiry…", command: "codelaw.ignoreWithExpiry" };
-  const quick: Action = { title: "Quick Fix…", command: "codelaw.quickFix" };
-  const apply = (title = "Apply fix"): Action => ({ title, command: "codelaw.applyFix" });
-  const ask = (title = "Ask agent to fix"): Action => ({ title, command: "codelaw.askAgent" });
+  const rule: Action = { title: "Rule page", command: "snipe.explainRule" };
+  const ignore: Action = { title: "Ignore with expiry…", command: "snipe.ignoreWithExpiry" };
+  const quick: Action = { title: "Quick Fix…", command: "snipe.quickFix" };
+  const apply = (title = "Apply fix"): Action => ({ title, command: "snipe.applyFix" });
+  const ask = (title = "Ask agent to fix"): Action => ({ title, command: "snipe.askAgent" });
   const manifest = isManifest(path);
   if (held(data)) return [ask(), rule];
   if (squiggleOf(data, fixOnSave) === "fixOnSave") {
-    return [{ title: "Fix now", command: "codelaw.fixAll" }, rule, { title: "Stop fixing on save", command: "codelaw.stopFixOnSave" }];
+    return [{ title: "Fix now", command: "snipe.fixAll" }, rule, { title: "Stop fixing on save", command: "snipe.stopFixOnSave" }];
   }
   switch (data.kind) {
     case "vulnerable":
     case "deprecated":
     case "outdated": {
       const to = data.safe ?? data.latest;
-      if (!manifest) return [{ title: to ? `Change to ${to}…` : "Open the manifest", command: "codelaw.openManifest" }, ignore];
+      if (!manifest) return [{ title: to ? `Change to ${to}…` : "Open the manifest", command: "snipe.openManifest" }, ignore];
       return data.fixable ? [apply(to ? `Change to ${to}` : "Apply fix"), quick, ignore] : [quick, ignore];
     }
     case "licence":
     case "runtime":
       return [quick, rule, ignore];
     case "scan":
-      return [{ title: "Refresh", command: "codelaw.refreshDeps" }, rule];
+      return [{ title: "Refresh", command: "snipe.refreshDeps" }, rule];
     case "expired":
     case "due":
-      return [{ title: "Change date…", command: "codelaw.changeDate" }, ask("Ask agent to do it")];
+      return [{ title: "Change date…", command: "snipe.changeDate" }, ask("Ask agent to do it")];
     case "ticket":
-      return [{ title: "Add ticket…", command: "codelaw.addTicket" }, rule];
+      return [{ title: "Add ticket…", command: "snipe.addTicket" }, rule];
     case "flag":
-      return [data.fixable ? apply() : quick, { title: "Open flags.toml", command: "codelaw.openFlags" }];
+      return [data.fixable ? apply() : quick, { title: "Open flags.toml", command: "snipe.openFlags" }];
     case "flag-expired":
-      return [{ title: "Pick a branch…", command: "codelaw.quickFix" }, { title: "Open flags.toml", command: "codelaw.openFlags" }];
+      return [{ title: "Pick a branch…", command: "snipe.quickFix" }, { title: "Open flags.toml", command: "snipe.openFlags" }];
     case "focused":
       return [data.fixable ? apply() : ask(), rule];
     case "skipped":
-      return [{ title: "Add reason…", command: "codelaw.addSkipReason" }, rule];
+      return [{ title: "Add reason…", command: "snipe.addSkipReason" }, rule];
     case "complexity":
       return [ask("Ask agent to split"), rule, ignore];
     default:
@@ -309,19 +309,19 @@ export function actionsOf(data: FindingData, path: string, fixOnSave: boolean): 
 
 /** Every command a card may link to: the markdown trusts these and no other. */
 export const CARD_COMMANDS = [
-  "codelaw.applyFix",
-  "codelaw.quickFix",
-  "codelaw.askAgent",
-  "codelaw.explainRule",
-  "codelaw.ignoreWithExpiry",
-  "codelaw.fixAll",
-  "codelaw.stopFixOnSave",
-  "codelaw.openManifest",
-  "codelaw.refreshDeps",
-  "codelaw.changeDate",
-  "codelaw.addTicket",
-  "codelaw.addSkipReason",
-  "codelaw.openFlags",
+  "snipe.applyFix",
+  "snipe.quickFix",
+  "snipe.askAgent",
+  "snipe.explainRule",
+  "snipe.ignoreWithExpiry",
+  "snipe.fixAll",
+  "snipe.stopFixOnSave",
+  "snipe.openManifest",
+  "snipe.refreshDeps",
+  "snipe.changeDate",
+  "snipe.addTicket",
+  "snipe.addSkipReason",
+  "snipe.openFlags",
 ];
 
 /** What every card command receives. */

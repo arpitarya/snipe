@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#node).
 
-- **Installed by `codelaw init` when:** never — a project adds it.
+- **Installed by `snipe init` when:** never — a project adds it.
 - **Rules:** 41 — 0 on, 0 on with `preview = true`, 11 off in an opt-in preset, 30 in no preset.
 
 ## Presets

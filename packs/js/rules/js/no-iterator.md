@@ -13,7 +13,7 @@ The obsolete `__iterator__` property is not used.
 
 **Why:** It is a non-standard SpiderMonkey extension; `Symbol.iterator` is the standard.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: member_expression

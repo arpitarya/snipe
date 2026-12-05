@@ -11,7 +11,7 @@ ported_from: [biome/suspicious/noUntrustedLicenses]
 since: 0.5.0
 ---
 
-The licence of every version a project installs — each dependency of a `package.json` or `pyproject.toml`, and every package its lockfile installs through them — is read from `.codelaw/deps-snapshot.json`, where `codelaw deps refresh` keeps the registry's licence for each version in use, and judged against `[deps.licence]`. The rule reads only files, so `check` gives the same answer offline.
+The licence of every version a project installs — each dependency of a `package.json` or `pyproject.toml`, and every package its lockfile installs through them — is read from `.snipe/deps-snapshot.json`, where `snipe deps refresh` keeps the registry's licence for each version in use, and judged against `[deps.licence]`. The rule reads only files, so `check` gives the same answer offline.
 
 A licence is an **SPDX expression**: `MIT`, `(MIT OR Apache-2.0)`, `Apache-2.0 AND BSD-3-Clause`, `GPL-2.0-only WITH Classpath-exception-2.0`. `OR` needs one allowed alternative; `AND` needs every part allowed; `WITH` keeps its exception with its id. Free text such as `BSD` or `see LICENSE` is never guessed at: it is **unknown** (a short table of exact texts that name one licence without doubt, such as PyPI's `MIT License` classifier, is read as that licence).
 
@@ -34,7 +34,7 @@ A denied licence is reported at the rule's severity (`error`); an unknown one �
 
 **Why:** A copyleft licence deep in the tree can oblige the whole product; an unknown one is a question nobody has answered yet. Both are cheaper to answer when the package arrives than after it ships.
 
-```codelaw
+```snipe
 native: deps/licence
 ```
 
@@ -51,7 +51,7 @@ native: deps/licence
 #### Don't
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -70,7 +70,7 @@ native: deps/licence
 #### Do
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -91,7 +91,7 @@ native: deps/licence
 #### Don't
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -108,7 +108,7 @@ dependencies = ["odd>=2.0"]
 #### Do
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {

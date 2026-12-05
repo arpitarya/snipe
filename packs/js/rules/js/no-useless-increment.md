@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The postfix operator returns the old value, which is assigned back: the variable never changes.
 
-```codelaw
+```snipe
 
 match:
   any: [{ pattern: "$X = $X++" }, { pattern: "$X = $X--" }]

@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** A project that fixes the alias of a module (`np` for NumPy) keeps readers from learning several.
 
-```codelaw
+```snipe
 native: py/banned-import-alias
 ```
 

@@ -14,7 +14,7 @@ A `ModelForm`'s `Meta` names the fields it uses in `fields`, not the ones it lea
 
 **Why:** With `exclude`, a field added to the model later appears in the form — and is writable by users — without anyone deciding so.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has: { field: left, regex: '^exclude$' }

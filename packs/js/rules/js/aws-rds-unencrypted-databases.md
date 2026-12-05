@@ -13,7 +13,7 @@ An AWS CDK RDS instance or cluster is not created with `storageEncrypted: false`
 
 **Why:** Unencrypted database storage exposes data through disks and snapshots.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

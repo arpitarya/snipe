@@ -15,7 +15,7 @@ A call that resolves to `os.execl`, `execle`, `execlp`, `execlpe`, `execv`, `exe
 
 **Why:** A process started with a value the program did not write runs whatever that value names. The `os` functions have no shell to inject into, so the risk is the program or the arguments an attacker can choose (CWE-78).
 
-```codelaw
+```snipe
 native: sec-py/start-process-with-no-shell
 ```
 

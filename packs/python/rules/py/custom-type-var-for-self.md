@@ -14,7 +14,7 @@ An instance method annotates `self` with a `TypeVar` the file assigns, or a clas
 
 **Why:** `Self` says what the `TypeVar` says in one word, and needs no variable to declare.
 
-```codelaw
+```snipe
 native: py/custom-type-var-for-self
 ```
 

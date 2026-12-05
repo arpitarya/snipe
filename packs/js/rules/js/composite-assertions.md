@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The failure message tells you which condition broke.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   any:

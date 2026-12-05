@@ -14,7 +14,7 @@ A class defines `__init__` and has an ancestor in this file that defines one too
 
 **Why:** The base's attributes are never set up, so methods it provides fail later with `AttributeError`.
 
-```codelaw
+```snipe
 native: py/super-init-not-called
 ```
 

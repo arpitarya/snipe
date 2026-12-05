@@ -13,7 +13,7 @@ A string literal passed as the pattern of a `re` function is a raw string.
 
 **Why:** Without `r`, `\b` is a backspace and `\d` a deprecated escape; the regex silently means something else.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '^["'']'

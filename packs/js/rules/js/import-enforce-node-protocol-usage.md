@@ -12,7 +12,7 @@ A Node.js built-in module is imported by its `node:` name (`node:fs`, `node:path
 
 **Why:** The prefix says at a glance that the module is part of Node.js, and no package of the same name in `node_modules` can stand in for it.
 
-```codelaw
+```snipe
 utils:
   source:
     kind: string

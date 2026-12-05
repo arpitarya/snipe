@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `find` stops at the first match.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.filter($F)[0]"
 message: "Use `.find()`"

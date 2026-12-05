@@ -14,7 +14,7 @@ Every function declaration (generators included, exported or not) has a JSDoc bl
 
 **Why:** Function declarations are a module's named operations; without a JSDoc block, hovers and generated docs have nothing to show for them.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: function_declaration

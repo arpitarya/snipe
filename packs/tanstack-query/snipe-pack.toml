@@ -1,0 +1,6 @@
+name = "@snipe/rules-tanstack-query"
+version = "0.5.1"
+min_snipe = "0.1.0"
+languages = ["javascript", "jsx", "typescript", "tsx"]
+presets = ["tanstack-query/recommended"]
+description = "snipe's TanStack Query rules, from @tanstack/eslint-plugin-query (SR-RULE-PACKS)"

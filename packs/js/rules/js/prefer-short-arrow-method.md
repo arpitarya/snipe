@@ -12,7 +12,7 @@ An object-literal method whose body is a single `return` of an expression is wri
 
 **Why:** The arrow says the method is a plain function of its arguments, in less text.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   inside: { kind: object }

@@ -14,7 +14,7 @@ In a file marked `"use client"`, a component (a capitalised function) is not `as
 
 **Why:** React does not support async client components; they fail at run time or render nothing.
 
-```codelaw
+```snipe
 utils:
   client_file:
     kind: program

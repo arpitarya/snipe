@@ -1,0 +1,32 @@
+[package]
+name = "snipe-engine"
+description = "The check and fix pipelines (SR-ARCHITECTURE decisions 4–28)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+snipe-core.workspace = true
+snipe-cache.workspace = true
+snipe-config.workspace = true
+snipe-lang.workspace = true
+snipe-rules.workspace = true
+snipe-semantic.workspace = true
+snipe-match.workspace = true
+snipe-native.workspace = true
+snipe-fix.workspace = true
+snipe-format.workspace = true
+snipe-graph.workspace = true
+snipe-adapters.workspace = true
+snipe-baseline.workspace = true
+snipe-types.workspace = true
+globset.workspace = true
+ignore.workspace = true
+rayon.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+# The panic fixture of SR-ARCHITECTURE decision 25.
+snipe-native = { workspace = true, features = ["fault-injection"] }

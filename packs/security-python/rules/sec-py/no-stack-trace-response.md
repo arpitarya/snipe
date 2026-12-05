@@ -15,7 +15,7 @@ A response does not contain `traceback.format_exc()` or the text of the exceptio
 
 **Why:** The text names files, queries, library versions and sometimes values, which tells an attacker where to push (CWE-209).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -13,7 +13,7 @@ A ternary does not choose between `true` and `false`.
 
 **Why:** The condition already is the boolean.
 
-```codelaw
+```snipe
 
 match:
   kind: ternary_expression

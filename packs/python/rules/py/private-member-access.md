@@ -15,7 +15,7 @@ An attribute whose name starts with one underscore is read or written only on `s
 
 **Why:** A leading underscore marks a member as the class's own; code outside it that relies on one breaks when the class changes.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $A

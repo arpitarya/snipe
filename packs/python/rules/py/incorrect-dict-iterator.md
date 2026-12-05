@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Building pairs only to drop half of each is wasted work.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

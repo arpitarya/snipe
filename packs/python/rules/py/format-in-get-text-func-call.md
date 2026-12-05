@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Translators translate the template; formatting first hands the catalogue a different string every time.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

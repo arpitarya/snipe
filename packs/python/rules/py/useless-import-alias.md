@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The alias renames nothing. (In a stub or `__init__.py` it marks a re-export; those files are left alone.)
 
-```codelaw
+```snipe
 match:
   kind: aliased_import
   all:

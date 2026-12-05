@@ -14,7 +14,7 @@ A method overrides one from an ancestor in this file with the same number of pos
 
 **Why:** A caller that passes the argument by keyword (`obj.save(path='x')`) fails on the subclass.
 
-```codelaw
+```snipe
 native: py/arguments-renamed
 ```
 

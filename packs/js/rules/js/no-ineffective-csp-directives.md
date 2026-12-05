@@ -14,7 +14,7 @@ Browsers ignore the `frame-ancestors`, `sandbox` and `report-uri` directives of 
 
 **Why:** The markup looks like clickjacking protection and provides none.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_self_closing_element

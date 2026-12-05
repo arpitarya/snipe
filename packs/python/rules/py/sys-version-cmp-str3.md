@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Strings compare by character: `"3.10" < "3.6"`.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   all:

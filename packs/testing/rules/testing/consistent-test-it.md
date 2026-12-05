@@ -13,7 +13,7 @@ A test at the top level of a file is declared with `test`, and one inside a `des
 
 **Why:** Mixing the two aliases in one file makes it harder to read and search.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

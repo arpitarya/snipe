@@ -13,7 +13,7 @@ An element with a `checked` prop also has `onChange` or `readOnly`, or uses `def
 
 **Why:** A `checked` with no `onChange` makes a controlled input the user cannot change, and React warns about it at run time.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^checked\b'

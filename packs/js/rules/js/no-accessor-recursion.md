@@ -14,7 +14,7 @@ A getter or setter does not read or write the property it defines through `this`
 
 **Why:** It calls itself recursively and throws a stack overflow.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   regex: ^(static\s+)?(get|set)\s

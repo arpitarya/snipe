@@ -14,7 +14,7 @@ A subprocess is not started with `shell=True`, and `os.system` / `os.popen` are 
 
 **Why:** The command line goes through the shell, so a quote, `;` or `$(…)` in any part of it runs another command (CWE-78).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

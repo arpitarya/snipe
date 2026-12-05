@@ -12,7 +12,7 @@ An element does not have the same attribute twice (names compare without case).
 
 **Why:** Browsers keep the first one and silently drop the rest, which is rarely what the author meant.
 
-```codelaw
+```snipe
 native: html/no-dup-attr
 ```
 

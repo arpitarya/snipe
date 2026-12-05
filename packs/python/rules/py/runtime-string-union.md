@@ -14,7 +14,7 @@ A string (a forward reference) joined to another type with `|` in an annotation 
 
 **Why:** `str | None` is not defined, and a forward reference in a union only works when the whole union is the string.
 
-```codelaw
+```snipe
 native: py/runtime-string-union
 ```
 

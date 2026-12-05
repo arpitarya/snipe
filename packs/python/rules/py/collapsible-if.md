@@ -14,7 +14,7 @@ An `if` whose whole body is another `if` (neither with `else`) is written as one
 
 **Why:** One condition reads as one test, with one level less of indentation.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   not: {has: {any: [{kind: else_clause}, {kind: elif_clause}]}}

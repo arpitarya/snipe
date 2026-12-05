@@ -35,7 +35,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-28 — main red on GitHub: the corpus, the guard replay and a cubic graph query; W-169 and W-172 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"I have pushed the changes see what can be picked up now."* then *"implement whatever is in green, including the CI/CD block."*
-- **Done:** read the pushed run (45379864846) and the nightlies of 11-27 and 11-28: all eight build legs green; `lint` and seven `corpus` legs red; `perf graph` cancelled at its 20-minute limit. Fixed three things, unpushed: `records/RULE-SINCE` 2fbece8 → 301d318 (13 agent branch commits; the standing approval, each named in the file), seven `corpus.toml` snapshots regenerated (`cf4c5872`; three existing counts moved, from W-195 and W-196), and `crates/codelaw-graph/src/sheets.rs` — W-199's scope walk was cubic (`graph-rules` 1,000 / 2,000 files: 6.4 s / 55 s → 0.28 s / 0.7 s; 10,000 files: 8.2 s on a debug build; corpus css 82,297 and js 15,775 findings unchanged) (`978f341b`; SR-MODULE-GRAPH 8a's false "once per run" sentence corrected). Closed W-169 (32 of 32 build-leg runs green since 11-08) and W-172 (CI's gated groups within budget). W-126 measured: Rust/pack runs 24m, the cause is `corpus`/`perf` waiting for all eight builds; the lever needs a decision (the signer workflow).
+- **Done:** read the pushed run (45379864846) and the nightlies of 11-27 and 11-28: all eight build legs green; `lint` and seven `corpus` legs red; `perf graph` cancelled at its 20-minute limit. Fixed three things, unpushed: `records/RULE-SINCE` 2fbece8 → 301d318 (13 agent branch commits; the standing approval, each named in the file), seven `corpus.toml` snapshots regenerated (`cf4c5872`; three existing counts moved, from W-195 and W-196), and `crates/snipe-graph/src/sheets.rs` — W-199's scope walk was cubic (`graph-rules` 1,000 / 2,000 files: 6.4 s / 55 s → 0.28 s / 0.7 s; 10,000 files: 8.2 s on a debug build; corpus css 82,297 and js 15,775 findings unchanged) (`978f341b`; SR-MODULE-GRAPH 8a's false "once per run" sentence corrected). Closed W-169 (32 of 32 build-leg runs green since 11-08) and W-172 (CI's gated groups within budget). W-126 measured: Rust/pack runs 24m, the cause is `corpus`/`perf` waiting for all eight builds; the lever needs a decision (the signer workflow).
 - **Decided / left open:** W-126 → the decider (inbox): split the Linux x64 build into its own job? W-95 needs a release; W-105/W-188 TypeScript 7.1 GA; W-142 the release date. Not pushed: the fixes are proven locally only; the `perf graph` fix is proven on the reference runner only by a run on a pushed `main`.
 - **Mistakes:** W-199 shipped without its `perf` run (the fork reported it not run); I asserted counts in W-169 from memory and corrected them against the run list before committing; a CHANGELOG line first went into the 0.5.1 section and was moved.
 - **Next:** Arpit pushes `main`; read that run's `lint`, `corpus` and `perf graph`.
@@ -43,15 +43,15 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-24 — W-192 closed; the queue has nothing left an agent can close unasked  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement all the items one by one."*
-- **Done:** W-192 step 4 after Arpit's ruling (voice docket, written back by Cowork): 23 rules added to `js/recommended` (10), `react/recommended` (11), `ts/recommended` (2) at `error`; docs regenerated; `codelaw test` js 970 rules, react 163, ts 67, 0 failed; item archived, IMPLEMENTATION, CHANGELOG, SR-RULE-PACKS updated. Committed with Cowork's uncommitted rulings (W-143 to the backlog, W-105 and W-142 re-timed) as `c15e7c59`.
+- **Done:** W-192 step 4 after Arpit's ruling (voice docket, written back by Cowork): 23 rules added to `js/recommended` (10), `react/recommended` (11), `ts/recommended` (2) at `error`; docs regenerated; `snipe test` js 970 rules, react 163, ts 67, 0 failed; item archived, IMPLEMENTATION, CHANGELOG, SR-RULE-PACKS updated. Committed with Cowork's uncommitted rulings (W-143 to the backlog, W-105 and W-142 re-timed) as `c15e7c59`.
 - **Decided / left open:** not done, and why: W-105 and W-188 (TypeScript 7.1 GA not on npm), W-172, W-169, W-126, W-95 (need a pushed `main` or a release — `main` is 79 commits ahead; pushing is Arpit's word), W-142 (Arpit names the release date), W-102 (waits on W-189), W-167, W-177, W-189 (Cowork research).
 - **Mistakes:** none.
 - **Next:** Arpit's word to push `main`; then check CI for W-172, W-169, W-126.
 
 ## 2026-11-24 — worktree cleanup, lockmaster commit, W-198 and W-199 closed, W-143 to the decider  ·  Claude Code (Sonnet 5.5)
 
-- **Asked:** *"do the cleanup of worktrees which arent needed, sibling repo codelaw-w139-held"*, then *"Commit everything. And then proceed towards implementing one work item at a time and keep closing them."*
-- **Done:** deleted `~/my_programs/codelaw-w139-held` (non-git scratch, 78 MB) and the two fux-cache-only dirs under `.claude/worktrees/`; no registered worktree besides `main` remains. Committed the lockmaster removal and the pending record edits (`d3589ef2`, `no SR affected` for the two hook edits, which only lose their lockmaster paths). Closed W-198 (`efadfb61`; archived). W-199 built by a forked agent and landed (`9ea3d2b4`, `59b6ac11`): four `preview` rules on the new `sheets:` and `import: { visibility }` graph queries. W-143 re-balled 🔴 with the grammar-ratification question in the inbox.
+- **Asked:** *"do the cleanup of worktrees which arent needed, sibling repo snipe-w139-held"*, then *"Commit everything. And then proceed towards implementing one work item at a time and keep closing them."*
+- **Done:** deleted `~/my_programs/snipe-w139-held` (non-git scratch, 78 MB) and the two fux-cache-only dirs under `.claude/worktrees/`; no registered worktree besides `main` remains. Committed the lockmaster removal and the pending record edits (`d3589ef2`, `no SR affected` for the two hook edits, which only lose their lockmaster paths). Closed W-198 (`efadfb61`; archived). W-199 built by a forked agent and landed (`9ea3d2b4`, `59b6ac11`): four `preview` rules on the new `sheets:` and `import: { visibility }` graph queries. W-143 re-balled 🔴 with the grammar-ratification question in the inbox.
 - **Decided / left open:** left for Arpit: close nothing further until he rules on W-192 (23 Oxlint ports into `recommended`), W-142 (registry names) and W-143 (four grammars); delete the 13 unmerged `lm/`, `keep/`, `demo/` branches? W-172, W-169, W-126, W-95 need a pushed `main` or a release. `work/NOW.md` is not committed (it is the live ledger).
 - **Mistakes:** my first W-198 closure filter dropped W-142's `blocks` sub-row; caught from the diff and restored before committing. The W-199 fork's first `git add` failed on a moved path, so the commit carried only a rename; it re-staged and amended before anything was pushed.
 - **Next:** Arpit's rulings on W-192, W-142 and W-143; then W-143 step 1.
@@ -67,7 +67,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-196 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-196 (Biome's tail) slice 2 was built and closed in `lm/W-196-s2` (`crates/codelaw-native/src/biome_tail.rs`; css, data, js and react rows) but not landed. Merged `main` (generated docs, CHANGELOG, IMPLEMENTATION, the archive map, SR-RULE-PACKS decision 18, SR-ARCHITECTURE, `lib.rs`); `js` 968 rules · 24,763 checks, `css` 151 · 1,899, `data` 58 · 541, `react` 163 · 3,013, `ts` 67 · 823, `deps` 8 · 95, `python` 915 · 6,895, all 0 failed; native, config, engine, graph tests and clippy.
+- **Done:** W-196 (Biome's tail) slice 2 was built and closed in `lm/W-196-s2` (`crates/snipe-native/src/biome_tail.rs`; css, data, js and react rows) but not landed. Merged `main` (generated docs, CHANGELOG, IMPLEMENTATION, the archive map, SR-RULE-PACKS decision 18, SR-ARCHITECTURE, `lib.rs`); `js` 968 rules · 24,763 checks, `css` 151 · 1,899, `data` 58 · 541, `react` 163 · 3,013, `ts` 67 · 823, `deps` 8 · 95, `python` 915 · 6,895, all 0 failed; native, config, engine, graph tests and clippy.
 - **Decided / left open:** **id collision:** the branch had filed Biome's four project-wide rows as **W-198**, but W-198 is the session-cleanup item (filed by the hook, 2026-11-19); ids are never reused, so the Biome item is **W-199** everywhere (file, row, ledger notes, records). W-143 waited only on W-196 and is 🟢 now (its first step amends L3 and L7: take it to the decider before starting); W-102 waits on W-199 too. The worktree's `.fux/index` files are in the tagged stash `W-196-s2-fux-index-regenerated-2026-11-19`.
 - **Mistakes:** none.
 - **Next:** W-199 (the four project-wide Biome rows), then the CI-bound items, which need a push or a release.
@@ -75,7 +75,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-181 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-181 finished from its worktree (the table, its generator and `py/deprecated-import` were written but nothing else): fixed two cases that had two input fences, wrote L11 D-57, SR-RULE-PACKS decision 21 (and its `owns:` line), the pack's NOTICE, the CI step (`--check` and online `--verify`), the register row, SR-PACKAGES and SR-ARCHITECTURE lines. The generator's header said D-54, which is the CPython table; it says D-57. `codelaw test packs/python` 915 · 6,895 · 0 failed; native, config, dependencies tests; clippy clean.
+- **Done:** W-181 finished from its worktree (the table, its generator and `py/deprecated-import` were written but nothing else): fixed two cases that had two input fences, wrote L11 D-57, SR-RULE-PACKS decision 21 (and its `owns:` line), the pack's NOTICE, the CI step (`--check` and online `--verify`), the register row, SR-PACKAGES and SR-ARCHITECTURE lines. The generator's header said D-54, which is the CPython table; it says D-57. `snipe test packs/python` 915 · 6,895 · 0 failed; native, config, dependencies tests; clippy clean.
 - **Decided / left open:** `perf` and the corpus not run (count entered as 0). The worktree's `.fux/index` files are in the tagged stash `W-181-fux-index-regenerated-2026-11-19`.
 - **Mistakes:** none.
 - **Next:** W-196 (Biome's 98 unbuilt rows).
@@ -91,7 +91,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-186 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-186 in `lm/W-186`: `py/import-private-name` (Ruff PLC2701) on a new graph query `python: { imports: private }`, in `py/project`; a graph test and five cases. `codelaw test packs/python` 914 · 6,847 · 0 failed; graph, config, engine tests; clippy clean.
+- **Done:** W-186 in `lm/W-186`: `py/import-private-name` (Ruff PLC2701) on a new graph query `python: { imports: private }`, in `py/project`; a graph test and five cases. `snipe test packs/python` 914 · 6,847 · 0 failed; graph, config, engine tests; clippy clean.
 - **Decided / left open:** the rule judges the import alone, so `from os import _exit` is reported as Ruff does. `perf` not run.
 - **Mistakes:** none.
 - **Next:** W-195, W-196, W-181 (each has a worktree from an earlier session).
@@ -99,7 +99,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-190 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-190 from scratch in `lm/W-190`: the pinned JavaScript grammar parses `using`, so `js/no-using-resource-escape` and `js/prefer-dispose` are built for `javascript` and `jsx` (`crates/codelaw-native/src/js_using.rs`), their behaviour read from unicorn 79.0.0's documentation. Step 2: no official `tree-sitter-typescript` release parses `using` (0.23.2 is the newest); the gap is named, the grammar not moved. `codelaw test packs/js` 960 · 24,523 · 0 failed, `ts`/`react`/`node` unchanged; native, config, engine tests; clippy clean.
+- **Done:** W-190 from scratch in `lm/W-190`: the pinned JavaScript grammar parses `using`, so `js/no-using-resource-escape` and `js/prefer-dispose` are built for `javascript` and `jsx` (`crates/snipe-native/src/js_using.rs`), their behaviour read from unicorn 79.0.0's documentation. Step 2: no official `tree-sitter-typescript` release parses `using` (0.23.2 is the newest); the gap is named, the grammar not moved. `snipe test packs/js` 960 · 24,523 · 0 failed, `ts`/`react`/`node` unchanged; native, config, engine tests; clippy clean.
 - **Decided / left open:** the TypeScript side waits on a grammar release or on the decider ratifying `tree-sitter-typescript-next` (an unofficial fork) under L11; no item filed, since DoD 2 allows naming the gap. Corpus counts entered as 0 without a corpus run; `perf` not run.
 - **Mistakes:** none.
 - **Next:** W-186, W-195, W-196, W-181.
@@ -107,7 +107,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-187 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-187 was built in `lm/W-187` (the data package `python-deprecations`, its generator and weekly workflow, the engine loader, five rules in `py_deprecated.rs`) but not closed. Merged `main`: W-182's confusables package sits beside it in `ci.yml`, `files.rs`, `lib.rs`, SR-LAW-6 decision 15 (the table of packages now says four) and the register; docs regenerated. Closed: IMPLEMENTATION, CHANGELOG, item archived, queue row gone. `codelaw test packs/python` 913 rules · 6,838 checks · 0 failed; engine, native, config tests pass; the three data checks and `docs-sync --check` agree.
+- **Done:** W-187 was built in `lm/W-187` (the data package `python-deprecations`, its generator and weekly workflow, the engine loader, five rules in `py_deprecated.rs`) but not closed. Merged `main`: W-182's confusables package sits beside it in `ci.yml`, `files.rs`, `lib.rs`, SR-LAW-6 decision 15 (the table of packages now says four) and the register; docs regenerated. Closed: IMPLEMENTATION, CHANGELOG, item archived, queue row gone. `snipe test packs/python` 913 rules · 6,838 checks · 0 failed; engine, native, config tests pass; the three data checks and `docs-sync --check` agree.
 - **Decided / left open:** **W-142 (registry names) had waited only on W-187, so it is now 🔴 and in the decider's inbox**: Claude fills the pending-publisher forms in Chrome, Arpit checks and submits. `perf` was not run for the five rules (a data table read only when one is on). The worktree's `.fux/index` files are in the tagged stash `W-187-fux-index-regenerated-2026-11-19`.
 - **Mistakes:** none.
 - **Next:** W-186 (Ruff PLC2701), then W-190.
@@ -115,7 +115,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-185 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-185 (the Python side of the project graph) was built in `lm/W-185` but its cost line was an unfilled placeholder. Merged `main` (generated docs, SR-RULE-PACKS decision 18), then measured it: 176 stdlib files, `check --no-cache`, a debug build, `py/recommended` 4.4–5.0 s, with `py/project` 6.0–6.4 s. **The first run did not finish in ten minutes**: `graph/no-unused-exports` (already in `py/project`) hung in `find_decl`, which followed every star import at every level to the depth cap, the branching factor to the 16th power; it now enters a (module, name) once, with a test that hangs without it. Closed: IMPLEMENTATION, CHANGELOG, item archived, queue row gone, **W-186 re-balled 🟢** (it waited on W-185), W-102's wait list. `codelaw test packs/python` 908 rules · 6,778 checks · 0 failed; graph, semantic, engine, native, config tests pass; clippy clean.
+- **Done:** W-185 (the Python side of the project graph) was built in `lm/W-185` but its cost line was an unfilled placeholder. Merged `main` (generated docs, SR-RULE-PACKS decision 18), then measured it: 176 stdlib files, `check --no-cache`, a debug build, `py/recommended` 4.4–5.0 s, with `py/project` 6.0–6.4 s. **The first run did not finish in ten minutes**: `graph/no-unused-exports` (already in `py/project`) hung in `find_decl`, which followed every star import at every level to the depth cap, the branching factor to the 16th power; it now enters a (module, name) once, with a test that hangs without it. Closed: IMPLEMENTATION, CHANGELOG, item archived, queue row gone, **W-186 re-balled 🟢** (it waited on W-185), W-102's wait list. `snipe test packs/python` 908 rules · 6,778 checks · 0 failed; graph, semantic, engine, native, config tests pass; clippy clean.
 - **Decided / left open:** `perf` was not run. The worktree's regenerated `.fux/index` files are in a tagged stash `W-185-fux-index-regenerated-2026-11-19`, not discarded.
 - **Mistakes:** my first synthetic reproducer did not hang with the guard off (it never reached the search); a second one, built from `__all__` re-exports, does. A command I backgrounded left the guard disabled in `query.rs` until I stopped it and restored the file; the committed file has the guard.
 - **Next:** W-186 (Ruff PLC2701), then W-187 (stdlib deprecations).
@@ -123,7 +123,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-182 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-182 was already built and closed in `lm/W-182` (`c5a53f17`: the `data-confusables` package from Unicode 18.0.0 `confusables.txt`, L11 D-54, and Ruff RUF001–RUF003 as `py/ambiguous-unicode-character-{string,docstring,comment}`); this session merged `main` into it. Conflicts with W-180's data table in `ci.yml`, SR-LAW-11, SR-PACKAGES, SR-RULE-PACKS, `lib.rs` and OPEN-WORK resolved by keeping both; docs regenerated. `codelaw test packs/python` 902 rules · 6,726 checks · 0 failed; native, config and dependencies tests pass; `data-confusables-check.py --check`, `data-imperatives.py --check`, `docs-sync --check`, `rule-docs --check` agree.
+- **Done:** W-182 was already built and closed in `lm/W-182` (`c5a53f17`: the `data-confusables` package from Unicode 18.0.0 `confusables.txt`, L11 D-54, and Ruff RUF001–RUF003 as `py/ambiguous-unicode-character-{string,docstring,comment}`); this session merged `main` into it. Conflicts with W-180's data table in `ci.yml`, SR-LAW-11, SR-PACKAGES, SR-RULE-PACKS, `lib.rs` and OPEN-WORK resolved by keeping both; docs regenerated. `snipe test packs/python` 902 rules · 6,726 checks · 0 failed; native, config and dependencies tests pass; `data-confusables-check.py --check`, `data-imperatives.py --check`, `docs-sync --check`, `rule-docs --check` agree.
 - **Decided / left open:** the worktree's 513 regenerated `.fux/index` files were set aside in a tagged stash (`W-182-fux-index-regenerated-2026-11-19`), not discarded: the harness refused a discard, and the stash loses nothing. Drop it when W-198 is ruled.
 - **Mistakes:** none.
 - **Next:** W-185 (the Python side of the project graph).
@@ -131,7 +131,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-180 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-180 finished from its worktree: the python pack's imperative-mood table (`packs/python/data/python/imperatives.json`, written by `scripts/data-imperatives.py` from pydocstyle 6.3.0's lists, L11 D-56, `--check` in CI) and Ruff `D401`, `D421` as `py/non-imperative-mood` and `py/property-docstring-starts-with-verb` (`crates/codelaw-native/src/py_imperative.rs`). Merged `main` (conflicts in generated docs, `lib.rs`'s rule chain, CHANGELOG, OPEN-WORK); added the SR-PACKAGES and SR-ARCHITECTURE lines the guard wanted; reworded an SR-RULE-PACKS phrase the schema test read as a codelaw key. `codelaw test packs/python` 899 rules · 6,691 checks · 0 failed; native, engine, config tests pass; clippy clean; `data-imperatives.py --check`, `docs-sync --check`, `rule-docs --check` agree.
+- **Done:** W-180 finished from its worktree: the python pack's imperative-mood table (`packs/python/data/python/imperatives.json`, written by `scripts/data-imperatives.py` from pydocstyle 6.3.0's lists, L11 D-56, `--check` in CI) and Ruff `D401`, `D421` as `py/non-imperative-mood` and `py/property-docstring-starts-with-verb` (`crates/snipe-native/src/py_imperative.rs`). Merged `main` (conflicts in generated docs, `lib.rs`'s rule chain, CHANGELOG, OPEN-WORK); added the SR-PACKAGES and SR-ARCHITECTURE lines the guard wanted; reworded an SR-RULE-PACKS phrase the schema test read as a snipe key. `snipe test packs/python` 899 rules · 6,691 checks · 0 failed; native, engine, config tests pass; clippy clean; `data-imperatives.py --check`, `docs-sync --check`, `rule-docs --check` agree.
 - **Decided / left open:** nothing ruled.
 - **Mistakes:** I ran `git checkout --ours README.md` after regenerating it, which undid the regeneration; I noticed and ran `docs-sync --write` again before committing.
 - **Next:** W-181 (moved typing names).
@@ -139,7 +139,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-178 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"* (continued)
-- **Done:** W-178 in `lm/W-178`: `data/key-name-casing`, `md/require-frontmatter-fields` (options-only, `data` pack), the `@example` region (`[lint] jsdoc_examples`, `crates/codelaw-lang/src/regions.rs`: the ` * ` margin is a hole, so offsets are the host's and a fix keeps the margin) and `js/jsdoc-check-examples`. Records: SR-LINTER decision 3, SR-CONFIG, SR-RULE-PACKS decision 18 (slice 39), SR-ARCHITECTURE, SR-CLI-MCP. `codelaw test packs/data` and `packs/js` 0 failed; config, lang, engine, native and test crates pass; clippy clean. Also fixed a W-183 line in SR-RULE-FORMAT that made `cargo test -p codelaw-config --test schema` fail on `main`.
+- **Done:** W-178 in `lm/W-178`: `data/key-name-casing`, `md/require-frontmatter-fields` (options-only, `data` pack), the `@example` region (`[lint] jsdoc_examples`, `crates/snipe-lang/src/regions.rs`: the ` * ` margin is a hole, so offsets are the host's and a fix keeps the margin) and `js/jsdoc-check-examples`. Records: SR-LINTER decision 3, SR-CONFIG, SR-RULE-PACKS decision 18 (slice 39), SR-ARCHITECTURE, SR-CLI-MCP. `snipe test packs/data` and `packs/js` 0 failed; config, lang, engine, native and test crates pass; clippy clean. Also fixed a W-183 line in SR-RULE-FORMAT that made `cargo test -p snipe-config --test schema` fail on `main`.
 - **Decided / left open:** an example that does not parse is reported, not linted. The corpus count and `perf` were not run for the three rules.
 - **Mistakes:** none.
 - **Next:** W-180 (imperative-mood verbs).
@@ -147,7 +147,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-19 — implement the green items one by one: W-176 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement green items 1 by 1 to closure"*
-- **Done:** W-176 (options-only rules) finished in its own worktree `lm/W-176`: 18 rules, `crates/codelaw-native/src/options_only/`, the shape in SR-RULE-FORMAT decision **2e** (renumbered from 2d, which W-183 took on `main`), ledger class `options-only`, pages and docs. Merged `main` into the branch (conflicts only in generated docs, `lib.rs`'s rule chain and SR-RULE-PACKS decision 18; docs regenerated). Closed: IMPLEMENTATION row, CHANGELOG, item archived, queue row and W-102's wait removed. `cargo test` options_only 4 + 4, `codelaw test packs/js` and `packs/node` 0 failed, clippy clean, `check-work-system`, `check-open-work-inbox`, `docs-sync --check` pass.
+- **Done:** W-176 (options-only rules) finished in its own worktree `lm/W-176`: 18 rules, `crates/snipe-native/src/options_only/`, the shape in SR-RULE-FORMAT decision **2e** (renumbered from 2d, which W-183 took on `main`), ledger class `options-only`, pages and docs. Merged `main` into the branch (conflicts only in generated docs, `lib.rs`'s rule chain and SR-RULE-PACKS decision 18; docs regenerated). Closed: IMPLEMENTATION row, CHANGELOG, item archived, queue row and W-102's wait removed. `cargo test` options_only 4 + 4, `snipe test packs/js` and `packs/node` 0 failed, clippy clean, `check-work-system`, `check-open-work-inbox`, `docs-sync --check` pass.
 - **Decided / left open:** W-198 (keep or drop the eight worktrees) is still the decider's; carrying on in a worktree is a *keep*. W-169, W-172, W-126, W-95 are green but need a pushed `main` or a release, which an agent does not do.
 - **Mistakes:** none.
 - **Next:** W-178, W-180, W-181… in queue order (W-176 landed on `main` as a fast-forward to `781ca52d`).
@@ -179,7 +179,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-10 — CI: `mcp_rules_for_path` p95 over 65 ms on one sample  ·  Claude Code (Sonnet 5.5, agent of the coordinator)
 
 - **Asked:** (coordinator) `perf warm` failed on b6a85792 three times: `mcp_rules_for_path` median ~17-20 ms, one sample 167-235 ms, p95 (the max of ten) over the 65 ms budget; optimise, never loosen (L8 decision 5).
-- **Done:** reproduced with the CI run's darwin-arm64 binary (`codelaw bench --only mcp_rules_for_path --runs 30`, three runs): the first measured sample (the second call; the first is discarded) was 180.7, 166.1 and 173.0 ms, every other 14.6-23 ms except one 39.7 (noise). Printing the calls in order through a stdio client: 355, 170, 16, 15, 15 ms; a 1 s pause between calls left the 170 ms in place (not a background thread). `sample` on a debug build put the second call in `RuleSet::load` → `load_pack_cached` → `load_pack_from` → `parse_rule` (the YAML of every rule file): `pack::SEEN` keeps a pack in memory only from its *second* load (W-172, so a one-shot run holds nothing), so a warm server re-parsed all packs on call 2 and hit the cache from call 3. Fix: `codelaw_rules::keep_packs_from_first_load()`, called by `mcp`, `lsp` and the daemon at start (`crates/codelaw-rules/src/pack.rs`, `main.rs`, `warm.rs`); a one-shot run is unchanged. Debug-build calls, before: 1876/831/48/48 ms (three runs alike); after: 1391/49/49/48 ms. New test `crates/codelaw-rules/tests/warm_pack_cache.rs`; SR-CACHE decision 8 and CHANGELOG (Unreleased, Fixed) updated; `perf/budgets.toml` untouched. cargo test -p codelaw-mcp -p codelaw-cli -p codelaw-engine -p codelaw-native -p codelaw-rules, clippy --workspace --all-targets -D warnings: clean.
+- **Done:** reproduced with the CI run's darwin-arm64 binary (`snipe bench --only mcp_rules_for_path --runs 30`, three runs): the first measured sample (the second call; the first is discarded) was 180.7, 166.1 and 173.0 ms, every other 14.6-23 ms except one 39.7 (noise). Printing the calls in order through a stdio client: 355, 170, 16, 15, 15 ms; a 1 s pause between calls left the 170 ms in place (not a background thread). `sample` on a debug build put the second call in `RuleSet::load` → `load_pack_cached` → `load_pack_from` → `parse_rule` (the YAML of every rule file): `pack::SEEN` keeps a pack in memory only from its *second* load (W-172, so a one-shot run holds nothing), so a warm server re-parsed all packs on call 2 and hit the cache from call 3. Fix: `snipe_rules::keep_packs_from_first_load()`, called by `mcp`, `lsp` and the daemon at start (`crates/snipe-rules/src/pack.rs`, `main.rs`, `warm.rs`); a one-shot run is unchanged. Debug-build calls, before: 1876/831/48/48 ms (three runs alike); after: 1391/49/49/48 ms. New test `crates/snipe-rules/tests/warm_pack_cache.rs`; SR-CACHE decision 8 and CHANGELOG (Unreleased, Fixed) updated; `perf/budgets.toml` untouched. cargo test -p snipe-mcp -p snipe-cli -p snipe-engine -p snipe-native -p snipe-rules, clippy --workspace --all-targets -D warnings: clean.
 - **Decided / left open:** nothing; the budget stands at 65 ms.
 - **Mistakes:** none.
 - **Next:** the next CI run's `perf warm` shows `mcp_rules_for_path` p95 near its median.
@@ -187,7 +187,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-10 — CI: `bench`'s hook_pre saw an allow on a debug build  ·  Claude Code (Sonnet 5.5, agent of the coordinator)
 
 - **Asked:** (coordinator) CI run 42595842518, job `test`: `every_operation_is_measured_and_a_proposal_never_fails` failed with "hook_pre: the payload was not refused" after the W-139 rule slices; find the root cause, never loosen the test or L8.
-- **Done:** root cause — `hook --pre` fails open after 5,000 ms ([SR-AGENT-SURFACES](../records/0102_agent-surfaces.md) decision 9) and every process compiles all ~2,300 enabled rules' regexes before judging; the debug build's unoptimised `regex-automata` onepass-DFA builder made that 2.4-3.9 s here (about 2x slower on a CI runner), which the W-139 rules pushed past 5 s, so the hook printed nothing and exited 0. Fix: `[profile.dev.package.{regex-automata,regex-syntax,regex,aho-corasick}] opt-level = 3` in `Cargo.toml` — rule compile 2.4 s to 0.55 s, `hook --pre` 2.4-3.9 s to 1.4 s, the bench test 47 s to 33 s; release builds, the test and every budget unchanged. `cargo test -p codelaw-cli` and `-p codelaw-native` green, clippy clean.
+- **Done:** root cause — `hook --pre` fails open after 5,000 ms ([SR-AGENT-SURFACES](../records/0102_agent-surfaces.md) decision 9) and every process compiles all ~2,300 enabled rules' regexes before judging; the debug build's unoptimised `regex-automata` onepass-DFA builder made that 2.4-3.9 s here (about 2x slower on a CI runner), which the W-139 rules pushed past 5 s, so the hook printed nothing and exited 0. Fix: `[profile.dev.package.{regex-automata,regex-syntax,regex,aho-corasick}] opt-level = 3` in `Cargo.toml` — rule compile 2.4 s to 0.55 s, `hook --pre` 2.4-3.9 s to 1.4 s, the bench test 47 s to 33 s; release builds, the test and every budget unchanged. `cargo test -p snipe-cli` and `-p snipe-native` green, clippy clean.
 - **Decided / left open:** nothing; the 5 s fail-open timeout is untouched. The compile of every rule per process is the standing cost; a lazier compile (only rules a file's language can run) would cut it in release too, and is not done here.
 - **Mistakes:** none.
 - **Next:** CI's `test` job on the landed commit.
@@ -206,8 +206,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** (coordinator) build what is left of W-139's JS strand that the scope model can carry — `prefer-abort-signal-any`, `prefer-iterator-zip`, `no-unnecessary-parameters`, `name-replacements`, `parameterized-tests` — decide whether `no-multiple-promise-resolver-calls` and `require-atomic-updates` fit a walk of the function, compute the CSV rows with no rule that are buildable, update the records and land.
 - **Done:** six `preview` native `js/*` rules (the list: IMPLEMENTATION, 2026-11-09) in `js_parity/`, landed as `7ff2fd09` (the work-file entries here and in IMPLEMENTATION landed apart, after the decider's docket in main's checkout: W-139's item and OPEN-WORK row were not touched, the docket closes W-139 and moves its leftovers); the upstream rule sources and tests read at the pinned tags (unicorn v79.0.0, ESLint 10.13.0, SonarJS 4.2.2's npm package for behaviour only) and the rules written fresh. Upstream's own cases, extracted as text and never run, went through the rules to find disagreements: `no-unnecessary-parameters` 214 cases (found the named function expression's own name as a call site, `typeof` queries, escaped and computed keys, a shadowed `undefined`, `eval` through a cast, `1n` and `0x1n`, a default that is not a value — each fixed), `name-replacements` 1,246 (a shorthand default `{ prop = 1 }` and type parameters are checked), `require-atomic-updates` 52 (51 agree; the 52nd configures `process` as a global). `require-atomic-updates` fits a walk — ESLint's rule only needs what flows forward through the graph, and its graph never carries a loop's back edge; `no-multiple-promise-resolver-calls` does not: it is stated on the graph (a fixpoint over segments and loop edges, exception edges into `catch`, duplicated `finally`) and a 53 KB `process.exit` analysis, 168 of its 3,123 test lines. The reason is in the IMPLEMENTATION row and SR-ARCHITECTURE decision 15b; the build it needs is a JavaScript code-path graph. Computed the CSV rows of unicorn, SonarJS and ESLint with no rule: 21, six built, fourteen already classed.
-- **Decided / left open:** `name-replacements` is in `js/strict` at `error` as upstream recommends it, and is loud (`i`, `j`, `e`, `tmp`, `utils.js`); the decider may want it `preview` only. `no-multiple-promise-resolver-calls` is the decider's: a JavaScript code-path graph in `codelaw-native`, or leave it.
-- **Mistakes:** a stray `cat >> /dev/null` in a compound command held a background build for ten minutes; the shared target directory's `codelaw` binary is overwritten by whichever worktree builds last, so tests ran against a sibling's build once (copy the binary out after every build). Running the upstream test files under Node to extract their cases was refused, rightly: they are third-party code; a text extractor did it.
+- **Decided / left open:** `name-replacements` is in `js/strict` at `error` as upstream recommends it, and is loud (`i`, `j`, `e`, `tmp`, `utils.js`); the decider may want it `preview` only. `no-multiple-promise-resolver-calls` is the decider's: a JavaScript code-path graph in `snipe-native`, or leave it.
+- **Mistakes:** a stray `cat >> /dev/null` in a compound command held a background build for ten minutes; the shared target directory's `snipe` binary is overwritten by whichever worktree builds last, so tests ran against a sibling's build once (copy the binary out after every build). Running the upstream test files under Node to extract their cases was refused, rightly: they are third-party code; a text extractor did it.
 - **Next:** the decider's ruling on the promise-resolver rule; the corpus counts for the six rules at the next js refresh (W-169).
 
 ---
@@ -261,7 +261,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** (coordinator) the rest of the Ruff half of W-139's Python strand: UP030–UP032, FLY002, UP046/UP047, PYI019, PYI025, the TC set, I002, ICN002; list every row not built with its reason and a proposed class.
 - **Done:** 14 rules in `py_ruff_fmt.rs`, `py_ruff_generic.rs`, `py_ruff_tc.rs` (list: IMPLEMENTATION, 2026-11-09); Ruff 0.16.9's sources read over the network as research only (L5), each rule written fresh. Ruff rows left 94 → 42; the table of the left rows with a proposed class each is W-139's *Strand W-139-ruff, round 4*. The commit guard asked for SR-ARCHITECTURE 15b in the same commit as the native modules: done.
 - **Decided / left open:** UP046/UP047 report on every target (upstream is silent below 3.12; the fix is gated by `fix_target` instead) — the page says so; TC001–TC003's edit rides on the first finding of the file so the edits do not collide. UP035, TC008, SIM905, D401/D421 and the data-table rows are listed, not built.
-- **Mistakes:** `codelaw test` on one rule file loads no pack data, so the stdlib table was missing and TC003 "did not fire"; the pack-level run is the one that counts.
+- **Mistakes:** `snipe test` on one rule file loads no pack data, so the stdlib table was missing and TC003 "did not fire"; the pack-level run is the one that counts.
 - **Next:** the decider's re-rule pass over the left table; then TC008, SIM905 and UP035 if the tables are ratified.
 
 ## 2026-11-09 — W-139-ruff: Ruff's docstring set and natives (slices 31–32)  ·  Claude Code (Sonnet 5.5, agent of the coordinator)
@@ -276,7 +276,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** (coordinator) build the unbuilt unicorn, ESLint-core, SonarJS, import, n and security rows of `packs/js`, `packs/node`, `packs/security-js`: written fresh, behaviour read from the pinned upstream, each with cases, a fix class, presets; list every row not built with its reason.
 - **Done:** 23 rules (the list: IMPLEMENTATION, 2026-11-09): 21 `js/*` natives and `sec-js/no-disabled-markup-escaping`, `sec-js/no-invisible-characters`. Read upstream (unicorn `v79.0.0`, eslint-plugin-sonarjs 4.2.2 `gitHead`, eslint-plugin-security `main`) as research only. The 16 rows labelled "needs the value's type" read a value's kind from its constructor, annotation or `const` alias when no TypeScript program is loaded, so they are syntax rules (`values.rs`): 14 are built, `prefer-iterator-zip` and the rows below are not. Presets: unicorn's and SonarJS's recommended into `js/strict` and `js/sonarjs`, security's two into `sec-js/recommended`. SR-RULE-PACKS decision 18 and SR-ARCHITECTURE 15b updated; docs counts from `docs-sync.py --write`.
-- **Decided / left open:** each rule is the narrowest form whose behaviour is certain and its page names what upstream covers beyond it (type-informed detection; the web and Node tables of `no-invalid-argument-count`; the typed-array, `Intl`, `Temporal` and `URL` surfaces of `no-nonstandard-builtin-properties`; the TypeScript-cast move of `prefer-object-iterable-methods`). Not built: `no-multiple-promise-resolver-calls`, `require-atomic-updates` (a code-path graph); `no-using-resource-escape`, `prefer-dispose` (the grammar does not parse `using`); `prefer-abort-signal-any`, `prefer-iterator-zip`, `no-unnecessary-parameters`, `name-replacements`, `parameterized-tests` (buildable, not reached); `number-literal-case`, `import-newline-after-import` (the formatter owns them: `codelaw format` writes `0xff`, `0b10`, `2e-5`); the rows that do nothing by default (`consistent-function-style`, `id-match` ×2, `id-denylist`, `no-restricted-syntax`, `no-implicit-globals`, `string-content`, `comment-regex`, `file-header`, `import-no-restricted-paths`, `import-prefer-namespace-import`, `node/no-restricted-import`, `node/no-restricted-require`, `node/process-exit-as-throw`). For the decider: `key-name-casing` and `require-frontmatter-fields` read JSON/YAML/TOML keys and Markdown front matter, not JavaScript, and belong in the `data` or `md` pack; `key-name-casing` with its camelCase default would flag every snake_case key.
+- **Decided / left open:** each rule is the narrowest form whose behaviour is certain and its page names what upstream covers beyond it (type-informed detection; the web and Node tables of `no-invalid-argument-count`; the typed-array, `Intl`, `Temporal` and `URL` surfaces of `no-nonstandard-builtin-properties`; the TypeScript-cast move of `prefer-object-iterable-methods`). Not built: `no-multiple-promise-resolver-calls`, `require-atomic-updates` (a code-path graph); `no-using-resource-escape`, `prefer-dispose` (the grammar does not parse `using`); `prefer-abort-signal-any`, `prefer-iterator-zip`, `no-unnecessary-parameters`, `name-replacements`, `parameterized-tests` (buildable, not reached); `number-literal-case`, `import-newline-after-import` (the formatter owns them: `snipe format` writes `0xff`, `0b10`, `2e-5`); the rows that do nothing by default (`consistent-function-style`, `id-match` ×2, `id-denylist`, `no-restricted-syntax`, `no-implicit-globals`, `string-content`, `comment-regex`, `file-header`, `import-no-restricted-paths`, `import-prefer-namespace-import`, `node/no-restricted-import`, `node/no-restricted-require`, `node/process-exit-as-throw`). For the decider: `key-name-casing` and `require-frontmatter-fields` read JSON/YAML/TOML keys and Markdown front matter, not JavaScript, and belong in the `data` or `md` pack; `key-name-casing` with its camelCase default would flag every snake_case key.
 - **Mistakes:** two agents shared one scratchpad folder and overwrote each other's `gen/genlib.py` (mine moved to its own folder, the rules were unaffected); a lockmaster landing waited on another session's uncommitted `work/WORKLOG.md` in main's checkout and stayed open.
 - **Next:** the rows above that are buildable (W-139's list), then a corpus refresh for the new rules when a corpus is on the machine.
 
@@ -287,21 +287,21 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *"implement W-139, W-174 till closure"*
 - **Done:** W-174 was already held by the coordinating session d73e9989 (a live agent in its worktree running the python corpus snapshot), so it was left to it. For W-139, counted the port rows without a rule (about 130 non-Python, 164 Python) and split the non-Python ones across three agents in lockmaster worktrees with disjoint claims: js natives (`W-139-jsnat`), jsdoc (`W-139-jsdoc`), testing and tail (`W-139-tail`). The tail strand landed as `ea004211` (slice 28: 15 native rules, see the item's *Slice 28*); the other two were still running when this entry was written, each landing its own slice with its own work-file updates.
 - **Decided / left open:** nothing ruled. For the decider, one pass (item *Slice 28 — for the decider*): the 8 Jest `padding-around-*` and 13 React layout rows → formatter-owned; the 4 react-hooks compiler categories → out of scope; Airflow AIR301/302/311/312/321 → ratify a `data-airflow` package (L11) or in-rule tables for the three small ones. The Python rows (Ruff 97, Pylint 67) wait for W-174 to land on `packs/python`. DoD 1 is not met.
-- **Mistakes:** none of mine. Reported by the tail agent: sibling agents sharing one scratchpad overwrote `target/debug/codelaw` twice, so the tester briefly called new rules unknown — each agent now copies its binary out after a build.
+- **Mistakes:** none of mine. Reported by the tail agent: sibling agents sharing one scratchpad overwrote `target/debug/snipe` twice, so the tester briefly called new rules unknown — each agent now copies its binary out after a build.
 - **Next:** collect the js-natives and jsdoc reports, then the Python strand once W-174 lands.
 
 ## 2026-11-09 — W-139-jsdoc: eslint-plugin-jsdoc's parser rows  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *build the 23 eslint-plugin-jsdoc rows that need a JSDoc comment and type-expression parser; write the parsers in the repo (L11: no dependency); rules whose default does nothing: build the default behaviour if one exists, otherwise list the reason.*
-- **Done:** the `jsdoc/` module of `codelaw-native` (a comment parser, a type parser and printer, the tag tables) and 15 rules on it, each read from the plugin's source at 65.4.2 (research only, outside the engine, L5) and written fresh: 7 `auto`, 3 `suggest`, 5 `manual`; six join the opt-in `js/jsdoc`. Checked over about 2,000 files of npm packages, findings sampled — each a true reading of the plugin's default. 8 rows not built, each with its reason in W-139: `lines-before-block` is layout (the rule tester refused it, as SR-FORMATTER decision 3 says), `no-unnecessary-type-assertion` needs the type checker, `check-examples` needs example code linted as an embedded region, and five do nothing until configured.
+- **Done:** the `jsdoc/` module of `snipe-native` (a comment parser, a type parser and printer, the tag tables) and 15 rules on it, each read from the plugin's source at 65.4.2 (research only, outside the engine, L5) and written fresh: 7 `auto`, 3 `suggest`, 5 `manual`; six join the opt-in `js/jsdoc`. Checked over about 2,000 files of npm packages, findings sampled — each a true reading of the plugin's default. 8 rows not built, each with its reason in W-139: `lines-before-block` is layout (the rule tester refused it, as SR-FORMATTER decision 3 says), `no-unnecessary-type-assertion` needs the type checker, `check-examples` needs example code linted as an embedded region, and five do nothing until configured.
 - **Decided / left open:** `ts-method-signature-style` is `suggest`, not the plugin's `auto` (a method and a function property type-check differently); `sort-tags` leaves a block with several `@typedef`/`@callback`/`@overload` alone (moving tags would change which belongs to which). For the decider: the five "do nothing until configured" rows, and whether the formatter keeps a blank line before a JSDoc block.
-- **Mistakes:** a `cargo test` or `clippy` run left a stale `codelaw` binary in the target dir (the native registry without the new rules) that read as "not an engine rule"; I rebuilt with `cargo build -p codelaw-cli` before every run of the binary.
+- **Mistakes:** a `cargo test` or `clippy` run left a stale `snipe` binary in the target dir (the native registry without the new rules) that read as "not an engine rule"; I rebuilt with `cargo build -p snipe-cli` before every run of the binary.
 - **Next:** the js corpus refresh writes the counts (W-169); the py natives.
 
 ## 2026-11-09 — W-174: the python corpus counts and a clean workspace test run  ·  Claude Code (Sonnet 5.5)
 
-- **Asked:** *the 30 py/* rules W-174 landed have no counts in packs/python/corpus.toml (`corpus python` red in CI); run `cargo test --workspace` alone and find the `codelaw-lsp` doctest failure's cause.*
-- **Done:** fetched the python corpus (6 repos, 70 MB), built one release binary, `corpus.py run --pack python --update`: +30 counts (22 are 0). Sampled the non-zero ones; `py/arguments-differ` fired on Flask's `dispatch_request(self, **kwargs: t.Any)` — tree-sitter wraps an annotated splat in a `typed_parameter`, which `py_classes.rs` counted as a positional parameter (same read in `py_values.rs`); fixed, a case each, count 0. Second `run` without `--update`: 806 rules, 0 failed. Static check of every other pack's snapshot against its rule ids: none stale (`js` left alone). `cargo test --workspace`: first run stopped at `codelaw-config`'s `every_record_defined_key_is_in_the_schema` (SR-RULE-PACKS line 353 wrote `fix.files`, a rule key, in the shape the test reads as a config key): reworded; then `--no-fail-fast` 1117 passed, 0 failed, doctests included. The `codelaw-lsp` doctest failure did not reproduce with no other cargo running — a race on the shared `target/` between concurrent runs, not a code bug. Clippy `--workspace --all-targets -D warnings` clean. Corpus checkout, scratch project and build output removed.
+- **Asked:** *the 30 py/* rules W-174 landed have no counts in packs/python/corpus.toml (`corpus python` red in CI); run `cargo test --workspace` alone and find the `snipe-lsp` doctest failure's cause.*
+- **Done:** fetched the python corpus (6 repos, 70 MB), built one release binary, `corpus.py run --pack python --update`: +30 counts (22 are 0). Sampled the non-zero ones; `py/arguments-differ` fired on Flask's `dispatch_request(self, **kwargs: t.Any)` — tree-sitter wraps an annotated splat in a `typed_parameter`, which `py_classes.rs` counted as a positional parameter (same read in `py_values.rs`); fixed, a case each, count 0. Second `run` without `--update`: 806 rules, 0 failed. Static check of every other pack's snapshot against its rule ids: none stale (`js` left alone). `cargo test --workspace`: first run stopped at `snipe-config`'s `every_record_defined_key_is_in_the_schema` (SR-RULE-PACKS line 353 wrote `fix.files`, a rule key, in the shape the test reads as a config key): reworded; then `--no-fail-fast` 1117 passed, 0 failed, doctests included. The `snipe-lsp` doctest failure did not reproduce with no other cargo running — a race on the shared `target/` between concurrent runs, not a code bug. Clippy `--workspace --all-targets -D warnings` clean. Corpus checkout, scratch project and build output removed.
 - **Decided / left open:** none.
 - **Mistakes:** none; two false starts running the preview rules over the corpus by hand (`py` namespace is reserved for packs, `native:` only loads from a pack) before loading the pack through `[packs] venv`.
 - **Next:** W-174's 8 left rows; the js corpus snapshot is another agent's.
@@ -309,9 +309,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-09 — W-139 tail: testing, TanStack Query, Python framework and security natives  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *Build W-139's testing rows (`prefer-importing-jest-globals`, `valid-mock-module-path`, the 8 `padding-around-*`, `prefer-importing-vitest-globals`, Playwright `no-unsafe-references` and `prefer-native-locators`), check the react layout rows, build `tanstack-query/prefer-query-options`, the Ruff data-table rows (AIR004, AIR202, AIR301–AIR321, FAST003, S404, S412, S415, S601, S606) and list what cannot be built for the decider.*
-- **Done:** 15 native rules from upstream's code at the pinned versions (eslint-plugin-jest 29.17.0, @vitest/eslint-plugin 1.6.28, eslint-plugin-playwright 2.12.1, @tanstack/eslint-plugin-query 5.105.0, Ruff 0.16.9), written fresh: `testing_parity.rs`, `query_parity.rs`, `py_framework.rs`; each with Don't/Do in the languages it supports and a `.cases.md`; the five packs at 0 failed, `cargo test -p codelaw-native` 309 passed, clippy clean, `rules lint` 0, fix-stats check exit 0, docs regenerated. Checked the layout claim by running it: all 8 `padding-around-*` and 11 of 13 react layout rows are refused by `codelaw test` (SR-FORMATTER decision 3); the other two (`jsx-closing-tag-location`, `jsx-wrap-multilines`) are already produced by the formatter.
+- **Done:** 15 native rules from upstream's code at the pinned versions (eslint-plugin-jest 29.17.0, @vitest/eslint-plugin 1.6.28, eslint-plugin-playwright 2.12.1, @tanstack/eslint-plugin-query 5.105.0, Ruff 0.16.9), written fresh: `testing_parity.rs`, `query_parity.rs`, `py_framework.rs`; each with Don't/Do in the languages it supports and a `.cases.md`; the five packs at 0 failed, `cargo test -p snipe-native` 309 passed, clippy clean, `rules lint` 0, fix-stats check exit 0, docs regenerated. Checked the layout claim by running it: all 8 `padding-around-*` and 11 of 13 react layout rows are refused by `snipe test` (SR-FORMATTER decision 3); the other two (`jsx-closing-tag-location`, `jsx-wrap-multilines`) are already produced by the formatter.
 - **Decided / left open:** nothing ruled. A re-rule list for the decider is in the item (*Slice 28*): 8 + 13 layout rows → formatter-owned, react-hooks `fbt`/`invariant`/`syntax`/`todo` → out-of-scope, Airflow AIR301/302/311/312/321 → ratify one data package by name (or in-rule tables for AIR311/312/321 only).
-- **Mistakes:** one `cargo build` ran against the shared `target/` instead of the private one (the env var did not carry between shell calls) — about a minute of incremental build, no growth of consequence; every later cargo call went through a wrapper that sets the private target. Sibling agents share the session scratchpad, so one agent's `target/debug/codelaw` was overwritten by another's build and the tester then reported its own rules as unknown: the binary is copied out right after each build.
+- **Mistakes:** one `cargo build` ran against the shared `target/` instead of the private one (the env var did not carry between shell calls) — about a minute of incremental build, no growth of consequence; every later cargo call went through a wrapper that sets the private target. Sibling agents share the session scratchpad, so one agent's `target/debug/snipe` was overwritten by another's build and the tester then reported its own rules as unknown: the binary is copied out right after each build.
 - **Next:** the decider's re-rule; then the jsdoc and js strands' rows.
 
 
@@ -319,14 +319,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"implement open work green items"*.
 - **Done:** read the queue and the pushed CI run 42454141410 (`b20e1a1f`): red in the lint guard replay, `perf cold`/`perf warm` (check_cold_10k 13.39 s > 13.12, peak_memory_10k 86 > 72 MiB, lsp_after_edit 6.3 > 5 ms) and corpus js/css/data; all 8 build legs green. Four agents on lockmaster changes: W-172 (perf), the main-CI fixes (W-126/W-169 — css `no-descending-specificity` fixpoint landed `a5f3aa64`), W-175 (landed `b78b45f8`, 9 rows + `import-export-star`), W-174 (running). W-167 left alone (`cowork`, rule 37a); W-139's remaining natives wait on free disk and CPU.
-- **Decided / left open:** W-175 step 4 filed to the inbox (`data-polyfills` package, L11). W-175's five tranche-A rows are in the opt-in `js/project` preset, not `js/recommended` (they build the graph; L8) — the agent's call, one preset edit to overrule. Agents' green results are provisional until CI: they share `target/debug/codelaw` and one run's binary was replaced mid-test.
+- **Decided / left open:** W-175 step 4 filed to the inbox (`data-polyfills` package, L11). W-175's five tranche-A rows are in the opt-in `js/project` preset, not `js/recommended` (they build the graph; L8) — the agent's call, one preset edit to overrule. Agents' green results are provisional until CI: they share `target/debug/snipe` and one run's binary was replaced mid-test.
 - **Mistakes:** none known; project disk is 7.2 GB against a 5 GB budget (7 approved).
 - **Next:** the other three agents' reports; then Arpit pushes `main` for the CI proof of W-126, W-169 and W-172.
 
 ## 2026-11-08 — W-175 step 4: the `data-polyfills` package and `js/no-unnecessary-polyfills`  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** (coordinator, Arpit's ruling *"W-175 - go ahead data-polyfills"*) records first (L11, L6, SR-RULE-FORMAT), inbox row out and W-175 back to 🟢, registry names to W-142, then the package, its generator and the rule; lazy read; no dependency.
-- **Done:** L11 D-53 (core-js-compat's data, MIT, 3.51.0 with its SHA-256), L6 decision 15 (two data packages; `data-polyfills` generated, read lazily; ownership rows in the register and `owns:`), SR-RULE-FORMAT 2c. `data-packages/polyfills` (544 features, 3,398 entries; 327 KB), `scripts/data-polyfills-check.py` (`--check`, `--refresh [--from-tarball]`, stdlib), the weekly workflow, a CI lint step. Engine: `FileContext::data_table`, `Project::polyfill_table`, `EngineOptions::data_packages` (the rule tester). Rule: native `js/no-unnecessary-polyfills` written from unicorn 79.0.0's behaviour (`npm pack`, read, nothing copied), `suggest`, in `js/strict`; 44 checks and 3 unit tests. `codelaw test packs/js` 892 rules · 0 failed; `rules lint` 0.
+- **Done:** L11 D-53 (core-js-compat's data, MIT, 3.51.0 with its SHA-256), L6 decision 15 (two data packages; `data-polyfills` generated, read lazily; ownership rows in the register and `owns:`), SR-RULE-FORMAT 2c. `data-packages/polyfills` (544 features, 3,398 entries; 327 KB), `scripts/data-polyfills-check.py` (`--check`, `--refresh [--from-tarball]`, stdlib), the weekly workflow, a CI lint step. Engine: `FileContext::data_table`, `Project::polyfill_table`, `EngineOptions::data_packages` (the rule tester). Rule: native `js/no-unnecessary-polyfills` written from unicorn 79.0.0's behaviour (`npm pack`, read, nothing copied), `suggest`, in `js/strict`; 44 checks and 3 unit tests. `snipe test packs/js` 892 rules · 0 failed; `rules lint` 0.
 - **Decided / left open:** targets are read from the `targets` object option, a browserslist that spells versions out, or `engines`; `defaults`-style queries leave the rule silent. `.browserslistrc` is read from disk in a project but cannot be exercised in the tester's virtual repository. Left: the `corpus.toml` counts for the eleven rules (W-169's refresh), the registry names (W-142).
 - **Mistakes:** my first landing was refused by `check-work-system` (item `ball:` and an open 🔴 step, three ownership rows missing); fixed in the same change.
 - **Next:** none for W-175; W-139's remaining js rows.
@@ -336,9 +336,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-08 — W-175: the module-graph queries and nine js rows (step 4 gated)  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** (coordinator) build the graph queries the ten W-139 js rows need and the rows: `import/named`, `default`, `namespace`, `no-named-as-default`, `no-named-as-default-member`, `no-rename-default`, the cross-module half of `import/export`, `no-cycle`, `no-deprecated`, `no-unused-modules`; records first; measure against L8; for `no-unnecessary-polyfills` write the data proposal and gate it.
-- **Done:** SR-PROJECT-GRAPH decision 6 amended (the queries, what stays silent, the cost). `crates/codelaw-graph/src/names.rs` and the compile checks in `query.rs`; one fact, `FileFacts::default_name` (`FACTS_VERSION` 7); 13 graph tests on virtual repos. Ten `preview` rules in `packs/js/rules/js/` with cases, written from eslint-plugin-import 2.32.0 and import-x 4.17.1's packed `lib/` and docs (`npm pack`, read in the scratchpad, nothing copied); `suggest` for `import-named`, `import-namespace` (the nearest export, local name kept) and `import-no-unused-modules`; `manual` with `restructure` or `value` for the rest. `codelaw test packs/js` 891 rules · 0 failed; `rules lint packs/js` 0. Checked on jotai and zustand. Step 4: the `data-polyfills` proposal and the one question are in the item file and the inbox.
+- **Done:** SR-PROJECT-GRAPH decision 6 amended (the queries, what stays silent, the cost). `crates/snipe-graph/src/names.rs` and the compile checks in `query.rs`; one fact, `FileFacts::default_name` (`FACTS_VERSION` 7); 13 graph tests on virtual repos. Ten `preview` rules in `packs/js/rules/js/` with cases, written from eslint-plugin-import 2.32.0 and import-x 4.17.1's packed `lib/` and docs (`npm pack`, read in the scratchpad, nothing copied); `suggest` for `import-named`, `import-namespace` (the nearest export, local name kept) and `import-no-unused-modules`; `manual` with `restructure` or `value` for the rest. `snipe test packs/js` 891 rules · 0 failed; `rules lint packs/js` 0. Checked on jotai and zustand. Step 4: the `data-polyfills` proposal and the one question are in the item file and the inbox.
 - **Decided / left open:** the tranche A five went into the opt-in `js/project`, not `js/recommended` as W-139's method says — a project rule builds the graph, which `check_cold_10k` would pay for on every JavaScript repo; the decider may overrule (SR-RULE-PACKS decision 18 names it). `js/import-export` (tranche A, slice 25) is still in no preset. Open for the decider: the `data-polyfills` package (L6 decision 15 pattern, no dependency). `corpus.toml` counts for the ten rules wait for the js refresh in W-169.
-- **Mistakes:** the shared `CARGO_TARGET_DIR` holds one `target/debug/codelaw`, which another agent's build had replaced when I ran my cases (the old binary said `unknown graph: import: key`); every test run now uses a copy of the binary made right after my own build.
+- **Mistakes:** the shared `CARGO_TARGET_DIR` holds one `target/debug/snipe`, which another agent's build had replaced when I ran my cases (the old binary said `unknown graph: import: key`); every test run now uses a copy of the binary made right after my own build.
 - **Next:** Arpit's ruling on `data-polyfills`; then `js/no-unnecessary-polyfills` and a corpus refresh for the ten rules.
 
 ---
@@ -354,7 +354,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-08 — W-172 second pass: the time side of L8's three budgets  ·  Claude Code (agent of the coordinator)
 
 - **Asked:** (coordinator) main is over `check_cold_10k`, `peak_memory_10k`, `lsp_after_edit` on CI run 42454141410 (`b20e1a1f`); optimise, never loosen.
-- **Done:** found that `b20e1a1f` predates step 3, and that step 3 left a counting global allocator in `crates/codelaw-cli/src/main.rs` (removed). Profiled (`sample`, `--timings`): ~40 % of an edit is tree-sitter `parent()`. Built: key-order pass and parent-kind gate in `codelaw-match`, `codelaw_lang::preorder_parents`, gated dispatch and a reused slot buffer in `lint.rs`, a single ancestor walk in `js/no-useless-assignment`, once-built regexes/entity set in three html natives; a clippy type alias in `codelaw-rules`. SR-LINTER and SR-ARCHITECTURE dated notes. No pack file touched. `codelaw test` 0 failed on all 27 packs; cargo test lang/match/engine/native/lsp green; workload findings identical.
+- **Done:** found that `b20e1a1f` predates step 3, and that step 3 left a counting global allocator in `crates/snipe-cli/src/main.rs` (removed). Profiled (`sample`, `--timings`): ~40 % of an edit is tree-sitter `parent()`. Built: key-order pass and parent-kind gate in `snipe-match`, `snipe_lang::preorder_parents`, gated dispatch and a reused slot buffer in `lint.rs`, a single ancestor walk in `js/no-useless-assignment`, once-built regexes/entity set in three html natives; a clippy type alias in `snipe-rules`. SR-LINTER and SR-ARCHITECTURE dated notes. No pack file touched. `snipe test` 0 failed on all 27 packs; cargo test lang/match/engine/native/lsp green; workload findings identical.
 - **Decided / left open:** `peak_memory_10k` is not fixed (Mac 84–88 MiB = runner 86.1; fixed cost of packs + compiled rules ~21.7 MiB live heap; levers in the item). No number here is a reference-runner number: the Mac ran at load 14–35.
 - **Mistakes:** the shared scratchpad `bin/` was deleted under me by another session mid-run (lost the baseline binary; later runs use `scratchpad/w172/`); two lockmaster landings were refused until the records were staged.
 - **Next:** Arpit pushes `main`; read the runner's three numbers; then the memory levers or the pack re-anchors named in the item.
@@ -362,26 +362,26 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-08 — W-174: Python inference — SR-PY-INFERENCE and 30 of the 38 rows  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** (coordinator) W-174 — propose the Python counterpart of SR-TYPES (which layer answers which question group, cost against L8, no new dependency), then build the cheapest layer first: scope facts, flow, in-file class hierarchy, value types decidable from one file; rows that need a real checker stay open with their question.
-- **Done:** record 0120 SR-PY-INFERENCE (four lazy layers; registered with its five owned files). `codelaw-semantic`: `lookup`, `nonlocal_bound`, `scope_starting_at` (methods only — nothing added to the model build, so `check_cold_10k` is untouched), and `python_flow`, a definite-assignment pass over one scope (branches join, loops walked twice, `try` handlers start from names the body may not have bound, `NoReturn` calls and `sys.exit` end paths, `a and (b := …)` binds where it held, a read under the same `if` condition is not reported). `codelaw-native`: `py_scope.rs` (5), `py_flow.rs` (6), `py_classes.rs` (13, a table of the file's classes with C3 MRO; an imported base makes the ancestry open and the rule silent), `py_values.rs` (6). 30 rules, all `preview`, in no preset: 4 `suggest` (RUF027 and RUF052 because Ruff's fixes are unsafe and L4 decision 3 says an upstream fix that can change behaviour is not `auto`), 26 `manual`. Ruff sources and fixtures fetched at 0.16.9 and Pylint 4.1.3's functional tests read for behaviour only; the flow rules run over 150 CPython 3.14 stdlib files, the hits read, three false positives fixed (chained assignment, a builtin read at module level, a walrus inside an `and` condition). Item, OPEN-WORK, W-139 (slice 27, DoD 1: python 194 → 164), IMPLEMENTATION, docs (`rule-docs.py`, `docs-sync.py`) updated in the same change.
+- **Done:** record 0120 SR-PY-INFERENCE (four lazy layers; registered with its five owned files). `snipe-semantic`: `lookup`, `nonlocal_bound`, `scope_starting_at` (methods only — nothing added to the model build, so `check_cold_10k` is untouched), and `python_flow`, a definite-assignment pass over one scope (branches join, loops walked twice, `try` handlers start from names the body may not have bound, `NoReturn` calls and `sys.exit` end paths, `a and (b := …)` binds where it held, a read under the same `if` condition is not reported). `snipe-native`: `py_scope.rs` (5), `py_flow.rs` (6), `py_classes.rs` (13, a table of the file's classes with C3 MRO; an imported base makes the ancestry open and the rule silent), `py_values.rs` (6). 30 rules, all `preview`, in no preset: 4 `suggest` (RUF027 and RUF052 because Ruff's fixes are unsafe and L4 decision 3 says an upstream fix that can change behaviour is not `auto`), 26 `manual`. Ruff sources and fixtures fetched at 0.16.9 and Pylint 4.1.3's functional tests read for behaviour only; the flow rules run over 150 CPython 3.14 stdlib files, the hits read, three false positives fixed (chained assignment, a builtin read at module level, a walrus inside an `and` condition). Item, OPEN-WORK, W-139 (slice 27, DoD 1: python 194 → 164), IMPLEMENTATION, docs (`rule-docs.py`, `docs-sync.py`) updated in the same change.
 - **Decided / left open:** left 8 rows with their question (W-174 *Left*): `signature-differs`, `access-member-before-definition`, `not-async-context-manager`, `non-iterator-returned`, `redefined-variable-type`, `invalid-format-index`, `missing-format-attribute` (all in-file buildable next) and `boolean-datetime` (can never fire under the 3.9+ floor; recommend re-ruling `not-applicable`). For Arpit, not blocking: decision 8 of SR-PY-INFERENCE — the project's own Python type checker (`ty`, pyright or mypy), found and asked like the project's TypeScript, for the rows that need a call's return or an imported class. Cross-file bases wait on class facts in the project graph. No corpus was on the machine; corpus snapshots left to the other agent's refresh.
-- **Mistakes:** the session scratchpad is shared with sibling agents — another agent overwrote a `gen.py` I had written there and the shared `target/debug/codelaw` is whichever worktree built last (a test run used a stale binary that did not know the new rules). Worked in a unique scratchpad folder and copied the binary after each build.
+- **Mistakes:** the session scratchpad is shared with sibling agents — another agent overwrote a `gen.py` I had written there and the shared `target/debug/snipe` is whichever worktree built last (a test run used a stale binary that did not know the new rules). Worked in a unique scratchpad folder and copied the binary after each build.
 - **Next:** the 8 in-file rows (an attribute table in `py_classes.rs` first), then class facts in the project graph so the override rows follow imported bases.
 
 ## 2026-11-08 — Main's CI after the first push: SR guard, corpus, clippy (W-169, W-126)  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** (coordinator) make `ci` green on main for everything but the perf jobs — run 42454141410 (`b20e1a1f`) failed in `lint` (SR guard replay), `corpus js/css/data` and `corpus python` (cancelled); record W-169's and W-126's runs.
-- **Done:** (1) `records/RULE-SINCE` `a965a49` → `b90259d`, the pre-approved move (44 landings of the 11-05 – 11-08 parallel runs the guard had refused; replay over `b90259d..HEAD` passes). (2) Corpus: fetched the pinned repos once, one release binary, `corpus.py run --update` for every pack, reviewed the diff: `data` +`md/no-empty-link-text` 0; `node` +3 zeros; `python` +35 rules (`py/implicit-namespace-package` 659 and `py/too-few-public-methods` 231 are the large ones: faithful to Ruff INP001 and Pylint R0903, and the corpus has many package-less test and example folders); `js` +51 (`one-var` 2892, `consistent-arrow-return-style` 359, `filename-case` 122 sampled as faithful; `import-no-unused-modules` 225 is an artefact of the corpus root having no `package.json` — 0 on zustand's own root); `js/isolated-functions` 5 → 0 is the rule's own narrowing (`page.evaluate` may read page globals). (3) `css/no-descending-specificity`: the fix swapped two nested rules under a two-selector parent whose selectors tie for one branch — the second pass swapped them back; `swap_rules` now compares every resolved pair; regression case added. (4) `js/no-inline-comments` — hidden in the 225 failures — flagged every comment after a node (445) and its `move` fix shuffled comments forever (54 files not a fixpoint): narrowed with a new `where:` predicate `trailing` (42 findings), cases file added. (5) `corpus python` ran 12m28 on one thread here and timed out at 15 on CI: `codelaw test --corpus` now runs the rules on all cores (same counts; 6m34 under a load average of 30); the job's limit 15 → 25. (6) The pack READMEs' fix-ladder tables were stale (regenerated). (7) `cargo clippy --workspace --all-targets -- -D warnings` — skipped by CI behind the red `lint` — had 13 errors in code landed since 11-07 (`.last()` → `rfind`, an `if` with identical branches, a complex type twice, …): fixed mechanically. (8) W-169: 1 of 5 green runs of the build legs on the fix (run 42454141410); W-126: first `perf` matrix run recorded (24m56 for the run, `perf` done 3m27 after the last build leg).
+- **Done:** (1) `records/RULE-SINCE` `a965a49` → `b90259d`, the pre-approved move (44 landings of the 11-05 – 11-08 parallel runs the guard had refused; replay over `b90259d..HEAD` passes). (2) Corpus: fetched the pinned repos once, one release binary, `corpus.py run --update` for every pack, reviewed the diff: `data` +`md/no-empty-link-text` 0; `node` +3 zeros; `python` +35 rules (`py/implicit-namespace-package` 659 and `py/too-few-public-methods` 231 are the large ones: faithful to Ruff INP001 and Pylint R0903, and the corpus has many package-less test and example folders); `js` +51 (`one-var` 2892, `consistent-arrow-return-style` 359, `filename-case` 122 sampled as faithful; `import-no-unused-modules` 225 is an artefact of the corpus root having no `package.json` — 0 on zustand's own root); `js/isolated-functions` 5 → 0 is the rule's own narrowing (`page.evaluate` may read page globals). (3) `css/no-descending-specificity`: the fix swapped two nested rules under a two-selector parent whose selectors tie for one branch — the second pass swapped them back; `swap_rules` now compares every resolved pair; regression case added. (4) `js/no-inline-comments` — hidden in the 225 failures — flagged every comment after a node (445) and its `move` fix shuffled comments forever (54 files not a fixpoint): narrowed with a new `where:` predicate `trailing` (42 findings), cases file added. (5) `corpus python` ran 12m28 on one thread here and timed out at 15 on CI: `snipe test --corpus` now runs the rules on all cores (same counts; 6m34 under a load average of 30); the job's limit 15 → 25. (6) The pack READMEs' fix-ladder tables were stale (regenerated). (7) `cargo clippy --workspace --all-targets -- -D warnings` — skipped by CI behind the red `lint` — had 13 errors in code landed since 11-07 (`.last()` → `rfind`, an `if` with identical branches, a complex type twice, …): fixed mechanically. (8) W-169: 1 of 5 green runs of the build legs on the fix (run 42454141410); W-126: first `perf` matrix run recorded (24m56 for the run, `perf` done 3m27 after the last build leg).
 - **Decided / left open:** both items stay open (W-169 needs four more green runs; W-126's Rust/pack-change goal is not met: Windows builds 9m25, corpus 7m). `corpus-packs` still lists no `css-modules` (W-63). The two L8-gated `perf` groups fail on W-172's budgets — not touched.
-- **Mistakes:** the first corpus binary was copied from the shared `target/release/codelaw`, which other agents' builds overwrite: a run on it still showed the css failure after the fix; every binary is now copied to a private path right after its own build. The first landing was refused by the SR guard for `packs/spell/README.md` (a regenerated table): a dated note in `records/0116_spell.md`.
+- **Mistakes:** the first corpus binary was copied from the shared `target/release/snipe`, which other agents' builds overwrite: a run on it still showed the css failure after the fix; every binary is now copied to a private path right after its own build. The first landing was refused by the SR guard for `packs/spell/README.md` (a regenerated table): a dated note in `records/0116_spell.md`.
 - **Next:** the decider pushes; read the new run. If `corpus python` is still slow on the runner, split it by repository.
 
 ## 2026-11-08 — W-139 strand W-139-js, round 3: slices 24–26 (79 rules, 4 links; W-175 filed)  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) the js strand's round 3 — build the 61 scope rows on W-162's capabilities and the scope model, the 37 natives in Rust, the 29 graph rows where the project graph can express them (one new item for the rest); leave the 16 type rows to W-105.
-- **Done:** upstream behaviour read from source and tests at the pinned versions by four research sub-agents (unicorn `v79.0.0`, SonarJS 4.2.2's `gitHead` — behaviour only —, eslint-plugin-import 2.32.0, import-x 4.17.1, n 18.5.0). Slice 24: 52 scope rules on the semantic model (`js_parity/{scope,scope_fix,sonar_scope}.rs`; 12 `auto`, 6 `suggest`, 34 `manual`), SonarJS `no-dead-store` linked. Slice 25: 15 file-system rules on `NativeContext::file` (`files.rs`), 3 rows linked to the graph's `node/` rules, **W-175** filed for the 10 that read other modules. Slice 26: 12 natives (`shape.rs`). Every row left is re-labelled in the item (js 164 → 81). `codelaw test packs/js` 881 rules, 0 failed; `packs/node` 0 failed; `cargo test -p codelaw-native` 279 passed; clippy clean for the modules; `rules lint` 0; `--fix-stats --check`; corpus counts written.
-- **Decided / left open:** the "graph" rows that need only the file's path, other files' existence or `package.json` are native rules (SR-ARCHITECTURE 15b), not `graph:` rules; `js/isolated-functions` lets an undeclared name be read (codelaw doesn't know where the function runs; upstream reports it unless ESLint's globals declare it), after the corpus showed `document` reported in every Playwright `page.evaluate`. The 19 jsdoc rows need a JSDoc parser — the next js slice.
-- **Mistakes:** a Python edit opened `js_parity.rs` for writing before computing its text, and emptied it; restored from git. The shared cargo target served W-162's `codelaw-core` as fresh to this tree (`Diagnostic` with a field this tree lacks); every build here touches the crates' `lib.rs` first, which in turn can do the same to other lanes — a LESSONS candidate if it recurs. `ctx.options` holds every declared option at its default, so an empty default (`""`, `{}`) has to be treated as unset.
-- **Next:** the js JSDoc rows (a JSDoc parser in `codelaw-native`) and the six other natives listed in the item.
+- **Done:** upstream behaviour read from source and tests at the pinned versions by four research sub-agents (unicorn `v79.0.0`, SonarJS 4.2.2's `gitHead` — behaviour only —, eslint-plugin-import 2.32.0, import-x 4.17.1, n 18.5.0). Slice 24: 52 scope rules on the semantic model (`js_parity/{scope,scope_fix,sonar_scope}.rs`; 12 `auto`, 6 `suggest`, 34 `manual`), SonarJS `no-dead-store` linked. Slice 25: 15 file-system rules on `NativeContext::file` (`files.rs`), 3 rows linked to the graph's `node/` rules, **W-175** filed for the 10 that read other modules. Slice 26: 12 natives (`shape.rs`). Every row left is re-labelled in the item (js 164 → 81). `snipe test packs/js` 881 rules, 0 failed; `packs/node` 0 failed; `cargo test -p snipe-native` 279 passed; clippy clean for the modules; `rules lint` 0; `--fix-stats --check`; corpus counts written.
+- **Decided / left open:** the "graph" rows that need only the file's path, other files' existence or `package.json` are native rules (SR-ARCHITECTURE 15b), not `graph:` rules; `js/isolated-functions` lets an undeclared name be read (snipe doesn't know where the function runs; upstream reports it unless ESLint's globals declare it), after the corpus showed `document` reported in every Playwright `page.evaluate`. The 19 jsdoc rows need a JSDoc parser — the next js slice.
+- **Mistakes:** a Python edit opened `js_parity.rs` for writing before computing its text, and emptied it; restored from git. The shared cargo target served W-162's `snipe-core` as fresh to this tree (`Diagnostic` with a field this tree lacks); every build here touches the crates' `lib.rs` first, which in turn can do the same to other lanes — a LESSONS candidate if it recurs. `ctx.options` holds every declared option at its default, so an empty default (`""`, `{}`) has to be treated as unset.
+- **Next:** the js JSDoc rows (a JSDoc parser in `snipe-native`) and the six other natives listed in the item.
 
 ---
 
@@ -395,9 +395,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-08 — W-162 closed: cross-file read and write, the 36 rules moved  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) build W-162's last capability — a fix that edits several files, applied all or nothing after a graph check, `[fix] multi_file` honoured, every output showing it, save and the hook refusing it — move the 36 cross-file rules, hand the 6 type-information markers to W-105 and close W-162. Resumed once after a usage-limit stop: re-derived `git status`, main had not moved.
-- **Done:** the edit model (`FileEdit` on `Diagnostic.files` and `FixChoice.files`, cache tag `v3`); `codelaw_fix::write_all_or_nothing`; `codelaw_graph::dangling` / `introduced`; the engine's multi-file pass (`crates/codelaw-engine/src/multi_file.rs`) after the per-file and project-rule fixes, also in the rule tester's virtual repo; `multi_file` per rule (`RuleSetting::Full`, schema, `config --print`, `rules --why`); JSON/MCP `fix.files`, SARIF per-file `artifactChanges`, the editor's `WorkspaceEdit`, the agent and hook lines; `strip_bom`. Renames in `codelaw-native` `multi_file.rs` and `renames.rs`, graph fixes `add-dependency`, `nearest-path`, `nearest-class` (`graph_fixes.rs`). 29 rules up (8 `auto`, 21 `suggest`), 7 re-judged `manual`; the 6 type-information rules name W-105. Whole tree `auto` 657, `suggest` 947, `manual` 1012, 7 waiting (all W-105). W-162 archived. Evidence: TESTS.
+- **Done:** the edit model (`FileEdit` on `Diagnostic.files` and `FixChoice.files`, cache tag `v3`); `snipe_fix::write_all_or_nothing`; `snipe_graph::dangling` / `introduced`; the engine's multi-file pass (`crates/snipe-engine/src/multi_file.rs`) after the per-file and project-rule fixes, also in the rule tester's virtual repo; `multi_file` per rule (`RuleSetting::Full`, schema, `config --print`, `rules --why`); JSON/MCP `fix.files`, SARIF per-file `artifactChanges`, the editor's `WorkspaceEdit`, the agent and hook lines; `strip_bom`. Renames in `snipe-native` `multi_file.rs` and `renames.rs`, graph fixes `add-dependency`, `nearest-path`, `nearest-class` (`graph_fixes.rs`). 29 rules up (8 `auto`, 21 `suggest`), 7 re-judged `manual`; the 6 type-information rules name W-105. Whole tree `auto` 657, `suggest` 947, `manual` 1012, 7 waiting (all W-105). W-162 archived. Evidence: TESTS.
 - **Decided / left open:** ids and custom properties are not graph facts, so their renames are always `suggest`; a class token counts as dangling only when it named a class before the fix (a word the rename writes resolved nothing). A rename reads the project's files only for a finding that offers one, through a size-and-time-checked read cache bounded at 8 MB; past 4,000 candidate files no rename is offered (L8). W-139's item still says 61 js rows wait on "W-162's scope work": that work is `rename-symbol`, built (change 6); W-139 owns the text.
-- **Mistakes:** the shared `target/` was rebuilt by parallel worktrees mid-build again and again (stale `codelaw-core` with no `FileEdit`); a wrapper touched this branch's changed sources before each cargo call, and every pack test ran on a private, re-signed copy of the binary. A per-thread plan cache keyed on the file's text reused one virtual repo's rename in another (caught by `css-modules/class-naming`'s examples) and was replaced by a per-file read memo. End-of-turn auto-lands landed the engine in two parts before the rules (85ddb9af, c90bb139).
+- **Mistakes:** the shared `target/` was rebuilt by parallel worktrees mid-build again and again (stale `snipe-core` with no `FileEdit`); a wrapper touched this branch's changed sources before each cargo call, and every pack test ran on a private, re-signed copy of the binary. A per-thread plan cache keyed on the file's text reused one virtual repo's rename in another (caught by `css-modules/class-naming`'s examples) and was replaced by a per-file read memo. End-of-turn auto-lands landed the engine in two parts before the rules (85ddb9af, c90bb139).
 - **Next:** W-105 on the RC (11-10) for the 7 type-information rules.
 
 
@@ -412,7 +412,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-08 — W-139 strand W-139-py, round 3: slice 24 (add-import, the target, natives), W-174 filed  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) build the add-import rows on `ensure-import`, the target rows with `fix_target:`, the native rows in Rust, the small data-table rows; file one item for the rows needing Python type inference; close W-139 if DoD 1 is met. Resumed after a usage-limit stop: re-derived `git status`, the WIP commit `35ade220` kept.
-- **Done:** slice 24 — 35 `py/*` rules (10 on W-162's primitives, 25 native in the new `crates/codelaw-native/src/py_parity.rs`), 8 Pylint twins linked; 13 `auto`, 3 `suggest`, 19 `manual`. `codelaw test packs/python` 776 rules, 0 failed; `rules lint` 0; `--fix-stats --check` exit 0; `cargo test -p codelaw-native` 279 passed; corpus counts written. Filed **W-174** (Python inference, 38 rows). SR-RULE-PACKS decision 18 and SR-ARCHITECTURE 15b name the slice and the module.
+- **Done:** slice 24 — 35 `py/*` rules (10 on W-162's primitives, 25 native in the new `crates/snipe-native/src/py_parity.rs`), 8 Pylint twins linked; 13 `auto`, 3 `suggest`, 19 `manual`. `snipe test packs/python` 776 rules, 0 failed; `rules lint` 0; `--fix-stats --check` exit 0; `cargo test -p snipe-native` 279 passed; corpus counts written. Filed **W-174** (Python inference, 38 rows). SR-RULE-PACKS decision 18 and SR-ARCHITECTURE 15b name the slice and the module.
 - **Decided / left open:** a finding upstream reports only on some targets (FA100, FA102, PERF203, UP036, the `using-*-in-unsupported-version` set) is not written: `fix_target:` gates the fix, not the finding, so a finding gate is an engine question, recorded in the item, not decided here. EXE004 was written and refused as layout; PLE2514's NUL cannot live in a rule file's example. python 194 rows left; DoD 1 not met (js 164 left), so W-139 stays open and W-142, W-143, W-102 stay waiting.
 - **Mistakes:** the shared `target/` was rebuilt by W-162's worktree mid-run, so one test run used its binary (natives "not an engine rule"); rebuilt in a private `CARGO_TARGET_DIR` (2 GB, scratchpad) and re-ran everything on it.
 - **Next:** the python natives the item lists for the next slice — RET503, UP031/UP032/FLY002, UP046/UP047.
@@ -420,17 +420,17 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-139 strand W-139-py, third pass: slice 23 (35 rows upstream had to confirm)  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) confirm the "not confirmable offline" rows from upstream's source and tests, write them; natives in Rust; the add-import rows if W-162 has it; re-label the rest; close W-139 if DoD 1 is met.
-- **Done:** read Ruff 0.16.9's rule sources, fixtures and snapshots and Pylint 4.1.3's checkers and functional tests over GitHub (behaviour only for Pylint, L2); slice 23 — 35 `py/*` rules (Ruff 15, Pylint 20): 3 `auto`, 7 `suggest`, 25 `manual`. `codelaw test packs/python` 741 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus counts written. Every other formerly unconfirmed row re-labelled in the item with what it waits on.
+- **Done:** read Ruff 0.16.9's rule sources, fixtures and snapshots and Pylint 4.1.3's checkers and functional tests over GitHub (behaviour only for Pylint, L2); slice 23 — 35 `py/*` rules (Ruff 15, Pylint 20): 3 `auto`, 7 `suggest`, 25 `manual`. `snipe test packs/python` 741 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus counts written. Every other formerly unconfirmed row re-labelled in the item with what it waits on.
 - **Decided / left open:** W-162's `ensure-import` (change 6) landed on main during the slice, so the ~25 add-import rows are the next python slice, not built here; no natives this pass. W-139 stays open — DoD 1 not met (python 237 rows left, js 164).
 - **Mistakes:** the Write tool and zsh's `cat` turned a written `\u00e9` into `é` in a rule's examples; caught by the rule's own test, rewritten through `chr(92)` (LESSONS-worthy only if it recurs).
-- **Next:** the add-import rows on `ensure-import`; the native rows (`crates/codelaw-native`).
+- **Next:** the add-import rows on `ensure-import`; the native rows (`crates/snipe-native`).
 
 ---
 
 ## 2026-11-07 — W-172: L8's three red budgets — cause found, engine side built, two still over  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) build W-172 to closure — reproduce with `codelaw bench`, bisect 11-05 → main, optimise the cause, never loosen, prove each budget under locally.
-- **Done:** cause found without a commit bisect (the two weeks' engines and packs do not load each other): a per-rule cost on every loaded rule — 1,581 loaded, 474 on; regexes compiled once per grammar, rule files copied, every pack re-parsed per MCP call. Built: packs kept per process by file stamps, rules shared not copied, dormant matchers dropped after the load-time compile and rebuilt on first use, one-thread compile, the per-file settings lookup only for rules that can be on, `where:` before captures; SR-ARCHITECTURE 15 and SR-CACHE 8 amended. `codelaw bench`, same packs: `mcp_rules_for_path` 112 → 11 ms, peak 159 → 107 MiB; cold within noise. `codelaw test` 9 packs 0 failed; release tests green.
+- **Asked:** (coordinator) build W-172 to closure — reproduce with `snipe bench`, bisect 11-05 → main, optimise the cause, never loosen, prove each budget under locally.
+- **Done:** cause found without a commit bisect (the two weeks' engines and packs do not load each other): a per-rule cost on every loaded rule — 1,581 loaded, 474 on; regexes compiled once per grammar, rule files copied, every pack re-parsed per MCP call. Built: packs kept per process by file stamps, rules shared not copied, dormant matchers dropped after the load-time compile and rebuilt on first use, one-thread compile, the per-file settings lookup only for rules that can be on, `where:` before captures; SR-ARCHITECTURE 15 and SR-CACHE 8 amended. `snipe bench`, same packs: `mcp_rules_for_path` 112 → 11 ms, peak 159 → 107 MiB; cold within noise. `snipe test` 9 packs 0 failed; release tests green.
 - **Decided / left open:** W-172 stays open — peak memory and `check_cold_10k` are what the newly-on rules cost (their regexes, `identifier` + `inside:` matchers); re-anchoring them is packs/js work (W-139-js, W-162 hold those files). CI's proof waits on pushing `main`.
 - **Mistakes:** `git stash pop` took W-162's stash (the stack is shared by every worktree); put back with `git stash store` before W-162 popped — LESSONS 2026-11-07. Parallel compile looked faster and cost 10 MB; reverted.
 - **Next:** push `main` (the decider) and read the runner's numbers; then re-anchor the hot `js/*` rules.
@@ -440,7 +440,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-169: the crash twin carries symbols  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) make `crash-capture.sh`'s unstripped twin actually unstripped, verified locally.
-- **Done:** the twin builds with `--strip false` and `-C strip=none` on the final crate only. Locally (musl, zig) its `.text` is byte-identical to the shipped build's, with 120,192 symbols, and only `codelaw-cli` relinks. `collect` ran end to end. SR-PACKAGES decision 11 and the item are updated.
+- **Done:** the twin builds with `--strip false` and `-C strip=none` on the final crate only. Locally (musl, zig) its `.text` is byte-identical to the shipped build's, with 120,192 symbols, and only `snipe-cli` relinks. `collect` ran end to end. SR-PACKAGES decision 11 and the item are updated.
 - **Decided / left open:** a profile override (`profile.release.strip`) was rejected: it rebuilds every crate and the code moves. Step 3 still waits on the push.
 - **Mistakes:** none new.
 - **Next:** after the push, five green runs of every build leg.
@@ -479,8 +479,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-11-07 — W-139 strand W-139-js, third pass: slice 23 (14 native rules)  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) the strand's native rows, in Rust in `crates/codelaw-native`.
-- **Done:** slice 22 landed (`cdd67331`). Slice 23 — 14 native `js/*` rules in a new `js_parity.rs`: complexity and nesting measures, sort order with an in-place permutation fix, file-wide duplicates (strings, functions, union types), escape rewrites, braceless-block indentation. `cargo test -p codelaw-native` 276 passed.
+- **Asked:** (coordinator) the strand's native rows, in Rust in `crates/snipe-native`.
+- **Done:** slice 22 landed (`cdd67331`). Slice 23 — 14 native `js/*` rules in a new `js_parity.rs`: complexity and nesting measures, sort order with an in-place permutation fix, file-wide duplicates (strings, functions, union types), escape rewrites, braceless-block indentation. `cargo test -p snipe-native` 276 passed.
 - **Decided / left open:** `js/sort-keys` reports one finding per object (the first key out of order) and sorts the whole object, where ESLint reports each key; `js/sort-imports` checks member order only. `js/prefer-unicode-code-point-escapes` leaves printable ASCII to `js/prefer-literal-ascii`, so the two never rewrite one escape back and forth.
 - **Mistakes:** the preset counts given in slices 21–22 counted the description line; corrected in the item.
 - **Next:** the other 37 natives (the jsdoc set, `prefer-continue`/`prefer-early-return`, `one-var`, `no-redundant-comparison`, …).
@@ -491,7 +491,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Done:** slice 21 landed (`ebf86f12`). Slice 22 — 37 rules (3 auto, 16 suggest, 18 manual): SonarJS 24 read from its rule code, tests and fixtures at eslint-plugin-sonarjs 4.2.2's `gitHead` (fetched with curl from raw.githubusercontent.com; behaviour only), unicorn 13, `md/no-empty-link-text` in the data pack; 2 SonarJS rows linked; 3 found native. No row of the strand is left unread.
 - **Decided / left open:** SonarJS 4.x ships under the Sonar Source-Available Licence, not LGPL: the preset's description already says behaviour only, and nothing was copied; the source was read to confirm behaviour, as the coordinator asked.
 - **Mistakes:** none new.
-- **Next:** the strand's 51 native rows in `crates/codelaw-native`.
+- **Next:** the strand's 51 native rows in `crates/snipe-native`.
 
 ## 2026-11-07 — W-139 strand W-139-js, third pass: slice 21 (52 unicorn rules read from source, 15 links)  ·  Claude Code (Opus 5.5)
 
@@ -514,7 +514,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-139 strand W-139-py, second pass: slices 21 landed, 22 (48 Pylint rows)  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) continue the python half of W-139 to closure.
-- **Done:** slice 21 landed by the end-of-turn hook (`7f6ae3e9`) once its checks passed; slice 22 — 48 `py/*` rules from Pylint's own checks, all `manual`. `codelaw test packs/python` 706 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus counts written, one rule narrowed. Every Pylint row this strand does not write is in the item with its reason.
+- **Done:** slice 21 landed by the end-of-turn hook (`7f6ae3e9`) once its checks passed; slice 22 — 48 `py/*` rules from Pylint's own checks, all `manual`. `snipe test packs/python` 706 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus counts written, one rule narrowed. Every Pylint row this strand does not write is in the item with its reason.
 - **Decided / left open:** Pylint rows whose twin is an older rule are not linked: adding `ported_from:` to existing rules waits until W-156 and W-162 stop editing them.
 - **Mistakes:** none new.
 - **Next:** what is left of the strand is native, type-inference or unconfirmable rows; close-out tally against DoD 1.
@@ -524,7 +524,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-173 closed: Ruff 0.0.21, `zip` 9.4.1  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) on Arpit's ruling, bump Ruff to `=0.0.21`, record it in SR-LAW-11, prove it, close W-173.
-- **Done:** five pins `=0.0.21` in `codelaw-format`, `Cargo.lock` moved only D-02's tree (`zip` 9.4.1); SR-LAW-11 D-02 ratified again with the decider's words, count 162, ledger lines regenerated; SR-FORMATTER pins; inbox row removed; item archived; IMPLEMENTATION, CHANGELOG (Security).
+- **Done:** five pins `=0.0.21` in `snipe-format`, `Cargo.lock` moved only D-02's tree (`zip` 9.4.1); SR-LAW-11 D-02 ratified again with the decider's words, count 162, ledger lines regenerated; SR-FORMATTER pins; inbox row removed; item archived; IMPLEMENTATION, CHANGELOG (Security).
 - **Decided / left open:** the W-141 corpus has no Python, so 756 Python files (3.14 stdlib + the repo's) stood in: byte-identical under both release builds. Only D-02's ledger lines regenerated — `print_ledger` also rewrites D-01's (stale, not this change's). Alerts close on the push.
 - **Mistakes:** the inbox row named four new crates; the tree also takes `r-efi@6` (and three already in the lock) — written into D-02 and the item.
 - **Next:** none for W-173; the push closes the alerts.
@@ -544,7 +544,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-169: the segfault caught by the capture, and fixed  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) watch CI on the pushed `main`, dispatch until a build leg crashes, read `crash-<key>`, fix with a regression test.
-- **Done:** runs 42347941992 and 42348089566 green on all eight legs; dispatch 42348986474 crashed `build linux-arm64-musl` (`test packs/js/`). The core: tree-sitter's `ts_language_symbol_for_name` → a `strncmp` that reads `name[len]`, a 16-byte name ending at a page boundary. Fix: `codelaw-lang` hands tree-sitter a NUL-terminated copy of every kind and field name; unit and guard-page tests; SR-LINTER decision 1.
+- **Done:** runs 42347941992 and 42348089566 green on all eight legs; dispatch 42348986474 crashed `build linux-arm64-musl` (`test packs/js/`). The core: tree-sitter's `ts_language_symbol_for_name` → a `strncmp` that reads `name[len]`, a 16-byte name ending at a page boundary. Fix: `snipe-lang` hands tree-sitter a NUL-terminated copy of every kind and field name; unit and guard-page tests; SR-LINTER decision 1.
 - **Decided / left open:** step 3 (five green runs) waits on the decider's push. The crash twin came out byte-identical, i.e. stripped — the frames were named by disassembly; fixing the twin is open.
 - **Mistakes:** none new.
 - **Next:** after the push, five green runs of every build leg.
@@ -554,7 +554,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-139 strand W-139-py, second pass: slice 21 (51 rows)  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) continue the python half of W-139 to closure.
-- **Done:** slice 20 landed (`02994cae`); slice 21 — 51 `py/*` rules (flake8-pyi 20, Pylint-in-Ruff 14, flake8-return 4, gettext 3, CPY001, TID252, pytest-style 4, pathlib 4): 4 auto, 4 suggest, 43 manual; 15 Pylint rows linked. `codelaw test packs/python` 658 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus counts written.
+- **Done:** slice 20 landed (`02994cae`); slice 21 — 51 `py/*` rules (flake8-pyi 20, Pylint-in-Ruff 14, flake8-return 4, gettext 3, CPY001, TID252, pytest-style 4, pathlib 4): 4 auto, 4 suggest, 43 manual; 15 Pylint rows linked. `snipe test packs/python` 658 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus counts written.
 - **Decided / left open:** the four unused-private-name stub rules are native (module-level names are never `unused` in the semantic model); upstream rows whose exemptions could not be confirmed offline listed in the item.
 - **Mistakes:** none new.
 - **Next:** the rest of the strand is mostly native or unconfirmable rows; Pylint's own rows next (links and the simple checks).
@@ -574,7 +574,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-139 strand W-139-py, second pass: slice 20 (48 rows)  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) continue the python half of W-139 after slice 19; resume where the usage limit was thought to have stopped it, merge main, land, continue to closure.
-- **Done:** slice 19 landed (`3b9710f4`); slice 20 — 48 `py/*` rules (pydocstyle 20, flake8-async 10, flake8-annotations 9, refurb 7, pyupgrade 2): 6 auto, 15 suggest, 27 manual. `codelaw test packs/python` 607 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus counts for the 48 written from one run of only the new rules.
+- **Done:** slice 19 landed (`3b9710f4`); slice 20 — 48 `py/*` rules (pydocstyle 20, flake8-async 10, flake8-annotations 9, refurb 7, pyupgrade 2): 6 auto, 15 suggest, 27 manual. `snipe test packs/python` 607 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus counts for the 48 written from one run of only the new rules.
 - **Decided / left open:** D210 not built (the formatter already does it); the return-type rules offer `-> None` only where the function returns nothing, else the finding is manual; whitespace-only and docstring-section rows listed as native.
 - **Mistakes:** none new.
 - **Next:** slice 21 — flake8-pyi, Pylint's PLC/PLR rows, flake8-return, the gettext and copyright rows.
@@ -584,7 +584,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-139 strand W-139-py, second pass: slice 19 (53 Ruff/Pylint rows)  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) build the python half of W-139's remaining ports — Ruff's remaining sets and Pylint's — in slices of 30–60, each green, in parallel with the js strand, W-156, W-162 and W-172.
-- **Done:** slice 19 — 53 new `py/*` rules (pep8-naming, flake8-builtins, flake8-pytest-style, BLE, SLF, FBT, TRY, EM, TID253, ICN003, LOG, G101, PERF401–403, PIE804, SIM112): 1 auto, 14 suggest, 38 manual; three Pylint rows linked. `codelaw test packs/python` 559 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus: 6 repositories (flask, httpx, starlette, rich, full-stack-fastapi-template, djangoproject.com) — counts written; `uncapitalized-environment-variables` narrowed to the first argument after sampling (8 → 0, a default value is not the name); loudest `private-member-access` 331, `boolean-type-hint-positional-argument` 213, `raw-string-in-exception` 182. Rows not written are listed with their reason in the item.
+- **Done:** slice 19 — 53 new `py/*` rules (pep8-naming, flake8-builtins, flake8-pytest-style, BLE, SLF, FBT, TRY, EM, TID253, ICN003, LOG, G101, PERF401–403, PIE804, SIM112): 1 auto, 14 suggest, 38 manual; three Pylint rows linked. `snipe test packs/python` 559 rules, 0 failed; `rules lint` 0; `--fix-stats --check` passes; corpus: 6 repositories (flask, httpx, starlette, rich, full-stack-fastapi-template, djangoproject.com) — counts written; `uncapitalized-environment-variables` narrowed to the first argument after sampling (8 → 0, a default value is not the name); loudest `private-member-access` 331, `boolean-type-hint-positional-argument` 213, `raw-string-in-exception` 182. Rows not written are listed with their reason in the item.
 - **Decided / left open:** rename fixes are `suggest` only where the name is private or local (`rename-symbol-local` refuses a public one), the finding `manual` otherwise; four rules whose edit needs an insert at a statement's indentation or an import carry `fix_pending:` naming W-162.
 - **Mistakes:** an early test file was auto-committed on the branch at a turn's end (held: docs-sync failed), so it was kept and finished in this slice; ordering of composite keys in a rule object hid a capture (fixed with an ordered `all:`).
 - **Next:** slice 20 — pydocstyle, flake8-async, flake8-annotations, refurb and two pyupgrade rows (48, staged).
@@ -605,7 +605,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** (coordinator) continue W-162 to closure: `merge-into`, the per-rule fixes, then scope rename, add-import, purity, cross-file, SHAs; resumed after a usage-limit stop, main merged in.
 - **Done:** `merge-into`, `move: { after }`, line inserts, three filters, native `js/prefer-template`; 34 rules moved, 6 re-judged `manual`. No rule names computed-edit.
-- **Decided / left open:** tree-sitter-javascript reads `&` in a JSX attribute string as an error, so `google-font-display` joins with `&amp;` (JSX reads it as `&`). `prefer-template` keeps the match rule's detection so the corpus count holds. `cargo test -p codelaw-native` has one failure on main (`data_json::duplicate_keys_decode_escapes`), not W-162's.
+- **Decided / left open:** tree-sitter-javascript reads `&` in a JSX attribute string as an error, so `google-font-display` joins with `&amp;` (JSX reads it as `&`). `prefer-template` keeps the match rule's detection so the corpus count holds. `cargo test -p snipe-native` has one failure on main (`data_json::duplicate_keys_decode_escapes`), not W-162's.
 - **Mistakes:** none new.
 - **Next:** scope rename and `$FRESH`.
 
@@ -613,15 +613,15 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-11-07 — W-156 step 4: the last native moves  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) finish W-156: first run `cargo test -p codelaw-native` and `-p codelaw-engine` after the previous agent's marker edits and fix what broke, then move the 60 native rules left (css 8, python 52), one pack per change, and close the item.
+- **Asked:** (coordinator) finish W-156: first run `cargo test -p snipe-native` and `-p snipe-engine` after the previous agent's marker edits and fix what broke, then move the 60 native rules left (css 8, python 52), one pack per change, and close the item.
 - **Done:** the engine check — one failure, `data_json::duplicate_keys_decode_escapes`, whose test helper applied the choice markers as text edits (range `usize::MAX`); it now applies the default choice. css landed (css: auto 40 → 42, suggest 33 → 39, manual 73 → 65 (pending 16 → 8, all capability-blocked)). python landed (python: auto 170 → 181, suggest 233 → 274, manual 255 → 203 (pending 73 → 21, all capability-blocked)): eleven to `auto` within their subsets, forty-one to `suggest`, choices where the code gives several. `css/media-feature-name-no-vendor-prefix`, still marked for the closed W-166, moved to `suggest`. W-156 closed and archived; W-171 too (its last worktree, W-156's, landed and was removed).
 - **Decided / left open:** `string-no-newline` offers a space or `\A`, not a `\` continuation: the CSS grammar refuses the continuation, so the engine never applies it.
-- **Mistakes:** the first `codelaw test` of one rule file reported "does not fire" for a rule that reads the pack's data tables; a single rule file runs without them — test the pack. `python_util::decorators` returns a decorator's expression, not its `@`: `cached-instance-method`'s first edit inserted after the `@`, the engine refused it as a syntax error and the test showed only "not a fixpoint"; found with a debug print, fixed to insert at the `@`. Once the shared binary was another worktree's build (caught by grepping the copy for a new string).
+- **Mistakes:** the first `snipe test` of one rule file reported "does not fire" for a rule that reads the pack's data tables; a single rule file runs without them — test the pack. `python_util::decorators` returns a decorator's expression, not its `@`: `cached-instance-method`'s first edit inserted after the `@`, the engine refused it as a syntax error and the test showed only "not a fixpoint"; found with a debug print, fixed to insert at the `@`. Once the shared binary was another worktree's build (caught by grepping the copy for a new string).
 - **Next:** W-162's 42 capability-blocked rules (its own item).
 
 ## 2026-11-07 — W-139 slice 18: 48 unicorn rules (js strand, second pass)  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) build the js half of W-139's remaining port rows, ~30–60 rules per change, `codelaw test` 0 failed, `rules lint` 0, `--fix-stats --check`.
+- **Asked:** (coordinator) build the js half of W-139's remaining port rows, ~30–60 rules per change, `snipe test` 0 failed, `rules lint` 0, `--fix-stats --check`.
 - **Done:** 48 `js/*` unicorn rules (32 `auto`, 11 `suggest`, 5 `manual`), each with four language examples and cases for the shapes a matcher gets wrong; 44 into `js/strict`; docs regenerated; counts in README, proposal §13, the item.
 - **Decided / left open:** rows are written in the narrowest form whose fix is certain, the page naming what upstream also covers; corpus counts not run (no corpus on this machine, not refetched).
 - **Mistakes:** an `if` pattern without `else` matched an `if` with one; caught by a case, every lone-`if` rewrite now excludes `else_clause`.
@@ -642,10 +642,10 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-173: `zip` unreachable, not removable; Ruff 0.0.21 to the decider  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) W-173 — the five Dependabot advisories on `zip` 8.6.0: exposure, removal first, else the bump to the decider.
-- **Done:** exposure read — codelaw calls only `format_module_source`; `zip` is used by ruff_db's `VendoredFileSystem` alone, reached only through a `ruff_db::Db` codelaw never builds. Removal impossible: `zip` is non-optional in ruff_db 0.0.18 and ruff_db non-optional in the formatter. ruff_db 0.0.21 takes `zip ^9.0.5`; the bump's crate delta measured in a scratch crate (item, step 2). No code or lock changed.
+- **Done:** exposure read — snipe calls only `format_module_source`; `zip` is used by ruff_db's `VendoredFileSystem` alone, reached only through a `ruff_db::Db` snipe never builds. Removal impossible: `zip` is non-optional in ruff_db 0.0.18 and ruff_db non-optional in the formatter. ruff_db 0.0.21 takes `zip ^9.0.5`; the bump's crate delta measured in a scratch crate (item, step 2). No code or lock changed.
 - **Decided / left open:** inbox row — ratify Ruff `=0.0.21` (recommended), or dismiss the alerts as unreachable; W-173 🔴 `arpit`.
 - **Mistakes:** none.
-- **Next:** on the ruling, bump D-02, update the L11 ledger, run `cargo test -p codelaw-format` and the Python corpus.
+- **Next:** on the ruling, bump D-02, update the L11 ledger, run `cargo test -p snipe-format` and the Python corpus.
 
 ---
 
@@ -679,7 +679,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-11-07 — W-139 steps 3–4: checks, corpus counts, L8, before/after  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) W-139 step 3 — `codelaw test` on every pack, corpus counts for the 233 rules of 11-05, the L8 budgets; then step 4; resumed after the usage limit (W-171).
+- **Asked:** (coordinator) W-139 step 3 — `snipe test` on every pack, corpus counts for the 233 rules of 11-05, the L8 budgets; then step 4; resumed after the usage limit (W-171).
 - **Done:** merged main into `lm/W-139` (`72832b42`). 27 packs 0 failed. Shallow corpus (387 MB), run one pack at a time, then deleted; every `corpus.toml` written. `md/no-empty-links` narrowed (254 false findings on anchor and bracketed links, from W-156's patterns) and `js/no-undefined` narrowed (TypeScript's `undefined` type; the corpus fixpoint failed), each with cases. Proposal §13 and the README carry the before/after. L8: the 233 cost nothing measurable beside the Mac's noise, but main is over three set budgets on the reference runner. Filed W-172.
 - **Decided / left open:** W-139 stays open: DoD 1 has about 1,042 rows to build. The loud preview rules are listed in the item for review before any promotion.
 - **Mistakes:** the first bench pass used `--out` for `--output` and was re-run. An attribution bench against 10-30's packs could not run, because those packs predate `fix_exception`.
@@ -697,7 +697,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-11-07 — W-168 steps 1–5: the graph measured at 10k–1M files  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) W-168 — a graph workload for `codelaw bench`, per-stage timings, 10k/50k/100k/500k/1M cold, warm and one-file hook with memory and cache size, real repos where on disk, the write-up for W-167; no budgets (step 6 to the inbox). Resumed 11-07 after the usage limit stopped the session on 11-05.
+- **Asked:** (coordinator) W-168 — a graph workload for `snipe bench`, per-stage timings, 10k/50k/100k/500k/1M cold, warm and one-file hook with memory and cache size, real repos where on disk, the write-up for W-167; no budgets (step 6 to the inbox). Resumed 11-07 after the usage limit stopped the session on 11-05.
 - **Done:** `bench --graph`, the `graph-*` `--timings` phases, all five sizes run one at a time under the scratchpad and deleted after each (the 11-05 runner survived the stop and finished 1M at 11-07 10:34), ionic-framework and tanstack-query timed from the corpus checkout; `experiments/graph-scale/RESULTS.md`, six unset rows in `perf/budgets.toml`, SR-CLI-MCP and SR-PROJECT-GRAPH notes; the inbox row.
 - **Decided / left open:** the workload de-exports all but each module's helper (first draft left every export unused: 55k findings at 10k, which made `graph-rules` look like the break). Left open: which sizes get a budget (inbox); a 50k+ real repo pin (DoD 4) and the CI `perf` job (DoD 5) wait on that ruling.
 - **Mistakes:** none found; numbers are from a loaded machine (load 12–60 for 10k–100k) and 500k/1M are one sample each — said so in the results.
@@ -718,7 +718,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-07 — W-162 change 2: `edit-text`  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) resume W-162 after the usage-limit stop (W-171 kept the worktree): re-derive status, merge main, land each capability as a complete change.
-- **Done:** the stop had left `edit-text`'s code auto-committed on `lm/W-162` (a0875296, not on main) and eight rule files uncommitted; merged main, finished the change: `edit-text` (SR-RULE-FORMAT 3c), eight `js/jsdoc-*` rules moved, docs regenerated. `codelaw test packs/js` 0 failed; `rules --fix-stats --check` passes.
+- **Done:** the stop had left `edit-text`'s code auto-committed on `lm/W-162` (a0875296, not on main) and eight rule files uncommitted; merged main, finished the change: `edit-text` (SR-RULE-FORMAT 3c), eight `js/jsdoc-*` rules moved, docs regenerated. `snipe test packs/js` 0 failed; `rules --fix-stats --check` passes.
 - **Decided / left open:** `jsdoc-empty-tags`, `implements-on-classes` and `prefer-import-tag` move text between lines or nodes; they wait on `move`. The `.fux/index` files fux re-indexed in the worktree are not this change's and stay unstaged.
 - **Mistakes:** none new.
 - **Next:** W-162 change 3 — `unwrap-block` (`no-else-return`, `py/max-depth`).
@@ -730,16 +730,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** (coordinator) W-156 step 4 — move the native (Rust) rules up the fix ladder, one pack per change, leaving W-162's rules; close W-156 when only those remain.
 - **Done:** choices for native rules ride in a finding's `edits` (`choice_edits`, read back by the default `choices_of`). node landed (node: auto 2 → 3, suggest 18 → 18, manual 15 → 14 (pending 6 → 5)). tanstack-query landed (tanstack-query: auto 3 → 3, suggest 5 → 9, manual 5 → 1 (pending 4 → 0)). css-modules landed (css-modules: auto 0 → 0, suggest 1 → 2, manual 4 → 3 (pending 3 → 2)). ts landed (ts: auto 20 → 22, suggest 16 → 18, manual 29 → 25 (pending 14 → 10)). scss landed (scss: auto 18 → 20, suggest 10 → 13, manual 23 → 18 (pending 9 → 4)). redux-toolkit landed (redux-toolkit: auto 0 → 0, suggest 0 → 5, manual 12 → 7 (pending 7 → 2)). react landed (react: auto 18 → 19, suggest 39 → 46, manual 94 → 86 (pending 27 → 19)). stencil landed (stencil: auto 4 → 8, suggest 0 → 4, manual 14 → 6 (pending 10 → 2)). security-html landed (security-html: auto 1 → 1, suggest 6 → 15, manual 12 → 3 (pending 9 → 0)). data landed (data: auto 11 → 17, suggest 8 → 15, manual 28 → 15 (pending 20 → 7)). js landed (js: auto 160 → 162, suggest 167 → 181, manual 255 → 239 (pending 60 → 44)). html landed (html: auto 12 → 14, suggest 11 → 27, manual 62 → 44 (pending 32 → 14)). html landed (html: auto 14 → 17, suggest 27 → 35, manual 44 → 33 (pending 14 → 2)). css landed (css: auto 36 → 39, suggest 16 → 30, manual 94 → 77 (pending 37 → 20)). css landed (css: auto 39 → 40, suggest 30 → 33, manual 77 → 73 (pending 20 → 16)).
 - **Decided / left open:** `html/element-permitted-content` re-judged `manual` (restructure): it finds content-model violations the parser keeps. `data/codeowners-coverage` marked `needs cross-file (W-162)`: its edit is in CODEOWNERS, which `fix` never writes. A guessed edit of an `auto` native rule is marked `as_suggestion` (SR-ARCHITECTURE 15b); the engine strips the marker (`lint.rs`). Unfixable Don't examples moved to the cases files as manual cases.
-- **Mistakes:** the shared `target/debug/codelaw` was once another worktree's build, so a test passed on code it didn't hold; tests now run a private copy taken right after each build (LESSONS). The first submit left the `.fux` reindex in the worktree; cleared by hand before each restart.
+- **Mistakes:** the shared `target/debug/snipe` was once another worktree's build, so a test passed on code it didn't hold; tests now run a private copy taken right after each build (LESSONS). The first submit left the `.fux` reindex in the worktree; cleared by hand before each restart.
 - **Next:** the 60 native rules left — css 8 (string-no-newline, keyframe-block-no-duplicate-selectors, declaration-block-no-redundant-longhand-properties, no-descending-specificity, named-grid-areas-no-invalid, at-rule-prelude-no-invalid, media-query-no-invalid, syntax-string-no-invalid) and python 52; then close W-156.
 
 ---
 
 ## 2026-11-05 — W-170 closed: config completion in the top-level `[rules]`  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) W-170 — three `codelaw-lsp` config-completion tests fail on main; find the cause, fix it, close.
+- **Asked:** (coordinator) W-170 — three `snipe-lsp` config-completion tests fail on main; find the cause, fix it, close.
 - **Done:** named the three (`completions_come_from_the_schema_and_the_packs`, `fix_offers_only_the_rule_s_own_rung_and_below`, `the_server_publishes_completes_and_fixes_a_config_as_typed`); cause W-158's `rootRules` schema node (`c0346694`), which `is_rules` did not recognise; fixed in `config.rs` (`rootRules` is a rules table, `require_reason` a key, not a rule); SR-EDITOR decision 9 notes it; W-170 archived.
-- **Decided / left open:** no assertion changed. `cargo clippy -p codelaw-lsp` stops on a pre-existing `type_complexity` error in `codelaw-config`, not this change's.
+- **Decided / left open:** no assertion changed. `cargo clippy -p snipe-lsp` stops on a pre-existing `type_complexity` error in `snipe-config`, not this change's.
 - **Mistakes:** none.
 - **Next:** none for W-170.
 
@@ -748,7 +748,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-05 — W-162 change 1: computed edits, tiers 1–2  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) W-162 — build the fix capabilities W-161 designed, computed edits first, moving the rules waiting on each; land each capability as its own change.
-- **Done:** ast-grep's `transform:` beside `match:`; the template filters (`map`, `number`, `escape`, `unescape-octal`, `count`, `upper`, `lower`, `upper-first`) with a strict `try_interpolate` so a refusing filter offers no fix; operator tokens captured with `$$OP`. 19 `js/*` rules moved (SR-RULE-FORMAT 3b's Built note lists them). `codelaw test packs/js` 0 failed; `rules --fix-stats --check` passes.
+- **Done:** ast-grep's `transform:` beside `match:`; the template filters (`map`, `number`, `escape`, `unescape-octal`, `count`, `upper`, `lower`, `upper-first`) with a strict `try_interpolate` so a refusing filter offers no fix; operator tokens captured with `$$OP`. 19 `js/*` rules moved (SR-RULE-FORMAT 3b's Built note lists them). `snipe test packs/js` 0 failed; `rules --fix-stats --check` passes.
 - **Decided / left open:** `prefer-template` and `no-useless-concat` wait on native fixes (a chain of any length; mixed quotes); `prefer-keyboard-event-key` needs an edit outside its match. Tier 3 (`edit-text`, `unwrap-block`, `move`) next.
 - **Mistakes:** a binary copied over an existing one in place was SIGKILLed by macOS (code signature cache); copy to a removed path instead.
 - **Next:** W-162 change 2 — tier 3 primitives, starting with `edit-text` for the eleven `jsdoc-*` rules.
@@ -757,15 +757,15 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-11-05 — W-141 closed: formatter differences fixed or named  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) W-141 — rerun the corpus, group the differences per language by cause, fix the ones codelaw's own code controls, name the engines' ones in SR-FORMATTER (DoD 3), close W-141 if met.
-- **Done:** four fixes in `crates/codelaw-format/src/engines.rs` — JavaScript retried as a script (Babel's retry), a `<script>` body's width counted once, blank `<script>`/`<style>` emptied with empty elements' closing tags kept on their line, the doctype as Prettier writes it; two tests checked against Prettier 3.9.10's output. Markdown 94.7 → 96.7 %, HTML 69.4 → 73.5 %; the rest named in SR-FORMATTER Consequences per engine (Oxc, markup_fmt, Biome), each with an example and its file count. W-141 archived; W-148 step 4 already lives in W-139's DoD 2d.
-- **Decided / left open:** `<!DOCTYPE HTML>` is written `<!doctype html>` at once, where Prettier keeps the keyword and changes it on its own second run — codelaw's output must be stable (decision 4). Oxc refuses to dispatch a fence whose code starts with U+FEFF (by design); left named, not worked around.
-- **Mistakes:** the shared `CARGO_TARGET_DIR` linked another worktree's `codelaw-core` into this build (`pattern does not mention field transform`); built in a lane target dir in the session scratchpad instead (2 GB, deleted at the end). A first BOM fix in Oxc's dispatcher was dead code (Oxc never calls it for such a block) and was removed.
+- **Asked:** (coordinator) W-141 — rerun the corpus, group the differences per language by cause, fix the ones snipe's own code controls, name the engines' ones in SR-FORMATTER (DoD 3), close W-141 if met.
+- **Done:** four fixes in `crates/snipe-format/src/engines.rs` — JavaScript retried as a script (Babel's retry), a `<script>` body's width counted once, blank `<script>`/`<style>` emptied with empty elements' closing tags kept on their line, the doctype as Prettier writes it; two tests checked against Prettier 3.9.10's output. Markdown 94.7 → 96.7 %, HTML 69.4 → 73.5 %; the rest named in SR-FORMATTER Consequences per engine (Oxc, markup_fmt, Biome), each with an example and its file count. W-141 archived; W-148 step 4 already lives in W-139's DoD 2d.
+- **Decided / left open:** `<!DOCTYPE HTML>` is written `<!doctype html>` at once, where Prettier keeps the keyword and changes it on its own second run — snipe's output must be stable (decision 4). Oxc refuses to dispatch a fence whose code starts with U+FEFF (by design); left named, not worked around.
+- **Mistakes:** the shared `CARGO_TARGET_DIR` linked another worktree's `snipe-core` into this build (`pattern does not mention field transform`); built in a lane target dir in the session scratchpad instead (2 GB, deleted at the end). A first BOM fix in Oxc's dispatcher was dead code (Oxc never calls it for such a block) and was removed.
 - **Next:** none for W-141; a Biome or Oxc pin bump reruns `format-parity.py --corpus` and updates SR-FORMATTER's named list.
 
 ## 2026-11-05 — W-166 closed: the browser table and its weekly check  ·  Claude Code (Opus 5.5)
 
-- **Asked:** (coordinator) W-166 step 3 — codelaw's browser-support table as the L6 decision 15 data package, cited rows for the nine CSS rules, the weekly CI check; close W-166.
+- **Asked:** (coordinator) W-166 step 3 — snipe's browser-support table as the L6 decision 15 data package, cited rows for the nine CSS rules, the weekly CI check; close W-166.
 - **Done:** `data-packages/browsers/` (7 rows, each browser only where a vendor source confirms it: chromestatus, Chrome blog, Bugzilla, WebKit blog), the engine's reader, `$FIXED` feature ids, eight CSS rules gated, `--version --json`, `data-browsers-check.py`, `data-browsers.yml`, CI lint step; W-166 archived.
 - **Decided / left open:** `css/media-feature-name-no-vendor-prefix` stays `manual` (its fix converts the value; `fix_target:` on `manual` is a load error). Publishing manifests wait on W-142's names; more rows — B-080.
 - **Mistakes:** none new.
@@ -787,7 +787,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** (coordinator) W-166 step 1 — `on_edit` per rule and `[fix] on_edit`; save and the hook honour it; the 14 defaults.
 - **Done:** loader, rule format, engine (`FixOptions.on_edit`), hook, LSP fix-all, `config --print`, `rules --why`, schema, USAGE; 14 rule files `on_edit: false`.
-- **Decided / left open:** the LSP's `source.fixAll.codelaw` counts as save (the proposal's §1.1 table); `on_edit: false` needs `fix_reason:` (2b's "says so in one line").
+- **Decided / left open:** the LSP's `source.fixAll.snipe` counts as save (the proposal's §1.1 table); `on_edit: false` needs `fix_reason:` (2b's "says so in one line").
 - **Mistakes:** the end-of-turn auto-land landed the half-built code (c697d2ac) before its records; the records followed in this change.
 - **Next:** W-166 step 2, `[targets]`.
 
@@ -822,8 +822,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-05 — W-158 closed: a rule turned off says why  ·  Claude Code (Opus 5.5)
 
 - **Asked:** (coordinator) build W-158 step 4 — `reason` on an `"off"` entry and `[rules] require_reason`, SR-CONFIG decision 11c.
-- **Done:** the loader, schema, `codelaw/off-without-reason`, `config --print`, USAGE, rule docs; SR-CONFIG 11c marked built; W-158 archived.
-- **Decided / left open:** with `require_reason` on, an unexplained `"off"` is a finding (as `require_expiry` and `.codelawignore` are), not exit 2; a preset's `"off"` entries are not the project's and need no reason.
+- **Done:** the loader, schema, `snipe/off-without-reason`, `config --print`, USAGE, rule docs; SR-CONFIG 11c marked built; W-158 archived.
+- **Decided / left open:** with `require_reason` on, an unexplained `"off"` is a finding (as `require_expiry` and `.snipeignore` are), not exit 2; a preset's `"off"` entries are not the project's and need no reason.
 - **Mistakes:** the first end-of-turn landing went without the SR-CONFIG edit and the guard refused it; the record now changes in the same change.
 - **Next:** none for W-158.
 
@@ -837,8 +837,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-11-05 — W-167 and W-168 filed: graph architecture design, graph measured at 10k–1M files  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"how does the graph work in code law?"*, *"is it performant for very large repo??"*, then *"add few work items — 1. architecture design for graph generation 2. measurement for very large repos 10k, 50k, 100k, 500k, 1million"*.
-- **Done:** found that `codelaw bench`'s workload extends only `recommended` presets, so no L8 number includes the graph, and its files import only siblings. Filed W-167 (`research`, `cowork`) and W-168 (`reporting and benchmarks`, `agent`) with their rows; `check-work-system.py` and the inbox check green.
+- **Asked:** *"how does the graph work in snipe?"*, *"is it performant for very large repo??"*, then *"add few work items — 1. architecture design for graph generation 2. measurement for very large repos 10k, 50k, 100k, 500k, 1million"*.
+- **Done:** found that `snipe bench`'s workload extends only `recommended` presets, so no L8 number includes the graph, and its files import only siblings. Filed W-167 (`research`, `cowork`) and W-168 (`reporting and benchmarks`, `agent`) with their rows; `check-work-system.py` and the inbox check green.
 - **Decided / left open:** which sizes get an L8 budget (W-168 step 6) and which design (W-167 step 5) are the decider's.
 - **Mistakes:** none.
 - **Next:** W-168 step 1 — the graph workload in `bench/workload.rs`.
@@ -846,7 +846,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-05 — Inbox emptied: spell budget 2,500 ms; SR-MULTI-FILE-FIXES; L6 data packages  ·  Cowork (Opus 5.5)
 
 - **Asked:** the three blockers, one by one (voice), then *"file it."*
-- **Done:** `perf/budgets.toml` sets `spell` at 2,500 ms (L8 and SR-SPELL 9 follow); W-103 is 🟢. A Claude Code session had already filed W-162 and W-163 from the multiple-choice picks (`ba9add4b`). This change adds the voice refinements. New record **SR-MULTI-FILE-FIXES (0119)**: L4 decision 10 now points to it, and its "Amended" sub-list moved there; SR-CONFIG 11g adds `multi_file`. **L6 decision 15** adds data packages, and SR-RULE-FORMAT 2c and W-166 now ship the browser table as `@codelaw/data-browsers` / `codelaw-data-browsers` with a weekly CI check (W-166 step 5). W-142 gains its names. **`CLAUDE.md` changed** (SR-WORK-DOCS 7a): the L6 line names data packages, on the decider's ruling. L4 decision 6 is rewritten in present tense, because the record template keeps no history.
+- **Done:** `perf/budgets.toml` sets `spell` at 2,500 ms (L8 and SR-SPELL 9 follow); W-103 is 🟢. A Claude Code session had already filed W-162 and W-163 from the multiple-choice picks (`ba9add4b`). This change adds the voice refinements. New record **SR-MULTI-FILE-FIXES (0119)**: L4 decision 10 now points to it, and its "Amended" sub-list moved there; SR-CONFIG 11g adds `multi_file`. **L6 decision 15** adds data packages, and SR-RULE-FORMAT 2c and W-166 now ship the browser table as `@snipe/data-browsers` / `snipe-data-browsers` with a weekly CI check (W-166 step 5). W-142 gains its names. **`CLAUDE.md` changed** (SR-WORK-DOCS 7a): the L6 line names data packages, on the decider's ruling. L4 decision 6 is rewritten in present tense, because the record template keeps no history.
 - **Decided / left open:** ruled by Arpit: 2,500 ms, over the method's 2,152; multi-file fixes in their own SR, configurable (`auto` / `suggest` / `off`, per project and per rule), with fixed safeguards; the table as a data package on npm and PyPI with CI upkeep. Not ruled separately, but taken from the voice pitch he accepted: the data package's own version line between releases (L6 15).
 - **Mistakes:** none new; this session's first write found the other session's filing and was re-cut to add only what was missing.
 - **Next:** agents: W-139 2a, W-162 step 0, W-166 step 1, W-103's packaging.
@@ -861,8 +861,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-11-05 — W-97 closed: the Action's proof and the pre-commit mirror  ·  Claude Code (Opus 5.5)
 
-- **Asked:** *build W-97* — the Action's proof in `codelaw-action-test`, the mirror in `codelaw-pre-commit`, the bump automation and the docs (a parallel build run).
-- **Done:** `codelaw-action-test` `7bc5975`, run 42002927893 green (`@v0` = 0.4.3, annotation, SARIF uploaded, alert #1); `codelaw-pre-commit` `22bd59f` = tag `v0.4.3`, verified with `uvx pre-commit try-repo`; its `bump.yml` run 42019788907 green (no-op); USAGE, RELEASING, `.pre-commit-hooks.yaml`, CHANGELOG; W-97 archived; B-073 filed (the `gh`-absent error, never ruled).
+- **Asked:** *build W-97* — the Action's proof in `snipe-action-test`, the mirror in `snipe-pre-commit`, the bump automation and the docs (a parallel build run).
+- **Done:** `snipe-action-test` `7bc5975`, run 42002927893 green (`@v0` = 0.4.3, annotation, SARIF uploaded, alert #1); `snipe-pre-commit` `22bd59f` = tag `v0.4.3`, verified with `uvx pre-commit try-repo`; its `bump.yml` run 42019788907 green (no-op); USAGE, RELEASING, `.pre-commit-hooks.yaml`, CHANGELOG; W-97 archived; B-073 filed (the `gh`-absent error, never ruled).
 - **Decided / left open:** the bump is a scheduled job in the mirror, not `publish.yml`, so no cross-repo token is needed; the mirror carries a no-code `pyproject.toml` because pip needs a project to install a `language: python` hook repo.
 - **Mistakes:** the kit's `block-main.py` refused `git commit` on the mirror's own `main` in the scratch clone (it reads any repo's branch); committed on a local branch and pushed it to the mirror's `main`.
 - **Next:** at the next release, check the mirror's bump tagged it and re-run the Action's proof after `v0` moves.
@@ -877,9 +877,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Mistakes:** none. Waited for Cowork's W-161/W-163 hand-over to land first; the rulings sit on it.
 - **Next:** W-162 step 0, re-judge the 37 rules.
 
-## 2026-11-05 — seven proposals from the codelaw use-case research  ·  Cowork (Opus 5.5)
+## 2026-11-05 — seven proposals from the snipe use-case research  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"research repo, papers case studies which could tell how codelaw could help or how it can improve to fit a use case"*, then *"file proposals for all of the items"*.
+- **Asked:** *"research repo, papers case studies which could tell how snipe could help or how it can improve to fit a use case"*, then *"file proposals for all of the items"*.
 - **Done:** seven `work/proposals/` docs, each `proposed` with sources and a graduation trigger — `agent-done-gate`, `conventions-to-rules`, `security-pack-benchmark`, `hallucinated-packages-and-api-evolution`, `dead-subgraphs-and-duplication`, `flag-cleanup-pr`, `suppression-gate-and-rule-usefulness`; their rows B-073–B-079 under `unruled`; the proposals index. `check-work-system.py` green.
 - **Decided / left open:** nothing ruled; each proposal's §6 holds the questions for the decider. `suppression-gate-and-rule-usefulness` §6.2 offers ImpossibleBench as evidence for W-158's inbox question.
 - **Mistakes:** none.
@@ -911,7 +911,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-11-05 — Positioning ruled; W-164 filed; W-102 after W-139; B-072  ·  Claude app (Opus 5.5)
 
-- **Asked:** *"is there a need or a usecase for code law"*, *"what would make people swap"*, then (voice) positioning, the experiment, what to pause; then *"file it."*
+- **Asked:** *"is there a need or a usecase for snipe"*, *"what would make people swap"*, then (voice) positioning, the experiment, what to pause; then *"file it."*
 - **Done:** W-164 filed (README opening, 🟢 `agent`); W-102 re-balled 🟡 waits on W-139, its file carries the ruling and §Later — rework; B-072 (`unmeasured`) for rework, turns and tokens.
 - **Decided / left open:** positioning — lead *"Your team's rules, enforced on every AI edit"*, second line deterministic and AI-free. Pausing W-139, W-141, W-143, W-145 recommended and refused: all of them are built. W-102 waits until every rule is built, over the recommendation to run it in parallel as do-first.
 - **Mistakes:** none.
@@ -928,7 +928,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-05 — W-139 step 2a: manual ceiling removed, 231 held ports landed  ·  Claude Code (Opus 5.5)
 
 - **Asked:** build W-139 step 2a as ruled 11-05 (*"no manual ceiling at all"*).
-- **Done:** `packs/fix-ladder.toml` and its checks removed (only the ceiling's lines in W-156's `fix_ladder.rs` / `rules_cmd.rs`); 231 held ports + 2 staged `suggest` js rules landed, presets per SR-RULE-PACKS decision 18; SR-LAW-4 decision 6 and SR-RULE-PACKS 13a/18 say it is done. `codelaw test` 0 failed on every touched pack.
+- **Done:** `packs/fix-ladder.toml` and its checks removed (only the ceiling's lines in W-156's `fix_ladder.rs` / `rules_cmd.rs`); 231 held ports + 2 staged `suggest` js rules landed, presets per SR-RULE-PACKS decision 18; SR-LAW-4 decision 6 and SR-RULE-PACKS 13a/18 say it is done. `snipe test` 0 failed on every touched pack.
 - **Decided / left open:** a source's recommended rows go to that source's preset (`js/sonarjs`, `js/strict`, `js/regexp`), as the landed rules of the same sources did. Corpus counts for the 231 not run — the corpus is not on this machine.
 - **Mistakes:** the end-of-turn auto-land put the 176 copied js/native files on `main` (3798ca70) before the 75 js files had their `fix_exception:` (the strand's staged copies lacked it), so `main` refused the js pack until this change landed. Fixed here from the strand's specs.
 - **Next:** W-139 step 3 — fetch the corpus, write the 231's counts, L8 budgets.
@@ -950,10 +950,10 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Mistakes:** the first SR-guard landing was refused — `helper.mjs` changed without SR-TYPES; the record now carries the change.
 - **Next:** the decider pushes `main`; three `perf` runs on the batched helper, then the budget row; the RC on 11-10.
 
-## 2026-11-05 — W-141: Oxc's formatters built behind `codelaw format` for CSS, SCSS, YAML, Markdown  ·  Claude Code (Opus 5.5)
+## 2026-11-05 — W-141: Oxc's formatters built behind `snipe format` for CSS, SCSS, YAML, Markdown  ·  Claude Code (Opus 5.5)
 
-- **Asked:** *build `oxc_formatter_css`, `_markdown`, `_yaml` behind codelaw's formatter, rerun W-141's corpus, measure size, speed and the layout check; adopt Oxc only where it beats the current backend within budget* (coordinator, after D-52).
-- **Done:** `crates/codelaw-format/src/oxc.rs`; oxc git `7b933d5` pinned, D-52's tree (74) and ledger lines written; `oxc_allocator` patch named in SR-PACKAGES decision 4. Corpus vs Prettier: CSS 74.4 → 88.6 %, SCSS 80.7 → 86.0 %, YAML 89.9 → 97.3 %, Markdown 93.3 → 94.7 %. Binary −2.3 MB; the four languages 2.4× faster; every L8 budget held; layout check 0 failed. All four adopted; Biome CSS, pretty_yaml, dprint removed. SR-FORMATTER decision 2 and § What is built updated.
+- **Asked:** *build `oxc_formatter_css`, `_markdown`, `_yaml` behind snipe's formatter, rerun W-141's corpus, measure size, speed and the layout check; adopt Oxc only where it beats the current backend within budget* (coordinator, after D-52).
+- **Done:** `crates/snipe-format/src/oxc.rs`; oxc git `7b933d5` pinned, D-52's tree (74) and ledger lines written; `oxc_allocator` patch named in SR-PACKAGES decision 4. Corpus vs Prettier: CSS 74.4 → 88.6 %, SCSS 80.7 → 86.0 %, YAML 89.9 → 97.3 %, Markdown 93.3 → 94.7 %. Binary −2.3 MB; the four languages 2.4× faster; every L8 budget held; layout check 0 failed. All four adopted; Biome CSS, pretty_yaml, dprint removed. SR-FORMATTER decision 2 and § What is built updated.
 - **Decided / left open:** JS/TS stays on Biome (`oxc_formatter` is not in D-52). SR-PACKAGES decision 4 gained a third `[patch]` reason (one copy of a crate a ratified unit names) — an agent's reading of D-52, for the decider to confirm.
 - **Mistakes:** the D-52 ledger capture first swallowed the test harness's output (the dependency test failed, fixed). `cargo fetch` with libgit2 stalled on Oxc's history; the git CLI fetched it. Disk past the L9 budget during the parallel run, under the standing 2026-10-30 note.
 - **Next:** W-141 DoD 3 — name the remaining per-language differences in SR-FORMATTER.
@@ -987,16 +987,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-05 — Inbox emptied: Open VSX trusted publisher, W-97 repos, W-102 and W-158 ruled  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"check what all items can be closed"* with the browser; then the inbox one by one (text, then voice); *"file it."*
-- **Done:** Open VSX claim #14928 found granted (listing `verified: true`); the trusted publisher re-registered with environment `vscode`, replacing one with none (`4e45d64d`, landed by a Claude Code pickup). Public repos `arpitarya/codelaw-action-test` and `arpitarya/codelaw-pre-commit` created in the built-in browser. Written, not yet landed: OPEN-WORK (inbox empty, W-97/W-102/W-158 → 🟢 agent), W-97, W-102, W-103, W-142, W-158, SR-CONFIG decision 11c.
+- **Done:** Open VSX claim #14928 found granted (listing `verified: true`); the trusted publisher re-registered with environment `vscode`, replacing one with none (`4e45d64d`, landed by a Claude Code pickup). Public repos `arpitarya/snipe-action-test` and `arpitarya/snipe-pre-commit` created in the built-in browser. Written, not yet landed: OPEN-WORK (inbox empty, W-97/W-102/W-158 → 🟢 agent), W-97, W-102, W-103, W-142, W-158, SR-CONFIG decision 11c.
 - **Decided / left open:** W-102 → run the 7 (9 runs/arm, ~$65; PREREG first). W-158 → optional `reason` on an `"off"` rule + `[rules] require_reason` (default `false`). W-142 → nothing until W-139 is ready. W-103 → agent reads the `spell` p95s next; `typos` (L11) deferred. Open: whether the 2026-10-30 Open VSX hand-upload token was revoked.
-- **Mistakes:** lockmaster is not reachable from this Cowork bridge (only the codelaw folder is linked), so these edits wait in main's checkout for a Claude Code session to land.
+- **Mistakes:** lockmaster is not reachable from this Cowork bridge (only the snipe folder is linked), so these edits wait in main's checkout for a Claude Code session to land.
 - **Next:** land these edits (`lockmaster save`), then W-103's p95s.
 
 ## 2026-10-30 — L4 decision 16 (lower a rule's fix, never raise it); W-157 and W-158 filed  ·  Claude app (Opus 5.5)
 
-- **Asked (voice, then "file it"):** let a project switch a rule's fix down only; autocomplete in `codelaw.toml`; one file for every rule's exceptions.
-- **Done:** SR-LAW-4 decision 16 and W-156 DoD A6 (a rule entry's `fix` key: lower only, raising is exit 2); W-157 (schema registration and `#:schema` now, then the LSP completes and checks the config from the installed packs); W-158 (`.codelawignore`, built for two coverage rules under SR-BASELINE decision 12, extended to any rule).
-- **Decided / left open:** Arpit ruled down-only. Open in W-158: a `reason` on rules turned `"off"` in `codelaw.toml`. Corrected in-session: config exceptions are `[scope.<name>]` (`[[overrides]]` is the deprecated spelling), and `.codelawignore` exists but covers only test coverage.
+- **Asked (voice, then "file it"):** let a project switch a rule's fix down only; autocomplete in `snipe.toml`; one file for every rule's exceptions.
+- **Done:** SR-LAW-4 decision 16 and W-156 DoD A6 (a rule entry's `fix` key: lower only, raising is exit 2); W-157 (schema registration and `#:schema` now, then the LSP completes and checks the config from the installed packs); W-158 (`.snipeignore`, built for two coverage rules under SR-BASELINE decision 12, extended to any rule).
+- **Decided / left open:** Arpit ruled down-only. Open in W-158: a `reason` on rules turned `"off"` in `snipe.toml`. Corrected in-session: config exceptions are `[scope.<name>]` (`[[overrides]]` is the deprecated spelling), and `.snipeignore` exists but covers only test coverage.
 - **Mistakes:** the voice answer showed `[[overrides]]`/`disable`, the deprecated spelling; corrected here.
 - **Next:** W-156 slice A.
 
@@ -1013,14 +1013,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *research which rules can be fixed automatically and propose how; make it a law — auto first, suggest so an agent can fix it second, manual only by exception.*
 - **Done:** inventory of all 810 first-party rules (93 auto, 140 suggest, 577 manual) joined to each upstream tool's fix ability; the 717 non-auto rules reviewed in five parallel groups against one rubric, three proposed `auto` fixes corrected to `suggest`; `work/proposals/fix-ladder.md` + `fix-ladder/rules.csv` (proposed: 112 auto, 142 auto for a subset, 254 suggest, 155 suggest with choices, 147 manual); SR-LAW-4 rewritten in place (decisions 2, 4–7, 15 new) and its one-liner in SR-LAWS, the register and CLAUDE.md; W-156 opened.
 - **Decided / left open:** a rewrite of L4, not a new L12 — SR-LAWS: a law restated twice is two laws. Left for Arpit: `on_save: false` for edits that destroy work in progress; browser targets and target Python as config inputs.
-- **Mistakes:** two scratch files were written into codelaw-playground/.tmp-fixres to move them into the cloud workspace; the bridge cannot delete them.
+- **Mistakes:** two scratch files were written into snipe-playground/.tmp-fixres to move them into the cloud workspace; the bridge cannot delete them.
 - **Next:** W-156 slice A — per-finding rung and choices in the engine.
 
 ## 2026-10-30 — W-145 ruled: providers — Tailwind's order from the project's own Tailwind  ·  Cowork (Opus 5.5)
 
-- **Asked:** *what is the blocker on W-145?* → by voice, the ruling → *"file it."* Earlier in the session, chat only: what `codelaw.view.code/manifests/markers` cover (`card.rs` `view_of`), and why toggling `codelaw.view.manifests` seems to do nothing (diagnosed, no change at his choice).
+- **Asked:** *what is the blocker on W-145?* → by voice, the ruling → *"file it."* Earlier in the session, chat only: what `snipe.view.code/manifests/markers` cover (`card.rs` `view_of`), and why toggling `snipe.view.manifests` seems to do nothing (diagnosed, no change at his choice).
 - **Done:** W-145's item (the ruling verbatim, At a glance, DoD, Blockers, Hazards); OPEN-WORK's inbox row narrowed and its W-145 row; INTERVIEW §1; GLOSSARY *provider*; the registry rows. No record or law text changed: L6, L11, SR-RULE-PACKS, SR-PACKAGES, SR-CONFIG and SR-ARCHITECTURE are W-145's DoD 1 and 5, written with the build (as W-128's L6 amendment was).
-- **Decided / left open:** Arpit ruled no committed copy of Tailwind's order; a *provider* package (`@codelaw/provider-tailwind`, npm only, peer dependency `tailwindcss`) the engine runs with Node, cached by Tailwind version and config hash; the pack depends on it (exact pin) and names it in `codelaw-pack.toml`; `[providers] on_missing` `skip` (default) or `error`. The per-provider override was proposed and not objected to — filed, flagged as droppable. Still open (inbox): `tailwindcss` in test fixtures, the Prettier-plugin parity instrument, leave to run them. Also found, not filed: the editor's badges view never hides the squiggle and badges only appear after a settings change (likely overlapping async `paint()` calls) — he asked for diagnosis only.
+- **Decided / left open:** Arpit ruled no committed copy of Tailwind's order; a *provider* package (`@snipe/provider-tailwind`, npm only, peer dependency `tailwindcss`) the engine runs with Node, cached by Tailwind version and config hash; the pack depends on it (exact pin) and names it in `snipe-pack.toml`; `[providers] on_missing` `skip` (default) or `error`. The per-provider override was proposed and not objected to — filed, flagged as droppable. Still open (inbox): `tailwindcss` in test fixtures, the Prettier-plugin parity instrument, leave to run them. Also found, not filed: the editor's badges view never hides the squiggle and badges only appear after a settings change (likely overlapping async `paint()` calls) — he asked for diagnosis only.
 - **Mistakes:** none.
 - **Next:** Arpit rules the narrowed W-145 inbox row.
 
@@ -1028,7 +1028,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-30 — W-155 filed: SR-PACK-LOOKUP, the .venv fallback and `[packs]`  ·  Claude app (Opus 5.5)
 
-- **Asked:** *create an SR for how Node and .venv packages and paths are picked; fall back to the project's .venv; make both paths configurable in the TOML* — after codelaw-playground's editor loaded no Python packs under an inherited `VIRTUAL_ENV`.
+- **Asked:** *create an SR for how Node and .venv packages and paths are picked; fall back to the project's .venv; make both paths configurable in the TOML* — after snipe-playground's editor loaded no Python packs under an inherited `VIRTUAL_ENV`.
 - **Done:** `records/0118_pack-lookup.md` (SR-PACK-LOOKUP, built: no); SR-RULE-PACKS decision 4 now links to it for where packs are found; SR-CONFIG gains `[packs]`; register row and a describes row on `pack.rs::PackSearch,site_packages_of`; W-155 opened.
 - **Decided / left open:** Arpit ruled that a set `[packs]` key replaces its default (never prepends) and that `order` is kept; a separate record, not an amendment.
 - **Mistakes:** none.
@@ -1042,10 +1042,10 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Mistakes:** none.
 - **Next:** none for W-152; a phrasing the lists miss is still rule 21a, judged by eye.
 
-## 2026-10-30 — codelaw-playground on the published 0.4.3  ·  Claude Code (Opus 5.5)
+## 2026-10-30 — snipe-playground on the published 0.4.3  ·  Claude Code (Opus 5.5)
 
-- **Asked:** *"Update the sibling repo so I can get a full feel of how codelaw is working. With the extension and everything … Set it up for CodeLaw playground."*
-- **Done:** `~/my_programs/codelaw-playground` 7616ab8 (its own repo; nothing here changed): npm `codelaw@0.4.3` + 14 `@codelaw/rules-*` packs, the two Python packs from PyPI in `.venv` (Python 3.12 via uv), samples in all nine languages plus markers and vulnerable manifests, `deps refresh` snapshot, `.vscode` recommending `codelaw.codelaw-vscode`. `check`: 50 errors, 30 warnings, 3 infos across every file.
+- **Asked:** *"Update the sibling repo so I can get a full feel of how snipe is working. With the extension and everything … Set it up for Snipe playground."*
+- **Done:** `~/my_programs/snipe-playground` 7616ab8 (its own repo; nothing here changed): npm `snipe@0.4.3` + 14 `@snipe/rules-*` packs, the two Python packs from PyPI in `.venv` (Python 3.12 via uv), samples in all nine languages plus markers and vulnerable manifests, `deps refresh` snapshot, `.vscode` recommending `snipe.snipe-vscode`. `check`: 50 errors, 30 warnings, 3 infos across every file.
 - **Decided / left open:** observed, not filed — (1) every rule but 42 CSS ones is `preview` in 0.4.3, so a fresh `init` reports little beyond formatting; (2) `deps/vulnerable` on `pyproject.toml` with no lockfile says ``then run `your install` ``; (3) `package-lock.json` as npm writes it is `format/unformatted`; (4) `:global(…)` in a `*.module.css` is `format/failed` (biome_css_parser).
 - **Mistakes:** none.
 - **Next:** Arpit tries the extension on the playground; the four observations become backlog rows if he wants them.
@@ -1085,7 +1085,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — every built package wired into `publish.yml`; v0.4.1 ruled; W-149 green  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *close out item 149, item 126, item 95, item 97. Make sure the pipeline is green completely. And publish the packages that haven't been upgraded to .4.0 version.*
-- **Done:** W-150 steps 2–3, B-063 and W-134 steps 1–2b in one change: `publish.yml` uploads the dev-server plugins and the Fux index set and creates `codelaw-rules-deps` through its pending publisher; `ci.yml` attests the index set; `package.py check` refuses an untiered tarball (tested both ways on v0.4.0's real `dist`). W-151 filed. W-149's fix (`30b716a5`, session 85d8c064) is on `main`; CI run 41005346138 on `7604e4a6`.
+- **Done:** W-150 steps 2–3, B-063 and W-134 steps 1–2b in one change: `publish.yml` uploads the dev-server plugins and the Fux index set and creates `snipe-rules-deps` through its pending publisher; `ci.yml` attests the index set; `package.py check` refuses an untiered tarball (tested both ways on v0.4.0's real `dist`). W-151 filed. W-149's fix (`30b716a5`, session 85d8c064) is on `main`; CI run 41005346138 on `7604e4a6`.
 - **Decided / left open:** Arpit ruled *"Release v0.4.1 from CI"* for the lagging packages (19 npm, 11 PyPI); the 19 npm ones he then published by hand from v0.4.0's artifacts, so 0.4.1 carries PyPI's eleven and `deps`. W-97's throwaway repo: `gh repo create --public` refused twice by the permission check. Found: two BACKLOG rows share `B-063` (the second, W-102's experiment, should be renumbered — rule 11); the paid one is deleted here.
 - **Mistakes:** one scripted edit failed on a wrong anchor after three of its writes had landed; re-run from the failed one.
 - **Then:** W-149 closed (`main` green, `ci` 41005346138); W-126 measured the first green Rust/pack run (10m33, `perf` the tail); 0.4.1 bumped and CHANGELOG written (W-151 step 2).
@@ -1098,7 +1098,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — W-95's install docs, W-97's `v0` tag; W-149 left to the session already fixing it  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *implement W149, W126, W95.* — then *implement w-97 as well*
-- **Done:** W-95 step 4 — README (badge, preview note, install line, roadmap rows → 0.4.0 and the Marketplace listing) and USAGE's *Editor* line (`code --install-extension codelaw.codelaw-vscode`). W-97 — the moving `v0` tag created at `v0.4.0` (`d2a87c8`) and pushed. Landed Cowork's main-checkout queue edits as `744fded8` (standing approval).
+- **Done:** W-95 step 4 — README (badge, preview note, install line, roadmap rows → 0.4.0 and the Marketplace listing) and USAGE's *Editor* line (`code --install-extension snipe.snipe-vscode`). W-97 — the moving `v0` tag created at `v0.4.0` (`d2a87c8`) and pushed. Landed Cowork's main-checkout queue edits as `744fded8` (standing approval).
 - **Decided / left open:** W-149 was not touched: session `85d8c064` holds `W-131-corpus` (the six `corpus.toml`) and was running `corpus.py run --pack python --update` at 10:14. W-126 needs that green `main` for its Rust- and pack-change runs, and Releases for its publish runs — no agent step today. W-97's throwaway-repo proof: `gh repo create --public` refused by Claude Code's permission check; it waits for Arpit.
 - **Mistakes:** none.
 - **Next:** W-97's proof once Arpit allows the public repo; W-126's measurements once W-149 lands.
@@ -1106,7 +1106,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — W-103's `spell` bench operation; W-102's redesign handed to a parallel agent  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *implement 102 & 103*
-- **Done:** W-103 step 6's operation, as ruled 2026-10-29: `codelaw bench`'s `spell` (cold `check`, `spell/recommended` alone, the three pinned repos as one project), `perf/budgets.toml` `unset`, L8 decision 1, SR-CLI-MCP decision 10, SR-SPELL decision 9, `fixtures/perf/README.md`, CHANGELOG. W-102 (the six-arm redesign, the screen, the run) given to a parallel agent in its own lockmaster change; it writes its own entry.
+- **Done:** W-103 step 6's operation, as ruled 2026-10-29: `snipe bench`'s `spell` (cold `check`, `spell/recommended` alone, the three pinned repos as one project), `perf/budgets.toml` `unset`, L8 decision 1, SR-CLI-MCP decision 10, SR-SPELL decision 9, `fixtures/perf/README.md`, CHANGELOG. W-102 (the six-arm redesign, the screen, the run) given to a parallel agent in its own lockmaster change; it writes its own entry.
 - **Decided / left open:** the operation runs on the pinned repos (decision 2), not the shared workload — SR-SPELL decision 9's wording; one budgetable number, so the three repos are one project. The budget: three `perf` runs on `main`, then the decider.
 - **Mistakes:** the first build read `findings` from the JSON report; it is `diagnostics` — caught before the run.
 - **Next:** three `perf` runs on `main` with `spell`, then decision 4's method to the decider.
@@ -1114,7 +1114,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — Every package checked; npm catch-up published; PyPI deps pending publisher  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"What are the packages that aren't published? Check on all of them."*, then the PyPI trusted publishers in the browser and npm commands to run locally.
-- **Done:** 72 names checked on npm, PyPI, the VS Code Marketplace and Open VSX. PyPI: pending publisher for `codelaw-rules-deps` saved (the Fux index refused: one pending per config); every existing PyPI project already had a trusted publisher. Arpit published from v0.4.0's CI artifacts: the three dev-server plugins and 15 of 16 npm Fux indexes at 0.4.0 (verified on the registry; `rules-stencil-fux-index` missing despite npm's `+`). Filed W-150; W-134 ruled (CI creates the PyPI project; a one-package `only=pypi` trigger asked).
+- **Done:** 72 names checked on npm, PyPI, the VS Code Marketplace and Open VSX. PyPI: pending publisher for `snipe-rules-deps` saved (the Fux index refused: one pending per config); every existing PyPI project already had a trusted publisher. Arpit published from v0.4.0's CI artifacts: the three dev-server plugins and 15 of 16 npm Fux indexes at 0.4.0 (verified on the registry; `rules-stencil-fux-index` missing despite npm's `+`). Filed W-150; W-134 ruled (CI creates the PyPI project; a one-package `only=pypi` trigger asked).
 - **Decided / left open:** `deps` waits on the next release (its rules post-date v0.4.0). Arpit pasted an Open VSX token in the chat — told to revoke it after use.
 - **Mistakes:** gave a placeholder command (`v<next-version>`) Arpit ran literally, then an example tag (`v0.5.0`) that does not exist; my voice glob for the `.vsix` names had the version before the platform.
 - **Next:** W-149, then W-134 and W-150, before 0.5.0.
@@ -1122,7 +1122,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — The Action's Marketplace listing checked  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"The marketplace publish happened. Check on it. You have the access to browser."*
-- **Done:** checked in Chrome: <https://github.com/marketplace/actions/codelaw-check> is live — **codelaw check**, v0.4.0 *Latest*, the shortened description. Inbox row removed; W-97 to the agent.
+- **Done:** checked in Chrome: <https://github.com/marketplace/actions/snipe-check> is live — **snipe check**, v0.4.0 *Latest*, the shortened description. Inbox row removed; W-97 to the agent.
 - **Decided / left open:** found **no `v0` tag** (the moving tag W-97 promised); the listing shows a README that still says 0.3.0 (W-95). Both the agent's.
 - **Mistakes:** none.
 - **Next:** W-97 — create `v0` at `v0.4.0`, then the throwaway-repo proof.
@@ -1138,7 +1138,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-30 — Oxlint researched; W-148 and B-066 filed  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"Research auxlint and what can be used from that into code law."*; then by voice, *"Put it in backlog. Everything else, put it under a work."* and *"File it."*
+- **Asked:** *"Research auxlint and what can be used from that into snipe."*; then by voice, *"Put it in backlog. Everything else, put it under a work."* and *"File it."*
 - **Done:** Oxlint 1.90.0's 872 rules read and classed (`rule-parity/oxlint.csv`, `method/oxlint-rules.jsonl`; `tables.py` skips the new CSV); oxfmt 0.75.0 run on W-141's corpus; proposal §12; W-148 (formatters to L11, 18 rules into W-139 — now 2,590 — and the 38-rule corpus run); B-066 (`migrate oxlint|oxfmt`); W-141's reference.
 - **Decided / left open:** "auxlint" read as Oxlint (no tool by that name; uxlint and alint named as the alternatives, not taken up). Left: Arpit's L11 sign-off after W-148's step 1.
 - **Mistakes:** none.
@@ -1147,7 +1147,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — W-144 ruled: round 2 joins W-139  ·  Cowork (Opus 5.5)
 
 - **Asked:** R5–R8 walked by voice, then *"file it."*
-- **Done:** rulings in proposal §11 (status `graduated`), W-139 (round 2 block, DoD 2c, 2,572 rules), W-145 (its 8 lint rules unblocked); W-144 closed to `archive/open/`; W-147 filed (npm first publish of `@codelaw/rules-testing`, `@codelaw/rules-nextjs` and their Fux indexes); inbox row and B-065 removed.
+- **Done:** rulings in proposal §11 (status `graduated`), W-139 (round 2 block, DoD 2c, 2,572 rules), W-145 (its 8 lint rules unblocked); W-144 closed to `archive/open/`; W-147 filed (npm first publish of `@snipe/rules-testing`, `@snipe/rules-nextjs` and their Fux indexes); inbox row and B-065 removed.
 - **Decided / left open:** `testing` and `nextjs` npm packs; SonarJS, Pylint, jsdoc opt-in presets; regexp and promise on by default; TSLint's 6 built. Left to W-139: L6's amendment text.
 - **Mistakes:** by voice I said four of TSLint's 6 go in the JavaScript pack — it is three in `js`, one in `ts`, two in the taste preset; filed correctly.
 - **Next:** W-139 is the agent's.
@@ -1155,7 +1155,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — W-144 researched: rule parity, round 2  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"research w-144"*.
-- **Done:** 12 more packages read from source (sonarjs 4.2.2, jest 29.17, vitest plugin 1.6.28, testing-library 7.16.2, playwright 2.12.1, promise 7.3, jsdoc 65.4.2, regexp 3.3.2, next 16.4.3, tailwindcss 4.4, better-tailwindcss 4.10, Pylint 4.1.3 with its extensions): 1,211 rules; 35 covered, 879 to port, 146 counted elsewhere. TSLint's 30 rechecked: 6 to build. Biome rescanned against its now-read sources (52 move to `same-as`). CSVs now carry the 10-30 rulings. Proposal §11; `method/` extended (`pylint_rules.py`), rebuilds byte-identically. Both rounds: 2,580 to port; codelaw 689 → about 3,270.
+- **Done:** 12 more packages read from source (sonarjs 4.2.2, jest 29.17, vitest plugin 1.6.28, testing-library 7.16.2, playwright 2.12.1, promise 7.3, jsdoc 65.4.2, regexp 3.3.2, next 16.4.3, tailwindcss 4.4, better-tailwindcss 4.10, Pylint 4.1.3 with its extensions): 1,211 rules; 35 covered, 879 to port, 146 counted elsewhere. TSLint's 30 rechecked: 6 to build. Biome rescanned against its now-read sources (52 move to `same-as`). CSVs now carry the 10-30 rulings. Proposal §11; `method/` extended (`pylint_rules.py`), rebuilds byte-identically. Both rounds: 2,580 to port; snipe 689 → about 3,270.
 - **Decided / left open:** R5 `testing` pack, R6 `nextjs` pack, R7 round 2 opt-in by default, R8 TSLint's 6 — Arpit's.
 - **Mistakes:** none kept — a scoped-source parse error in the Biome step and the recheck file breaking the tables were caught and fixed before writing.
 - **Next:** Arpit's R5–R8.
@@ -1164,7 +1164,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"implement 102 & 103"* — W-102: build W-118's redesign, screen, pre-register, run, write up
 - **Done:** the six-arm harness, 22 new tasks, the screen and P2 scorer, intervals and the bootstrap, `PREREG.md`; dry run 756/756; the real screen (arm 0, 190 sessions, $19.45): 7 of 38 tasks tempting, under the 12 needed — by the pre-registration no main run. Results in `experiments/guidance-vs-check/results/2026-10-w102-screen/`; W-102 detail written up; inbox row with three options
-- **Decided / left open:** arm 0 keeps `codelaw.toml` visible (the proposal's default); the pinned codelaw 0.2.0 needs the packs at `7b839af5` (`--packs`); P2 at 2 runs per arm to stay in budget. Open: run the 7 at 9 runs, widen the screen, or stop (the decider)
+- **Decided / left open:** arm 0 keeps `snipe.toml` visible (the proposal's default); the pinned snipe 0.2.0 needs the packs at `7b839af5` (`--packs`); P2 at 2 runs per arm to stay in budget. Open: run the 7 at 9 runs, widen the screen, or stop (the decider)
 - **Mistakes:** the first dry run used today's packs with the pilot's binary and refused to load (packs newer than the engine) — fixed with `--packs`; no money spent on it
 - **Next:** the decider's pick on W-102's inbox row
 
@@ -1172,7 +1172,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"implement 130 … 131 … 132 … 133 … 136 … 128 … in parallel if possible, close it as fast as possible … Keep merging everything to main. And keep doing the cleanup"*; then W-137 and W-140 the same way.
 - **Done:** one sub-agent per item (Opus; Sonnet for W-131 and W-132), each in its lockmaster worktree; all eight landed and closed. The coordinator landed Cowork's handoffs as they blocked landings, told agents what landed under them (W-136's `elsewhere`, config and record collisions, W-128's pack split taking W-132's and W-130's `data` rules), resumed three agents after the usage limit, removed every merged worktree and branch. Wrap-up: SR-EDITOR cites SR-RULE-PACKS for `[deps] ignore` (the schema test W-137 left red); RULE-SINCE 2c7fee8 → 64acbc3 past thirteen guard-refused auto-land commits.
-- **Decided / left open:** the agents' calls are in each archived item (rule placements, `[reviews]` in codelaw.toml, `deps` decisions, the extension's view rules). Open for the decider: `requirements*.txt` on L3's list (B-051), the `ported-rule` label, `react/max-jsx-depth`'s 60 corpus findings before `react/size` joins a preset, a real-window look at W-137.
+- **Decided / left open:** the agents' calls are in each archived item (rule placements, `[reviews]` in snipe.toml, `deps` decisions, the extension's view rules). Open for the decider: `requirements*.txt` on L3's list (B-051), the `ported-rule` label, `react/max-jsx-depth`'s 60 corpus findings before `react/size` joins a preset, a real-window look at W-137.
 - **Mistakes:** the shared CARGO_TARGET_DIR let parallel worktrees overwrite each other's builds (stale-crate failures, a 23 GB peak against a 5 GB budget, approved a GB at a time); the kit's end-of-turn auto-land commits what the commit-msg guard refused (thirteen commits) — a lockmaster kit fix.
 - **Next:** CI green on the push; W-129 (now unblocked); W-134/W-135 are Arpit's before the deps release.
 
@@ -1195,39 +1195,39 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — W-140 built and closed: port any rule on demand  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"implement w-140 in parallel"* — and for the batch, *"Implement it and then close those out. Keep merging everything to main."*
-- **Done:** the skill `codelaw-port-rule` and its custom agent `codelaw-rule-porter`; `ported_from` on the `rules` JSON card, so the CLI and MCP `list_rules` find a port; `rule_request.yml`'s `ported_from` and `rule_file` fields and the skill's opt-in pre-filled issue; `scripts/ported-rule-demand.py` (stdlib, `gh`, `--format json`, `--from-json`, `--self-test`); three ports — ESLint `no-nested-ternary`, Pylint `global-statement`, stylelint `declaration-no-important` — green in `fixtures/port-rule/` under `tests/port_rule.rs`; SR-AGENT-SURFACES decision 11, SR-RULE-AUTHORING, SR-RULE-FORMAT, SR-CLI-MCP; USAGE, CONTRIBUTING; W-140 archived. Landed through lockmaster as `W-140`.
-- **Decided / left open:** no `find_rule` tool (the card field is the smaller change); the scaffold stays `codelaw new-rule`'s, no `--ported-from` flag; Pylint read from its docs page only, cases new (GPL-2.0). Left: the `ported-rule` label does not exist on GitHub yet — the script also counts `port:` titles.
+- **Done:** the skill `snipe-port-rule` and its custom agent `snipe-rule-porter`; `ported_from` on the `rules` JSON card, so the CLI and MCP `list_rules` find a port; `rule_request.yml`'s `ported_from` and `rule_file` fields and the skill's opt-in pre-filled issue; `scripts/ported-rule-demand.py` (stdlib, `gh`, `--format json`, `--from-json`, `--self-test`); three ports — ESLint `no-nested-ternary`, Pylint `global-statement`, stylelint `declaration-no-important` — green in `fixtures/port-rule/` under `tests/port_rule.rs`; SR-AGENT-SURFACES decision 11, SR-RULE-AUTHORING, SR-RULE-FORMAT, SR-CLI-MCP; USAGE, CONTRIBUTING; W-140 archived. Landed through lockmaster as `W-140`.
+- **Decided / left open:** no `find_rule` tool (the card field is the smaller change); the scaffold stays `snipe new-rule`'s, no `--ported-from` flag; Pylint read from its docs page only, cases new (GPL-2.0). Left: the `ported-rule` label does not exist on GitHub yet — the script also counts `port:` titles.
 - **Mistakes:** the end-of-turn auto-land committed to the branch mid-work; the rebase onto main stopped on two timestamp-only conflicts and on the commit-msg guard (templates/README.md → SR-LAW-10), resolved by hand.
 - **Next:** none for W-140; W-139 takes the most-wanted ports into the packs.
 
 ## 2026-10-30 — W-137 closed: the editor's look  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"implement w-137 in parallel"* — *"Implement it and then close those out. Keep merging everything to main."*; W-137 as filed supersedes earlier drafts; the design of record is `docs/design/editor/`.
-- **Done:** 51551e7f42 — the server: `card.rs` (one `data` shape on every diagnostic, the hover card), `lens.rs` (inlay-hint badges, `latest` from the committed snapshot, a manifest's summary CodeLens, `codelaw.applyFixes` as one `workspace/applyEdit`). Then the extension: `findings.ts` (the mapping, unit-tested), `decorations.ts`, `sidebar.ts`, `status.ts`, `actions.ts`, the three view settings, 33 theme colours, the activity-bar icon (`vsix.py` packs `media/codelaw.svg`); SR-EDITOR decision 8, SR-PACKAGES decision 6; README with the design boards.
-- **Decided / left open:** a finding codelaw fixes on save, or one the baseline holds, becomes a hint so the extension's green or dotted line replaces its squiggle (it leaves the Problems panel); under `badges` the severity squiggle stays (the Problems panel keeps the finding); CodeLens on manifests only (board L over board D's code-file lens); flags are code (squiggles), not markers (board L); gutter glyphs carry fixed Dark+/Light+ colours (they are images); the sidebar lists open files plus the folders' manifests, opened unseen; "Ask agent" opens the editor's chat or copies the request. Not built, as ruled: the "Fix both" notification.
-- **Mistakes:** none landed; the shared target dir served another worktree's stale `codelaw-core` once (touch and rebuild).
+- **Done:** 51551e7f42 — the server: `card.rs` (one `data` shape on every diagnostic, the hover card), `lens.rs` (inlay-hint badges, `latest` from the committed snapshot, a manifest's summary CodeLens, `snipe.applyFixes` as one `workspace/applyEdit`). Then the extension: `findings.ts` (the mapping, unit-tested), `decorations.ts`, `sidebar.ts`, `status.ts`, `actions.ts`, the three view settings, 33 theme colours, the activity-bar icon (`vsix.py` packs `media/snipe.svg`); SR-EDITOR decision 8, SR-PACKAGES decision 6; README with the design boards.
+- **Decided / left open:** a finding snipe fixes on save, or one the baseline holds, becomes a hint so the extension's green or dotted line replaces its squiggle (it leaves the Problems panel); under `badges` the severity squiggle stays (the Problems panel keeps the finding); CodeLens on manifests only (board L over board D's code-file lens); flags are code (squiggles), not markers (board L); gutter glyphs carry fixed Dark+/Light+ colours (they are images); the sidebar lists open files plus the folders' manifests, opened unseen; "Ask agent" opens the editor's chat or copies the request. Not built, as ruled: the "Fix both" notification.
+- **Mistakes:** none landed; the shared target dir served another worktree's stale `snipe-core` once (touch and rebuild).
 - **Next:** see it in a real VS Code window against the W-128/130/131/132 rules and take real screenshots for the README.
 
 ## 2026-10-30 — W-138 researched: every rule of nine linters, counted  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"Research work item 138, create a list … first have a count of all the rules for ESLint, Ruff, and all the linters … and then put a count."*
-- **Done:** 19 packages installed and read from source (ESLint 10.13, typescript-eslint 8.72.1, ten ESLint plugins, TSLint 6.1.3, Ruff 0.16.9, Biome 2.6.4 with sources from its own code, stylelint 17.16 + scss 7.4, html-validate 11.17, markdownlint 0.42, Prettier 3.9.10): 3,431 rules + 29 options. Matched against codelaw's 689 by `ported_from` plus 29 hand-checked equivalents: 653 covered (27% of the 2,438 that apply), 1,690 to port (tranches A 84, B 366, C 513, D 591, E 136). The formatter measured against Prettier/Ruff on 1,279 real files (JSON, Python 100%; CSS 42%, HTML 17%) → W-141 filed. `work/proposals/rule-parity.md`, per-tool CSVs, `method/` that rebuilds the tables byte-identically. B-064; W-138 to the inbox (R1–R4); W-139's DoD names the CSVs.
+- **Done:** 19 packages installed and read from source (ESLint 10.13, typescript-eslint 8.72.1, ten ESLint plugins, TSLint 6.1.3, Ruff 0.16.9, Biome 2.6.4 with sources from its own code, stylelint 17.16 + scss 7.4, html-validate 11.17, markdownlint 0.42, Prettier 3.9.10): 3,431 rules + 29 options. Matched against snipe's 689 by `ported_from` plus 29 hand-checked equivalents: 653 covered (27% of the 2,438 that apply), 1,690 to port (tranches A 84, B 366, C 513, D 591, E 136). The formatter measured against Prettier/Ruff on 1,279 real files (JSON, Python 100%; CSS 42%, HTML 17%) → W-141 filed. `work/proposals/rule-parity.md`, per-tool CSVs, `method/` that rebuilds the tables byte-identically. B-064; W-138 to the inbox (R1–R4); W-139's DoD names the CSVs.
 - **Decided / left open:** R1–R4 are Arpit's. Classes added: `planned`, `same-as`. typescript-eslint 8.72 refuses TypeScript 7.0 — read with TS 6.
-- **Mistakes:** first passes miscounted stylelint-scss (an id prefix), Biome (codelaw's 172-entry source file; replaced by Biome's own 614 sources) and the priorities (meta flags, replaced by each tool's recommended preset) — each caught by spot checks before writing.
+- **Mistakes:** first passes miscounted stylelint-scss (an id prefix), Biome (snipe's 172-entry source file; replaced by Biome's own 614 sources) and the priorities (meta flags, replaced by each tool's recommended preset) — each caught by spot checks before writing.
 - **Next:** Arpit's R1–R4; W-141 to Claude Code.
 
 ## 2026-10-30 — W-130 closed: feature-flag expiry  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"Implement it and then close those out. Keep merging everything to main."* — W-130, one of six agents in parallel.
-- **Done:** 3a77a142 — `codelaw_graph::flags` (patterns, six presets, flag facts, wrapper fixpoint, name resolution, registry and marker verdicts), the engine's flag stage, `[flags]` in config/schema/trace, five preview rules with cases, `codelaw flags accessors`, `fixtures/flags` + `tests/flags.rs`; SR-PROJECT-GRAPH 11, SR-RULE-PACKS 17, SR-CONFIG, SR-CLI-MCP, SR-ARCHITECTURE, SR-RULE-AUTHORING. Then W-130-b: corpus counts (0), the L8 measurement, the item closed.
-- **Decided / left open:** placement — reads in `js`/`python`, markers as their own `auto` rules beside them (one fix class per rule), registry in `data`, no new pack; a `[flags]` table turns the rules on, in no preset; each finding graded (error/warn/info); `keep` alone makes a read "decided" (warn, with the collapse); method wrappers count only in files importing their module; conflicting markers have no auto fix; manual fixes use `codelaw-fix`; `init` writes no `flags.toml`. Not built: destructured `useFlags()`, a name via a local variable, JSX `&&` collapse.
+- **Done:** 3a77a142 — `snipe_graph::flags` (patterns, six presets, flag facts, wrapper fixpoint, name resolution, registry and marker verdicts), the engine's flag stage, `[flags]` in config/schema/trace, five preview rules with cases, `snipe flags accessors`, `fixtures/flags` + `tests/flags.rs`; SR-PROJECT-GRAPH 11, SR-RULE-PACKS 17, SR-CONFIG, SR-CLI-MCP, SR-ARCHITECTURE, SR-RULE-AUTHORING. Then W-130-b: corpus counts (0), the L8 measurement, the item closed.
+- **Decided / left open:** placement — reads in `js`/`python`, markers as their own `auto` rules beside them (one fix class per rule), registry in `data`, no new pack; a `[flags]` table turns the rules on, in no preset; each finding graded (error/warn/info); `keep` alone makes a read "decided" (warn, with the collapse); method wrappers count only in files importing their module; conflicting markers have no auto fix; manual fixes use `snipe-fix`; `init` writes no `flags.toml`. Not built: destructured `useFlags()`, a name via a local variable, JSX `&&` collapse.
 - **Mistakes:** end-of-turn auto-land committed half-resolved states onto the change branch; squashed and rebased once. The shared target dir swapped other worktrees' builds in (touch-and-rebuild, a private binary copy).
 - **Next:** the decider: confirm the placement and the `[flags]`-turns-them-on opt-in.
 
 ## 2026-10-30 — W-140 filed: port any rule on demand  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"propose a way how … anybody who is consuming code law can migrate any existing rule into code law"*; narrowed by voice to one rule at a time, named by its tool, plus *"how many people use that rule?"*; *"file it."*
-- **Done:** W-140 — the `codelaw-port-rule` skill (check `ported_from` first, port fresh, source cases as tests, `preview`), an opt-in share issue through `rule_request.yml`, a maintainer code-search script.
+- **Asked:** *"propose a way how … anybody who is consuming snipe can migrate any existing rule into snipe"*; narrowed by voice to one rule at a time, named by its tool, plus *"how many people use that rule?"*; *"file it."*
+- **Done:** W-140 — the `snipe-port-rule` skill (check `ported_from` first, port fresh, source cases as tests, `preview`), an opt-in share issue through `rule_request.yml`, a maintainer code-search script.
 - **Decided / left open:** not filed: the wider migration lanes proposed in chat (`migrate rules` for no-restricted-syntax/Semgrep/ast-grep, an ESLint bridge adapter, `migrate verify`) — Arpit narrowed the ask.
 - **Mistakes:** none.
 - **Next:** W-140 to Claude Code.
@@ -1237,7 +1237,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *"Implement it and then close those out. Keep merging everything to main."* — W-136, one of six agents in parallel.
 - **Done:** SR-LAW-3 decision 10 and **CLAUDE.md's L3 line** (SR-WORK-DOCS 7a: changed on the 2026-10-30 Q-A ruling); `TEXT_CONFIG_FILES`, `NativeRule::elsewhere`, the engine's copy and `Project::check_text_config` (02548f0, landed first so W-128 and W-132 can build on it); then the LSP, the hook, the extension's selector, SR-EDITOR 2a, SR-AGENT-SURFACES, the CLI test in every format; item archived.
 - **Decided / left open:** `requirements*.txt` not added (B-051) — put to the decider; `Dockerfile.<name>` not on the list; a copy is `manual` unless the rule gives it edits, `fix` never writes a text file; the editor re-checks a text file on open and save only. Real rules using it are W-128's, W-129's and W-132's.
-- **Mistakes:** none in the work; the shared `CARGO_TARGET_DIR` let other worktrees' builds of `codelaw-core` overwrite this one's mid-build (touch and rebuild); the disk passed the approved ceiling during the parallel run.
+- **Mistakes:** none in the work; the shared `CARGO_TARGET_DIR` let other worktrees' builds of `snipe-core` overwrite this one's mid-build (touch and rebuild); the disk passed the approved ceiling during the parallel run.
 - **Next:** W-129 and W-132 implement `elsewhere` in their rules.
 
 ## 2026-10-30 — W-131: TODO markers, focused and skipped tests  ·  Claude Code (Sonnet 5.5)
@@ -1250,8 +1250,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-30 — W-138 and W-139 filed: rule parity with nine tools  ·  Cowork (Opus 5.5)
 
-- **Asked:** (voice) a comparison of Biome, ESLint, Ruff, Prettier, TSLint, html-validate, stylelint and markdownlint with codelaw; where codelaw is shallower; then *"one big item for Opus to research it and once the research is done, then one big work item to build it."* · *"file it."*
-- **Done:** W-138 (research, Cowork/Opus: every rule matched against codelaw's 665, eight classes, data per tool, a proposal) and W-139 (build, waits on W-138 and Arpit's ruling). Also, earlier tonight: `docs/design/editor/` (W-137's chosen designs).
+- **Asked:** (voice) a comparison of Biome, ESLint, Ruff, Prettier, TSLint, html-validate, stylelint and markdownlint with snipe; where snipe is shallower; then *"one big item for Opus to research it and once the research is done, then one big work item to build it."* · *"file it."*
+- **Done:** W-138 (research, Cowork/Opus: every rule matched against snipe's 665, eight classes, data per tool, a proposal) and W-139 (build, waits on W-138 and Arpit's ruling). Also, earlier tonight: `docs/design/editor/` (W-137's chosen designs).
 - **Decided / left open:** Arpit reviews W-138's port list before W-139 starts.
 - **Mistakes:** none.
 - **Next:** W-138's research, in a Cowork session.
@@ -1259,14 +1259,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — W-133 built and closed: rules from review comments  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"Implement it and then close those out. Keep merging everything to main."* — W-133, one of six items run in parallel.
-- **Done:** the skill `codelaw-rules-from-reviews` (four platform adapters to one comment shape, cluster, propose with evidence, author, `preview` + baseline, approval at every step, `codelaw: rule` fast-track) in the skills package with its trigger evals; `[reviews]` in the config schema and loader; SR-AGENT-SURFACES decision 10, SR-RULE-AUTHORING decision 2, SR-CONFIG; W-133 closed and archived. Landed through lockmaster as `W-133`.
-- **Decided / left open:** `[reviews]` in `codelaw.toml`, validated at load and read by no engine code, over a separate `.codelaw/reviews.toml` nothing would check; a repeat is a distinct merged PR; `window` is `<n>d|w|m|y`; `url` needs `platform`. `window = "6m"` stays the agent's default.
-- **Mistakes:** a shared `target/` let another worktree's `codelaw-rules` build stand in for this one's (a stale `KNOWN_SKILLS`); touching the file rebuilt it.
+- **Done:** the skill `snipe-rules-from-reviews` (four platform adapters to one comment shape, cluster, propose with evidence, author, `preview` + baseline, approval at every step, `snipe: rule` fast-track) in the skills package with its trigger evals; `[reviews]` in the config schema and loader; SR-AGENT-SURFACES decision 10, SR-RULE-AUTHORING decision 2, SR-CONFIG; W-133 closed and archived. Landed through lockmaster as `W-133`.
+- **Decided / left open:** `[reviews]` in `snipe.toml`, validated at load and read by no engine code, over a separate `.snipe/reviews.toml` nothing would check; a repeat is a distinct merged PR; `window` is `<n>d|w|m|y`; `url` needs `platform`. `window = "6m"` stays the agent's default.
+- **Mistakes:** a shared `target/` let another worktree's `snipe-rules` build stand in for this one's (a stale `KNOWN_SKILLS`); touching the file rebuilt it.
 - **Next:** none for W-133; the skill ships with the next release.
 
 ## 2026-10-30 — W-137 filed: the extension's look  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"I want CodeLaw extension … to be a bit more beautiful on how it highlights the to-do or whether a package published or not. … give me 2 to 3 images."*
+- **Asked:** *"I want Snipe extension … to be a bit more beautiful on how it highlights the to-do or whether a package published or not. … give me 2 to 3 images."*
 - **Done:** a Design canvas (A native, B lens, C command center; D the combination picked), W-137 filed with board D as the design of record.
 - **Decided / left open:** Arpit picked B's inline look for manifests, tests and TODOs, C's sidebar and status bar, A's hover on `package.json` and `pyproject.toml`; *"file it."* Left out unasked: C's pop-up notification. Open: the look for ordinary source files (designs E–G, being drawn).
 - **Mistakes:** none.
@@ -1275,8 +1275,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — Inbox walked by voice: Q-A, deps names, Action name, Open VSX, W-118  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"What are the decisions waiting on me?"* — one by one — then *"file it."*
-- **Done:** W-134, W-135 (the `deps` registry names, split out of W-128), W-136 (L3: findings on plain-text config files) filed; W-128, W-129, W-132 and the deps proposal updated; `action.yml` renamed `codelaw check` with a 115-character description, CHANGELOG *Unreleased*; W-97, W-117, W-102 updated; W-118 closed and archived; its proposal graduated; inbox down to W-97 and W-117.
-- **Decided / left open:** Arpit: *"in both the places, in package.json as well as in nvmrc"*; *"just before the deps release"*, two items; *"Let's go with codelaw check"*; *"token isn't done. We are going to go with trusted publisher"*; on W-118 *"whatever you propose"*. Open: Open VSX's wiki said the first version needs a token before trusted publishing — W-117 brings it back to Arpit if it still holds. The description written is the accurate 115-character one, not the "auto-fix" wording said by voice — the Action does not fix.
+- **Done:** W-134, W-135 (the `deps` registry names, split out of W-128), W-136 (L3: findings on plain-text config files) filed; W-128, W-129, W-132 and the deps proposal updated; `action.yml` renamed `snipe check` with a 115-character description, CHANGELOG *Unreleased*; W-97, W-117, W-102 updated; W-118 closed and archived; its proposal graduated; inbox down to W-97 and W-117.
+- **Decided / left open:** Arpit: *"in both the places, in package.json as well as in nvmrc"*; *"just before the deps release"*, two items; *"Let's go with snipe check"*; *"token isn't done. We are going to go with trusted publisher"*; on W-118 *"whatever you propose"*. Open: Open VSX's wiki said the first version needs a token before trusted publishing — W-117 brings it back to Arpit if it still holds. The description written is the accurate 115-character one, not the "auto-fix" wording said by voice — the Action does not fix.
 - **Mistakes:** none.
 - **Next:** W-102 (the agent reruns the experiment); the Marketplace tick on the next release.
 
@@ -1314,8 +1314,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-29 — The VS Code extension is live (one platform so far)  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"I published the code law Microsoft Visual Studio Code extension. Check on it and update the open work items."*
-- **Done:** the Marketplace's public query: `codelaw.codelaw-vscode`, *"codelaw - Rules for AI Agents: Lint, Format, Spell"*, `validated, public, preview`, published 22:16 IST, versions **0.3.0 `darwin-arm64` only**. W-95's file and row updated. Not committed.
+- **Asked:** *"I published the snipe Microsoft Visual Studio Code extension. Check on it and update the open work items."*
+- **Done:** the Marketplace's public query: `snipe.snipe-vscode`, *"snipe - Rules for AI Agents: Lint, Format, Spell"*, `validated, public, preview`, published 22:16 IST, versions **0.3.0 `darwin-arm64` only**. W-95's file and row updated. Not committed.
 - **Decided / left open:** the other seven platforms — by hand now, or with 0.4.0's release (W-127, pending a push and the Release).
 - **Mistakes:** none.
 - **Next:** Arpit pushes `main` and releases 0.4.0 (W-127), which publishes all eight; or uploads the seven by hand.
@@ -1346,7 +1346,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-29 — Disk back under L9's budget: 19.6 GB → 2.9 GB  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"19.6G 0d codelaw — do the cleanup"*.
+- **Asked:** *"19.6G 0d snipe — do the cleanup"*.
 - **Done:** `target/debug` (17 GB of Rust debug build output, nothing written in it for 5 minutes; the one live session, `c86ab4d3`, had finished its `.vsix` build) removed with the deletion Arpit approved for the session. Kept: `target/release` (1.6 GB), `target/corpus` (1.1 GB, the pinned corpus repos), `dist/`. The project is 2.9 GB — under L9's 5 GB, so its GB approvals reset (`work/MACHINE.md`). The next debug `cargo build` regrows `target/debug`.
 - **Decided / left open:** none.
 - **Mistakes:** none.
@@ -1355,51 +1355,51 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-29 — The display name built; the `.vsix` files rebuilt  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"generate the VS Code extensions with the new name display name"*.
-- **Done:** `packaging/vscode/package.json` `displayName` set to Arpit's 22:06 ruling; SR-EDITOR's line marked built (with Cowork's uncommitted ruling notes). `dist/vscode/` had been emptied at 22:08 (not by this session — the files were likely taken for the upload), so the v0.3.0 CI binaries came again from that run's `vscode` artifact; eight `codelaw-vscode-<platform>-0.3.0.vsix` rebuilt, `check --release --bins` green, installed in VS Code with the new display name.
+- **Done:** `packaging/vscode/package.json` `displayName` set to Arpit's 22:06 ruling; SR-EDITOR's line marked built (with Cowork's uncommitted ruling notes). `dist/vscode/` had been emptied at 22:08 (not by this session — the files were likely taken for the upload), so the v0.3.0 CI binaries came again from that run's `vscode` artifact; eight `snipe-vscode-<platform>-0.3.0.vsix` rebuilt, `check --release --bins` green, installed in VS Code with the new display name.
 - **Decided / left open:** none.
 - **Mistakes:** none.
 - **Next:** Arpit uploads the eight files.
 
 ---
 
-## 2026-10-29 — The display name, final: `codelaw - Rules for AI Agents: Lint, Format, Spell`  ·  Cowork (Opus 5.5)
+## 2026-10-29 — The display name, final: `snipe - Rules for AI Agents: Lint, Format, Spell`  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"codelaw - Linter & Formatter add ai n spell as well suggest more names"*; six offered ("for AI agents", not "AI-powered" — L5); chose *"codelaw - Rules for AI Agents: Lint, Format, Spell"*.
+- **Asked:** *"snipe - Linter & Formatter add ai n spell as well suggest more names"*; six offered ("for AI agents", not "AI-powered" — L5); chose *"snipe - Rules for AI Agents: Lint, Format, Spell"*.
 - **Done:** SR-EDITOR decision 4's display-name line and W-95 updated (replaces the 22:05 pick). Not committed.
 - **Decided / left open:** ruled — the display name.
 - **Mistakes:** none.
 - **Next:** an agent sets `displayName`; CI builds; publish.
 
-## 2026-10-29 — The extension's display name: `codelaw - Linter & Formatter`  ·  Cowork (Opus 5.5)
+## 2026-10-29 — The extension's display name: `snipe - Linter & Formatter`  ·  Cowork (Opus 5.5)
 
-- **Asked:** after *"This extension display name is taken"*, Arpit picked *"codelaw - Linter & Formatter"* from three options.
-- **Done:** W-95 and SR-EDITOR decision 4 record it (*ruled, not built*) with what an agent changes (`displayName`, the `.vsix` check, a fresh build). The rename to `codelaw.codelaw-vscode` had already landed (71ceefc, 22:03). Not committed.
-- **Decided / left open:** ruled — the display name. Open: asking Support to release the display name `codelaw` too.
+- **Asked:** after *"This extension display name is taken"*, Arpit picked *"snipe - Linter & Formatter"* from three options.
+- **Done:** W-95 and SR-EDITOR decision 4 record it (*ruled, not built*) with what an agent changes (`displayName`, the `.vsix` check, a fresh build). The rename to `snipe.snipe-vscode` had already landed (71ceefc, 22:03). Not committed.
+- **Decided / left open:** ruled — the display name. Open: asking Support to release the display name `snipe` too.
 - **Mistakes:** none.
 - **Next:** an agent changes `displayName`; CI builds the `.vsix`; publish.
 
-## 2026-10-29 — The extension renamed `codelaw.codelaw-vscode`; its 0.3.0 `.vsix` files built  ·  Claude Code (Opus 5.5)
+## 2026-10-29 — The extension renamed `snipe.snipe-vscode`; its 0.3.0 `.vsix` files built  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"generate the VS Code extension with the new name."*
-- **Done:** the rename Arpit ruled at 21:57 (W-95) — manifest and lock, `publish.yml`'s Marketplace URL and gallery path, SR-EDITOR, SR-PACKAGES, RELEASING.md, CHANGELOG (with Cowork's uncommitted SR-EDITOR ruling line and W-95 notes). Eight `codelaw-vscode-<platform>-0.3.0.vsix` in `dist/vscode/`, built by `vsix.py` from v0.3.0's CI binaries (extracted from that run's `.vsix`, after downloading the build artifacts was killed); `npm test` 13/13, `check --release --bins` green, VS Code installs it as `codelaw.codelaw-vscode@0.3.0`.
-- **Decided / left open:** `codelaw init` writes no `.vscode/extensions.json`, though SR-EDITOR decision 6 says it does — not built; only the record's id changed.
+- **Done:** the rename Arpit ruled at 21:57 (W-95) — manifest and lock, `publish.yml`'s Marketplace URL and gallery path, SR-EDITOR, SR-PACKAGES, RELEASING.md, CHANGELOG (with Cowork's uncommitted SR-EDITOR ruling line and W-95 notes). Eight `snipe-vscode-<platform>-0.3.0.vsix` in `dist/vscode/`, built by `vsix.py` from v0.3.0's CI binaries (extracted from that run's `.vsix`, after downloading the build artifacts was killed); `npm test` 13/13, `check --release --bins` green, VS Code installs it as `snipe.snipe-vscode@0.3.0`.
+- **Decided / left open:** `snipe init` writes no `.vscode/extensions.json`, though SR-EDITOR decision 6 says it does — not built; only the record's id changed.
 - **Mistakes:** none.
 - **Next:** Arpit uploads the eight files on the Marketplace.
 
 ---
 
-## 2026-10-29 — The Marketplace holds `codelaw`: Support emailed; the extension to be renamed `codelaw-vscode`  ·  Cowork (Opus 5.5)
+## 2026-10-29 — The Marketplace holds `snipe`: Support emailed; the extension to be renamed `snipe-vscode`  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"write the email. You go ahead and write the email and send it out. In the meanwhile, let's go ahead and create the extension under a different name, so at least we can publish it."*
-- **Done:** found that a removed extension's name stays blocked until Marketplace Support releases it; sent the release request from Arpit's Gmail to vsmarketplace@microsoft.com (publisher `codelaw`, extension `codelaw`). Recorded the rename ruling in SR-EDITOR decision 4 (*ruled, not built*) and W-95 with the files it touches; W-95's row. Not committed.
-- **Decided / left open:** ruled — publish under a different name now. Agent's choice, flagged: `codelaw-vscode` (id `codelaw.codelaw-vscode`), on both registries. Open: returning to `codelaw.codelaw` if Support releases it.
+- **Done:** found that a removed extension's name stays blocked until Marketplace Support releases it; sent the release request from Arpit's Gmail to vsmarketplace@microsoft.com (publisher `snipe`, extension `snipe`). Recorded the rename ruling in SR-EDITOR decision 4 (*ruled, not built*) and W-95 with the files it touches; W-95's row. Not committed.
+- **Decided / left open:** ruled — publish under a different name now. Agent's choice, flagged: `snipe-vscode` (id `snipe.snipe-vscode`), on both registries. Open: returning to `snipe.snipe` if Support releases it.
 - **Mistakes:** this session told Arpit earlier that removing and republishing under the same name was possible; since the 2025 reports, Microsoft keeps removed names.
 - **Next:** an agent renames and publishes (W-95); watch for Support's reply.
 
 ## 2026-10-29 — The 0.3.0 `.vsix` files for a Marketplace upload by hand; docs at 0.3.0  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"generate the visx extension so that I can manually upload to VS Code marketplace. Make sure all the versions within the repo are at 0.3.0."*
-- **Done:** `scripts/version.py --check` green at 0.3.0 (Cargo, 18 packs, the extension, the Action). The eight `.vsix` taken from v0.3.0's own `ci.yml` run (40756572636, artifact `vscode`) — `packaging/vscode` is unchanged since the tag — into `dist/vscode/`; `vsix.py check --release` and `SHA256SUMS` pass; the `darwin-arm64` one's binary says `codelaw 0.3.0`. README (badge, preview note, install, roadmap rows), USAGE and `.pre-commit-hooks.yaml` moved off 0.2.0/0.1.0; `since:`, `min_codelaw` and test data left — they are not the current version.
+- **Done:** `scripts/version.py --check` green at 0.3.0 (Cargo, 18 packs, the extension, the Action). The eight `.vsix` taken from v0.3.0's own `ci.yml` run (40756572636, artifact `vscode`) — `packaging/vscode` is unchanged since the tag — into `dist/vscode/`; `vsix.py check --release` and `SHA256SUMS` pass; the `darwin-arm64` one's binary says `snipe 0.3.0`. README (badge, preview note, install, roadmap rows), USAGE and `.pre-commit-hooks.yaml` moved off 0.2.0/0.1.0; `since:`, `min_snipe` and test data left — they are not the current version.
 - **Decided / left open:** none.
 - **Mistakes:** none.
 - **Next:** Arpit uploads the `.vsix` files on the Marketplace (W-95 step 4 follows the listing).
@@ -1417,12 +1417,12 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-29 — Worktree cleanup: ten dropped, W-120–W-124 closed, W-125 filed  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"execute the cleanup of all the working trees. And any temporary files."*
-- **Done:** each of the ten red worktrees merged in memory against `main` — nine held nothing `main` lacks; `W-119-loop` held Arpit's 10:31 ruling that `only=pypi-new` is temporary, which W-119's Cowork close had missed (it said the mode *stays*). Filed as W-125, archive line corrected; then all ten worktrees and branches force-removed, W-120–W-124 archived. `.DS_Store`, `__pycache__`, `fixtures/github-action/.codelaw/cache` deleted.
+- **Done:** each of the ten red worktrees merged in memory against `main` — nine held nothing `main` lacks; `W-119-loop` held Arpit's 10:31 ruling that `only=pypi-new` is temporary, which W-119's Cowork close had missed (it said the mode *stays*). Filed as W-125, archive line corrected; then all ten worktrees and branches force-removed, W-120–W-124 archived. `.DS_Store`, `__pycache__`, `fixtures/github-action/.snipe/cache` deleted.
 - **Decided / left open:** `target/` (19 GB of the 19.9 GB used) not touched — a rebuild, the decider's call. Two older `lm/*` branches with no worktree left as they are (one adds nothing, one conflicts with `main`).
 - **Mistakes:** none.
 - **Next:** W-125.
 
-## 2026-10-29 — Every codelaw package published and trusted; W-119 closed  ·  Cowork (Opus 5.5)
+## 2026-10-29 — Every snipe package published and trusted; W-119 closed  ·  Cowork (Opus 5.5)
 
 - **Asked:** one package at a time — *"add to pending publisher"*, *"next package"* — ten times.
 - **Done:** for each of ten PyPI projects, Claude in Chrome checked the last one (version, trusted publisher, pending slot free) and registered the next pending publisher; Arpit ran `publish.yml` `only=pypi-new`. Final check 11:25: PyPI 24/24 and npm 45/45 exist and are trusted, no pending publisher left. W-119 closed and archived; its inbox row (*"the next new project, through CI … 0 of 10"*, written by another session) and open row removed. Not committed.
@@ -1443,8 +1443,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *"implement w119"*.
 - **Done:** landed Cowork's W-119 filing first (582e56d; docs-sync wanted a CHANGELOG line for W-88/W-89/W-115, added; lockmaster missed staged deletions, worked around by unstaging). Then `publish.yml`'s `only=pypi-new` (`release`, `project` inputs): the gate on the tag's commit with the tag's scripts, `trust`/`npm` skipped, one wheel uploaded through its pending publisher, `-fux-index` names from the `fux-index` artifact. Records (L6 decision 9, SR-PACKAGES decision 11), RELEASING.md, W-119's loop. `pypi` environment: branch rule `main` added.
 - **Decided / left open:** Arpit ruled *"Admit main in pypi"*. Open: the `fux-index` artifact is not attested, so those four wheels rest on the verified run id and their `SHA256SUMS`; B-063 (releases do not upload `dist/fux-index/`) stands, so after W-119 the four index projects stay at 0.3.0 until it is built.
-- **Mistakes:** none. Meanwhile Arpit published `@codelaw/rules-spell-fux-index@0.3.0` (step 3; Cowork's note folded into this change, on npm at 10:22).
-- **Next:** Arpit registers `codelaw-rules-scss`'s pending publisher and runs the command in the inbox; the first run tests the mode.
+- **Mistakes:** none. Meanwhile Arpit published `@snipe/rules-spell-fux-index@0.3.0` (step 3; Cowork's note folded into this change, on npm at 10:22).
+- **Next:** Arpit registers `snipe-rules-scss`'s pending publisher and runs the command in the inbox; the first run tests the mode.
 
 ## 2026-10-29 — W-119 filed: PyPI through pending publishers; W-88, W-89, W-115 closed into it  ·  Cowork (Opus 5.5)
 
@@ -1457,7 +1457,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-29 — W-38 executed and closed: PyPI checked as a user  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"execute W38 and test it out in a sibling repo. And then close it."*
-- **Done:** fresh venv: `codelaw` 0.2.0 and 0.3.0 install and report their version; `uvx codelaw --version` 0.3.0; `codelaw-rules-python`, `-css` install by name; `codelaw check` on `codelaw-playground` ran (17 errors, 7 warnings, no files changed). README, RELEASING.md, IMPLEMENTATION written; W-38 archived; W-64 unblocked.
+- **Done:** fresh venv: `snipe` 0.2.0 and 0.3.0 install and report their version; `uvx snipe --version` 0.3.0; `snipe-rules-python`, `-css` install by name; `snipe check` on `snipe-playground` ran (17 errors, 7 warnings, no files changed). README, RELEASING.md, IMPLEMENTATION written; W-38 archived; W-64 unblocked.
 - **Decided / left open:** the eight-platform install from the registries is a CI job and was not run here.
 - **Mistakes:** none.
 - **Next:** the inbox (W-88/W-89 uploads, W-95 "run it", W-97 tick, W-117, W-118 rulings).
@@ -1466,16 +1466,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-29 — v0.3.0 found released; W-116 closed; day-2 notes corrected  ·  Cowork (Opus 5.5)
 
-- **Asked:** (continuing day 2) — reconciling after the publishers turned up `codelaw` already at 0.3.0.
-- **Done:** v0.3.0 was released 01:28 IST (IMPLEMENTATION had it; the item files did not): npm and PyPI at 0.3.0, `codelaw` created on PyPI by CI through its pending publisher. W-116 closed and archived. W-86/W-87's close notes and IMPLEMENTATION row corrected — day 2 back-filled `codelaw` 0.2.0 and created three new projects, not four. W-95 → 🔴 with an inbox row (run the extension's job alone from `main`); W-97's inbox row now points at the v0.3.0 release's edit page. Not committed.
+- **Asked:** (continuing day 2) — reconciling after the publishers turned up `snipe` already at 0.3.0.
+- **Done:** v0.3.0 was released 01:28 IST (IMPLEMENTATION had it; the item files did not): npm and PyPI at 0.3.0, `snipe` created on PyPI by CI through its pending publisher. W-116 closed and archived. W-86/W-87's close notes and IMPLEMENTATION row corrected — day 2 back-filled `snipe` 0.2.0 and created three new projects, not four. W-95 → 🔴 with an inbox row (run the extension's job alone from `main`); W-97's inbox row now points at the v0.3.0 release's edit page. Not committed.
 - **Decided / left open:** none.
-- **Mistakes:** this session's 09:59 notes said the pending publisher became `codelaw`'s on Arpit's upload; it had become so at v0.3.0's run — corrected the same turn.
+- **Mistakes:** this session's 09:59 notes said the pending publisher became `snipe`'s on Arpit's upload; it had become so at v0.3.0's run — corrected the same turn.
 - **Next:** Arpit: "run it" for W-95, the Marketplace tick for W-97; one PyPI new-project slot is free today.
 
-## 2026-10-29 — PyPI day 2 done: `codelaw` is on PyPI; W-86 and W-87 closed  ·  Cowork (Opus 5.5)
+## 2026-10-29 — PyPI day 2 done: `snipe` is on PyPI; W-86 and W-87 closed  ·  Cowork (Opus 5.5)
 
-- **Asked:** Arpit's day-2 run (09:53): the v0.2.0 tag's CI `dist` downloaded, SHA256SUMS all OK, law-gate passed, `twine upload` of `codelaw` 0.2.0 and three Fux index wheels.
-- **Done:** trusted publishers checked and added in Chrome — `codelaw`'s pending publisher had become its normal one on creation; the three Fux index projects added; all four `arpitarya/codelaw` · `publish.yml` · `pypi`; no pending publisher left. W-86, W-87 closed and archived; W-38 → 🟢 (the user check); the day-2 inbox row removed; W-116 noted (the pending slot is free). Not committed.
+- **Asked:** Arpit's day-2 run (09:53): the v0.2.0 tag's CI `dist` downloaded, SHA256SUMS all OK, law-gate passed, `twine upload` of `snipe` 0.2.0 and three Fux index wheels.
+- **Done:** trusted publishers checked and added in Chrome — `snipe`'s pending publisher had become its normal one on creation; the three Fux index projects added; all four `arpitarya/snipe` · `publish.yml` · `pypi`; no pending publisher left. W-86, W-87 closed and archived; W-38 → 🟢 (the user check); the day-2 inbox row removed; W-116 noted (the pending slot is free). Not committed.
 - **Decided / left open:** none.
 - **Mistakes:** none.
 - **Next:** an agent runs W-38's user check; day 3 on Friday.
@@ -1483,16 +1483,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-29 — W-34 and W-77 closed into the PyPI days; B-063 filed  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"W34 can be archived and it can be merged with PyPy day 2, day 3, day 4 items. W77, the npm package is published, the PyPy package merge it with PyPy day 2, day 3, day 4 or create a new one day 5."*
-- **Done:** W-34 and W-77 archived (IMPLEMENTATION rows, archive README successors); their PyPI uploads named in W-87, W-88, W-89; the inbox's blocks sub-rows cleaned. `publish.yml` uploading the Fux index packages — W-34's only remaining agent step — moved to BACKLOG B-063 rather than lost. `codelaw-skills` checked: not on PyPI (404), already in day 3, so no day 5.
+- **Done:** W-34 and W-77 archived (IMPLEMENTATION rows, archive README successors); their PyPI uploads named in W-87, W-88, W-89; the inbox's blocks sub-rows cleaned. `publish.yml` uploading the Fux index packages — W-34's only remaining agent step — moved to BACKLOG B-063 rather than lost. `snipe-skills` checked: not on PyPI (404), already in day 3, so no day 5.
 - **Decided / left open:** his ruling, applied. Not committed.
 - **Mistakes:** none.
 - **Next:** day 2's upload.
 
-## 2026-10-29 — `codelaw` itself joins PyPI day 2  ·  Cowork (Opus 5.5)
+## 2026-10-29 — `snipe` itself joins PyPI day 2  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"getting code law in itself into PyPy … make it a part of PyPy Day 2 … mark it as pending trusted publisher and then I push it from my local. Will that work for W86?"*
-- **Done:** day 2 (W-87) now uploads `codelaw` 0.2.0 by hand — its eight platform wheels from the v0.2.0 tag's CI `dist` (run 40194930874, kept to 2026-11-24), checked by SHA256SUMS and law-gate — with the `react`, `scss`, `python` Fux index wheels; `security-js`'s index moved to day 4 (W-89) to stay at four new projects. W-86 → 🔴 on W-87; W-116 noted. Not committed.
-- **Decided / left open:** his ask, applied. `codelaw`'s pending publisher stays registered; it neither reserves the name nor blocks his upload; a normal trusted publisher replaces it after the upload.
+- **Asked:** *"getting snipe in itself into PyPy … make it a part of PyPy Day 2 … mark it as pending trusted publisher and then I push it from my local. Will that work for W86?"*
+- **Done:** day 2 (W-87) now uploads `snipe` 0.2.0 by hand — its eight platform wheels from the v0.2.0 tag's CI `dist` (run 40194930874, kept to 2026-11-24), checked by SHA256SUMS and law-gate — with the `react`, `scss`, `python` Fux index wheels; `security-js`'s index moved to day 4 (W-89) to stay at four new projects. W-86 → 🔴 on W-87; W-116 noted. Not committed.
+- **Decided / left open:** his ask, applied. `snipe`'s pending publisher stays registered; it neither reserves the name nor blocks his upload; a normal trusted publisher replaces it after the upload.
 - **Mistakes:** none.
 - **Next:** Arpit runs day 2's command; Claude adds the four trusted publishers.
 
@@ -1507,8 +1507,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-29 — Open VSX set up; the Marketplace's trusted publishing on  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"Set up open VSX. Create the account."*, then *"Go ahead, claim ownership. Do what's necessary."*, then, on the Marketplace, how to publish through CI with trusted publishing.
-- **Done:** Open VSX — Arpit logged in with GitHub, linked his Eclipse account and signed the Publisher Agreement; Claude in Chrome created the namespace `codelaw` (unverified). The Marketplace — Arpit created the Trusted Publishing policy *codelaw publish.yml* (`arpitarya` · `codelaw` · `publish.yml` · `vscode`), Active. W-95 → 🟢 agent (the environment and the OIDC job), W-117 and SR-PACKAGES brought current. Not committed.
-- **Decided / left open:** Open VSX's ownership claim — Option 2 needs Marketplace access (blocked then by a looping-login 500), Option 1 fits after the first Marketplace version; Arpit reported filing the claim by voice, issue number not yet recorded. Whether the deleted 0.2.0 blocks `codelaw.codelaw` — open.
+- **Done:** Open VSX — Arpit logged in with GitHub, linked his Eclipse account and signed the Publisher Agreement; Claude in Chrome created the namespace `snipe` (unverified). The Marketplace — Arpit created the Trusted Publishing policy *snipe publish.yml* (`arpitarya` · `snipe` · `publish.yml` · `vscode`), Active. W-95 → 🟢 agent (the environment and the OIDC job), W-117 and SR-PACKAGES brought current. Not committed.
+- **Decided / left open:** Open VSX's ownership claim — Option 2 needs Marketplace access (blocked then by a looping-login 500), Option 1 fits after the first Marketplace version; Arpit reported filing the claim by voice, issue number not yet recorded. Whether the deleted 0.2.0 blocks `snipe.snipe` — open.
 - **Mistakes:** the voice reply said the Marketplace has no trusted publishing; his screenshot showed it does — corrected in text.
 - **Next:** an agent builds `publish.yml`'s Marketplace job (OIDC → `curl`); Arpit names the claim issue for W-117.
 
@@ -1523,7 +1523,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-29 — The queue reconciled: W-111 merged into W-114, W-115 filed, W-95 brought current  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"review the open work document, get all of them updated to the latest, and whatever is the latest status, whatever is done, close them out."*
-- **Done:** every row checked against IMPLEMENTATION, `git log`, PyPI's and npm's registries and GitHub's releases. Nothing open was done: v0.2.0 has no GitHub Release yet (`codelaw` absent from PyPI), PyPI days 2–4's names are absent, W-105/W-103/W-102 wait on their inbox rows. W-111 closed and archived — merged into W-114 (the session-end hook filed the same question for five worktrees); W-114 checked read-only (each worktree's work is on `main` or is `.fux/index` churn) and its inbox row recommends "drop all five". W-95 brought current (publisher `codelaw` created 10-28; the token blocked by Azure; global PATs end 2026-12-01). W-115 filed: the spell pack exists on neither registry and no item held its first publish. NOW: two dead sessions' rows removed (019585aa, c1b83c1f; no commit since 11:38 on 10-28). The uncommitted W-114 row and file the hook left are kept. Not committed: this Cowork shell cannot run lockmaster.
+- **Done:** every row checked against IMPLEMENTATION, `git log`, PyPI's and npm's registries and GitHub's releases. Nothing open was done: v0.2.0 has no GitHub Release yet (`snipe` absent from PyPI), PyPI days 2–4's names are absent, W-105/W-103/W-102 wait on their inbox rows. W-111 closed and archived — merged into W-114 (the session-end hook filed the same question for five worktrees); W-114 checked read-only (each worktree's work is on `main` or is `.fux/index` churn) and its inbox row recommends "drop all five". W-95 brought current (publisher `snipe` created 10-28; the token blocked by Azure; global PATs end 2026-12-01). W-115 filed: the spell pack exists on neither registry and no item held its first publish. NOW: two dead sessions' rows removed (019585aa, c1b83c1f; no commit since 11:38 on 10-28). The uncommitted W-114 row and file the hook left are kept. Not committed: this Cowork shell cannot run lockmaster.
 - **Decided / left open:** agent's calls, flagged — W-111 merged rather than kept beside W-114; W-115 as 🟢 agent prep for the next release. Left in the working tree untouched, from dead sessions: `.claude/hooks/auto-land.py`, `.claude/lockmaster.lock` (lockmaster's kit — `lockmaster doctor` reports them), `packaging/vscode/icon.png`.
 - **Mistakes:** on 2026-10-28 this session told Arpit that pending publishers could create many PyPI projects at once; RELEASING.md step 4 and warehouse #11296 say one pending publisher per repository · workflow · environment, so that plan does not work — said so in the reply.
 - **Next:** Arpit rules W-114 and runs the v0.2.0 Release; PyPI day 2's upload is today.
@@ -1542,12 +1542,12 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** apply the decider's 2026-10-28 W-109 ruling (coordinator): keep `--format bitbucket`, remove `init --ci bitbucket`, USAGE shows the step to copy with its two switches, a test proves the documented step.
 - **Done:** the generator out (`ci.rs`, `init.rs`, `templates/ci/bitbucket/`, its registry row and `template.rs` entries); SR-CLI-MCP 12b rewritten as the documented step, SR-PACKAGES 15a (no pipe, no generated step), SR-LAW-10 decision 3's example; USAGE §Bitbucket Pipelines; `tests/ci_bitbucket.rs` → `tests/usage_bitbucket.rs`, taking USAGE's YAML block; CHANGELOG, IMPLEMENTATION, INTERVIEW, the item and its OPEN-WORK row (🔴 `arpit`) plus an inbox row for the live proof.
-- **Decided / left open:** the step pins `codelaw@0.3.0` (the first release with `--format bitbucket`). Left: the live proof after v0.3.0, the decider's.
+- **Decided / left open:** the step pins `snipe@0.3.0` (the first release with `--format bitbucket`). Left: the live proof after v0.3.0, the decider's.
 - **Next:** v0.3.0, then the inbox row's live proof.
 
 ## 2026-10-28 — W-109 ruled down to the Code Insights output  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"codelaw init --ci bitbucket no need to build this part, but do build out the configurable insights part."* — found W-109 already built and landed (incl. `init --ci bitbucket`); by voice: remove the generator, keep the Code Insights output, SARIF and Insights configurable, the live proof kept; *"file it."*
+- **Asked:** *"snipe init --ci bitbucket no need to build this part, but do build out the configurable insights part."* — found W-109 already built and landed (incl. `init --ci bitbucket`); by voice: remove the generator, keep the Code Insights output, SARIF and Insights configurable, the live proof kept; *"file it."*
 - **Done:** OPEN-WORK: the pipe-fork inbox row removed (ruled: no pipe), W-109 re-balled 🟢 agent for the removal; W-109's file (view, ruling, Left, records line); SR-CLI-MCP 12b and SR-PACKAGES 15a carry the ruling as *to be removed*. No code changed here: the removal lands through lockmaster.
 - **Decided / left open:** ruled — no `init --ci bitbucket`, no template, no pipe; `--format bitbucket` stays with the two switches. Agent's reading, flagged in the item: the switches stay as the USAGE snippet's variables; *"Perfect."* read as keeping the live proof.
 - **Mistakes:** the earlier W-109 rescope edit failed on a stale match — the file had changed under it (an agent built W-109 at 09:02); nothing was written then.
@@ -1556,15 +1556,15 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-28 — the project icon, one colour  ·  Claude Code (claude-opus-5-5)
 
 - **Asked:** *read the documentation and create an icon that I can use in different places; put it in the repository* — then *2–3 options*, *A*, *only the one-colour version*, *land it*.
-- **Done:** three directions on a design canvas (checked brackets, a rule file, § between brackets); Arpit picked A, one colour only. `docs/brand/`: `codelaw-mono.svg` (Ink `#182133`), `codelaw-mono-white.svg`, both at 16–512 px in `png/`, and a README (W-113).
+- **Done:** three directions on a design canvas (checked brackets, a rule file, § between brackets); Arpit picked A, one colour only. `docs/brand/`: `snipe-mono.svg` (Ink `#182133`), `snipe-mono-white.svg`, both at 16–512 px in `png/`, and a README (W-113).
 - **Decided / left open:** Arpit: option A, one colour, no full-colour tile. Left open: whether `packaging/vscode/icon.png` (the old colour placeholder) becomes the one-colour mark.
 - **Mistakes:** I first wrote a full-colour tile too; removed on Arpit's word before landing.
 - **Next:** Arpit's call on the VS Code icon.
 
 ## 2026-10-28 — W-109 built: Bitbucket Pipelines, Code Insights, SARIF a switch  ·  Claude Code (Opus 5.5)
 
-- **Asked:** *"Implement work item W-109 in codelaw: Bitbucket Pipelines"* (coordinator, from Arpit's voice ruling of 2026-10-27).
-- **Done:** `--format bitbucket` (SR-CLI-MCP decision 4), `codelaw init --ci bitbucket` from `templates/ci/bitbucket/bitbucket-pipelines.yml` (decision 12b), SR-PACKAGES 15a, USAGE; `ci_bitbucket.rs` runs the step's own script with `curl`/`npm` stubbed; the report and annotation shape checked against Bitbucket's published swagger.
+- **Asked:** *"Implement work item W-109 in snipe: Bitbucket Pipelines"* (coordinator, from Arpit's voice ruling of 2026-10-27).
+- **Done:** `--format bitbucket` (SR-CLI-MCP decision 4), `snipe init --ci bitbucket` from `templates/ci/bitbucket/bitbucket-pipelines.yml` (decision 12b), SR-PACKAGES 15a, USAGE; `ci_bitbucket.rs` runs the step's own script with `curl`/`npm` stubbed; the report and annotation shape checked against Bitbucket's published swagger.
 - **Decided / left open:** a step, not a pipe — a pipe's base image is an L11 row and its registry an account, so that fork is the decider's (inbox); the live proof waits on v0.3.0, since 0.2.0 has no `--format bitbucket`. W-109 stays open, 🔴 `arpit`.
 - **Mistakes:** the first `curl` stub numbered its log by every file, not every call; fixed before the test was believed.
 - **Next:** the decider answers the pipe fork; after v0.3.0, the throwaway-repo run in the inbox row.
@@ -1573,14 +1573,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"Is there a way to add custom words to spelling? Pack."* — answered (`[spell] words`, built today in W-103) — then by voice the design, and *"file it."*
 - **Done:** W-112 filed with his words; its OPEN-WORK row (🟢 agent, build); SR-SPELL decisions 1 and 7 each carry the ruling as *ruled, not built*; INTERVIEW §1. Not committed: this Cowork shell cannot run lockmaster.
-- **Decided / left open:** ruled — a words file next to the rules directory, path set in TOML; the inline list stays and merges; silent when the default file is missing, an error when a set path is; `.codelaw/spell/words.txt`; `codelaw init` adds the pack and the file and runs `spell learn`, `--no-spell` skips all; `codelaw spell learn` adds unknown words and lists likely typos for review. Agent's proposals he accepted: the path, `words_file`, the review list.
+- **Decided / left open:** ruled — a words file next to the rules directory, path set in TOML; the inline list stays and merges; silent when the default file is missing, an error when a set path is; `.snipe/spell/words.txt`; `snipe init` adds the pack and the file and runs `spell learn`, `--no-spell` skips all; `snipe spell learn` adds unknown words and lists likely typos for review. Agent's proposals he accepted: the path, `words_file`, the review list.
 - **Mistakes:** none.
 - **Next:** an agent takes W-112, records first (it reverses SR-SPELL decision 1).
 
 ## 2026-10-28 — Docket: nine rulings written back; PyPI day 1's publishers; W-108–W-111 filed  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"Review all the open work blockers, explain them to me one by one with a recommendation"* — then a voice walk-through, one card at a time — then *"write it."*
-- **Done:** OPEN-WORK: six inbox rows ruled and removed, three reworded (PyPI day 1, W-95's accounts, W-97's Marketplace step), W-93's stored "0 d" age cell gone with its row; W-93, W-99, W-100, W-102, W-104 to 🟢. Item files W-86–W-89, W-93, W-95, W-97, W-99, W-100, W-102, W-104 carry the rulings in his words. Records: L11 §3 D-37…D-41 (bench, CI-only) and D-45 (`typescript` 7.1, tests and CI), D-34's arm-C scope, `upload-sarif`/`vsce`/`ovsx` not ratified; SR-RULE-AUTHORING 6a ratified + `scripts/corpus.json` `promotion.ratified`; SR-TYPES decision 5; SR-LAW-8 and `perf/budgets.toml` (`hook_pre` unset); SR-PACKAGES (curl upload, `gh` SARIF, Marketplace + moving `v0`); the experiment README. PyPI day 1: Arpit uploaded the four wheels (08:10 IST); Claude in Chrome added their four trusted publishers; `codelaw`'s pending publisher still listed. The oxlint live capture run in the Cowork VM (oxlint 1.90.0, tsgolint 7.0.2005, typescript 7.0.2), outside the repo. Filed W-108 (the capture: it disagrees with W-107's fixture — a third finding, another span, another help line), W-109 (Bitbucket Pipelines), W-110 (session 2df06f6d's merged worktrees, for the Mac), W-111 (`lm/W-90`, `lm/W-96` keep-or-drop, inbox). `check-open-work-inbox.py` and `check-work-system.py` pass. Written in the main checkout, not committed: this Cowork shell cannot run lockmaster.
+- **Done:** OPEN-WORK: six inbox rows ruled and removed, three reworded (PyPI day 1, W-95's accounts, W-97's Marketplace step), W-93's stored "0 d" age cell gone with its row; W-93, W-99, W-100, W-102, W-104 to 🟢. Item files W-86–W-89, W-93, W-95, W-97, W-99, W-100, W-102, W-104 carry the rulings in his words. Records: L11 §3 D-37…D-41 (bench, CI-only) and D-45 (`typescript` 7.1, tests and CI), D-34's arm-C scope, `upload-sarif`/`vsce`/`ovsx` not ratified; SR-RULE-AUTHORING 6a ratified + `scripts/corpus.json` `promotion.ratified`; SR-TYPES decision 5; SR-LAW-8 and `perf/budgets.toml` (`hook_pre` unset); SR-PACKAGES (curl upload, `gh` SARIF, Marketplace + moving `v0`); the experiment README. PyPI day 1: Arpit uploaded the four wheels (08:10 IST); Claude in Chrome added their four trusted publishers; `snipe`'s pending publisher still listed. The oxlint live capture run in the Cowork VM (oxlint 1.90.0, tsgolint 7.0.2005, typescript 7.0.2), outside the repo. Filed W-108 (the capture: it disagrees with W-107's fixture — a third finding, another span, another help line), W-109 (Bitbucket Pipelines), W-110 (session 2df06f6d's merged worktrees, for the Mac), W-111 (`lm/W-90`, `lm/W-96` keep-or-drop, inbox). `check-open-work-inbox.py` and `check-work-system.py` pass. Written in the main checkout, not committed: this Cowork shell cannot run lockmaster.
 - **Decided / left open:** ruled 2026-10-27 by voice — PyPI as filed (*"Yes."*); W-95 (a) (*"A. A."*); 6a (*"Ratify."*); W-97's three calls (*"Okay."*); D-37…D-41 (*"Ratify."*); `hook_pre` unset (*"We can go with unset"*, after asking for 150 ms); W-102 (*"Approved."*); W-104 both (*"Yes."*); W-107 (*"You run it, create a work item for it."*). Agent's calls, flagged: rulings dated 2026-10-27, the day of the call; the cleanup split into W-110 (🟢) and W-111 (🔴) per SR-WORK-CLEANUP decision 3; the gh-missing error for the Action is offered, not ruled.
 - **Mistakes:** first WebFetch to PyPI and the first device call failed (robots, the Mac offline); the walk-through read GitHub's copy until the Mac came back.
 - **Next:** Arpit runs `gh release create v0.2.0` (the inbox row); then an agent takes W-108.
@@ -1588,7 +1588,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-27 — W-107 closed: oxlint type-aware through the adapter  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *Implement and close W-107: prove and document that oxlint's type-aware mode flows through the oxlint adapter, `typescript/*` ids included; a test on a recorded oxlint JSON; the live run a decider ask.*
-- **Done:** fixture `crates/codelaw-adapters/tests/fixtures/oxlint-type-aware/` (built from oxlint's JSON formatter and oxc's tsgolint snapshots), a mapping test and a binary test with a stand-in oxlint; adapter fixes `ported_plugins` (oxlint `typescript/` = `typescript-eslint/`, so shown once works) and `uncached_when = "typeAware"`; USAGE *Type rules today*; SR-LINTER decision 2, SR-ARCHITECTURE decision 19.
+- **Done:** fixture `crates/snipe-adapters/tests/fixtures/oxlint-type-aware/` (built from oxlint's JSON formatter and oxc's tsgolint snapshots), a mapping test and a binary test with a stand-in oxlint; adapter fixes `ported_plugins` (oxlint `typescript/` = `typescript-eslint/`, so shown once works) and `uncached_when = "typeAware"`; USAGE *Type rules today*; SR-LINTER decision 2, SR-ARCHITECTURE decision 19.
 - **Decided / left open:** closed on the built fixture; the live capture is an inbox row (no oxlint is installed or ratified here, L11). oxlint's `react`/`node` plugin names still miss the packs' `eslint-plugin-*` `ported_from:` names — unverified, not mapped.
 - **Mistakes:** none.
 - **Next:** the decider runs the capture, or says "skip it".
@@ -1597,14 +1597,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** implement and close W-104 — amend L3, L5, L6, L8 on W-101's ruling; write SR-TYPES; the `type:` clause; resolve SR-ARCHITECTURE's open line; the decider confirms L11. Records only.
 - **Done:** L3 decision 9, L5 (TypeScript version an input), L6 decision 3's runtime exception, L8's two `unset` operations and decision 8 — each quoting the ruling's words from the proposal §3; SR-TYPES (0117, accepted, built: no); SR-RULE-FORMAT 3f; SR-ARCHITECTURE's Consequences line and decision 28; DESIGN §3.6 and its risks row; glossary *type question*, *type helper*. No `CLAUDE.md` change: no law's handle line changed.
-- **Decided / left open:** agent's calls, flagged: L3 decision 9 says JavaScript is not type-checked and restates decision 5's isolation for a TS program; L8's operations are not put in `perf/budgets.toml` until W-105 can time them; SR-TYPES gets no Ownership row (nothing it owns exists yet). Put to the decider: (1) the project's TypeScript is no dependency; (2) codelaw's own CI/test copy of `typescript` 7.1 (Apache-2.0) is one and needs a row. W-104 stays open on them.
+- **Decided / left open:** agent's calls, flagged: L3 decision 9 says JavaScript is not type-checked and restates decision 5's isolation for a TS program; L8's operations are not put in `perf/budgets.toml` until W-105 can time them; SR-TYPES gets no Ownership row (nothing it owns exists yet). Put to the decider: (1) the project's TypeScript is no dependency; (2) snipe's own CI/test copy of `typescript` 7.1 (Apache-2.0) is one and needs a row. W-104 stays open on them.
 - **Mistakes:** none.
 - **Next:** the decider answers the L11 row; then W-104 closes and W-105 starts.
 
 ## 2026-10-27 — W-103's first increment: the spell pack and `spell/known-typo`  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *build W-103 — the spell pack, known-typo on with an auto fix, dictionary opt-in, word data from SCOWL, VarCon and the software terms; land coherent increments.*
-- **Done:** licences read from each source (all notice-only or MIT, no decider ask); SCOWL 2020.12.07 and software terms 5.4.8 pinned by SHA-256; `scripts/spell-data.py` generates 188,151 known typos; `packs/spell/` with `spell/known-typo` (native, `auto`, all nine languages, 107 test checks); eighteen packs in `FIRST_PARTY_PACKS`, L6, SR-RULE-PACKS, SR-PACKAGES, SR-RULE-FORMAT, **`CLAUDE.md`'s L6 and `packs/` lines** (a fact, on the decider's ruling in SR-SPELL — said here per SR-WORK-DOCS 7a), the laws index, DESIGN, README, RELEASING, GLOSSARY; the compiled-rule-set key now carries each rule's default (a one-rule pack's `codelaw test` reused a set compiled with the rule off).
+- **Done:** licences read from each source (all notice-only or MIT, no decider ask); SCOWL 2020.12.07 and software terms 5.4.8 pinned by SHA-256; `scripts/spell-data.py` generates 188,151 known typos; `packs/spell/` with `spell/known-typo` (native, `auto`, all nine languages, 107 test checks); eighteen packs in `FIRST_PARTY_PACKS`, L6, SR-RULE-PACKS, SR-PACKAGES, SR-RULE-FORMAT, **`CLAUDE.md`'s L6 and `packs/` lines** (a fact, on the decider's ruling in SR-SPELL — said here per SR-WORK-DOCS 7a), the laws index, DESIGN, README, RELEASING, GLOSSARY; the compiled-rule-set key now carries each rule's default (a one-rule pack's `snipe test` reused a set compiled with the rule off).
 - **Decided / left open:** as built, not as written — text is chosen by a node-kind table, not query files (no pinned grammar ships `@spell` captures); SCOWL's size-95 lists are not "words" for the generator because they hold `untill`, `accomodate`; identifiers in prose are skipped. All in SR-SPELL *as built*. The L8 budget is the decider's after CI's perf runs.
 - **Mistakes:** none landed; a first measurement ran on a machine at load 21, said so in SR-SPELL decision 9.
 - **Next:** W-103's left list, item 1: `spell/known-typo-identifier`.
@@ -1619,9 +1619,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-27 — CSpell researched; the spell pack ruled and filed as W-103  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"There is a tool called C-Spell. Research it and tell me if that can be built into CodeLaw. A similar feature, a better feature, would be even better."* Then a voice walk-through of the forks, and *"go ahead"* to write it up.
+- **Asked:** *"There is a tool called C-Spell. Research it and tell me if that can be built into Snipe. A similar feature, a better feature, would be even better."* Then a voice walk-through of the forks, and *"go ahead"* to write it up.
 - **Done:** SR-SPELL (0116, accepted, built: no); the compare doc `work/compare/spell-checking.compare.md`; L11 §3 rows D-42 SCOWL, D-43 VarCon, D-44 `@cspell/dict-software-terms`, ratified; W-103 filed; B-054, B-055; glossary terms; registry bumps. Written in the main checkout, not committed: this Cowork shell cannot run lockmaster.
-- **Decided / left open:** ruled — codelaw's own checker, not CSpell; the known-typo list generated from SCOWL, not `typos`' list (*"Let's go with B."*); SCOWL and VarCon (*"Approve both."*); software terms (*"Approve it."*); a separate pack (*"want it as a separate package."*); known-typo on once installed, dictionary opt-in, data in the pack (*"Go with the recommendation."*). Agent's call, flagged: `init` never adds the pack (as with the security packs). Open: the data's size and the pass's speed, measured in W-103.
+- **Decided / left open:** ruled — snipe's own checker, not CSpell; the known-typo list generated from SCOWL, not `typos`' list (*"Let's go with B."*); SCOWL and VarCon (*"Approve both."*); software terms (*"Approve it."*); a separate pack (*"want it as a separate package."*); known-typo on once installed, dictionary opt-in, data in the pack (*"Go with the recommendation."*). Agent's call, flagged: `init` never adds the pack (as with the security packs). Open: the data's size and the pass's speed, measured in W-103.
 - **Mistakes:** none.
 - **Next:** land this change through lockmaster (`lockmaster start W-103 --paths …` from the main checkout), then build W-103 step 1.
 
@@ -1630,7 +1630,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-27 — W-96 closed: `--format agent` by itself inside a coding agent  ·  Claude Code (Opus 5.5)
 
 - **Asked:** implement and close W-96 — pick `--format agent` when an agent's variable is set; `--format` wins; CI and a person's terminal are not an agent.
-- **Done:** `codelaw-report` `agent_env.rs` (`AGENT_VARS`, `FormatEnv`, `resolve_format`); `check`/`fix`/`--watch` use it, warm processes get the client's; `config --print` shows `format` and its source; SR-CLI-MCP decision 4a; USAGE; tests `agent_format.rs`; `.cargo/config.toml` pins `CODELAW_FORMAT=text` for this repo's tests.
+- **Done:** `snipe-report` `agent_env.rs` (`AGENT_VARS`, `FormatEnv`, `resolve_format`); `check`/`fix`/`--watch` use it, warm processes get the client's; `config --print` shows `format` and its source; SR-CLI-MCP decision 4a; USAGE; tests `agent_format.rs`; `.cargo/config.toml` pins `SNIPE_FORMAT=text` for this repo's tests.
 - **Decided / left open:** only variables an agent's own docs or source name: Claude Code, Codex, Gemini CLI. `CLAUDECODE` counts only off a terminal (Claude Code's IDE extensions set it in the integrated terminal). Cursor (`CURSOR_AGENT`), Copilot CLI (`COPILOT_CLI`) and oxlint's other variables not detected until their agents document them.
 - **Mistakes:** none.
 - **Next:** add `CURSOR_AGENT` / `COPILOT_CLI` to `AGENT_VARS` once Cursor's or Copilot's docs name them.
@@ -1640,7 +1640,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-27 — W-05 and W-36 ruled and filed: W-93 to W-102; README fixed  ·  Cowork (Opus 5.5)
 
 - **Asked:** a voice walk-through of the two proposals, rulings *"Yes to all three"* (W-05) and *"Yes to all four"* (W-36); then *"write to the repo."*
-- **Done:** W-93 (the `hook --pre` + brief build, records first), gap items W-94 `codelaw migrate`, W-95 publish the VS Code extension, W-96 agent-format auto-detection, W-97 GitHub Action, W-98 `llms.txt`, W-99 side-by-side bench, W-100 rule promotion; W-101 type-aware TS research (B-049 graduated); W-102 the guidance-vs-check experiment. README: the hero no longer claims *while* as built; rule counts corrected (492 ported of 652, Bandit named); the W-05 links point to W-93. W-05 and W-36 closed and archived; the three proposals marked graduated; W-35 now waits on W-93.
+- **Done:** W-93 (the `hook --pre` + brief build, records first), gap items W-94 `snipe migrate`, W-95 publish the VS Code extension, W-96 agent-format auto-detection, W-97 GitHub Action, W-98 `llms.txt`, W-99 side-by-side bench, W-100 rule promotion; W-101 type-aware TS research (B-049 graduated); W-102 the guidance-vs-check experiment. README: the hero no longer claims *while* as built; rule counts corrected (492 ported of 652, Bandit named); the W-05 links point to W-93. W-05 and W-36 closed and archived; the three proposals marked graduated; W-35 now waits on W-93.
 - **Decided / left open:** the rulings above. Left for the decider at landing: W-95's publisher and tokens, W-99's CI-only rival rows (L11).
 - **Mistakes:** none.
 - **Next:** W-93 (agent); W-96 is the quickest win.
@@ -1657,14 +1657,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** a voice walk through the blockers, one by one; then *"file whatever we talked about."*
 - **Done:** W-85 (npm first publish of the nine missing names + trust, incl. the 15 Fux index packages), W-86–W-89 (PyPI, four new projects a day, Wed 10-28 to Sat 10-31, each inbox row carrying its command); W-38 → 🟡 on W-86, W-34 → 🟡 on W-85/W-87/W-88, W-77 → 🟡 on W-85/W-88. `DEPENDENCIES.md`: D-34 ratified unversioned, D-36 `tree-sitter-cli` 0.25.10 ratified; `BLOCKED.json` → `PROCEED`, W-62 → 🟢. W-90 (L11 renamed "dependencies", holds the list, `DEPENDENCIES.md` archived) and W-91 (fux auto-bump by PR) filed. W-45 closed and archived; W-51 archived as parked, B-053. IMPLEMENTATION rows for both and for the PyPI trusted publishers. Not committed — main checkout; lockmaster is not reachable from this session.
-- **Decided / left open:** Arpit's rulings, quoted in each item. Left for him: the version W-85 first-publishes at (none of the nine, nor `codelaw-skills`, `codelaw-rules-scss`, the security packs, is in v0.2.0; recommended the next release's). PR #3 and its branch still to close.
+- **Decided / left open:** Arpit's rulings, quoted in each item. Left for him: the version W-85 first-publishes at (none of the nine, nor `snipe-skills`, `snipe-rules-scss`, the security packs, is in v0.2.0; recommended the next release's). PR #3 and its branch still to close.
 - **Mistakes:** the voice call said the v0.2.0 Release waits for day 4 and that seven of the nine npm names are rule packs; the Release needs only day 1 (v0.2.0's `dist` holds six PyPI packs), and five are rule packs, three plugins, one skills package. Corrected in the items.
 - **Next:** land these edits through lockmaster; W-86 on Wed 2026-10-28.
 
 ## 2026-10-27 — OPEN-WORK brought up to date; trusted publishers on PyPI; W-84 filed  ·  Cowork (Opus 5.5)
 
 - **Asked:** *trusted-publisher list updated for PyPI and npm for all published packages*; then *is OPEN-WORK up to date?*; then *update it to the latest*.
-- **Done:** PyPI trusted publishers (`arpitarya/codelaw` · `publish.yml` · `pypi`) added on `codelaw-rules-css`, `-data`, and the `-fux-index` projects for `css`, `data`, `html`, `js`; `codelaw`'s pending publisher confirmed. npm: all 19 release packages already trust `publish.yml`; the 15 `-fux-index` packages trust nothing (adding needs Arpit's security key per package). OPEN-WORK: W-38 and W-34 inbox rows and item files reflect the registries; W-62 and W-45 get inbox rows (W-45's ball → `arpit`); W-44 and W-70 rows and files carry the CI runs; W-84 filed (CI red on `main` since 2026-10-26 11:33 UTC, untracked). Not committed — edited in the main checkout; lockmaster is not reachable from this session.
+- **Done:** PyPI trusted publishers (`arpitarya/snipe` · `publish.yml` · `pypi`) added on `snipe-rules-css`, `-data`, and the `-fux-index` projects for `css`, `data`, `html`, `js`; `snipe`'s pending publisher confirmed. npm: all 19 release packages already trust `publish.yml`; the 15 `-fux-index` packages trust nothing (adding needs Arpit's security key per package). OPEN-WORK: W-38 and W-34 inbox rows and item files reflect the registries; W-62 and W-45 get inbox rows (W-45's ball → `arpit`); W-44 and W-70 rows and files carry the CI runs; W-84 filed (CI red on `main` since 2026-10-26 11:33 UTC, untracked). Not committed — edited in the main checkout; lockmaster is not reachable from this session.
 - **Decided / left open:** `rules-tanstack-query` and `rules-redux-toolkit` on npm show *Pending validation* and only `npm publish` permission; W-51 is marked `agent` but needs a throwaway repo and a token.
 - **Mistakes:** said W-38's inbox and file `filed` dates disagree — they do not; the file absorbed the inbox row of 2026-10-20.
 - **Next:** land these edits through lockmaster; then W-84.
@@ -1672,7 +1672,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-27 — A page per rule, generated: `docs/rules/` and `scripts/rule-docs.py`  ·  Claude (Opus 5.5)
 
 - **Asked:** *a detailed document with examples on how each and every rule can be configured with its options — one doc per rule is fine*; then *do it right now here itself*.
-- **Done:** `scripts/rule-docs.py` (stdlib; `--write` / `--check`) renders `docs/rules/<namespace>/<rule>.md` for all 651 rules, plus `engine.md` (the 18 engine rules) and the index `README.md`, from the rule files, their `.cases.md`, the presets, `FIRST_PARTY_PACKS` and `codelaw.schema.json`. Each page: facts (pack, presets, default severity, fix, stability, security), what it checks, turning it on, severity, every option (type, default, description, an example), every option at its default, the `call[]` mode, the cases that run with `options=`, scopes, profiles, `pyproject.toml` / `package.json`, `[deps]` / `[css]` where read, suppression, baseline, then How to fix, Examples and the rest. Its front-matter parser equals PyYAML on all 652 files; every TOML and JSON config snippet it writes (4,555 settings) parses and matches the rule's declared option names and types. Ownership row, `owns:`, the `docs/rules/` registry row, a USAGE pointer and a CI step (`rule-docs.py --check`). Not committed: written into the main checkout, uncommitted.
+- **Done:** `scripts/rule-docs.py` (stdlib; `--write` / `--check`) renders `docs/rules/<namespace>/<rule>.md` for all 651 rules, plus `engine.md` (the 18 engine rules) and the index `README.md`, from the rule files, their `.cases.md`, the presets, `FIRST_PARTY_PACKS` and `snipe.schema.json`. Each page: facts (pack, presets, default severity, fix, stability, security), what it checks, turning it on, severity, every option (type, default, description, an example), every option at its default, the `call[]` mode, the cases that run with `options=`, scopes, profiles, `pyproject.toml` / `package.json`, `[deps]` / `[css]` where read, suppression, baseline, then How to fix, Examples and the rest. Its front-matter parser equals PyYAML on all 652 files; every TOML and JSON config snippet it writes (4,555 settings) parses and matches the rule's declared option names and types. Ownership row, `owns:`, the `docs/rules/` registry row, a USAGE pointer and a CI step (`rule-docs.py --check`). Not committed: written into the main checkout, uncommitted.
 - **Decided / left open:** an option with no `.cases.md` example gets a value from its description's `e.g.`, its type and its default — illustrative, not run. Options with no description in the rule file say so (`ts/no-unused-vars`, `js/no-unused-vars`, `stencil/ban-prefix`). Landing through lockmaster is the decider's.
 - **Mistakes:** none landed; two found and fixed before writing (case fences kept their closing line; link rebasing touched inline code).
 - **Next:** land it through lockmaster (`scripts/rule-docs.py`, `docs/rules/`, `USAGE.md`, `.github/workflows/ci.yml`, `records/README.md`, `records/0060_WORK-registry.md`, `work/WORKLOG.md`).
@@ -1680,16 +1680,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-27 — W-74 built and closed (editor logs you can debug from)  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** build W-74 end to end and close it, through lockmaster.
-- **Done:** `codelaw-lsp` gains `LogLevel`, per-project and per-file lines, once-per-file-per-reload "why nothing" reasons, reload causes, failed-request errors and per-check debug timings; the extension logs through a `LogOutputChannel`, traces binary candidates, spawns the server itself to log its exit code and stderr, adds `codelaw.logLevel` and *Copy debug info*; SR-EDITOR decision 7, README *Troubleshooting*, IMPLEMENTATION, CHANGELOG; the handoff archived. `cargo test -p codelaw-lsp` and `npm test` pass.
-- **Decided / left open:** a debug line is shown at the channel's info level behind `[debug]` so `codelaw.logLevel = debug` works without raising VS Code's own level; the extension was not run inside a real VS Code (only type-checked and unit-tested).
+- **Done:** `snipe-lsp` gains `LogLevel`, per-project and per-file lines, once-per-file-per-reload "why nothing" reasons, reload causes, failed-request errors and per-check debug timings; the extension logs through a `LogOutputChannel`, traces binary candidates, spawns the server itself to log its exit code and stderr, adds `snipe.logLevel` and *Copy debug info*; SR-EDITOR decision 7, README *Troubleshooting*, IMPLEMENTATION, CHANGELOG; the handoff archived. `cargo test -p snipe-lsp` and `npm test` pass.
+- **Decided / left open:** a debug line is shown at the channel's info level behind `[debug]` so `snipe.logLevel = debug` works without raising VS Code's own level; the extension was not run inside a real VS Code (only type-checked and unit-tested).
 - **Mistakes:** none.
 - **Next:** none for W-74.
 
 ## 2026-10-27 — W-77 filed (a separate package for everything agent-facing)  ·  Cowork (Opus 5.5)
 
-- **Asked:** Arpit: *"I want a separate package to be created just for skills, and it will have a hard dependency on code law. Skills being agent facing scripts or files."* Then: *"write it again. I believe it got cleared out."*
-- **Done:** read `templates/agents/`, `crates/codelaw-agents/src/skills.rs` (agent files compiled into the binary), SR-AGENT-SURFACES ("ship inside both packages") and SR-PACKAGES (zero runtime dependencies). Asked four questions; filed W-77 with the rulings and its 🟢 `build` row. The file and this entry were lost from the working tree once (the row survived) and were rewritten.
-- **Decided / left open:** ruled by Arpit — the whole agent-facing set; npm `@codelaw/skills` and PyPI `codelaw-skills`; codelaw keeps nothing agent-facing (exit 2 without the package); exact same version. Open to the builder: discovery order on PyPI, the `codelaw.toml` override. Records are amended in the building change.
+- **Asked:** Arpit: *"I want a separate package to be created just for skills, and it will have a hard dependency on snipe. Skills being agent facing scripts or files."* Then: *"write it again. I believe it got cleared out."*
+- **Done:** read `templates/agents/`, `crates/snipe-agents/src/skills.rs` (agent files compiled into the binary), SR-AGENT-SURFACES ("ship inside both packages") and SR-PACKAGES (zero runtime dependencies). Asked four questions; filed W-77 with the rulings and its 🟢 `build` row. The file and this entry were lost from the working tree once (the row survived) and were rewritten.
+- **Decided / left open:** ruled by Arpit — the whole agent-facing set; npm `@snipe/skills` and PyPI `snipe-skills`; snipe keeps nothing agent-facing (exit 2 without the package); exact same version. Open to the builder: discovery order on PyPI, the `snipe.toml` override. Records are amended in the building change.
 - **Mistakes:** left uncommitted in a main checkout another session was cleaning; the untracked file and the WORKLOG edit were discarded. It needs landing through lockmaster promptly.
 - **Next:** land W-77's three files; then a Claude Code lane builds it (Opus), records first.
 
@@ -1704,15 +1704,15 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — W-51: the exceptions section goes unconditional  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *Finish W-51; the locally doable part is the exceptions section now W-46 has landed.*
-- **Done:** removed the `exceptions --help` guard from `templates/ci/github/codelaw-autofix.yml` and `templates/ci/gitlab/codelaw-autofix.yml`; the section runs `codelaw exceptions --expiring 30d --as-of "$(date +%F)" --format markdown`. `ci_autofix.rs` asserts it; 4/4 pass, actionlint clean. Landed via lockmaster.
-- **Decided / left open:** W-51 stays open for DoD 1 and 3 only: one run in a throwaway GitHub repo with fixable findings and `CODELAW_AUTOFIX_TOKEN`.
+- **Done:** removed the `exceptions --help` guard from `templates/ci/github/snipe-autofix.yml` and `templates/ci/gitlab/snipe-autofix.yml`; the section runs `snipe exceptions --expiring 30d --as-of "$(date +%F)" --format markdown`. `ci_autofix.rs` asserts it; 4/4 pass, actionlint clean. Landed via lockmaster.
+- **Decided / left open:** W-51 stays open for DoD 1 and 3 only: one run in a throwaway GitHub repo with fixable findings and `SNIPE_AUTOFIX_TOKEN`.
 - **Mistakes:** none.
 - **Next:** the decider (or CI) runs the workflow once in a throwaway repo.
 
 ## 2026-10-26 — W-34: Fux pinned at 5.1.1; what is unpublished  ·  Claude Code (Opus 5.5)
 
 - **Asked:** which packages are not on PyPI and npm (the decider publishes by hand); then *"Implement Fux for the latest version that we have."*
-- **Done:** listed the unpublished set (PyPI: `codelaw` and eight rule packs; npm: `scss`, `css-modules`, three security packs; all 25 Fux index packages). `FUX_VERSION` 5.1.0 → 5.1.1 with D-34, `licences.rs`, RELEASING.md, W-34 and OPEN-WORK; the count corrected from 16 to 25. Built all 25 with a scratch fux 5.1.1 venv; `check` passed.
+- **Done:** listed the unpublished set (PyPI: `snipe` and eight rule packs; npm: `scss`, `css-modules`, three security packs; all 25 Fux index packages). `FUX_VERSION` 5.1.0 → 5.1.1 with D-34, `licences.rs`, RELEASING.md, W-34 and OPEN-WORK; the count corrected from 16 to 25. Built all 25 with a scratch fux 5.1.1 venv; `check` passed.
 - **Decided / left open:** the pin moved on the decider's word; D-34 is still `pending`. No CI run has ever uploaded a `fux-index` artifact (the last green `main` run predates it; the two newest are red), so the decider builds locally with `--fux`.
 - **Mistakes:** gave the decider commands with `<run-id>`/`<tarball>` placeholders, which zsh ran literally, and told them to downgrade their venv to 5.1.0 before the pin moved; corrected in chat.
 - **Next:** the decider publishes the 25 from a local `assemble` and rules D-34.
@@ -1728,7 +1728,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — W-71 step 1: the per-function change set  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** implement W-71, step 1 first.
-- **Done:** `codelaw-lang` gains `functions` / `classify` (new, edited by token stream, untouched; qualified names, `f#1` numbering, public flag); the engine gains `git::file_at` and `Project::changed_functions`; the CLI gains `codelaw debug changed-functions` (text and JSON). 13 unit tests and 3 end-to-end tests on real git repos (reformat-only judges nothing, rename is new, new file all new, no change set prints the header line). Also carried Cowork's staged ruling edits (W-71 file, OPEN-WORK row, two worklog entries) into this change, because they were staged in the main checkout and blocked other lanes.
+- **Done:** `snipe-lang` gains `functions` / `classify` (new, edited by token stream, untouched; qualified names, `f#1` numbering, public flag); the engine gains `git::file_at` and `Project::changed_functions`; the CLI gains `snipe debug changed-functions` (text and JSON). 13 unit tests and 3 end-to-end tests on real git repos (reformat-only judges nothing, rename is new, new file all new, no change set prints the header line). Also carried Cowork's staged ruling edits (W-71 file, OPEN-WORK row, two worklog entries) into this change, because they were staged in the main checkout and blocked other lanes.
 - **Decided / left open:** left: the agent hook's file as a change-set source; W-58's `size.rs`/`js_ast.rs` still have their own function finders (W-58 was in flight); steps 2-5. Restoring the staged copies in the main checkout was refused by the permission classifier and is left to the decider or coordinator once this lands.
 - **Mistakes:** edited two files in the main checkout before starting the lockmaster worktree; moved them into the worktree and restored the main copies.
 - **Next:** step 2 (`graph/untested-function`) and steps 3, 4 as parallel lanes.
@@ -1737,15 +1737,15 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** Arpit: *"yes"* — to diff-scoped for W-71.
 - **Done:** W-71 DoD 1 and step 1 marked ruled; ball `agent`; queue row 🔴 → 🟢; its inbox row and `↳ blocks:` sub-row removed.
-- **Decided / left open:** diff-scoped is ruled. Still unasked-for: the class-wide `.codelawignore` target `File#Class.*` (out of scope until he says).
+- **Decided / left open:** diff-scoped is ruled. Still unasked-for: the class-wide `.snipeignore` target `File#Class.*` (out of scope until he says).
 - **Mistakes:** none.
 - **Next:** an agent starts W-71 step 1 on Opus.
 
-## 2026-10-26 — W-71 updated: `.codelawignore` design and build order  ·  Cowork (Opus 5.5)
+## 2026-10-26 — W-71 updated: `.snipeignore` design and build order  ·  Cowork (Opus 5.5)
 
 - **Asked:** Arpit, after a voice walk-through: *"file the work item for what we talked about"*.
-- **Done:** W-71 gains the `.codelawignore` design — `on_touch` (`error` default, `warn`, `keep`) and `on_touch_scope` (`file` default, `function`); `forever`; reason mandatory with a date or `forever`; `[coverage.ignore]` `require_expiry` and `require_on_touch`, both on by default; one rule `codelaw/incomplete-ignore` — plus a five-step build order (step 1, the per-function change set, first; 2–4 parallel). Queue row unchanged (kept short).
-- **Decided / left open:** all `.codelawignore` choices are Arpit's voice rulings, quoted in the file. Still open to him: diff-scoped (inbox row) and a class-wide target `File#Class.*`.
+- **Done:** W-71 gains the `.snipeignore` design — `on_touch` (`error` default, `warn`, `keep`) and `on_touch_scope` (`file` default, `function`); `forever`; reason mandatory with a date or `forever`; `[coverage.ignore]` `require_expiry` and `require_on_touch`, both on by default; one rule `snipe/incomplete-ignore` — plus a five-step build order (step 1, the per-function change set, first; 2–4 parallel). Queue row unchanged (kept short).
+- **Decided / left open:** all `.snipeignore` choices are Arpit's voice rulings, quoted in the file. Still open to him: diff-scoped (inbox row) and a class-wide target `File#Class.*`.
 - **Mistakes:** none.
 - **Next:** Arpit's yes on diff-scoped flips W-71 to 🟢 `agent`; step 1 starts on Opus.
 
@@ -1776,8 +1776,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — W-74 filed (editor logs you can debug from)  ·  Cowork (Opus 5.5)
 
 - **Asked:** Arpit: *"The VS Code extension doesn't have very good output or logging. Create a work item for better logs so that at least it can be debugged if there is any issue."*
-- **Done:** read `packaging/vscode/src/extension.ts` and `crates/codelaw-lsp/src/lib.rs`: the extension logs one line (the binary), never the server version it receives; the server logs only config errors and project warnings — a project that fails to load is a popup only, a failed request and a file with no project are silent. Filed W-74 (`work/open/W-74-editor-logs.md`, six steps, nine DoD) and its 🟢 `build` row; build count 12 → 13.
-- **Decided / left open:** nothing ruled. The design pointers in the file (`LogOutputChannel`, `codelaw.logLevel`, *Copy debug info*, never log source text) are proposals, not rulings. SR-EDITOR is amended by the building session.
+- **Done:** read `packaging/vscode/src/extension.ts` and `crates/snipe-lsp/src/lib.rs`: the extension logs one line (the binary), never the server version it receives; the server logs only config errors and project warnings — a project that fails to load is a popup only, a failed request and a file with no project are silent. Filed W-74 (`work/open/W-74-editor-logs.md`, six steps, nine DoD) and its 🟢 `build` row; build count 12 → 13.
+- **Decided / left open:** nothing ruled. The design pointers in the file (`LogOutputChannel`, `snipe.logLevel`, *Copy debug info*, never log source text) are proposals, not rulings. SR-EDITOR is amended by the building session.
 - **Mistakes:** none. Left uncommitted in the working tree; it lands through lockmaster.
 - **Next:** a Claude Code lane builds W-74 (Sonnet).
 
@@ -1792,7 +1792,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — Cross-lane cleanup after thirteen landings  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** fix what the thirteen parallel lanes left: a duplicate `D-33`, a red docs-sync, the MCP tool list, clippy, the build-tool declaration.
-- **Done:** `fux-engine` renumbered D-33 to D-34 in `DEPENDENCIES.md` and `work/open/W-34-fux-index-packages.md` (status still `pending`; no other file cited its id); `CHANGELOG.md` names W-60, W-65, W-66, so `docs-sync --check` is green and is now a lockmaster check; the MCP tool-list test expects `list_exceptions`; `fux-engine` and its three pinned dependencies are declared in `licences.rs` `BUILD_TOOLS` (a licence declaration, MIT, not a ratification); `scripts/package.py check`'s wheel regex takes `codelaw_rules_security_js`; four clippy errors (css_syntax.rs, scss_rules.rs, dependencies.rs).
+- **Done:** `fux-engine` renumbered D-33 to D-34 in `DEPENDENCIES.md` and `work/open/W-34-fux-index-packages.md` (status still `pending`; no other file cited its id); `CHANGELOG.md` names W-60, W-65, W-66, so `docs-sync --check` is green and is now a lockmaster check; the MCP tool-list test expects `list_exceptions`; `fux-engine` and its three pinned dependencies are declared in `licences.rs` `BUILD_TOOLS` (a licence declaration, MIT, not a ratification); `scripts/package.py check`'s wheel regex takes `snipe_rules_security_js`; four clippy errors (css_syntax.rs, scss_rules.rs, dependencies.rs).
 - **Decided / left open:** ratifying D-34 stays the decider's. `scripts/package.py check dist` needs CI's built wheels and was not run end to end.
 - **Mistakes:** none.
 - **Next:** the decider rules D-34.
@@ -1802,21 +1802,21 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** W-63 as a separate lockmaster change after W-62 landed (`494a128`).
 - **Done:** a stylesheet is a CSS Module by name (`*.module.css`, `*.module.scss`) or `[css] modules`; `[css] modules_convention` (a new root-only, schema-validated `[css]` section); the `css/*` rules read module syntax without findings; the graph reads each stylesheet's module facts from its text and the JS facts read `styles["x"]` and `const { x } = styles`; two graph queries and five rules in the new npm-only `css-modules` pack (L6: seventeen packs, fifteen on npm, ten on PyPI); `init` adds it. SR-PROJECT-GRAPH gains decision 8; **`CLAUDE.md` edited** (the L6 and `packs/` lines; SR-WORK-DOCS decision 7a). W-63 closed and archived.
 - **Decided / left open:** a module nobody imports and a module read by a computed name are never judged (no false positive); a module whose class names could not be worked out (Sass interpolation, `&-suffix` on a selector list) is skipped by both queries. The pinned CSS Modules and SCSS corpora moved to W-62's *Left* list (CI network).
-- **Mistakes:** none new; the shared-`target/` collision of the W-62 entry bit again (stale `codelaw-core`, another lane's binary under `CARGO_BIN_EXE_codelaw`) and was handled the same way.
+- **Mistakes:** none new; the shared-`target/` collision of the W-62 entry bit again (stale `snipe-core`, another lane's binary under `CARGO_BIN_EXE_snipe`) and was handled the same way.
 - **Next:** W-62's *Left* list.
 
 ## 2026-10-26 — W-65 closed: L11's dependency check built  ·  Claude Code, parallel lane (Sonnet 5.5)
 
 - **Asked:** *"W-65 — L11's CI check"* (brief: implement fully, land through lockmaster).
-- **Done:** `crates/codelaw-cli/tests/dependencies.rs` and the ledger block at the end of `DEPENDENCIES.md` (per unit: members and ratified tree as `name@major`; `own` for codelaw's own code). Fails on an unlisted Cargo/npm/Python/action dependency, a grown tree (a new package or major), a unit in use with no valid row status, a lockfile package outside every tree, a script or hook importing past the Python standard library. SR-LAW-11 decision 7 now says built and `owns:` the two files; the Ownership table and register updated; CI runs it in `cargo test --workspace`.
+- **Done:** `crates/snipe-cli/tests/dependencies.rs` and the ledger block at the end of `DEPENDENCIES.md` (per unit: members and ratified tree as `name@major`; `own` for snipe's own code). Fails on an unlisted Cargo/npm/Python/action dependency, a grown tree (a new package or major), a unit in use with no valid row status, a lockfile package outside every tree, a script or hook importing past the Python standard library. SR-LAW-11 decision 7 now says built and `owns:` the two files; the Ownership table and register updated; CI runs it in `cargo test --workspace`.
 - **Decided / left open:** `option-ext`'s MIT stand-in and the sibling tool `lockmaster` (imported in `now-ledger.py`) are `own`, not dependencies — if the decider disagrees, they need rows. `bit-set` is declared in the root `Cargo.toml` and used by no crate; the check ignores `[workspace.dependencies]` declarations. W-67 deletes its three units' rows and ledger lines when it removes the crates.
 - **Mistakes:** none.
 - **Next:** W-67 drops `strsim`, `anyhow`, `postcard` and their ledger lines.
 
 ## 2026-10-26 — W-45: demo PR opened for DoD 2; CHANGELOG names W-45 and W-47  ·  Claude Code (Sonnet 5.5)
 
-- **Asked:** open the PR that runs `codelaw check --format github`; fix the CHANGELOG gap.
-- **Done:** draft PR https://github.com/arpitarya/codelaw/pull/3 (branch `demo/W-45-annotations-v2`, never to merge) runs the formats on `w45-demo/` (2 errors, 3 warnings); `CHANGELOG.md` gains the W-45 and W-47 lines.
+- **Asked:** open the PR that runs `snipe check --format github`; fix the CHANGELOG gap.
+- **Done:** draft PR https://github.com/arpitarya/snipe/pull/3 (branch `demo/W-45-annotations-v2`, never to merge) runs the formats on `w45-demo/` (2 errors, 3 warnings); `CHANGELOG.md` gains the W-45 and W-47 lines.
 - **Decided / left open:** DoD 2 stays open until Arpit looks at the annotations on PR 3 and says so; then close the PR and delete the branch.
 - **Mistakes:** none.
 - **Next:** Arpit looks at PR 3's Files changed tab.
@@ -1833,7 +1833,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** Arpit: *"a rule where if a new function is added or if a file is being written, it should have a unit test … coverage of around 60%, configurable … JS, TS, Python … older functions no need … if somebody is editing that function, this rule again gets applied … research and write a work item"*.
 - **Done:** filed W-71 (`work/open/W-71-tests-for-new-code.md`), its build row and an inbox row; researched SonarQube new-code gate, Codecov patch, diff-cover, lcov / Istanbul / coverage.py report formats; found SR-BASELINE decision 3's `on_touch_scope = "function"` specified but unbuilt (`git.rs` diffs names only).
-- **Decided / left open:** Arpit ruled `scope = "all"` with a `.codelawignore` file for exemptions, and per-function coverage. Open to him: diff-scoped (recommended) vs baseline + touch — the inbox row.
+- **Decided / left open:** Arpit ruled `scope = "all"` with a `.snipeignore` file for exemptions, and per-function coverage. Open to him: diff-scoped (recommended) vs baseline + touch — the inbox row.
 - **Mistakes:** none.
 - **Next:** Arpit's yes on diff-scoped flips W-71 to 🟢 `agent`.
 
@@ -1841,16 +1841,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** Arpit: *"create a separate work item for example app"* for W-49; he publishes the new npm packages himself.
 - **Done:** filed W-70 (example apps on real Vite, webpack, Rspack, Next.js; L11 route: a CI job that installs them, alternative a ratified dev dependency); closed W-49 (DoD 1 and 4 moved to W-70), archived its detail file with the `archive/README.md` row, removed its OPEN-WORK row; RELEASING.md names the three plugin packages among the new names.
-- **Decided / left open:** W-70 starts on the CI-job route; no decider ruling needed. The first publish of `@codelaw/vite-plugin`, `webpack-plugin` and `next` is the decider's hand.
+- **Decided / left open:** W-70 starts on the CI-job route; no decider ruling needed. The first publish of `@snipe/vite-plugin`, `webpack-plugin` and `next` is the decider's hand.
 - **Mistakes:** none.
 - **Next:** an agent builds W-70 on the CI-job route.
 
 ## 2026-10-26 — W-49: dev-server plugins for Vite, webpack, Rspack, Next.js  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** W-44's remaining agent work, then W-49 (lane brief).
-- **Done:** W-44: nothing an agent can still do — its Windows paths are already `cfg`-guarded (inode, Ctrl-C) and the rest is CI-only; no change. W-49: `packaging/npm/{dev-core,vite-plugin,webpack-plugin,next}`, `scripts/package.py` (stage, check, names, `sync-dev-core`), SR-PACKAGES decision 3a, `plugins.test.js` and `crates/codelaw-cli/tests/dev_plugins.rs`, USAGE, CHANGELOG.
+- **Done:** W-44: nothing an agent can still do — its Windows paths are already `cfg`-guarded (inode, Ctrl-C) and the rest is CI-only; no change. W-49: `packaging/npm/{dev-core,vite-plugin,webpack-plugin,next}`, `scripts/package.py` (stage, check, names, `sync-dev-core`), SR-PACKAGES decision 3a, `plugins.test.js` and `crates/snipe-cli/tests/dev_plugins.rs`, USAGE, CHANGELOG.
 - **Decided / left open:** three packages, not four (Rspack runs the webpack plugin); no shared package because a package may have no dependency, so one source is copied and checked. Left: an example app on each real host and the first publish.
-- **Mistakes:** none that landed; `package.py check`'s wheel regex rejects `codelaw_rules_security_js` (an underscore) — found, not mine to change here.
+- **Mistakes:** none that landed; `package.py check`'s wheel regex rejects `snipe_rules_security_js` (an underscore) — found, not mine to change here.
 - **Next:** the decider ratifies the hosts for an examples job, or publishes the three packages.
 
 ## 2026-10-26 — W-51: scheduled auto-fix PR (`init --ci … --autofix`)  ·  Claude Code (Sonnet 5.5)
@@ -1880,7 +1880,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — W-61: `html/max-lines` and `css/max-lines`, with `html/size` and `css/size`  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** W-61 — a max-lines rule for HTML and CSS (CSS, SCSS and CSS Modules), with W-58's options shape.
-- **Done:** `crates/codelaw-native/src/size_lines.rs` (a text scanner, no tree: comments, strings, unquoted `url(…)`, SCSS `//`, `@import`/`@use`/`@forward` statements, HTML `<!-- -->` and `<script>`/`<style>` bodies); the two rule pages with cases; the two opt-in `size` presets, added to both pack manifests; USAGE's `Size limits` section; SR-RULE-PACKS decision on the `size` presets; unit tests for every option. Both rules do nothing on a region (a `<style>` in a page, a fence in Markdown): the host file only.
+- **Done:** `crates/snipe-native/src/size_lines.rs` (a text scanner, no tree: comments, strings, unquoted `url(…)`, SCSS `//`, `@import`/`@use`/`@forward` statements, HTML `<!-- -->` and `<script>`/`<style>` bodies); the two rule pages with cases; the two opt-in `size` presets, added to both pack manifests; USAGE's `Size limits` section; SR-RULE-PACKS decision on the `size` presets; unit tests for every option. Both rules do nothing on a region (a `<style>` in a page, a fence in Markdown): the host file only.
 - **Decided / left open:** W-58's counter is tree-based and not landed, so this item has its own text scanner rather than waiting. Left: DoD 3 (a `[scope]` for `_*.scss` partials) needs W-59 and W-62; the measured `data` in JSON/SARIF needs W-58's `data_of` trait method (the message already ends ` (max N…`, the shape its parser reads).
 - **Mistakes:** a shared `CARGO_TARGET_DIR` made cargo reuse another lane's artifacts for same-named workspace crates (one build failed on another lane's `Language::Scss`); verified with a private `RUSTFLAGS` so the fingerprints differ.
 - **Next:** merge main after W-58 and W-59 land, add `data_of`, and close DoD 3.
@@ -1890,7 +1890,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *"W-57 (work/open/W-57-security-python-pack.md, 61 rules). Every rule needs a fix (L4), fixtures and tests."* by the lead agent, on Arpit's approval of the security-pack lane.
 - **Done:** 61 `match:` rules in `packs/security-python/rules/sec-py/` with examples, `.cases.md` sidecars (positions from marks in the source) and a fix class each (17 `suggest` with a verified `fix:`, 44 `manual`); `data/sources/` for `from_source:`; both presets; the README with the Bandit and Ruff `S` accounting; the corpus snapshot over Flask, Starlette, full-stack-fastapi-template and djangoproject.com; the false positives that run showed were fixed first (test files excluded from the noisy rules, cookie flags passed as variables, bare `except`, `Response`, `key=` in a non-crypto call). Closed and archived W-57.
 - **Decided / left open:** `no-xpath-injection`, `no-xmlrpc` and `no-cleartext-http` are `manual`, not `suggest`: no edit of the code alone is right. The ReDoS check for a literal pattern is not built (`from_source:` cannot sit beside a literal-pattern alternative in one rule). Every rule stays `preview`. The PyPI upload is the decider's.
-- **Mistakes:** the first `codelaw test` of a single rule file reported "does not fire" for every `match:` rule, which was the single-file load path, not the rule; running the pack folder is the check. A `where:` on a capture that only one alternative of an `any:` binds makes every other alternative fail, and an `any:` does not fall back to the next alternative when the first matched structurally but a predicate failed; the rules were written around both.
+- **Mistakes:** the first `snipe test` of a single rule file reported "does not fire" for every `match:` rule, which was the single-file load path, not the rule; running the pack folder is the check. A `where:` on a capture that only one alternative of an `any:` binds makes every other alternative fail, and an `any:` does not fall back to the next alternative when the first matched structurally but a predicate failed; the rules were written around both.
 - **Next:** review the `security-python` counts and promote the rules whose findings hold; W-54 to W-56 are the other three packs.
 
 ## 2026-10-26 — W-50 closed: post-commit reminders  ·  Claude Code (Sonnet 5.5)
@@ -1901,42 +1901,42 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Mistakes:** first threshold counted lines (a one-row report is 2 lines, as is an empty one); the test caught it.
 - **Next:** none.
 
-## 2026-10-26 — W-46 built: `codelaw exceptions` and `list_exceptions`  ·  Claude Code (Sonnet 5.5)
+## 2026-10-26 — W-46 built: `snipe exceptions` and `list_exceptions`  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** build W-46 (CLI plus MCP twin), then W-50's post-commit reminder.
-- **Done:** engine `Project::exceptions()` collects baseline entries, deprecations (their symbol's baseline entries folded in) and inline ignores; `codelaw-report::exceptions` filters, groups and renders text, JSON, CSV and markdown; CLI `exceptions` and MCP `list_exceptions`; SR-BASELINE decision 11 and SR-CLI-MCP updated; tests `exceptions.rs` and the parity test.
+- **Done:** engine `Project::exceptions()` collects baseline entries, deprecations (their symbol's baseline entries folded in) and inline ignores; `snipe-report::exceptions` filters, groups and renders text, JSON, CSV and markdown; CLI `exceptions` and MCP `list_exceptions`; SR-BASELINE decision 11 and SR-CLI-MCP updated; tests `exceptions.rs` and the parity test.
 - **Decided / left open:** `[[overrides]]` are not listed (no `expires`; decision 9). `--fail-if-expiring` counts expired rows too.
-- **Mistakes:** the shared `CARGO_TARGET_DIR` lets lanes overwrite each other's `target/debug/codelaw` between build and test (an old binary answered "unrecognized subcommand"); rebuilt and reran until green.
+- **Mistakes:** the shared `CARGO_TARGET_DIR` lets lanes overwrite each other's `target/debug/snipe` between build and test (an old binary answered "unrecognized subcommand"); rebuilt and reran until green.
 - **Next:** W-50's post-commit reminders.
 
 ## 2026-10-26 — W-67 closed: strsim, anyhow and postcard replaced  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** replace the three dependencies the decider ruled "Remove" / "Replace" in W-66, and measure L8 before and after.
-- **Done:** `levenshtein` and `jaro_winkler` in `codelaw-core::similar` (with known-pair tests) replace `strsim` in config, schema and target; the unused `anyhow` line left `codelaw-format`; the cache body is now codelaw's own deterministic binary format (`codelaw-cache/src/codec.rs`, header version 2; tests: round trip, fixed layout, every truncation, bit flips, a huge length, an old-version entry, a truncated entry). `postcard` left the workspace; D-20, D-23, D-24 left `DEPENDENCIES.md`; SR-CACHE decision 4 and SR-LAW-11 context updated; W-67 archived.
+- **Done:** `levenshtein` and `jaro_winkler` in `snipe-core::similar` (with known-pair tests) replace `strsim` in config, schema and target; the unused `anyhow` line left `snipe-format`; the cache body is now snipe's own deterministic binary format (`snipe-cache/src/codec.rs`, header version 2; tests: round trip, fixed layout, every truncation, bit flips, a huge length, an old-version entry, a truncated entry). `postcard` left the workspace; D-20, D-23, D-24 left `DEPENDENCIES.md`; SR-CACHE decision 4 and SR-LAW-11 context updated; W-67 archived.
 - **Decided / left open:** `strsim` (via clap) and `anyhow` (via markup_fmt) are still in `Cargo.lock` as parts of ratified trees — said so in `DEPENDENCIES.md`, not fought. L8 was measured on this (loaded) machine only: no slower; the CI-runner numbers are the `perf` job's.
-- **Mistakes:** concurrent lanes share one target dir and overwrite each other's `codelaw_core` artifacts (cargo then said `cannot find similar in codelaw_core`); worked around with a per-package profile setting so my builds had their own hash. `mcp_parity` reads another lane's clobbered `codelaw` binary (10 tools, not 9) — not this change.
+- **Mistakes:** concurrent lanes share one target dir and overwrite each other's `snipe_core` artifacts (cargo then said `cannot find similar in snipe_core`); worked around with a per-package profile setting so my builds had their own hash. `mcp_parity` reads another lane's clobbered `snipe` binary (10 tools, not 9) — not this change.
 - **Next:** none for W-67.
 
 ## 2026-10-26 — W-60: L10 built, every consumer-file text is a template  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *implement L10: one template per consumer file under `templates/`, a registry, a slot-only renderer and a test.*
-- **Done:** `templates/` (`init`, `git-hooks`, `agents`, `new-rule`) with the registry in `templates/README.md`; `codelaw_core::template` (slots, `\{{`, errors on unfilled or unknown slots, no dependency); `init.rs`, `git_hooks.rs`, `rules_cmd.rs`, `sync.rs`, `skills.rs` render from it; `agents/` is now `templates/agents/` and the hook scripts left `crates/codelaw-cli/src/hooks/`; CLAUDE.md §Layout names `templates/` (said out loud: a layout line only); ownership rows and the 0012, 0101, 0102, 0107, 0108, 0115 records updated. Output byte-identical: 95 files diffed before and after.
+- **Done:** `templates/` (`init`, `git-hooks`, `agents`, `new-rule`) with the registry in `templates/README.md`; `snipe_core::template` (slots, `\{{`, errors on unfilled or unknown slots, no dependency); `init.rs`, `git_hooks.rs`, `rules_cmd.rs`, `sync.rs`, `skills.rs` render from it; `agents/` is now `templates/agents/` and the hook scripts left `crates/snipe-cli/src/hooks/`; CLAUDE.md §Layout names `templates/` (said out loud: a layout line only); ownership rows and the 0012, 0101, 0102, 0107, 0108, 0115 records updated. Output byte-identical: 95 files diffed before and after.
 - **Decided / left open:** W-51 landed first with its own renderer in `ci.rs` and `templates/ci/`; on merging I replaced its renderer with the core one and added its four templates to the registry. Any later writer (W-49) follows L10 from the start. SR-LAW-10 is `yes` in the register.
-- **Mistakes:** the shared target dir gave another lane's `codelaw-core` rlib to my build twice (same artefact hash across worktrees); fixed with a per-package profile override so the hash differs. `a_rule_panic_exits_2` failed in a full parallel run and passes alone; not looked into.
+- **Mistakes:** the shared target dir gave another lane's `snipe-core` rlib to my build twice (same artefact hash across worktrees); fixed with a per-package profile override so the hash differs. `a_rule_panic_exits_2` failed in a full parallel run and passes alone; not looked into.
 - **Next:** none for W-60.
 
 ## 2026-10-26 — W-59: `[scope.<name>]` and `[profile.<name>]`  ·  Claude Code, parallel lane (Opus 5.5)
 
 - **Asked:** *W-59: named, singular config tables — `[scope.utils]` for a group of files, `[profile.ci]` for an environment — with preset-shipped scopes a project extends by name; the old spellings stay one minor release.*
 - **Done:** SR-CONFIG decisions 3a, 4, 10, 11 and §1 amended; loader (`scope.rs`): ordered scope table, name check, preset scopes merged under the project's, profile scopes inheriting `files`, deprecation warnings for `[[overrides]]` and `[profiles.*]`; presets carry `[scope.*]` (SR-RULE-PACKS decision 3) and the rule set hands them to the config; `config --scopes`, scope names in `config --print`; schema, tests, USAGE, README, CHANGELOG, GLOSSARY, DESIGN, the suppress skill. Item closed.
-- **Decided / left open:** preset globs written `**/…` (the item's `*.config.*` would only match the root); a merged scope keeps the preset's place in the order; a `pyproject.toml` home reads its scopes in file order too (positions from the text). The alias goes in the next minor release (CHANGELOG says so). B-050 (`codelaw migrate`) and W-58 must use the new spelling when built.
-- **Mistakes:** the shared `target/debug/codelaw` is overwritten by every lane's build, so a CLI test can run another lane's binary; the tests were run from a private copy of the binary with the baked path patched, after every `cargo test` that skipped the relink gave a false red.
+- **Decided / left open:** preset globs written `**/…` (the item's `*.config.*` would only match the root); a merged scope keeps the preset's place in the order; a `pyproject.toml` home reads its scopes in file order too (positions from the text). The alias goes in the next minor release (CHANGELOG says so). B-050 (`snipe migrate`) and W-58 must use the new spelling when built.
+- **Mistakes:** the shared `target/debug/snipe` is overwritten by every lane's build, so a CLI test can run another lane's binary; the tests were run from a private copy of the binary with the baked path patched, after every `cargo test` that skipped the relink gave a false red.
 - **Next:** none for W-59.
 
 ## 2026-10-26 — W-55 built: `security-ts`, 16 rules  ·  Claude Code, lockmaster (Sonnet 5.5)
 
 - **Asked:** *"W-55 (security-ts, 16 rules on top)"*, the second landing of the same sub-agent after W-54.
-- **Done:** 16 rule files under `packs/security-ts/rules/sec-ts/` with `.cases.md` sidecars, the two presets (extending `security-js`'s), the README, NOTICE, `corpus.toml`. `codelaw test packs/security-ts`: 16 rules · 198 checks · 0 failed. W-55 archived; SR-RULE-PACKS names what landed.
+- **Done:** 16 rule files under `packs/security-ts/rules/sec-ts/` with `.cases.md` sidecars, the two presets (extending `security-js`'s), the README, NOTICE, `corpus.toml`. `snipe test packs/security-ts`: 16 rules · 198 checks · 0 failed. W-55 archived; SR-RULE-PACKS names what landed.
 - **Decided / left open:** no cargo integration test (disk); the pack's own examples, cases and corpus counts are the tests. `nest-missing-guard`, `nest-throttler`, `no-ts-ignore-on-sink` (21 hits in test code at first) are `strict` because a guard or a throttler registered in another file is not seen.
 - **Mistakes:** matched `class_declaration` for a decorated controller, but tree-sitter-typescript puts the decorators of an exported class on the `export_statement`; found by the Do example firing, fixed by matching the export (or an unexported class).
 - **Next:** the decider's inbox; W-56 and the rest of the queue.
@@ -1944,7 +1944,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — W-54 built: `security-js`, 66 rules  ·  Claude Code, lockmaster (Sonnet 5.5)
 
 - **Asked:** *"W-54 (security-js pack, 66 rules), every rule with a fix (L4), fixtures and tests"* — a sub-agent of a parallel session, Arpit having approved everything.
-- **Done:** 66 rule files under `packs/security-js/rules/sec-js/` with `.cases.md` sidecars (generated from one table kept outside the repo, then read and tested rule by rule), five `data/sources/` tables, the two presets, the README with the not-ported table, NOTICE, `corpus.toml`. `codelaw test packs/security-js`: 66 rules · 1482 checks · 0 failed. The corpus run (744 files) showed false positives in `timing-safe-compare`, `no-hardcoded-secret` and `missing-rate-limit`; each was fixed and became a case. W-54 archived; SR-RULE-PACKS names what landed.
+- **Done:** 66 rule files under `packs/security-js/rules/sec-js/` with `.cases.md` sidecars (generated from one table kept outside the repo, then read and tested rule by rule), five `data/sources/` tables, the two presets, the README with the not-ported table, NOTICE, `corpus.toml`. `snipe test packs/security-js`: 66 rules · 1482 checks · 0 failed. The corpus run (744 files) showed false positives in `timing-safe-compare`, `no-hardcoded-secret` and `missing-rate-limit`; each was fixed and became a case. W-54 archived; SR-RULE-PACKS names what landed.
 - **Decided / left open:** the catalogue's `auto` for `no-bidi-characters` and `suggest` for `no-cleartext-http` are not reachable with the edit primitives (a native rule would do both: not built, because a build was past the disk ceiling at the time); the other differences are at the foot of the item. A release-build timing of the pack is the `perf` job's.
 - **Mistakes:** assumed an `any:` tries each branch with its own `constraints:` — it runs the first branch that matches the shape, and a constraint that fails then ends the match; found by a case, fixed by `all:` with `regex:` per branch.
 - **Next:** W-55 (`security-ts`), which extends this pack.
@@ -1952,9 +1952,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — W-56 closed: `security-html`, 19 rules  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** build W-56 in a parallel lane: every rule with a fix (L4), fixtures and tests.
-- **Done:** `crates/codelaw-native/src/html_security.rs` (19 native rules on the `html/*` document model, registered in `lib.rs`), `packs/security-html/rules/sec-html/` (a rule file and a cases sidecar each; `security:` on all), the two presets (14 + 5 rules, extending `html/security`), `corpus.toml` counts on `flask`, `html5-boilerplate` and `djangoproject.com`, the pack README, `NOTICE`, the SR-RULE-PACKS row, `README.md` counts, `crates/codelaw-cli/tests/security_html.rs`. `suggest` fixes (`https://`, `method="post"`, `sandbox`, `crossorigin`, `referrerpolicy`, `ng-href`) apply with `--unsafe`; `sec-html/no-sensitive-comments` is `auto`. W-56's file archived.
+- **Done:** `crates/snipe-native/src/html_security.rs` (19 native rules on the `html/*` document model, registered in `lib.rs`), `packs/security-html/rules/sec-html/` (a rule file and a cases sidecar each; `security:` on all), the two presets (14 + 5 rules, extending `html/security`), `corpus.toml` counts on `flask`, `html5-boilerplate` and `djangoproject.com`, the pack README, `NOTICE`, the SR-RULE-PACKS row, `README.md` counts, `crates/snipe-cli/tests/security_html.rs`. `suggest` fixes (`https://`, `method="post"`, `sandbox`, `crossorigin`, `referrerpolicy`, `ng-href`) apply with `--unsafe`; `sec-html/no-sensitive-comments` is `auto`. W-56's file archived.
 - **Decided / left open:** the preset split is mine: `strict` holds `no-external-base`, `no-plugin-embed`, `no-sensitive-comments`, `form-csrf-token`, `iframe-allow-powerful`, the rules that cannot tell a legitimate use from a risky one; the rest are in `recommended`. Uploading the pack to npm and PyPI is the release's (W-38), not this item's.
-- **Mistakes:** `target/debug/codelaw` is one file shared by every lane building into the shared target dir, so a test that runs the binary can run another lane's build; a copy taken right after a forced rebuild gave the right one.
+- **Mistakes:** `target/debug/snipe` is one file shared by every lane building into the shared target dir, so a test that runs the binary can run another lane's build; a copy taken right after a forced rebuild gave the right one.
 - **Next:** none for W-56; W-54, W-55 and W-57 are the sibling packs.
 
 ## 2026-10-26 — W-58: size limits for JS, TS and Python  ·  Claude Code (Sonnet 5.5), in a lockmaster worktree
@@ -1962,7 +1962,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** W-58 — max lines per file, max lines per function and max parameters, each configurable, for JS, TS and Python.
 - **Done:** six native rules in one module (`size.rs`), their pages and cases (every option and form), presets `js/size` and `py/size`; `NativeRule::data_of` and `Diagnostic::data` carry the measured value and the limit into JSON and SARIF; `options=<json>` on an example or case fence (a Don't cannot be 300 lines long), with the test harness keying its compiled rule set on the options; USAGE "Size limits", the packs' README rows, CHANGELOG; SR-RULE-FORMAT 5, SR-ARCHITECTURE 15b, SR-CLI-MCP 4, SR-RULE-PACKS rows.
 - **Decided / left open:** the rule counts lines from the parsed tree's comment, docstring and import ranges; with `include_nested = false` an inner function's lines are removed from its first line to its last, as ESLint does; an invalid `ignore_names` expression is one finding at the file's start, and the rule still measures. Left: the six corpus counts and DoD 6 on CI's `perf` job.
-- **Mistakes:** the integration tests of `codelaw-cli` run `target/debug/codelaw`, which concurrent lanes sharing one target dir overwrite; five suites failed with another lane's binary until I re-ran each with a fresh build. A retry is the workaround, a per-lane target dir the fix.
+- **Mistakes:** the integration tests of `snipe-cli` run `target/debug/snipe`, which concurrent lanes sharing one target dir overwrite; five suites failed with another lane's binary until I re-ran each with a fresh build. A retry is the workaround, a per-lane target dir the fix.
 - **Next:** the two items under W-58's "what is left".
 
 ## 2026-10-26 — W-62: SCSS joins as a CSS dialect; the `scss` pack  ·  Claude Code (Sonnet 5.5)
@@ -1970,7 +1970,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** W-62 (L3 amendment, B-047 ruled: own grammar / tree-sitter-scss), then W-63 as a separate change; Arpit has approved everything.
 - **Done:** `Language::Scss`; tree-sitter-scss vendored as D-33; Biome formats `.scss` (98.6 % identical files vs Prettier on 212 files); the CSS statement reader reads Sass (`//`, `#{}`, `@mixin`/`@include`/`@use`/`@if`, nested properties, `&-suffix`, `!default`) and 64 of 71 `css/*` rules declare `scss`; the `scss` pack with 15 rules, `scss/recommended` and `scss/strict`; L3, L6 (sixteen packs), L7, SR-RULE-PACKS, SR-PACKAGES, SR-LINTER, SR-FORMATTER, SR-ARCHITECTURE amended; `init`, the VS Code extension, the config schema, `format-parity.py`; **`CLAUDE.md` edited** (the L3 and L6 lines and the `packs/` count, SR-WORK-DOCS decision 7a).
 - **Decided / left open:** `scss/operator-no-unspaced` not shipped (layout: SR-FORMATTER decision 3 refuses it); `scss/at-if-no-null` fixes `!= null` only (tree-sitter-scss reads `@if not …` as an error, and the fix verifier refuses an edit that adds one). Left: the grammar patch and moving the CSS rules onto trees, a pinned SCSS corpus, the graph on `.scss` (the item's *Left* section).
-- **Mistakes:** the shared `target/` hashes workspace crates by their path inside the workspace, so parallel worktrees overwrite each other's `codelaw-core` and `target/debug/codelaw`: builds failed with a stale core and tests ran another lane's binary. `touch crates/*/src/lib.rs` before a build, and copy the `deps/codelaw-<hash>` that holds your change.
+- **Mistakes:** the shared `target/` hashes workspace crates by their path inside the workspace, so parallel worktrees overwrite each other's `snipe-core` and `target/debug/snipe`: builds failed with a stale core and tests ran another lane's binary. `touch crates/*/src/lib.rs` before a build, and copy the `deps/snipe-<hash>` that holds your change.
 - **Next:** W-63 (CSS Modules), then the *Left* list.
 
 
@@ -2001,7 +2001,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — SCSS and CSS Modules become their own packs (W-62, W-63 amended)  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
 - **Asked:** *"Create separate packages for SCSS and CSS modules."*
-- **Done:** W-62 gains a `scss` pack (`@codelaw/rules-scss`, `codelaw-rules-scss`); W-63 a `css-modules` pack (`@codelaw/rules-css-modules`, npm only); both amend L6 (fifteen → seventeen packs) in the change that builds them. Queue rows updated. Nothing committed.
+- **Done:** W-62 gains a `scss` pack (`@snipe/rules-scss`, `snipe-rules-scss`); W-63 a `css-modules` pack (`@snipe/rules-css-modules`, npm only); both amend L6 (fifteen → seventeen packs) in the change that builds them. Queue rows updated. Nothing committed.
 - **Decided / left open:** agent's call: `scss` on both registries (Python web apps use SCSS), `css-modules` npm only (a JS-bundler feature); the dialect support and the graph join stay in the engine and the `css` pack.
 - **Mistakes:** none.
 - **Next:** the decider's B-047 answer; then W-62.
@@ -2016,7 +2016,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-26 — L10 (consumer files from `templates/`) ratified; W-59 (scope/profile tables) and W-60 (templates) filed  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
-- **Asked:** a sample `codelaw.toml` with `*.utils.*` at 50 lines and the rest at 100; then *"overrides is not the right terminology"* → *"we will go with scope"* (singular in TOML); then *"create a law that all the files that are supposed to be created on the consumer end will have templates in separate templates directory."*
+- **Asked:** a sample `snipe.toml` with `*.utils.*` at 50 lines and the rest at 100; then *"overrides is not the right terminology"* → *"we will go with scope"* (singular in TOML); then *"create a law that all the files that are supposed to be created on the consumer end will have templates in separate templates directory."*
 - **Done:** wrote SR-LAW-10 (`records/0012`), its SR-LAWS row, register row and **a new line in `CLAUDE.md` §The laws** (SR-WORK-DOCS decision 7a: said here and in chat). Filed W-59 (`[scope.<name>]`, `[profile.<name>]`, preset scopes, one-release aliases) and W-60 (move consumer text into `templates/`). Nothing committed.
 - **Decided / left open:** the decider: scopes, singular `scope` and `profile`. Agent's calls, stated in the record: slot-only templates, embedded in the binary, serialised data exempt. Not ruled: consumers overriding templates.
 - **Mistakes:** none.
@@ -2024,7 +2024,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-26 — W-58 filed: max lines, max lines per function, max params  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
-- **Asked:** *"Does code law have a rule for max line?"* — no; then *"create a work item for max lines for TypeScript, JavaScript, and Python … max lines per function and max params … show me how am I going to use it in my consuming application."*
+- **Asked:** *"Does snipe have a rule for max line?"* — no; then *"create a work item for max lines for TypeScript, JavaScript, and Python … max lines per function and max params … show me how am I going to use it in my consuming application."*
 - **Done:** filed W-58: six `native:` rules (`js/` and `py/` `max-lines`, `max-lines-per-function`, `max-params`) with options, defaults from ESLint and Pylint, opt-in `size` presets; showed consumer usage in chat. Nothing committed.
 - **Decided / left open:** all six are `fix: manual`; `max-depth`, `complexity`, `max-statements` named as a later item, not filed.
 - **Mistakes:** none.
@@ -2034,8 +2034,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"implement whatever possible in parallel"*; on disk, *"cargo clean first then 6 agents"*; on W-52's and W-53's law amendments, *"Yes, include them."*
 - **Done:** `cargo clean` (10 GB freed; it also pulled `target/` from under session f38f16ad's running `cargo test`). Six sub-agents in worktrees, merged on `integrate-parallel` with main merged in; two cross-branch breaks fixed (`4707d43`). `cargo test --workspace` 555 passed, 0 failed; clippy `-D warnings` clean. W-47, W-52, W-53 closed and archived; W-44, W-45, W-50 to the inbox; W-54–W-57 unblocked; B-051, B-052 filed. **CLAUDE.md changed** (SR-WORK-DOCS decision 7a): the L5 line (no network in the engine, `deps refresh` the one networked command) and the L6 and `packs/` lines (fifteen packs, thirteen on npm, nine on PyPI), on the decider's ruling above.
-- **Decided / left open:** for the decider — W-44 (`notify` is CC0; what DoD 1 times), W-45 (a real PR for DoD 2), W-50 (the hook's profile; DoD 5), B-051 (`requirements*.txt` and L3), W-53's six first hand uploads and `min_codelaw` at the release.
-- **Mistakes:** the shared `CARGO_TARGET_DIR` let worktrees overwrite each other's artifacts and `target/debug/codelaw`, so every branch's green tests were suspect until the one clean run on the merge; the `cargo clean` broke another session's run. Lesson for LESSONS.md: parallel worktrees on one target dir are not isolated.
+- **Decided / left open:** for the decider — W-44 (`notify` is CC0; what DoD 1 times), W-45 (a real PR for DoD 2), W-50 (the hook's profile; DoD 5), B-051 (`requirements*.txt` and L3), W-53's six first hand uploads and `min_snipe` at the release.
+- **Mistakes:** the shared `CARGO_TARGET_DIR` let worktrees overwrite each other's artifacts and `target/debug/snipe`, so every branch's green tests were suspect until the one clean run on the merge; the `cargo clean` broke another session's run. Lesson for LESSONS.md: parallel worktrees on one target dir are not isolated.
 - **Next:** the decider's inbox; then W-54 (`security-js`).
 
 ## 2026-10-25 — npm 0.2.0 from CI (W-37); W-39–W-43 merged, W-41/W-42/W-43 closed  ·  Claude Code (Opus 5.5)
@@ -2057,7 +2057,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — W-48 `migrate` moved to the backlog as B-050  ·  Claude Code, VS Code (Opus 5.5)
 
 - **Asked:** *"the migrate work item, put it in backlog."*
-- **Done:** W-48's row out of `OPEN-WORK.md`; its detail file moved to `archive/open/` with a map row; B-050 (`unbuilt`, sourced in SR-AGENT-SURFACES §P2 `codelaw-migrate`) in `BACKLOG.md`; the interview's filing line notes it. Nothing committed.
+- **Done:** W-48's row out of `OPEN-WORK.md`; its detail file moved to `archive/open/` with a map row; B-050 (`unbuilt`, sourced in SR-AGENT-SURFACES §P2 `snipe-migrate`) in `BACKLOG.md`; the interview's filing line notes it. Nothing committed.
 - **Decided / left open:** filed as `unbuilt`, not `unruled` — the P2 skill is already ratified in SR-AGENT-SURFACES; only its timing was deferred.
 - **Mistakes:** none.
 - **Next:** W-38 (PyPI 0.2.0 by hand) is still the decider's.
@@ -2073,14 +2073,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — W-51 (scheduled auto-fix PR) and W-52 (dependency latest versions) filed  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
 - **Asked:** *"schedule fix PR, create a work item for it … For type-aware rules, TypeScript Go. If TypeScript dependency is already present in a repo, do we still need the Go binary … Elaborate on this highlighting the latest version of each dependency. Let's go with it."*
-- **Done:** filed W-51 and W-52; W-52 records the decider's ruling that `deps refresh` is the one network command and the engine stays offline (L5 decision 3 to be amended in that item). Answered the type-aware question in chat: TypeScript 7 ships no programmatic API (expected in 7.1), so codelaw needs its own helper for now. Type-aware is not filed yet. Nothing committed.
+- **Done:** filed W-51 and W-52; W-52 records the decider's ruling that `deps refresh` is the one network command and the engine stays offline (L5 decision 3 to be amended in that item). Answered the type-aware question in chat: TypeScript 7 ships no programmatic API (expected in 7.1), so snipe needs its own helper for now. Type-aware is not filed yet. Nothing committed.
 - **Decided / left open:** the decider chose typescript-go (Option A); L3's amendment and the "use the project's TypeScript once 7.1's API lands" mode are still to be filed.
 - **Mistakes:** none.
 - **Next:** file the type-aware item once the decider confirms the helper plan.
 
 ## 2026-10-25 — W-44–W-50 filed: watch, CI formats, exceptions report, burn-down, migrate, dev-server plugins, git hooks  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
-- **Asked:** *"Watch mode, let's build it. Then CI report formats … Exception report … Baseline burn down over commits … Code law migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."* Also: explain scheduled auto-fix PRs, type-aware option A (typescript-go), and highlighting the latest versions of Node and Python dependencies — chat only.
+- **Asked:** *"Watch mode, let's build it. Then CI report formats … Exception report … Baseline burn down over commits … Snipe migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."* Also: explain scheduled auto-fix PRs, type-aware option A (typescript-go), and highlighting the latest versions of Node and Python dependencies — chat only.
 - **Done:** filed W-44 (watch), W-45 (CI formats), W-46 (exceptions report, waits on W-40), W-47 (baseline history), W-48 (migrate, no oxlint), W-49 (dev-server plugins, waits on W-44), W-50 (git hooks). Explained the three discussion items in chat; nothing filed for them. Nothing committed; another session's uncommitted OPEN-WORK edits were left as they were.
 - **Decided / left open:** open for the decider: pre-commit's profile (W-50); L3's amendment for type-aware rules; whether a network `deps refresh` command fits L5.
 - **Mistakes:** none.
@@ -2088,7 +2088,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-25 — CI vs local severity, dated exceptions, React context: designed and filed as W-39–W-41  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
-- **Asked:** *"I want Code Law to work in a way that it can be used in CI/CD pipeline. As well as dev environment … for certain files it should never throw an error … every exception should have a date … an optional field … email ID … validated on commit or in CI/CD … React context … new implementation … should throw an error."*
+- **Asked:** *"I want Snipe to work in a way that it can be used in CI/CD pipeline. As well as dev environment … for certain files it should never throw an error … every exception should have a date … an optional field … email ID … validated on commit or in CI/CD … React context … new implementation … should throw an error."*
 - **Done:** mapped the ask against SR-CONFIG, SR-LINTER and SR-BASELINE (the baseline already gives `until`, `warn_from`, `reason`, and old-warns/new-errors). Wrote [the compare doc](compare/ci-profiles-and-dated-exceptions.compare.md) and filed **W-39** (profiles, `remap`, `js/no-console`), **W-40** (`expires`, `warn_days`, `require_expiry`, `added_by`), **W-41** (`react/no-context` + the baseline recipe). No record edited: SR-CONFIG §1 is parsed by the schema test, so record, schema and loader land together in each build. Nothing committed.
 - **Decided / left open:** Arpit ruled auto-detected profiles with agents on `ci`; a configurable per-glob remap (silent, warning or error); `added_by` checked against the git author; `createContext` and `useContext` both. The agent chose `expires` = first failing day, with `until` as a one-release alias.
 - **Mistakes:** none.
@@ -2096,16 +2096,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-25 — npm 0.2.0 from CI made possible; PyPI merged into one blocked item; queue brought up to date  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
-- **Asked:** *"All codelaw npm packages are published. The PyPI packages will take 2 to 3 days … create just one work item, merge everything into it, and keep it blocked … Everything else related to npm, let's go ahead and build it out, even have the pipelines start working … Whatever Claude Code needs to do, create separate work items for it. Review open work file and get it up to date."*
-- **Done:** checked npm: 19 names exist, but `codelaw`, the `cli-*` and eight packs are at 0.1.0; only `rules-tanstack-query` and `rules-redux-toolkit` are at 0.2.0. `publish.yml` gains `workflow_dispatch` (npm only, `v*` tag only; `pypi` and `attach` run only for a Release) — YAML parsed, not run. L6 decision 9 and SR-PACKAGES decision 11 amended on the ruling; `RELEASING.md` gains the npm-first commands. Filed **W-37** (Claude Code: commit, tag, run, check) and **W-38** (🔴 PyPI by hand, absorbing W-30, W-31 step 7, W-04 step 5, W-03 step 6 and the inbox row). Closed and archived W-03, W-04, W-29, W-30, W-31, W-32 with IMPLEMENTATION rows and archive map rows; links repointed; W-03's *later* presets became B-048. Long rows for W-05 and W-35 trimmed. Nothing committed.
+- **Asked:** *"All snipe npm packages are published. The PyPI packages will take 2 to 3 days … create just one work item, merge everything into it, and keep it blocked … Everything else related to npm, let's go ahead and build it out, even have the pipelines start working … Whatever Claude Code needs to do, create separate work items for it. Review open work file and get it up to date."*
+- **Done:** checked npm: 19 names exist, but `snipe`, the `cli-*` and eight packs are at 0.1.0; only `rules-tanstack-query` and `rules-redux-toolkit` are at 0.2.0. `publish.yml` gains `workflow_dispatch` (npm only, `v*` tag only; `pypi` and `attach` run only for a Release) — YAML parsed, not run. L6 decision 9 and SR-PACKAGES decision 11 amended on the ruling; `RELEASING.md` gains the npm-first commands. Filed **W-37** (Claude Code: commit, tag, run, check) and **W-38** (🔴 PyPI by hand, absorbing W-30, W-31 step 7, W-04 step 5, W-03 step 6 and the inbox row). Closed and archived W-03, W-04, W-29, W-30, W-31, W-32 with IMPLEMENTATION rows and archive map rows; links repointed; W-03's *later* presets became B-048. Long rows for W-05 and W-35 trimmed. Nothing committed.
 - **Decided / left open:** the tag must be a commit carrying the new `publish.yml` (a run by hand reads the workflow from the tag), so not `f33b772`; W-38's Release reuses that tag so PyPI gets npm's binary.
 - **Mistakes:** none.
 - **Next:** W-37 in Claude Code — `actionlint`, commit with explicit paths; then Arpit pushes.
 
-## 2026-10-25 — README: who codelaw is built for; W-36 step 3a  ·  Claude, cloud linked to the Mac (Opus 5.5)
+## 2026-10-25 — README: who snipe is built for; W-36 step 3a  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
-- **Asked:** by voice, whether the README should say codelaw is for mixed human/AI codebases and not needed for 100% AI code; then *"Let's go ahead and add those lines."*
-- **Done:** two lines open README's "Is codelaw for you?": built for people and AI side by side; the more an agent writes, the more you need rules it can't skip. W-36 gains step 3a, measuring violations with and without Fux. Nothing committed.
+- **Asked:** by voice, whether the README should say snipe is for mixed human/AI codebases and not needed for 100% AI code; then *"Let's go ahead and add those lines."*
+- **Done:** two lines open README's "Is snipe for you?": built for people and AI side by side; the more an agent writes, the more you need rules it can't skip. W-36 gains step 3a, measuring violations with and without Fux. Nothing committed.
 - **Decided / left open:** the "not needed for 100% AI" half was dropped after the counter-argument (guidance is probabilistic, enforcement deterministic); step 3a's data can reverse it.
 - **Mistakes:** none.
 - **Next:** W-36 step 1.
@@ -2113,31 +2113,31 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — W-19, W-35 (step 2) landed; 0.2.0 pushed and its dist verified; PyPI held by 429  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"implement all the green items and then implement the yellow items as and when they get unblocked … close them out … in parallel."*
-- **Done:** rulings asked and applied — `fix_one_file` left unset (W-19 closed), `v0.2.0` from the latest `main` (W-33's rules `since: 0.2.0`), README's Before says what ships (W-35 step 2, agent in a worktree). The cloud session's W-05/W-34/W-35 filing committed as its own commit. Pushed `main` to `f33b772`; CI run 40189751330 all green with the budgets gating; its `dist` passes `package.py check`, `law-gate`, `SHA256SUMS`; the hand-built pack wheels are byte-identical to CI's. PyPI: `codelaw-rules-css`, `-data` live; `html`, `js`, `python`, `react` refused (429) for over an hour — a 30-minute retry runs on.
+- **Done:** rulings asked and applied — `fix_one_file` left unset (W-19 closed), `v0.2.0` from the latest `main` (W-33's rules `since: 0.2.0`), README's Before says what ships (W-35 step 2, agent in a worktree). The cloud session's W-05/W-34/W-35 filing committed as its own commit. Pushed `main` to `f33b772`; CI run 40189751330 all green with the budgets gating; its `dist` passes `package.py check`, `law-gate`, `SHA256SUMS`; the hand-built pack wheels are byte-identical to CI's. PyPI: `snipe-rules-css`, `-data` live; `html`, `js`, `python`, `react` refused (429) for over an hour — a 30-minute retry runs on.
 - **Decided / left open:** Arpit's hand: `npm login` + the two new npm names + `npm-trust.sh`; six PyPI trusted publishers (pypi.org UI); `gh release create v0.2.0`. W-34 waits on Fux item 298; W-05 and W-36 are research.
 - **Mistakes:** a `git add -A` swept a concurrent session's uncommitted USAGE.md, W-36 and docs-sync changes into my commit; caught before push, reset, and recommitted with only my hunks (CLAUDE.md's "re-derive `git status` right before staging" — I had, one command earlier, and the other session wrote in between).
 - **Next:** the four PyPI uploads land; Arpit's steps above; then the release, W-29's 8-platform install check, and W-04/W-03/W-30/W-31/W-32 close.
 
 ## 2026-10-25 — README rewritten around the story and four moments; USAGE.md; W-36 filed  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
-- **Asked:** *"I want codelaw to be a linter, prettier for AI — before, while, after, and even without AI … like ESLint, Biome … a work item which can research all these things … edit README … a story which people can relate to … a separate file just for usage."*
+- **Asked:** *"I want snipe to be a linter, prettier for AI — before, while, after, and even without AI … like ESLint, Biome … a work item which can research all these things … edit README … a story which people can relate to … a separate file just for usage."*
 - **Done:** README rewritten: a two-line pitch, the story (an overnight agent PR breaking four rules), the four moments table (W-35's ruled wording kept; Without AI added), a diagram, an ESLint/Prettier/Biome comparison, "for the person who owns the codebase", two new FAQ answers. Install, config, rule workflow, agents (before/while/after), editor/pre-commit/CI and the command table moved to new `USAGE.md`. `docs-sync.py` now checks `USAGE.md`'s install loops and command table (`sync_usage`); a planted bad row fails it. W-36 filed (research). W-35 step 2a, IMPLEMENTATION, CHANGELOG Unreleased, registry rows. Nothing committed.
-- **Decided / left open:** the comparison table states structure only (tools, configs, where rules live), no claims about competitors' AI features — that is W-36's sourced step 1. Version wording left at 0.1.0 on npm: `npm view @codelaw/rules-js` still says 0.1.0.
+- **Decided / left open:** the comparison table states structure only (tools, configs, where rules live), no claims about competitors' AI features — that is W-36's sourced step 1. Version wording left at 0.1.0 on npm: `npm view @snipe/rules-js` still says 0.1.0.
 - **Mistakes:** none.
 - **Next:** Arpit reads the README on GitHub's renderer; W-36 step 1 in Cowork.
 
 ## 2026-10-25 — W-05 researched; W-34 and W-35 filed, Fux item 298 filed in Fux  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
-- **Asked:** *"research W05 … if Fux can be utilized, enhanced, for code law … propose just within chat"*, then by voice the shape, then *"file all the work items discussed here."*
+- **Asked:** *"research W05 … if Fux can be utilized, enhanced, for snipe … propose just within chat"*, then by voice the shape, then *"file all the work items discussed here."*
 - **Done:** W-05 researched in chat (pre-write hooks: Claude Code confirmed; Codex, Copilot CLI and Kiro have a `PreToolUse` but their edit payloads are undocumented); W-05 updated with the voice rulings and step 4 moved to Fux. Filed **W-34** (an optional `-fux-index` package per pack, npm and PyPI) and **W-35** (README: "before, while and after the AI writes"). In the Fux repo, filed **item 298** (packages ship their own index; one query over many). Nothing committed.
 - **Decided / left open:** ruled by voice — the index is built where the pack is built, shipped as its own package, never a default, on both registries; options A and B in W-05 are dead. Left for the decider: L6's amendment text (W-34 step 2), and W-34's two open questions.
-- **Mistakes:** the first W-34 row named the Fux item by its bare id and `check-work-system.py` read it as a lost codelaw id; it is now spelled "Fux item 298". The guard has no cross-repo id form, so rule 23's "waiting on W-mm" cannot name a Fux item.
+- **Mistakes:** the first W-34 row named the Fux item by its bare id and `check-work-system.py` read it as a lost snipe id; it is now spelled "Fux item 298". The guard has no cross-repo id form, so rule 23's "waiting on W-mm" cannot name a Fux item.
 - **Next:** Fux item 298 step 1 — the 20-intent spike, bar 16 of 20.
 
 ## 2026-10-25 — 0.2.0 committed, PyPI packs uploading; W-24, W-33 closed, W-19's budgets set  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"commit everything generate a build and then use the terminal to publish PyPy packages"*; then *"implement everything green in open work file. In parallel"*.
-- **Done:** `f40b2e6 release: 0.2.0` and the docket commit (SR-PACKAGES gained the by-hand PyPI sentence the guard asked for). `build-packs.py --release` → six `codelaw_rules_*` wheels, `twine check` passed; `codelaw-rules-css` and `-data` uploaded, then PyPI's new-project 429 — the other four retried every 5 min. W-24 closed on CI run 40185344678 (22/22 green). W-19 (agent, worktree): seven budgets by the ruled method, `fix_one_file` capped → inbox; p95s spot-checked against the raw CI log. W-33 (agent, worktree): both Stencil rules ported, closed. W-05 not picked (research, rule 37a).
+- **Done:** `f40b2e6 release: 0.2.0` and the docket commit (SR-PACKAGES gained the by-hand PyPI sentence the guard asked for). `build-packs.py --release` → six `snipe_rules_*` wheels, `twine check` passed; `snipe-rules-css` and `-data` uploaded, then PyPI's new-project 429 — the other four retried every 5 min. W-24 closed on CI run 40185344678 (22/22 green). W-19 (agent, worktree): seven budgets by the ruled method, `fix_one_file` capped → inbox; p95s spot-checked against the raw CI log. W-33 (agent, worktree): both Stencil rules ported, closed. W-05 not picked (research, rule 37a).
 - **Decided / left open:** `fix_one_file`'s budget (inbox). Trusted publishers on the six PyPI projects, the push, npm's two new names and the release stay Arpit's.
 - **Mistakes:** my W-30 row in IMPLEMENTATION would have turned `lint` red (docs-sync: CHANGELOG did not name W-30); caught by running docs-sync after the W-33 merge, fixed in 0.2.0's section.
 - **Next:** the four PyPI uploads finish; Arpit pushes. W-33's rules carry `since: 0.3.0`: if `v0.2.0` is cut from a commit after `3cb762e`, they ship in 0.2.0 and `since` is wrong.
@@ -2145,7 +2145,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — Docket: L8 by method, PyPI step 4 rethought, 0.2.0 prepared, W-33 filed  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
 - **Asked:** *"What are the blockers? Let's go through them one by one … provide a recommendation."*
-- **Done:** Arpit pushed `76f1ad6` (CI run 40185344678 in progress; W-24 waits on it). L8 ruled by method (min(design target, 1.5 × worst CI p95), a capped one back to the decider) in SR-LAW-8 decision 4, `perf/budgets.toml`, W-19 (🟢: an agent with `gh` on the Mac applies it). PyPI step 4 in Arpit's Chrome: `codelaw`'s pending publisher registered; `codelaw-rules-js` refused (one pending publisher per repo · workflow · environment) → ruled: the six packs by hand, then trusted publishers; `RELEASING.md` step 4, W-30, W-31, W-04 rewritten. `version.py --set 0.2.0` applied in the tree (uncommitted) and the release command list put in W-31; on npm, `rules-ts`, `-react`, `-node`, `-stencil` already exist at 0.1.0, so only the two W-32 packs need a hand publish. W-29 DoD 4 found done; its 8-platform check moved to 0.2.0. W-33 filed (the two Stencil rules from the 2026-10-25 coverage comparison).
+- **Done:** Arpit pushed `76f1ad6` (CI run 40185344678 in progress; W-24 waits on it). L8 ruled by method (min(design target, 1.5 × worst CI p95), a capped one back to the decider) in SR-LAW-8 decision 4, `perf/budgets.toml`, W-19 (🟢: an agent with `gh` on the Mac applies it). PyPI step 4 in Arpit's Chrome: `snipe`'s pending publisher registered; `snipe-rules-js` refused (one pending publisher per repo · workflow · environment) → ruled: the six packs by hand, then trusted publishers; `RELEASING.md` step 4, W-30, W-31, W-04 rewritten. `version.py --set 0.2.0` applied in the tree (uncommitted) and the release command list put in W-31; on npm, `rules-ts`, `-react`, `-node`, `-stencil` already exist at 0.1.0, so only the two W-32 packs need a hand publish. W-29 DoD 4 found done; its 8-platform check moved to 0.2.0. W-33 filed (the two Stencil rules from the 2026-10-25 coverage comparison).
 - **Decided / left open:** the rulings are verbatim in W-19, W-29, W-30, W-31, W-33.
 - **Mistakes:** none.
 - **Next:** CI green on `76f1ad6`; then Arpit commits the 0.2.0 bump and runs W-31's list.
@@ -2153,7 +2153,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — W-32's two packs finished and verified; `main`'s red lint found and fixed  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"implement all OpenWork tasks in parallel."*
-- **Done:** triage: of the 🟢 items only W-32 was agent-closable code. Its steps 2–4 were already in the tree from an earlier session, uncommitted; this session built them and verified them (both packs green, workspace 463 passed, clippy clean after one elided lifetime in `tanstack_query.rs`). Found `main` red since run 40125039176: `lint`'s docs-sync, the CHANGELOG missing W-18 and W-19. Added both lines, which also proved W-24 DoD 5 from that run's skipped `perf`. W-29 DoD 2, the Mac half: `npm i codelaw@0.1.0` works in an empty folder. Nothing committed.
+- **Done:** triage: of the 🟢 items only W-32 was agent-closable code. Its steps 2–4 were already in the tree from an earlier session, uncommitted; this session built them and verified them (both packs green, workspace 463 passed, clippy clean after one elided lifetime in `tanstack_query.rs`). Found `main` red since run 40125039176: `lint`'s docs-sync, the CHANGELOG missing W-18 and W-19. Added both lines, which also proved W-24 DoD 5 from that run's skipped `perf`. W-29 DoD 2, the Mac half: `npm i snipelint@0.1.0` works in an empty folder. Nothing committed.
 - **Decided / left open:** not parallel. There was one code item, and L9 (4.2 GB of 5 at the start) leaves no room for extra worktrees with their own builds. W-32 and W-24 moved to the `arpit` lane: they wait on the commit and push.
 - **Mistakes:** the test and clippy builds took the project to 5.7 GB, past L9. Brought back to 3.1 GB by deleting `target/debug/incremental` and the test binaries, all of which can be rebuilt. The next session should build with `CARGO_INCREMENTAL=0`. One `warm.rs` socket test timed out under that load and passed on the rerun.
 - **Next:** Arpit commits and pushes. CI turns green, which closes W-24; then 0.2.0 (W-31 step 7) carries W-32's first publish.
@@ -2161,8 +2161,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — W-32: the query pack is `tanstack-query`  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
 - **Asked:** *"rename react-query > tanstack query"*
-- **Done:** W-32's item file, its queue row, INTERVIEW §2 and the registry rows now name `@codelaw/rules-tanstack-query`, namespace `tanstack-query`, `packs/tanstack-query/`. Code not touched.
-- **Decided / left open:** Arpit's ruling, verbatim in the item file. Session `c8d31825` has W-32 in flight with uncommitted `crates/codelaw-native/src/react_query.rs` using `react-query/*` ids; it was not reachable to message, so its sub-agent renames them (file `tanstack_query.rs`, ids `tanstack-query/*`).
+- **Done:** W-32's item file, its queue row, INTERVIEW §2 and the registry rows now name `@snipe/rules-tanstack-query`, namespace `tanstack-query`, `packs/tanstack-query/`. Code not touched.
+- **Decided / left open:** Arpit's ruling, verbatim in the item file. Session `c8d31825` has W-32 in flight with uncommitted `crates/snipe-native/src/react_query.rs` using `react-query/*` ids; it was not reachable to message, so its sub-agent renames them (file `tanstack_query.rs`, ids `tanstack-query/*`).
 - **Mistakes:** none.
 - **Next:** the W-32 session picks up the new name before it commits.
 
@@ -2177,7 +2177,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-24 — SR-WORK-CLEANUP: a worktree is removed at session end only if nothing is lost; otherwise red, blocked on the decider  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"whenever a work tree's cleanup happens, always make sure everything is merged into main branch and no data is lost. If any data is supposed to be lost, mark it as red, block it on me, and I'll make a call. Otherwise, automatically do the cleanup when the session ends. Create a work SR for work trees, lock files, cleanup."* — Arpit, for fux, sheetpane and codelaw.
+- **Asked:** *"whenever a work tree's cleanup happens, always make sure everything is merged into main branch and no data is lost. If any data is supposed to be lost, mark it as red, block it on me, and I'll make a call. Otherwise, automatically do the cleanup when the session ends. Create a work SR for work trees, lock files, cleanup."* — Arpit, for fux, sheetpane and snipe.
 - **Done:** [SR-WORK-CLEANUP](../records/0062_WORK-cleanup.md), new — worktrees (the four checks, never `--force` / `-D`, red → a `🔴 arpit` item plus an inbox row), other leftovers, lock files (moved here from SR-WORK-BLOCKERS decision 9a, now a pointer), surfaces. It owns `release-locks.sh` and the new `worktree-cleanup.py`. SR-WORK-NOW decision 4 now cleans or queues instead of only queueing. Register, ownership, governance and `CLAUDE.md` rows. The `.claude/` half is `install-agent-hooks.py` v4.
 - **Decided / left open:** cleanup never merges (decision 4); an unmerged branch is red, even though removing only the worktree would keep its commits — "everything merged into main" is the bar Arpit set.
 - **Mistakes:** none.
@@ -2185,25 +2185,25 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-24 — L9: work/MACHINE.md's budget section is law, every GB past 5 GB approved; SR-WORK-NOW  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"So 5 GB is the limit. If it goes beyond it, ask me for my approval on every GB that it increases, and create a law that machine.md should always, machine.md budget section should always be followed."* … *"create a work SR just for now.md, and whatever we talked about, put it in there … have a separate SR work document for now.md."* — Arpit, for fux, sheetpane and codelaw.
+- **Asked:** *"So 5 GB is the limit. If it goes beyond it, ask me for my approval on every GB that it increases, and create a law that machine.md should always, machine.md budget section should always be followed."* … *"create a work SR just for now.md, and whatever we talked about, put it in there … have a separate SR work document for now.md."* — Arpit, for fux, sheetpane and snipe.
 - **Done:** [SR-LAW-9](../records/0011_LAW-9-machine-budget.md) — **L9**, new: MACHINE.md's budget section binds every session and agent; past 5 GB every GB is approved first. It owns `.claude/hooks/disk-budget.py`, which now reads the number from MACHINE.md and raises a permission prompt per GB instead of refusing. [SR-WORK-NOW](../records/0061_WORK-now.md), new: everything decided today about NOW.md, moved out of SR-WORK-SESSION (decision 5 is a pointer; 5a, 5b and 15 are gone, never committed). SR-LAWS, the register, ownership rows and `CLAUDE.md` name both (SR-WORK-DOCS decision 7a). The `.claude/` half is `install-agent-hooks.py` v3.
-- **Found:** at filing, codelaw is 15 GB — past the budget; `target/` alone is 15 GB, rebuildable with `cargo clean` (the installer offers it).
+- **Found:** at filing, snipe is 15 GB — past the budget; `target/` alone is 15 GB, rebuildable with `cargo clean` (the installer offers it).
 - **Decided / left open:** none.
 - **Mistakes:** none.
 - **Next:** Arpit runs `python3 install-agent-hooks.py` (v3), then commits.
 
 ## 2026-10-24 — NOW.md holds only what is live; a 5 GB disk budget per project, all agents combined  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"now.md should track everything that is being worked in the chat right now … once it ends, now.md should have nothing … if there is any cleanup … create work items, but make sure now.md is empty … no agent in one project should consume more than 5 GB. Even sub agents … combined"* — Arpit, for fux, sheetpane and codelaw.
+- **Asked:** *"now.md should track everything that is being worked in the chat right now … once it ends, now.md should have nothing … if there is any cleanup … create work items, but make sure now.md is empty … no agent in one project should consume more than 5 GB. Even sub agents … combined"* — Arpit, for fux, sheetpane and snipe.
 - **Done:** [SR-WORK-SESSION](../records/0054_WORK-session.md) decisions 5–5b rewritten — this supersedes the morning's resource ledger, which was never installed — and decision 15, the disk budget; `work/NOW.md` emptied to its two live tables; MACHINE.md's budget section; ownership, registry and governance rows; `CLAUDE.md` names the budget (SR-WORK-DOCS decision 7a). The `.claude/` half — `now-ledger.py`, `disk-budget.py`, the settings wiring, the shared debug-free cargo target — is in `install-agent-hooks.py` v2.
-- **Found:** at filing, codelaw is 15 GB — over; `target/` alone is 15 GB, rebuildable with `cargo clean` (the installer offers it).
+- **Found:** at filing, snipe is 15 GB — over; `target/` alone is 15 GB, rebuildable with `cargo clean` (the installer offers it).
 - **Decided / left open:** the budget is a decision of SR-WORK-SESSION, not a numbered law; Arpit can promote it. The stale in-flight line was dropped — a status note, not live work; its next steps are in OPEN-WORK.
 - **Mistakes:** none.
 - **Next:** Arpit runs `python3 install-agent-hooks.py` (v2), then commits.
 
 ## 2026-10-24 — locks are cleaned; NOW.md lists what is in flight and every uncleaned worktree or VM  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"whenever .lock file is created, it needs to be cleaned out … now.md file should have everything that is being implemented right now. And once it is implemented, it should be cleaned … tracks in now.md what virtual machines got created, what work trees got created … if they aren't cleaned, then create a work item to clean them"* — Arpit, for fux, sheetpane and codelaw.
+- **Asked:** *"whenever .lock file is created, it needs to be cleaned out … now.md file should have everything that is being implemented right now. And once it is implemented, it should be cleaned … tracks in now.md what virtual machines got created, what work trees got created … if they aren't cleaned, then create a work item to clean them"* — Arpit, for fux, sheetpane and snipe.
 - **Done:** [SR-WORK-SESSION](../records/0054_WORK-session.md) decisions 5–5b and [SR-WORK-BLOCKERS](../records/0056_WORK-blockers.md) decision 9a; `work/NOW.md` moved to the in-flight list + resource ledger; ownership, registry, governance rows; `CLAUDE.md`’s session-continuity line changed (SR-WORK-DOCS decision 7a). The `.claude/` half — `session-lock.sh` (session_id owner, TTL sweep), `release-locks.sh`, `now-resources.py`, the `settings.json` wiring — is in `install-agent-hooks.py`: the bridge refuses writes under `.claude/`.
 - **Found:** `stop-if-blocked.sh`, `require-progress.sh` and `guard-open-work-inbox.sh` emit `decision:"block"` inside `hookSpecificOutput`; Claude Code reads it only at the top level for `Stop` and `PostToolUse`, so none of the three has ever blocked. Fixed in the installer.
 - **Decided / left open:** the 5 GB-per-project budget is proposed, not yet a law — waiting on Arpit.
@@ -2213,7 +2213,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-24 — the green queue in parallel: W-20, W-21, W-24–W-28 merged; the disk filled  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"give me the command to publish all npm packages … for trusted publisher"*; *"commit everything and then give me a command to publish the new packages for the first time"*; *"implement everything that is in green in parallel"*; *"merge everything to main. And delete everything that is not needed."*
-- **Done:** W-31 committed (`da9b207`) and the rules-python unpublish recorded (`a9ee3a8`); gave the hand-publish commands for `@codelaw/rules-{ts,react,node,stencil}` from a local `build-packs.py --release` and `npm-trust.sh`. Seven agents in worktrees took W-20, W-21, W-24, W-25, W-26, W-27, W-28 (W-05 skipped, rule 37a; W-29/W-31 are Arpit's). Six were committed by me after the disk was freed, W-21 and W-28 by their agents; all seven merged into `main` (`1f48463` … `82df231`, record-timestamp conflicts only, kept the later). Verified on `main`: clippy `-D warnings` clean, `cargo test --workspace` 449 passed, `codelaw test` on all nine packs 0 failed, `version.py --check`, `check-work-system.py`, the inbox check, `corpus.py --self-test`, `docs-sync.py --check` pass. All 21 worktrees and 26 merged branches deleted; local `dist/` deleted. OPEN-WORK reconciled; the inbox's stored `age` column dropped (W-25's rule 40).
+- **Done:** W-31 committed (`da9b207`) and the rules-python unpublish recorded (`a9ee3a8`); gave the hand-publish commands for `@snipe/rules-{ts,react,node,stencil}` from a local `build-packs.py --release` and `npm-trust.sh`. Seven agents in worktrees took W-20, W-21, W-24, W-25, W-26, W-27, W-28 (W-05 skipped, rule 37a; W-29/W-31 are Arpit's). Six were committed by me after the disk was freed, W-21 and W-28 by their agents; all seven merged into `main` (`1f48463` … `82df231`, record-timestamp conflicts only, kept the later). Verified on `main`: clippy `-D warnings` clean, `cargo test --workspace` 449 passed, `snipe test` on all nine packs 0 failed, `version.py --check`, `check-work-system.py`, the inbox check, `corpus.py --self-test`, `docs-sync.py --check` pass. All 21 worktrees and 26 merged branches deleted; local `dist/` deleted. OPEN-WORK reconciled; the inbox's stored `age` column dropped (W-25's rule 40).
 - **Decided / left open:** "no SR affected" lines added where a change did not alter a record's text (W-24's unit test and encoding fix, W-27's moved kill helper and version bump, W-20's corpus job, the merges); SR-RULE-PACKS §1 gained the `*/project` presets rather than a "no SR" line. New inbox rows: W-21 (submit the upstream PR; DoD 3 (a) or (b)), W-28 (quotes/semicolons now pass with a warning; CSS `not(` is layout), W-20 (may CI install the corpus repos' dependencies — L2). W-24's agent reworded SR-LAW-8's "How L8 is enforced" for the perf path filter — worth the decider's look. W-28 rewrote SR-FORMATTER decision 3 on the 2026-10-22 quote "make the decision".
 - **Mistakes:** seven parallel cargo builds filled the disk (LESSONS 2026-10-24); every agent stopped, and the decider had to free space. My first two merge loops ran under zsh, which does not word-split, so the timestamp resolver got one joined path; nothing wrong was committed, each merge was finished by hand. A check loop printed `rc=0` for scripts it never ran (same cause); rerun under bash. The first `cargo test` kept only its last 40 lines, so it was rerun for the count.
 - **Next:** an agent runs `scripts/corpus.py run --update` and commits the snapshots; then Arpit pushes `main`.
@@ -2221,15 +2221,15 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-24 — the first npm publish, and each registry gets only its users' packs (W-31)  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"Review how npm packages are published in Fux and Sheetpane. Give me the command to publish it in the same way for the first run"*; then *"The ones that are going to be used in npm and the ones that are going to be used in PyPI should only be published"*, *"in js have js, node, stencil as separate packs; in pypi have js, react as separate packs and remove ts, node and stencil from pypi"*, html kept on npm, *"implement everything"*; and *"i want a redux tool kit and react query pack as well in npm"*.
-- **Done:** Arpit published 0.1.0 to npm by hand (all 14 names, `latest`) from `ci.yml` run 40026216188's `dist` — a failed run whose `dist` passed `package.py check`, `law-gate.py` and 14 dry runs — and bound trusted publishing on all 14 (W-29). W-31 landed uncommitted: `packs/js` split into `js`, `ts`, `react`, `node`, `stencil`; `FIRST_PARTY_PACKS` (pack.rs) gives each pack its npm and PyPI name; resolution, the missing-pack error, `codelaw init`, `bench`, `package.py` (reads the table), `build-packs.py`, the docs; L6, SR-RULE-PACKS, SR-PACKAGES and the records owning the touched files amended; **`CLAUDE.md`'s L6 line and `packs/` layout line changed** (SR-WORK-DOCS decision 7: the decider's ruling). Filed W-31 and W-32 (Redux Toolkit and React Query, npm only).
-- **Decided / left open:** a preset names only its own pack's rules, so `ts/recommended`'s four core rules became `codelaw:js/typescript` and `js/conventions` split per pack; the reference workload's digest moved to `bf9c5bea0d8b31ee` (same rules; no budget is set). Open: unpublish `@codelaw/rules-python` before 2026-10-27, push, 0.2.0 as the first two-registry release; W-32's names and Redux source (inbox). `work/BLOCKED.json` still says `ASK` on the 0.1.0 go — the decider gave it by publishing; resetting the file to `PROCEED` is left to him.
+- **Done:** Arpit published 0.1.0 to npm by hand (all 14 names, `latest`) from `ci.yml` run 40026216188's `dist` — a failed run whose `dist` passed `package.py check`, `law-gate.py` and 14 dry runs — and bound trusted publishing on all 14 (W-29). W-31 landed uncommitted: `packs/js` split into `js`, `ts`, `react`, `node`, `stencil`; `FIRST_PARTY_PACKS` (pack.rs) gives each pack its npm and PyPI name; resolution, the missing-pack error, `snipe init`, `bench`, `package.py` (reads the table), `build-packs.py`, the docs; L6, SR-RULE-PACKS, SR-PACKAGES and the records owning the touched files amended; **`CLAUDE.md`'s L6 line and `packs/` layout line changed** (SR-WORK-DOCS decision 7: the decider's ruling). Filed W-31 and W-32 (Redux Toolkit and React Query, npm only).
+- **Decided / left open:** a preset names only its own pack's rules, so `ts/recommended`'s four core rules became `snipe:js/typescript` and `js/conventions` split per pack; the reference workload's digest moved to `bf9c5bea0d8b31ee` (same rules; no budget is set). Open: unpublish `@snipe/rules-python` before 2026-10-27, push, 0.2.0 as the first two-registry release; W-32's names and Redux source (inbox). `work/BLOCKED.json` still says `ASK` on the 0.1.0 go — the decider gave it by publishing; resetting the file to `PROCEED` is left to him.
 - **Mistakes:** the first verification command I gave (`xargs -n1 npm view --json name version`) looked up an npm package called `name`, printing `0.0.2` fourteen times; corrected in the session. A pasted block ran a placeholder `<RUN_ID>` and every later step after the first failure — nothing was published.
-- **Next:** Arpit runs `npm unpublish @codelaw/rules-python --force`, commits and pushes W-31; then W-24 to green, then 0.2.0.
+- **Next:** Arpit runs `npm unpublish @snipe/rules-python --force`, commits and pushes W-31; then W-24 to green, then 0.2.0.
 
 ## 2026-10-24 — the first publish planned: W-29 (npm) and W-30 (PyPI)  ·  Claude Code (Opus 5.5)
 
-- **Asked:** *"go to the browser and check out the organization codelaw without any hyphen. Create a work item to publish npm packages. Create another work item to publish Python packages. Give me the command for both so I can do the first publish from local."*
-- **Done:** checked in Arpit's Chrome: npm org `codelaw` exists, one member (`aarya11`, owner, 2FA), 0 packages; `codelaw` unscoped is free on npm; `pypi.org/project/codelaw` is a 404. Filed W-29 (14 npm packages, cli → rules → `codelaw` last, then `npm-trust.sh`) and W-30 (13 wheels with `twine`, then trusted publishers on the existing projects), both 🟡 on W-24; the inbox's registry row narrowed (step 1 done).
+- **Asked:** *"go to the browser and check out the organization snipe without any hyphen. Create a work item to publish npm packages. Create another work item to publish Python packages. Give me the command for both so I can do the first publish from local."*
+- **Done:** checked in Arpit's Chrome: npm org `snipe` exists, one member (`aarya11`, owner, 2FA), 0 packages; `snipe` unscoped is free on npm; `pypi.org/project/snipe` is a 404. Filed W-29 (14 npm packages, cli → rules → `snipe` last, then `npm-trust.sh`) and W-30 (13 wheels with `twine`, then trusted publishers on the existing projects), both 🟡 on W-24; the inbox's registry row narrowed (step 1 done).
 - **Decided / left open:** the first PyPI publish is by hand too (Arpit's ask), not through a pending publisher as `RELEASING.md` planned — W-30 step 5 rewrites the doc and one SR-PACKAGES sentence. Both publish from CI's `dist`, which needs W-24 step 1 (the Windows build) and the push of `main`.
 - **Mistakes:** none.
 - **Next:** W-24 step 1, then Arpit pushes `main`, then W-29 and W-30 from the same `dist`.
@@ -2239,7 +2239,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-22 → 24 — the review: rulings merged, five work items filed  ·  Claude Code (Fable 5.1), linked to the Mac
 
 - **Asked:** *"review or open work blockers, ratify whatever you can, review the repo, create work items to fix whatever was broken or whatever needs to be fixed or whatever needs to be structured in a better way."*
-- **Done:** the six inbox rows put to the decider (rulings below). `main` `941edac` built in a cloud clone from a bundle (rustc 1.97): clippy clean, 435 tests, the two known pack failures. An independent review agent read the tree and wrote 30 findings; nine verified by hand (the Windows `wait`, the guard replay's nine failing commits, the rule counts). Found the Cowork session's unmerged branch `decider-rulings-2026-10-22` carrying the same rulings plus the CSS fork and templates; on the decider's OK: the docket session's edits committed (`77ce957`), the branch merged (`f75c848`; a stray `.codelaw/cache/` under `.github/ISSUE_TEMPLATE` dropped, `.codelaw/cache/` ignored everywhere), this session's duplicate templates discarded. Filed **W-24** (CI cannot pass on `main`, 🧨), **W-25** (records and work files vs. the tree), **W-26** (public docs generated from the tree), **W-27** (engine and packaging hygiene), **W-28** (the layout check by codelaw's own tokens). INTERVIEW §1–2 rewritten; two lessons; registry rows; the inbox ages recomputed; `W-03`'s row count 419.
+- **Done:** the six inbox rows put to the decider (rulings below). `main` `941edac` built in a cloud clone from a bundle (rustc 1.97): clippy clean, 435 tests, the two known pack failures. An independent review agent read the tree and wrote 30 findings; nine verified by hand (the Windows `wait`, the guard replay's nine failing commits, the rule counts). Found the Cowork session's unmerged branch `decider-rulings-2026-10-22` carrying the same rulings plus the CSS fork and templates; on the decider's OK: the docket session's edits committed (`77ce957`), the branch merged (`f75c848`; a stray `.snipe/cache/` under `.github/ISSUE_TEMPLATE` dropped, `.snipe/cache/` ignored everywhere), this session's duplicate templates discarded. Filed **W-24** (CI cannot pass on `main`, 🧨), **W-25** (records and work files vs. the tree), **W-26** (public docs generated from the tree), **W-27** (engine and packaging hygiene), **W-28** (the layout check by snipe's own tokens). INTERVIEW §1–2 rewritten; two lessons; registry rows; the inbox ages recomputed; `W-03`'s row count 419.
 - **Decided / left open:** the decider, 2026-10-22: templates — agent writes them (superseded by the branch's, already ruled); layout rules — *"biome is not the right thing to reference. build how we design it. make the decision and create the work item"* → W-28 (this session's decision: same token stream = layout; the formatter comparison advisory); CSS grammar — fork in-tree, upstream in parallel; push `main` — *after the review's fixes land*; registry setup and the `v*` tag rule — *later, keep the row*. `work/BLOCKED.json` stands. Git housekeeping named in chat, not the queue (rule 47): `main` is 58 commits ahead of `origin/main`; 14 merged agent worktrees (8.2 GB) and 11 GB of `target/` sit under the repo.
 - **Mistakes:** this session wrote five templates before finding the branch that already had them, ruled — the second lesson of 2026-10-24. A write test left `.github/.write-test` in the tree for a minute (moved out, nothing committed). The review agent hit the session's rate limit after writing its report; its last area (shell scripts) was not re-run.
 - **Next:** an agent takes W-24; the decider pushes `main` once it lands.
@@ -2270,7 +2270,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"implement all the green items. In parallel"*.
 - **Done:** four agents, one per green agent item (W-05 is Cowork research, rule 37a; W-13 flipped green once W-11's graph landed). Merged into `main` `35a6115`, verified in main's own target: clippy clean, 435 tests. W-11, W-13, W-15 closed and archived; W-19 waits on the decider's budgets.
-- **Decided / left open:** to the decider: L8's budgets (inbox). Optional questions from the agents: W-11's two default gaps (self-aliased private packages; CSS only for linked stylesheets), W-13's `on_touch` default for non-deprecation baselines and `codelaw/stale-baseline` as `manual`, W-15's per-project tree-cache bound.
+- **Decided / left open:** to the decider: L8's budgets (inbox). Optional questions from the agents: W-11's two default gaps (self-aliased private packages; CSS only for linked stylesheets), W-13's `on_touch` default for non-deprecation baselines and `snipe/stale-baseline` as `manual`, W-15's per-project tree-cache bound.
 - **Mistakes:** one shared `CARGO_TARGET_DIR` for parallel worktrees let cargo link one worktree's crates into another's build (same relative paths, same artifact hashes); agents worked around it and the merged result was verified in main's own target. Next time: one target per worktree.
 - **Next:** the decider's inbox (six rows); W-20's pinned corpus, W-18's staging-index install.
 
@@ -2308,7 +2308,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *finish the agent-closable items from the 2026-10-20 state, one branch each, W-07 first*; then *"Merge everything to main. And then pull the latest main changes."* — and, asked whether that meant the unfinished `wip/*` branches, *"Merge them all as-is now."*
 - **Done:** W-07 (formatter) and W-09 (LSP formatting) built from `wip/W-07-formatter`, merged `2404619`, both archived; `law-gate.py` lists nothing; W-23, B-043, B-044 filed. Then the seven `wip/*` commits merged into `main` unfinished (`2eb0f3e`…`db4bde7`), the merges repaired (`7498d1d`, `895324a`), the queue updated (`665c5e3`); pushed.
-- **Decided / left open:** `end_of_line` unset keeps line endings (SR-ARCHITECTURE decision 9 over the WIP's LF default). `main` does not build whole: `codelaw-agents` (W-10) lacks `hook` and `sync`; 3 WIP tests fail. W-20 asks whether npm's Artistic-2.0 passes L2.
+- **Decided / left open:** `end_of_line` unset keeps line endings (SR-ARCHITECTURE decision 9 over the WIP's LF default). `main` does not build whole: `snipe-agents` (W-10) lacks `hook` and `sync`; 3 WIP tests fail. W-20 asks whether npm's Artistic-2.0 passes L2.
 - **Mistakes:** three as-is merges (W-12, W-16, W-20) were first committed with conflict markers, because zsh did not split a file list in the resolve loop; caught by grepping for markers before pushing, resolved in `7498d1d`. The W-20 keep-both resolution dropped a closing brace; fixed in `895324a`.
 - **Next:** write W-10's `hook` and `sync` modules so `main` builds.
 
@@ -2328,7 +2328,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"Review the code. What are the blockers and what is pending?"*, then *"Why was the law broken? fix it. … create work items for what all things are pending."*
 - **Done:**
-  - **Review:** `cargo test --workspace` green (204 tests, rustc 1.97 — the pinned 1.99.1 wasn't downloadable here); every pack's `codelaw test` and `rules lint` green; three read-only reviewers (engine; semantic + native; packs + pipeline). Findings in W-17, W-18, W-22.
+  - **Review:** `cargo test --workspace` green (204 tests, rustc 1.97 — the pinned 1.99.1 wasn't downloadable here); every pack's `snipe test` and `rules lint` green; three read-only reviewers (engine; semantic + native; packs + pipeline). Findings in W-17, W-18, W-22.
   - **The law:** nothing was published, but the inbox asked the decider to hand-publish 0.1.0, which has no `format`, `mcp` or `lsp` — against L7 and L6 decision 3. Added `scripts/law-gate.py`; `publish.yml`'s gate runs it, `ci.yml` reports it; `RELEASING.md` step 2 requires it; SR-PACKAGES decision 11, L6 and L7 enforcement sections, the register's ownership row.
   - **Queue:** W-07–W-22 filed; every backlog row but B-006, B-007 promoted and deleted, and every live citation repointed to its W-nn. The registry-setup inbox row narrowed to steps 1, 4 and 5 (they publish nothing); W-03 and W-04 wait on W-07–W-09.
   - **Lesson:** a law with no gate gets walked past by the next release (`LESSONS.md`).
@@ -2356,7 +2356,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-20 — the licence ruled: MIT  ·  Cowork (Opus 5.5)
 
-- **Asked:** *"Add mit licence for codelaw"*.
+- **Asked:** *"Add mit licence for snipe"*.
 - **Done:**
   - `LICENSE` (MIT, © 2026 Arpit Arya, with `SPDX-License-Identifier: MIT`) at the root and copied into all five `packs/<name>/`.
   - SR-PACKAGES decision 10 records the ruling: MIT for the repo and every package.
@@ -2370,9 +2370,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-20 — W-05 filed: guidance while an agent writes  ·  Cowork (Opus 5.5)
 
-- **Asked:** *codelaw should tell an agent how to write code while it writes, not only fix it after; research, propose in chat, file a work item; can Fux do it?*
+- **Asked:** *snipe should tell an agent how to write code while it writes, not only fix it after; research, propose in chat, file a work item; can Fux do it?*
 - **Done:** W-05 (`work/open/W-05-write-time-guidance.md`), its `research` row, two glossary terms. Nothing committed.
-- **Decided / left open:** proposed a construct-filtered `brief` and a `hook --pre` check (Claude Code `PreToolUse` can deny with a reason the agent reads); Fux as an optional free-text layer, not a dependency, since L5 needs codelaw complete alone and Fux SR-MCP refuses new tools. Rulings come at W-05 step 5.
+- **Decided / left open:** proposed a construct-filtered `brief` and a `hook --pre` check (Claude Code `PreToolUse` can deny with a reason the agent reads); Fux as an optional free-text layer, not a dependency, since L5 needs snipe complete alone and Fux SR-MCP refuses new tools. Rulings come at W-05 step 5.
 - **Mistakes:** none.
 - **Next:** W-05 step 1, the per-agent pre-write matrix.
 
@@ -2383,7 +2383,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *"implement w-03"*.
 - **Done:**
   - Triage: one 🔴 inbox row (W-04's `.github/` templates, 0 d); W-03 was the only 🟢 item.
-  - `scripts/build-packs.py` (stdlib, Python 3.9): the five packs → `@codelaw/rules-<name>` tarballs and `codelaw-rules-<name>` `py3-none-any` wheels in `dist/packs/`, version from `Cargo.toml`. Byte-reproducible; byte parity with `packs/<name>/` checked per artefact; `--verify` installs both layouts over `fixtures/l3` (10 `recommended` presets, 20 diagnostics, identical JSON); `--release` refuses without a `LICENSE`.
+  - `scripts/build-packs.py` (stdlib, Python 3.9): the five packs → `@snipe/rules-<name>` tarballs and `snipe-rules-<name>` `py3-none-any` wheels in `dist/packs/`, version from `Cargo.toml`. Byte-reproducible; byte parity with `packs/<name>/` checked per artefact; `--verify` installs both layouts over `fixtures/l3` (10 `recommended` presets, 20 diagnostics, identical JSON); `--release` refuses without a `LICENSE`.
   - Checked by hand with real `npm i` (Node 24) and `pip install` / `pip uninstall` (Python 3.14 venv); the engine resolves the packs from `node_modules/` and through `VIRTUAL_ENV`.
   - SR-PACKAGES decision 9 names the script and owns it (register row); B-038 and B-012 narrowed; `/dist/` ignored; CONTRIBUTING gains the build command.
 - **Decided / left open:** filed to the decider: the project licence (one SPDX id) and the go to publish; `BLOCKED.json` set to `ASK`. The engine's packages (B-038: launcher, eight binaries, engine wheels, release job) are not built: they are not W-03's own scope and want their own `W-nn`.
@@ -2395,19 +2395,19 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *"create the readme file and other necessary files. research and create one which is helpful for consumer and could be used for marketing as well"*.
 - **Done:**
   - Researched dev-tool README structure (Ruff, Biome, a README guide). Built 0.1.0 in a Linux workspace and ran every README command on a sample mixed repo, so the output blocks are real.
-  - `README.md`: pitch, plain-words section, real `check`/`fix` output, quickstart from source (packs linked into `node_modules/` until published), the five packs with counts and fix classes, a local rule with `codelaw test`, config, a Claude Code `PostToolUse` hook recipe, commands, who it is for, roadmap matching B-028–B-041, FAQ.
+  - `README.md`: pitch, plain-words section, real `check`/`fix` output, quickstart from source (packs linked into `node_modules/` until published), the five packs with counts and fix classes, a local rule with `snipe test`, config, a Claude Code `PostToolUse` hook recipe, commands, who it is for, roadmap matching B-028–B-041, FAQ.
   - `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`. The new docs pass `md/recommended` and `data/recommended` (dogfooded).
   - Registry rows for the five docs (SR-WORK-REGISTRY §3); W-04 filed.
-- **Decided / left open:** `.github/` is protected from remote writes, so the five issue and PR templates were sent to the decider to place (W-04, 🔴). The licence is still open (W-03 step 6); the README says it will be chosen before the first release. `codelaw`, `@codelaw/rules-js` and `codelaw-rules-js` returned 404 on npm and PyPI today, so the names look free.
+- **Decided / left open:** `.github/` is protected from remote writes, so the five issue and PR templates were sent to the decider to place (W-04, 🔴). The licence is still open (W-03 step 6); the README says it will be chosen before the first release. `snipe`, `@snipe/rules-js` and `snipe-rules-js` returned 404 on npm and PyPI today, so the names look free.
 - **Mistakes:** a probe file `.github/x` was written while testing whether `.github/` is writable; removed with the decider's delete permission.
-- **Found while testing** (not fixed, engine untouched): `codelaw rules … | head` panics on a broken pipe; `init` writes a `codelaw.toml` comment pointing at `codelaw config --print`, which is not built (B-037); `fix` leaves a blank first line after removing a file's only import; with `preview` off, `check` says "no rule pack is configured" when packs are configured but all-preview.
+- **Found while testing** (not fixed, engine untouched): `snipe rules … | head` panics on a broken pipe; `init` writes a `snipe.toml` comment pointing at `snipe config --print`, which is not built (B-037); `fix` leaves a blank first line after removing a file's only import; with `preview` off, `check` says "no rule pack is configured" when packs are configured but all-preview.
 - **Next:** the decider places the `.github/` templates; then W-03 step 6.
 ## 2026-10-20 — W-04: the release pipeline, built and timed on real runners  ·  Claude Code (Opus 5.5)
 
-- **Asked:** *"checkout fux and sheetpane for how the cicd pipeline are built how pypi and npm packages are published — build a cicd pipeline for codelaw to publish packages it should take around 2 mins even faster."*
+- **Asked:** *"checkout fux and sheetpane for how the cicd pipeline are built how pypi and npm packages are published — build a cicd pipeline for snipe to publish packages it should take around 2 mins even faster."*
 - **Done:**
   - Read both pipelines: release-triggered `publish.yml`, CI-green gate, OIDC trusted publishing, one artifact for every registry job (fux), the npm trust preflight (sheetpane).
-  - Packaging (B-038 → W-04): npm `codelaw` launcher + `check`/`fix` API + types, eight `@codelaw/cli-*`, PyPI wheels by maturin `bin` bindings, five packs on both; every manifest generated from `Cargo.toml`'s version (`scripts/version.py`).
+  - Packaging (B-038 → W-04): npm `snipe` launcher + `check`/`fix` API + types, eight `@snipe/cli-*`, PyPI wheels by maturin `bin` bindings, five packs on both; every manifest generated from `Cargo.toml`'s version (`scripts/version.py`).
   - `ci.yml`: test, clippy, the SR-guard replay (SR-WORK-OWNERSHIP decision 7, new `SR_GUARD_COMMIT` mode), eight parallel platform builds, `scripts/package.py assemble` + `check`, `scripts/smoke.sh`. `publish.yml`: gate, npm and PyPI in parallel, no rebuild; `scripts/withdraw.sh` for a half-published release.
   - Records: SR-PACKAGES decisions 10–13 and its owns; SR-LAW-6's Consequences and veto check, and SR-ARCHITECTURE's veto check (facts only); SR-WORK-OWNERSHIP decision 7. Branch `ci/w-04-release-pipeline`, green on all eight platforms; nothing published.
 - **Decided / left open:** Arpit ruled the licence (`MIT OR Apache-2.0`), building in CI and publishing what CI built, and pinning Rust 1.99.1. Open, his: the one-time registry setup and the ruling to publish 0.1.0 (inbox). The npm/Python APIs lack `rulesFor` and `format` (B-042).
@@ -2422,7 +2422,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Done:**
   - `packs/js` finished: `node`, `stencil` and `js/conventions` presets — 132 rules (b9cabc6).
   - Four pack agents in worktrees; `packs/data` (30 rules, f10648f) and `packs/css` (70 rules, edc1eaf) reviewed, re-tested and merged. The native registry test now checks unique ids, not sorted order, so parallel branches merge by union.
-  - My own checks after each merge: workspace tests, clippy, every pack's `codelaw test` and `rules lint`; the data pack over this repo's records and docs; the css pack over 60 third-party stylesheets — every sampled finding matched upstream's behaviour.
+  - My own checks after each merge: workspace tests, clippy, every pack's `snipe test` and `rules lint`; the data pack over this repo's records and docs; the css pack over 60 third-party stylesheets — every sampled finding matched upstream's behaviour.
   - SR-RULE-PACKS decision 7 named MDN browser-compat-data (CC0-1.0) as an allowed data source, against L2 (CC0 is not OSI-approved); corrected to name the MIT and Apache-2.0 sources actually used. W-03's css row said the same and is corrected.
   - Backlog B-040 (native rules see no file path) and B-041 (tree-sitter-css can't parse modern CSS).
 - **Decided / left open:** `md/no-duplicate-heading` defaults to siblings only; `json/package-engines` defaults to `>=22` and `toml/pyproject-requires-python` to `>=3.11`, the L6 host floors — for the decider to correct. Still open: whether every pack rule stays `preview`, and the project licence (blocks publishing).
@@ -2438,7 +2438,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"implement open work items"*, then *"continue"*, then *"commit everything and push"*.
 - **Done:**
-  - `packs/js`: `js/recommended` (all 64 of ESLint 10.0.1), `ts/recommended` (typescript-eslint 8.71.2's 20 plus four core rules), `react/recommended` (17 of eslint-plugin-react 7.37.5, plus `rules-of-hooks` and `exhaustive-deps`) — 107 rules, `codelaw test packs/js` green.
+  - `packs/js`: `js/recommended` (all 64 of ESLint 10.0.1), `ts/recommended` (typescript-eslint 8.71.2's 20 plus four core rules), `react/recommended` (17 of eslint-plugin-react 7.37.5, plus `rules-of-hooks` and `exhaustive-deps`) — 107 rules, `snipe test packs/js` green.
   - Native rules for those, plus 16 Stencil rules and `node/no-deprecated-api` with a data table; their rule files are not written yet.
   - Engine: five predicates, data tables for natives, kinds missing from a grammar match nothing, duplicate YAML keys refused, empty `$$$` captures.
   - Corpus runs over npm's source, zod/ajv/TanStack sources and react-query: false-positive patterns found and fixed with tests; real defects found in `@npmcli/agent` and `node-gyp`.
@@ -2448,12 +2448,12 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
-## 2026-10-19 — W-02: the engine — 13 crates, the `codelaw` binary, the law checks  ·  Claude Code (Opus 5.5)
+## 2026-10-19 — W-02: the engine — 13 crates, the `snipe` binary, the law checks  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"implement open work items"* — the queue's 🟢 pick was W-02 (W-03 waited on it).
 - **Done:**
   - **The engine** in `crates/`: core, cache, config, lang, rules, semantic, match, native, fix, engine, report, test, cli. `cargo test --workspace` green; clippy clean.
-  - **Languages:** all nine parse; TOML registered by codelaw; Markdown's inline grammar runs on `inline` nodes; HTML and Markdown regions map back to host positions.
+  - **Languages:** all nine parse; TOML registered by snipe; Markdown's inline grammar runs on `inline` nodes; HTML and Markdown regions map back to host positions.
   - **Rules:** the Markdown rule parser with every template and L4 check at load; `where:` predicates over the semantic model; eight fix primitives; the apply loop with the verifier; `native:` rules (`js/no-unreachable` first); pack resolution from `node_modules` and the Python environment.
   - **Checks:** layers (B-020), L2 licences over every Cargo dependency (B-008, Cargo part), the L3 fixture matrix and isolation diff (`fixtures/l3/`), L4 fix fields and loader, L5 determinism, CLI/library parity and the no-model fence, cold/warm/partial cache.
   - **Records:** SR-RULE-FORMAT 3a–3d and 5, SR-ARCHITECTURE 7, 15a, 18 and 28, SR-LINTER 3 and 6, SR-RULE-PACKS 3, 4, 6, 9 and 11, SR-CONFIG 2 and 3, SR-CACHE 5, SR-CLI-MCP 4; every crate owned in the register; `built` column defined.
@@ -2462,7 +2462,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Decided / left open:** this session's calls, for the decider to correct:
   - the `where:` syntax, with `$$MATCH` for the matched node and `not`/`all`/`any`;
   - **root-only config keys** (`extends`, `rules_dir`, `preview`, the `[files]`-style sections): a nested config may set only languages, include/exclude, `[rules]` and overrides;
-  - never entered: `.git`, `node_modules`, `.venv`, `.codelaw/cache`; the global gitignore isn't read;
+  - never entered: `.git`, `node_modules`, `.venv`, `.snipe/cache`; the global gitignore isn't read;
   - `init` in a repo with both manifests: `rules-python` from PyPI, the rest from npm;
   - preview gating applies to pack rules only; `npm:`/`pypi:`/`path:` packs enable all their rules;
   - SR-ARCHITECTURE decision 28 now lists `init`'s package manager, which SR-RULE-PACKS decision 6 already required;
@@ -2476,9 +2476,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"go with the recommendations for all of them"*: run W-01, then accept SR-RULE-PACKS.
 - **Done:**
-  - **SR-RULE-PACKS** rewritten: five first-party packs (`js`, `html`, `css`, `python`, `data`) on npm `@codelaw/rules-*` and PyPI `codelaw-rules-*`, with layout, resolution, `init` install, ported-rule policy and data tables. The embedded-in-binary choice is moved to Alternatives. Accepted.
+  - **SR-RULE-PACKS** rewritten: five first-party packs (`js`, `html`, `css`, `python`, `data`) on npm `@snipe/rules-*` and PyPI `snipe-rules-*`, with layout, resolution, `init` install, ported-rule policy and data tables. The embedded-in-binary choice is moved to Alternatives. Accepted.
   - **SR-LAW-6:** law text and decisions 3, 4, 9 and 10 amended; decision 11 added.
-  - **SR-PACKAGES:** 20 crates (`codelaw-rules-builtin` out; `codelaw-semantic` and `codelaw-native` in); decision 9 covers the packs.
+  - **SR-PACKAGES:** 20 crates (`snipe-rules-builtin` out; `snipe-semantic` and `snipe-native` in); decision 9 covers the packs.
   - **SR-ARCHITECTURE:** decisions 15a–15c (semantic model, native rules, pack data).
   - **Smaller amendments:** SR-CONFIG, SR-CONSUMER-LAYOUT, SR-RULE-FORMAT (`ported_from:`, `native:`), SR-LINTER, SR-AGENT-SURFACES, SR-BASELINE, SR-CLI-MCP (`init --no-install --registry`), L3 decision 2, L4.
   - **Routing:** `CLAUDE.md` L6 line, SR-LAWS, the register, DESIGN.md and the glossary.
@@ -2508,7 +2508,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"research the rules preset in ruff, eslint, tslint, prettier, and other and create as separate packages, like 1 for js/ts/node/jsx/tsx, 1 for html, 1 for css, 1 for python and engine will be separate create work item"*
 - **Done:** researched ESLint (`@eslint/js` recommended, 64 rules), typescript-eslint configs, TSLint (deprecated 2019), React hooks, Node, Stencil, oxlint and Biome; Ruff (old default 59 rules, v0.16.0 default 413); stylelint (recommended 41, standard); html-validate presets, HTMLHint, markuplint; markdownlint, SchemaStore, yamllint, taplo; Prettier option defaults. Filed **W-01** (record update, 🟢), **W-02** (engine, 🔴), **W-03** (the five packs + the research, 🔴); the nine-record and SR-LINTER inbox rows now block W-02 and W-03. Glossary: semantic model, native rule. Nothing committed.
-- **Decided / left open:** the decider ruled: **separately published**; mirror every pack on both registries (`@codelaw/rules-*` / `codelaw-rules-*`); a fifth pack `rules-data` for JSON/YAML/TOML/Markdown; `codelaw init` installs detected packs and the engine ships no rules. This session's calls inside the items: one version for engine and packs; reimplement, never vendor; drop layout rules (L7) and type-aware rules (L3); Pylint and yamllint contribute ideas only (GPL). Found a gap no record covered: porting real presets needs a per-file semantic model and `native:` rules — now W-02 DoD 3–4.
+- **Decided / left open:** the decider ruled: **separately published**; mirror every pack on both registries (`@snipe/rules-*` / `snipe-rules-*`); a fifth pack `rules-data` for JSON/YAML/TOML/Markdown; `snipe init` installs detected packs and the engine ships no rules. This session's calls inside the items: one version for engine and packs; reimplement, never vendor; drop layout rules (L7) and type-aware rules (L3); Pylint and yamllint contribute ideas only (GPL). Found a gap no record covered: porting real presets needs a per-file semantic model and `native:` rules — now W-02 DoD 3–4.
 - **Mistakes:** none.
 - **Next:** W-01.
 
@@ -2526,8 +2526,8 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ## 2026-10-18 — laws L7, L8 and nine records filed; L3, L4, L6 amended  ·  Cowork (Opus)
 
-- **Asked:** *SRs for packages, presets + local rules, VS Code extension + LSP, MCP + CLI, rule authoring (manual or agent skill; debuggable, testable), the rule template, caching, architecture, the config file, the consumer directory; laws for the eleven file types, linter + formatter, fixer-or-skill, one `codelaw` package per registry with `@codelaw/*` sub-packages, and performance budgets that are never broken.*
-- **Done:** SR-LAW-7 (linter + formatter), SR-LAW-8 (performance budgets, values unset); SR-PACKAGES, SR-ARCHITECTURE, SR-CACHE, SR-CONFIG, SR-CONSUMER-LAYOUT, SR-RULE-FORMAT, SR-RULE-AUTHORING, SR-EDITOR, SR-CLI-MCP (proposed). Amended in place by the decider's ruling: SR-LAW-3 (JSX and TSX named explicitly), SR-LAW-4 (a skill carries every manual fix; `fix_skill:`), SR-LAW-6 (naming: only `codelaw` unscoped on npm, `@codelaw/*` for the rest; only `codelaw` on PyPI). SR-RULE-PACKS retitled to cover local rules (no new record: it already owned presets, packs and local rules). Routed in SR-LAWS, the register and `CLAUDE.md` (L4/L6 lines changed, L7/L8 lines added). B-017–B-025; glossary. Nothing committed.
+- **Asked:** *SRs for packages, presets + local rules, VS Code extension + LSP, MCP + CLI, rule authoring (manual or agent skill; debuggable, testable), the rule template, caching, architecture, the config file, the consumer directory; laws for the eleven file types, linter + formatter, fixer-or-skill, one `snipe` package per registry with `@snipe/*` sub-packages, and performance budgets that are never broken.*
+- **Done:** SR-LAW-7 (linter + formatter), SR-LAW-8 (performance budgets, values unset); SR-PACKAGES, SR-ARCHITECTURE, SR-CACHE, SR-CONFIG, SR-CONSUMER-LAYOUT, SR-RULE-FORMAT, SR-RULE-AUTHORING, SR-EDITOR, SR-CLI-MCP (proposed). Amended in place by the decider's ruling: SR-LAW-3 (JSX and TSX named explicitly), SR-LAW-4 (a skill carries every manual fix; `fix_skill:`), SR-LAW-6 (naming: only `snipe` unscoped on npm, `@snipe/*` for the rest; only `snipe` on PyPI). SR-RULE-PACKS retitled to cover local rules (no new record: it already owned presets, packs and local rules). Routed in SR-LAWS, the register and `CLAUDE.md` (L4/L6 lines changed, L7/L8 lines added). B-017–B-025; glossary. Nothing committed.
 - **Decided / left open:** the language law, the fixer law and the packages law already existed (L3, L4, L6), so they were amended rather than duplicated. L8 fixes the mechanism now and leaves every number `unset` until measured (B-019). The nine records are one inbox row.
 - **Mistakes:** none.
 - **Next:** the decider rules on the inbox.
@@ -2544,9 +2544,9 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
-## 2026-10-18 — SR-FORMATTER filed: codelaw is a linter and a formatter  ·  Cowork (Opus)
+## 2026-10-18 — SR-FORMATTER filed: snipe is a linter and a formatter  ·  Cowork (Opus)
 
-- **Asked:** *"Create an SR that linter code law will be a linter as well as a prettier."*
+- **Asked:** *"Create an SR that linter snipe will be a linter as well as a prettier."*
 - **Done:** SR-FORMATTER (`records/0105_formatter.md`, proposed); register row, inbox row, B-015, glossary term "layout rule", `docs/DESIGN.md` link and config sample. Nothing committed.
 - **Decided / left open:** engines embedded, not shelled out (L3/L6): Biome for JS/TS/JSON (Prettier-compatible), Ruff for Python (Black-compatible), pretty_yaml, taplo, dprint-plugin-markdown — all permissive (L2). Biome and Ruff are git-pinned because their crates.io copies are stale or internal. Layout-only lint rules are refused. Ruling filed in the inbox.
 - **Mistakes:** none.

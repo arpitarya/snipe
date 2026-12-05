@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The comprehension builds the list directly, without a generator and a call.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

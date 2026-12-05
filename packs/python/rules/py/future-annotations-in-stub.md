@@ -13,7 +13,7 @@ A stub does not import `annotations` from `__future__`.
 
 **Why:** Stubs are never executed; the import does nothing.
 
-```codelaw
+```snipe
 match:
   kind: future_import_statement
   regex: '^from\s+__future__\s+import\s+annotations$'

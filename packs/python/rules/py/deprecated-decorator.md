@@ -14,7 +14,7 @@ A decorator is one the standard library deprecates: `abc.abstractclassmethod`, `
 
 **Why:** A deprecated decorator warns today and is removed in a later Python.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   has:

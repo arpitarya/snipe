@@ -2,12 +2,12 @@
 
 # What a fresh install turns on
 
-**Every pack, every preset and every rule, on or off by default**, generated from the packs and `crates/codelaw-cli/src/init.rs`, so it cannot drift: CI runs `python3 scripts/rule-docs.py --check`.
+**Every pack, every preset and every rule, on or off by default**, generated from the packs and `crates/snipe-cli/src/init.rs`, so it cannot drift: CI runs `python3 scripts/rule-docs.py --check`.
 
 ## What "on" means
 
-- **A rule is on** when a preset that `codelaw init` writes turns it on — `<namespace>/recommended` for each pack it installs, and the few presets it adds when the repo has TypeScript, Markdown or a test framework — **and** the rule is `stable`. A project may choose other presets; a rule only they turn on is *off by default*.
-- **A `preview` rule in such a preset** runs only with `preview = true` in `codelaw.toml` ([SR-RULE-PACKS](../../records/0101_rule-packs.md) decision 9). Every rule is `preview` until a corpus run promotes it, so most of what a preset names is not on yet.
+- **A rule is on** when a preset that `snipe init` writes turns it on — `<namespace>/recommended` for each pack it installs, and the few presets it adds when the repo has TypeScript, Markdown or a test framework — **and** the rule is `stable`. A project may choose other presets; a rule only they turn on is *off by default*.
+- **A `preview` rule in such a preset** runs only with `preview = true` in `snipe.toml` ([SR-RULE-PACKS](../../records/0101_rule-packs.md) decision 9). Every rule is `preview` until a corpus run promotes it, so most of what a preset names is not on yet.
 - **A rule in no preset** is on only where a project names it under `[rules]`.
 - **The engine's own rules** ([engine.md](engine.md)) belong to no pack and are on in every run, except the ones listed at the end.
 
@@ -46,32 +46,32 @@
 
 A graph rule that two packs ship counts once in each; the totals therefore may exceed the rule count.
 
-## Presets `codelaw init` writes
+## Presets `snipe init` writes
 
 | Preset | When | Pack |
 |---|---|---|
-| `codelaw:css-modules/recommended` | the pack is installed | [css-modules](defaults/css-modules.md) |
-| `codelaw:css/recommended` | the pack is installed | [css](defaults/css.md) |
-| `codelaw:data/recommended` | the pack is installed | [data](defaults/data.md) |
-| `codelaw:deps/recommended` | the pack is installed | [deps](defaults/deps.md) |
-| `codelaw:html/recommended` | the pack is installed | [html](defaults/html.md) |
-| `codelaw:js/recommended` | the pack is installed | [js](defaults/js.md) |
-| `codelaw:js/typescript` | the repo has TypeScript | [js](defaults/js.md) |
-| `codelaw:md/recommended` | the repo has Markdown | [data](defaults/data.md) |
-| `codelaw:next/recommended` | the pack is installed | [nextjs](defaults/nextjs.md) |
-| `codelaw:py/recommended` | the pack is installed | [python](defaults/python.md) |
-| `codelaw:react/recommended` | the pack is installed | [react](defaults/react.md) |
-| `codelaw:redux-toolkit/recommended` | the pack is installed | [redux-toolkit](defaults/redux-toolkit.md) |
-| `codelaw:scss/recommended` | the pack is installed | [scss](defaults/scss.md) |
-| `codelaw:spell/recommended` | the pack is installed | [spell](defaults/spell.md) |
-| `codelaw:stencil/recommended` | the pack is installed | [stencil](defaults/stencil.md) |
-| `codelaw:tailwind/recommended` | the pack is installed | [tailwind](defaults/tailwind.md) |
-| `codelaw:tanstack-query/recommended` | the pack is installed | [tanstack-query](defaults/tanstack-query.md) |
-| `codelaw:testing/jest` | `package.json` depends on `jest` | [testing](defaults/testing.md) |
-| `codelaw:testing/playwright` | `package.json` depends on `@playwright/test` | [testing](defaults/testing.md) |
-| `codelaw:testing/testing-library` | `package.json` depends on `@testing-library/*` | [testing](defaults/testing.md) |
-| `codelaw:testing/vitest` | `package.json` depends on `vitest` | [testing](defaults/testing.md) |
-| `codelaw:ts/recommended` | the pack is installed | [ts](defaults/ts.md) |
+| `snipe:css-modules/recommended` | the pack is installed | [css-modules](defaults/css-modules.md) |
+| `snipe:css/recommended` | the pack is installed | [css](defaults/css.md) |
+| `snipe:data/recommended` | the pack is installed | [data](defaults/data.md) |
+| `snipe:deps/recommended` | the pack is installed | [deps](defaults/deps.md) |
+| `snipe:html/recommended` | the pack is installed | [html](defaults/html.md) |
+| `snipe:js/recommended` | the pack is installed | [js](defaults/js.md) |
+| `snipe:js/typescript` | the repo has TypeScript | [js](defaults/js.md) |
+| `snipe:md/recommended` | the repo has Markdown | [data](defaults/data.md) |
+| `snipe:next/recommended` | the pack is installed | [nextjs](defaults/nextjs.md) |
+| `snipe:py/recommended` | the pack is installed | [python](defaults/python.md) |
+| `snipe:react/recommended` | the pack is installed | [react](defaults/react.md) |
+| `snipe:redux-toolkit/recommended` | the pack is installed | [redux-toolkit](defaults/redux-toolkit.md) |
+| `snipe:scss/recommended` | the pack is installed | [scss](defaults/scss.md) |
+| `snipe:spell/recommended` | the pack is installed | [spell](defaults/spell.md) |
+| `snipe:stencil/recommended` | the pack is installed | [stencil](defaults/stencil.md) |
+| `snipe:tailwind/recommended` | the pack is installed | [tailwind](defaults/tailwind.md) |
+| `snipe:tanstack-query/recommended` | the pack is installed | [tanstack-query](defaults/tanstack-query.md) |
+| `snipe:testing/jest` | `package.json` depends on `jest` | [testing](defaults/testing.md) |
+| `snipe:testing/playwright` | `package.json` depends on `@playwright/test` | [testing](defaults/testing.md) |
+| `snipe:testing/testing-library` | `package.json` depends on `@testing-library/*` | [testing](defaults/testing.md) |
+| `snipe:testing/vitest` | `package.json` depends on `vitest` | [testing](defaults/testing.md) |
+| `snipe:ts/recommended` | the pack is installed | [ts](defaults/ts.md) |
 
 ## The engine's own rules
 
@@ -79,9 +79,9 @@ A graph rule that two packs ship counts once in each; the totals therefore may e
 
 | Rule | When it runs |
 |---|---|
-| `graph/untested-function` | off until `extends = ["codelaw:tests"]`, a `[coverage]` table or `[rules]` turns it on |
-| `graph/function-coverage` | off until `extends = ["codelaw:tests"]`, a `[coverage]` table or `[rules]` turns it on |
-| `codelaw/stale-coverage` | off until `extends = ["codelaw:tests"]`, a `[coverage]` table or `[rules]` turns it on |
+| `graph/untested-function` | off until `extends = ["snipe:tests"]`, a `[coverage]` table or `[rules]` turns it on |
+| `graph/function-coverage` | off until `extends = ["snipe:tests"]`, a `[coverage]` table or `[rules]` turns it on |
+| `snipe/stale-coverage` | off until `extends = ["snipe:tests"]`, a `[coverage]` table or `[rules]` turns it on |
 | `git/commit-message` | runs only under `--changed-since`, in the `commit-msg` hook and in the agent hook |
 | `git/branch-name` | runs only under `--changed-since`, in the `commit-msg` hook and in the agent hook |
 | `git/pr-size` | runs only under `--changed-since`, in the `commit-msg` hook and in the agent hook |

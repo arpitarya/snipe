@@ -13,7 +13,7 @@ The three arguments of `__exit__` (`__aexit__` when async) are annotated `object
 
 **Why:** A context manager's `__exit__` receives the exception triple; a type checker that sees another annotation rejects `with` statements that are fine.
 
-```codelaw
+```snipe
 native: py/bad-exit-annotation
 ```
 

@@ -14,7 +14,7 @@ A class docstring and the docstring of its `__init__` or `__new__` do not both d
 
 **Why:** Two descriptions of the same parameters drift apart; one is the one the reader trusts.
 
-```codelaw
+```snipe
 native: py/multiple-constructor-doc
 ```
 

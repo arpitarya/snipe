@@ -14,7 +14,7 @@ A test or suite is not given an empty title.
 
 **Why:** The title is what a failing run prints; an empty one says nothing.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

@@ -13,7 +13,7 @@ The parameter of a `catch` clause is named `error`; `_`, and names ending in `Er
 
 **Why:** One name for the caught value makes every handler read the same, and `e` or `ex` says nothing.
 
-```codelaw
+```snipe
 
 match:
   kind: catch_clause

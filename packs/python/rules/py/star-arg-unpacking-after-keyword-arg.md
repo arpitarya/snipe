@@ -14,7 +14,7 @@ In a call, `*args` comes before keyword arguments.
 
 **Why:** `f(x=1, *args)` fills positions before `x`, which reads backwards and can raise `TypeError` for a duplicate argument.
 
-```codelaw
+```snipe
 native: py/star-arg-unpacking-after-keyword-arg
 ```
 

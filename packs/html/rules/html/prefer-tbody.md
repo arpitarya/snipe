@@ -12,7 +12,7 @@ A table's `<tr>` rows sit in a `<tbody>` (or `<thead>`/`<tfoot>`), not directly 
 
 **Why:** Browsers insert the `<tbody>` anyway, so the markup doesn't match the DOM that CSS and scripts see.
 
-```codelaw
+```snipe
 native: html/prefer-tbody
 ```
 

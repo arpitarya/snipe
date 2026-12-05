@@ -1,12 +1,12 @@
-# @codelaw/rules-js · codelaw-rules-js
+# @snipe/rules-js · snipe-rules-js
 
-codelaw's core JavaScript rules, which also run on TypeScript, JSX and TSX — one of codelaw's first-party rule packs
+snipe's core JavaScript rules, which also run on TypeScript, JSX and TSX — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The
-same files ship on npm as `@codelaw/rules-js` and on PyPI as `codelaw-rules-js`.
+same files ship on npm as `@snipe/rules-js` and on PyPI as `snipe-rules-js`.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
@@ -17,8 +17,8 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 | preset | rules | ported from |
 |---|---|---|
 | `js/recommended` | 161 | ESLint `js.configs.recommended`, `@eslint/js` 10.0.1 — all 64 rules — plus `js/no-console` at `warn`, which ESLint leaves out, and `js/use-instead` at `warn`, inert until `replacements` is set (W-73); a team turns it to `error` in `[profiles.ci]`; eslint-plugin-promise 7.3.0's `recommended` — all 10 `js/promise-*` rules, at its severities; and the 16 JavaScript rules Biome 2.6.4 recommends that no other tool has, the two unused-name rules at `warn` (W-139) |
-| `js/typescript` | 4 | the four core rules typescript-eslint 8.71.2's `eslint-recommended` switches on for TypeScript: `js/no-var`, `js/prefer-const`, `js/prefer-rest-params`, `js/prefer-spread`; use it with `codelaw:ts/recommended` |
-| `js/conventions` | 3 | codelaw's starter catalogue: `js/exports-at-end`, `js/import-groups`, `js/no-default-export` — opt in |
+| `js/typescript` | 4 | the four core rules typescript-eslint 8.71.2's `eslint-recommended` switches on for TypeScript: `js/no-var`, `js/prefer-const`, `js/prefer-rest-params`, `js/prefer-spread`; use it with `snipe:ts/recommended` |
+| `js/conventions` | 3 | snipe's starter catalogue: `js/exports-at-end`, `js/import-groups`, `js/no-default-export` — opt in |
 | `js/project` | 8 | `graph/no-unused-exports`, the rule that reads the whole repo, from knip's `exports` and `types` — opt in |
 | `js/size` | 5 | size limits at `warn`, with ESLint's defaults: `js/max-lines` (300 per file), `js/max-lines-per-function` (50) and `js/max-params` (3) — opt in |
 | `js/markers` | 3 | TODO comments with a ticket (and a date when asked), no focused tests, skipped tests with a reason and an expiry; opt in (SR-CONFIG decision 11a) |
@@ -26,13 +26,13 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 | `js/strict` | 326 | eslint-plugin-unicorn 79.0.0 recommended, reimplemented: the stricter, opinionated rules; opt in (W-139, ruled 2026-10-30 on W-138: R2) |
 | `js/taste` | 16 | ESLint's style-only rules and two TSLint ones, which no defect stands behind; opt in (W-139, ruled 2026-10-30 on W-138: R1) |
 | `js/sonarjs` | 162 | eslint-plugin-sonarjs 4.2.2 recommended, reimplemented from its documented behaviour (LGPL-3.0: no code, text or tests used); opt in (W-139, ruled 2026-10-30 on W-144: R7) |
-| `js/regexp` | 58 | eslint-plugin-regexp 3.3.2's recommended rules, reimplemented on codelaw's own regular-expression parser (W-139); `js/recommended` extends it |
+| `js/regexp` | 58 | eslint-plugin-regexp 3.3.2's recommended rules, reimplemented on snipe's own regular-expression parser (W-139); `js/recommended` extends it |
 
 <!-- /docs-sync:presets -->
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -54,7 +54,7 @@ are written fresh, and each rule's `ported_from:` names the source rule.
 ## How the ports differ
 
 Every rule matches its source's documented behaviour on the source's own
-examples. Where codelaw differs, the rule's `## Differences from the source`
+examples. Where snipe differs, the rule's `## Differences from the source`
 section says so. The larger ones:
 
 | rule | difference |

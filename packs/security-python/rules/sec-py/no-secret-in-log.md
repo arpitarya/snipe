@@ -13,7 +13,7 @@ A value named `password`, `token` or `secret` is not written to a log.
 
 **Why:** Logs are kept longer and read by more people than the secret was meant for (CWE-532).
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: call }

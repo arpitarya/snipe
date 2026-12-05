@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `get` is the one lookup the branches spell out.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   pattern: |

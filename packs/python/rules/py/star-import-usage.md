@@ -13,13 +13,13 @@ In a module with `from module import *`, every name the module reads is defined 
 
 **Why:** With a star import in play, a misspelled name and a name the star import provides look the same; neither can be checked.
 
-```codelaw
+```snipe
 native: py/star-import-usage
 ```
 
 ## How to fix
 
-1. `codelaw fix` replaces the star that binds the name with the names the file uses from it, where the module is the project's.
+1. `snipe fix` replaces the star that binds the name with the names the file uses from it, where the module is the project's.
 2. Otherwise find which star-imported module provides the name, and import it by name from that module.
 
 ## Examples

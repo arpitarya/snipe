@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `.splice()` both mutates the array and returns the removed items, which is easy to misread.
 
-```codelaw
+```snipe
 
 match:
   pattern: $A.splice($$$X)

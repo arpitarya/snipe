@@ -76,7 +76,7 @@ RENAMES_FROM = ("typing", "3.9")
 
 
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "codelaw-ruff-moved-names"})
+    req = urllib.request.Request(url, headers={"User-Agent": "snipe-ruff-moved-names"})
     with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 — GitHub, CI and maintainers only (L5)
         return r.read()
 

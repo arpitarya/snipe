@@ -13,7 +13,7 @@ An `async` function with a non-empty body contains an `await` or a `for await` l
 
 **Why:** An `async` function without `await` only wraps its result in a promise, which usually means an `await` was forgotten.
 
-```codelaw
+```snipe
 
 match:
   any: [{kind: function_declaration}, {kind: function_expression}, {kind: arrow_function}, {kind: method_definition}]

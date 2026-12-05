@@ -14,7 +14,7 @@ An `if` / `elif` chain that compares one name with `==` to three or more distinc
 
 **Why:** A dictionary shows the mapping at a glance and is changed in one place.
 
-```codelaw
+```snipe
 native: py/if-else-block-instead-of-dict-lookup
 ```
 

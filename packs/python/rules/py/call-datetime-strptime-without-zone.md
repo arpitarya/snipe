@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Otherwise the parsed datetime is naive.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

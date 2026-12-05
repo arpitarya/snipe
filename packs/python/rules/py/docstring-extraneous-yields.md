@@ -14,7 +14,7 @@ A docstring has a `Yields` section only when the function yields. Abstract metho
 
 **Why:** A section for values that are never yielded misleads the caller.
 
-```codelaw
+```snipe
 native: py/docstring-extraneous-yields
 ```
 

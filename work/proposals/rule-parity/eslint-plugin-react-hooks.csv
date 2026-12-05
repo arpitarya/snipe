@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 capitalized-calls,port,,react,react/capitalized-calls,auto,P2,C,auto,,,
 component-hook-factories,retired,,,,,,,none,,yes,deprecated upstream
 config,skip,,,,,,,auto,yes,,validates the React Compiler's own config

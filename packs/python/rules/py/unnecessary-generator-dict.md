@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The comprehension builds the dict directly, without the pair tuples.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

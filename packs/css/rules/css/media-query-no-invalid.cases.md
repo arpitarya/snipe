@@ -44,7 +44,7 @@
 
 ### case: not without a space
 
-`not(` is a function token, not the keyword. `codelaw format` writes `not (`, which turns this
+`not(` is a function token, not the keyword. `snipe format` writes `not (`, which turns this
 query valid; the finding comes first because lint runs before format (SR-FORMATTER decision 4).
 
 ```css

@@ -14,7 +14,7 @@ A function is not looked up on an object by a request value and then called: `ob
 
 **Why:** The client picks which method runs, including ones the author never meant to expose: `constructor`, `__proto__` or `toString` (CWE-470).
 
-```codelaw
+```snipe
 match:
   pattern: $O[$K]($$$ARGS)
 where:

@@ -14,7 +14,7 @@ A function declares `global NAME` and assigns it, and the module never binds `NA
 
 **Why:** Code that reads the variable before the function runs gets a `NameError`, and a reader of the module cannot see that it has the variable at all.
 
-```codelaw
+```snipe
 match:
   kind: global_statement
   has: {kind: identifier, pattern: $N}

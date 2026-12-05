@@ -14,7 +14,7 @@ Deep equality is asserted with `toStrictEqual`, not `toEqual`.
 
 **Why:** `toEqual` ignores `undefined` properties and object types, so `{ a: undefined }` equals `{}` and a class instance equals a plain object; that hides real differences.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

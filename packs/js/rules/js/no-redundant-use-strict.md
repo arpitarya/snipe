@@ -12,7 +12,7 @@ A `"use strict"` directive is not written where the code is already strict: in a
 
 **Why:** Modules and classes are always strict; the directive there is noise that suggests the code around it is not.
 
-```codelaw
+```snipe
 utils:
   directive:
     kind: expression_statement

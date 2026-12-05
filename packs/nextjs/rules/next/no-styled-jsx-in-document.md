@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** The document renders only on the server, so styled-jsx styles there are never applied.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

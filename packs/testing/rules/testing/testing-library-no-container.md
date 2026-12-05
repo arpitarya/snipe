@@ -15,7 +15,7 @@ A test does not query the DOM through the render result's `container` (`containe
 
 **Why:** `container` queries test markup structure, not what the user sees, so they break on harmless refactors and miss accessibility regressions.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

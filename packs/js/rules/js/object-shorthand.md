@@ -12,7 +12,7 @@ An object property whose value is a variable of the same name uses the shorthand
 
 **Why:** The shorthand says the same with half the text.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

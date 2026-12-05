@@ -22,12 +22,12 @@ Filed at the end of session `0a172e1f-7104-4fed-983f-3baacccdc91a`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-139` — 10 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-141` — HEAD 1e73bbee is not in main
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-156` — HEAD eff275a0 is not in main; 59 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-162` — 525 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-168` — 9 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-169` — 4 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-139` — 10 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-141` — HEAD 1e73bbee is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-156` — HEAD eff275a0 is not in main; 59 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-162` — 525 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-168` — 9 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-169` — 4 modified, staged, deleted or untracked files
 
 ## Ruling — 2026-11-07
 

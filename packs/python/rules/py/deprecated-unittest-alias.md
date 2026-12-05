@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The aliases were removed in Python 3.12.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   pattern: $O.$M

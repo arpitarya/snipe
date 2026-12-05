@@ -14,7 +14,7 @@ A JSDoc `@yields` tag sits on a generator whose body yields a value. A `yield` i
 
 **Why:** A `@yields` on a generator that yields nothing promises its consumers values they never get.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

@@ -14,7 +14,7 @@ A class defined at module level whose last positional base is `Generic[T, …]` 
 
 **Why:** Type parameters declare the variable where it is used and need no `TypeVar` and no `Generic` base.
 
-```codelaw
+```snipe
 native: py/non-pep695-generic-class
 ```
 

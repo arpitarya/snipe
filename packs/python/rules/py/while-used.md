@@ -14,7 +14,7 @@ Code iterates with `for`, not `while` (Pylint's opt-in `while_used` extension).
 
 **Why:** A `for` loop states what it iterates and cannot forget to advance.
 
-```codelaw
+```snipe
 match:
   kind: while_statement
 message: "Iterate with `for`"

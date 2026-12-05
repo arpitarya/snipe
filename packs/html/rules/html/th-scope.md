@@ -16,7 +16,7 @@ In a table whose headers are not just the first row or just the first column, ev
 
 **Why:** Screen readers announce each cell with its headers; `scope` tells them which headers belong to which cells.
 
-```codelaw
+```snipe
 native: html/th-scope
 ```
 

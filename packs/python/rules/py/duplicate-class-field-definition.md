@@ -13,7 +13,7 @@ A name is assigned once in a class body.
 
 **Why:** The later assignment wins; the earlier one is dead and usually a copy-paste slip.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: assignment, has: {field: left, kind: identifier, pattern: $N}}

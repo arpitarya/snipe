@@ -12,7 +12,7 @@ A function called with an argument list and no receiver is called with `Reflect.
 
 **Why:** `Reflect.apply` cannot be broken by a function that defines its own `apply` property, and it reads as what it does.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$F.apply($T, $ARGS)"

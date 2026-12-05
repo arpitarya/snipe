@@ -15,7 +15,7 @@ since: 0.3.0
 
 **Why:** A request over plain HTTP can be read and rewritten by anyone on the network path, including the credentials and tokens in it (CWE-319).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: fetch($U)

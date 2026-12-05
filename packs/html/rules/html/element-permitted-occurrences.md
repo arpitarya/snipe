@@ -13,7 +13,7 @@ Children that may appear only once in their parent do: one `<caption>`, `<thead>
 
 **Why:** The browser uses the first one and ignores the rest.
 
-```codelaw
+```snipe
 native: html/element-permitted-occurrences
 ```
 

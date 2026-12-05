@@ -14,7 +14,7 @@ The result of a method that returns a new value without changing its receiver (`
 
 **Why:** The call has no effect; the author expected it to change the value in place.
 
-```codelaw
+```snipe
 
 match:
   kind: expression_statement

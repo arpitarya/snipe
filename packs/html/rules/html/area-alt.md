@@ -17,7 +17,7 @@ An `<area>` with `href` has non-empty `alt` text, and an `<area>` without `href`
 
 **Why:** A screen reader announces a linked area by its `alt`; without it the link has no name.
 
-```codelaw
+```snipe
 native: html/area-alt
 ```
 

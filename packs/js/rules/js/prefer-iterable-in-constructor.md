@@ -12,7 +12,7 @@ A `Set` or `Map` is built from an iterable directly, not from a spread of it.
 
 **Why:** The constructors take any iterable; the spread copies it once more.
 
-```codelaw
+```snipe
 match:
   pattern: "new $C([...$X])"
 constraints:

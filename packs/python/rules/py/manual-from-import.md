@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The `from` form says the same with no alias.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   pattern: import $A.$B as $B

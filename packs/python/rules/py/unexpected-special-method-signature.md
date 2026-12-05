@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python calls them with a fixed number of arguments; any other signature raises TypeError at the call.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   any:

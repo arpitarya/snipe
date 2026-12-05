@@ -13,7 +13,7 @@ The major version is read from `sys.version_info[0]`, not `sys.version[0]`.
 
 **Why:** `sys.version[0]` is one character and would be `"1"` on a Python 10.
 
-```codelaw
+```snipe
 match:
   pattern: sys.version[0]
 message: "Use `sys.version_info[0]`"

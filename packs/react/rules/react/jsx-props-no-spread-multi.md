@@ -13,7 +13,7 @@ An element does not spread the same expression twice (`<A {...p} {...p} />`).
 
 **Why:** The second spread repeats the first; it's almost always a copy-paste slip.
 
-```codelaw
+```snipe
 match:
   kind: jsx_expression
   all:

@@ -13,7 +13,7 @@ A number passed as, defaulted to or assigned to a setting whose name says it is 
 
 **Why:** Tunable values buried in code can't be changed per environment without a release, and the same number drifts apart in several places.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

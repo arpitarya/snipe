@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** With `import()` the editor follows the path, a rename updates it, and the factory is typed against the module.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

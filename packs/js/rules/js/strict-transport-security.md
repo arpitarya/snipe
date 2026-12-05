@@ -13,7 +13,7 @@ helmet is not configured with `hsts: false`.
 
 **Why:** HSTS makes browsers refuse plain HTTP to the site.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

@@ -15,7 +15,7 @@ When a block has more than one `toMatchSnapshot()`, each is given a hint: `toMat
 
 **Why:** Snapshots are keyed by test title and a counter; without hints, adding one in the middle renumbers the rest and the diff is unreadable.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

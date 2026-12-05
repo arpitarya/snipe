@@ -13,7 +13,7 @@ An import of a module that is not the standard library's and not the project's o
 
 **Why:** An import used only to describe types is paid for at start-up and can make an import cycle; under `TYPE_CHECKING` only the type checker reads it.
 
-```codelaw
+```snipe
 native: py/typing-only-third-party-import
 ```
 

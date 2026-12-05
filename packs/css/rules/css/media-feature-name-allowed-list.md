@@ -16,7 +16,7 @@ Every media feature is in the `list` option. With no option set, the rule does n
 
 **Why:** A project keeps to the subset of CSS it has agreed on.
 
-```codelaw
+```snipe
 native: css/media-feature-name-allowed-list
 ```
 

@@ -14,7 +14,7 @@ Each parameter of a function has a type annotation, other than a method's first,
 
 **Why:** An annotated parameter lets a type checker check every call, and tells the reader what to pass.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: identifier

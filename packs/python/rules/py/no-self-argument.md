@@ -13,7 +13,7 @@ The first parameter of a plain method (no `@staticmethod` or `@classmethod`) is 
 
 **Why:** Python passes the instance there; another name hides that.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $P

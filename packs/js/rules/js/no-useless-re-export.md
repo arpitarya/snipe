@@ -12,7 +12,7 @@ When a file has exactly one `export * from 'm'` (not `export * as ns`), an `expo
 
 **Why:** The wildcard already exports the name; listing it again suggests it is special and keeps two places to change.
 
-```codelaw
+```snipe
 native: js/no-useless-re-export
 ```
 

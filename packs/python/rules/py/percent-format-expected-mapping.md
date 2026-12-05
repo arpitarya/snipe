@@ -14,7 +14,7 @@ A `%` format string with named placeholders (`%(name)s`) is applied to a mapping
 
 **Why:** Python raises `TypeError: format requires a mapping`.
 
-```codelaw
+```snipe
 native: py/percent-format-expected-mapping
 ```
 

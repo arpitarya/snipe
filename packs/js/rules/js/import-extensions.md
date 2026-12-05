@@ -14,7 +14,7 @@ By default (`never`), a relative import whose path ends in an extension (`./util
 
 **Why:** One way of writing paths across the project makes them easy to read and to search.
 
-```codelaw
+```snipe
 native: js/import-extensions
 ```
 

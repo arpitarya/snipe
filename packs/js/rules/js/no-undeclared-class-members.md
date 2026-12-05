@@ -13,7 +13,7 @@ In a class with no `extends`, every `this.name` a method reads, writes or calls 
 
 **Why:** A member that only appears in one method's body is easy to misspell and hard to find; declaring it lists the object's shape in one place.
 
-```codelaw
+```snipe
 native: js/no-undeclared-class-members
 ```
 

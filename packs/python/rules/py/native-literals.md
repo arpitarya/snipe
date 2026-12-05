@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The call converts a value to the type it already has.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: str($L)

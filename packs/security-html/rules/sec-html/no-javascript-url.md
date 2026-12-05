@@ -14,7 +14,7 @@ An `href`, `src`, `action`, `formaction`, `xlink:href` or `<object data>` is nev
 
 **Why:** A `javascript:` URL runs script from an attribute, so it is cross-site scripting waiting for one interpolated value, and a strict Content Security Policy blocks it.
 
-```codelaw
+```snipe
 native: sec-html/no-javascript-url
 ```
 

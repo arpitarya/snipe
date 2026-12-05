@@ -13,7 +13,7 @@ A union does not list the same member twice.
 
 **Why:** The duplicate adds nothing and usually hides a typo.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   pattern: $A | $A

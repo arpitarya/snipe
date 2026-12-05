@@ -14,7 +14,7 @@ A translation call — `_()`, `gettext()`, `ngettext()` and their lazy and conte
 
 **Why:** Translators translate the template; an f-string hands the catalogue a different string every time.
 
-```codelaw
+```snipe
 match:
   kind: string
   has: {kind: interpolation}

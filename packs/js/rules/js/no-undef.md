@@ -21,13 +21,13 @@ adds environments.
 **Why:** An undeclared name is usually a typo or a missing import, and throws a ReferenceError when
 that line runs.
 
-```codelaw
+```snipe
 native: js/no-undef
 ```
 
 ## How to fix
 
-1. Where an import is offered, check it and accept it: `codelaw fix --unsafe` (with choices, pick the module).
+1. Where an import is offered, check it and accept it: `snipe fix --unsafe` (with choices, pick the module).
 2. If it's a typo, correct the name.
 3. If it's a global of the runtime (browser, Node), add that environment to the rule's `env` option.
 

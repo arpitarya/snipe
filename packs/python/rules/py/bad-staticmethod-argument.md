@@ -14,7 +14,7 @@ A `@staticmethod`'s first parameter is not named `self` or `cls`.
 
 **Why:** A static method receives no instance; the name says it does.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^(self|cls)$'

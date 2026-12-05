@@ -14,7 +14,7 @@ A `while` whose condition is a truthy constant (`True`, a non-zero number, a non
 
 **Why:** The loop's exit condition is easier to find in the loop's header than in its first statement.
 
-```codelaw
+```snipe
 match:
   kind: while_statement
   all:

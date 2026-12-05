@@ -12,7 +12,7 @@ A `pass` in a block that has other statements (a docstring counts) is removed.
 
 **Why:** `pass` is only needed where a block would otherwise be empty.
 
-```codelaw
+```snipe
 match:
   kind: pass_statement
   inside: {kind: block}

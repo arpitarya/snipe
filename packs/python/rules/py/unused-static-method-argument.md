@@ -14,7 +14,7 @@ A parameter of a `@staticmethod` is used in its body; `_`-prefixed names and stu
 
 **Why:** An unused parameter is dead input that callers must still pass.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^[a-zA-Z]\w*$'

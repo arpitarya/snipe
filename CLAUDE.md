@@ -1,4 +1,4 @@
-# CLAUDE.md — the agent contract for codelaw
+# CLAUDE.md — the agent contract for snipe
 
 This file is binding. It carries **pointers, never rules**: every rule lives in
 exactly one record under [`records/`](records/README.md) and nothing here
@@ -70,12 +70,12 @@ Each law is stated in exactly one record and is **not restated here**:
 - **L2** — every dependency is free, open source and permissive; nothing paid, nothing copyleft — one scoped exception, the VS Code extension's registry tools (decision 8) — [SR-LAW-2](records/0004_LAW-2-foss-dependencies.md)
 - **L3** — nine languages — JS, TS, Python, JSON, YAML, TOML, Markdown, CSS (with its dialect SCSS), HTML — each alone or in any combination; a closed list of plain-text config files (`.nvmrc`, `Dockerfile`, `CODEOWNERS`, …) carries findings, never lint or format — [SR-LAW-3](records/0005_LAW-3-languages.md)
 - **L4** — every rule has a fix, automatic first — `auto`, else `suggest` (a diff an agent accepts), else `manual` only by one of four named exceptions — [SR-LAW-4](records/0006_LAW-4-every-rule-has-a-fix.md)
-- **L5** — no model in the engine, and no network in it: `codelaw deps refresh` is the one networked command, outside the engine; works the same with or without an agent — [SR-LAW-5](records/0007_LAW-5-no-model-in-the-engine.md)
-- **L6** — one release — `codelaw` on PyPI and on npm — each a complete engine, identical output; rules as twenty-seven packs, twenty on npm (`@codelaw/rules-*`) and eighteen on PyPI (`codelaw-rules-*`); a pack's table may come from its own npm-only provider (`@codelaw/provider-*`); data as `@codelaw/data-*` / `codelaw-data-*`; npm sub-packages only as `@codelaw/*` — [SR-LAW-6](records/0008_LAW-6-python-and-node-packages.md)
+- **L5** — no model in the engine, and no network in it: `snipe deps refresh` is the one networked command, outside the engine; works the same with or without an agent — [SR-LAW-5](records/0007_LAW-5-no-model-in-the-engine.md)
+- **L6** — one release — `snipe` on PyPI and on npm — each a complete engine, identical output; rules as twenty-seven packs, twenty on npm (`@snipe/rules-*`) and eighteen on PyPI (`snipe-rules-*`); a pack's table may come from its own npm-only provider (`@snipe/provider-*`); data as `@snipe/data-*` / `snipe-data-*`; npm sub-packages only as `@snipe/*` — [SR-LAW-6](records/0008_LAW-6-python-and-node-packages.md)
 - **L7** — always both a linter and a formatter, for every L3 language — [SR-LAW-7](records/0009_LAW-7-linter-and-formatter.md)
 - **L8** — performance budgets — set from measurement, never exceeded, never loosened but by the decider's ruling naming the budget (decision 5a) — [SR-LAW-8](records/0010_LAW-8-performance-budgets.md)
 - **L9** — `work/MACHINE.md`'s budget section is always followed — 5 GB of disk per project, all agents combined; every GB past it needs the decider's approval — [SR-LAW-9](records/0011_LAW-9-machine-budget.md)
-- **L10** — every file codelaw writes into a consumer's repo comes from a template in `templates/`; code only fills slots — [SR-LAW-10](records/0012_LAW-10-consumer-templates.md)
+- **L10** — every file snipe writes into a consumer's repo comes from a template in `templates/`; code only fills slots — [SR-LAW-10](records/0012_LAW-10-consumer-templates.md)
 - **L11** — dependencies: none, in any ecosystem or scope, unless the decider ratifies each one by name; the law holds the list — [SR-LAW-11](records/0013_LAW-11-dependencies.md)
 
 [SR-LAWS](records/0001_LAWS.md) assigns the handles and routes each to its
@@ -125,7 +125,7 @@ running.
 work/        THE SHARED MEMORY between sessions — start at work/README.md
 records/     THE STANDING RECORDS — the register, the template, the laws, the WORK records
 docs/        WHAT THE PROJECT IS — the glossary
-templates/   EVERY FILE CODELAW WRITES INTO A CONSUMER'S REPO — one template each, registry in templates/README.md (L10)
+templates/   EVERY FILE SNIPE WRITES INTO A CONSUMER'S REPO — one template each, registry in templates/README.md (L10)
 archive/     THE ONE ARCHIVE — everything retired, mirroring the live tree
 crates/      THE ENGINE — one Cargo workspace (Cargo.toml); each crate's owner is in the register
 fixtures/    test repos the law checks run on

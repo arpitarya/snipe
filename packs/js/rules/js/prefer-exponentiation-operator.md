@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The operator is shorter and reads like the arithmetic it is.
 
-```codelaw
+```snipe
 match:
   pattern: Math.pow($A, $B)
 message: "Use the `**` operator instead of `Math.pow`"

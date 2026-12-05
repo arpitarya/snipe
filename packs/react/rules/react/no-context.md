@@ -14,22 +14,22 @@ since: 0.3.0
 No code calls `createContext` or `useContext` from `react`: the named import under any alias, or
 `React.createContext` / `React.useContext` on the default or namespace import. A function of your
 own that happens to be named `useContext` is not flagged. The rule is a team's choice, so it is not
-in `react/recommended`; turn it on in `codelaw.toml`, and name what the team uses instead in the
+in `react/recommended`; turn it on in `snipe.toml`, and name what the team uses instead in the
 `use_instead` option. To keep today's context as warnings while new context fails, grandfather it
-with a baseline: `codelaw baseline add --rule react/no-context --warn-from <today> --on-touch keep
+with a baseline: `snipe baseline add --rule react/no-context --warn-from <today> --on-touch keep
 --reason "legacy context, grandfathered"`.
 
 **Why:** Context hides where a value comes from and re-renders every consumer when it changes; a
 team that has settled on props or a store keeps one way of passing data.
 
-```codelaw
+```snipe
 native: react/no-context
 ```
 
 ## How to fix
 
 1. Pass the value another way — props, or the app's state store (the `use_instead` option names the team's choice) — and delete the `createContext` / `useContext` call.
-2. If the use predates the rule, grandfather it instead: `codelaw baseline add --rule react/no-context --warn-from <today> --on-touch keep --reason "legacy context, grandfathered"` — today's uses then warn and new ones fail.
+2. If the use predates the rule, grandfather it instead: `snipe baseline add --rule react/no-context --warn-from <today> --on-touch keep --reason "legacy context, grandfathered"` — today's uses then warn and new ones fail.
 
 ## Examples
 
@@ -115,17 +115,17 @@ Old context warns, new context fails — no engine feature beyond the baseline
 (SR-BASELINE decisions 1–2):
 
 ```toml
-# codelaw.toml
+# snipe.toml
 [rules]
 "react/no-context" = "error"
 ```
 
 ```bash
-codelaw baseline add --rule react/no-context \
+snipe baseline add --rule react/no-context \
   --warn-from 2026-10-25 --on-touch keep --reason "legacy context, grandfathered"
 ```
 
-| what changes | what `codelaw check` says |
+| what changes | what `snipe check` says |
 |---|---|
 | nothing: each file that used context when the baseline was written | a **warning** per use, with no deadline (exit 0) |
 | a **new file** calls `createContext` or `useContext` | an **error** — the file has no baseline entry (exit 1) |
@@ -133,7 +133,7 @@ codelaw baseline add --rule react/no-context \
 | an old file edited for other reasons | nothing: `--on-touch keep` leaves its uses as warnings |
 
 Add `--expires <date>` to give the old uses a deadline: from that day they are errors too, with a warning `warn_days` before it.
-`fixtures/react-no-context/` is this recipe as a repo, run by `crates/codelaw-cli/tests/react_no_context.rs`.
+`fixtures/react-no-context/` is this recipe as a repo, run by `crates/snipe-cli/tests/react_no_context.rs`.
 
 ## What is not flagged
 

@@ -14,7 +14,7 @@ A class's members come in groups — by default static fields, static blocks, st
 
 **Why:** One order lets a reader find a class's state, its constructor and its methods without searching.
 
-```codelaw
+```snipe
 native: js/consistent-class-member-order
 ```
 

@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** These calls put the string into the statement as it is, so a value in it changes the statement (CWE-89).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -12,7 +12,7 @@ In a Google-style docstring the name of a section is followed by a colon: `Args:
 
 **Why:** The colon is what marks a Google-style header; without it the line reads as text.
 
-```codelaw
+```snipe
 native: py/missing-section-name-colon
 ```
 

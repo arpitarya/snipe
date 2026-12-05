@@ -14,7 +14,7 @@ A call of a function the file declares once (a declaration or a variable bound t
 
 **Why:** The result is always `undefined`, so the code that uses it can't be doing what it intends.
 
-```codelaw
+```snipe
 native: js/no-use-of-empty-return-value
 ```
 

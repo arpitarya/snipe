@@ -15,7 +15,7 @@ A `pyproject.toml` matches SchemaStore's schema for it: `[build-system]` and `[p
 
 **Why:** Build backends reject or ignore a `[project]` key of the wrong shape — `authors` as a string, `dependencies` as a table — and the error appears only when someone builds the package.
 
-```codelaw
+```snipe
 target: $
 assert: { schema: schemas/pyproject }
 message: "$ERROR"
@@ -25,7 +25,7 @@ message: "$ERROR"
 
 1. Read the message: it names the key and the form the schema expects.
 2. Rewrite the value in that form, or move a tool's setting under `[tool.<name>]`.
-3. Run `codelaw check` on the file again until it is clean.
+3. Run `snipe check` on the file again until it is clean.
 
 ## Examples
 

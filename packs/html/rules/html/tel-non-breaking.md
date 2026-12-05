@@ -16,7 +16,7 @@ The text of a `tel:` link uses non-breaking spaces and hyphens.
 
 **Why:** A phone number broken over two lines is hard to read and to copy.
 
-```codelaw
+```snipe
 native: html/tel-non-breaking
 ```
 

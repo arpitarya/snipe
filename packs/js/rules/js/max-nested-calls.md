@@ -15,7 +15,7 @@ A call or `new` passed as an argument to a call, passed to a call, … is report
 
 **Why:** Past three levels the reader has to unwind the expression from the inside out.
 
-```codelaw
+```snipe
 native: js/max-nested-calls
 ```
 

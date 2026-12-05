@@ -14,7 +14,7 @@ A `with` statement does not acquire a lock created in the same statement (`with 
 
 **Why:** Each run makes a new lock that nothing else holds, so it protects nothing.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^(threading\.)?(Lock|RLock|Semaphore|BoundedSemaphore|Condition)$'}

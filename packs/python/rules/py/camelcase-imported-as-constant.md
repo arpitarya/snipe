@@ -14,7 +14,7 @@ An imported CamelCase name (a class) does not get an alias in capitals: `from mo
 
 **Why:** An alias in capitals makes a class read as a constant.
 
-```codelaw
+```snipe
 match:
   kind: aliased_import
   all:

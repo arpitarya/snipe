@@ -13,7 +13,7 @@ A variable assigned in a function (including `with … as` and `except … as` t
 
 **Why:** An unused local is dead code, or a sign the value was meant to be used and isn't.
 
-```codelaw
+```snipe
 native: py/unused-variable
 ```
 

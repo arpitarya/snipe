@@ -13,13 +13,13 @@ since: 0.1.0
 
 **Why:** Inside a function or class a star import is a `SyntaxError` in Python 3.
 
-```codelaw
+```snipe
 native: py/nested-star-import
 ```
 
 ## How to fix
 
-1. `codelaw fix` replaces the star with the names the function uses, where the module is the project's.
+1. `snipe fix` replaces the star with the names the function uses, where the module is the project's.
 2. For another module, replace the star with the names the function uses.
 
 ## Examples

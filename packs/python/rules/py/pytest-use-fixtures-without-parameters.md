@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** It requests nothing.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   regex: '^@pytest\.mark\.usefixtures(\(\s*\))?$'

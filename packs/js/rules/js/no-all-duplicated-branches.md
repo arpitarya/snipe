@@ -14,7 +14,7 @@ A ternary or an `if … else` does not have the same code in both branches.
 
 **Why:** The condition is evaluated for nothing, which usually means one branch was copied and not changed.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: ternary_expression

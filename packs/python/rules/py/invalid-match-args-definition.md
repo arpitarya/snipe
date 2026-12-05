@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python raises `TypeError` at the first `case` that uses positional patterns.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   inside: {kind: expression_statement, inside: {kind: block, inside: {kind: class_definition}}}

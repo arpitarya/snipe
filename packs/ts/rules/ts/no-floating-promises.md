@@ -16,7 +16,7 @@ A statement that makes a Promise awaits it, returns it, handles its rejection (`
 **Why:** A Promise nobody awaits can reject with nobody listening: the error is lost, or stops the
 process as an unhandled rejection far from the line that caused it.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: call_expression }, { kind: new_expression }]
   inside: { kind: expression_statement, stopBy: neighbor }

@@ -13,7 +13,7 @@ A class constructor does not `return` a value.
 
 **Why:** Returning an object from a constructor replaces the instance `new` made, which surprises every caller.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: '^return\s*[^\s;]'

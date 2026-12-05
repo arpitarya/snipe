@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A `getBy` callback throws once the element is gone, which ends the wait with an error path instead of the removal it is waiting for.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

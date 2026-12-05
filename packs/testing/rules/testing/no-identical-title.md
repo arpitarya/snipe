@@ -15,7 +15,7 @@ Two tests, or two `describe` blocks, in the same block do not share a title.
 
 **Why:** Reports, `-t` filters and snapshots key on the title; a duplicate makes one test indistinguishable from the other.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

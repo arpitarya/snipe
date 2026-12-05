@@ -15,7 +15,7 @@ A `.then()` or `.catch()` callback does not call `callback`, `cb`, `next` or `do
 
 **Why:** Calling a callback from inside a promise runs it inside the promise's error handling: if it throws, the throw becomes a rejection the callback's caller never sees, and the callback may run twice.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, kind: identifier, regex: '^(callback|cb|next|done)$' }

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The assertion tests nothing, and reads as if it did.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

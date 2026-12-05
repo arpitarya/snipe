@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python raises `TypeError` at the `raise` when the cause is not an exception.
 
-```codelaw
+```snipe
 match:
   kind: raise_statement
   has: {field: cause, any: [{kind: string}, {kind: integer}, {kind: float}, {kind: 'true'}, {kind: 'false'}, {kind: list}, {kind: dictionary}, {kind: tuple}]}

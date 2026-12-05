@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Temporal is the standard date-time API, with explicit types for instants, dates and zones.
 
-```codelaw
+```snipe
 match:
   pattern: "Date.now()"
 message: "Read the time through `Temporal.Now`"

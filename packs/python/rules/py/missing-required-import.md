@@ -13,7 +13,7 @@ Every Python file has each import statement listed in `required_imports` (an emp
 
 **Why:** A project that wants every module to start with the same import (`from __future__ import annotations`) keeps that true as files are added.
 
-```codelaw
+```snipe
 native: py/missing-required-import
 ```
 

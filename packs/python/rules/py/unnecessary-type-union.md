@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One `type[...]` reads as the one thing it is.
 
-```codelaw
+```snipe
 match:
   kind: union_type
   all:

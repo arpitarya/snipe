@@ -12,7 +12,7 @@ A triple-quoted docstring with more than one line of text puts its closing quote
 
 **Why:** Closing quotes at the end of the last line are easy to miss when the docstring is edited or extended.
 
-```codelaw
+```snipe
 native: py/new-line-after-last-paragraph
 ```
 

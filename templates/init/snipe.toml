@@ -1,0 +1,4 @@
+#:schema {{schema}}
+# snipe configuration — see `snipe config --print` and SR-CONFIG.
+extends = [{{extends}}]
+{{agents}}

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Arrow functions keep `this`, so an alias is a leftover that hides which object is meant.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   has:

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `int(n)` reads like a pattern that pulls a value out of the object; nothing is pulled out.
 
-```codelaw
+```snipe
 match:
   kind: class_pattern
   all:

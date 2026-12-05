@@ -15,7 +15,7 @@ A `package.json` matches SchemaStore's schema for it: every field has the type a
 
 **Why:** npm and the tools that read `package.json` ignore or misread a field of the wrong shape — a `bin` that is a list, a `files` that is a string, an `engines` range that is a number — so the mistake surfaces later, far from the line that caused it.
 
-```codelaw
+```snipe
 target: $
 assert: { schema: schemas/package }
 message: "$ERROR"
@@ -25,7 +25,7 @@ message: "$ERROR"
 
 1. Read the message: it names the field and the form the schema expects.
 2. Rewrite the value in that form, or remove the field if it was a mistake.
-3. Run `codelaw check` on the file again until it is clean.
+3. Run `snipe check` on the file again until it is clean.
 
 ## Examples
 

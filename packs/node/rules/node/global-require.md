@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A `require()` buried in a function hides a dependency from a reader of the file's head and runs synchronous file I/O the first time the function is called, often on a hot path.
 
-```codelaw
+```snipe
 match:
   pattern: $R($$$A)
   any:

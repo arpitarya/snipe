@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The `typeof` form asserts at run time what the type checker already knows; `expectTypeOf` states it as a type test.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

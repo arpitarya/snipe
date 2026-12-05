@@ -15,7 +15,7 @@ A `<form>` has a submit button, inside it or associated with it by `form=`.
 
 **Why:** Without one there is no visible way to send the form; Enter-to-submit isn't obvious and doesn't work everywhere.
 
-```codelaw
+```snipe
 native: html/form-submit
 ```
 

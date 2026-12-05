@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
-| **Turned on by** | `codelaw:js/size` at `warn` |
+| **Turned on by** | `snipe:js/size` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | `max`, `count_optional_chain`, `ignore_names` |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (splitting a function changes its structure; where to cut and what to call each piece is the author's call) |
@@ -24,26 +24,26 @@ A function's cyclomatic complexity is 1 plus the number of ways control can bran
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**Then extend a preset that turns it on** — `codelaw:js/size` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:js/size` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/size"]
+extends = ["snipe:js/size"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -121,7 +121,7 @@ ignore_names = "^route"
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/js/rules/js/complexity.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/js/rules/js/complexity.cases.md`): the options, the input, and what snipe reports.
 
 #### a function over the limit is reported on its name
 
@@ -285,7 +285,7 @@ function routeRequest(a) {
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -303,7 +303,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -317,13 +317,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/complexity" = { severity = "warn", options = { max = 2 } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/complexity": {"severity": "warn", "options": {"max": 2}}
     }
@@ -333,15 +333,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/complexity: <reason>`
-- **Dated:** `// codelaw-ignore js/complexity expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/complexity: <reason>`
+- **Dated:** `// snipe-ignore js/complexity expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/complexity --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/complexity --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -349,9 +349,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/complexity        # what it wants, why, how to fix
-codelaw check --rule js/complexity   # only this rule
-codelaw config --print --for <file>  # the resolved setting, and where it came from
+snipe explain js/complexity        # what it wants, why, how to fix
+snipe check --rule js/complexity   # only this rule
+snipe config --print --for <file>  # the resolved setting, and where it came from
 ```
 
 ## How to fix
@@ -359,7 +359,7 @@ codelaw config --print --for <file>  # the resolved setting, and where it came f
 1. Find a branch that decides one thing (a `switch` over a kind, a run of `if`s that validate input) and extract it into a well-named function that returns the result.
 2. Replace a long `if`/`else if` chain on one value with a lookup table or a small map of handlers.
 3. Return early on the guard cases so the main path has fewer nested branches.
-4. If the function is complex on purpose, name it in `ignore_names`, or freeze it with `codelaw baseline add --rule js/complexity`.
+4. If the function is complex on purpose, name it in `ignore_names`, or freeze it with `snipe baseline add --rule js/complexity`.
 
 ## Examples
 

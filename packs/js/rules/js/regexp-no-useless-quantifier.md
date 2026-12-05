@@ -12,7 +12,7 @@ A quantifier isn't `{1}`, and doesn't repeat something that matches only the emp
 
 **Why:** It reads as repetition and isn't.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-quantifier
 ```
 

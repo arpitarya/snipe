@@ -13,7 +13,7 @@ JSDoc types use the primitive names `string`, `number`, `boolean`, `symbol`, `bi
 
 **Why:** `String` is the wrapper object, not the primitive a function takes; TypeScript reads `{String}` as that object type, so checked JavaScript types come out wrong.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

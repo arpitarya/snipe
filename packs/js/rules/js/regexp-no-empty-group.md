@@ -13,7 +13,7 @@ A group holds something: `(?:)` and `()` match only the empty string.
 
 **Why:** An empty group is noise or a forgotten edit.
 
-```codelaw
+```snipe
 native: js/regexp-no-empty-group
 ```
 

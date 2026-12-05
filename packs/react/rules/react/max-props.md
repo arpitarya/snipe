@@ -17,7 +17,7 @@ A function component takes at most `max` props (8 by default). The props are cou
 
 **Why:** Every prop is a decision made at each place the component is rendered, and a component with a dozen has no single job. Props that always travel together are one thing with a name.
 
-```codelaw
+```snipe
 native: react/max-props
 ```
 
@@ -26,7 +26,7 @@ native: react/max-props
 1. Group props that always travel together into one object prop (`user={user}` instead of `id`, `name`, `email`).
 2. Pass children instead of a prop per slot (`<Card><Header /></Card>`).
 3. Split the component if its props fall into two sets used by different parts.
-4. If the component is wide on purpose, name it in `ignore_names`, or freeze it with `codelaw baseline add --rule react/max-props`.
+4. If the component is wide on purpose, name it in `ignore_names`, or freeze it with `snipe baseline add --rule react/max-props`.
 
 ## Examples
 

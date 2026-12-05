@@ -13,7 +13,7 @@ An assignment of the form `a = a || b` (or `&&`, `??`) uses the logical assignme
 
 **Why:** The short form names `a` once and assigns only when needed.
 
-```codelaw
+```snipe
 
 match:
   any:

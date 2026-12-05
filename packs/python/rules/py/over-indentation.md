@@ -12,7 +12,7 @@ Every line of a multi-line docstring after the first is indented deeper than the
 
 **Why:** A docstring pushed to the right of its quotes looks like an indented block (a code example, a quotation) when it is not.
 
-```codelaw
+```snipe
 native: py/over-indentation
 ```
 

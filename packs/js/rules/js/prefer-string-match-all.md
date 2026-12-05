@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The loop says it visits every match; the `exec` form makes the reader check it terminates.
 
-```codelaw
+```snipe
 match:
   kind: while_statement
   any:

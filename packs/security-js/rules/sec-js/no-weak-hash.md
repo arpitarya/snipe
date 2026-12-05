@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** MD5 and SHA-1 collide: two inputs with one hash can be made, so a signature, a certificate fingerprint or a password hash built on them can be forged (CWE-327).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: createHash($A)

@@ -17,7 +17,7 @@ Elements don't have a `style` attribute, except one that only sets `display` or 
 
 **Why:** Inline styles can't be reused, override stylesheets with high specificity, and are blocked by a strict Content Security Policy.
 
-```codelaw
+```snipe
 native: html/no-inline-style
 ```
 

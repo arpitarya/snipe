@@ -12,7 +12,7 @@ An arrow whose concise body spans more than one line is rewritten as a block wit
 
 **Why:** A concise body reads as one expression; once it spans lines, a block with `return` shows where it starts and ends.
 
-```codelaw
+```snipe
 native: js/consistent-arrow-return-style
 ```
 

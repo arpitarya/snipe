@@ -13,7 +13,7 @@ A URL's `protocol` is compared with a scheme ending in `:` (`"https:"`).
 
 **Why:** `URL#protocol` and `location.protocol` include the trailing colon, so `"https"` never matches.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   has:

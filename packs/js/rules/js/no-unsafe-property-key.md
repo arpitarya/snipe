@@ -14,7 +14,7 @@ A property key is a string or a symbol; anything else is converted first. An obj
 
 **Why:** Two different objects used as keys silently overwrite each other.
 
-```codelaw
+```snipe
 utils:
   bad:
     any:

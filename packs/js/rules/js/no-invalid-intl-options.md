@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A misspelt option fails silently: the output just isn't formatted as intended.
 
-```codelaw
+```snipe
 match:
   kind: property_identifier
   inside:

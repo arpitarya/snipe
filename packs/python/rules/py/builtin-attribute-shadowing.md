@@ -14,7 +14,7 @@ A method or attribute of a class takes the name of a Python builtin and the clas
 
 **Why:** `def repeat(self) -> list[int]` after `def list(self)` annotates with the method, not the builtin type.
 
-```codelaw
+```snipe
 native: py/builtin-attribute-shadowing
 ```
 

@@ -14,7 +14,7 @@ Each name a `@template` declares is used somewhere the block documents: in the t
 
 **Why:** An unused type parameter documents nothing, and usually means the `@param` that used it was renamed or removed.
 
-```codelaw
+```snipe
 native: js/jsdoc-check-template-names
 ```
 

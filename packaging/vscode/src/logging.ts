@@ -6,7 +6,7 @@ export type Level = "error" | "warn" | "info" | "debug";
 
 export const LEVELS: Level[] = ["error", "warn", "info", "debug"];
 
-/** `codelaw.logLevel`, or `info` for anything else. */
+/** `snipe.logLevel`, or `info` for anything else. */
 export function parseLevel(v: unknown): Level {
   return LEVELS.includes(v as Level) ? (v as Level) : "info";
 }
@@ -50,7 +50,7 @@ export interface DebugInfo {
 /** The text *Copy debug info* puts on the clipboard. */
 export function renderDebugInfo(d: DebugInfo): string {
   const out = [
-    "codelaw debug info",
+    "snipe debug info",
     `extension: ${d.extension}`,
     `vscode: ${d.vscode}`,
     `os: ${d.os}`,
@@ -60,7 +60,7 @@ export function renderDebugInfo(d: DebugInfo): string {
     ...d.tried.map((t) => `  ${t.source}: ${t.path} - ${t.verdict}`),
     `workspace folders: ${d.folders.join(", ") || "none"}`,
     "settings:",
-    ...Object.entries(d.settings).map(([k, v]) => `  codelaw.${k}: ${JSON.stringify(v)}`),
+    ...Object.entries(d.settings).map(([k, v]) => `  snipe.${k}: ${JSON.stringify(v)}`),
     `last ${d.log.length} log lines:`,
     ...d.log,
   ];

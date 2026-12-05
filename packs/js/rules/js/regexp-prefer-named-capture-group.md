@@ -14,7 +14,7 @@ A capturing group has a name: `(?<year>\d{4})`, not `(\d{4})`.
 
 **Why:** A name says what the group holds; a number doesn't.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-named-capture-group
 ```
 

@@ -13,7 +13,7 @@ An inline `<svg>` has a `<title>` inside it, an `aria-label` or `aria-labelledby
 
 **Why:** Screen readers announce an unlabelled SVG as "image" with no name, or read out its raw contents.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_self_closing_element

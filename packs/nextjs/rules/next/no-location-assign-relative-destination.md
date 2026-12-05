@@ -14,7 +14,7 @@ An in-app path is navigated to with the router, not by assigning to `location`.
 
 **Why:** Assigning to `location` reloads the whole app instead of navigating on the client.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: window.location = $D

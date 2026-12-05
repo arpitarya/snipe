@@ -14,7 +14,7 @@ A value from the request is not the receiver of `.format`.
 
 **Why:** A field such as `{obj.__class__.__init__.__globals__[SECRET]}` reads attributes of the arguments, so the client reads secrets (CWE-134). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   any: [{ pattern: '$V.format($$$A)' }, { pattern: '$V.format_map($$$A)' }]
 where: { $V: { from_source: { tables: [sources/django, sources/flask, sources/fastapi] } } }

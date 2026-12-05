@@ -14,7 +14,7 @@ A literal is not called as a function.
 
 **Why:** It always throws a TypeError; usually a missing operator or a missing line break before a parenthesis.
 
-```codelaw
+```snipe
 
 match:
   kind: call_expression

@@ -14,7 +14,7 @@ An assignment is not written `x =+ y`, `x =- y` or `x =! y` with no space after 
 
 **Why:** These are a typo for a compound operator or a comparison, and assign the wrong value without an error.
 
-```codelaw
+```snipe
 
 match:
   kind: assignment_expression

@@ -13,7 +13,7 @@ In a condition, `x and False` is always false and is written `False`.
 
 **Why:** The branch never runs; the `and False` is usually left over from debugging.
 
-```codelaw
+```snipe
 match:
   pattern: $X and False
   inside: {any: [{kind: if_statement}, {kind: elif_clause}, {kind: while_statement}]}

@@ -14,7 +14,7 @@ Unpacking a dict literal's keys into a different number of targets — `a, b = {
 
 **Why:** The unpacking raises `ValueError` the first time it runs.
 
-```codelaw
+```snipe
 native: py/unbalanced-dict-unpacking
 ```
 

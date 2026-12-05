@@ -16,7 +16,7 @@ A rule whose selector is named in `list` doesn't declare the properties listed f
 
 **Why:** A project reserves some properties for its components.
 
-```codelaw
+```snipe
 native: css/rule-selector-property-disallowed-list
 ```
 

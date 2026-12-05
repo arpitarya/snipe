@@ -12,7 +12,7 @@ An element repeated in a row is written with a quantifier when that is shorter: 
 
 **Why:** The count is visible at a glance.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-quantifier
 ```
 

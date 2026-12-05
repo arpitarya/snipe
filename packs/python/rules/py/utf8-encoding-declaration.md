@@ -12,7 +12,7 @@ A `# -*- coding: utf-8 -*-` declaration on one of the first two lines is removed
 
 **Why:** UTF-8 is Python 3's default source encoding.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '^#.*coding[:=]\s*(utf-?8|UTF-?8)\b'

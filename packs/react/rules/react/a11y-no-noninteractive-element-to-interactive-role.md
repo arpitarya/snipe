@@ -13,7 +13,7 @@ A non-interactive element (`<h1>`, `<p>`, `<img>`, `<main>`, …) is not given a
 
 **Why:** The element looks usable to assistive technology but gets none of a native control's keyboard behaviour.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

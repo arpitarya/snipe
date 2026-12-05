@@ -2,9 +2,9 @@
 """The one version (L6 decision 9; SR-PACKAGES decision 7).
 
 The version lives in ONE file: `Cargo.toml` [workspace.package] `version`.
-Every npm and PyPI manifest — the skills package's and its `codelaw-skills.json`
+Every npm and PyPI manifest — the skills package's and its `snipe-skills.json`
 included (W-77) — is generated from it by `scripts/package.py`; the
-only other copies are the `packs/*/codelaw-pack.toml` files and the editor
+only other copies are the `packs/*/snipe-pack.toml` files and the editor
 extension's `packaging/vscode/package.json` and `package-lock.json`, and the
 GitHub Action's default `version` in `action.yml` (W-97: the release tag is the
 Action's contract), which this script writes and checks (W-27).
@@ -12,7 +12,7 @@ Action's contract), which this script writes and checks (W-27).
     python3 scripts/version.py                     print the version
     python3 scripts/version.py --set 0.2.0         write it everywhere
     python3 scripts/version.py --check             every copy agrees (W-18)
-    python3 scripts/version.py --check --tag v0.2.0 --binary target/release/codelaw
+    python3 scripts/version.py --check --tag v0.2.0 --binary target/release/snipe
 
 Python 3.9 syntax on purpose (work/MACHINE.md): no tomllib, so the few lines
 read here are matched by pattern, and a file that stops matching is an error.
@@ -28,11 +28,11 @@ for _s in (sys.stdout, sys.stderr):  # ✔/✗ on a Windows console
     _s.reconfigure(encoding="utf-8")
 CARGO = ROOT / "Cargo.toml"
 LOCK = ROOT / "Cargo.lock"
-PACKS = sorted((ROOT / "packs").glob("*/codelaw-pack.toml"))
+PACKS = sorted((ROOT / "packs").glob("*/snipe-pack.toml"))
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(-(alpha|beta|rc)\.\d+)?$")  # a pre-release PyPI can also take (package.pep440)
 WORKSPACE_VERSION = re.compile(r'(\[workspace\.package\][^\[]*?\nversion = ")([^"]+)(")', re.S)
 PACK_VERSION = re.compile(r'(?m)^(version = ")([^"]+)(")')
-PACK_MIN = re.compile(r'(?m)^min_codelaw = "([^"]+)"')
+PACK_MIN = re.compile(r'(?m)^min_snipe = "([^"]+)"')
 # The editor extension (SR-PACKAGES decisions 6 and 7): its manifest is
 # hand-kept source, not generated, so its version is a copy written here.
 # Each pattern names one `"version"` line: the manifest's own, and in the lock
@@ -42,11 +42,11 @@ VSCODE_COPIES = [
     (VSCODE / "package.json", re.compile(r'(?m)(^  "version": ")([^"]+)(")')),
     (VSCODE / "package-lock.json", re.compile(r'(?m)(^  "version": ")([^"]+)(")')),
     (VSCODE / "package-lock.json", re.compile(r'(\n    "": \{\n      "name": "[^"]+",\n      "version": ")([^"]+)(")')),
-    # The schema Even Better TOML gets for codelaw.toml: this version's tag (W-157).
-    (VSCODE / "package.json", re.compile(r'(raw\.githubusercontent\.com/arpitarya/codelaw/v)([^/"]+)(/crates/codelaw-config/codelaw\.schema\.json)')),
+    # The schema Even Better TOML gets for snipe.toml: this version's tag (W-157).
+    (VSCODE / "package.json", re.compile(r'(raw\.githubusercontent\.com/arpitarya/snipe/v)([^/"]+)(/crates/snipe-config/snipe\.schema\.json)')),
 ]
-# The GitHub Action (SR-PACKAGES decision 15, W-97): `uses: arpitarya/codelaw@v<v>`
-# installs codelaw <v> because its `version` input defaults to the tag's version.
+# The GitHub Action (SR-PACKAGES decision 15, W-97): `uses: arpitarya/snipe@v<v>`
+# installs snipe <v> because its `version` input defaults to the tag's version.
 ACTION_COPIES = [
     (ROOT / "action.yml", re.compile(r"(?m)(^    default: ')([^']+)(' # scripts/version\.py writes this line$)")),
 ]
@@ -118,9 +118,9 @@ def check(tag=None, binary=None):
             bad.append(f"{p.relative_to(ROOT)}: version {got} != {v}")
         mn = PACK_MIN.search(t)
         if not mn:
-            bad.append(f"{p.relative_to(ROOT)}: no min_codelaw")
+            bad.append(f"{p.relative_to(ROOT)}: no min_snipe")
         elif key(mn.group(1)) > key(v):
-            bad.append(f"{p.relative_to(ROOT)}: min_codelaw {mn.group(1)} is newer than the engine {v}")
+            bad.append(f"{p.relative_to(ROOT)}: min_snipe {mn.group(1)} is newer than the engine {v}")
     for p, pat in VSCODE_COPIES + ACTION_COPIES:
         m = pat.search(p.read_text(encoding="utf-8"))
         got = m.group(2) if m else None
@@ -133,8 +133,8 @@ def check(tag=None, binary=None):
         bad.append(f"release tag {tag} != version {v} — run `python3 scripts/version.py --set {tag.lstrip('v')}` first")
     if binary is not None:
         out = subprocess.run([binary, "--version"], capture_output=True, text=True).stdout.strip()
-        if out != f"codelaw {v}":
-            bad.append(f"{binary} --version says `{out}`, not `codelaw {v}`")
+        if out != f"snipe {v}":
+            bad.append(f"{binary} --version says `{out}`, not `snipe {v}`")
     if bad:
         fail("the version copies disagree:\n  " + "\n  ".join(bad))
     print(f"✔ version {v}: Cargo.toml, Cargo.lock, {len(PACKS)} packs, the editor extension, the GitHub Action" + (", the tag" if tag else "") + (", the binary" if binary else ""))

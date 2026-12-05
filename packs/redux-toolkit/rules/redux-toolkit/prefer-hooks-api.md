@@ -15,7 +15,7 @@ since: 0.1.0
 **Why:** The hooks are simpler to read and type than `connect`'s wrapper and its `mapState` and `mapDispatch`
 props. *Style Guide, Priority B: Use the React-Redux Hooks API.*
 
-```codelaw
+```snipe
 match:
   kind: import_specifier
   has: { field: name, regex: ^connect$ }

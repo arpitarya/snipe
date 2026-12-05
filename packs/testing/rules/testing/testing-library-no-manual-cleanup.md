@@ -15,7 +15,7 @@ A test does not import or call Testing Library's `cleanup`: the framework packag
 
 **Why:** Calling it again is redundant at best, and with some runners it unmounts before the test's own `afterEach` runs.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ An `<img>`'s `alt` does not contain the words image, photo or picture.
 
 **Why:** Screen readers already announce an image as one; "image of" is said twice.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^alt=["''].*\b([Ii][Mm][Aa][Gg][Ee]|[Pp][Hh][Oo][Tt][Oo]|[Pp][Ii][Cc][Tt][Uu][Rr][Ee])\b'

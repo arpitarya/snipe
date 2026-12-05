@@ -14,7 +14,7 @@ JSX element names have no namespace (`<svg:circle>`); React does not support the
 
 **Why:** React renders a namespaced name as an unknown element, and the namespace is lost.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: jsx_opening_element }, { kind: jsx_self_closing_element }]
   has: { field: name, kind: jsx_namespace_name, pattern: $N }

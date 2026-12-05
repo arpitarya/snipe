@@ -14,7 +14,7 @@ A function or arrow inside a loop (at any depth) is reported at its head when it
 
 **Why:** All the functions share the one variable, so when they run they see its last value.
 
-```codelaw
+```snipe
 native: js/function-inside-loop
 ```
 

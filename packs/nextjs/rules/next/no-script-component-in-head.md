@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `next/script` manages where the script goes; inside `next/head` it is not loaded as intended.
 
-```codelaw
+```snipe
 match:
   any: [{kind: jsx_opening_element}, {kind: jsx_self_closing_element}]
   has: { field: name, regex: '^Script$' }

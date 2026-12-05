@@ -14,7 +14,7 @@ A component's prop isn't an object literal written in place: `<Map center={{ x: 
 
 **Why:** It is a new object every render, so the child always re-renders.
 
-```codelaw
+```snipe
 native: react/jsx-no-new-object-as-prop
 ```
 

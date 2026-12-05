@@ -15,7 +15,7 @@ not on the object being tested.
 **Why:** An object can shadow these methods, or have no prototype at all, and then the call breaks
 or lies.
 
-```codelaw
+```snipe
 match:
   pattern: $O.$M($$$ARGS)
 constraints:

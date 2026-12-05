@@ -13,7 +13,7 @@ Each key appears once in a JSON object. Keys are compared by value, so `"a"` and
 
 **Why:** RFC 8259 leaves duplicate keys undefined: most parsers keep the last value and silently drop the first, others keep the first or refuse the file.
 
-```codelaw
+```snipe
 native: json/no-duplicate-keys
 ```
 

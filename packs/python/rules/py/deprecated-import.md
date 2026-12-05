@@ -14,7 +14,7 @@ A `from … import …` takes a name from a module it has left: `collections` fo
 
 **Why:** The old location may be removed, and a name from `typing_extensions` that the standard library has takes a dependency for nothing.
 
-```codelaw
+```snipe
 native: py/deprecated-import
 ```
 

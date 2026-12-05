@@ -13,7 +13,7 @@ Comparisons with `null` use `===` or `!==`.
 
 **Why:** `== null` also matches `undefined`, which is either a hidden intention or a bug.
 
-```codelaw
+```snipe
 match:
   any:
     - all: [{ pattern: "$A == null" }, { pattern: $M1 }]

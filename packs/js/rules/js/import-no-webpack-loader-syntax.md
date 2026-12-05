@@ -14,7 +14,7 @@ A module path names only the module (`./styles.css`), never a chain of webpack l
 
 **Why:** Inline loaders tie the code to webpack: another bundler, a test runner or a type checker cannot resolve the path, and the loaders are configured in two places.
 
-```codelaw
+```snipe
 utils:
   source:
     kind: string

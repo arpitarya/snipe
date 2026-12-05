@@ -13,7 +13,7 @@ A non-interactive DOM element with an `onClick` also has an `onKeyDown`, `onKeyU
 
 **Why:** Keyboard users cannot click; without a key handler the action is out of their reach.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

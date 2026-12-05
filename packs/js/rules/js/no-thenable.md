@@ -14,7 +14,7 @@ An object literal, a class or a module does not define a member called `then`.
 
 **Why:** `await` and `Promise.resolve` call any `then` they find, so the object is silently treated as a promise.
 
-```codelaw
+```snipe
 
 match:
   any:

@@ -13,7 +13,7 @@ The minor version is read from `sys.version_info[1]`, not `sys.version[2]`.
 
 **Why:** `sys.version[2]` is one character: `"1"` on Python 3.10.
 
-```codelaw
+```snipe
 match:
   pattern: sys.version[2]
 message: "`sys.version[2]` breaks on 3.10; use `sys.version_info[1]`"

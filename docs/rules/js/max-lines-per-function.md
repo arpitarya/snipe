@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
-| **Turned on by** | `codelaw:js/size` at `warn` |
+| **Turned on by** | `snipe:js/size` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | `max`, `skip_blank_lines`, `skip_comments`, `include_nested`, `include_iife`, `ignore_names` |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (extracting part of a function changes its structure; where to cut and what to call the piece is the author's call) |
@@ -31,26 +31,26 @@ itself: a test suite's `describe` callback is long on purpose, so exempt it with
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**Then extend a preset that turns it on** — `codelaw:js/size` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:js/size` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/size"]
+extends = ["snipe:js/size"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -167,7 +167,7 @@ ignore_names = "^(test|it|describe)"
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/js/rules/js/max-lines-per-function.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/js/rules/js/max-lines-per-function.cases.md`): the options, the input, and what snipe reports.
 
 #### a function declaration
 
@@ -575,7 +575,7 @@ function a() {
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -593,7 +593,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -607,13 +607,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/max-lines-per-function" = { severity = "warn", options = { max = 2 } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/max-lines-per-function": {"severity": "warn", "options": {"max": 2}}
     }
@@ -623,15 +623,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/max-lines-per-function: <reason>`
-- **Dated:** `// codelaw-ignore js/max-lines-per-function expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/max-lines-per-function: <reason>`
+- **Dated:** `// snipe-ignore js/max-lines-per-function expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/max-lines-per-function --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/max-lines-per-function --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -639,16 +639,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/max-lines-per-function       # what it wants, why, how to fix
-codelaw check --rule js/max-lines-per-function  # only this rule
-codelaw config --print --for <file>             # the resolved setting, and where it came from
+snipe explain js/max-lines-per-function       # what it wants, why, how to fix
+snipe check --rule js/max-lines-per-function  # only this rule
+snipe config --print --for <file>             # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
 1. Find a block inside the function that does one thing (a loop body, a branch, a run of statements that build one value).
 2. Extract it into a well-named function, and pass in what it reads.
-3. Repeat until each piece fits `max`. If the function is long on purpose, name it in `ignore_names`, or freeze it with `codelaw baseline add --rule js/max-lines-per-function`.
+3. Repeat until each piece fits `max`. If the function is long on purpose, name it in `ignore_names`, or freeze it with `snipe baseline add --rule js/max-lines-per-function`.
 
 ## Examples
 

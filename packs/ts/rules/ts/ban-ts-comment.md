@@ -16,7 +16,7 @@ says why the error is expected.
 **Why:** `@ts-ignore` hides an error for good, even after the code it excused changes; `@ts-expect-
 error` fails as soon as the error is gone.
 
-```codelaw
+```snipe
 match:
   kind: comment
   any:

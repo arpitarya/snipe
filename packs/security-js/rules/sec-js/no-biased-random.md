@@ -13,7 +13,7 @@ A random byte or integer from `crypto.randomBytes` is not reduced with `%`; `cry
 
 **Why:** `byte % 6` makes some results more likely than others (256 is not a multiple of 6), which weakens a token, a die or a shuffle (CWE-327).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: crypto.randomBytes($N)[$I] % $K

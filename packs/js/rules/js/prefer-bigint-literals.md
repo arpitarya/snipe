@@ -12,7 +12,7 @@ A `BigInt` of an integer literal, or of a string of decimal digits, is written a
 
 **Why:** The literal is shorter and is a constant the reader sees at once; the call does the same work at run time.
 
-```codelaw
+```snipe
 match:
   pattern: "$FN($A)"
 constraints:

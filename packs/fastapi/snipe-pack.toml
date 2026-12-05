@@ -1,0 +1,6 @@
+name = "snipe-rules-fastapi"
+version = "0.5.1"
+min_snipe = "0.4.0"
+languages = ["python"]
+presets = ["fastapi/recommended"]
+description = "snipe's rules for FastAPI code, from Ruff's `FAST` rules (Ruff 0.16.9); PyPI only (SR-RULE-PACKS)"

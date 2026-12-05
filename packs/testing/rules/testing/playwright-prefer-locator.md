@@ -14,7 +14,7 @@ An action or query on a selector is made through a locator: `page.locator(sel).c
 
 **Why:** The page-level selector methods are discouraged: a locator is strict, re-finds the element and composes with filters.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

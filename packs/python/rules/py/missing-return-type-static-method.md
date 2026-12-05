@@ -14,7 +14,7 @@ A method marked `@staticmethod` has a return annotation.
 
 **Why:** An annotated return type lets a type checker check every caller, and tells the reader what comes back.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

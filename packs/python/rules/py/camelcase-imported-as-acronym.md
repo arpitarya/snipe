@@ -14,7 +14,7 @@ An imported CamelCase name is not aliased to its capital letters: `from xml.etre
 
 **Why:** An acronym alias reads as a constant and says nothing about what it names.
 
-```codelaw
+```snipe
 match:
   kind: aliased_import
   all:

@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-spell` (npm) · `codelaw-rules-spell` (PyPI) |
+| **Pack** | `@snipe/rules-spell` (npm) · `snipe-rules-spell` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, Python, JSON, YAML, TOML, Markdown, CSS, SCSS, HTML |
-| **Turned on by** | `codelaw:spell/strict` at `warn` |
+| **Turned on by** | `snipe:spell/strict` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (a word no list holds is often a real name, a product or a term of the trade; the nearest dictionary word is a guess the author confirms) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (a word no list holds is often a real name, a product or a term of the trade; the nearest dictionary word is a guess the author confirms) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Ported from** | `pylint/wrong-spelling-in-comment`, `pylint/wrong-spelling-in-docstring` |
@@ -20,32 +20,32 @@
 
 A word in a comment, a docstring, a prose string, Markdown text, HTML text or an HTML `alt`, `title`, `aria-label` or `placeholder`, or a string value of JSON, YAML or TOML is in no word list: not in the pack's dictionary (SCOWL's US and British English up to size 60, with every form written out, plus the software terms), not on the known-typo list (`spell/known-typo` reports those) and not in `[spell] words`. A word in capitals is an acronym and is not checked; so are words shorter than four letters and every token `spell/known-typo` skips (URLs, paths, identifiers, hashes, template tags); a text that is not English, as `spell/known-typo` judges it, is not checked.
 
-**Why:** the known-typo list catches the misspellings codelaw can predict; the dictionary catches the rest (`seperately`, `responce`). It is in `spell/strict`, not `spell/recommended`, because code is full of real words no dictionary holds.
+**Why:** the known-typo list catches the misspellings snipe can predict; the dictionary catches the rest (`seperately`, `responce`). It is in `spell/strict`, not `spell/recommended`, because code is full of real words no dictionary holds.
 
 The fix replaces the word with the nearest dictionary word: fewest edits (Damerau-Levenshtein, at most two, the first letter kept), then the commoner word, then alphabetical order. The message names up to three.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-spell
-pip install codelaw-rules-spell
+npm install --save-dev @snipe/rules-spell
+pip install snipe-rules-spell
 ```
 
-**Then extend a preset that turns it on** — `codelaw:spell/strict` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:spell/strict` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:spell/strict"]
+extends = ["snipe:spell/strict"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -71,7 +71,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -85,13 +85,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "spell/unknown-word" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "spell/unknown-word": {"severity": "warn"}
     }
@@ -101,19 +101,19 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore spell/unknown-word: <reason>`
-- **Python:** `# codelaw-ignore spell/unknown-word: <reason>`
+- **JavaScript:** `// snipe-ignore spell/unknown-word: <reason>`
+- **Python:** `# snipe-ignore spell/unknown-word: <reason>`
 - **JSON** has no comments: switch the rule off for the file with a scope, or use the baseline.
-- **Markdown:** `<!-- codelaw-ignore spell/unknown-word: <reason> -->`
-- **CSS:** `/* codelaw-ignore spell/unknown-word: <reason> */`
-- **Dated:** `// codelaw-ignore spell/unknown-word expires=2026-12-31 by=you@example.com: <reason>`
+- **Markdown:** `<!-- snipe-ignore spell/unknown-word: <reason> -->`
+- **CSS:** `/* snipe-ignore spell/unknown-word: <reason> */`
+- **Dated:** `// snipe-ignore spell/unknown-word expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule spell/unknown-word --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule spell/unknown-word --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -121,16 +121,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain spell/unknown-word       # what it wants, why, how to fix
-codelaw check --rule spell/unknown-word  # only this rule
-codelaw config --print --for <file>      # the resolved setting, and where it came from
+snipe explain spell/unknown-word       # what it wants, why, how to fix
+snipe check --rule spell/unknown-word  # only this rule
+snipe config --print --for <file>      # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. If the word is misspelled, run `codelaw fix --unsafe` to take the first suggestion, or write the word the message names that you meant.
-2. If the word is right (a name, a product, a term of your trade), add it to the root `codelaw.toml`: `[spell]` `words = ["kubectl"]`. `spell/suspicious-word` checks the list.
-3. For a one-off, excuse the line: `// codelaw-ignore spell/unknown-word: <reason>`.
+1. If the word is misspelled, run `snipe fix --unsafe` to take the first suggestion, or write the word the message names that you meant.
+2. If the word is right (a name, a product, a term of your trade), add it to the root `snipe.toml`: `[spell]` `words = ["kubectl"]`. `spell/suspicious-word` checks the list.
+3. For a one-off, excuse the line: `// snipe-ignore spell/unknown-word: <reason>`.
 
 ## Examples
 

@@ -13,7 +13,7 @@ Arrays are built with literals; `new Array(n)` with one argument (a length) is a
 **Why:** `new Array(a, b)` and `new Array(n)` mean different things, and the literal says what it
 means.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: new Array($$$ARGS)

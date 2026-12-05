@@ -12,7 +12,7 @@ The content of a docstring section starts on the line after its header (or its u
 
 **Why:** A blank line after the header ends the section as far as the section parsers go.
 
-```codelaw
+```snipe
 native: py/blank-lines-between-header-and-content
 ```
 

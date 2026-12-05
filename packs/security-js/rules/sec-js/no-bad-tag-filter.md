@@ -13,7 +13,7 @@ A regular expression is not used to strip or test HTML tags (`/<script>/`, `/<[^
 
 **Why:** HTML is not regular: `<script >`, `<SCRIPT>`, `<scr<script>ipt>` and a tag split across lines slip past a pattern, and what is left still runs (CWE-116, CWE-185).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: $S.replace($RE, $R)

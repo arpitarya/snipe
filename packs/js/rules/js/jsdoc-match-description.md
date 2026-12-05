@@ -14,7 +14,7 @@ The description of a function's JSDoc block, when it has one, starts with a capi
 
 **Why:** Descriptions are rendered as prose in hovers and generated docs; a consistent sentence form reads as finished documentation rather than a note.
 
-```codelaw
+```snipe
 utils:
   fn-value:
     has:

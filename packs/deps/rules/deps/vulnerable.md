@@ -9,7 +9,7 @@ stability: preview
 since: 0.5.0
 ---
 
-Every version a project installs — each dependency of a `package.json` or `pyproject.toml`, and every package its lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `uv.lock`, `poetry.lock`) installs through them — is compared with the advisories in `.codelaw/deps-snapshot.json`, which `codelaw deps refresh` wrote from the enabled `[deps] advisory_sources`. The rule reads only that file and the lockfiles; it never reads the network, so `check` gives the same answer offline. With no snapshot, or one that holds no advisories, nothing is reported (`deps/incomplete-scan` says why).
+Every version a project installs — each dependency of a `package.json` or `pyproject.toml`, and every package its lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `uv.lock`, `poetry.lock`) installs through them — is compared with the advisories in `.snipe/deps-snapshot.json`, which `snipe deps refresh` wrote from the enabled `[deps] advisory_sources`. The rule reads only that file and the lockfiles; it never reads the network, so `check` gives the same answer offline. With no snapshot, or one that holds no advisories, nothing is reported (`deps/incomplete-scan` says why).
 
 The finding names the worst advisory, its severity and CVE, how many more there are, and the version to move to: the **lowest known-clean** version above the one in use — a version no merged advisory affects and an advisory source covered — that is not deprecated or yanked and is at least `[deps] min_release_age` old, **inside the major in use first**. When the major has none, the lowest clean version above it is offered and the message says it is a new major. A fixed version no source covered is named but never offered ("not verified clean"); with no fixed version at all, the fix is manual.
 
@@ -33,14 +33,14 @@ Every message ends with the install to run (`npm install`, `uv lock`, …) and t
 
 **Why:** A vulnerable version stays exploitable until someone moves it, and the version that fixes one advisory can carry another; the lowest version every source leaves clean is the smallest safe change.
 
-```codelaw
+```snipe
 native: deps/vulnerable
 ```
 
 ## How to fix
 
-1. Run `codelaw fix --unsafe` to move the range (or add the override) to the version named, or make the same edit by hand.
-2. Run the install the message names (`npm install`, `pnpm install`, `yarn install`, `uv lock`, `poetry lock`) so the lockfile follows; codelaw never runs installers.
+1. Run `snipe fix --unsafe` to move the range (or add the override) to the version named, or make the same edit by hand.
+2. Run the install the message names (`npm install`, `pnpm install`, `yarn install`, `uv lock`, `poetry lock`) so the lockfile follows; snipe never runs installers.
 3. For a new major, read the package's changelog and update the code that uses it.
 4. With no clean version: replace the package, remove it, or add a dated `[deps] ignore` entry naming the advisory, with a reason.
 
@@ -51,7 +51,7 @@ native: deps/vulnerable
 #### Don't
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -74,7 +74,7 @@ native: deps/vulnerable
 #### Do
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -99,7 +99,7 @@ native: deps/vulnerable
 #### Don't
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {
@@ -120,7 +120,7 @@ dependencies = ["jinja2>=3.1.2"]
 #### Do
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {

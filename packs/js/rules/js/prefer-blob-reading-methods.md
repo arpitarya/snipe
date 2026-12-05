@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The `Blob` methods return a promise directly, without the event dance.
 
-```codelaw
+```snipe
 
 match:
   kind: call_expression

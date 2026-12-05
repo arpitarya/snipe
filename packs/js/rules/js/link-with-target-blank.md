@@ -13,7 +13,7 @@ A JSX link to an external URL with `target="_blank"` has `rel="noopener"`.
 
 **Why:** Without it, the new page can navigate the opener with `window.opener.location`, a phishing vector.
 
-```codelaw
+```snipe
 
 match:
   kind: jsx_attribute

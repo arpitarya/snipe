@@ -13,7 +13,7 @@ Two or more `xs.append(a)` statements in a row on a name bound once to a list (a
 
 **Why:** One call says what the statements say together, and the list is grown once.
 
-```codelaw
+```snipe
 native: py/repeated-append
 ```
 

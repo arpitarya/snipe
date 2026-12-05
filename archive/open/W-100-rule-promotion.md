@@ -18,7 +18,7 @@ ball: done
 |---|---|---|---|
 | 1 | The promotion criterion in a record: a rule is `stable` after N pinned corpus repos with zero false positives against its source tool's verdict, and its fix verified | "every rule is preview" stops being an objection | ✅ ratified 2026-10-27 as proposed — [SR-RULE-AUTHORING](../../records/0113_rule-authoring.md) decision 6a; `scripts/corpus.json` `promotion.ratified` |
 | 2 | The corpus CI job reports per-rule agreement; a script proposes promotions; the change lands as a diff to `stability:` | promotion is evidence, not opinion | ✅ `scripts/corpus.py promote` (report; `--write --run <url>` flips `stability:` and records the run, refused while unratified); CI's `corpus` job writes the report to its summary. Per-rule agreement *with the source tool* is not built: that tool in CI is an L11 ruling (W-99's) |
-| 3 | First batch promoted; README FAQ updated | users see stable rules | ✅ 2026-10-28: 42 `css` rules `stable`, on [CI run 40622778075](https://github.com/arpitarya/codelaw/actions/runs/40622778075) (green on main at `644a37d`, its `corpus` job included); README FAQ's first sentence, roadmap row, USAGE and CHANGELOG updated |
+| 3 | First batch promoted; README FAQ updated | users see stable rules | ✅ 2026-10-28: 42 `css` rules `stable`, on [CI run 40622778075](https://github.com/arpitarya/snipe/actions/runs/40622778075) (green on main at `644a37d`, its `corpus` job included); README FAQ's first sentence, roadmap row, USAGE and CHANGELOG updated |
 
 **Arpit, 2026-10-27 (voice docket; written 2026-10-28):** *"Ratify."* — decision 6a as proposed: ≥ 3 corpus repos and ≥ 10 files; no false positive, zero findings counting; the fix held level 4; ≥ 1 release in preview. Put with it: 326 of 620 preview rules pass at these values, all through zero findings, and every rule already carries its own tests.
 
@@ -30,7 +30,7 @@ Why: a platform team's first objection is "every rule is `preview`" (README FAQ)
 
 ## Definition of done
 
-- ✅ At least one pack's first batch is `stable` with the corpus run that proved it named in each rule's history. — 42 `css` rules carry `stability: stable`; each is in `scripts/corpus.json` `promotion.promoted` with `{"on": "2026-10-28", "run": "https://github.com/arpitarya/codelaw/actions/runs/40622778075"}`; their pages under `docs/rules/css/` say `stable`.
+- ✅ At least one pack's first batch is `stable` with the corpus run that proved it named in each rule's history. — 42 `css` rules carry `stability: stable`; each is in `scripts/corpus.json` `promotion.promoted` with `{"on": "2026-10-28", "run": "https://github.com/arpitarya/snipe/actions/runs/40622778075"}`; their pages under `docs/rules/css/` say `stable`.
 
 ## Record affected
 
@@ -56,7 +56,7 @@ Rule on decision 6a's four values: say **"ratify 6a as proposed"**, or give the 
 
 **Dry run first** (`corpus.py --dir target/corpus promote --pack css --rules`, criterion as ratified): **42 of 72 css preview rules pass**, every one through a zero-finding count on the six css corpus repos (httpx, starlette, html5-boilerplate, normalize.css, bootstrap, djangoproject.com). **30 are held for one reason: they have findings and `promotion.reviewed` has no verdict on them** (e.g. `css/no-important` 17 708, `graph/no-unused-css-classes` 16 001, `css/color-function-alias-notation` 1 454, `css/alpha-value-notation` 366, down to single findings in `css/at-rule-no-vendor-prefix`, `css/declaration-property-value-no-unknown`, `css/selector-no-vendor-prefix`, `css/declaration-block-no-duplicate-properties`). None was held on repos, files or releases.
 
-**Then** `promote --pack css --write --run https://github.com/arpitarya/codelaw/actions/runs/40622778075` and `rule-docs.py --write` (43 pages: the 42 rule pages and `rules.json`), re-run after merging main (W-62 was changing css rules in parallel). SR-RULE-AUTHORING's Consequences updated (first batch promoted).
+**Then** `promote --pack css --write --run https://github.com/arpitarya/snipe/actions/runs/40622778075` and `rule-docs.py --write` (43 pages: the 42 rule pages and `rules.json`), re-run after merging main (W-62 was changing css rules in parallel). SR-RULE-AUTHORING's Consequences updated (first batch promoted).
 
 ## Left (not this item's DoD; follow-ups)
 

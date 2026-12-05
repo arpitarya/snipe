@@ -14,7 +14,7 @@ No labelled statement sits directly in a `case` body.
 
 **Why:** A label like `other:` reads as a mistyped `case other:`.
 
-```codelaw
+```snipe
 
 match:
   kind: labeled_statement

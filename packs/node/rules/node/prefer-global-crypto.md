@@ -13,7 +13,7 @@ Code uses the global `crypto` rather than importing it from `crypto` (the upstre
 
 **Why:** The global is the same object as the module's export; the import is one more line that says nothing and invites the two to be confused.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "const crypto = require($M).webcrypto"

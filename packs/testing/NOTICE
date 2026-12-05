@@ -1,6 +1,6 @@
-@codelaw/rules-testing
+@snipe/rules-testing
 
-The rules are reimplementations written for codelaw. Their `ported_from:` fields
+The rules are reimplementations written for snipe. Their `ported_from:` fields
 name the rules whose documented behaviour they reproduce, from:
 
 - eslint-plugin-jest 29.17.0 (https://github.com/jest-community/eslint-plugin-jest, MIT License)

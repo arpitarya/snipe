@@ -4,14 +4,14 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#deps).
 
-- **Installed by `codelaw init` when:** a root `package.json` or `pyproject.toml`.
+- **Installed by `snipe init` when:** a root `package.json` or `pyproject.toml`.
 - **Rules:** 8 — 0 on, 8 on with `preview = true`, 0 off in an opt-in preset, 0 in no preset.
 
 ## Presets
 
 | Preset | Written by `init` | Rules | Severities | What it is |
 |---|---|--:|---|---|
-| `deps/recommended` | yes, once the pack is installed | 8 | 3 error, 1 info, 4 warn | Vulnerable, outdated and wrongly licensed dependencies of package.json and pyproject.toml, from the committed snapshot `codelaw deps refresh` writes |
+| `deps/recommended` | yes, once the pack is installed | 8 | 3 error, 1 info, 4 warn | Vulnerable, outdated and wrongly licensed dependencies of package.json and pyproject.toml, from the committed snapshot `snipe deps refresh` writes |
 
 ## Rules
 

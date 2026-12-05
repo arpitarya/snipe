@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `super(Parent, self).run()` inside `Child` runs the grandparent's `run`.
 
-```codelaw
+```snipe
 native: py/bad-super-call
 ```
 

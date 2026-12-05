@@ -14,7 +14,7 @@
 # only `v*` tags (a deployment rule set by the decider: RELEASING.md).
 #
 # ⚠ Do NOT rename this file or the `npm` / `pypi` environments. Every trusted
-#   publisher on npmjs.com and pypi.org is bound to `arpitarya/codelaw` ·
+#   publisher on npmjs.com and pypi.org is bound to `arpitarya/snipe` ·
 #   `publish.yml` · its environment, and a rename fails the next release at the
 #   registry for a reason no diff shows.
 name: publish
@@ -29,7 +29,7 @@ on:
         options: [npm, vscode, pypi]
         default: npm
       package:
-        description: 'only=pypi: the one PyPI project to upload, e.g. codelaw-rules-deps'
+        description: 'only=pypi: the one PyPI project to upload, e.g. snipe-rules-deps'
         required: false
         default: ''
 permissions:
@@ -42,7 +42,7 @@ env:
   # npm names that do not exist yet (W-142: the decider first-publishes each by hand, then deletes it from
   # this list). A name here is skipped ONLY while npm answers 404 for it — one that exists is published
   # and trust-checked like every other, so this never hides a real failure. PyPI does the same with `PENDING`.
-  NPM_NOT_YET: ' @codelaw/provider-tailwind @codelaw/rules-testing @codelaw/rules-nextjs @codelaw/rules-tailwind @codelaw/rules-testing-fux-index @codelaw/rules-nextjs-fux-index @codelaw/rules-tailwind-fux-index '
+  NPM_NOT_YET: ' @snipe/provider-tailwind @snipe/rules-testing @snipe/rules-nextjs @snipe/rules-tailwind @snipe/rules-testing-fux-index @snipe/rules-nextjs-fux-index @snipe/rules-tailwind-fux-index '
 jobs:
   gate:
     name: the release commit is green on main
@@ -71,7 +71,7 @@ jobs:
             exit 1
           }
           if [ "$ONLY" = pypi ]; then
-            [[ "$PACKAGE" =~ ^codelaw(-[a-z0-9-]+)?$ ]] || { echo "::error::only=pypi needs -f package=<a codelaw PyPI project>, not '${PACKAGE}'"; exit 1; }
+            [[ "$PACKAGE" =~ ^snipe(-[a-z0-9-]+)?$ ]] || { echo "::error::only=pypi needs -f package=<a snipe PyPI project>, not '${PACKAGE}'"; exit 1; }
             echo "PyPI only, one project: ${PACKAGE} from ${GITHUB_REF_NAME}"
           else
             echo "npm only: PyPI and the release checksums wait for the GitHub Release on ${GITHUB_REF_NAME}"
@@ -202,7 +202,7 @@ jobs:
       actions: read
     environment:
       name: npm
-      url: https://www.npmjs.com/package/codelaw
+      url: https://www.npmjs.com/package/snipelint
     steps:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
@@ -233,11 +233,11 @@ jobs:
           echo "$FUXSUMS  dist/fux-index/SHA256SUMS" | sha256sum --strict --quiet -c
           (cd dist/fux-index && sha256sum --strict --quiet -c SHA256SUMS)
           [ "$(find dist/fux-index/npm dist/fux-index/pypi -type f | wc -l)" = "$(wc -l < dist/fux-index/SHA256SUMS)" ] || { echo "::error::dist/fux-index holds a file its SHA256SUMS does not list"; exit 1; }
-      - name: publish — the eight binaries, the npm packs, codelaw, then @codelaw/skills and the dev-server plugins, then the Fux index packages
-        # codelaw names the binaries as optionalDependencies, so it goes after them: a
-        # failure before it leaves the previous codelaw as `latest`, intact.
-        # @codelaw/skills depends on codelaw at its exact version (W-77), and the
-        # dev-server plugins spawn it (W-150), so they go after codelaw, never
+      - name: publish — the eight binaries, the npm packs, snipe, then @snipe/skills and the dev-server plugins, then the Fux index packages
+        # snipe names the binaries as optionalDependencies, so it goes after them: a
+        # failure before it leaves the previous snipe as `latest`, intact.
+        # @snipe/skills depends on snipe at its exact version (W-77), and the
+        # dev-server plugins spawn it (W-150), so they go after snipe, never
         # before the engine they need. The Fux index packages last: optional data
         # nothing depends on (B-063). The providers go with the binaries, before
         # the packs that depend on them (W-145). `package.py check` refuses a tarball in
@@ -246,20 +246,20 @@ jobs:
         # one of it is on npm (W-126): parallel within a tier, never across tiers.
         # The dist-tag, one for the whole release:
         #   a pre-release (a version with "-")          → `next`, never `latest`
-        #   older than codelaw's current `latest` (a backport, 0.1.5 after 0.2.0)
+        #   older than snipe's current `latest` (a backport, 0.1.5 after 0.2.0)
         #                                               → `release-<major>.<minor>`, so `latest` stays on the newer line
         #   otherwise                                   → `latest`
         # A version already on npm is skipped, so a failed run is re-run, not re-released.
         run: |
           v="${GITHUB_REF_NAME#v}"
-          cur="$(npm view codelaw dist-tags.latest 2>/dev/null || true)"
+          cur="$(npm view snipelint dist-tags.latest 2>/dev/null || true)"
           case "$v" in
             *-*) tag=next ;;
             *) if [ -n "$cur" ] && [ "$cur" != "$v" ] && [ "$(printf '%s\n%s\n' "$cur" "$v" | sort -V | tail -1)" = "$cur" ]; then
                  tag="release-$(echo "$v" | cut -d. -f1-2)"
                else tag=latest; fi ;;
           esac
-          echo "dist-tag: $tag (codelaw's latest is ${cur:-none})"
+          echo "dist-tag: $tag (snipe's latest is ${cur:-none})"
           one() {
             local id
             id="$(tar -xzOf "$1" package/package.json | node -p 'const p = JSON.parse(require("fs").readFileSync(0, "utf8")); p.name + "@" + p.version')"
@@ -280,10 +280,10 @@ jobs:
           export -f one
           export v tag
           tier() { printf '%s\n' "$@" | xargs -P 8 -I{} bash -eo pipefail -c 'one "$1"' _ {}; }
-          tier ./dist/npm/codelaw-cli-*.tgz ./dist/npm/codelaw-provider-*.tgz
-          tier ./dist/npm/codelaw-rules-*.tgz
-          tier ./dist/npm/codelaw-[0-9]*.tgz
-          tier ./dist/npm/codelaw-skills-*.tgz ./dist/npm/codelaw-vite-plugin-*.tgz ./dist/npm/codelaw-webpack-plugin-*.tgz ./dist/npm/codelaw-next-*.tgz
+          tier ./dist/npm/snipe-cli-*.tgz ./dist/npm/snipe-provider-*.tgz
+          tier ./dist/npm/snipe-rules-*.tgz
+          tier ./dist/npm/snipelint-[0-9]*.tgz
+          tier ./dist/npm/snipe-skills-*.tgz ./dist/npm/snipe-vite-plugin-*.tgz ./dist/npm/snipe-webpack-plugin-*.tgz ./dist/npm/snipe-next-*.tgz
           tier ./dist/fux-index/npm/*.tgz
 
   pypi:
@@ -299,7 +299,7 @@ jobs:
       actions: read
     environment:
       name: pypi # tag rule v* only
-      url: https://pypi.org/project/codelaw/
+      url: https://pypi.org/project/snipe/
     steps:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
@@ -325,16 +325,16 @@ jobs:
           (cd dist/fux-index && sha256sum --strict --quiet -c SHA256SUMS)
           [ "$(find dist/fux-index/npm dist/fux-index/pypi -type f | wc -l)" = "$(wc -l < dist/fux-index/SHA256SUMS)" ] || { echo "::error::dist/fux-index holds a file its SHA256SUMS does not list"; exit 1; }
       - id: exists
-        name: only wheels whose PyPI project exists, or holds a pending publisher (codelaw); the rest are named, not failed (L6 decision 9)
+        name: only wheels whose PyPI project exists, or holds a pending publisher (snipe); the rest are named, not failed (L6 decision 9)
         env:
           ONLY: ${{ inputs.only }}
           PACKAGE: ${{ inputs.package }}
         # PENDING: the projects CI may create, each through the pending publisher
-        # the decider added on pypi.org (L6 decision 9; codelaw since W-30;
-        # codelaw-rules-deps (W-134) and codelaw-rules-deps-fux-index (W-151) were
+        # the decider added on pypi.org (L6 decision 9; snipe since W-30;
+        # snipe-rules-deps (W-134) and snipe-rules-deps-fux-index (W-151) were
         # here until v0.4.2 and v0.4.3 created them). Every other missing project is skipped.
         run: |
-          PENDING=" codelaw "
+          PENDING=" snipe "
           mkdir -p upload
           {
             echo "### PyPI"
@@ -371,7 +371,7 @@ jobs:
       actions: read
     environment:
       name: vscode # tag rule v*; the Marketplace's trusted-publishing policy and Open VSX's trusted publisher both name it
-      url: https://marketplace.visualstudio.com/items?itemName=codelaw.codelaw-vscode
+      url: https://marketplace.visualstudio.com/items?itemName=snipe.snipe-vscode
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -392,8 +392,8 @@ jobs:
       - name: Visual Studio Marketplace — GitHub OIDC token → Marketplace credential → one upload per platform
         run: |
           idt="$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=marketplace.visualstudio.com" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
-          cred="$(curl -fsS -X POST -H "Authorization: FederatedToken $idt" -H 'Content-Type: application/json' -H 'User-Agent: codelaw-publish' \
-                    -d '{"publisherName":"codelaw"}' 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1' \
+          cred="$(curl -fsS -X POST -H "Authorization: FederatedToken $idt" -H 'Content-Type: application/json' -H 'User-Agent: snipe-publish' \
+                    -d '{"publisherName":"snipe"}' 'https://marketplace.visualstudio.com/_apis/gallery/token?api-version=7.2-preview.1' \
                   | python3 -c 'import json,sys; print(json.load(sys.stdin)["credential"])')"
           echo "::add-mask::$cred"
           auth="$(printf ':%s' "$cred" | base64 | tr -d '\n')"
@@ -402,7 +402,7 @@ jobs:
           for f in dist/vscode/*.vsix; do
             # the first version creates the extension (POST); every other file updates it (PUT)
             code="$(curl -sS -o "$RUNNER_TEMP/m.out" -w '%{http_code}' -X PUT -H "Authorization: Basic $auth" -H 'Content-Type: application/octet-stream' \
-                      --data-binary "@$f" 'https://marketplace.visualstudio.com/_apis/gallery/publishers/codelaw/extensions/codelaw-vscode?api-version=7.2-preview.2')"
+                      --data-binary "@$f" 'https://marketplace.visualstudio.com/_apis/gallery/publishers/snipe/extensions/snipe-vscode?api-version=7.2-preview.2')"
             if [ "${code:0:1}" != 2 ]; then
               echo "  PUT HTTP $code: $(head -c 400 "$RUNNER_TEMP/m.out")" | tee -a "$GITHUB_STEP_SUMMARY"
               code="$(curl -sS -o "$RUNNER_TEMP/m.out" -w '%{http_code}' -X POST -H "Authorization: Basic $auth" -H 'Content-Type: application/octet-stream' \
@@ -413,17 +413,17 @@ jobs:
             else echo "- ✗ $(basename "$f") HTTP $code: $(head -c 600 "$RUNNER_TEMP/m.out")" | tee -a "$GITHUB_STEP_SUMMARY"; bad=1; fi
           done
           [ "$bad" = 0 ]
-      - name: Open VSX — GitHub OIDC token (audience https://open-vsx.org) → a token for codelaw.codelaw-vscode → one upload per platform
+      - name: Open VSX — GitHub OIDC token (audience https://open-vsx.org) → a token for snipe.snipe-vscode → one upload per platform
         if: always()
         run: |
           # The exchange is Open VSX's POST /api/-/trusted-publishing/token, body {namespace, extension, token}; it
           # answers {value, expiresTimestamp} — a token scoped to this extension for minutes (what `ovsx publish
           # --trusted-publishing` does; the audience is /api/version's trustedPublishingAudience). The trusted
-          # publisher is arpitarya/codelaw · publish.yml · environment vscode (registered 2026-11-05).
+          # publisher is arpitarya/snipe · publish.yml · environment vscode (registered 2026-11-05).
           echo "### Open VSX" >> "$GITHUB_STEP_SUMMARY"
           idt="$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Fopen-vsx.org" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
           echo "::add-mask::$idt"
-          body="$(IDT="$idt" python3 -c 'import json,os; print(json.dumps({"namespace":"codelaw","extension":"codelaw-vscode","token":os.environ["IDT"]}))')"
+          body="$(IDT="$idt" python3 -c 'import json,os; print(json.dumps({"namespace":"snipe","extension":"snipe-vscode","token":os.environ["IDT"]}))')"
           code="$(curl -sS -o "$RUNNER_TEMP/t.out" -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d "$body" 'https://open-vsx.org/api/-/trusted-publishing/token')"
           tok="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("value") or "")' "$RUNNER_TEMP/t.out" 2>/dev/null || true)"
           if [ "${code:0:1}" != 2 ] || [ -z "$tok" ]; then

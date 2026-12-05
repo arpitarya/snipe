@@ -14,7 +14,7 @@ A class that is not itself abstract (it neither lists `ABC` or `Protocol` as a b
 
 **Why:** The class cannot be instantiated, and a reader cannot tell from it which methods are missing.
 
-```codelaw
+```snipe
 native: py/abstract-method
 ```
 

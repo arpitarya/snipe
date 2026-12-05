@@ -15,7 +15,7 @@ An element's props are in alphabetical order; a spread starts a new run.
 
 **Why:** A sorted list is easy to scan and to diff.
 
-```codelaw
+```snipe
 native: react/jsx-sort-props
 ```
 

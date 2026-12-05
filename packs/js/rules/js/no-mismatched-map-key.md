@@ -14,7 +14,7 @@ When `m.has(k)` (or `!m.has(k)`) guards an `if`, a `while`, a `?:` or the right 
 
 **Why:** A guard on one key and a read of another is a copy-paste slip: the read may return `undefined` the guard was meant to rule out.
 
-```codelaw
+```snipe
 native: js/no-mismatched-map-key
 ```
 

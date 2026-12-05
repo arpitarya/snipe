@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-react` (npm) · `codelaw-rules-react` (PyPI) |
+| **Pack** | `@snipe/rules-react` (npm) · `snipe-rules-react` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -20,9 +20,9 @@
 No code calls `createContext` or `useContext` from `react`: the named import under any alias, or
 `React.createContext` / `React.useContext` on the default or namespace import. A function of your
 own that happens to be named `useContext` is not flagged. The rule is a team's choice, so it is not
-in `react/recommended`; turn it on in `codelaw.toml`, and name what the team uses instead in the
+in `react/recommended`; turn it on in `snipe.toml`, and name what the team uses instead in the
 `use_instead` option. To keep today's context as warnings while new context fails, grandfather it
-with a baseline: `codelaw baseline add --rule react/no-context --warn-from <today> --on-touch keep
+with a baseline: `snipe baseline add --rule react/no-context --warn-from <today> --on-touch keep
 --reason "legacy context, grandfathered"`.
 
 **Why:** Context hides where a value comes from and re-renders every consumer when it changes; a
@@ -30,29 +30,29 @@ team that has settled on props or a store keeps one way of passing data.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-react
-pip install codelaw-rules-react
+npm install --save-dev @snipe/rules-react
+pip install snipe-rules-react
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:react/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:react/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:react/recommended"]
+extends = ["snipe:react/recommended"]
 
 [rules]
 "react/no-context" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -104,7 +104,7 @@ use_instead = "props or the app's state store"
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -122,7 +122,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -136,13 +136,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "react/no-context" = { severity = "warn", options = { use_instead = "props or the app's state store" } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "react/no-context": {"severity": "warn", "options": {"use_instead": "props or the app's state store"}}
     }
@@ -152,15 +152,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore react/no-context: <reason>`
-- **Dated:** `// codelaw-ignore react/no-context expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore react/no-context: <reason>`
+- **Dated:** `// snipe-ignore react/no-context expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule react/no-context --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule react/no-context --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -168,15 +168,15 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain react/no-context       # what it wants, why, how to fix
-codelaw check --rule react/no-context  # only this rule
-codelaw config --print --for <file>    # the resolved setting, and where it came from
+snipe explain react/no-context       # what it wants, why, how to fix
+snipe check --rule react/no-context  # only this rule
+snipe config --print --for <file>    # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
 1. Pass the value another way — props, or the app's state store (the `use_instead` option names the team's choice) — and delete the `createContext` / `useContext` call.
-2. If the use predates the rule, grandfather it instead: `codelaw baseline add --rule react/no-context --warn-from <today> --on-touch keep --reason "legacy context, grandfathered"` — today's uses then warn and new ones fail.
+2. If the use predates the rule, grandfather it instead: `snipe baseline add --rule react/no-context --warn-from <today> --on-touch keep --reason "legacy context, grandfathered"` — today's uses then warn and new ones fail.
 
 ## Examples
 
@@ -262,17 +262,17 @@ Old context warns, new context fails — no engine feature beyond the baseline
 (SR-BASELINE decisions 1–2):
 
 ```toml
-# codelaw.toml
+# snipe.toml
 [rules]
 "react/no-context" = "error"
 ```
 
 ```bash
-codelaw baseline add --rule react/no-context \
+snipe baseline add --rule react/no-context \
   --warn-from 2026-10-25 --on-touch keep --reason "legacy context, grandfathered"
 ```
 
-| what changes | what `codelaw check` says |
+| what changes | what `snipe check` says |
 |---|---|
 | nothing: each file that used context when the baseline was written | a **warning** per use, with no deadline (exit 0) |
 | a **new file** calls `createContext` or `useContext` | an **error** — the file has no baseline entry (exit 1) |
@@ -280,7 +280,7 @@ codelaw baseline add --rule react/no-context \
 | an old file edited for other reasons | nothing: `--on-touch keep` leaves its uses as warnings |
 
 Add `--expires <date>` to give the old uses a deadline: from that day they are errors too, with a warning `warn_days` before it.
-`fixtures/react-no-context/` is this recipe as a repo, run by `crates/codelaw-cli/tests/react_no_context.rs`.
+`fixtures/react-no-context/` is this recipe as a repo, run by `crates/snipe-cli/tests/react_no_context.rs`.
 
 ## What is not flagged
 

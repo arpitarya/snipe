@@ -14,7 +14,7 @@ A function does not return the result of `push` or `unshift`.
 
 **Why:** Those methods return the array's new length, which callers rarely expect.
 
-```codelaw
+```snipe
 
 match:
   kind: return_statement

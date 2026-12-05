@@ -15,7 +15,7 @@ Code doesn't assign a new value to the name a class declaration binds.
 **Why:** Reassigning a class name is almost always a mistake, and makes every later use mean
 something else.
 
-```codelaw
+```snipe
 match:
   kind: identifier
 where:

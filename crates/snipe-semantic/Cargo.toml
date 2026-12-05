@@ -1,0 +1,11 @@
+[package]
+name = "snipe-semantic"
+description = "The per-file semantic model for JS/TS and Python: scopes, bindings, references, imports, exports (SR-SEMANTIC-MODEL)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+snipe-core.workspace = true
+snipe-lang.workspace = true
+tree-sitter.workspace = true

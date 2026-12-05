@@ -12,7 +12,7 @@ A tab, newline, vertical tab, form feed, carriage return or NUL in a pattern is 
 
 **Why:** The control escapes are the forms every reader knows.
 
-```codelaw
+```snipe
 native: js/regexp-control-character-escape
 ```
 

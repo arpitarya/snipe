@@ -12,7 +12,7 @@ In a NumPy-style docstring each section name has a line of dashes under it. The 
 
 **Why:** The underline is what marks a NumPy section; without it the header is a line of text.
 
-```codelaw
+```snipe
 native: py/missing-dashed-underline-after-section
 ```
 

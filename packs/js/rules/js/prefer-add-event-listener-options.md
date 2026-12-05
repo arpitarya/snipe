@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** A bare boolean doesn't say what it switches on.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$E.$M($T, $F, true)"

@@ -14,7 +14,7 @@ An enum member's value is a literal (a string, a number or a negative number), n
 
 **Why:** Computed members make an enum's values depend on evaluation order and other code.
 
-```codelaw
+```snipe
 match:
   kind: enum_assignment
   has:

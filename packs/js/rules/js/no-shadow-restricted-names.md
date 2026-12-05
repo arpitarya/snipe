@@ -14,7 +14,7 @@ No variable, parameter or function is named `undefined`, `NaN`, `Infinity`, `arg
 
 **Why:** Shadowing these names makes code that relies on them behave in confusing ways.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: ^(undefined|NaN|Infinity|arguments|eval|globalThis)$

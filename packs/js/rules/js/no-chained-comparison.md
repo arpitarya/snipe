@@ -13,7 +13,7 @@ A comparison is not chained (`a < b < c`).
 
 **Why:** JavaScript evaluates `a < b` to `true` or `false` first and compares that with `c`, so the range check is always wrong.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   has:

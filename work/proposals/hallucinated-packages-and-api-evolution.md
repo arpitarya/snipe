@@ -13,7 +13,7 @@ for all of the items"*. Item 4 of 7.
 
 ## 1 · In one line
 
-**Agents invent package names and use APIs from before their cutoff. codelaw
+**Agents invent package names and use APIs from before their cutoff. snipe
 already owns the offline dependency snapshot and dated deprecations — extend
 both to catch these.**
 
@@ -27,8 +27,8 @@ both to catch these.**
 
 ## 3 · Today
 
-- `codelaw deps refresh` — the one networked command (L5 decision 3) — writes a committed snapshot; `deps/*` rules and MCP `check_dependency` read it offline; `check_dependency` already returns `known`.
-- `codelaw deprecate <symbol>` + `graph/no-deprecated-usage` (planned) — a repo's **own** deprecations, dated ([SR-BASELINE](../../records/0104_baseline-and-deprecations.md)).
+- `snipe deps refresh` — the one networked command (L5 decision 3) — writes a committed snapshot; `deps/*` rules and MCP `check_dependency` read it offline; `check_dependency` already returns `known`.
+- `snipe deprecate <symbol>` + `graph/no-deprecated-usage` (planned) — a repo's **own** deprecations, dated ([SR-BASELINE](../../records/0104_baseline-and-deprecations.md)).
 - Nothing flags a declared package the registry has never heard of, or one first published days ago.
 - No shipped deprecation data for third-party libraries.
 

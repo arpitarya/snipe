@@ -14,7 +14,7 @@ A logging call's message is not built with `"...".format(...)`.
 
 **Why:** Logging formats lazily, only when the message is emitted; `.format` formats every time.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, kind: attribute, regex: '\.format$', has: {field: object, kind: string}}

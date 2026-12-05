@@ -12,7 +12,7 @@ A `<script>` doesn't say `type="text/javascript"` or another JavaScript MIME typ
 
 **Why:** JavaScript is the default; the attribute adds nothing, and legacy types such as `text/ecmascript` mislead.
 
-```codelaw
+```snipe
 native: html/script-type
 ```
 

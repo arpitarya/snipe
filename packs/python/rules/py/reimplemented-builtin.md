@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `any` says what the loop computes.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   pattern: |

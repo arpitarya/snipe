@@ -14,7 +14,7 @@ For `import * as ns from "./m"`, each `ns.x`, `ns["x"]` and `const { x } = ns` t
 
 **Why:** a member the module does not export is `undefined`; the misspelled read looks like any other until it runs.
 
-```codelaw
+```snipe
 graph:
   import:
     namespace: unexported
@@ -25,7 +25,7 @@ fix:
 
 ## How to fix
 
-1. Accept the fix where one is offered: `codelaw fix --unsafe` reads the export nearest in spelling.
+1. Accept the fix where one is offered: `snipe fix --unsafe` reads the export nearest in spelling.
 2. Otherwise read a name the module exports, or add the export.
 
 ## Examples

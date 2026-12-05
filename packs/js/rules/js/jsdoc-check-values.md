@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Documentation generators sort and filter by these values; one that is not a version or a kind is dropped or mis-sorted.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

@@ -12,7 +12,7 @@ A lookaround equal to `^`, `$`, `\b` or `\B` is written as that assertion: `a(?!
 
 **Why:** The assertion is shorter and plainer.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-predefined-assertion
 ```
 

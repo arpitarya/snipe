@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** The client chooses which columns are set, so it can set `is_staff`, `owner_id` or a price (CWE-915).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -12,7 +12,7 @@ Division is written `math.div($a, $b)`, not `$a / $b`. A `/` that Sass treats as
 
 **Why:** Dart Sass deprecates `/` as division and removes it in 3.0; the slash is ambiguous with CSS separators.
 
-```codelaw
+```snipe
 native: scss/no-slash-division
 ```
 

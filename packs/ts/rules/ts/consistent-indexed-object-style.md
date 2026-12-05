@@ -12,7 +12,7 @@ A type made only of one index signature is written `Record<K, V>`.
 
 **Why:** `Record<string, T>` says the same in a form readers recognise at once.
 
-```codelaw
+```snipe
 match:
   kind: object_type
   has:

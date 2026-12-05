@@ -15,7 +15,7 @@ and groups close, quantifiers follow something, and the flags are known and not 
 
 **Why:** An invalid pattern throws a SyntaxError when that line runs, not when the file loads.
 
-```codelaw
+```snipe
 native: js/no-invalid-regexp
 ```
 

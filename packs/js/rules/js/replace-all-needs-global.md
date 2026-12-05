@@ -13,7 +13,7 @@ A regular-expression literal passed to `replaceAll()` has the `g` flag.
 
 **Why:** `replaceAll()` throws a TypeError when given a regular expression without the `g` flag.
 
-```codelaw
+```snipe
 match:
   pattern: $S.replaceAll($R, $X)
 constraints:

@@ -18,7 +18,7 @@ data a later update starts from is already changed. *Updates from Mutation Respo
 `setQueryData` must be performed in an immutable way. **DO NOT** attempt to write directly to the
 cache by mutating data (that you retrieved from the cache) in place."*
 
-```codelaw
+```snipe
 native: tanstack-query/no-mutating-set-query-data
 ```
 
@@ -141,7 +141,7 @@ queryClient.setQueryData(['posts', { id }], (oldData) =>
 
 ## Differences from the source
 
-The source is TanStack Query v5's Updates from Mutation Responses guide, not a lint rule. codelaw reads
+The source is TanStack Query v5's Updates from Mutation Responses guide, not a lint rule. snipe reads
 an updater written in place and the changes made through its parameter's own name: a value taken out of
 it first (`const page = old.pages[0]`), or an item a callback receives (`old.map((p) => { p.seen = true })`),
 is not followed. An updater that reassigns its parameter (`old = { ...old }`) is not checked. The method

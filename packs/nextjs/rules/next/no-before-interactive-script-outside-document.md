@@ -15,7 +15,7 @@ A `<Script strategy="beforeInteractive">` is placed only in `pages/_document` or
 
 **Why:** Elsewhere the strategy is not honoured and the script loads as an ordinary one.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

@@ -13,7 +13,7 @@ Two adjacent overloads don't differ in only one parameter's type (write a union)
 
 **Why:** Fewer overloads are easier to call and to read.
 
-```codelaw
+```snipe
 native: ts/unified-signatures
 ```
 

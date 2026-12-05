@@ -13,7 +13,7 @@ A function that returns a value with some `return` statements does not also use 
 
 **Why:** A bare `return` beside valued ones looks like a forgotten value; `return undefined` says the empty result is meant.
 
-```codelaw
+```snipe
 
 match:
   kind: return_statement

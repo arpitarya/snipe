@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The three combined decorators are deprecated and may be removed; stacking the two decorators does the same and has worked since 3.3.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   any:

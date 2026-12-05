@@ -12,7 +12,7 @@ An expression that is already a boolean — a comparison, a negation, or a call 
 
 **Why:** The comparison repeats the value it compares.
 
-```codelaw
+```snipe
 utils:
   bool-call:
     any:

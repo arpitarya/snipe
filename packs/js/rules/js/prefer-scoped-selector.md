@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The surprising match shows up only when the page around the element changes.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, kind: member_expression, all: [{ has: { field: property, regex: '^querySelector(All)?$' } }, { has: { field: object, pattern: $E } }] }

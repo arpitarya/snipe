@@ -14,7 +14,7 @@ A `for…of` header whose iterable is a call with a call (that has arguments), a
 
 **Why:** The loop header is where a reader looks for what is iterated; a nested expression hides it.
 
-```codelaw
+```snipe
 utils:
   complex_arg:
     any:

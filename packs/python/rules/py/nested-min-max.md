@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** One call takes all the arguments.
 
-```codelaw
+```snipe
 match:
   pattern: $F($A, $F($B, $C))
 constraints:

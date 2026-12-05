@@ -1,11 +1,11 @@
-// Which codelaw binary the extension starts (SR-EDITOR decision 4;
-// SR-PACKAGES decision 6). The project's own codelaw wins, so the editor
+// Which snipe binary the extension starts (SR-EDITOR decision 4;
+// SR-PACKAGES decision 6). The project's own snipe wins, so the editor
 // agrees with CI. No vscode import: this is tested under plain Node.
 
 import * as path from "node:path";
 
 export interface Lookup {
-  /** `codelaw.path`, if set. A relative path is from the first folder. */
+  /** `snipe.path`, if set. A relative path is from the first folder. */
   configured?: string | null;
   /** The workspace folders, first one first. */
   folders: string[];
@@ -17,7 +17,7 @@ export interface Lookup {
   exists: (file: string) => boolean;
 }
 
-export type Source = "codelaw.path" | "node_modules" | "venv" | "python" | "bundled";
+export type Source = "snipe.path" | "node_modules" | "venv" | "python" | "bundled";
 
 export interface Found {
   path: string;
@@ -43,13 +43,13 @@ export function findBinary(l: Lookup): Found | undefined {
 
 /**
  * `findBinary` and every candidate it considered, in order, with why each
- * was or was not used (SR-EDITOR decision 7). `codelaw.path` is used
+ * was or was not used (SR-EDITOR decision 7). `snipe.path` is used
  * whether or not it exists, as before; the trace says when it does not.
  */
 export function traceBinary(l: Lookup): Trace {
   const win = l.platform === "win32";
   const p = win ? path.win32 : path.posix;
-  const exe = win ? "codelaw.exe" : "codelaw";
+  const exe = win ? "snipe.exe" : "snipe";
   const tried: Tried[] = [];
   let found: Found | undefined;
   const consider = (source: Source, file: string, force = false): void => {
@@ -64,10 +64,10 @@ export function traceBinary(l: Lookup): Trace {
   if (l.configured) {
     const base = l.folders[0] ?? l.extensionDir;
     const file = p.resolve(base, l.configured);
-    consider("codelaw.path", file, true);
+    consider("snipe.path", file, true);
   }
   for (const folder of l.folders) {
-    consider("node_modules", p.join(folder, "node_modules", ".bin", win ? "codelaw.cmd" : "codelaw"));
+    consider("node_modules", p.join(folder, "node_modules", ".bin", win ? "snipe.cmd" : "snipe"));
     consider("venv", p.join(folder, ".venv", win ? "Scripts" : "bin", exe));
   }
   if (l.python) consider("python", p.join(p.dirname(l.python), exe));

@@ -14,7 +14,7 @@ A `finally` does not `return` when its `try` or `except` also returns.
 
 **Why:** The `finally` return silently replaces the other, and swallows any exception in flight.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   inside:

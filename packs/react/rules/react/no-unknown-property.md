@@ -13,7 +13,7 @@ A DOM element in JSX uses React's names for attributes: `className` not `class`,
 
 **Why:** React ignores or warns about the HTML spellings, so the attribute silently does nothing.
 
-```codelaw
+```snipe
 native: react/no-unknown-property
 ```
 

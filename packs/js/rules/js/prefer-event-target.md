@@ -14,7 +14,7 @@ A class does not extend `EventEmitter`.
 
 **Why:** `EventTarget` is standard in browsers, Node, Deno and workers.
 
-```codelaw
+```snipe
 
 match:
   kind: class_heritage

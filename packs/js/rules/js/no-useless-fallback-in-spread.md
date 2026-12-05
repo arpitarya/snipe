@@ -12,7 +12,7 @@ An object spread does not fall back to `{}` with `||` (`...(x || {})`).
 
 **Why:** Spreading `undefined`, `null` or another falsy primitive into an object adds nothing already.
 
-```codelaw
+```snipe
 
 match:
   kind: spread_element

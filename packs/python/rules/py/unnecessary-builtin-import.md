@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The names are already available.
 
-```codelaw
+```snipe
 match:
   kind: import_from_statement
   regex: '^from\s+(builtins|six\.moves|io)\s+import\s+(open|str|bytes|range|map|filter|zip|input|object|int|chr|dict|list|round|super|pow|next|ascii|oct|hex)(\s*,\s*(open|str|bytes|range|map|filter|zip|input|object|int|chr|dict|list|round|super|pow|next|ascii|oct|hex))*$'

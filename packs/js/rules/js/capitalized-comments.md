@@ -12,14 +12,14 @@ A comment whose first word is in lower case starts it with a capital. Directive 
 
 **Why:** A comment is a sentence; a capital marks where it starts. A matter of taste, so in the opt-in `js/taste` preset.
 
-```codelaw
+```snipe
 match:
   kind: comment
   pattern: $C
   all:
     - regex: '^(//|/\*+)[ \t]*[a-z]'
     - not:
-        regex: '^(//|/\*+)[ \t]*(eslint|jshint|jslint|jscs|istanbul|global|globals|exported|c8|v8|prettier|biome|codelaw|tslint|webpack[A-Z]|vite-|https?:|www\.)'
+        regex: '^(//|/\*+)[ \t]*(eslint|jshint|jslint|jscs|istanbul|global|globals|exported|c8|v8|prettier|biome|snipe|tslint|webpack[A-Z]|vite-|https?:|www\.)'
 transform:
   PRE:
     replace: { source: $C, replace: '^(//[ \t]*|/\*+[ \t]*)(?s:.*)$', by: '$1' }

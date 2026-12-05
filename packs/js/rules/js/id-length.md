@@ -14,7 +14,7 @@ A name a file declares — a variable, function, class, parameter, catch paramet
 
 **Why:** One letter says nothing about what the value is. A matter of taste, so in the opt-in `js/taste` preset.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^[A-Za-z$_]$'

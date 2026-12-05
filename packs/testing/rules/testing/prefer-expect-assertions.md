@@ -14,7 +14,7 @@ An `async` test starts with `expect.hasAssertions()` or `expect.assertions(n)`. 
 
 **Why:** An assertion in a callback or a `catch` may never run; counting assertions makes the test fail when it does not.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

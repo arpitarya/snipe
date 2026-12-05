@@ -12,7 +12,7 @@ Consecutive `global` (or `nonlocal`) statements are merged into one.
 
 **Why:** One statement lists the names together.
 
-```codelaw
+```snipe
 match:
   kind: global_statement
   has: {kind: identifier, pattern: $N}

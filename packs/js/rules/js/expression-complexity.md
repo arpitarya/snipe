@@ -15,7 +15,7 @@ One expression holds at most `max` (3) of the operators `&&`, `||`, `??` and `?:
 
 **Why:** A long boolean expression is easier to read as named parts.
 
-```codelaw
+```snipe
 native: js/expression-complexity
 ```
 

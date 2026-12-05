@@ -13,7 +13,7 @@ A getter and the setter of the same property are next to each other.
 
 **Why:** One property split across a class is easy to change in one place and forget in the other.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   regex: ^(static\s+)?set\s

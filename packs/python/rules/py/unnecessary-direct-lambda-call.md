@@ -14,7 +14,7 @@ A lambda is not called as soon as it is written: `(lambda x: x * 2)(3)` is `3 * 
 
 **Why:** The lambda only renames its arguments; the expression says the same thing directly.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, kind: parenthesized_expression, has: {kind: lambda}}

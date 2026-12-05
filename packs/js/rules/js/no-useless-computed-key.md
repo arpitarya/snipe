@@ -12,7 +12,7 @@ An object or class key is not written `["name"]` when `name` (or `"name"`) says 
 
 **Why:** The brackets suggest a computed key where there is none.
 
-```codelaw
+```snipe
 match:
   kind: computed_property_name
   has: { any: [{kind: string}, {kind: number}], pattern: $K }

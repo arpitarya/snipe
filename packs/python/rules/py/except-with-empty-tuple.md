@@ -13,7 +13,7 @@ An `except` clause doesn't name an empty tuple.
 
 **Why:** `except ():` catches nothing, so the handler never runs.
 
-```codelaw
+```snipe
 native: py/except-with-empty-tuple
 ```
 

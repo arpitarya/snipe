@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 await-async-events,port,,testing,test/testing-library-await-async-events,auto,P1,A,auto,yes,,
 await-async-queries,port,,testing,test/testing-library-await-async-queries,auto,P1,A,auto,yes,,
 await-async-utils,port,,testing,test/testing-library-await-async-utils,auto,P1,A,auto,yes,,

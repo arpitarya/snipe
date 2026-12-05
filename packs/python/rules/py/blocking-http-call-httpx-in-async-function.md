@@ -14,7 +14,7 @@ In an `async def`, a call `client.get(...)` (or `post`, `put`, `delete`, `head`,
 
 **Why:** The call blocks the event loop for the length of the request.
 
-```codelaw
+```snipe
 native: py/blocking-http-call-httpx-in-async-function
 ```
 

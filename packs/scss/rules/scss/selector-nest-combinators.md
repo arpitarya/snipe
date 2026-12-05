@@ -13,7 +13,7 @@ A selector of two compounds is written nested: `.a > .b {}` is `.a { > .b {} }`.
 
 **Why:** The nesting shows the relation.
 
-```codelaw
+```snipe
 native: scss/selector-nest-combinators
 ```
 

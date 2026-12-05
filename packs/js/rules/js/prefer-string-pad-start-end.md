@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The method says what is meant and does not throw for a value wider than the column.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   any:

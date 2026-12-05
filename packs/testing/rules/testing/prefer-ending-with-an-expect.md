@@ -15,7 +15,7 @@ A test's last statement is an `expect`. Opt-in.
 
 **Why:** Work after the last assertion is unchecked: it either belongs before the assertion or needs one of its own.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

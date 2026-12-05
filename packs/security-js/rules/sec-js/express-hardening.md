@@ -13,7 +13,7 @@ A file that creates an Express app also calls `helmet()` or disables `x-powered-
 
 **Why:** The default `X-Powered-By: Express` header names the framework for every scanner, and without `helmet` the app sends none of the headers that limit framing, sniffing and mixed content (CWE-200).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: const $A = express()

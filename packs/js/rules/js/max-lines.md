@@ -25,7 +25,7 @@ limit is a prompt to split, not a goal in itself: raise `max` for a file that is
 a generated file where `[files] lint_generated = false` skips it. Only the host file is measured, never a `<script>` in
 HTML or a code block in Markdown.
 
-```codelaw
+```snipe
 native: js/max-lines
 ```
 
@@ -33,7 +33,7 @@ native: js/max-lines
 
 1. Find a cohesive group of exports (a component and its helpers, one feature's types) and move it to a new module next to the file.
 2. Import it back where it is used, or re-export it from the old file so callers do not change.
-3. If the file is long on purpose, raise `max` for it in an `[[overrides]]` entry, or freeze it with `codelaw baseline add --rule js/max-lines`.
+3. If the file is long on purpose, raise `max` for it in an `[[overrides]]` entry, or freeze it with `snipe baseline add --rule js/max-lines`.
 
 ## Examples
 

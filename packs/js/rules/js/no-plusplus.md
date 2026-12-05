@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Without semicolons, `++` can attach to the wrong line; `+= 1` cannot.
 
-```codelaw
+```snipe
 match:
   kind: update_expression
 message: "Use `+= 1` or `-= 1` instead of `++` or `--`"

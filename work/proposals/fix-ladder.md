@@ -137,10 +137,10 @@ decision 3).
 
 ## 7 · Open questions for the decider
 
-1. **Save is not `codelaw fix`.** Some `auto` edits are behaviour-safe but
+1. **Save is not `snipe fix`.** Some `auto` edits are behaviour-safe but
    destroy work in progress when applied on every save: removing a whole unused
    import, unreachable code, a focused test. Proposal: a rule may say
-   `on_save: false`; `codelaw fix` and the agent hook still apply it, save does
+   `on_save: false`; `snipe fix` and the agent hook still apply it, save does
    not.
 2. **Two new config inputs:** browser targets (9 CSS rules) and the target
    Python version (3 rules). Without them those rules stay `suggest`.

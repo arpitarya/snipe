@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** It is false on a future Python 4, which then takes the Python 2 branch; and Python 2 is long gone.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   regex: '^six\.PY3$'

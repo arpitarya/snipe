@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 google-font-display,port,,nextjs,next/google-font-display,manual,P1,A,none,yes,,
 google-font-preconnect,port,,nextjs,next/google-font-preconnect,manual,P1,A,none,yes,,
 inline-script-id,port,,nextjs,next/inline-script-id,manual,P1,A,none,yes,,

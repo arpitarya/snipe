@@ -13,7 +13,7 @@ A name other files read holds a word on the pack's list of known typos: a JSON, 
 
 **Why:** a misspelled key or class is copied into every file that reads it, and `grep receive` never finds it. It is cheapest to fix before it has readers, and it is never safe to fix in one file alone.
 
-```codelaw
+```snipe
 native: spell/known-typo-key
 ```
 
@@ -21,7 +21,7 @@ native: spell/known-typo-key
 
 1. Find every reader of the name: search the project for it (`git grep -n recieve_all`), including code that builds it from parts.
 2. Rename it here and in every reader in one change; for a key or class published to other projects, accept both names for a release before removing the old one.
-3. For a name that is right as it stands (a field another system defines), excuse the line: `# codelaw-ignore spell/known-typo-key: <reason>`.
+3. For a name that is right as it stands (a field another system defines), excuse the line: `# snipe-ignore spell/known-typo-key: <reason>`.
 
 ## Examples
 

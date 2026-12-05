@@ -13,7 +13,7 @@ Bytes are written as hex with `bytes.toHex()`, not by mapping each byte through 
 
 **Why:** The built-in is shorter and does not build a string per byte.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "Array.from($B, ($X) => $X.toString(16).padStart(2, $Z)).join($E)"

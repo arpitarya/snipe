@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A screen reader announces an image without alternative text by its file name, or not at all.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

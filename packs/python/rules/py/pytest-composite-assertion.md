@@ -13,7 +13,7 @@ An `assert a and b` is written as two asserts, `assert a` and `assert b`, and `a
 
 **Why:** A failing composite assert does not say which part failed.
 
-```codelaw
+```snipe
 match:
   kind: assert_statement
   has: {nthChild: 1, any: [{kind: boolean_operator, regex: '\band\b'}, {kind: not_operator, has: {kind: parenthesized_expression, has: {kind: boolean_operator, regex: '\bor\b'}}}]}

@@ -13,7 +13,7 @@ A mocked value is typed with `jest.mocked(fn)`, not asserted with `fn as jest.Mo
 
 **Why:** `jest.mocked` keeps the function's own parameter and return types; an `as` assertion throws them away.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

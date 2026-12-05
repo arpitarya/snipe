@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The conditional restates the negation.
 
-```codelaw
+```snipe
 match:
   pattern: False if $C else True
 message: "Write `not $C`"

@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** A connection to an impostor goes through unnoticed, and the credentials are handed to it (CWE-295).
 
-```codelaw
+```snipe
 match: { any: [{ pattern: '$C.set_missing_host_key_policy($P)' }] }
 constraints: { P: { regex: '(AutoAddPolicy|WarningPolicy)' } }
 message: 'This accepts any SSH host key; load known hosts and reject unknown ones'

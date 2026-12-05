@@ -11,17 +11,17 @@ stability: preview
 since: 0.5.0
 ---
 
-`.codelaw/deps-snapshot.json` records how each advisory source of `[deps] advisory_sources` answered the last `codelaw deps refresh`. While a source that is still enabled was `unavailable` — refused by a proxy, down, or a mirror that does not pass the audit endpoint through — the vulnerabilities only it knows are not reported, and this rule says so: one finding per project, naming each such source, its day and its error, on the root `package.json` (else the root `pyproject.toml`). A snapshot that holds packages but no source at all — written before the advisory sources, or with every source turned off — is reported too.
+`.snipe/deps-snapshot.json` records how each advisory source of `[deps] advisory_sources` answered the last `snipe deps refresh`. While a source that is still enabled was `unavailable` — refused by a proxy, down, or a mirror that does not pass the audit endpoint through — the vulnerabilities only it knows are not reported, and this rule says so: one finding per project, naming each such source, its day and its error, on the root `package.json` (else the root `pyproject.toml`). A snapshot that holds packages but no source at all — written before the advisory sources, or with every source turned off — is reported too.
 
 **Why:** A clean `deps/vulnerable` result means "no source we read knows of one"; when a source was not read, a clean result says less than it seems to.
 
-```codelaw
+```snipe
 native: deps/incomplete-scan
 ```
 
 ## How to fix
 
-1. Run `codelaw deps refresh` once the source is reachable, and commit the snapshot.
+1. Run `snipe deps refresh` once the source is reachable, and commit the snapshot.
 2. If the organisation will never allow that source, set `enabled = false` on it in `[deps] advisory_sources`, so the scan is complete as configured.
 
 ## Examples
@@ -31,7 +31,7 @@ native: deps/incomplete-scan
 #### Don't
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {},
@@ -49,7 +49,7 @@ native: deps/incomplete-scan
 #### Do
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {},
@@ -69,7 +69,7 @@ native: deps/incomplete-scan
 #### Don't
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {},
@@ -83,7 +83,7 @@ name = "app"
 #### Do
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-29",
   "packages": {},

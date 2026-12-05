@@ -13,7 +13,7 @@ Taking the first element of `querySelectorAll(selector)`, by `[0]` or `.at(0)`, 
 
 **Why:** `querySelector` stops at the first match instead of collecting every one first.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$D.querySelectorAll($S)[0]"

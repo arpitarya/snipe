@@ -15,7 +15,7 @@ Each member of an enum given a literal value has a different value.
 **Why:** Two members with one value are indistinguishable at run time, which is usually a copy-paste
 slip.
 
-```codelaw
+```snipe
 native: ts/no-duplicate-enum-values
 ```
 

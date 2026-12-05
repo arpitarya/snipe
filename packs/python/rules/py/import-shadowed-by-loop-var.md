@@ -14,7 +14,7 @@ A `for` loop's target doesn't rebind a name that an import in the same scope bou
 
 **Why:** After the loop the name no longer refers to the module, so later uses break in ways that are hard to trace.
 
-```codelaw
+```snipe
 native: py/import-shadowed-by-loop-var
 ```
 

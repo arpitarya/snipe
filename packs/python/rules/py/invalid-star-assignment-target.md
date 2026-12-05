@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The module does not import at all; the error shows up only when it runs.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has: {field: left, kind: list_splat_pattern, pattern: $T}

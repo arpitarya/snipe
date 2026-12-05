@@ -1,13 +1,13 @@
-# @codelaw/rules-css · codelaw-rules-css
+# @snipe/rules-css · snipe-rules-css
 
-codelaw's rules for CSS — one of the first-party rule packs
+snipe's rules for CSS — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm
-as `@codelaw/rules-css` and on PyPI as `codelaw-rules-css`. The rules also run
+as `@snipe/rules-css` and on PyPI as `snipe-rules-css`. The rules also run
 on the CSS inside HTML: `<style>` elements and `style=""` attributes.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:css/recommended", "codelaw:css/standard"]
+# snipe.toml
+extends = ["snipe:css/recommended", "snipe:css/standard"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
@@ -28,7 +28,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -46,13 +46,13 @@ stylelint name under `css/`.
 
 Where stylelint-config-recommended sets options (`at-rule-prelude-no-invalid`,
 `declaration-block-no-duplicate-properties`, `selector-type-no-unknown`,
-`string-no-newline`), those are the codelaw rule's defaults. Where
+`string-no-newline`), those are the snipe rule's defaults. Where
 stylelint-config-standard picks a style (`"modern"`, `"percentage"`, `"short"`,
-kebab-case patterns), the codelaw rule implements that style; the patterns stay
+kebab-case patterns), the snipe rule implements that style; the patterns stay
 configurable through each rule's `pattern` option.
 
 Every rule is **reimplemented**, not vendored: a native Rust implementation in
-`crates/codelaw-native/src/css_*.rs` reads the stylesheet with its own small CSS
+`crates/snipe-native/src/css_*.rs` reads the stylesheet with its own small CSS
 reader, and the rule files, messages and docs are written fresh. Each rule's
 `ported_from:` names the source rule.
 
@@ -79,7 +79,7 @@ MDN data, CC0-1.0, which is not an OSI licence) use the tables listed under
 
 ## Ported
 
-| codelaw rule | stylelint rule | preset | fix |
+| snipe rule | stylelint rule | preset | fix |
 |---|---|---|---|
 | `css/annotation-no-unknown` | `annotation-no-unknown` | recommended | manual |
 | `css/at-rule-descriptor-no-unknown` | `at-rule-descriptor-no-unknown` | recommended | manual |

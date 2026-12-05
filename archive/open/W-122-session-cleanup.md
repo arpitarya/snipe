@@ -22,10 +22,10 @@ Filed at the end of session `ea985c62-2b85-4068-8561-0dcd402668fa`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/save-20261029-100538` — HEAD d1d6e1c9 is not in main
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/save-20261029-100546` — HEAD 1838fd7a is not in main
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/save-20261029-100557` — HEAD 93c9fd87 is not in main
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/save-20261029-100605` — HEAD 92027f0d is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/save-20261029-100538` — HEAD d1d6e1c9 is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/save-20261029-100546` — HEAD 1838fd7a is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/save-20261029-100557` — HEAD 93c9fd87 is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/save-20261029-100605` — HEAD 92027f0d is not in main
 
 ## Record affected
 

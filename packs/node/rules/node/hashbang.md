@@ -13,7 +13,7 @@ A file the nearest `package.json` names in `bin` starts with `#!/usr/bin/env nod
 
 **Why:** npm links a `bin` entry as an executable, which the shell runs through its hashbang: without one the command fails, or runs under the wrong interpreter. A hashbang on a library file is noise that suggests it is a command.
 
-```codelaw
+```snipe
 native: node/hashbang
 ```
 

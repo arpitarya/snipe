@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-css` (npm) · `codelaw-rules-css` (PyPI) |
+| **Pack** | `@snipe/rules-css` (npm) · `snipe-rules-css` (PyPI) |
 | **Languages** | CSS, SCSS |
-| **Turned on by** | `codelaw:css/standard` at `error` |
+| **Turned on by** | `snipe:css/standard` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (a plain number becomes that many `dppx` on the standard feature (`-webkit-min-device-pixel-ratio: 2` is `min-resolution: 2dppx`); a browser that knows only the prefixed feature (Safari before 16) stops matching, so it is a suggestion, not `auto`. A ratio or a range is manual, as its `dppx` value is the author's call) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (a plain number becomes that many `dppx` on the standard feature (`-webkit-min-device-pixel-ratio: 2` is `min-resolution: 2dppx`); a browser that knows only the prefixed feature (Safari before 16) stops matching, so it is a suggestion, not `auto`. A ratio or a range is manual, as its `dppx` value is the author's call) |
 | **Stability** | `stable` |
 | **Since** | 0.1.0 |
 | **Ported from** | `stylelint/media-feature-name-no-vendor-prefix` |
@@ -24,21 +24,21 @@ Media queries use no vendor-prefixed `device-pixel-ratio` feature.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-css
-pip install codelaw-rules-css
+npm install --save-dev @snipe/rules-css
+pip install snipe-rules-css
 ```
 
-**Then extend a preset that turns it on** — `codelaw:css/standard` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:css/standard` sets it to `error`:
 
 ```toml
-extends = ["codelaw:css/standard"]
+extends = ["snipe:css/standard"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
@@ -67,7 +67,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -81,13 +81,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "css/media-feature-name-no-vendor-prefix" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "css/media-feature-name-no-vendor-prefix": {"severity": "warn"}
     }
@@ -97,16 +97,16 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **CSS:** `/* codelaw-ignore css/media-feature-name-no-vendor-prefix: <reason> */`
-- **SCSS:** `// codelaw-ignore css/media-feature-name-no-vendor-prefix: <reason>`
-- **Dated:** `/* codelaw-ignore css/media-feature-name-no-vendor-prefix expires=2026-12-31 by=you@example.com: <reason> */`
+- **CSS:** `/* snipe-ignore css/media-feature-name-no-vendor-prefix: <reason> */`
+- **SCSS:** `// snipe-ignore css/media-feature-name-no-vendor-prefix: <reason>`
+- **Dated:** `/* snipe-ignore css/media-feature-name-no-vendor-prefix expires=2026-12-31 by=you@example.com: <reason> */`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule css/media-feature-name-no-vendor-prefix --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule css/media-feature-name-no-vendor-prefix --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -114,9 +114,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain css/media-feature-name-no-vendor-prefix       # what it wants, why, how to fix
-codelaw check --rule css/media-feature-name-no-vendor-prefix  # only this rule
-codelaw config --print --for <file>                           # the resolved setting, and where it came from
+snipe explain css/media-feature-name-no-vendor-prefix       # what it wants, why, how to fix
+snipe check --rule css/media-feature-name-no-vendor-prefix  # only this rule
+snipe config --print --for <file>                           # the resolved setting, and where it came from
 ```
 
 ## How to fix

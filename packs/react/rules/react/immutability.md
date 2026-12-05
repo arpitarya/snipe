@@ -14,7 +14,7 @@ A component or hook does not assign to, or call a mutating method (`push`, `spli
 
 **Why:** React compares by reference: a mutated value looks unchanged, so the screen doesn't update, and memoised values go stale.
 
-```codelaw
+```snipe
 utils:
   comp-or-hook:
     any:

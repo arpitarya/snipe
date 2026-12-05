@@ -15,7 +15,7 @@ An `<input type="password">` has `autocomplete`, set to `new-password` or `curre
 
 **Why:** Password managers autofill password fields anyway; saying which kind stops them filling a saved password into a "new password" field.
 
-```codelaw
+```snipe
 native: html/autocomplete-password
 ```
 

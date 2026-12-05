@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `codelaw-rules-python` (PyPI) |
+| **Pack** | `snipe-rules-python` (PyPI) |
 | **Languages** | Python |
-| **Turned on by** | `codelaw:py/pylint` at `warn` |
+| **Turned on by** | `snipe:py/pylint` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (the replacement is another function the documentation names, with another signature, which the table does not hold) |
@@ -20,7 +20,7 @@
 
 A call of a standard-library function or method that CPython's documentation deprecates (`datetime.datetime.utcnow()`, `inspect.getcallargs()`, `codecs.open()`, `ssl.SSLSocket.read`), reported when the project's target is at or past the version that deprecates it. The callee is read as the file's imports resolve it: `datetime.datetime.utcnow()` and `from datetime import datetime` then `datetime.utcnow()` are the same name; a method called on a variable whose class is not known is not reported.
 
-**The table** is the data package `@codelaw/data-python-deprecations` / `codelaw-data-python-deprecations` (generated from CPython's library reference, the Python Software Foundation License; L6 decision 15), read only when this rule is on. Without the package the rule reports nothing. It lists only names the documentation deprecates as a whole, by the Python version that deprecates them (and the one that removes them): a deprecation of one way of calling a function is not in it.
+**The table** is the data package `@snipe/data-python-deprecations` / `snipe-data-python-deprecations` (generated from CPython's library reference, the Python Software Foundation License; L6 decision 15), read only when this rule is on. Without the package the rule reports nothing. It lists only names the documentation deprecates as a whole, by the Python version that deprecates them (and the one that removes them): a deprecation of one way of calling a function is not in it.
 
 **The target** is the project's oldest supported Python (`[targets] python`, else `requires-python`; SR-CONFIG decision 11f). A name is reported once the target has reached the version that deprecates it, as Pylint's `py-version` does; with no target the rule does nothing.
 
@@ -28,25 +28,25 @@ A call of a standard-library function or method that CPython's documentation dep
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install codelaw-rules-python
+pip install snipe-rules-python
 ```
 
-**Then extend a preset that turns it on** — `codelaw:py/pylint` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:py/pylint` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:py/pylint"]
+extends = ["snipe:py/pylint"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -60,7 +60,7 @@ extends = ["codelaw:py/pylint"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -71,7 +71,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -85,13 +85,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "py/deprecated-method" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "py/deprecated-method": {"severity": "warn"}
     }
@@ -101,15 +101,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **Python:** `# codelaw-ignore py/deprecated-method: <reason>`
-- **Dated:** `# codelaw-ignore py/deprecated-method expires=2026-12-31 by=you@example.com: <reason>`
+- **Python:** `# snipe-ignore py/deprecated-method: <reason>`
+- **Dated:** `# snipe-ignore py/deprecated-method expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule py/deprecated-method --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule py/deprecated-method --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -117,9 +117,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain py/deprecated-method       # what it wants, why, how to fix
-codelaw check --rule py/deprecated-method  # only this rule
-codelaw config --print --for <file>        # the resolved setting, and where it came from
+snipe explain py/deprecated-method       # what it wants, why, how to fix
+snipe check --rule py/deprecated-method  # only this rule
+snipe config --print --for <file>        # the resolved setting, and where it came from
 ```
 
 ## How to fix
@@ -149,7 +149,7 @@ now = datetime.datetime.now(datetime.timezone.utc)
 
 ## Differences from the source
 
-Pylint's table of deprecated methods is its own and larger; codelaw's is the documentation's. The callee is read through the file's imports, and through a class built on the spot (`threading.Thread(…).getName()`); a method of a variable is not reported.
+Pylint's table of deprecated methods is its own and larger; snipe's is the documentation's. The callee is read through the file's imports, and through a class built on the spot (`threading.Thread(…).getName()`); a method of a variable is not reported.
 
 ---
 

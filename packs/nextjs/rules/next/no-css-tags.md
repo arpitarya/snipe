@@ -14,7 +14,7 @@ A local stylesheet is imported, not added with `<link rel="stylesheet">`.
 
 **Why:** An imported stylesheet is bundled, optimised and code-split; a link tag bypasses all of that.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

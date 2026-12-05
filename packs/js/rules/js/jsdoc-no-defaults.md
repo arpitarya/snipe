@@ -13,7 +13,7 @@ A `@param` is not given a default in JSDoc (`[name=value]`); the default is writ
 
 **Why:** A default written only in the comment can drift from the one the code applies, and TypeScript ignores it.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

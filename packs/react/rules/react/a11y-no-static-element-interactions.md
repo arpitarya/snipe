@@ -14,7 +14,7 @@ A `<div>` or `<span>` with a click or key handler also has a `role`.
 
 **Why:** Without a role, assistive technology announces nothing usable about the element its handler makes interactive.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

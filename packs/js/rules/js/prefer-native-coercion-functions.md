@@ -13,7 +13,7 @@ An arrow function that only calls `String`, `Number`, `BigInt`, `Boolean` or `Sy
 
 **Why:** The wrapper adds nothing; the conversion functions take one argument.
 
-```codelaw
+```snipe
 match:
   kind: arrow_function
   has:

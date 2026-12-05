@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** pytest dropped positional fixture arguments; the decorator fails at collection on pytest 8.
 
-```codelaw
+```snipe
 match:
   kind: call
   inside: {kind: decorator}

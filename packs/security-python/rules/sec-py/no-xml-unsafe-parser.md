@@ -14,7 +14,7 @@ XML from outside the program is parsed with `defusedxml`, not with `xml.etree`, 
 
 **Why:** The standard parsers expand entities, so a crafted document can read local files, reach the network or exhaust memory (CWE-611).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

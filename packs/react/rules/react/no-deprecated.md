@@ -15,7 +15,7 @@ Code doesn't use React APIs that are deprecated: the legacy `componentWill…` l
 **Why:** Deprecated APIs are removed in later versions, and the legacy lifecycles misbehave with
 concurrent rendering.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: method_definition

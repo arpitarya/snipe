@@ -17,7 +17,7 @@ ball: arpit
 | worktree | branch commits not in `main` | is its work in `main`? | recommend | state |
 |---|---|---|---|---|
 | `.claude/worktrees/W-90` (49 MB) | `52be338`, `71e631a` — *"W-90: L11 is "dependencies" and holds the list; DEPENDENCIES.md archived"* | yes — W-90 is closed and archived; `archive/DEPENDENCIES.md` and L11 §3 are in `main` | drop | 🔴 the decider |
-| `.claude/worktrees/W-96` (56 MB) | `2858069` (W-96's change), `0211a57` (a merge of `main` into it) | yes — W-96 is closed and archived; `crates/codelaw-report/src/agent_env.rs` is in `main` | drop | 🔴 the decider |
+| `.claude/worktrees/W-96` (56 MB) | `2858069` (W-96's change), `0211a57` (a merge of `main` into it) | yes — W-96 is closed and archived; `crates/snipe-report/src/agent_env.rs` is in `main` | drop | 🔴 the decider |
 
 Filed from W-110 on Arpit's ask, 2026-10-27 (voice docket): *"Make sure that it gets cleaned up."* SR-WORK-CLEANUP decision 3 still needs a ruling per worktree before `--force` or `-D`.
 

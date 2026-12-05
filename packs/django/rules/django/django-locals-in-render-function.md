@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** It sends every local variable to the template, hiding what the template uses and leaking more than it needs.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: render($R, $T, locals())

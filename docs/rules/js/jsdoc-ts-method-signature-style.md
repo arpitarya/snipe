@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
 | **Options** | `style`, `enable_fixer` |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the two forms are checked differently by TypeScript (a method's parameters bivariantly, a function property's strictly), so switching one changes what type-checks) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the two forms are checked differently by TypeScript (a method's parameters bivariantly, a function property's strictly), so switching one changes what type-checks) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Ported from** | `eslint-plugin-jsdoc/ts-method-signature-style` |
@@ -24,29 +24,29 @@ An object type in a tag's `{type}` writes a member that is a function as a prope
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:js/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:js/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/recommended"]
+extends = ["snipe:js/recommended"]
 
 [rules]
 "js/jsdoc-ts-method-signature-style" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -111,7 +111,7 @@ enable_fixer = false
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/js/rules/js/jsdoc-ts-method-signature-style.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/js/rules/js/jsdoc-ts-method-signature-style.cases.md`): the options, the input, and what snipe reports.
 
 #### the method style
 
@@ -129,7 +129,7 @@ function f(x) {}
 
 **Reports** at `2:13`.
 
-**After `codelaw fix`:**
+**After `snipe fix`:**
 
 ```js
 /**
@@ -140,7 +140,7 @@ function f(x) {}
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -158,7 +158,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -172,13 +172,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/jsdoc-ts-method-signature-style" = { severity = "warn", options = { style = "method" } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/jsdoc-ts-method-signature-style": {"severity": "warn", "options": {"style": "method"}}
     }
@@ -188,15 +188,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/jsdoc-ts-method-signature-style: <reason>`
-- **Dated:** `// codelaw-ignore js/jsdoc-ts-method-signature-style expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/jsdoc-ts-method-signature-style: <reason>`
+- **Dated:** `// snipe-ignore js/jsdoc-ts-method-signature-style expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/jsdoc-ts-method-signature-style --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/jsdoc-ts-method-signature-style --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -204,9 +204,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/jsdoc-ts-method-signature-style       # what it wants, why, how to fix
-codelaw check --rule js/jsdoc-ts-method-signature-style  # only this rule
-codelaw config --print --for <file>                      # the resolved setting, and where it came from
+snipe explain js/jsdoc-ts-method-signature-style       # what it wants, why, how to fix
+snipe check --rule js/jsdoc-ts-method-signature-style  # only this rule
+snipe config --print --for <file>                      # the resolved setting, and where it came from
 ```
 
 ## How to fix

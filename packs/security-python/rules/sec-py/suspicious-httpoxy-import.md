@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** CGI passes the `Proxy` request header to the program as the `HTTP_PROXY` environment variable, which HTTP clients in the same process then obey: a request can route the program's outgoing calls through an attacker's proxy (httpoxy, CVE-2016-5385). Avoiding CGI for web applications avoids the class of attack.
 
-```codelaw
+```snipe
 native: sec-py/suspicious-httpoxy-import
 ```
 
@@ -47,4 +47,4 @@ make_server("", 8000, app).serve_forever()
 
 ## Differences from the source
 
-Only the two `from … import` forms are reported, as in Ruff; `import wsgiref.handlers` and a later `wsgiref.handlers.CGIHandler` are not. The CWE is codelaw's mapping (20, input validation); Ruff does not give one.
+Only the two `from … import` forms are reported, as in Ruff; `import wsgiref.handlers` and a later `wsgiref.handlers.CGIHandler` are not. The CWE is snipe's mapping (20, input validation); Ruff does not give one.

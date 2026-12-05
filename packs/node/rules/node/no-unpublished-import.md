@@ -15,7 +15,7 @@ In a package that is not `private` and lists `files`, a file `npm publish` packs
 
 **Why:** the published package then fails to load for its users: the file isn't in the tarball, or the devDependency isn't installed.
 
-```codelaw
+```snipe
 graph:
   import:
     form: [import, export, dynamic]

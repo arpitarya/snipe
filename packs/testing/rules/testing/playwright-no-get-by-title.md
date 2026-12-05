@@ -15,7 +15,7 @@ A test does not locate elements with `getByTitle`. Opt-in.
 
 **Why:** The `title` attribute is not reliably exposed to assistive technology; a role or label query tests what users perceive.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

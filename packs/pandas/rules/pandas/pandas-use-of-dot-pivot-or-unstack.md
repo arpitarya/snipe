@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `pivot_table` handles duplicate entries with an explicit aggregation instead of raising.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $X.pivot($$$A)

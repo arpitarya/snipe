@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """vsix — the editor extension's eight platform packages (SR-PACKAGES decision 6; W-95).
 
-`codelaw.codelaw-vscode` ships one `.vsix` per platform, each with that platform's
-`bin/codelaw` beside the compiled extension (SR-EDITOR decision 4, step 4 of
+`snipe.snipe-vscode` ships one `.vsix` per platform, each with that platform's
+`bin/snipe` beside the compiled extension (SR-EDITOR decision 4, step 4 of
 the binary lookup). A `.vsix` is a zip in the Open Packaging Conventions
 layout: `extension.vsixmanifest`, `[Content_Types].xml` and the extension's
 files under `extension/`. This writes it with the standard library, as
@@ -15,7 +15,7 @@ is not a ratified dependency (L11), and its tree is not L2-clean.
 Before `build`: `npm ci && npm test` in `packaging/vscode` (it reads the
 compiled `out/src/` and the runtime packages of `node_modules/`, the ones
 `package-lock.json` does not mark `dev`). `--bins` is the folder of `ci.yml`'s
-build jobs, one per platform key (`linux-x64-gnu/codelaw`, ...).
+build jobs, one per platform key (`linux-x64-gnu/snipe`, ...).
 
 The output is `dist/vscode/`, **never** `dist/npm` or `dist/pypi`: publish.yml
 uploads those two folders whole, and the extension is published only after
@@ -42,7 +42,7 @@ import version as versionmod  # noqa: E402
 ROOT = versionmod.ROOT
 EXT = ROOT / "packaging" / "vscode"
 
-# codelaw's platform key -> VS Code's target platform (`vsce package --target`).
+# snipe's platform key -> VS Code's target platform (`vsce package --target`).
 # Alpine is VS Code's name for the musl builds.
 TARGETS = {
     "darwin-arm64": "darwin-arm64",
@@ -57,7 +57,7 @@ TARGETS = {
 assert set(TARGETS) == set(pkg.TARGETS), "vsix.py TARGETS and package.py TARGETS name different platforms"
 
 # The extension's own files, as installed (`extension/<path>`).
-OWN = ("package.json", "README.md", "icon.png", "media/codelaw.svg")  # media: the activity bar's icon (W-137)
+OWN = ("package.json", "README.md", "icon.png", "media/snipe.svg")  # media: the activity bar's icon (W-137)
 SKIP_IN_MODULES = (".d.ts", ".map", ".ts")  # types and source maps: not run
 CONTENT_TYPES = {  # any other extension is application/octet-stream, as vsce writes it
     ".js": "application/javascript",
@@ -262,7 +262,7 @@ def check(out: pathlib.Path, bins: pathlib.Path | None, release: bool) -> None:
             names = set(z.namelist())
             exe = f"extension/bin/{pkg.exe(key)}"
             need = {"extension.vsixmanifest", "[Content_Types].xml", "extension/package.json", "extension/README.md",
-                    "extension/LICENSE.txt", f"extension/{m['icon']}", "extension/media/codelaw.svg", "extension/" + m["main"].lstrip("./"), exe}
+                    "extension/LICENSE.txt", f"extension/{m['icon']}", "extension/media/snipe.svg", "extension/" + m["main"].lstrip("./"), exe}
             for n in sorted(need - names):
                 bad.append(f"{f.name}: no {n}")
             other = [n for n in names if n.startswith("extension/bin/") and n != exe]

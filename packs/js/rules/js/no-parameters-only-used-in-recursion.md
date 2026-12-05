@@ -13,7 +13,7 @@ A parameter of a named function (or of a method called as `this.name(…)`) whos
 
 **Why:** The value goes around the recursion and nothing ever looks at it, so the parameter does no work and the callers pay to compute it.
 
-```codelaw
+```snipe
 native: js/no-parameters-only-used-in-recursion
 ```
 

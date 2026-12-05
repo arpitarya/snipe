@@ -1,4 +1,4 @@
-description = "typescript-eslint's recommended preset (8.71.2, not type-checked), reimplemented; the core rules it switches on for TypeScript are codelaw:js/typescript"
+description = "typescript-eslint's recommended preset (8.71.2, not type-checked), reimplemented; the core rules it switches on for TypeScript are snipe:js/typescript"
 
 [rules]
 "ts/ban-ts-comment" = "error"

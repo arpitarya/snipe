@@ -14,7 +14,7 @@ A class of this file derives from an enum class of this file that already define
 
 **Why:** Python raises `TypeError: cannot extend enumeration`.
 
-```codelaw
+```snipe
 native: py/invalid-enum-extension
 ```
 

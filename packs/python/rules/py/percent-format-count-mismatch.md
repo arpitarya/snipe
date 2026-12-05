@@ -14,7 +14,7 @@ The tuple (or single literal) formatted into a `%` string has as many values as 
 
 **Why:** Too few values raise `TypeError: not enough arguments`; too many raise `TypeError: not all arguments converted`.
 
-```codelaw
+```snipe
 native: py/percent-format-count-mismatch
 ```
 

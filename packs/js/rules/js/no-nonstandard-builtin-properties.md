@@ -14,7 +14,7 @@ A property read, assigned or called on a built-in whose members the language def
 
 **Why:** A misspelt built-in is `undefined` and fails when called, and a method added to a built-in at run time is a global change every other piece of code has to know about.
 
-```codelaw
+```snipe
 native: js/no-nonstandard-builtin-properties
 ```
 

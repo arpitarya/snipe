@@ -15,7 +15,7 @@ A cipher key, HMAC key, IV or nonce is not a literal.
 
 **Why:** A key in the source is known to everyone who can read the source, and a fixed IV or nonce breaks the cipher's guarantees (CWE-321, CWE-329).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

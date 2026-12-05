@@ -13,7 +13,7 @@ The left side of `??` is not non-null asserted.
 
 **Why:** `a! ?? b` says `a` is never null, so `b` can never be used — one of the two is wrong.
 
-```codelaw
+```snipe
 match:
   pattern: $A! ?? $B
 message: "Remove the `!`: `??` exists because `$A` may be null"

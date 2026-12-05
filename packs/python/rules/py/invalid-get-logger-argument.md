@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Logger names are dotted module names; a file path does not fit the hierarchy.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^(__file__|__cached__)$'

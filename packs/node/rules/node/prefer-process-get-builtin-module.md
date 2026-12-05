@@ -14,7 +14,7 @@ When every Node version the project supports has `process.getBuiltinModule()` (t
 
 **Why:** `process.getBuiltinModule()` loads a built-in synchronously from either kind of module and can't pick up a package of the same name.
 
-```codelaw
+```snipe
 native: node/prefer-process-get-builtin-module
 ```
 

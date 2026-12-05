@@ -12,7 +12,7 @@ An interface whose only member is a call signature is written as a function type
 
 **Why:** `type F = (x: T) => R` is the plainer way to name a function type.
 
-```codelaw
+```snipe
 match:
   kind: interface_declaration
   all:

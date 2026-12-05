@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The second argument does not catch an error thrown by the first callback, which `.catch()` would.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

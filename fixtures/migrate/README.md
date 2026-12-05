@@ -1,11 +1,11 @@
-# fixtures/migrate — three repos `codelaw migrate` is tested on (W-94)
+# fixtures/migrate — three repos `snipe migrate` is tested on (W-94)
 
 Each folder is a project as another tool configures it. `expected.txt` lists
-what that tool reports on the rules codelaw ports, one `file:line tool-rule
-codelaw-rule` per line, from the tool's own documentation of each rule; and
+what that tool reports on the rules snipe ports, one `file:line tool-rule
+snipe-rule` per line, from the tool's own documentation of each rule; and
 `unmapped.txt` the source settings the report must name as not mapped.
-`crates/codelaw-cli/tests/migrate.rs` copies each folder, installs the packs,
-runs `codelaw migrate <tool> --write` and `codelaw check`, and compares.
+`crates/snipe-cli/tests/migrate.rs` copies each folder, installs the packs,
+runs `snipe migrate <tool> --write` and `snipe check`, and compares.
 
 | folder | source config | what it covers |
 |---|---|---|

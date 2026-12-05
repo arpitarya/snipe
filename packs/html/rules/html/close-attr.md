@@ -12,7 +12,7 @@ An end tag is just `</name>`, with no attributes.
 
 **Why:** HTML ignores attributes on an end tag, so they are dead text that looks meaningful.
 
-```codelaw
+```snipe
 native: html/close-attr
 ```
 

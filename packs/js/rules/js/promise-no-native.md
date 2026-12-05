@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** In an environment without a native `Promise`, the global one is `undefined` and the code fails at the first use.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^Promise$'

@@ -12,7 +12,7 @@ A value is negated with `-x`, not `x * -1` or `-1 * x`.
 
 **Why:** `-x` says negate; multiplying by `-1` makes the reader do the arithmetic.
 
-```codelaw
+```snipe
 utils:
   simple:
     any:

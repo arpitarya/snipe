@@ -1,5 +1,5 @@
 name: Rule request
-description: Ask for a new rule, or a port of one from another linter — or share a rule the codelaw-port-rule skill ported into your project.
+description: Ask for a new rule, or a port of one from another linter — or share a rule the snipe-port-rule skill ported into your project.
 title: "[rule] "
 labels: ["rule request"]
 body:
@@ -60,7 +60,7 @@ body:
     id: fix
     attributes:
       label: How it can be fixed
-      description: Every codelaw rule carries a fix.
+      description: Every snipe rule carries a fix.
       options:
         - Automatically — the edit is always safe
         - As a suggestion — the edit is mechanical but may change behaviour
@@ -76,5 +76,5 @@ body:
     id: rule_file
     attributes:
       label: The ported rule file, if you have one
-      description: "The `.codelaw/rules/<namespace>/<name>.md` the codelaw-port-rule skill wrote in your project, green under `codelaw test`. Nothing is sent unless you submit this form."
+      description: "The `.snipe/rules/<namespace>/<name>.md` the snipe-port-rule skill wrote in your project, green under `snipe test`. Nothing is sent unless you submit this form."
       render: markdown

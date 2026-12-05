@@ -13,7 +13,7 @@ A generator `(f(a, b) for a, b in pairs)` is written `itertools.starmap(f, pairs
 
 **Why:** `starmap` says each item is unpacked into the call.
 
-```codelaw
+```snipe
 match:
   kind: generator_expression
   pattern: ($F($A, $B) for $A, $B in $P)

@@ -12,7 +12,7 @@ A pattern doesn't carry `i` with no cased letter, `m` with no `^` or `$`, or `s`
 
 **Why:** The flag suggests behaviour the pattern doesn't have.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-flag
 ```
 

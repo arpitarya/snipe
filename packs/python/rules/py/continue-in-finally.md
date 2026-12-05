@@ -14,7 +14,7 @@ A `finally` block inside a loop does not `continue`.
 
 **Why:** It silently drops any exception or return in flight (and is a SyntaxError before Python 3.8).
 
-```codelaw
+```snipe
 match:
   kind: continue_statement
   inside: {kind: finally_clause, stopBy: {any: [{kind: for_statement}, {kind: while_statement}, {kind: function_definition}]}}

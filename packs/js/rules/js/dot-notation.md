@@ -12,7 +12,7 @@ A property whose name is a valid identifier is read with dot notation.
 
 **Why:** `obj.key` is shorter and lets editors and tools follow the property.
 
-```codelaw
+```snipe
 match:
   kind: subscript_expression
   has:

@@ -26,18 +26,18 @@ source = { node = ".nvmrc", python = "requires-python" }   # the truth; defaults
 Where it is reported, and the fix:
 
 - **A pin in `package.json`, `mise.toml` or a workflow:** on the pin, and the fix sets it to the agreed version at the precision it was written.
-- **A pin in `.nvmrc`, `.node-version`, `.python-version`, `.tool-versions` or the `Dockerfile`:** on the root `package.json` (Node) or `pyproject.toml` (Python) — on the range when it names one — and on the pin's own line; change it by hand: codelaw never edits those files.
+- **A pin in `.nvmrc`, `.node-version`, `.python-version`, `.tool-versions` or the `Dockerfile`:** on the root `package.json` (Node) or `pyproject.toml` (Python) — on the range when it names one — and on the pin's own line; change it by hand: snipe never edits those files.
 - **A range that does not allow the pin `[deps.runtime] source` names:** on the range, to widen by hand.
 
 **Why:** The version CI tests is the only one known to work; every other place should name the same one.
 
-```codelaw
+```snipe
 native: deps/runtime-agreement
 ```
 
 ## How to fix
 
-1. Run `codelaw fix --unsafe` to move the pins in `package.json`, `mise.toml` and the workflows to the agreed version.
+1. Run `snipe fix --unsafe` to move the pins in `package.json`, `mise.toml` and the workflows to the agreed version.
 2. Edit the version files and the `Dockerfile`'s `FROM` line to the same version by hand.
 3. If the range is what is wrong, widen `engines.node` or `requires-python`.
 

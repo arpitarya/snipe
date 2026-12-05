@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-css` (npm) · `codelaw-rules-css` (PyPI) |
+| **Pack** | `@snipe/rules-css` (npm) · `snipe-rules-css` (PyPI) |
 | **Languages** | CSS, SCSS |
-| **Turned on by** | `codelaw:css/size` at `error` |
+| **Turned on by** | `snipe:css/size` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | `max`, `skip_blank_lines`, `skip_comments`, `skip_imports` |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (splitting a stylesheet changes its structure and the order of the cascade) |
@@ -23,7 +23,7 @@ in a page.
 
 **Why:** A very long stylesheet mixes concerns, is slow to read and review,
 and makes it hard to see which rule wins. Neither stylelint nor Biome has a
-rule for it, so these defaults are codelaw's own. The `css/size` preset turns
+rule for it, so these defaults are snipe's own. The `css/size` preset turns
 it on; give partials their own limit with a scope (for example `files =
 ["**/_*.scss"]` at 150).
 
@@ -33,26 +33,26 @@ comments not counted)".
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-css
-pip install codelaw-rules-css
+npm install --save-dev @snipe/rules-css
+pip install snipe-rules-css
 ```
 
-**Then extend a preset that turns it on** — `codelaw:css/size` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:css/size` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:css/size"]
+extends = ["snipe:css/size"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -163,7 +163,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -177,13 +177,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "css/max-lines" = { severity = "warn", options = { max = 600 } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "css/max-lines": {"severity": "warn", "options": {"max": 600}}
     }
@@ -193,16 +193,16 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **CSS:** `/* codelaw-ignore css/max-lines: <reason> */`
-- **SCSS:** `// codelaw-ignore css/max-lines: <reason>`
-- **Dated:** `/* codelaw-ignore css/max-lines expires=2026-12-31 by=you@example.com: <reason> */`
+- **CSS:** `/* snipe-ignore css/max-lines: <reason> */`
+- **SCSS:** `// snipe-ignore css/max-lines: <reason>`
+- **Dated:** `/* snipe-ignore css/max-lines expires=2026-12-31 by=you@example.com: <reason> */`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule css/max-lines --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule css/max-lines --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -210,9 +210,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain css/max-lines        # what it wants, why, how to fix
-codelaw check --rule css/max-lines   # only this rule
-codelaw config --print --for <file>  # the resolved setting, and where it came from
+snipe explain css/max-lines        # what it wants, why, how to fix
+snipe check --rule css/max-lines   # only this rule
+snipe config --print --for <file>  # the resolved setting, and where it came from
 ```
 
 ## How to fix

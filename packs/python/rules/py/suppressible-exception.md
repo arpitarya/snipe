@@ -14,7 +14,7 @@ A `try` with one statement and one `except E: pass` is written `with contextlib.
 
 **Why:** `suppress` says the exception is expected and ignored, in one line.
 
-```codelaw
+```snipe
 match:
   kind: try_statement
   all:

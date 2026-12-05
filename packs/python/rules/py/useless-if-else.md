@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Both branches give the same value, so the condition decides nothing.
 
-```codelaw
+```snipe
 match:
   pattern: $A if $C else $A
 message: "Both branches are `$A`"

@@ -15,7 +15,7 @@ A test or `describe` is not declared inside an `if`, a `switch` or a `? :`; use 
 
 **Why:** A conditionally declared test disappears from the report when the condition is false, so nobody sees that it was skipped.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -16,7 +16,7 @@ An `id` is not empty and has no whitespace; it starts with a letter and uses onl
 
 **Why:** Whitespace makes the id unusable; other characters need escaping in CSS selectors and are easy to get wrong.
 
-```codelaw
+```snipe
 native: html/valid-id
 ```
 

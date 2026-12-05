@@ -16,7 +16,7 @@ A property is read or written only on a value TypeScript knows the type of.
 **Why:** Every property of a value typed `any` is `any` too, so one untyped value spreads unchecked
 code through everything that reads from it.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: member_expression }, { kind: subscript_expression }]
   has:

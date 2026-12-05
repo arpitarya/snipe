@@ -13,7 +13,7 @@ A value is not compared with an empty literal `[]`, `{}` or `()` in a condition;
 
 **Why:** Empty containers are already falsy.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   pattern: $X == $E

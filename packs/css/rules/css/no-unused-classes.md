@@ -17,7 +17,7 @@ Every class a global stylesheet declares is written by some JavaScript, TypeScri
 
 A word counts as a use wherever a file writes it: a string, a template, an attribute value (`className`, `class`, `classList.add`, a library's prop), and `@apply` or `composes` in a stylesheet. The static start of a name built at run time (`btn-${size}`) keeps every class that begins with it. A stylesheet nothing loads is left alone, and so is one the rule cannot read whole (a class named by interpolation), an entry point and anything in `[graph] keep`. A CSS Module is not a global stylesheet: its classes are judged by `css-modules/no-unused-class`.
 
-```codelaw
+```snipe
 graph:
   sheets:
     classes: unused
@@ -31,7 +31,7 @@ fix:
 
 1. Search for the class: a name built at run time counts only through its static start.
 2. If markup outside the repo uses it, add the stylesheet to `[graph] keep`.
-3. Otherwise delete the rule (`codelaw fix --unsafe` does it when the class is the rule's only selector).
+3. Otherwise delete the rule (`snipe fix --unsafe` does it when the class is the rule's only selector).
 
 ## Examples
 

@@ -14,7 +14,7 @@ An element is an HTML element, or a custom element (its name holds a `-`).
 
 **Why:** Browsers treat an unknown element as a plain inline box.
 
-```codelaw
+```snipe
 native: html/no-unknown-elements
 ```
 

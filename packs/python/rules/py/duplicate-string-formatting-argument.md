@@ -14,7 +14,7 @@ A `"…".format(...)` call on a string literal passes the same name twice as a p
 
 **Why:** Passing a value twice hides that two fields show the same thing, and a later edit changes one and not the other.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: $S.format($$$A)

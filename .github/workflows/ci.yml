@@ -8,7 +8,7 @@
 #   types-next nightly and dispatch only: the type rules on `typescript@next` — reports, never blocks
 #   lint      the version copies agree (W-18) · the SR guard replayed from RULE-SINCE ·
 #             the work-system checks (W-20) · clippy
-#   perf      L8's gate (W-19): `codelaw bench` on the reference workload against
+#   perf      L8's gate (W-19): `snipe bench` on the reference workload against
 #             perf/budgets.toml — fails only on a budget the decider SET; an
 #             unset one (a proposal) is reported in the job summary. Split (W-126,
 #             ruled 2026-10-30): perf-plan · `perf <group>` ×8 on `build linux-x64-gnu`'s
@@ -32,7 +32,7 @@
 #   smoke ×8  the L6 install matrix and runtime fence on every platform: `dist` is
 #             published to a throwaway staging index on localhost and installed
 #             from it; npm and PyPI give byte-equal output on the L3 fixtures + a pack,
-#             and @codelaw/skills and codelaw-skills write the same agent files (W-77)
+#             and @snipe/skills and snipe-skills write the same agent files (W-77)
 #
 # Every `run:` is `bash -eo pipefail` (the defaults below), so a failure inside
 # a pipe — `cargo clippy … | tee` — fails its step (W-18). Every action is
@@ -114,11 +114,11 @@ jobs:
         run: cargo test --workspace --locked
         env:
           # the L5 network fence fails here instead of skipping (SR-LAW-5)
-          CODELAW_REQUIRE_NETWORK_FENCE: '1'
+          SNIPE_REQUIRE_NETWORK_FENCE: '1'
           # the type-aware tests fail here instead of skipping, and every
           # type rule's examples are checked against that TypeScript
-          CODELAW_TYPES_REQUIRED: '1'
-          CODELAW_TYPESCRIPT: ${{ github.workspace }}/fixtures/types/node_modules/typescript
+          SNIPE_TYPES_REQUIRED: '1'
+          SNIPE_TYPESCRIPT: ${{ github.workspace }}/fixtures/types/node_modules/typescript
       # SR-TYPES decision 7 (W-105, was W-106 step 2): the type rules on npm's
       # newest TypeScript 7.1 too, not only the pinned one — blocking, so a 7.1
       # release that breaks them turns this job red (D-45: the 7.1 line,
@@ -132,13 +132,13 @@ jobs:
           echo "TypeScript 7.1: the pinned one is $state; newest release $newest" >> "$GITHUB_STEP_SUMMARY"
           if [ "$state" = newer ]; then
             (cd fixtures/types && npm install --no-save --ignore-scripts --no-audit --no-fund "typescript@$newest")
-            cargo test --locked -p codelaw-cli --test types
-            target/debug/codelaw test packs/ts
+            cargo test --locked -p snipe-cli --test types
+            target/debug/snipe test packs/ts
             (cd fixtures/types && npm ci --ignore-scripts --no-audit --no-fund)
           fi
         env:
-          CODELAW_TYPES_REQUIRED: '1'
-          CODELAW_TYPESCRIPT: ${{ github.workspace }}/fixtures/types/node_modules/typescript
+          SNIPE_TYPES_REQUIRED: '1'
+          SNIPE_TYPESCRIPT: ${{ github.workspace }}/fixtures/types/node_modules/typescript
       - if: steps.verdict.outputs.cache-hit != 'true'
         run: mkdir -p .verdict && echo "${{ github.sha }}" > .verdict/sha
       - if: steps.verdict.outputs.cache-hit != 'true'
@@ -267,7 +267,7 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, tomllib
-          # group: (operations for `codelaw bench --only`, needs the pinned repos, needs TypeScript, `--graph`:
+          # group: (operations for `snipe bench --only`, needs the pinned repos, needs TypeScript, `--graph`:
           # the graph workload's rows, W-168 — context only until the decider rules, so never gated today)
           GROUPS = {
               "cold": ("check_cold_10k,peak_memory_10k", False, False, False),
@@ -296,7 +296,7 @@ jobs:
   perf-op:
     # One group of L8 operations per job, on L8's reference machine, with the
     # same repetitions and method as one job had (L8 decisions 3 and 7) — only
-    # the wall time changes. `codelaw bench --only <group> --budgets
+    # the wall time changes. `snipe bench --only <group> --budgets
     # perf/budgets.toml` exits 1 when a p95 is over a budget the decider SET
     # (`budget = <number>`); an `unset` one is reported in the job summary and
     # fails nothing (decision 6). No verdict is reused: the timing is checked.
@@ -328,7 +328,7 @@ jobs:
         with:
           name: build-linux-x64-gnu
           path: ${{ runner.temp }}/build
-      - run: chmod +x "$RUNNER_TEMP/build/bin/linux-x64-gnu/codelaw" # an artifact keeps no file mode
+      - run: chmod +x "$RUNNER_TEMP/build/bin/linux-x64-gnu/snipe" # an artifact keeps no file mode
       - name: the machine measured (a budget names its reference machine, L8 decision 2)
         run: |
           {
@@ -351,7 +351,7 @@ jobs:
       - if: matrix.ts
         working-directory: fixtures/types
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: codelaw bench --only ${{ matrix.only }} --budgets perf/budgets.toml
+      - name: snipe bench --only ${{ matrix.only }} --budgets perf/budgets.toml
         env:
           ONLY: ${{ matrix.only }}
           REPOS: ${{ matrix.repos }}
@@ -363,7 +363,7 @@ jobs:
           if [ "$REPOS" = true ]; then for r in djangoproject.com full-stack-fastapi-template html5-boilerplate; do extra+=(--repo "$RUNNER_TEMP/corpus/repos/$r"); done; fi
           [ "$TS" = true ] && extra+=(--typescript fixtures/types/node_modules/typescript)
           [ "$GRAPH" = true ] && extra+=(--graph)
-          "$RUNNER_TEMP/build/bin/linux-x64-gnu/codelaw" bench --workload "$RUNNER_TEMP/bench" --packs packs --budgets perf/budgets.toml --only "$ONLY" "${extra[@]}" --output "$RUNNER_TEMP/bench.json" 2>&1 | tee "$RUNNER_TEMP/bench.txt" || code=$?
+          "$RUNNER_TEMP/build/bin/linux-x64-gnu/snipe" bench --workload "$RUNNER_TEMP/bench" --packs packs --budgets perf/budgets.toml --only "$ONLY" "${extra[@]}" --output "$RUNNER_TEMP/bench.json" 2>&1 | tee "$RUNNER_TEMP/bench.txt" || code=$?
           {
             echo '### perf ${{ matrix.group }}: L8 operations (each p95 against perf/budgets.toml; an unset budget is reported only)'
             echo '```'
@@ -446,7 +446,7 @@ jobs:
         run: echo "packs=$(python3 -c 'import json, sys; sys.path.insert(0, "scripts"); import corpus; print(json.dumps(list(corpus.PACKS)))')" >> "$GITHUB_OUTPUT"
 
   corpus-pack:
-    # Level 4 of `codelaw test` over the pinned corpus (SR-RULE-AUTHORING
+    # Level 4 of `snipe test` over the pinned corpus (SR-RULE-AUTHORING
     # decision 4; W-20), one job per pack (W-126: the packs one after the other
     # took 11 minutes; the slowest alone takes under 3). scripts/corpus.json pins
     # each repository to a full commit; `fetch --pack` checks out that pack's
@@ -486,15 +486,15 @@ jobs:
           name: build-linux-x64-gnu
           path: ${{ runner.temp }}/build
       - if: steps.verdict.outputs.cache-hit != 'true'
-        run: chmod +x "$RUNNER_TEMP/build/bin/linux-x64-gnu/codelaw" # an artifact keeps no file mode
+        run: chmod +x "$RUNNER_TEMP/build/bin/linux-x64-gnu/snipe" # an artifact keeps no file mode
       - name: check out the pinned corpus — this pack's repositories
         if: steps.verdict.outputs.cache-hit != 'true'
         run: python3 scripts/corpus.py fetch --pack ${{ matrix.pack }} --dir "$RUNNER_TEMP/corpus"
-      - name: codelaw test packs/${{ matrix.pack }} --corpus … --snapshot packs/${{ matrix.pack }}/corpus.toml
+      - name: snipe test packs/${{ matrix.pack }} --corpus … --snapshot packs/${{ matrix.pack }}/corpus.toml
         if: steps.verdict.outputs.cache-hit != 'true'
         run: |
           code=0
-          python3 scripts/corpus.py run --pack ${{ matrix.pack }} --binary "$RUNNER_TEMP/build/bin/linux-x64-gnu/codelaw" --dir "$RUNNER_TEMP/corpus" 2>&1 | tee "$RUNNER_TEMP/corpus.txt" || code=$?
+          python3 scripts/corpus.py run --pack ${{ matrix.pack }} --binary "$RUNNER_TEMP/build/bin/linux-x64-gnu/snipe" --dir "$RUNNER_TEMP/corpus" 2>&1 | tee "$RUNNER_TEMP/corpus.txt" || code=$?
           { echo '### corpus: level 4, ${{ matrix.pack }}'; echo '```'; cat "$RUNNER_TEMP/corpus.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           [ "$code" = 0 ] || echo "::error title=corpus ${{ matrix.pack }}::the pack's corpus run failed — an invariant broke on a real file, or a finding count moved (rerun scripts/corpus.py run --pack ${{ matrix.pack }} --update and review the diff)"
           exit "$code"
@@ -593,7 +593,7 @@ jobs:
       - name: the binary runs, says its version, and passes every pack's tests
         run: |
           ulimit -c unlimited 2>/dev/null || true # the core of a crash below (W-169); Windows dumps through WER
-          b="out/bin/${{ matrix.key }}/codelaw"; [ -f "$b.exe" ] && b="$b.exe"
+          b="out/bin/${{ matrix.key }}/snipe"; [ -f "$b.exe" ] && b="$b.exe"
           python scripts/version.py --check --binary "$b"
           # Every pack runs, and a failing pack prints its failing checks: the
           # last line alone said "1 failed" on win32 and not which check (W-72).
@@ -610,7 +610,7 @@ jobs:
         if: failure()
         timeout-minutes: 15
         run: |
-          b="out/bin/${{ matrix.key }}/codelaw"; [ -f "$b.exe" ] && b="$b.exe"
+          b="out/bin/${{ matrix.key }}/snipe"; [ -f "$b.exe" ] && b="$b.exe"
           scripts/crash-capture.sh collect "$RUNNER_TEMP/crash" "$b" ${{ matrix.target }} ${{ matrix.maturin }}
           [ -f "$RUNNER_TEMP/crash/backtrace.txt" ] && { echo '### the crash (W-169)'; echo '```'; head -c 60000 "$RUNNER_TEMP/crash/backtrace.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
       - if: failure()
@@ -630,7 +630,7 @@ jobs:
   action:
     # W-97: this repository's own GitHub Action (action.yml, `uses: ./`) on
     # fixtures/github-action, installed from the wheel this run built (the
-    # published codelaw may predate what the Action calls). One local rule makes
+    # published snipe may predate what the Action calls). One local rule makes
     # its one `debugger` an error: exit 1, one annotation at the path from the
     # repository root, and a SARIF file with that result. Nothing is uploaded.
     needs: build
@@ -646,7 +646,7 @@ jobs:
           path: ${{ runner.temp }}/build
       - id: wheel
         run: echo "path=$(ls "$RUNNER_TEMP"/build/wheel/*.whl)" >> "$GITHUB_OUTPUT"
-      - id: codelaw
+      - id: snipe
         uses: ./
         continue-on-error: true # the fixture's error is the point; the next step judges
         with:
@@ -657,8 +657,8 @@ jobs:
           upload-sarif: false
       - name: exit 1, one result at fixtures/github-action/src/app.js
         env:
-          CODE: ${{ steps.codelaw.outputs.exit-code }}
-          SARIF: ${{ steps.codelaw.outputs.sarif-file }}
+          CODE: ${{ steps.snipe.outputs.exit-code }}
+          SARIF: ${{ steps.snipe.outputs.sarif-file }}
         run: |
           [ "$CODE" = 1 ] || { echo "::error title=action::exit code $CODE, not 1"; exit 1; }
           python3 - "$SARIF" <<'PY'
@@ -692,7 +692,7 @@ jobs:
           merge-multiple: true
       - name: assemble every package (SR-PACKAGES decisions 3-9)
         run: python3 scripts/package.py assemble --bins out/bin --wheels out/wheel --out dist
-      - name: the release checks — names (B-020), one version, zero deps but the skills package's exact codelaw, licence, one binary, pack and skills parity, SHA256SUMS
+      - name: the release checks — names (B-020), one version, zero deps but the skills package's exact snipe, licence, one binary, pack and skills parity, SHA256SUMS
         run: python3 scripts/package.py check dist
       - name: the engine is complete enough to release — format, mcp and lsp present (L6 decision 3, L7)
         run: python3 scripts/law-gate.py dist
@@ -760,7 +760,7 @@ jobs:
 
   vscode:
     # W-95: the editor extension's eight platform packages (SR-PACKAGES decision 6),
-    # each with the build's binary as bin/codelaw. Written by scripts/vsix.py
+    # each with the build's binary as bin/snipe. Written by scripts/vsix.py
     # (the standard library; @vscode/vsce is not ratified, L11). The output is the
     # artifact `vscode`, never `dist`: publish.yml does not upload it until the
     # decider has created the publisher and the tokens (RELEASING.md).
@@ -826,7 +826,7 @@ jobs:
     # L6 "How L6 is enforced": the install matrix and the runtime fence, on each
     # of the eight platforms. smoke.sh publishes the checked `dist` to a staging
     # index on 127.0.0.1 (scripts/staging-index.py: an npm registry and a PyPI
-    # simple index, the standard library only) and installs codelaw from it by
+    # simple index, the standard library only) and installs snipe from it by
     # name, as a user does: npm and pip each pick the package for the machine.
     # Nothing is published to any other registry (W-18).
     # The musl platforms run in a clean Alpine container on the matching host.
@@ -930,7 +930,7 @@ jobs:
           next="$(node -p 'require("./node_modules/typescript/package.json").version')"
           cd ../..
           set +e
-          { cargo test --locked -p codelaw-cli --test types && target/debug/codelaw test packs/ts; } > "$RUNNER_TEMP/next.log" 2>&1
+          { cargo test --locked -p snipe-cli --test types && target/debug/snipe test packs/ts; } > "$RUNNER_TEMP/next.log" 2>&1
           code=$?
           set -e
           tail -n 60 "$RUNNER_TEMP/next.log"
@@ -941,5 +941,5 @@ jobs:
             echo "::warning title=types-next::the type rules fail on typescript@next ($next)"
           fi
         env:
-          CODELAW_TYPES_REQUIRED: '1'
-          CODELAW_TYPESCRIPT: ${{ github.workspace }}/fixtures/types/node_modules/typescript
+          SNIPE_TYPES_REQUIRED: '1'
+          SNIPE_TYPESCRIPT: ${{ github.workspace }}/fixtures/types/node_modules/typescript

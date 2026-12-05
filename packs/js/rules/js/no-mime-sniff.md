@@ -13,7 +13,7 @@ helmet is not configured with `noSniff: false`.
 
 **Why:** Without `nosniff`, a browser can treat a user-supplied file as script or HTML.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Code reads as the thing being tested, then the value it is tested against.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   pattern: $L == $R

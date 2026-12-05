@@ -13,7 +13,7 @@ A non-null assertion is not written directly before `=`, `==` or `===`.
 
 **Why:** `a! == b` reads like `a !== b`, which means the opposite.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

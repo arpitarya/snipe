@@ -13,7 +13,7 @@ The `match=` of `pytest.raises` given a plain (non-raw) string holding regex met
 
 **Why:** `match` is a regular expression; `"1.5"` also matches `"105"`, so the test passes for the wrong message.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   all:

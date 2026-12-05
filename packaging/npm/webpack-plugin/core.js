@@ -1,5 +1,5 @@
-// The core the codelaw dev-server plugins share (W-49, SR-PACKAGES decision 3a).
-// It never lints: it spawns the codelaw binary and reads its JSON, so a finding
+// The core the snipe dev-server plugins share (W-49, SR-PACKAGES decision 3a).
+// It never lints: it spawns the snipe binary and reads its JSON, so a finding
 // is byte-identical to the CLI's (L5). No dependencies. This file is the source
 // of the `core.js` that each plugin package carries; `scripts/package.py
 // sync-dev-core` copies it and `check` refuses a copy that differs.
@@ -7,26 +7,26 @@ import { spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
-/** The codelaw binary for a project: `CODELAW_BINARY`, else the project's own `codelaw` package, else `codelaw` on PATH. */
+/** The snipe binary for a project: `SNIPE_BINARY`, else the project's own `snipelint` package, else `snipe` on PATH. */
 export function resolveBinary(root = process.cwd()) {
-  if (process.env.CODELAW_BINARY) return process.env.CODELAW_BINARY;
+  if (process.env.SNIPE_BINARY) return process.env.SNIPE_BINARY;
   try {
     const from = createRequire(join(root, "package.json"));
-    const pkg = from.resolve("codelaw/package.json");
+    const pkg = from.resolve("snipelint/package.json");
     const key = `${process.platform}-${process.arch}`;
-    const exe = process.platform === "win32" ? "codelaw.exe" : "codelaw";
+    const exe = process.platform === "win32" ? "snipe.exe" : "snipe";
     const candidates = process.platform === "linux" ? [`${key}-gnu`, `${key}-musl`] : [key];
     for (const k of candidates) {
       try {
-        return createRequire(pkg).resolve(`@codelaw/cli-${k}/${exe}`);
+        return createRequire(pkg).resolve(`@snipe/cli-${k}/${exe}`);
       } catch {
         /* try the next libc */
       }
     }
   } catch {
-    /* codelaw is not a dependency of the project */
+    /* snipe is not a dependency of the project */
   }
-  return "codelaw";
+  return "snipe";
 }
 
 /** `file:line:col  severity  rule  message` — the one line every host prints. */
@@ -54,7 +54,7 @@ export function formatReport(report, { warnings = true } = {}) {
 }
 
 /**
- * `codelaw check --watch --format json` as a child process (W-44). `onReport`
+ * `snipe check --watch --format json` as a child process (W-44). `onReport`
  * gets each run's report whose findings differ from the last one's; `onMessage`
  * an `error` line (an unloadable config). The child is killed when this process
  * exits (a host that ends on Ctrl-C ends through `exit`) and by `stop()`.
@@ -95,7 +95,7 @@ export function startWatch({ root = process.cwd(), binary, profile = "local", pa
   });
   child.stderr.setEncoding("utf8");
   child.stderr.on("data", (t) => onMessage?.(t.trim()));
-  child.on("error", (e) => onMessage?.(`could not start codelaw (${bin}): ${e.message}`));
+  child.on("error", (e) => onMessage?.(`could not start snipe (${bin}): ${e.message}`));
   child.on("exit", (code) => {
     if (!stopped) onExit?.(code);
   });
@@ -113,17 +113,17 @@ export function startWatch({ root = process.cwd(), binary, profile = "local", pa
   };
 }
 
-/** One `codelaw check --profile ci` over the project, for a build (W-49 step 6). */
+/** One `snipe check --profile ci` over the project, for a build (W-49 step 6). */
 export function runCheck({ root = process.cwd(), binary, profile = "ci", paths = ["."] } = {}) {
   const bin = binary ?? resolveBinary(root);
   const r = spawnSync(bin, ["check", "--format", "json", "--profile", profile, ...paths], { cwd: root, encoding: "utf8", maxBuffer: 1 << 30, windowsHide: true });
-  if (r.error) throw new Error(`could not run codelaw (${bin}): ${r.error.message}`);
-  if (r.status !== 0 && r.status !== 1) throw new Error(`codelaw check failed (exit ${r.status}): ${(r.stderr || "").trim()}`);
+  if (r.error) throw new Error(`could not run snipe (${bin}): ${r.error.message}`);
+  if (r.status !== 0 && r.status !== 1) throw new Error(`snipe check failed (exit ${r.status}): ${(r.stderr || "").trim()}`);
   return JSON.parse(r.stdout);
 }
 
 /** The error a failing build throws: every error finding, one per line. */
 export function buildError(report) {
   const { errors } = partition(report);
-  return new Error(`codelaw found ${errors.length} error${errors.length === 1 ? "" : "s"}:\n${formatReport(report, { warnings: false })}`);
+  return new Error(`snipe found ${errors.length} error${errors.length === 1 ? "" : "s"}:\n${formatReport(report, { warnings: false })}`);
 }

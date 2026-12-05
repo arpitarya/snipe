@@ -14,7 +14,7 @@ Images use `<Image>` from `next/image`, not `<img>` (an `<img>` inside `<picture
 
 **Why:** `<Image>` resizes, lazy-loads and serves modern formats; a raw `<img>` ships the original file to every device.
 
-```codelaw
+```snipe
 match:
   any: [{kind: jsx_opening_element}, {kind: jsx_self_closing_element}]
   has: { field: name, regex: '^img$' }

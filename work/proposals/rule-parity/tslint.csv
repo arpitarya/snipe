@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 adjacent-overload-signatures,retired,,,,,,,none,,yes,successor: @typescript-eslint/adjacent-overload-signatures
 align,retired,,,,,,,auto,,yes,"successor: indent, @typescript-eslint/indent"
 array-type,retired,,,,,,,auto,,yes,successor: @typescript-eslint/array-type

@@ -14,7 +14,7 @@ An assignment or return value is not a single item followed by a comma (`x = 1,`
 
 **Why:** The trailing comma makes a tuple, which is rarely meant and easy to miss.
 
-```codelaw
+```snipe
 match:
   kind: expression_list
   regex: ',\s*$'

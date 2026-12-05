@@ -1,4 +1,4 @@
-description = "Vulnerable, outdated and wrongly licensed dependencies of package.json and pyproject.toml, from the committed snapshot `codelaw deps refresh` writes; lockfiles in sync, one range per monorepo, one runtime version"
+description = "Vulnerable, outdated and wrongly licensed dependencies of package.json and pyproject.toml, from the committed snapshot `snipe deps refresh` writes; lockfiles in sync, one range per monorepo, one runtime version"
 
 [rules]
 "deps/incomplete-scan" = "warn"

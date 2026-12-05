@@ -11,9 +11,9 @@ since: 0.1.0
 
 A fenced code block names its language after the opening fence: ` ```ts `, ` ```sh `, or ` ```text ` for plain output.
 
-**Why:** The language drives syntax highlighting, and lets tools — codelaw's `lint_code_blocks` among them — check the code inside.
+**Why:** The language drives syntax highlighting, and lets tools — snipe's `lint_code_blocks` among them — check the code inside.
 
-```codelaw
+```snipe
 match:
   kind: fenced_code_block_delimiter
   inside:
@@ -50,7 +50,7 @@ fix:
 
 ````md
 ```
-npm install codelaw
+npm install snipelint
 ```
 ````
 
@@ -58,7 +58,7 @@ npm install codelaw
 
 ````md
 ```text
-npm install codelaw
+npm install snipelint
 ```
 ````
 
@@ -66,7 +66,7 @@ npm install codelaw
 
 ````md
 ```sh
-npm install codelaw
+npm install snipelint
 ```
 ````
 
@@ -74,7 +74,7 @@ npm install codelaw
 
 ````md
 ```json
-npm install codelaw
+npm install snipelint
 ```
 ````
 
@@ -82,6 +82,6 @@ npm install codelaw
 
 ````md
 ```sh
-npm install codelaw
+npm install snipelint
 ```
 ````

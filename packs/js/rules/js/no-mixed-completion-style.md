@@ -14,7 +14,7 @@ An `async` test or hook callback that also takes a `done` parameter tells the ru
 
 **Why:** The test fails or times out for a reason unrelated to the code under test.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: arrow_function

@@ -13,7 +13,7 @@ No variable is declared with the name `module`.
 
 **Why:** In a Next.js page it shadows the module object the bundler relies on, which breaks the build in confusing ways.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   has: { field: name, kind: identifier, regex: '^module$', pattern: $N }

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A condition that is always false hides a typo in one of its halves, and the branch it guards never runs.
 
-```codelaw
+```snipe
 match:
   kind: boolean_operator
   any:

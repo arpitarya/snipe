@@ -2,37 +2,37 @@
 type: Standing Record
 kind: component
 name: SR-FORMATTER
-title: "SR-FORMATTER (0105) — codelaw is a linter and a formatter: one binary, one config, one run"
-description: "codelaw formats all nine languages with embedded, permissively licensed formatters — Prettier-compatible for JS/TS/JSON, Black-compatible for Python — runs formatting after lint fixes, and refuses any lint rule that only changes layout."
+title: "SR-FORMATTER (0105) — snipe is a linter and a formatter: one binary, one config, one run"
+description: "snipe formats all nine languages with embedded, permissively licensed formatters — Prettier-compatible for JS/TS/JSON, Black-compatible for Python — runs formatting after lint fixes, and refuses any lint rule that only changes layout."
 status: accepted
 date: 2026-10-18
 feature: "formatting"
 owns:
-  - crates/codelaw-format
+  - crates/snipe-format
   - scripts/format-parity.py
   - scripts/format-corpus.py
   - scripts/tailwind-parity.py
-  - crates/codelaw-lang/src/class_lists.rs
+  - crates/snipe-lang/src/class_lists.rs
   - fixtures/format
 laws: [L0, L2, L3, L4, L5, L6]
 timestamp: 2026-11-17T12:00:00Z
 content_sha: ""
 ---
 
-# SR-FORMATTER — codelaw is a linter and a formatter: one binary, one config, one run
+# SR-FORMATTER — snipe is a linter and a formatter: one binary, one config, one run
 
 ## §1 — For humans
 
-**The decision.** codelaw does both jobs. **The linter owns meaning and structure.** **The formatter owns layout:** whitespace, line breaks, indentation, quotes, semicolons and trailing commas. One binary, one `codelaw.toml`, one command, and the two never fight over the same characters.
+**The decision.** snipe does both jobs. **The linter owns meaning and structure.** **The formatter owns layout:** whitespace, line breaks, indentation, quotes, semicolons and trailing commas. One binary, one `snipe.toml`, one command, and the two never fight over the same characters.
 
 **What you run:**
 
 | Command | Does |
 |---|---|
-| `codelaw format` | Formats files in place (like `prettier --write` / `ruff format`) |
-| `codelaw format --check` | Changes nothing; exit 1 if any file isn't formatted (CI) |
-| `codelaw fix` | Lint fixes first, **then** formats, then verifies the result |
-| `codelaw check` | Lint findings plus one `format/unformatted` finding per unformatted file (`auto` fix, [L4](0006_LAW-4-every-rule-has-a-fix.md)) |
+| `snipe format` | Formats files in place (like `prettier --write` / `ruff format`) |
+| `snipe format --check` | Changes nothing; exit 1 if any file isn't formatted (CI) |
+| `snipe fix` | Lint fixes first, **then** formats, then verifies the result |
+| `snipe check` | Lint findings plus one `format/unformatted` finding per unformatted file (`auto` fix, [L4](0006_LAW-4-every-rule-has-a-fix.md)) |
 
 **No Node, no Python, no Prettier install.** Each language's formatter is embedded in the binary, so a Python-only repo gets Prettier-style JSON and Markdown formatting, and a JS-only repo gets Black-style Python, without either runtime ([L3](0005_LAW-3-languages.md), [L6](0008_LAW-6-python-and-node-packages.md)).
 
@@ -59,11 +59,11 @@ flowchart LR
 
 ### Context
 
-Teams run a linter and a formatter as two tools: ESLint plus Prettier, or Ruff check plus Ruff format, plus yet another tool for YAML and TOML. They have two configs that can contradict each other, and agents have to know both. The decider asked for codelaw to be both.
+Teams run a linter and a formatter as two tools: ESLint plus Prettier, or Ruff check plus Ruff format, plus yet another tool for YAML and TOML. They have two configs that can contradict each other, and agents have to know both. The decider asked for snipe to be both.
 
 ### Decision
 
-1. **One tool, two roles.** `codelaw format [paths] [--check]` is the formatter. `codelaw fix` runs lint fixes and then formats. `codelaw check` reports unformatted files as `format/unformatted` (fix class `auto`). Set `[format] check = false` to leave formatting out of `check`.
+1. **One tool, two roles.** `snipe format [paths] [--check]` is the formatter. `snipe fix` runs lint fixes and then formats. `snipe check` reports unformatted files as `format/unformatted` (fix class `auto`). Set `[format] check = false` to leave formatting out of `check`.
 
 2. **The embedded engines.** Each one is compiled into the binary; none is invoked as an external program.
 
@@ -74,25 +74,25 @@ Teams run a linter and a formatter as two tools: ESLint plus Prettier, or Ruff c
    | Python | Ruff formatter (`ruff_python_formatter`) | Black-compatible (> 99.9 % identical lines on Django and Zulip, per Ruff), except the blank line after a function docstring (decision 10) | MIT | crates.io, pinned exactly (`=0.0.21`, the crates Ruff 0.17.4 publishes; from `=0.0.18` on 2026-11-07, W-173 — byte-identical output on a 756-file Python corpus) |
    | YAML | Oxc's formatter (`oxc_formatter_yaml`; W-141, replaced `pretty_yaml` 2026-11-05) | Prettier-compatible (Oxc's own Prettier fixtures: 301/302) | MIT | git revision of `oxc-project/oxc` ([L11](0013_LAW-11-dependencies.md) D-52); its parsers from crates.io |
    | TOML | `taplo` formatter | taplo style | MIT | crates.io |
-   | Markdown | Oxc's formatter (`oxc_formatter_markdown`; W-141, replaced `dprint-plugin-markdown` 2026-11-05); a fenced block in a language codelaw formats, and front matter, go to that language's engine through Oxc's dispatcher (`[format.markdown] format_code_blocks`) | Prettier-compatible, CommonMark/GFM (273/283) | MIT | the same Oxc revision |
+   | Markdown | Oxc's formatter (`oxc_formatter_markdown`; W-141, replaced `dprint-plugin-markdown` 2026-11-05); a fenced block in a language snipe formats, and front matter, go to that language's engine through Oxc's dispatcher (`[format.markdown] format_code_blocks`) | Prettier-compatible, CommonMark/GFM (273/283) | MIT | the same Oxc revision |
    | CSS · SCSS | Oxc's formatter (`oxc_formatter_css`; `.scss` as its SCSS variant; W-141, replaced `biome_css_formatter` 2026-11-05) | Prettier-compatible (CSS 221/221, SCSS 203/217); no indented Sass | MIT | the same Oxc revision; `oxc_allocator` patched to it ([SR-PACKAGES](0107_packages.md) decision 4) |
    | HTML | `markup_fmt` | Prettier-like; embedded `<script>` and `<style>` are handed to the JS and CSS engines through its callback | MIT | crates.io |
 
-   Every engine must pass [L2](0004_LAW-2-foss-dependencies.md); `crates/codelaw-cli/tests/licences.rs` checks every crate in `Cargo.lock`, the git-pinned Biome ones included. One transitive crate failed L2: Biome reaches `option-ext` (MPL-2.0) through `directories`. The workspace's `[patch.crates-io]` replaces it with `crates/codelaw-format/shims/option-ext`, an MIT re-implementation of the one trait method `dirs-sys` uses; the licence check sees the shim, not the original. The engine versions are `codelaw_format::ENGINES_FINGERPRINT`, part of every cache key a format result enters (decision 7).
+   Every engine must pass [L2](0004_LAW-2-foss-dependencies.md); `crates/snipe-cli/tests/licences.rs` checks every crate in `Cargo.lock`, the git-pinned Biome ones included. One transitive crate failed L2: Biome reaches `option-ext` (MPL-2.0) through `directories`. The workspace's `[patch.crates-io]` replaces it with `crates/snipe-format/shims/option-ext`, an MIT re-implementation of the one trait method `dirs-sys` uses; the licence check sees the shim, not the original. The engine versions are `snipe_format::ENGINES_FINGERPRINT`, part of every cache key a format result enters (decision 7).
 
-3. **Layout belongs to the formatter, and the rule loader enforces it.** A lint rule whose fix only changes layout is refused. Layout is what codelaw's own parser does not see: `codelaw test` checks this deterministically, and the same on every machine and under every formatter version — if a `Don't` has the same token stream as a `Do` (or `Fixed`), the two differ only in layout, the rule is a layout rule, and it fails. This is the formatter-versus-linter fight that ESLint's stylistic rules caused, ruled out by construction. (Decided `W-28`, on the decider's ruling of 2026-10-22: *"biome is not the right thing to reference. build how we design it."*)
-   - **How:** for every language's examples, each `Don't` is compared with each `Do` and `Fixed` by `codelaw_lang::token_stream`, file by file for a multi-file snippet (the file's path is part of the comparison). The stream is every visible node of the tree in pre-order, each with its depth and kind, and each leaf with its exact text; whitespace no token holds is not in it. Equal streams fail the `Don't` at the examples level with a message naming this decision ([SR-RULE-AUTHORING](0113_rule-authoring.md) decision 4). The walk runs per example at `codelaw test` time, never in `check` ([L8](0010_LAW-8-performance-budgets.md)).
+3. **Layout belongs to the formatter, and the rule loader enforces it.** A lint rule whose fix only changes layout is refused. Layout is what snipe's own parser does not see: `snipe test` checks this deterministically, and the same on every machine and under every formatter version — if a `Don't` has the same token stream as a `Do` (or `Fixed`), the two differ only in layout, the rule is a layout rule, and it fails. This is the formatter-versus-linter fight that ESLint's stylistic rules caused, ruled out by construction. (Decided `W-28`, on the decider's ruling of 2026-10-22: *"biome is not the right thing to reference. build how we design it."*)
+   - **How:** for every language's examples, each `Don't` is compared with each `Do` and `Fixed` by `snipe_lang::token_stream`, file by file for a multi-file snippet (the file's path is part of the comparison). The stream is every visible node of the tree in pre-order, each with its depth and kind, and each leaf with its exact text; whitespace no token holds is not in it. Equal streams fail the `Don't` at the examples level with a message naming this decision ([SR-RULE-AUTHORING](0113_rule-authoring.md) decision 4). The walk runs per example at `snipe test` time, never in `check` ([L8](0010_LAW-8-performance-budgets.md)).
    - **What counts as a token, for all nine grammars:**
      - a **comment** is a token with its text, although tree-sitter parses it as an extra: a fix that edits or deletes a comment is not layout;
      - **text no node holds** (Markdown's inline grammar leaves plain words outside any node) is split on whitespace into `text` tokens, so a changed word is a changed token;
      - **depth** carries the structure that hidden tokens hold — Python's and YAML's indentation — so re-indenting a statement into another block is not layout;
      - **embedded regions** (`<script>`, `<style>`, `style=""`, Markdown code blocks and inline content) are compared region by region in their own language;
      - **a leaf's text is compared exactly**, so whitespace inside a string, a template, a regular expression, JSX text, an HTML text node or a Markdown inline run is token text, not layout;
-     - **quotes, semicolons and trailing commas are tokens.** The formatter still owns them (§1), but a rule that only changes them is not refused: the advisory check below reports it. **Confirmed by the decider, 2026-10-24 (`W-28`)**, together with `not(`/`not (` being layout under codelaw's CSS tokens (B-045).
-   - **The formatter is evidence, not the judge.** After the token check passes, each `Don't` is also formatted with the default options and compared with each `Do` and `Fixed` formatted the same way. Equal formatted texts with different tokens mean the formatter changes tokens there — a quote style, or a meaning change such as B-045's — and `codelaw test` prints a warning naming the engine and B-045. It is never a failure. A snippet the formatter cannot format is not compared.
+     - **quotes, semicolons and trailing commas are tokens.** The formatter still owns them (§1), but a rule that only changes them is not refused: the advisory check below reports it. **Confirmed by the decider, 2026-10-24 (`W-28`)**, together with `not(`/`not (` being layout under snipe's CSS tokens (B-045).
+   - **The formatter is evidence, not the judge.** After the token check passes, each `Don't` is also formatted with the default options and compared with each `Do` and `Fixed` formatted the same way. Equal formatted texts with different tokens mean the formatter changes tokens there — a quote style, or a meaning change such as B-045's — and `snipe test` prints a warning naming the engine and B-045. It is never a failure. A snippet the formatter cannot format is not compared.
    - **Measured on the nine packs, 2026-10-24 (`W-28`, re-run on the `W-31` layout):** every one of the 419 rules passes the token check and no rule draws the advisory warning.
      - `js/no-irregular-whitespace`: a no-break space between tokens is not in the token stream, so that part is layout and stays the formatter's; inside a template, a regular expression, JSX text or a comment it is token text, so the rule as narrowed on 2026-10-22 (`W-23`) stands, with its `suggest` fix that escapes the character.
-     - `css/media-query-no-invalid`: CSS Syntax reads `not(` as a function token and `not (` as an identifier and a parenthesis, but codelaw's CSS grammar parses both to the same tree, so by codelaw's tokens the two differ only in layout. The rule's `Don't` is the mixed `and`/`or` query, which has different tokens from its `Do`; `not(` stays a case in its `.cases.md`, where the layout check does not run. Biome rewriting `not(` to `not (` is B-045.
+     - `css/media-query-no-invalid`: CSS Syntax reads `not(` as a function token and `not (` as an identifier and a parenthesis, but snipe's CSS grammar parses both to the same tree, so by snipe's tokens the two differ only in layout. The rule's `Don't` is the mixed `and`/`or` query, which has different tokens from its `Do`; `not(` stays a case in its `.cases.md`, where the layout check does not run. Biome rewriting `not(` to `not (` is B-045.
 
 4. **Order of operations:**
    1. Parse.
@@ -109,7 +109,7 @@ Teams run a linter and a formatter as two tools: ESLint plus Prettier, or Ruff c
    ```toml
    [format]
    enabled         = true
-   check           = true          # report unformatted files in `codelaw check`
+   check           = true          # report unformatted files in `snipe check`
    line_width      = 80
    indent_style    = "space"       # space | tab
    indent_width    = 2
@@ -131,33 +131,33 @@ Teams run a linter and a formatter as two tools: ESLint plus Prettier, or Ruff c
    format_code_blocks = true       # fenced js/ts/py/json/yaml/toml blocks use their own formatter
    ```
    - **Defaults:** Prettier's for JS/TS/JSON/CSS/HTML/YAML/Markdown; Black/Ruff's for Python. One exception: `end_of_line` unset keeps each file's dominant line ending, because only a set `end_of_line` may change one ([SR-ARCHITECTURE](0108_architecture.md) decision 9).
-   - **`.editorconfig` is always read** as the base layer; `codelaw.toml` wins over it.
-     - **Which files:** as the EditorConfig specification says, the `.editorconfig` in the file's folder and in each folder above it, up to one with `root = true`; the nearer file and the later section win. Each folder's file is read once per run (`crates/codelaw-format/src/editorconfig.rs` parses, `codelaw-engine` caches), and a file's resolved options are part of its cache key. A project with no folder on disk (the rule tester's) reads none.
+   - **`.editorconfig` is always read** as the base layer; `snipe.toml` wins over it.
+     - **Which files:** as the EditorConfig specification says, the `.editorconfig` in the file's folder and in each folder above it, up to one with `root = true`; the nearer file and the later section win. Each folder's file is read once per run (`crates/snipe-format/src/editorconfig.rs` parses, `snipe-engine` caches), and a file's resolved options are part of its cache key. A project with no folder on disk (the rule tester's) reads none.
      - **Which properties:** `indent_style` → `indent_style`; `indent_size` (or `tab_width` when it is `tab` or unset) → `indent_width` and `[format.python] indent_width`; `end_of_line` (`lf`, `crlf`) → `end_of_line`; `max_line_length` → `line_width` and `[format.python] line_width`. A value out of the key's range, `cr` or `off` is ignored, and `unset` removes a property.
      - **What wins:** a key `[format]` (or `[format.python]`) sets is never changed by `.editorconfig`. Section globs go through `globset` (MIT / Unlicense), already a dependency of the engine.
-   - **Migrating from existing configs:** `codelaw format --import-config` reads `.prettierrc*`, `[tool.ruff.format]` and `[tool.black]` once and writes the equivalent `[format]` keys. From then on, `codelaw.toml` is the only source.
-     - **What is read** (`crates/codelaw-format/src/import.rs` translates; `codelaw-cli` reads and writes): in the project root, `.prettierrc` (JSON or YAML), `.prettierrc.json`, `.yaml`, `.yml`, `.json5`, `.toml`, and `package.json`'s `"prettier"` object; `pyproject.toml`'s `[tool.ruff]`, `[tool.ruff.format]` and `[tool.black]`. A Prettier config that is a program (`.prettierrc.js`, `prettier.config.*`, …) is never run ([L5](0007_LAW-5-no-model-in-the-engine.md)) and is listed as not imported, as is a string naming a shared config package (an error).
-     - **The mapping:** `printWidth` → `line_width`, `tabWidth` → `indent_width`, `useTabs` → `indent_style`, `endOfLine` (`lf`, `crlf`) → `end_of_line`, `singleQuote` → `quote_style`, `semi` → `semicolons`, `trailingComma` → `trailing_commas`, `arrowParens` → `arrow_parens`, `bracketSpacing` → `bracket_spacing`, `jsxSingleQuote` → `jsx_quote_style`, `quoteProps` (`as-needed`, `preserve`) → `quote_props` (`W-141`, on the decider's ruling of 2026-10-30 on W-138's R3; Prettier's other options stay at its defaults). Ruff's `line-length` and `indent-width` (top-level `[tool.ruff]`, where Ruff keeps them, not `[tool.ruff.format]`) and Black's `line-length` → `[format.python]`. Ruff's `[tool.ruff.format]` options have no `[format]` key, so codelaw keeps Ruff's defaults for them. Every setting with no key is printed as `not imported: …`, never guessed at.
+   - **Migrating from existing configs:** `snipe format --import-config` reads `.prettierrc*`, `[tool.ruff.format]` and `[tool.black]` once and writes the equivalent `[format]` keys. From then on, `snipe.toml` is the only source.
+     - **What is read** (`crates/snipe-format/src/import.rs` translates; `snipe-cli` reads and writes): in the project root, `.prettierrc` (JSON or YAML), `.prettierrc.json`, `.yaml`, `.yml`, `.json5`, `.toml`, and `package.json`'s `"prettier"` object; `pyproject.toml`'s `[tool.ruff]`, `[tool.ruff.format]` and `[tool.black]`. A Prettier config that is a program (`.prettierrc.js`, `prettier.config.*`, …) is never run ([L5](0007_LAW-5-no-model-in-the-engine.md)) and is listed as not imported, as is a string naming a shared config package (an error).
+     - **The mapping:** `printWidth` → `line_width`, `tabWidth` → `indent_width`, `useTabs` → `indent_style`, `endOfLine` (`lf`, `crlf`) → `end_of_line`, `singleQuote` → `quote_style`, `semi` → `semicolons`, `trailingComma` → `trailing_commas`, `arrowParens` → `arrow_parens`, `bracketSpacing` → `bracket_spacing`, `jsxSingleQuote` → `jsx_quote_style`, `quoteProps` (`as-needed`, `preserve`) → `quote_props` (`W-141`, on the decider's ruling of 2026-10-30 on W-138's R3; Prettier's other options stay at its defaults). Ruff's `line-length` and `indent-width` (top-level `[tool.ruff]`, where Ruff keeps them, not `[tool.ruff.format]`) and Black's `line-length` → `[format.python]`. Ruff's `[tool.ruff.format]` options have no `[format]` key, so snipe keeps Ruff's defaults for them. Every setting with no key is printed as `not imported: …`, never guessed at.
      - **Order and once:** the first source to give a key keeps it (Prettier's files in the order above, Ruff before Black). A key the config already sets is kept as written and printed as `kept`; so a second run writes nothing. Nothing is formatted.
-     - **Where it writes:** the project's config — `codelaw.toml`, or `[tool.codelaw.format]` when the config lives in `pyproject.toml`; a project with none gets `codelaw.toml`. A config in `package.json` is refused with exit `2` (the command writes TOML). The rest of the file is kept byte for byte through `toml_edit` (MIT OR Apache-2.0).
+     - **Where it writes:** the project's config — `snipe.toml`, or `[tool.snipe.format]` when the config lives in `pyproject.toml`; a project with none gets `snipe.toml`. A config in `package.json` is refused with exit `2` (the command writes TOML). The rest of the file is kept byte for byte through `toml_edit` (MIT OR Apache-2.0).
 
 6. **Ignore markers.**
-   - **codelaw's own:** `// codelaw-format-ignore` and `# codelaw-format-ignore` skip the next node.
+   - **snipe's own:** `// snipe-format-ignore` and `# snipe-format-ignore` skip the next node.
    - **Honoured for compatibility:** `// prettier-ignore`, `<!-- prettier-ignore -->`, and Ruff/Black's `# fmt: off` / `# fmt: on` and `# fmt: skip`.
    - **Whole files:** `[format] exclude`.
-   - **How every engine honours them** (`crates/codelaw-format/src/markers.rs`). A marker is a comment in the language's own syntax (`//` or `/* */` in JS/TS/JSON, `/* */` in CSS, `#` in Python/YAML/TOML, `<!-- -->` in Markdown/HTML) whose text starts with the marker word.
+   - **How every engine honours them** (`crates/snipe-format/src/markers.rs`). A marker is a comment in the language's own syntax (`//` or `/* */` in JS/TS/JSON, `/* */` in CSS, `#` in Python/YAML/TOML, `<!-- -->` in Markdown/HTML) whose text starts with the marker word.
 
      | engine | how |
      |---|---|
-     | Biome (JS · TS · JSON) | the marker is rewritten to Biome's own `biome-ignore format: codelaw` before formatting and restored after |
-     | Oxc (CSS · SCSS · YAML · Markdown) · markup_fmt | Oxc reads `prettier-ignore` natively and markup_fmt is configured with `prettier-ignore` as its directive; `codelaw-format-ignore` is rewritten to it and restored. Markdown also takes `<!-- prettier-ignore-start -->` … `<!-- prettier-ignore-end -->` |
+     | Biome (JS · TS · JSON) | the marker is rewritten to Biome's own `biome-ignore format: snipe` before formatting and restored after |
+     | Oxc (CSS · SCSS · YAML · Markdown) · markup_fmt | Oxc reads `prettier-ignore` natively and markup_fmt is configured with `prettier-ignore` as its directive; `snipe-format-ignore` is rewritten to it and restored. Markdown also takes `<!-- prettier-ignore-start -->` … `<!-- prettier-ignore-end -->` |
      | Ruff (Python) | Ruff's own `# fmt:` pragmas work as they are. An own-line marker followed at its own indentation by a statement becomes `# fmt: off`, and a `# fmt: on` follows that statement; both are undone after. A marker inside an expression, or with no statement after it at its level, skips nothing |
      | taplo (TOML) | taplo has no directive: the file is formatted, then the next entry, table header or array element after each marker is put back as it was written |
 
      Restoring goes by order: a marker the engine drops or moves fails the file with `format-engine`, so a fenced-off node is never reformatted silently. A YAML marker before a block's first entry applies to the whole block, not only that entry. The statement tree comes from `ruff_python_ast` and `ruff_text_size` (MIT, `=0.0.21`, the same Ruff release as the formatter).
 
 7. **Deterministic and stable ([L5](0007_LAW-5-no-model-in-the-engine.md)).**
-   - The same input and the same codelaw version always give byte-identical output.
+   - The same input and the same snipe version always give byte-identical output.
    - A pinned engine upgrade that changes output for any corpus file is a **minor** release, and the changelog lists the changed styles.
    - Already-formatted files are skipped using the content-hash cache.
 
@@ -165,24 +165,24 @@ Teams run a linter and a formatter as two tools: ESLint plus Prettier, or Ruff c
    - **LSP:** document and range formatting, and format-on-save. Range formatting formats and verifies the whole document as document formatting does — the engines format whole files — then returns only the changed runs of a line diff (`similar`, Apache-2.0, the CLI's `=2.7.0` pin) that touch the selection's lines; a run that maps line for line is split per line, so a selection takes only its own lines. A selection ending at column 0 does not take that line. A document already formatted gets no edits.
    - **Agent hook ([SR-AGENT-SURFACES](0102_agent-surfaces.md)):** runs `fix` then `format` on the edited file, so an agent never hand-formats and never fights the formatter.
    - **MCP:** a `format_snippet` tool: the bytes `fix <path>` would write, format step included.
-   - **Generated agent instructions** say "don't format by hand; codelaw formats on save".
+   - **Generated agent instructions** say "don't format by hand; snipe formats on save".
 
-9. **Tailwind class sorting** (W-145; the decider's ruling of 2026-10-30, *"I want the class sorting in the formatter."*). When a provider gives the project a class table ([SR-RULE-PACKS](0101_rule-packs.md) decision 19: the `tailwind` pack and `@codelaw/provider-tailwind` installed, and the project's own `tailwindcss` in `node_modules`), the formatter puts every class list in Tailwind's order before the engine lays the file out, as prettier-plugin-tailwindcss does in its tree before printing. Without a table nothing is sorted — plain Prettier does not sort — and the run's note is the provider's ([SR-RULE-PACKS](0101_rule-packs.md) decision 19's `on_missing`).
-   - **Where:** `class` and `className` attributes — in HTML, and in JSX/TSX, where every string and template literal inside a `{…}` value counts — and every string and template literal in the arguments of a call to a class function, through member accesses and calls (`cn(…)`, `tw.div(…)`, `cva(…)(…)`), and a template tagged by one. `crates/codelaw-lang/src/class_lists.rs` finds them, the same finder the `tailwind` rules use.
-   - **The order** is the table's, which is the project's Tailwind's (its version, `@theme`, `@utility` and plugins): classes the table does not know first, in their written order; then the known ones in Tailwind's order, ties in written order; `...` and `…` last. A known class written twice keeps its first place only. Whitespace runs become one space and a list loses its leading and trailing space, except where the list is joined to something else — by `+`, or by a `${…}` in a template, whose glued word also stays put. A list holding `{{` is left alone. `codelaw_core::class_table::sort_classes` is that algorithm, written fresh from prettier-plugin-tailwindcss 0.8.1's documented behaviour.
+9. **Tailwind class sorting** (W-145; the decider's ruling of 2026-10-30, *"I want the class sorting in the formatter."*). When a provider gives the project a class table ([SR-RULE-PACKS](0101_rule-packs.md) decision 19: the `tailwind` pack and `@snipe/provider-tailwind` installed, and the project's own `tailwindcss` in `node_modules`), the formatter puts every class list in Tailwind's order before the engine lays the file out, as prettier-plugin-tailwindcss does in its tree before printing. Without a table nothing is sorted — plain Prettier does not sort — and the run's note is the provider's ([SR-RULE-PACKS](0101_rule-packs.md) decision 19's `on_missing`).
+   - **Where:** `class` and `className` attributes — in HTML, and in JSX/TSX, where every string and template literal inside a `{…}` value counts — and every string and template literal in the arguments of a call to a class function, through member accesses and calls (`cn(…)`, `tw.div(…)`, `cva(…)(…)`), and a template tagged by one. `crates/snipe-lang/src/class_lists.rs` finds them, the same finder the `tailwind` rules use.
+   - **The order** is the table's, which is the project's Tailwind's (its version, `@theme`, `@utility` and plugins): classes the table does not know first, in their written order; then the known ones in Tailwind's order, ties in written order; `...` and `…` last. A known class written twice keeps its first place only. Whitespace runs become one space and a list loses its leading and trailing space, except where the list is joined to something else — by `+`, or by a `${…}` in a template, whose glued word also stays put. A list holding `{{` is left alone. `snipe_core::class_table::sort_classes` is that algorithm, written fresh from prettier-plugin-tailwindcss 0.8.1's documented behaviour.
    - **`[format.tailwind]`:** `sort` (`true` | `false`; unset sorts whenever there is a table, and `true` with no table only notes it), `attributes` (default `["class", "className"]`) and `functions` (default `["clsx", "cn", "cva", "tw"]`). The rules read the same two lists from their own `attributes` and `functions` options.
    - **Why it is layout, not a lint fix.** Decision 3's token check compares a rule's examples; it is not run on the formatter, and a class string stays one string token whose text changes. The order of classes in a list has no effect in Tailwind: which class wins is decided by the order of Tailwind's generated CSS, never by the attribute, so reordering — and dropping a repeated class — changes no element's style. That makes it the formatter's, as quotes are (§1). It is not proved for a project's own CSS that selects on attribute text (`[class^="p-"]`); a project that has such selectors sets `[format.tailwind] sort = false`.
    - **Cache keys:** the table's identity — the provider, its version, Tailwind's version and a digest of every file the provider read — is in each sorted file's format options, so a warm run reuses its results and starts no Node.
-   - **Parity, measured 2026-11-05 (W-145)** by `scripts/tailwind-parity.py` against prettier-plugin-tailwindcss 0.8.1 with Prettier 3.9.10 and Tailwind 4.3.3 (L11 D-48, D-49), default theme for both, `tailwindFunctions` codelaw's four:
+   - **Parity, measured 2026-11-05 (W-145)** by `scripts/tailwind-parity.py` against prettier-plugin-tailwindcss 0.8.1 with Prettier 3.9.10 and Tailwind 4.3.3 (L11 D-48, D-49), default theme for both, `tailwindFunctions` snipe's four:
 
-     | corpus (pinned, fetched outside the repo) | files | files the plugin re-sorts | sorting identical | `codelaw format` identical |
+     | corpus (pinned, fetched outside the repo) | files | files the plugin re-sorts | sorting identical | `snipe format` identical |
      |---|--:|--:|--:|--:|
      | shadcn/ui `apps/v4` (tag `shadcn@3.8.5`, `ad25490c`, MIT) | 2,420 | 84 | 2,420 (100.0 %) | 2,410 (99.6 %) |
      | Headless UI `playgrounds/react` (tag `@headlessui/react@v2.2.10`, `d13526d0`, MIT) | 59 | 44 | 59 (100.0 %) | 59 (100.0 %) |
 
-     *Sorting* is codelaw's sorter alone on Prettier's own output (`codelaw debug sort-classes`), so the layouts match by construction: it is the measure of DoD 3 (≥ 98 %). *Format* is the whole `codelaw format`, whose ten differing files are Biome's layout, not the class order. The first run found one file sorted by Prettier and not by codelaw: tree-sitter rejects an `&` inside a JSX attribute string that Babel accepts, and the sorter then left the whole file alone; it now skips only the lists inside a part its parser could not read.
+     *Sorting* is snipe's sorter alone on Prettier's own output (`snipe debug sort-classes`), so the layouts match by construction: it is the measure of DoD 3 (≥ 98 %). *Format* is the whole `snipe format`, whose ten differing files are Biome's layout, not the class order. The first run found one file sorted by Prettier and not by snipe: tree-sitter rejects an `&` inside a JSX attribute string that Babel accepts, and the sorter then left the whole file alone; it now skips only the lists inside a part its parser could not read.
 
-10. **Python layout rows that are the formatter's, not a lint rule's** (W-179; the decider's ruling of 2026-11-09, *"All these look like format formatters to me."* · *"So whatever is handled on formatter side, they are not again needed in the linter side."*). Ruff's `D201`, `D202`, `D203`/`D211`, `D204`, `D210` and `EXE004`, and Pylint's `inconsistent-quotes` and `implicit-str-concat`, are layout: `codelaw format` writes what they ask for, and no lint rule is built for them (decision 3). Each row has a fixture, `fixtures/format/python/<row>.py.before` and `.py.after`, that `crates/codelaw-format/src/tests.rs` formats and compares, and the `after` must be a fixpoint.
+10. **Python layout rows that are the formatter's, not a lint rule's** (W-179; the decider's ruling of 2026-11-09, *"All these look like format formatters to me."* · *"So whatever is handled on formatter side, they are not again needed in the linter side."*). Ruff's `D201`, `D202`, `D203`/`D211`, `D204`, `D210` and `EXE004`, and Pylint's `inconsistent-quotes` and `implicit-str-concat`, are layout: `snipe format` writes what they ask for, and no lint rule is built for them (decision 3). Each row has a fixture, `fixtures/format/python/<row>.py.before` and `.py.after`, that `crates/snipe-format/src/tests.rs` formats and compares, and the `after` must be a fixpoint.
 
     | row | what the formatter writes | done by |
     |---|---|---|
@@ -195,14 +195,14 @@ Teams run a linter and a formatter as two tools: ESLint plus Prettier, or Ruff c
     | Pylint `inconsistent-quotes` | Python is written with double quotes, except a string that holds a `"` and no `'`, which keeps its single quotes (Black's rule); `quote_style` does not reach Python | Ruff's formatter |
     | Pylint `implicit-str-concat` | two or more strings written side by side are one string when it fits the line, an f-string among them; one that does not fit stays on its lines, which Pylint's default does not report either | Ruff's formatter |
 
-    - **`python_layout.rs`** is the formatter's own pass on Ruff's output. It parses the output once, and for every function and class whose first statement is a docstring that starts its own line it removes blank lines, never adds one and never touches a token. A `# fmt: off` ... `# fmt: on` region, a `# yapf: disable` ... `enable` region and a line ending in `# fmt: skip` are left as written, and `codelaw-format-ignore` (decision 6) reaches it as `# fmt: off`. The cache key carries it (`ENGINES_FINGERPRINT`, `python-layout@1`).
+    - **`python_layout.rs`** is the formatter's own pass on Ruff's output. It parses the output once, and for every function and class whose first statement is a docstring that starts its own line it removes blank lines, never adds one and never touches a token. A `# fmt: off` ... `# fmt: on` region, a `# yapf: disable` ... `enable` region and a line ending in `# fmt: skip` are left as written, and `snipe-format-ignore` (decision 6) reaches it as `# fmt: off`. The cache key carries it (`ENGINES_FINGERPRINT`, `python-layout@1`).
     - **It is not Black's output.** Neither Black nor Ruff's formatter removes the blank line after a function docstring, so on `D202` this decision departs from "Black-compatible" (decision 2) by the decider's ruling. Measured 2026-11-17 on the 577 files of CPython 3.9's standard library (outside `test/`): 118 files (20 %) change, 318 blank lines removed and none added, and a second format changes nothing. A project that wants Black's blank lines after docstrings has no switch for it; one is a work item if asked.
     - **What stays outside it.** A raw string beside a plain one on one line (`r"a" "b"`) is not joined by Ruff's formatter and is not here (joining could change an escape); `# fmt: off` regions are as written.
     - **Cost.** One extra parse of every formatted Python file's output, skipped when the output has no blank line. Under [L8](0010_LAW-8-performance-budgets.md): `format_warm_10k` is served from the primed cache, so the budget does not see it.
 
 ### What is built
 
-Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9. Built 2026-11-05 (`W-141`): Oxc behind decision 2's CSS, SCSS, YAML and Markdown rows, and the four changes and the named differences in Consequences. Built 2026-10-21 (`W-07`): decisions 1, 2, 4 and 7; decision 5's keys and `exclude`; decision 8's LSP document formatting and MCP tool. Built 2026-10-22 (`W-23`): decision 3's refusal in `codelaw test`, with every pack passing it — decided by the formatter's output until 2026-10-24, when `W-28` made the token stream the judge and the formatter an advisory cross-check; decision 5's `.editorconfig` layer and `--import-config`; decision 6's markers in every engine; decision 8's LSP range formatting. The agent hook is `W-10`'s; nothing else in this record is missing.
+Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9. Built 2026-11-05 (`W-141`): Oxc behind decision 2's CSS, SCSS, YAML and Markdown rows, and the four changes and the named differences in Consequences. Built 2026-10-21 (`W-07`): decisions 1, 2, 4 and 7; decision 5's keys and `exclude`; decision 8's LSP document formatting and MCP tool. Built 2026-10-22 (`W-23`): decision 3's refusal in `snipe test`, with every pack passing it — decided by the formatter's output until 2026-10-24, when `W-28` made the token stream the judge and the formatter an advisory cross-check; decision 5's `.editorconfig` layer and `--import-config`; decision 6's markers in every engine; decision 8's LSP range formatting. The agent hook is `W-10`'s; nothing else in this record is missing.
 
 ### Consequences
 
@@ -227,7 +227,7 @@ Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9.
   `markup_fmt` (HTML) is the one engine far from Prettier. Markdown differs in a few lines of most files. TOML has no Prettier or Black formatter to compare against.
 - **Real projects' files, measured 2026-10-30 (`W-141`)** with `scripts/format-corpus.py` (pinned sources, fetched outside the repo: Bootstrap 5.3.8, Bulma 1.0.4, Primer CSS 22.3.3, MDN learning-area, GitHub's starter workflows, ESLint, typescript-eslint — all MIT or CC0, none vendored) and `scripts/format-parity.py --corpus`, against Prettier 3.9.10 with defaults. Identical files:
 
-  | language | files | 0.4.3 | after W-141 | oxfmt 0.75.0 (measured, not in codelaw) |
+  | language | files | 0.4.3 | after W-141 | oxfmt 0.75.0 (measured, not in snipe) |
   |---|--:|--:|--:|--:|
   | CSS | 78 | 73.1 % | 74.4 % | 88.6 % |
   | HTML | 147 | 18.4 % | 68.7 % | 100 % (Prettier itself, through Node) |
@@ -238,7 +238,7 @@ Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9.
   | TS · TSX | 129 | 82.2 % | 82.2 % | 82.9 % |
 
   What `W-141` changed, each in `engines.rs`: a block comment that starts its own line at statement level keeps it (`*/.a {` printed as `*/ .a {` before; only whitespace is inserted, so no token changes); HTML void elements end in ` />`; a `style=""` attribute is formatted as CSS declarations joined by `; `; a `<script>` body fits inside its indentation. What was left was inside the engines: Biome's custom-property lists, `calc()` breaks and `a/b` spacing (CSS, SCSS — gone with Biome's CSS formatter, below); `markup_fmt` breaking inside an inline element where Prettier moves the element to the next line, and `<caption>`/empty `<style>` layout (HTML).
-  **Oxc behind the formatter, built 2026-11-05 (`W-141`; [L11](0013_LAW-11-dependencies.md) D-52).** `crates/codelaw-format/src/oxc.rs` runs `oxc_formatter_css`, `_yaml` and `_markdown` (one arena per file); the verifier's parse check uses the same parsers. `format-parity.py` on the same corpus, Prettier 3.9.10, identical files (identical lines):
+  **Oxc behind the formatter, built 2026-11-05 (`W-141`; [L11](0013_LAW-11-dependencies.md) D-52).** `crates/snipe-format/src/oxc.rs` runs `oxc_formatter_css`, `_yaml` and `_markdown` (one arena per file); the verifier's parse check uses the same parsers. `format-parity.py` on the same corpus, Prettier 3.9.10, identical files (identical lines):
 
   | language | files | Biome / pretty_yaml / dprint | Oxc |
   |---|--:|--:|--:|
@@ -248,13 +248,13 @@ Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9.
   | Markdown | 150 | 93.3 % (99.8 %) | **94.7 %** (99.9 %) |
   | HTML (its `<style>` through CSS) | 147 | 68.7 % | 69.4 % |
 
-  SCSS's identical lines fall because of one file, Bootstrap's `_utilities.scss`, where Prettier indents nested maps after a comment by two extra spaces and Oxc does not (72 → 513 differing lines); the other 149 files go from 454 to 302. Markdown's last eight files are fenced JS that Biome leaves as written (strict-mode-invalid examples: octal literals, an `eval` parameter, `"use strict"` in a non-simple function) where Prettier's parser formats them, two `:::` containers Oxc follows with a blank line, and a BOM inside a fence; oxfmt's 97.3 % formats those blocks with Oxc's JS formatter, which D-52 does not cover. **Speed:** `format --check` on the corpus's 529 CSS, SCSS, Markdown and YAML files, 118 → 49 ms (0.43 → 0.19 s on one thread); `format_warm_10k` p95 917 / 743 → 715 / 708 ms (budget 2,379), `startup` p95 2.2 → 2.2 ms (budget 3), `fix_one_file` unchanged — on a loaded M4 (load 9–12), each binary run alternately. **Binary:** 37,958,944 → 35,666,544 bytes (−2.3 MB): Biome's CSS crates, `pretty_yaml` and dprint left the build. **Layout check:** `codelaw test` on the `css`, `scss`, `html` and `security-html` packs as before (decision 3 compares tokens, not the engine).
+  SCSS's identical lines fall because of one file, Bootstrap's `_utilities.scss`, where Prettier indents nested maps after a comment by two extra spaces and Oxc does not (72 → 513 differing lines); the other 149 files go from 454 to 302. Markdown's last eight files are fenced JS that Biome leaves as written (strict-mode-invalid examples: octal literals, an `eval` parameter, `"use strict"` in a non-simple function) where Prettier's parser formats them, two `:::` containers Oxc follows with a blank line, and a BOM inside a fence; oxfmt's 97.3 % formats those blocks with Oxc's JS formatter, which D-52 does not cover. **Speed:** `format --check` on the corpus's 529 CSS, SCSS, Markdown and YAML files, 118 → 49 ms (0.43 → 0.19 s on one thread); `format_warm_10k` p95 917 / 743 → 715 / 708 ms (budget 2,379), `startup` p95 2.2 → 2.2 ms (budget 3), `fix_one_file` unchanged — on a loaded M4 (load 9–12), each binary run alternately. **Binary:** 37,958,944 → 35,666,544 bytes (−2.3 MB): Biome's CSS crates, `pretty_yaml` and dprint left the build. **Layout check:** `snipe test` on the `css`, `scss`, `html` and `security-html` packs as before (decision 3 compares tokens, not the engine).
 
-- **What codelaw's own code changed, and what is left in the engines — measured 2026-11-05 (`W-141`, DoD 3)** on the same corpus, Prettier 3.9.10, defaults. Four changes in `engines.rs`, each a place where codelaw, not the engine, decided the output:
+- **What snipe's own code changed, and what is left in the engines — measured 2026-11-05 (`W-141`, DoD 3)** on the same corpus, Prettier 3.9.10, defaults. Four changes in `engines.rs`, each a place where snipe, not the engine, decided the output:
   - **JavaScript that only a script allows** (an octal literal `071`, `delete x`, a parameter named `eval`, `with`) is parsed again as a script when the module parse fails, as Prettier's Babel parser retries; `.mjs` and TypeScript stay modules, and the verifier's parse check does the same.
   - **A `<script>` body's width** no longer counts its own indent twice: markup_fmt's `indent_level` already includes it, so a line Prettier fits at column 80 is no longer broken at 78.
   - **A `<script>` or `<style>` holding only whitespace** prints `<script></script>`, and an empty element keeps `></button>` on its line (`closing_tag_line_break_for_empty = never`; Prettier breaks the attributes instead). Comments, `<textarea>` bodies and a node after an ignore marker are left alone.
-  - **The doctype** is `<!doctype html>` for HTML5; a legacy doctype keeps its keyword as written and its whitespace becomes one space, where markup_fmt lower-cased and kept line breaks. Prettier keeps the keyword of `<!DOCTYPE HTML>` and then lower-cases it on a second run; codelaw writes `<!doctype html>` at once, because its output must be stable (decision 4).
+  - **The doctype** is `<!doctype html>` for HTML5; a legacy doctype keeps its keyword as written and its whitespace becomes one space, where markup_fmt lower-cased and kept line breaks. Prettier keeps the keyword of `<!DOCTYPE HTML>` and then lower-cases it on a second run; snipe writes `<!doctype html>` at once, because its output must be stable (decision 4).
 
   | language | files | before | after | identical lines | engine of what is left |
   |---|--:|--:|--:|--:|---|
@@ -266,7 +266,7 @@ Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9.
   | JS · JSX | 139 (11 skipped) | 97.1 % | 97.1 % | 99.9 % | Biome |
   | TS · TSX | 129 | 82.2 % | 82.2 % | 99.7 % | Biome |
 
-  No language is at 98 %, so every remaining difference is named here (W-141 DoD 3), each with the corpus files it accounts for. None can be changed without forking the engine, and none is an option codelaw leaves unmapped: Oxc's and Biome's options are all set from `[format]` (decision 5), and markup_fmt's that have a Prettier counterpart are set to it.
+  No language is at 98 %, so every remaining difference is named here (W-141 DoD 3), each with the corpus files it accounts for. None can be changed without forking the engine, and none is an option snipe leaves unmapped: Oxc's and Biome's options are all set from `[format]` (decision 5), and markup_fmt's that have a Prettier counterpart are set to it.
   - **CSS — Oxc (9 of 9 files).** A math function written without spaces stays without them: `calc(var(--base-size-4)*-1)` (Primer's minified `dist/`), where Prettier writes `calc(var(--base-size-4) * -1)`.
   - **SCSS — Oxc (21 files).**
     - A trailing `//` comment counts toward Prettier's width, so Prettier breaks the call before it — `margin-top: calc(` / `-1 * var(--#{$prefix}gutter-y)` / `); // stylelint-disable-line …` — where Oxc keeps the line whole (8 files).
@@ -279,7 +279,7 @@ Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9.
     - Inline content: where a line must break before an inline element, Prettier moves the element to the next line (`Here is a` / `<a href="viper.mp3">link to the audio</a> instead.`); markup_fmt breaks inside its tag (`Here is a <a href="viper.mp3"` / `>link to the audio</a>`) (29, among them the two legacy XHTML pages, which hold 2,266 of the 2,484 lines HTML's diffs change).
     - `<caption>`: Prettier always puts its text on its own line (its display is `table-caption`); markup_fmt keeps a short one on one line (7).
     - `<textarea>`: Prettier moves a value that starts on a new line, and collapses a blank value to one space; markup_fmt keeps it as written (3).
-    - Not compared: two pages markup_fmt cannot parse (a `<p>` closed implicitly by a block element) and one it does not format to a fixpoint, which codelaw then leaves unformatted.
+    - Not compared: two pages markup_fmt cannot parse (a `<p>` closed implicitly by a block element) and one it does not format to a fixpoint, which snipe then leaves unformatted.
   - **JS · JSX — Biome 2.5.15, behind Prettier 3.9 (4 files).** A negated test that breaks: Prettier 3.9 writes `if (!(` … `)) {`, Biome `if (` / `!(` … `)` / `) {` (3); a `&&` chain as a call's only argument: Prettier 3.9 no longer indents its continuation lines (1).
   - **TS · TSX — Biome (23 files).** A union that fits on the line after `=`, `:` or `as`: Prettier 3.9 keeps it on that one line (`type MessageId =` / `"await" | "removeAwait";`), Biome writes one `| member` per line (21); the two JS shapes above (2).
 
@@ -289,7 +289,7 @@ Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9.
 
 - **Shell out to Prettier and Black:** rejected. It needs Node and Python at runtime, which breaks [L3](0005_LAW-3-languages.md) independence and [L6](0008_LAW-6-python-and-node-packages.md) completeness, and it adds two more tools for users to install.
 - **`dprint-plugin-typescript` for JS/TS:** kept only as a fallback. It's MIT and on crates.io, but its output isn't Prettier-compatible, which is the style teams expect.
-- **Write codelaw's own formatters:** rejected. It's years of work, and mature permissive engines already exist.
+- **Write snipe's own formatters:** rejected. It's years of work, and mature permissive engines already exist.
 - **`malva` for CSS** (MIT; handles CSS, SCSS, Sass and Less): kept as the replacement if Biome's SCSS formatter (new in the 2.5 pin, used for `.scss` since W-62, 2026-10-26) falls short, or Less enters [L3](0005_LAW-3-languages.md).
 - **dprint's WASM plugin host for every language:** deferred. It's one uniform plugin model, but it adds a WASM runtime and a plugin-download step that conflicts with "complete, offline" ([L5](0007_LAW-5-no-model-in-the-engine.md) decision 3).
 
@@ -304,7 +304,7 @@ Built 2026-11-17 (`W-179`): decision 10. Built 2026-11-05 (`W-145`): decision 9.
 
 **Reopen this decision if:** an embedded engine's licence stops being permissive, or measured Prettier/Black compatibility on the corpus falls below what teams accept (`W-07`).
 
-**How to check it:** `crates/codelaw-cli/tests/licences.rs` over `Cargo.lock`, and `python3 scripts/format-parity.py --binary <codelaw>`.
+**How to check it:** `crates/snipe-cli/tests/licences.rs` over `Cargo.lock`, and `python3 scripts/format-parity.py --binary <snipe>`.
 
 ---
 

@@ -12,7 +12,7 @@ Each line of a JSDoc block starts with a single `*`, and the block ends `*/`, no
 
 **Why:** An extra asterisk becomes part of the description text (or bold markup) in rendered docs.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

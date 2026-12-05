@@ -14,7 +14,7 @@ Code calls `dns.promises` (or `dns/promises`), not the callback form of a `dns` 
 
 **Why:** Callback APIs compose badly with async code: errors escape `try`/`catch`, and sequencing needs nesting.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

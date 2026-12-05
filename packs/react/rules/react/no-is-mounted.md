@@ -14,7 +14,7 @@ Code doesn't call `this.isMounted()`.
 **Why:** `isMounted` hides leaks: a callback that outlives the component should be cancelled
 instead.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: this.isMounted()

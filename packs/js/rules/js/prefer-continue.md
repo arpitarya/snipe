@@ -13,7 +13,7 @@ When a loop body ends with an `if` (no `else`) holding more than `maximumStateme
 
 **Why:** A guard that leaves early keeps the loop's main work at one level of indentation.
 
-```codelaw
+```snipe
 native: js/prefer-continue
 ```
 

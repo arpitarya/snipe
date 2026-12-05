@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One call says the same thing and reads as one test.
 
-```codelaw
+```snipe
 match:
   pattern: isinstance($X, $A) or isinstance($X, $B)
 constraints:

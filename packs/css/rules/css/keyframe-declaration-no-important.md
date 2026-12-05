@@ -13,7 +13,7 @@ No declaration inside a `@keyframes` block is marked `!important`.
 
 **Why:** Browsers ignore a keyframe declaration marked `!important`, so the property is not animated.
 
-```codelaw
+```snipe
 native: css/keyframe-declaration-no-important
 ```
 

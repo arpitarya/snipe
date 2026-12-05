@@ -12,7 +12,7 @@ An import whose every named specifier is marked `type` (`import { type A, type B
 
 **Why:** An inline-`type`-only import still loads the module at run time, with whatever side effects it has.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   not: { regex: '^import\s+type\b' }

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `function` is the default scope.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   regex: '^scope\s*=\s*["'']function["'']$'

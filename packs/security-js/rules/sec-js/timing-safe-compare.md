@@ -14,7 +14,7 @@ A value named like a token, an HMAC, a signature, a digest, a secret or a CSRF t
 
 **Why:** `===` stops at the first byte that differs, so the time it takes tells an attacker how many leading bytes they got right, and they can guess a secret byte by byte (CWE-208).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

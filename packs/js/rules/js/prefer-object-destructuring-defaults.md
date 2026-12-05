@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Each default sits beside the name it is for.
 
-```codelaw
+```snipe
 match:
   kind: lexical_declaration
   any:

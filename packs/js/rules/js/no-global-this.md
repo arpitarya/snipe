@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Its value depends on how the file is loaded, which the code cannot see.
 
-```codelaw
+```snipe
 
 match:
   kind: this

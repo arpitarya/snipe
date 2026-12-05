@@ -13,7 +13,7 @@ A string literal (or implicit concatenation of literals) split by a call to `spl
 
 **Why:** A list literal is plainer than a method call that always produces the same list.
 
-```codelaw
+```snipe
 native: py/split-static-string
 ```
 

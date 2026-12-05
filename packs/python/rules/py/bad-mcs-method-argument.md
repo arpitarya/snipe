@@ -13,7 +13,7 @@ In a metaclass (a class deriving from `type`), a plain method's first parameter 
 
 **Why:** The instance of a metaclass is a class; `cls` says so.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $P

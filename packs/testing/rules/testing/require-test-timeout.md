@@ -15,7 +15,7 @@ Each test passes a timeout, as its third argument or `{ timeout }`. Opt-in, for 
 
 **Why:** A per-test timeout documents how long the test is expected to take and stops a hung one quickly.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

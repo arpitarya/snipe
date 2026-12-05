@@ -14,7 +14,7 @@ A JSDoc block on a non-async function whose body has a `throw` has a `@throws` t
 
 **Why:** Callers need to know which errors to expect and when, and the signature does not say.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

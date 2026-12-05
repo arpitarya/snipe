@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `includes` says what is asked and also finds `NaN`.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.indexOf($X) !== -1"
 message: "Use `.includes()`"

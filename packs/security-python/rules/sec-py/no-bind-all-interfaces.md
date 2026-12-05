@@ -15,7 +15,7 @@ A socket or server is not bound to `0.0.0.0` in the source.
 
 **Why:** The service is then reachable from every network the machine is on, including ones that were not meant to reach it (CWE-605).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

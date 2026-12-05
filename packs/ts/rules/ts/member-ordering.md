@@ -14,7 +14,7 @@ Members come in this order: index signatures, static fields, instance fields, st
 
 **Why:** A reader finds a member where they expect it.
 
-```codelaw
+```snipe
 native: ts/member-ordering
 ```
 

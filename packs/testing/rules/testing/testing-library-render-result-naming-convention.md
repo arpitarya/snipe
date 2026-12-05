@@ -14,7 +14,7 @@ The value `render(…)` returns is named `view` or `utils`, or destructured. The
 
 **Why:** A name like `wrapper` or `component` suggests it is the component; `view` says it is the rendered output.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

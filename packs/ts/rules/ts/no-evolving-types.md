@@ -14,7 +14,7 @@ A variable with no type annotation that starts as `null`, `undefined` (`let` or 
 
 **Why:** Such a variable has no type of its own: the compiler infers `any` or a union from later writes, so a wrong write is not caught where it is made.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   all:

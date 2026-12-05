@@ -13,7 +13,7 @@ A class extending `PureComponent` does not define `shouldComponentUpdate`.
 
 **Why:** `PureComponent` exists to provide `shouldComponentUpdate`; defining it again overrides that, and the base class is misleading.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   has: { field: name, regex: '^shouldComponentUpdate$' }

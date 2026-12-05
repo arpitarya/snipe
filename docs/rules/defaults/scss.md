@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#scss).
 
-- **Installed by `codelaw init` when:** an SCSS file, or `sass` in `package.json`.
+- **Installed by `snipe init` when:** an SCSS file, or `sass` in `package.json`.
 - **Rules:** 51 — 0 on, 12 on with `preview = true`, 9 off in an opt-in preset, 30 in no preset.
 
 ## Presets

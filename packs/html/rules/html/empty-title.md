@@ -15,7 +15,7 @@ The `<title>` element has text.
 
 **Why:** The title names the page in tabs, history, bookmarks, search results and screen readers.
 
-```codelaw
+```snipe
 native: html/empty-title
 ```
 

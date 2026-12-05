@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Each returns a promise; without `await` the test moves on before the condition holds, and a timeout is never reported.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#testing).
 
-- **Installed by `codelaw init` when:** `package.json` depends on `jest`, `vitest`, `@testing-library/*` or `@playwright/test`.
+- **Installed by `snipe init` when:** `package.json` depends on `jest`, `vitest`, `@testing-library/*` or `@playwright/test`.
 - **Rules:** 174 — 0 on, 77 on with `preview = true`, 0 off in an opt-in preset, 97 in no preset.
 
 ## Presets

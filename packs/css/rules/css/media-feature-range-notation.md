@@ -12,7 +12,7 @@ Range media features use the comparison syntax, `(width >= 600px)`, not `min-` a
 
 **Why:** Comparisons read like the condition they express, and can state exclusive bounds.
 
-```codelaw
+```snipe
 native: css/media-feature-range-notation
 ```
 

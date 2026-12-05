@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-css` (npm) · `codelaw-rules-css` (PyPI) |
+| **Pack** | `@snipe/rules-css` (npm) · `snipe-rules-css` (PyPI) |
 | **Languages** | CSS, SCSS |
-| **Turned on by** | `codelaw:css/project` at `warn` |
+| **Turned on by** | `snipe:css/project` at `warn` |
 | **Severity when named without one** | `warn` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (a class can be built at run time or used by markup outside the repo, so deleting its rule needs a person to accept the diff) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (a class can be built at run time or used by markup outside the repo, so deleting its rule needs a person to accept the diff) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.2 |
 | **Scope** | project — reads the whole repository through the project graph, not one file at a time |
@@ -27,26 +27,26 @@ A word counts as a use wherever a file writes it: a string, a template, an attri
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-css
-pip install codelaw-rules-css
+npm install --save-dev @snipe/rules-css
+pip install snipe-rules-css
 ```
 
-**Then extend a preset that turns it on** — `codelaw:css/project` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:css/project` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:css/project"]
+extends = ["snipe:css/project"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -72,7 +72,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -86,13 +86,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "css/no-unused-classes" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "css/no-unused-classes": {"severity": "warn"}
     }
@@ -102,16 +102,16 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **CSS:** `/* codelaw-ignore css/no-unused-classes: <reason> */`
-- **SCSS:** `// codelaw-ignore css/no-unused-classes: <reason>`
-- **Dated:** `/* codelaw-ignore css/no-unused-classes expires=2026-12-31 by=you@example.com: <reason> */`
+- **CSS:** `/* snipe-ignore css/no-unused-classes: <reason> */`
+- **SCSS:** `// snipe-ignore css/no-unused-classes: <reason>`
+- **Dated:** `/* snipe-ignore css/no-unused-classes expires=2026-12-31 by=you@example.com: <reason> */`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule css/no-unused-classes --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule css/no-unused-classes --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -119,16 +119,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain css/no-unused-classes       # what it wants, why, how to fix
-codelaw check --rule css/no-unused-classes  # only this rule
-codelaw config --print --for <file>         # the resolved setting, and where it came from
+snipe explain css/no-unused-classes       # what it wants, why, how to fix
+snipe check --rule css/no-unused-classes  # only this rule
+snipe config --print --for <file>         # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
 1. Search for the class: a name built at run time counts only through its static start.
 2. If markup outside the repo uses it, add the stylesheet to `[graph] keep`.
-3. Otherwise delete the rule (`codelaw fix --unsafe` does it when the class is the rule's only selector).
+3. Otherwise delete the rule (`snipe fix --unsafe` does it when the class is the rule's only selector).
 
 ## Examples
 

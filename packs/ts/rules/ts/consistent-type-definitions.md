@@ -12,7 +12,7 @@ An object type is declared with `interface`, not `type X = { … }`.
 
 **Why:** Interfaces give clearer errors, can be extended and merged, and are the form the TypeScript handbook recommends for object shapes.
 
-```codelaw
+```snipe
 match:
   kind: type_alias_declaration
   all:

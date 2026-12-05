@@ -15,7 +15,7 @@ Each block of consecutive imports is in isort's order: sections (`__future__`, s
 
 **Why:** A fixed order makes imports easy to scan and stops merge conflicts from reordering.
 
-```codelaw
+```snipe
 native: py/unsorted-imports
 ```
 

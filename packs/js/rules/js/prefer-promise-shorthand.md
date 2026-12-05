@@ -13,7 +13,7 @@ A promise that only resolves with a value is written `Promise.resolve(value)`. U
 
 **Why:** The shorthand says the same without a callback.
 
-```codelaw
+```snipe
 
 match:
   any:

@@ -13,7 +13,7 @@ An AWS CDK `Bucket` is not created with `publicReadAccess: true`. Upstream also 
 
 **Why:** A public bucket exposes every object in it.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

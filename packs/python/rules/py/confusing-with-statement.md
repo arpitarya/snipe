@@ -14,7 +14,7 @@ In `with a as x, b:` the item after `as x` is a second context manager, though i
 
 **Why:** A reader, or the author, can take `x, b` for one unpacked target; `b` is in fact entered as a context manager.
 
-```codelaw
+```snipe
 match:
   kind: with_item
   has:

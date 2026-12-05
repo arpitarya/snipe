@@ -14,7 +14,7 @@ Text doesn't contain a raw `<` or an `&` that could be read as a character refer
 
 **Why:** The parser can read them as markup: `&copy=1` becomes `©=1`, and `<` may start a tag.
 
-```codelaw
+```snipe
 native: html/no-raw-characters
 ```
 

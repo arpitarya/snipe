@@ -15,7 +15,7 @@ fine.
 
 **Why:** `[]` matches no character at all, so the whole pattern can never match.
 
-```codelaw
+```snipe
 native: js/no-empty-character-class
 ```
 

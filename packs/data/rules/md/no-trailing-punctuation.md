@@ -14,7 +14,7 @@ A heading doesn't end with `.`, `,`, `;`, `:` or `!` (the `punctuation` option s
 
 **Why:** A heading is a title, not a sentence.
 
-```codelaw
+```snipe
 native: md/no-trailing-punctuation
 ```
 

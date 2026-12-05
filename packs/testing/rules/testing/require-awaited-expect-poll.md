@@ -13,7 +13,7 @@ An `expect.poll(…)` assertion (and an `expect.element(…)` one) is awaited or
 
 **Why:** `expect.poll` returns a promise; without `await` the test ends before the polling does, and a failure is lost.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

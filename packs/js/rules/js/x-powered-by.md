@@ -13,7 +13,7 @@ A file that makes an Express app (`const app = express()`) turns off the `X-Powe
 
 **Why:** The header tells every client which framework, and so which known weaknesses, the server has.
 
-```codelaw
+```snipe
 match:
   kind: lexical_declaration
   pattern: "const $APP = express();"

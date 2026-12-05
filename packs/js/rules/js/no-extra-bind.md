@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The bound `this` is never read, so the call only allocates another function.
 
-```codelaw
+```snipe
 
 match:
   kind: call_expression

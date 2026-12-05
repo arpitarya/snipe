@@ -14,7 +14,7 @@ A function whose return type is `void` does not `return` a value.
 
 **Why:** The caller has been told nothing comes back, so the value is silently thrown away.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: '^return\s*[^\s;]'

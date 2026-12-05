@@ -13,7 +13,7 @@ Two shapes are reported. **Terminal methods:** `[...iterator].find(cb)` or `Arra
 
 **Why:** Materializing the iterator first stores every element, even the ones a `find()` or a `take()` never needs.
 
-```codelaw
+```snipe
 native: js/prefer-iterator-helpers
 ```
 

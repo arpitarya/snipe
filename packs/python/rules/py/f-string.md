@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** An f-string puts the value where it is printed; `.format` makes the reader match fields to arguments.
 
-```codelaw
+```snipe
 native: py/f-string
 ```
 

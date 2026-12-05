@@ -14,7 +14,7 @@ A name (or `obj.attr`) is assigned a value of one type and later, in the same sc
 
 **Why:** A reader (and a type checker) expects `total` to mean one kind of thing; `total = 0` then `total = '0'` is usually one of them being wrong.
 
-```codelaw
+```snipe
 native: py/redefined-variable-type
 ```
 

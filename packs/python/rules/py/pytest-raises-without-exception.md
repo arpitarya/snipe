@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Without one, the call fails with a `TypeError` instead of testing anything.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

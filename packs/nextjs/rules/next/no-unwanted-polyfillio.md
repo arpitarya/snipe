@@ -13,7 +13,7 @@ No script is loaded from `polyfill.io` (or `cdn.polyfill.io`).
 
 **Why:** Next.js already includes the polyfills browsers need, and the polyfill.io domain was taken over in 2024 and served malicious code.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

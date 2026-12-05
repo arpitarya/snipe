@@ -15,7 +15,7 @@ A stub tests `sys.platform` only with `==` or `!=` against a string: not `sys.pl
 
 **Why:** Type checkers understand only an equality test of `sys.platform`.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: comparison_operator

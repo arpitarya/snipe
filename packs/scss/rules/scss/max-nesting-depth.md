@@ -16,7 +16,7 @@ A style rule nests at most `max` levels inside other style rules (default 3): `.
 
 **Why:** Deep nesting couples a rule to the markup's shape, raises specificity, and produces long selectors nobody wrote on purpose.
 
-```codelaw
+```snipe
 native: scss/max-nesting-depth
 ```
 

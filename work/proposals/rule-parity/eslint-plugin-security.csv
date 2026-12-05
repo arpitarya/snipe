@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 detect-bidi-characters,covered,sec-js/no-bidi-characters,,,,,,none,yes,,
 detect-buffer-noassert,covered,sec-js/no-new-buffer,,,,,,none,yes,,
 detect-child-process,covered,sec-js/no-child-process-shell,,,,,,none,yes,,

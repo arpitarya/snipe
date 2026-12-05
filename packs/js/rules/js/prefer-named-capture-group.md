@@ -14,7 +14,7 @@ A capture group in a regular-expression literal is named (`(?<year>…)`) or non
 
 **Why:** A named group is read by name, so adding a group earlier in the pattern does not shift every index.
 
-```codelaw
+```snipe
 
 match:
   kind: regex

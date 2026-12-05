@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A GET or HEAD request cannot carry a body, so the request is never sent.
 
-```codelaw
+```snipe
 utils:
   body:
     any:

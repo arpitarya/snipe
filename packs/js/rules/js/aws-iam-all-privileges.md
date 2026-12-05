@@ -14,7 +14,7 @@ An AWS CDK `PolicyStatement` does not grant `actions: ["*"]`.
 
 **Why:** Every action includes deleting and changing permissions, so a leaked credential owns the account.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

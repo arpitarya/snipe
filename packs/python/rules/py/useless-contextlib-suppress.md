@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** With no arguments it suppresses nothing, so the `with` block is misleading.
 
-```codelaw
+```snipe
 native: py/useless-contextlib-suppress
 ```
 

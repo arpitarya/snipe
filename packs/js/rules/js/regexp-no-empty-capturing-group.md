@@ -14,7 +14,7 @@ A capturing group holds something that can match characters, not only assertions
 
 **Why:** The group's number is taken for nothing.
 
-```codelaw
+```snipe
 native: js/regexp-no-empty-capturing-group
 ```
 

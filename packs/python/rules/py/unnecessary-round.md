@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The value is already an int.
 
-```codelaw
+```snipe
 match:
   pattern: round($X)
 constraints:

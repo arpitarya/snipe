@@ -14,7 +14,7 @@ A token, a session id or a password is not written to `document.cookie`; the ser
 
 **Why:** A cookie script can write is a cookie script can read, so it has no `HttpOnly` flag, and any XSS reads it (CWE-1004).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -12,7 +12,7 @@ An index from `indexOf`, `lastIndexOf`, `findIndex` or `findLastIndex` held in a
 
 **Why:** These methods return -1 for "not found"; comparing with -1 says that, and reads the same everywhere.
 
-```codelaw
+```snipe
 
 match:
   kind: binary_expression

@@ -18,7 +18,7 @@ With `allow_external`, `allow_relative` or `allow_absolute` set to `false`, link
 
 **Why:** A site served from several paths needs relative links, or none.
 
-```codelaw
+```snipe
 native: html/allowed-links
 ```
 

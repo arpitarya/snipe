@@ -1,4 +1,4 @@
-extends = ["codelaw:scss/recommended"]
+extends = ["snipe:scss/recommended"]
 description = "scss/recommended plus Dart Sass's module-system migrations (no @import, no global functions, no slash division), unknown functions, naming patterns and a nesting limit"
 
 [rules]

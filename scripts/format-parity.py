@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""format-parity — how close `codelaw format` is to Prettier and Black.
+"""format-parity — how close `snipe format` is to Prettier and Black.
 
 SR-FORMATTER promises Prettier-compatible JS/TS/JSON/CSS/SCSS/HTML/YAML/Markdown
 and Black-compatible Python, "compatible" not "identical". This script
 measures the gap on a pinned corpus and prints one table, which goes into
 SR-FORMATTER's Consequences.
 
-    python3 scripts/format-parity.py --binary target/release/codelaw
+    python3 scripts/format-parity.py --binary target/release/snipe
 
 The corpus is pinned by the commit it runs on:
   - every fenced example in `packs/**/*.md` (the rules' Do and Don't code),
@@ -14,7 +14,7 @@ The corpus is pinned by the commit it runs on:
   - every tracked file of an L3 language outside `packs/`, `archive/` and
     `crates/*/tests/`.
 Prettier and Black are run at the pinned versions below through `npx` and
-`uvx`; they are measuring instruments only, never a codelaw dependency (L2).
+`uvx`; they are measuring instruments only, never a snipe dependency (L2).
 Each tool formats its own copy; a file either tool cannot format (a
 fragment, a deliberate syntax error) is counted as skipped, not compared.
 TOML has no Prettier or Black formatter and is left out.
@@ -69,7 +69,7 @@ def run(cmd, cwd):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--binary", required=True, help="the codelaw binary to measure")
+    ap.add_argument("--binary", required=True, help="the snipe binary to measure")
     ap.add_argument("--corpus", help="measure this directory's files instead of the repository's")
     ap.add_argument("--prettier", default=PRETTIER, help=f"the Prettier to measure against (default {PRETTIER})")
     ap.add_argument("--diffs", help="write each differing file's unified diff (Prettier's side first) into this directory")
@@ -91,15 +91,15 @@ def main() -> int:
             corpus(repo, src)
         files = sorted(p.name for p in src.iterdir())
         outs = {}
-        for tool in ("codelaw", "prettier", "black"):
+        for tool in ("snipe", "prettier", "black"):
             d = base / tool
             shutil.copytree(src, d)
             outs[tool] = d
-        (outs["codelaw"] / "codelaw.toml").write_text("", encoding="utf-8")
+        (outs["snipe"] / "snipe.toml").write_text("", encoding="utf-8")
         # Files a tool could not format, from its own report; they are
         # skipped, not compared.
         failed = set()
-        r = run([str(binary), "format", "--no-cache", "."], outs["codelaw"])
+        r = run([str(binary), "format", "--no-cache", "."], outs["snipe"])
         current = None
         for line in r.stdout.splitlines():
             if line and not line[0].isspace():
@@ -122,7 +122,7 @@ def main() -> int:
         for f in files:
             ext = f.rsplit(".", 1)[-1]
             ref = "black" if ext == "py" else "prettier"
-            ours = (outs["codelaw"] / f).read_text(encoding="utf-8")
+            ours = (outs["snipe"] / f).read_text(encoding="utf-8")
             theirs = (outs[ref] / f).read_text(encoding="utf-8")
             row = rows.setdefault((LANGUAGE[ext], ref), {"files": 0, "same": 0, "lines": 0, "same_lines": 0, "skipped": 0})
             if f in failed:
@@ -133,7 +133,7 @@ def main() -> int:
             if args.diffs and ours != theirs:
                 d = pathlib.Path(args.diffs)
                 d.mkdir(parents=True, exist_ok=True)
-                diff = difflib.unified_diff(theirs.splitlines(True), ours.splitlines(True), f"{ref}/{f}", f"codelaw/{f}")
+                diff = difflib.unified_diff(theirs.splitlines(True), ours.splitlines(True), f"{ref}/{f}", f"snipe/{f}")
                 (d / f"{f}.diff").write_text("".join(diff), encoding="utf-8")
             a, b = ours.splitlines(), theirs.splitlines()
             matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)

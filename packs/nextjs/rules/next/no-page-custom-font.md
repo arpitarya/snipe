@@ -16,7 +16,7 @@ A Google Fonts stylesheet is not linked from a single page.
 
 **Why:** A font linked in one page is loaded only there and re-fetched on navigation; `next/font` or the document loads it once.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

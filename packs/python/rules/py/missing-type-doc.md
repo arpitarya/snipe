@@ -15,7 +15,7 @@ A function whose docstring documents some of its parameters gives each one a typ
 
 **Why:** A parameter documented without a type leaves the reader to find it in the body.
 
-```codelaw
+```snipe
 native: py/missing-type-doc
 ```
 

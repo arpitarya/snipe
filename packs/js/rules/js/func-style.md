@@ -14,7 +14,7 @@ A function is written as a `const` assigned a function expression or arrow, not 
 
 **Why:** An expression is defined where it is written, never before. A matter of taste, so in the opt-in `js/taste` preset.
 
-```codelaw
+```snipe
 match:
   kind: function_declaration
   not:

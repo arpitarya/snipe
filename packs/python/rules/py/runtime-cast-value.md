@@ -12,7 +12,7 @@ The type passed to `typing.cast` is a string, `cast("int", x)`.
 
 **Why:** `cast` ignores its type at runtime; a string avoids evaluating it (and importing it) at runtime.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

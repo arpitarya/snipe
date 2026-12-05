@@ -12,7 +12,7 @@ A `for` loop over a list literal iterates a tuple literal instead.
 
 **Why:** The tuple is a constant; the list is built on every run.
 
-```codelaw
+```snipe
 match:
   kind: list
   pattern: "[$A, $$$R]"

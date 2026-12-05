@@ -14,7 +14,7 @@ An object type in a tag's `{type}` writes a member that is a function as a prope
 
 **Why:** The two forms differ in TypeScript: a method signature's parameters are checked bivariantly, a function property's strictly, so one form throughout is the safer one.
 
-```codelaw
+```snipe
 native: js/jsdoc-ts-method-signature-style
 ```
 

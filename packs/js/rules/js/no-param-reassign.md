@@ -14,7 +14,7 @@ A function parameter is not assigned to (the upstream default does not check its
 
 **Why:** Reassigning a parameter hides the value the caller passed and, in sloppy mode, changes `arguments`.
 
-```codelaw
+```snipe
 
 match:
   any:

@@ -8,12 +8,12 @@ options:
   replacements:
     type: "object"
     default: {}
-    description: "a dotted path to { use, from, drop_in?, allow_in? }: `use` is the function or variable to call instead, `from` the module it comes from, `drop_in` lets `codelaw fix` swap it in and add the import, `allow_in` lists globs of files exempt (the wrapper itself)"
+    description: "a dotted path to { use, from, drop_in?, allow_in? }: `use` is the function or variable to call instead, `from` the module it comes from, `drop_in` lets `snipe fix` swap it in and add the import, `allow_in` lists globs of files exempt (the wrapper itself)"
 ported_from: [eslint/no-restricted-imports, eslint/no-restricted-globals, eslint/no-restricted-properties]
 since: 0.3.0
 ---
 
-A project names the function it wants called instead of another, once, and codelaw holds the code to it. The rule is inert until `replacements` is set. A key is a dotted path, matched on a call's callee or a member read, exactly or as a prefix at a `.` boundary (`process.env` matches `process.env.API_URL`), and only where its first name is a global or an import, never a local that shadows it. A file that matches the entry's `allow_in` is exempt.
+A project names the function it wants called instead of another, once, and snipe holds the code to it. The rule is inert until `replacements` is set. A key is a dotted path, matched on a call's callee or a member read, exactly or as a prefix at a `.` boundary (`process.env` matches `process.env.API_URL`), and only where its first name is a global or an import, never a local that shadows it. A file that matches the entry's `allow_in` is exempt.
 
 ```toml
 [rules."js/use-instead".options.replacements]
@@ -26,13 +26,13 @@ A project names the function it wants called instead of another, once, and codel
 
 **Limits:** it matches by the spelling of a path and where its first name comes from; it does not follow a value through a variable (`const f = fetch; f(x)`), and a shorthand property (`{ fetch }`) is not a read it sees. The wrapper calls the thing it wraps, so name its file in `allow_in`.
 
-```codelaw
+```snipe
 native: js/use-instead
 ```
 
 ## How to fix
 
-1. With `drop_in = true`, run `codelaw fix`: the path becomes `use` and the import is added when the file lacks it.
+1. With `drop_in = true`, run `snipe fix`: the path becomes `use` and the import is added when the file lacks it.
 2. Without `drop_in`, change the call by hand: the replacement takes other arguments or returns another shape.
 3. In the wrapper's own file, add the file to `allow_in` rather than the call to the baseline.
 

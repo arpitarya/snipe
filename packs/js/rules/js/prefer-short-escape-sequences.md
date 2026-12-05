@@ -12,7 +12,7 @@ A control character that has a short escape is written with it: `\n`, not `\x0A`
 
 **Why:** Everyone reads `\n`; few read `\x0A` at a glance.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '(^|[^\\])(\\\\)*\\(x0[89a-dA-D]|u000[89a-dA-D]|u\{0*[89a-dA-D]\})'

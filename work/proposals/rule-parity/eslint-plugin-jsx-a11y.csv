@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 accessible-emoji,retired,,,,,,,none,,yes,deprecated upstream
 alt-text,port,,react,react/a11y-alt-text,manual,P1,A,none,yes,,
 anchor-ambiguous-text,port,,react,react/a11y-anchor-ambiguous-text,manual,P2,C,none,,,

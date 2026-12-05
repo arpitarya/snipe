@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** On failure `toContain` prints the list and the value; the boolean form prints only `expected true, received false`.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

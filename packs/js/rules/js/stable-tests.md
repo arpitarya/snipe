@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A retried test passes on luck, and the race it hides ships.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   any:

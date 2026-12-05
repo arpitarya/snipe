@@ -17,7 +17,7 @@ and is left alone.
 so the immutable-update mistakes can't happen. *Style Guide, Priority B: Use Redux Toolkit for
 Writing Redux Logic; Use Immer for Writing Immutable Updates.*
 
-```codelaw
+```snipe
 native: redux-toolkit/prefer-create-slice
 ```
 

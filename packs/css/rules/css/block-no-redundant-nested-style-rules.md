@@ -13,7 +13,7 @@ A nested style rule whose selector is only `&` is not used: its declarations go 
 
 **Why:** `& { … }` selects the same elements as its parent, so the wrapper only adds nesting.
 
-```codelaw
+```snipe
 native: css/block-no-redundant-nested-style-rules
 ```
 

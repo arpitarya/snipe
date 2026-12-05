@@ -14,7 +14,7 @@ A `console` or logger call is not given a variable or property named like a pass
 
 **Why:** Logs are copied to files, dashboards and third parties and read by far more people than the secret was meant for (CWE-532).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: $O.$M($$$ARGS)

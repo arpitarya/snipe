@@ -14,7 +14,7 @@ In JSX, the `integrity` of a `<script>` or `<link>` holds hashes the browser can
 
 **Why:** The browser refuses a resource whose integrity it can't parse or match, so the page breaks.
 
-```codelaw
+```snipe
 native: js/no-invalid-integrity
 ```
 

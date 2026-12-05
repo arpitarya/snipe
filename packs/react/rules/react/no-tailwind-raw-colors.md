@@ -14,7 +14,7 @@ A string in a `className` or `class` attribute (including the strings inside `cn
 
 **Why:** A raw palette colour bypasses the theme: dark mode, branding and contrast changes have to be made at every use instead of once in the token.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   all:

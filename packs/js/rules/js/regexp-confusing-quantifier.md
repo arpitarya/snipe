@@ -13,7 +13,7 @@ A quantifier with a minimum above zero doesn't repeat something that can match t
 
 **Why:** The minimum promises characters the pattern doesn't require.
 
-```codelaw
+```snipe
 native: js/regexp-confusing-quantifier
 ```
 

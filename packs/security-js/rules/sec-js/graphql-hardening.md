@@ -14,7 +14,7 @@ An Apollo, Yoga or express-graphql server names a depth or cost limit in its opt
 
 **Why:** A query can nest or fan out without bound and exhaust the server, and introspection hands an attacker the whole schema (CWE-770, CWE-200).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

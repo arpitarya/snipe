@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-data` (npm) · `codelaw-rules-data` (PyPI) |
+| **Pack** | `@snipe/rules-data` (npm) · `snipe-rules-data` (PyPI) |
 | **Languages** | YAML |
-| **Turned on by** | `codelaw:data/github-actions` at `error` |
+| **Turned on by** | `snipe:data/github-actions` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (a misshapen job or step has several possible meanings; the author picks the one they intended) |
@@ -25,26 +25,26 @@ A GitHub Actions workflow matches SchemaStore's schema for workflows: every key 
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-data
-pip install codelaw-rules-data
+npm install --save-dev @snipe/rules-data
+pip install snipe-rules-data
 ```
 
-**Then extend a preset that turns it on** — `codelaw:data/github-actions` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:data/github-actions` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:data/github-actions"]
+extends = ["snipe:data/github-actions"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -70,7 +70,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -84,13 +84,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "yaml/gha-workflow-schema" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "yaml/gha-workflow-schema": {"severity": "warn"}
     }
@@ -100,15 +100,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **YAML:** `# codelaw-ignore yaml/gha-workflow-schema: <reason>`
-- **Dated:** `# codelaw-ignore yaml/gha-workflow-schema expires=2026-12-31 by=you@example.com: <reason>`
+- **YAML:** `# snipe-ignore yaml/gha-workflow-schema: <reason>`
+- **Dated:** `# snipe-ignore yaml/gha-workflow-schema expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule yaml/gha-workflow-schema --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule yaml/gha-workflow-schema --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -116,16 +116,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain yaml/gha-workflow-schema       # what it wants, why, how to fix
-codelaw check --rule yaml/gha-workflow-schema  # only this rule
-codelaw config --print --for <file>            # the resolved setting, and where it came from
+snipe explain yaml/gha-workflow-schema       # what it wants, why, how to fix
+snipe check --rule yaml/gha-workflow-schema  # only this rule
+snipe config --print --for <file>            # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
 1. Read the message: it names the key and what the schema expects, and suggests the key meant when the name is misspelt.
 2. Correct the key or the value.
-3. Run `codelaw check` on the file again until it is clean.
+3. Run `snipe check` on the file again until it is clean.
 
 ## Examples
 

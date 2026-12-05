@@ -13,7 +13,7 @@ Two string literals on the same line are not joined with `+`.
 
 **Why:** One literal says the same and reads better.
 
-```codelaw
+```snipe
 match:
   pattern: $A + $B
   not: { regex: '\n' }

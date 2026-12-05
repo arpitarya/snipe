@@ -12,7 +12,7 @@ Two plain string literals joined with `+` are written as one implicit concatenat
 
 **Why:** The parser joins adjacent literals for free; `+` is an operation at runtime.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   pattern: $A + $B

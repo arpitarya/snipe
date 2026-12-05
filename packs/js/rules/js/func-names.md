@@ -14,7 +14,7 @@ A `function` expression is given a name, as ESLint's default (`always`) asks.
 
 **Why:** Named functions show in stack traces and can call themselves. A matter of taste, so in the opt-in `js/taste` preset.
 
-```codelaw
+```snipe
 match:
   kind: function_expression
   not:

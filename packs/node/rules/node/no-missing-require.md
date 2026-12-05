@@ -14,7 +14,7 @@ A `require()` path of the project — relative, absolute or a tsconfig `paths` a
 
 **Why:** a path that names no file throws `MODULE_NOT_FOUND`, and only when that line runs.
 
-```codelaw
+```snipe
 graph:
   import:
     form: [require]
@@ -26,9 +26,9 @@ fix:
 
 ## How to fix
 
-1. Accept the fix where it is offered: `codelaw fix --unsafe` points the specifier at the nearest file that exists (with choices, pick one).
+1. Accept the fix where it is offered: `snipe fix --unsafe` points the specifier at the nearest file that exists (with choices, pick one).
 2. Otherwise point it at the file that exists (check the extension and the folder), or restore the missing file.
-3. A path to a generated file the repo doesn't hold is reported too: generate it before `codelaw check`, or suppress the line with a reason.
+3. A path to a generated file the repo doesn't hold is reported too: generate it before `snipe check`, or suppress the line with a reason.
 
 ## Examples
 

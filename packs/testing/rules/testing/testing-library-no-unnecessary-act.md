@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** The extra `act` adds noise and can hide the warning that points at a real missing one.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

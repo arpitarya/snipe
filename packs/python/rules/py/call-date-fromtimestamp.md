@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** It uses the machine's local zone, so the date depends on where the code runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: datetime.date.fromtimestamp($T)

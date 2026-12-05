@@ -12,7 +12,7 @@ Inside `for i, x in enumerate(xs):`, `xs[i]` is written `x`.
 
 **Why:** The item is already in hand.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   pattern: $L[$I]

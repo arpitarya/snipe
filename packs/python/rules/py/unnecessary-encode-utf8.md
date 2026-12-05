@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** UTF-8 is the default encoding.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

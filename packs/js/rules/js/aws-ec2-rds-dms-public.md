@@ -13,7 +13,7 @@ An AWS CDK EC2 instance, RDS database or DMS replication instance is not given `
 
 **Why:** A public address puts the resource one misconfigured security group away from the internet.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

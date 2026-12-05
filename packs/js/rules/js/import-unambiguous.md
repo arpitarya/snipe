@@ -14,7 +14,7 @@ A `.js`, `.mjs`, `.jsx`, `.ts` or `.tsx` file — which ESLint 10 parses as an E
 
 **Why:** Tools that decide by content treat such a file as a script: no strict mode, top-level names become globals.
 
-```codelaw
+```snipe
 native: js/import-unambiguous
 ```
 

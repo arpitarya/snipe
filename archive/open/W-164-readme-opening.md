@@ -16,7 +16,7 @@ ball: done
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Rewrite the README's top: badge line, the one-line pitch and the first paragraph of *The story* | a pitch that leads with the pain only codelaw solves | ✅ 2026-11-05 |
+| 1 | Rewrite the README's top: badge line, the one-line pitch and the first paragraph of *The story* | a pitch that leads with the pain only snipe solves | ✅ 2026-11-05 |
 | 2 | Lead line: *"Your team's rules, enforced on every AI edit."* | the agent problem first, not "another linter" | ✅ |
 | 3 | Second line: deterministic — no AI in the engine, the same verdict in CI, the editor and pre-commit, with or without an agent | trust, as reassurance rather than the headline | ✅ |
 | 4 | `docs-sync.py` and the README's other sections still agree | no drift | ✅ |
@@ -27,7 +27,7 @@ ball: done
 
 ## Goal
 
-The README's opening says what codelaw is for in one line a team feels: their own rules, held on every edit an AI agent makes. The second line says it is deterministic and runs the same with no AI — the reason a team can trust it in CI. The rest of the README (four moments, comparison, packs) follows unchanged unless it contradicts the new opening.
+The README's opening says what snipe is for in one line a team feels: their own rules, held on every edit an AI agent makes. The second line says it is deterministic and runs the same with no AI — the reason a team can trust it in CI. The rest of the README (four moments, comparison, packs) follows unchanged unless it contradicts the new opening.
 
 ## Definition of done
 

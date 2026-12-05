@@ -14,7 +14,7 @@ A comparison is not wrapped in `!( … )`; the opposite operator is used.
 
 **Why:** The negation is easy to miss; `!==` says it in place.
 
-```codelaw
+```snipe
 
 match:
   kind: unary_expression

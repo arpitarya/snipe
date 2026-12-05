@@ -15,7 +15,7 @@ A `from m import *` of a module of the project is reported with the names it bri
 
 **Why:** a wildcard import hides where each name comes from, and one that brings in names nothing uses is dead weight that can also shadow a name the file means to define.
 
-```codelaw
+```snipe
 graph:
   python:
     imports: wildcard_unused

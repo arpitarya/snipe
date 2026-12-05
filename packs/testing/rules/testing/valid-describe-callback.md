@@ -15,7 +15,7 @@ A `describe` has a title and a callback; the callback is not `async`, takes no p
 
 **Why:** The runner calls the callback synchronously to collect tests: an async one registers its tests after collection is over, and they never run.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

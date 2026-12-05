@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-data` (npm) · `codelaw-rules-data` (PyPI) |
+| **Pack** | `@snipe/rules-data` (npm) · `snipe-rules-data` (PyPI) |
 | **Languages** | Markdown |
-| **Turned on by** | `codelaw:md/recommended` at `error` |
+| **Turned on by** | `snipe:md/recommended` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the files beside the target whose names are within two edits, then files of the same name elsewhere in the project, are choices, nearest first; a link with none is manual) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the files beside the target whose names are within two edits, then files of the same name elsewhere in the project, are choices, nearest first; a link with none is manual) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.1.0 |
 
@@ -23,26 +23,26 @@ A link or image whose destination is a path, not a URL, names a file or folder o
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-data
-pip install codelaw-rules-data
+npm install --save-dev @snipe/rules-data
+pip install snipe-rules-data
 ```
 
-**Then extend a preset that turns it on** — `codelaw:md/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:md/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:md/recommended"]
+extends = ["snipe:md/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -68,7 +68,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -82,13 +82,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "md/relative-links" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "md/relative-links": {"severity": "warn"}
     }
@@ -98,15 +98,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **Markdown:** `<!-- codelaw-ignore md/relative-links: <reason> -->`
-- **Dated:** `<!-- codelaw-ignore md/relative-links expires=2026-12-31 by=you@example.com: <reason> -->`
+- **Markdown:** `<!-- snipe-ignore md/relative-links: <reason> -->`
+- **Dated:** `<!-- snipe-ignore md/relative-links expires=2026-12-31 by=you@example.com: <reason> -->`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule md/relative-links --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule md/relative-links --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -114,9 +114,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain md/relative-links       # what it wants, why, how to fix
-codelaw check --rule md/relative-links  # only this rule
-codelaw config --print --for <file>     # the resolved setting, and where it came from
+snipe explain md/relative-links       # what it wants, why, how to fix
+snipe check --rule md/relative-links  # only this rule
+snipe config --print --for <file>     # the resolved setting, and where it came from
 ```
 
 ## How to fix

@@ -13,7 +13,7 @@ A request schema does not use `z.any()` or `.passthrough()`, and class-validator
 
 **Why:** A schema that accepts any value, or keeps unknown keys, lets a client send fields the code never meant to read, which then reach a model or a query (CWE-915, CWE-20).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $S.passthrough()

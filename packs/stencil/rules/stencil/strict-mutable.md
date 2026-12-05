@@ -14,7 +14,7 @@ A `@Prop({ mutable: true })` is assigned somewhere in the component.
 **Why:** `mutable: true` says the component changes the prop; if it never does, the flag only hides
 that the prop should be `readonly`.
 
-```codelaw
+```snipe
 native: stencil/strict-mutable
 ```
 

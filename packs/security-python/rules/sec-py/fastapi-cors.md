@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** Any site can then make authenticated requests as the user and read the answers (CWE-942).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -13,7 +13,7 @@ Testing whether an object has a key held in a variable — `if (object[key])` or
 
 **Why:** A key from input that happens to be `constructor` or `__proto__` passes the inherited check.
 
-```codelaw
+```snipe
 utils:
   simple:
     any:

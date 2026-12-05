@@ -14,7 +14,7 @@ An import names a package or a folder (`lodash`, `./widgets`), not a file inside
 
 **Why:** Reaching inside a module couples the importer to its internal layout, so the module cannot reorganise its files without breaking callers.
 
-```codelaw
+```snipe
 utils:
   source:
     kind: string

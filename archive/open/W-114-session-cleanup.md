@@ -24,11 +24,11 @@ Filed at the end of session `2df06f6d-4680-4c59-a610-65a9126be306`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-109-ruling` — HEAD cac52d1e is not in main
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-110` — 491 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-112` — HEAD 99db9f2b is not in main
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-90` — HEAD 52be3382 is not in main; ignored `.claude/.disk-usage` is not build output
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-96` — HEAD 0211a57e is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-109-ruling` — HEAD cac52d1e is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-110` — 491 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-112` — HEAD 99db9f2b is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-90` — HEAD 52be3382 is not in main; ignored `.claude/.disk-usage` is not build output
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-96` — HEAD 0211a57e is not in main
 
 ## Checked 2026-10-29 (Cowork, read-only) — nothing would be lost
 
@@ -38,7 +38,7 @@ These worktrees were left untouched. Rule per worktree: **keep** (merge it or co
 | `W-110` (65 MB) | 491 changed files | all 491 under `.fux/index/` — the regenerated Fux index, not work; its branch is in `main` | drop |
 | `W-112` (47 MB) | HEAD `99db9f2` not in `main` | `e401b13` landed as `8e5f9b9`; one file differs, where `main` moved on | drop |
 | `W-90` (49 MB) | HEAD `52be338` not in `main` | W-90 closed and archived; `archive/DEPENDENCIES.md` and L11 §3 are in `main` | drop |
-| `W-96` (45 MB) | HEAD `0211a57` not in `main` | W-96 closed and archived; `crates/codelaw-report/src/agent_env.rs` is in `main` | drop |
+| `W-96` (45 MB) | HEAD `0211a57` not in `main` | W-96 closed and archived; `crates/snipe-report/src/agent_env.rs` is in `main` | drop |
 
 Also under `.claude/worktrees/`: `worklog-2df06f6d` (8 KB, no git worktree) — remove with the rest.
 

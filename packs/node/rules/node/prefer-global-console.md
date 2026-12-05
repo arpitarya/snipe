@@ -13,7 +13,7 @@ Code uses the global `console` rather than importing it from `console` (the upst
 
 **Why:** The global is the same object as the module's export; the import is one more line that says nothing and invites the two to be confused.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "const console = require($M)"

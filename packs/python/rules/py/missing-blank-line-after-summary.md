@@ -13,7 +13,7 @@ In a docstring of more than one line whose summary is on the first line, the sec
 
 **Why:** Tools that show only the summary take everything up to the first blank line.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

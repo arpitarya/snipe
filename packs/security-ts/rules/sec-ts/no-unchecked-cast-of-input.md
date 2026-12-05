@@ -46,7 +46,7 @@ options:
 
 **Why:** A type assertion is a promise to the compiler, not a check: the data can be anything the client sent, and the rest of the code trusts the type (CWE-20). This reads one function's syntax; without types it cannot see a validator that runs elsewhere.
 
-```codelaw
+```snipe
 match:
   all:
     - kind: as_expression

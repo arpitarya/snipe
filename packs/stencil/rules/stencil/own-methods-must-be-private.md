@@ -13,7 +13,7 @@ A method of a component that isn't a `@Method()`, a lifecycle method or `render(
 **Why:** Only `@Method()` members reach users of the element; a public own method suggests an API
 that isn't there.
 
-```codelaw
+```snipe
 native: stencil/own-methods-must-be-private
 ```
 

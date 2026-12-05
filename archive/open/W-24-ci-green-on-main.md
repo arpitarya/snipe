@@ -39,7 +39,7 @@ A push of `main` as it stands is green on all eight platforms, and a green verdi
 
 | DoD | what | state |
 |---|---|---|
-| 1 · windows | `cargo check --target x86_64-pc-windows-msvc -p codelaw-cli` passes; the fix has a unit test of `wait`'s return shape or a `cfg(not(unix))` compile test | ✅ CI's `build win32-x64`/`win32-arm64` compile it (stronger than a check); `bench::tests::wait_returns_the_exit_code_and_peak_memory_only_where_measured` |
+| 1 · windows | `cargo check --target x86_64-pc-windows-msvc -p snipe-cli` passes; the fix has a unit test of `wait`'s return shape or a `cfg(not(unix))` compile test | ✅ CI's `build win32-x64`/`win32-arm64` compile it (stronger than a check); `bench::tests::wait_returns_the_exit_code_and_peak_memory_only_where_measured` |
 | 2 · replay | `for c in $(git rev-list --no-merges $(grep -v '^#' records/RULE-SINCE)..HEAD); do SR_GUARD_COMMIT=$c scripts/sr-guard.sh; done` exits 0 on `main`; `RULE-SINCE` names the reason and the date of the move | ✅ locally: 0 commits after `5e489f4` fail; CI replays the merged branches |
 | 3 · keys | the `test`, `clippy` and `wheel` cache keys hash every path a test under `crates/*/tests` reads (`grep -rn "include_str!\|read_to_string\|\.\./\.\./" crates/*/tests crates/*/src | grep -v target` is the list) | ✅ |
 | 4 · gate | `ci.yml`'s law-gate step fails on a binary missing `format`, `mcp` or `lsp` | ✅ (law-gate.py exits 1 without `--report`) |
@@ -64,4 +64,4 @@ None.
 ## Reference
 
 - [`work/OPEN-WORK.md`](../OPEN-WORK.md): this item's row.
-- `crates/codelaw-cli/src/bench/mod.rs` `wait()` under `#[cfg(not(unix))]`; `.github/workflows/ci.yml` jobs `lint`, `test`, `perf`, the law-gate step; `records/RULE-SINCE`.
+- `crates/snipe-cli/src/bench/mod.rs` `wait()` under `#[cfg(not(unix))]`; `.github/workflows/ci.yml` jobs `lint`, `test`, `perf`, the law-gate step; `records/RULE-SINCE`.

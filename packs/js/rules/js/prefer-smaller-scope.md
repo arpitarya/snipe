@@ -12,7 +12,7 @@ Two shapes are reported at the name. A `let` declared without a value, assigned 
 
 **Why:** A variable declared where it is used is read in one place and can't leak into code that doesn't need it.
 
-```codelaw
+```snipe
 native: js/prefer-smaller-scope
 ```
 

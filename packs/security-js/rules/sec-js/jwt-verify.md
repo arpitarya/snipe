@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** Without `algorithms` a token can pick its own: `none` carries no signature, and an RSA public key used as an HMAC secret lets anyone mint tokens (CWE-347). `decode` reads a token without checking it.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $J.verify($T, $K)

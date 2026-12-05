@@ -13,7 +13,7 @@ A compound assignment with the identity value of its operator (`+= 0`, `*= 1`, â
 
 **Why:** It changes nothing and is usually a leftover.
 
-```codelaw
+```snipe
 
 match:
   kind: expression_statement

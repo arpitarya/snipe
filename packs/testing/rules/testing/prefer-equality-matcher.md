@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** An equality matcher prints both values when it fails; a boolean prints only `true` and `false`.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

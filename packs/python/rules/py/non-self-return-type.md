@@ -13,7 +13,7 @@ A method that by convention returns its instance is annotated `Self`, not the cl
 
 **Why:** `Shape.__enter__` annotated `-> Shape` tells a type checker that `with Circle() as c` gives a `Shape`; `Self` gives the `Circle` the method returns.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

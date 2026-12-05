@@ -15,7 +15,7 @@ A call is asserted with its arguments, `toHaveBeenCalledWith(…)`, not only `to
 
 **Why:** Checking the arguments catches a call made with the wrong values, which `toHaveBeenCalled` passes.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

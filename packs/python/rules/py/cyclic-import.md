@@ -15,7 +15,7 @@ Each `import` and `from … import` of a module of the project whose target impo
 
 **Why:** a module in a cycle sees its partner half-initialised, so a name that works in one import order raises `ImportError` or `AttributeError` in another.
 
-```codelaw
+```snipe
 graph:
   cycle:
     form: [import]

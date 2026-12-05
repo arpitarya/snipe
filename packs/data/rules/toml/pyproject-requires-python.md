@@ -15,7 +15,7 @@ A `pyproject.toml` with a `[project]` table says which Python versions the packa
 
 **Why:** pip uses `requires-python` to pick a release that works on the running interpreter; without it, users on an old Python install a version that then fails at import.
 
-```codelaw
+```snipe
 native: toml/pyproject-requires-python
 ```
 

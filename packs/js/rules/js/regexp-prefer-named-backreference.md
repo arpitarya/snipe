@@ -12,7 +12,7 @@ A backreference to a named group uses `\k<name>`, not its number.
 
 **Why:** The name survives a reordering of the groups.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-named-backreference
 ```
 

@@ -12,7 +12,7 @@ A class marked important writes `!` at its end — `p-4!`, `md:p-4!` — as Tail
 
 **Why:** v4 reads both, but one spelling keeps searches and reviews simple, and the leading form is deprecated in v4.
 
-```codelaw
+```snipe
 native: tailwind/important-modifier-suffix
 ```
 

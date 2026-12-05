@@ -14,7 +14,7 @@ JSX text right after an element does not begin with a lone `;` on its line.
 
 **Why:** A semicolon left after an element inside JSX is rendered on the page as text.
 
-```codelaw
+```snipe
 match:
   kind: jsx_text
   regex: '^;[ \t]*\r?\n'

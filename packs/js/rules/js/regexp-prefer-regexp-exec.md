@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `exec` says the regular expression drives the match, and is what `match` calls.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-regexp-exec
 ```
 

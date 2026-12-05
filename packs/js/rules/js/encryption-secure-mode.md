@@ -14,7 +14,7 @@ AES is not used in ECB or CBC mode.
 
 **Why:** ECB encrypts equal blocks to equal output; CBC without a MAC can be tampered with.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

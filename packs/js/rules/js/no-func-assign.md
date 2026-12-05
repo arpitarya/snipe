@@ -15,7 +15,7 @@ Code doesn't assign a new value to the name a function declaration binds.
 **Why:** Overwriting a declared function is almost always a mistake, and every later call means
 something else.
 
-```codelaw
+```snipe
 match:
   kind: identifier
 where:

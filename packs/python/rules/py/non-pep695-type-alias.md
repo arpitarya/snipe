@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The `type` statement is the language's own alias syntax.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has: {field: type, kind: type, regex: '^(typing\.)?TypeAlias$'}

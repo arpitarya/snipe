@@ -13,7 +13,7 @@ An `import` does not list an empty set of names (`import {} from "x"`).
 
 **Why:** Empty braces read like a half-finished import; a bare `import "x"` says the module is loaded for its side effects.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   has:

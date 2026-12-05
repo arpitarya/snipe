@@ -13,7 +13,7 @@ An element's `role` is not the role it has anyway, such as `<ul role="list">`, `
 
 **Why:** The attribute repeats the element and suggests the element was chosen for its looks.
 
-```codelaw
+```snipe
 native: html/no-redundant-role
 ```
 

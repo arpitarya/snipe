@@ -13,7 +13,7 @@ A regular expression uses only the flags the language defines: `d`, `g`, `i`, `m
 
 **Why:** Other flags are engine extensions or typos.
 
-```codelaw
+```snipe
 native: js/regexp-no-non-standard-flag
 ```
 

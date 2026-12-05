@@ -25,7 +25,7 @@ A name with a discouraged word in it is reported at its declaration: `err` shoul
 
 **Why:** Code is written once and read many times: `cb`, `err` and `tmp` make every reader decode them, and a clear name costs nothing.
 
-```codelaw
+```snipe
 native: js/name-replacements
 ```
 

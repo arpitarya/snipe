@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The default import pulls in the whole library, which bundlers can't trim.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   has: { field: source, regex: '^["''](lodash|lodash-es|underscore)["'']$' }

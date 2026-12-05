@@ -13,7 +13,7 @@ A dict literal uses the same variable as a key at most once.
 
 **Why:** Both entries have the same key at run time, so only the last value is kept.
 
-```codelaw
+```snipe
 native: py/duplicate-dict-key-variable
 ```
 

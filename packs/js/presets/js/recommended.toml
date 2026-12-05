@@ -1,4 +1,4 @@
-extends = ["codelaw:js/regexp"]
+extends = ["snipe:js/regexp"]
 description = "The correctness core of ESLint's recommended preset (@eslint/js 10.0.1), eslint-plugin-promise 7.3.0's recommended, and the rules Biome 2.6.4 recommends that no other tool has (W-139), reimplemented; and, through `js/regexp`, eslint-plugin-regexp 3.3.2's recommended"
 
 [rules]

@@ -15,7 +15,7 @@ reads after the assignment.
 
 **Why:** A dead store is wasted work and usually means the code reads the wrong variable.
 
-```codelaw
+```snipe
 native: js/no-useless-assignment
 ```
 

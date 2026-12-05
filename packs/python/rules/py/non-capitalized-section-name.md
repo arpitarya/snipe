@@ -12,7 +12,7 @@ The name of a docstring section is written as the convention spells it (`Args`, 
 
 **Why:** Tools that read the sections match the spelling; `args:` is a line of text to them.
 
-```codelaw
+```snipe
 native: py/non-capitalized-section-name
 ```
 

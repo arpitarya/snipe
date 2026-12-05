@@ -1,12 +1,12 @@
-# codelaw-rules-python
+# snipe-rules-python
 
-codelaw's rules for Python — one of the first-party rule packs
+snipe's rules for Python — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on
-PyPI only, as `codelaw-rules-python`; npm has no copy (L6 decision 11).
+PyPI only, as `snipe-rules-python`; npm has no copy (L6 decision 11).
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:py/recommended"]
+# snipe.toml
+extends = ["snipe:py/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
@@ -29,7 +29,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -46,7 +46,7 @@ The starter catalogue's other Python rules match a Ruff rule, so they sit in
 Every rule is **reimplemented**, not vendored: the matchers, messages and docs
 are written fresh from Ruff's documented behaviour, and each rule's
 `ported_from:` names the source rule. 259 rules are `native:` (Rust, in
-`crates/codelaw-native/src/python_*.rs`); `py/no-tunable-literals` is a
+`crates/snipe-native/src/python_*.rs`); `py/no-tunable-literals` is a
 `match:` rule.
 
 ## Ported
@@ -153,7 +153,7 @@ are written fresh from Ruff's documented behaviour, and each rule's
 ## How the ports differ
 
 Every rule matches Ruff's documented behaviour on Ruff's own examples. Where
-codelaw differs, the rule's `## Differences from the source` section says so.
+snipe differs, the rule's `## Differences from the source` section says so.
 The ones that shape results most:
 
 | area | difference |
@@ -166,7 +166,7 @@ The ones that shape results most:
 | `py/no-star-import` | Relative star imports (`from .sub import *`) are not reported: that is how a package re-exports its submodules. |
 | `py/zip-without-explicit-strict`, `py/batched-without-explicit-strict`, `py/map-without-explicit-strict` | The Python version comes from each rule's `target_version` option, not a project setting; unset, the rules run. The fix adds `strict=False`, which keeps today's behaviour (Ruff has no fix for `B911`); it is `suggest`, not `auto`, because with the version unknown the keyword may not exist and would raise `TypeError` (W-17). |
 | `py/no-mutable-default` | The fix is offered for unannotated parameters whose default doesn't read the parameter's own name. |
-| `# noqa` | Ruff's suppression comments are not read; codelaw has its own. |
+| `# noqa` | Ruff's suppression comments are not read; snipe has its own. |
 
 ## Not ported, and why
 
@@ -174,7 +174,7 @@ The ones that shape results most:
 |---|---|
 | pycodestyle `E1`, `E2`, `E3`, `E5`, `W` | never: layout, which the formatter owns |
 | `E701`, `E702`, `E703` | never: layout (statements per line, semicolons) |
-| `E902` io-error | the engine reports files it can't read (`codelaw/not-utf8`, `codelaw/internal-error`) |
+| `E902` io-error | the engine reports files it can't read (`snipe/not-utf8`, `snipe/internal-error`) |
 | `E999` syntax-error | removed upstream in Ruff 0.8.0 |
 | `B043`, `B901`, `B903`, `B909` | preview-only in Ruff 0.17.1, not part of its stable `B` set |
 | flake8-bugbear `B950` | never: line length is layout, and Ruff doesn't implement it |
@@ -197,9 +197,9 @@ library. `py/unsorted-imports` uses it to place imports in sections. See
 Each run checks every rule and compares it line by line with Ruff 0.17.1
 running the same rules (`--select E4,E7,E9,F,B,I001,RUF022`).
 
-| corpus | files | findings | rules where codelaw and Ruff differ, and why |
+| corpus | files | findings | rules where snipe and Ruff differ, and why |
 |---|---|---|---|
-| CPython 3.9 standard library (`lib/python3.9`, no tests) | 420 | 1,526 | I001 (blank lines after imports, left to the formatter), F821/F405/F811/F401/F841 (Ruff follows statement order and `del`; codelaw doesn't report `from io import __all__`), F401/I001 `# noqa` lines, B028 (a `warnings` name with a `None` fallback), B012 (codelaw reports every `return` in a `finally`), B024 (`class ABC` inside `abc.py`), B912 (`target_version` unset) |
+| CPython 3.9 standard library (`lib/python3.9`, no tests) | 420 | 1,526 | I001 (blank lines after imports, left to the formatter), F821/F405/F811/F401/F841 (Ruff follows statement order and `del`; snipe doesn't report `from io import __all__`), F401/I001 `# noqa` lines, B028 (a `warnings` name with a `None` fallback), B012 (snipe reports every `return` in a `finally`), B024 (`class ABC` inside `abc.py`), B912 (`target_version` unset) |
 | pip 21.2.4 `pip/_internal` | 141 | 310 | F401: 12 lines, every one marked `# noqa`; B912 (`target_version` unset) |
 | rich 15.0.0 (fully annotated) | 100 | 98 | I001: 5 blocks missing only a blank line between sections; F401 and B007: one `# noqa` line each |
 

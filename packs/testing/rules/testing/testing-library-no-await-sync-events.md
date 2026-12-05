@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Awaiting a synchronous call suggests the event is asynchronous and hides where real waiting is needed.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

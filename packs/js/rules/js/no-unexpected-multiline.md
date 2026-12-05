@@ -15,7 +15,7 @@ before it without a semicolon.
 **Why:** Without semicolons, JavaScript joins such lines: `a\n(b)` is the call `a(b)`, which is
 rarely what was written.
 
-```codelaw
+```snipe
 native: js/no-unexpected-multiline
 ```
 

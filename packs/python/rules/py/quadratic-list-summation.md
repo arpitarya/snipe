@@ -13,7 +13,7 @@ Lists are flattened with a comprehension or `itertools.chain`, not `sum(lists, [
 
 **Why:** `sum` builds a new list at every step, so flattening n lists is quadratic.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: sum($L, [])

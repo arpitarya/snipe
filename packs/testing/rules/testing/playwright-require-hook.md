@@ -15,7 +15,7 @@ A call at the top level of a test file or directly in a `describe` callback — 
 
 **Why:** Code outside a hook runs while tests are collected, before any of them, even when the test that needs it is filtered out.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

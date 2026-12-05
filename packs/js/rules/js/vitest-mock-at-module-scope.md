@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Vitest hoists `vi.mock` to the top of the file whatever its position, so one written inside a block misleads: it applies to every test.
 
-```codelaw
+```snipe
 match:
   pattern: "vi.mock($$$A)"
   not: { inside: { kind: expression_statement, inside: { kind: program } } }

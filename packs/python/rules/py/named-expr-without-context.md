@@ -12,7 +12,7 @@ A bare `(x := value)` statement is written `x = value`.
 
 **Why:** The walrus exists to bind inside an expression; as a statement it is just an assignment.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: parenthesized_expression, has: {kind: named_expression, pattern: $N := $V}}

@@ -14,7 +14,7 @@ A module has at most ten `import` statements; the eleventh is reported. The limi
 
 **Why:** A module that depends on many others usually does several jobs: it is hard to test, and a change anywhere it imports from can break it.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   nthChild:

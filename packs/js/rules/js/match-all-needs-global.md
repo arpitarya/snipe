@@ -13,7 +13,7 @@ A regular-expression literal passed to `matchAll()` has the `g` flag.
 
 **Why:** `matchAll()` throws a TypeError when given a regular expression without the `g` flag.
 
-```codelaw
+```snipe
 match:
   pattern: $S.matchAll($R)
 constraints:

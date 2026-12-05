@@ -14,7 +14,7 @@ An `async def` does not call `input()`: it blocks the event loop until it return
 
 **Why:** While the call blocks, no other task on the loop runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^input$'}

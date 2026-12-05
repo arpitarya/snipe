@@ -13,7 +13,7 @@ By default (`always`), an `import`, `export … from` or `import()` of a relativ
 
 **Why:** Node's ES module loader does not add extensions, so an import without one fails at run time.
 
-```codelaw
+```snipe
 native: node/file-extension-in-import
 ```
 

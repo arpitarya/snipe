@@ -14,7 +14,7 @@ A test queries through `screen` (`screen.getByText(…)`), not through queries d
 
 **Why:** `screen` is always the document; the destructured queries make each test carry the render result around and are easy to take from the wrong render.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ A `with` block opened by a timeout or cancel scope — `asyncio.timeout`, `async
 
 **Why:** A scope is only cancelled at an await; without one inside, the timeout can never fire.
 
-```codelaw
+```snipe
 match:
   kind: with_statement
   has:

@@ -14,7 +14,7 @@ A loop body with more than one `break` or `continue` that leaves or restarts thi
 
 **Why:** Each extra exit is another path the reader has to trace to know when the loop stops.
 
-```codelaw
+```snipe
 native: js/too-many-break-or-continue-in-loop
 ```
 

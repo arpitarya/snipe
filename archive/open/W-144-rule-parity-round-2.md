@@ -23,14 +23,14 @@ ball: none
 
 **Arpit, 2026-10-30 (voice):** on other famous linters — *"Let's re-implement it."* — and Next.js and Tailwind: *"Let's do both."*
 
-**Researched 2026-10-30 (Cowork, Opus 5.5):** *"research w-144"* → [proposal §11](../../work/proposals/rule-parity.md). Both rounds: **2,574 to port** (+6 TSLint = 2,580); codelaw would go from 689 to about 3,270. 52 Biome rules move to their sources now read. The CSVs also carry the 10-30 rulings (taste rules and Ruff's framework rules as `port`).
+**Researched 2026-10-30 (Cowork, Opus 5.5):** *"research w-144"* → [proposal §11](../../work/proposals/rule-parity.md). Both rounds: **2,574 to port** (+6 TSLint = 2,580); snipe would go from 689 to about 3,270. 52 Biome rules move to their sources now read. The CSVs also carry the 10-30 rulings (taste rules and Ruff's framework rules as `port`).
 
 **Model:** Cowork (Opus 5.5) — research (rule 37a).
 
 **Ruled 2026-10-30 (Arpit, voice; written on *"file it."*):**
 
-- **R5 — a `testing` pack** (*"Let's create it."*): npm only, `@codelaw/rules-testing`, 182 rules, a preset per framework.
-- **R6 — a `nextjs` pack** (*"The next JS pack. Let's create it."*): npm only, `@codelaw/rules-nextjs`, 22 rules, on when installed.
+- **R5 — a `testing` pack** (*"Let's create it."*): npm only, `@snipe/rules-testing`, 182 rules, a preset per framework.
+- **R6 — a `nextjs` pack** (*"The next JS pack. Let's create it."*): npm only, `@snipe/rules-nextjs`, 22 rules, on when installed.
 - **R7 — defaults:** SonarJS and Pylint off (*"Off by default. For Sonar.js or Pylint."*), opt-in presets `js/sonarjs` and `py/pylint` inside their packs (*"Perfect."*); jsdoc off as recommended (`js/jsdoc`); regexp and promise on (*"Yes."*) — their 70 recommended rules join `js/recommended`.
 - **R8 — TSLint's 6, built** in `js` and `ts`, two in the taste preset; no new package (*"Let's file all this."*).
 
@@ -52,7 +52,7 @@ ball: none
 |---|---|---|
 | 1 · counts | one CSV per tool in `work/proposals/rule-parity/`, `summary.json` extended | ✅ |
 | 2 · proposal | `rule-parity.md` §4–6 extended; new packs and their registries named | ✅ §11 |
-| 3 · TSLint | the 30 classed against today's ESLint, typescript-eslint, Biome and codelaw rules | ✅ |
+| 3 · TSLint | the 30 classed against today's ESLint, typescript-eslint, Biome and snipe rules | ✅ |
 | 4 · ruling | R5 `testing` pack · R6 `nextjs` pack · R7 round 2 as opt-in presets · R8 TSLint's 6 | ✅ 2026-10-30 |
 
 ## Blockers

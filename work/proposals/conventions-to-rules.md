@@ -13,7 +13,7 @@ for all of the items"*. Item 2 of 7.
 
 ## 1 · In one line
 
-**Prose says *why*, a rule enforces *how*. codelaw reports every convention in
+**Prose says *why*, a rule enforces *how*. snipe reports every convention in
 the repo's agent files that no rule backs, and a skill drafts the rule.**
 
 ## 2 · Evidence
@@ -30,20 +30,20 @@ prose-only.
 
 ## 3 · Today
 
-- `codelaw-rules-from-reviews` drafts rules from repeated review comments ([SR-AGENT-SURFACES](../../records/0102_agent-surfaces.md) decision 10).
-- `codelaw-rule-author` agent writes a local rule ([SR-RULE-AUTHORING](../../records/0113_rule-authoring.md)).
+- `snipe-rules-from-reviews` drafts rules from repeated review comments ([SR-AGENT-SURFACES](../../records/0102_agent-surfaces.md) decision 10).
+- `snipe-rule-author` agent writes a local rule ([SR-RULE-AUTHORING](../../records/0113_rule-authoring.md)).
 - Nothing reads the repo's own `AGENTS.md` / `CLAUDE.md` conventions.
 
 ## 4 · The proposal
 
-- **A marked block**, e.g. `<!-- codelaw:conventions -->` … `<!-- /codelaw:conventions -->`, one convention per list item, each ending in a rule id (`— acme/no-inline-style`) or `— unchecked: <reason>`.
+- **A marked block**, e.g. `<!-- snipe:conventions -->` … `<!-- /snipe:conventions -->`, one convention per list item, each ending in a rule id (`— acme/no-inline-style`) or `— unchecked: <reason>`.
 - **`docs/unmapped-convention`** (Markdown, `info` by default): an item with neither a rule id nor `unchecked:`; an id that names no rule is an `error`. Fix: `suggest` — the skill's draft.
-- **`codelaw conventions`** (CLI) / `list_conventions` (MCP): the table convention → rule → state (`checked`, `unchecked`, `unmapped`), text or JSON.
-- **Skill `codelaw-rules-from-conventions`** — reads unmapped items, drafts each as a local rule with cases, runs it on the repo, returns the diff. The engine only checks; drafting stays in the skill (L5).
+- **`snipe conventions`** (CLI) / `list_conventions` (MCP): the table convention → rule → state (`checked`, `unchecked`, `unmapped`), text or JSON.
+- **Skill `snipe-rules-from-conventions`** — reads unmapped items, drafts each as a local rule with cases, runs it on the repo, returns the diff. The engine only checks; drafting stays in the skill (L5).
 
 ## 5 · Laws touched
 
-- **L3** — Markdown is a codelaw language; the block is plain Markdown.
+- **L3** — Markdown is a snipe language; the block is plain Markdown.
 - **L4** — the new rule has a `suggest` fix.
 - **L5** — the engine never interprets prose; it checks a list item's trailing id.
 

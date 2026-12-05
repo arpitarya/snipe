@@ -13,7 +13,7 @@ A parameter's default isn't a list, dict or set (literal, comprehension or const
 
 **Why:** The default is created once, when the function is defined, and every call shares and mutates the same object.
 
-```codelaw
+```snipe
 native: py/no-mutable-default
 ```
 

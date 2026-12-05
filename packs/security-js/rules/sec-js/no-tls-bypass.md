@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** With the checks off, anyone on the network path presents any certificate and reads or changes the traffic (CWE-295).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern:

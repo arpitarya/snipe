@@ -14,7 +14,7 @@ A `javascript:` URL is not written into `location` or `href`, and the address, t
 
 **Why:** A `javascript:` URL runs its script in the page when it is followed, and a navigation target taken from the address lets a link choose where the page goes or what it runs (CWE-79).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: assignment_expression

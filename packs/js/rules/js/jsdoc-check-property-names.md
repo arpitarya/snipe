@@ -13,7 +13,7 @@ A block does not give the same `@property` name twice (within one `@typedef`, wh
 
 **Why:** A repeated property is documented twice and read as two different ones; a nested one with no root has nothing to hang from.
 
-```codelaw
+```snipe
 native: js/jsdoc-check-property-names
 ```
 

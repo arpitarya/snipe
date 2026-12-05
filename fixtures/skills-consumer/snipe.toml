@@ -1,0 +1,5 @@
+extends = ["snipe:data/recommended"]
+
+[agents]
+targets = ["claude", "copilot", "codex", "kiro", "cowork"]
+command = "snipe"

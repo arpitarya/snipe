@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-scss` (npm) · `codelaw-rules-scss` (PyPI) |
+| **Pack** | `@snipe/rules-scss` (npm) · `snipe-rules-scss` (PyPI) |
 | **Languages** | SCSS |
-| **Turned on by** | `codelaw:scss/recommended` at `error` · `codelaw:scss/strict` at `error` |
+| **Turned on by** | `snipe:scss/recommended` at `error` · `snipe:scss/strict` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `auto` — `codelaw fix` applies it; it never changes what the code does (auto when nothing between the two declarations reads the variable, so the earlier value is a dead store and goes; otherwise the earlier value is read and the fix is the author's) |
+| **Fix** | `auto` — `snipe fix` applies it; it never changes what the code does (auto when nothing between the two declarations reads the variable, so the earlier value is a dead store and goes; otherwise the earlier value is read and the fix is the author's) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Ported from** | `stylelint-scss/no-duplicate-dollar-variables` |
@@ -24,26 +24,26 @@ A `$variable` is declared once per scope. A later `!default` declaration is not 
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-scss
-pip install codelaw-rules-scss
+npm install --save-dev @snipe/rules-scss
+pip install snipe-rules-scss
 ```
 
-**Then extend a preset that turns it on** — `codelaw:scss/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:scss/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:scss/recommended"]
+extends = ["snipe:scss/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -69,7 +69,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -83,13 +83,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "scss/no-duplicate-dollar-variables" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "scss/no-duplicate-dollar-variables": {"severity": "warn"}
     }
@@ -99,15 +99,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **SCSS:** `// codelaw-ignore scss/no-duplicate-dollar-variables: <reason>`
-- **Dated:** `// codelaw-ignore scss/no-duplicate-dollar-variables expires=2026-12-31 by=you@example.com: <reason>`
+- **SCSS:** `// snipe-ignore scss/no-duplicate-dollar-variables: <reason>`
+- **Dated:** `// snipe-ignore scss/no-duplicate-dollar-variables expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule scss/no-duplicate-dollar-variables --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule scss/no-duplicate-dollar-variables --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -115,9 +115,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain scss/no-duplicate-dollar-variables       # what it wants, why, how to fix
-codelaw check --rule scss/no-duplicate-dollar-variables  # only this rule
-codelaw config --print --for <file>                      # the resolved setting, and where it came from
+snipe explain scss/no-duplicate-dollar-variables       # what it wants, why, how to fix
+snipe check --rule scss/no-duplicate-dollar-variables  # only this rule
+snipe config --print --for <file>                      # the resolved setting, and where it came from
 ```
 
 ## How to fix

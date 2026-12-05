@@ -12,7 +12,7 @@ JSX text doesn't contain `>`, `"`, `'` or `}` unescaped.
 
 **Why:** These characters are easy to misread as markup or code, and a stray `}` is usually a typo.
 
-```codelaw
+```snipe
 match:
   kind: jsx_text
   regex: '[>"''}]'

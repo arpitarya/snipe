@@ -15,7 +15,7 @@ A `waitFor` callback does not fire events or render (`fireEvent`, `userEvent`, `
 
 **Why:** `waitFor` runs its callback many times, so a side effect in it fires many times.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

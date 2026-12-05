@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The literal builds the dict directly.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: dict([($K, $V)])

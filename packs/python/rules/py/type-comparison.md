@@ -13,7 +13,7 @@ Types are compared with `is` / `is not`, or checked with `isinstance()`, not wit
 
 **Why:** `type(x) == T` ignores subclasses and can be fooled by a metaclass's `__eq__`.
 
-```codelaw
+```snipe
 native: py/type-comparison
 ```
 

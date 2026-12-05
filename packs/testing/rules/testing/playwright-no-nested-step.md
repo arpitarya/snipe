@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** Nested steps make the report a tree that is hard to read; flat steps read as the test's script.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

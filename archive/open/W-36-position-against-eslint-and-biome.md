@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-36
-description: "Arpit, 2026-10-25: research codelaw as the linter and formatter for AI — before, while and after the AI writes, and with no AI at all — that is as easy to pick up as ESLint and Prettier or Biome; what it must match, what it can claim, and who it is for."
+description: "Arpit, 2026-10-25: research snipe as the linter and formatter for AI — before, while and after the AI writes, and with no AI at all — that is as easy to pick up as ESLint and Prettier or Biome; what it must match, what it can claim, and who it is for."
 item: W-36
 filed: 2026-10-25
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -10,20 +10,20 @@ updated_by: "Arpit (Cowork, Opus 5.5)"
 ball: arpit
 ---
 
-# W-36 — research: codelaw as the linter and formatter for AI, and for everyone without it
+# W-36 — research: snipe as the linter and formatter for AI, and for everyone without it
 
 ## At a glance
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Map what ESLint + Prettier, Biome, Ruff and oxlint do at each of the four moments — before, while and after an AI writes, and with no AI — including the AI features they ship today | an honest picture of where codelaw is ahead and where it is behind | ⏳ |
-| 2 | List what makes those tools easy to adopt — one-line install, migrating an old config, an editor extension, pre-commit, a CI action, ignore comments — and mark what codelaw has | the adoption gaps, each one fileable | ⏳ |
-| 3 | Decide which claims codelaw can prove: speed against Biome and ESLint on the same three pinned repos, rule coverage, one config for nine languages | marketing that survives a reader checking it | ⏳ |
-| 3a | Measure the claim "with Fux and good docs an agent never breaks a rule": an agent writes code with Fux and the rule docs available, then `codelaw check` counts what it broke, on the same tasks with and without Fux | whether a check is still needed when the guidance is good — the README's "rules it can't skip" line, proven or withdrawn | ⏳ |
+| 1 | Map what ESLint + Prettier, Biome, Ruff and oxlint do at each of the four moments — before, while and after an AI writes, and with no AI — including the AI features they ship today | an honest picture of where snipe is ahead and where it is behind | ⏳ |
+| 2 | List what makes those tools easy to adopt — one-line install, migrating an old config, an editor extension, pre-commit, a CI action, ignore comments — and mark what snipe has | the adoption gaps, each one fileable | ⏳ |
+| 3 | Decide which claims snipe can prove: speed against Biome and ESLint on the same three pinned repos, rule coverage, one config for nine languages | marketing that survives a reader checking it | ⏳ |
+| 3a | Measure the claim "with Fux and good docs an agent never breaks a rule": an agent writes code with Fux and the rule docs available, then `snipe check` counts what it broke, on the same tasks with and without Fux | whether a check is still needed when the guidance is good — the README's "rules it can't skip" line, proven or withdrawn | ⏳ |
 | 4 | Name who picks it and why — a team lead, a platform team, a team where agents write much of the code — and their objections | who the README speaks to | ⏳ |
 | 5 | Write the proposal: README and usage-guide changes, a comparison page if it earns one, and the gaps as items; Arpit picks | a decision | 🔴 Arpit decides |
 
-**Arpit, 2026-10-25:** *"I want codelaw to be a linter, prettier for AI — before,
+**Arpit, 2026-10-25:** *"I want snipe to be a linter, prettier for AI — before,
 while, after, and even without AI. Just like how ESLint, Biome works, it can work
 that way as well. I want a work item which can research all these things."*
 
@@ -56,13 +56,13 @@ that way as well. I want a work item which can research all these things."*
 - **Without AI:** editor extension, pre-commit, a GitHub Action, SARIF, baseline
   or suppressions files — the table stakes a team expects on day one.
 - **Migration:** what an ESLint, Prettier, Biome or Ruff user has to do to switch,
-  and how much of that `init` and the planned `codelaw-migrate` skill
+  and how much of that `init` and the planned `snipe-migrate` skill
   ([SR-AGENT-SURFACES](../../records/0102_agent-surfaces.md)) already cover.
-- **Proof:** which numbers `codelaw bench --repo` can produce for a fair
+- **Proof:** which numbers `snipe bench --repo` can produce for a fair
   side-by-side, and on which machine
   ([SR-LAW-8](../../records/0010_LAW-8-performance-budgets.md)).
 
-**Arpit, 2026-10-25 (voice):** *"when an AI writes the code, you don't actually need codelaw. If you have a tool like Fux and there is a very good documentation around it, it's never going to break it"* → after the counter-argument (guidance is probabilistic, enforcement is deterministic): *"I got your point. Let's go ahead and add those lines."* Step 3a settles it with data: a reliable zero means the README's line goes.
+**Arpit, 2026-10-25 (voice):** *"when an AI writes the code, you don't actually need snipe. If you have a tool like Fux and there is a very good documentation around it, it's never going to break it"* → after the counter-argument (guidance is probabilistic, enforcement is deterministic): *"I got your point. Let's go ahead and add those lines."* Step 3a settles it with data: a reliable zero means the README's line goes.
 
 ## Definition of done
 

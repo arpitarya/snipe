@@ -13,7 +13,7 @@ An argument after a logging call's format string is not wrapped in `str()` when 
 
 **Why:** Logging formats lazily with `%s`; the call converts eagerly even when the message is not emitted.
 
-```codelaw
+```snipe
 match:
   pattern: str($X)
   inside:

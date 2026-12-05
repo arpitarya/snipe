@@ -15,7 +15,7 @@ In a stub, `sys.version_info[:1]` is compared for equality with a tuple that doe
 
 **Why:** The branch under it is dead, or always taken, whatever version runs.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   any:

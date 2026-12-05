@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** An extra argument is silently ignored and a missing one makes the call do nothing useful — either way the code does not do what it says.
 
-```codelaw
+```snipe
 utils:
   none: { not: { has: { field: arguments, has: { nthChild: 1 } } } }
   two: { has: { field: arguments, has: { nthChild: 2 } } }

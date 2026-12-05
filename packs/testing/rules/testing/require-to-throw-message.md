@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** An empty `toThrow()` passes on any error, a `TypeError` from a typo included.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

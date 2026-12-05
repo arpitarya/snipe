@@ -14,7 +14,7 @@ Temporary files are made with `tempfile.mkstemp`, `NamedTemporaryFile` or `Tempo
 
 **Why:** `mktemp` returns a name without creating the file, so another user can create it first and the program then writes into a file they control (CWE-377).
 
-```codelaw
+```snipe
 match:
   any:
     - { pattern: 'tempfile.mktemp($$$A)' }

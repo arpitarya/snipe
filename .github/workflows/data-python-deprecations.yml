@@ -1,8 +1,8 @@
-# data-python-deprecations — codelaw's table of deprecated Python
+# data-python-deprecations — snipe's table of deprecated Python
 # standard-library names kept current (L6 decision 15; L11 D-54; W-187).
 # Weekly, and by hand:
 #
-#     gh workflow run data-python-deprecations.yml -R arpitarya/codelaw
+#     gh workflow run data-python-deprecations.yml -R arpitarya/snipe
 #
 # `scripts/data-python-deprecations-check.py --refresh` reads the newest
 # stable CPython release tag's `Doc/library` from GitHub's archive of it

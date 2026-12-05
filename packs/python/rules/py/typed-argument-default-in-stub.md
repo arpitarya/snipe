@@ -13,7 +13,7 @@ A typed parameter's default in a stub is `...` unless it is a short literal (a n
 
 **Why:** The default's value is not part of the interface type checkers read; `...` keeps stubs simple.
 
-```codelaw
+```snipe
 match:
   kind: typed_default_parameter
   has: {field: value, pattern: $V, not: {any: [{kind: integer}, {kind: float}, {kind: none}, {kind: 'true'}, {kind: 'false'}, {kind: ellipsis}, {kind: string, regex: '^.{0,52}$'}, {kind: unary_operator, regex: '^-\d'}]}}

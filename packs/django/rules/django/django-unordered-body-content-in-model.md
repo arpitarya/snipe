@@ -13,7 +13,7 @@ Inside a model, fields come before `class Meta`, and both before the methods.
 
 **Why:** Django's style guide orders a model as fields, custom managers, `Meta`, `__str__`, `save`, `get_absolute_url`, then other methods, so every model reads the same way.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: expression_statement

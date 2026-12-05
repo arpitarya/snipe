@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The constructor does the same conversion.
 
-```codelaw
+```snipe
 match:
   pattern: $C.from_float($X)
 constraints:

@@ -12,7 +12,7 @@ A string literal whose value is exactly one of the `string` module's constants â
 
 **Why:** A name says which characters are meant and cannot drop one; a run of forty characters can, and no one checks it.
 
-```codelaw
+```snipe
 match:
   kind: string
   all:

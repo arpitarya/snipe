@@ -12,7 +12,7 @@ A `display` value is written in its one-keyword form: `block flow` is `block`, `
 
 **Why:** The short forms are the ones every reader knows.
 
-```codelaw
+```snipe
 native: css/display-notation
 ```
 

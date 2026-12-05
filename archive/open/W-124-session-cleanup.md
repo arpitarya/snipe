@@ -22,7 +22,7 @@ Filed at the end of session `32f4b43c-ba5f-474c-a0af-0160202bb46d`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-119-loop` — HEAD b6996283 is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-119-loop` — HEAD b6996283 is not in main
 
 ## Record affected
 

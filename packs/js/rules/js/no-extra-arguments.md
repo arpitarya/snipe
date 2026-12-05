@@ -14,7 +14,7 @@ A call of a function the file declares once — a declaration, a variable bound 
 
 **Why:** The extra values are silently ignored, which usually means a parameter is missing or the wrong function is called.
 
-```codelaw
+```snipe
 native: js/no-extra-arguments
 ```
 

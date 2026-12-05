@@ -12,7 +12,7 @@ No `eslint-disable` comment switches off a React hooks rule (`react-hooks/exhaus
 
 **Why:** A suppressed hooks rule usually hides a real stale-closure or ordering bug, and the React Compiler skips the component.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: 'eslint-disable(-next-line|-line)?\s[^\n]*react-hooks/'

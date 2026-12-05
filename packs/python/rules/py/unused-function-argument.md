@@ -14,7 +14,7 @@ A parameter of a module-level function is used in its body. Names starting with 
 
 **Why:** An unused parameter is dead input that callers must still pass.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^[a-zA-Z]\w*$'

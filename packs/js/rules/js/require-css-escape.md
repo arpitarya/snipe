@@ -14,7 +14,7 @@ A value joined into a selector string passed to `querySelector`, `querySelectorA
 
 **Why:** An id or class with a special character makes the selector invalid or match something else.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

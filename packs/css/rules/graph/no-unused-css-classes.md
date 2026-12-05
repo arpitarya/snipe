@@ -15,7 +15,7 @@ Every class a stylesheet defines appears in the project's HTML, JSX, templates o
 
 **Why:** a rule for a class no markup uses is dead weight every page downloads, and it makes the stylesheet harder to change safely.
 
-```codelaw
+```snipe
 graph:
   class:
     defined_in: css

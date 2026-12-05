@@ -13,7 +13,7 @@ A component's static properties and lifecycle methods are spelled as React spell
 
 **Why:** React silently ignores a miscased name, so the validation or the lifecycle code never runs.
 
-```codelaw
+```snipe
 match:
   all:
     - kind: property_identifier

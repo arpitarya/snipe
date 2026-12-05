@@ -14,7 +14,7 @@ The array a `Set` is created from does not repeat a string or number literal.
 
 **Why:** A set keeps one copy, so the repeat is a typo or a value that was meant to be different.
 
-```codelaw
+```snipe
 
 match:
   kind: array

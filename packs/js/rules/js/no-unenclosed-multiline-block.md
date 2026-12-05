@@ -14,7 +14,7 @@ After an `if`, `for` or `while` whose body is a single statement without braces 
 
 **Why:** The indentation tells the reader one thing and the code does another.
 
-```codelaw
+```snipe
 native: js/no-unenclosed-multiline-block
 ```
 

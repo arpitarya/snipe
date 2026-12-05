@@ -14,7 +14,7 @@ A module exports only a default (`export default`); named exports are not used. 
 
 **Why:** A project that picks default-only exports gives each module one entry point. Off unless a project opts in.
 
-```codelaw
+```snipe
 match:
   kind: export_statement
   not:

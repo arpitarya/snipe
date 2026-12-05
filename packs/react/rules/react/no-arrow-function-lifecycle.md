@@ -12,7 +12,7 @@ A lifecycle method (`render`, `componentDidMount`, …) of a class component is 
 
 **Why:** React calls lifecycle methods on the instance, so the arrow's bound `this` buys nothing, and a field is created again for every instance.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: field_definition }, { kind: public_field_definition }]
   regex: '^(render|componentDidMount|componentDidUpdate|componentWillUnmount|shouldComponentUpdate|getSnapshotBeforeUpdate|componentDidCatch|componentWillMount|componentWillReceiveProps|componentWillUpdate|UNSAFE_componentWillMount|UNSAFE_componentWillReceiveProps|UNSAFE_componentWillUpdate|getChildContext)\s*='

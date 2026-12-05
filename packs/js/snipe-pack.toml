@@ -1,0 +1,6 @@
+name = "@snipe/rules-js"
+version = "0.5.1"
+min_snipe = "0.1.0"
+languages = ["javascript", "jsx", "typescript", "tsx"]
+presets = ["js/recommended", "js/typescript", "js/conventions", "js/project", "js/size", "js/markers", "js/jsdoc", "js/strict", "js/taste", "js/sonarjs", "js/regexp"]
+description = "snipe's rules for JavaScript, and the core JavaScript rules on TypeScript, JSX and TSX (SR-RULE-PACKS)"

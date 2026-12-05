@@ -29,7 +29,7 @@ adds a second cap on the parameters a caller can pass by position, those before 
 **Why:** A call with many positional arguments is easy to get in the wrong order, and every added parameter is a change to every
 caller. Grouping related parameters in one object, or making them keyword-only, names them at the call site.
 
-```codelaw
+```snipe
 native: py/max-params
 ```
 

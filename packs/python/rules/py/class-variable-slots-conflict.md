@@ -14,7 +14,7 @@ A name listed in a class's `__slots__` is not also assigned a value in the class
 
 **Why:** Python raises `ValueError` when the class is created: the class variable and the slot descriptor would share the name.
 
-```codelaw
+```snipe
 match:
   kind: string_content
   pattern: $N

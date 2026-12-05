@@ -14,7 +14,7 @@ A one-line template literal without substitutions, not used as a tag's argument,
 
 **Why:** Backticks signal interpolation that is not there.
 
-```codelaw
+```snipe
 match:
   kind: template_string
   not:

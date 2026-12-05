@@ -1,6 +1,6 @@
-// The dev-server plugins against the real codelaw binary (W-49). Each host is a
+// The dev-server plugins against the real snipe binary (W-49). Each host is a
 // small fake of the API surface the plugin uses, because the hosts themselves
-// are third-party code (L11). Run: CODELAW_BINARY=target/debug/codelaw node --test packaging/npm/dev-core/test
+// are third-party code (L11). Run: SNIPE_BINARY=target/debug/snipe node --test packaging/npm/dev-core/test
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -11,22 +11,22 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "../../../..");
-const binary = process.env.CODELAW_BINARY;
-const skip = binary ? false : "CODELAW_BINARY is not set";
+const binary = process.env.SNIPE_BINARY;
+const skip = binary ? false : "SNIPE_BINARY is not set";
 
 import * as core from "../core.js";
 import vite from "../../vite-plugin/index.js";
-import { CodelawPlugin } from "../../webpack-plugin/index.js";
-import { withCodelaw } from "../../next/index.js";
+import { SnipePlugin } from "../../webpack-plugin/index.js";
+import { withSnipe } from "../../next/index.js";
 
 function project(code = "debugger;\n") {
-  const d = mkdtempSync(join(tmpdir(), "codelaw-dev-"));
+  const d = mkdtempSync(join(tmpdir(), "snipe-dev-"));
   mkdirSync(join(d, "src"));
-  cpSync(join(repo, "packs/js"), join(d, "node_modules/@codelaw/rules-js"), { recursive: true });
-  writeFileSync(join(d, "codelaw.toml"), 'extends = ["codelaw:js/recommended"]\npreview = true\n');
+  cpSync(join(repo, "packs/js"), join(d, "node_modules/@snipe/rules-js"), { recursive: true });
+  writeFileSync(join(d, "snipe.toml"), 'extends = ["snipe:js/recommended"]\npreview = true\n');
   writeFileSync(join(d, "package.json"), '{ "name": "p", "main": "src/main.js" }\n');
   writeFileSync(join(d, "src/main.js"), code);
-  process.env.CODELAW_CACHE_DIR = d + ".cache";
+  process.env.SNIPE_CACHE_DIR = d + ".cache";
   return d;
 }
 
@@ -106,7 +106,7 @@ function compilerFor(d) {
 test("webpack and rspack: build errors fail, failOnError false warns; watch recompiles with the report", { skip }, async () => {
   const d = project();
   const c = compilerFor(d);
-  new CodelawPlugin({ binary }).apply(c);
+  new SnipePlugin({ binary }).apply(c);
   c.taps.run.fn();
   const comp = { errors: [], warnings: [] };
   c.taps.thisCompilation.fn(comp);
@@ -114,14 +114,14 @@ test("webpack and rspack: build errors fail, failOnError false warns; watch reco
   assert.match(comp.errors[0].message, /js\/no-debugger/);
 
   const c2 = compilerFor(d);
-  new CodelawPlugin({ binary, failOnError: false }).apply(c2);
+  new SnipePlugin({ binary, failOnError: false }).apply(c2);
   c2.taps.run.fn();
   const comp2 = { errors: [], warnings: [] };
   c2.taps.thisCompilation.fn(comp2);
   assert.deepEqual([comp2.errors.length, comp2.warnings.length], [0, 1]);
 
   const c3 = compilerFor(d);
-  new CodelawPlugin({ binary }).apply(c3);
+  new SnipePlugin({ binary }).apply(c3);
   c3.taps.watchRun.fn();
   c3.taps.thisCompilation.fn({ errors: [], warnings: [] }); // the save's compile: no report yet
   await until(() => c3.watching.invalidated >= 1);
@@ -138,7 +138,7 @@ test("next: webpack gets the plugin on the client compile only; turbopack build 
   const prev = process.cwd();
   process.chdir(d);
   delete process.env.TURBOPACK;
-  const cfg = await withCodelaw({ reactStrictMode: true, webpack: (c) => c }, { binary })("phase-development-server", {});
+  const cfg = await withSnipe({ reactStrictMode: true, webpack: (c) => c }, { binary })("phase-development-server", {});
   assert.equal(cfg.reactStrictMode, true);
   const client = cfg.webpack({ plugins: [] }, { isServer: false });
   const server = cfg.webpack({ plugins: [] }, { isServer: true });
@@ -146,7 +146,7 @@ test("next: webpack gets the plugin on the client compile only; turbopack build 
   assert.equal(server.plugins.length, 0);
 
   process.env.TURBOPACK = "1";
-  await assert.rejects(withCodelaw({}, { binary })("phase-production-build", {}), /js\/no-debugger/);
+  await assert.rejects(withSnipe({}, { binary })("phase-production-build", {}), /js\/no-debugger/);
   delete process.env.TURBOPACK;
   process.chdir(prev);
   rmSync(d, { recursive: true, force: true });

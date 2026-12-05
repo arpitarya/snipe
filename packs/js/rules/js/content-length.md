@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** An unbounded upload lets a client fill the disk or memory.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call_expression

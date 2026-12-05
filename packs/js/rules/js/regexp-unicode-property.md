@@ -12,7 +12,7 @@ A property escape drops the `General_Category=` (or `gc=`) key, and names a scri
 
 **Why:** One spelling of each property is easier to search for.
 
-```codelaw
+```snipe
 native: js/regexp-unicode-property
 ```
 

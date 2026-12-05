@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#react).
 
-- **Installed by `codelaw init` when:** `package.json` depends on `react`.
+- **Installed by `snipe init` when:** `package.json` depends on `react`.
 - **Rules:** 163 — 0 on, 77 on with `preview = true`, 5 off in an opt-in preset, 81 in no preset.
 
 ## Presets
@@ -13,7 +13,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 |---|---|--:|---|---|
 | `react/recommended` | yes, once the pack is installed | 77 | 74 error, 3 warn | eslint-plugin-react 7.37.5 recommended with jsx-runtime, eslint-plugin-react-hooks 7.1.1 rules-of-hooks and exhaustive-deps and eleven of its React Compiler rules, and two of @eslint-react 5.28.8's hooks rules, reimplemented |
 | `react/a11y` | no — opt in | 31 | 31 error | eslint-plugin-jsx-a11y 6.10.2's recommended — all 31 rules, at error — reimplemented (W-139) |
-| `react/conventions` | no — opt in | 2 | 2 error | House conventions from codelaw's starter catalogue |
+| `react/conventions` | no — opt in | 2 | 2 error | House conventions from snipe's starter catalogue |
 | `react/size` | no — opt in | 3 | 3 warn | Component size: lines per component, props per component and JSX nesting depth |
 
 ## Rules

@@ -1,0 +1,6 @@
+name = "@snipe/rules-nextjs"
+version = "0.5.1"
+min_snipe = "0.4.0"
+languages = ["javascript", "jsx", "typescript", "tsx"]
+presets = ["next/recommended"]
+description = "snipe's rules for Next.js apps, from @next/eslint-plugin-next; npm only (SR-RULE-PACKS)"

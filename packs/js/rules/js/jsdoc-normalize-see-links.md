@@ -13,7 +13,7 @@ A labelled link in a `@see` tag is written `{@link target|label}`: a Markdown li
 
 **Why:** Documentation tools read `{@link}`, not Markdown, in a `@see`; a mix of forms means some links come out as plain text.
 
-```codelaw
+```snipe
 native: js/jsdoc-normalize-see-links
 ```
 

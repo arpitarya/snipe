@@ -13,7 +13,7 @@ Each name an `import` binds is read somewhere in the module, listed in `__all__`
 
 **Why:** An unused import is dead weight: it slows start-up, can hide a missing dependency, and makes readers look for a use that isn't there.
 
-```codelaw
+```snipe
 native: py/unused-import
 ```
 

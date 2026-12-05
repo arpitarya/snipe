@@ -14,7 +14,7 @@ since: 0.5.1
 
 **Why:** A wildcard re-export makes bundlers and type checkers load everything the module has, and hides what the file really exports.
 
-```codelaw
+```snipe
 match:
   kind: export_statement
   regex: '^export\s+(type\s+)?\*\s*from\b'

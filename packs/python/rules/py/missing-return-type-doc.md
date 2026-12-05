@@ -15,7 +15,7 @@ A function with a `return` statement that returns a value, and no return annotat
 
 **Why:** A caller reads the docstring to learn what type comes back.
 
-```codelaw
+```snipe
 native: py/missing-return-type-doc
 ```
 

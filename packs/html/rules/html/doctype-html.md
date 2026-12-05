@@ -13,7 +13,7 @@ The doctype is `<!DOCTYPE html>`, not an HTML 4 or XHTML one.
 
 **Why:** Legacy doctypes can put the browser in a quirks or "almost standards" mode, which lays pages out differently.
 
-```codelaw
+```snipe
 native: html/doctype-html
 ```
 

@@ -14,7 +14,7 @@ A name the scope binds is read where no path from the start of the scope to the 
 
 **Why:** Python raises `UnboundLocalError` (in a function) or `NameError` (at module level) at that read.
 
-```codelaw
+```snipe
 native: py/used-before-assignment
 ```
 

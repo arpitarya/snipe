@@ -16,7 +16,7 @@ since: 0.5.0
 
 **Why:** A todo is a test nobody wrote; reporting it keeps the list visible.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

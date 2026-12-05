@@ -14,7 +14,7 @@ A JSX element is not one HTML has made obsolete: `<center>`, `<font>`, `<marquee
 
 **Why:** Obsolete elements have no defined meaning and are rendered differently, or not at all, by current browsers.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: jsx_opening_element }, { kind: jsx_self_closing_element }]
   has: { field: name, kind: identifier, regex: '^(acronym|applet|basefont|bgsound|big|blink|center|dir|font|frame|frameset|isindex|keygen|listing|marquee|menuitem|multicol|nextid|nobr|noembed|noframes|plaintext|rb|rtc|spacer|strike|tt|xmp)$' }

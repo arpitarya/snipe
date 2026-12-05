@@ -15,7 +15,7 @@ Nothing is imported from `immutable` (Immutable.js).
 don't serialize as plain data; Redux Toolkit's Immer gives immutable updates on plain objects. *Style
 Guide, Priority B: Use Plain JavaScript Objects for State.*
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   has: { field: source, regex: "^['\"]immutable['\"]$" }

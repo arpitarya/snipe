@@ -14,7 +14,7 @@ Each condition in an `if … else if …` chain is different from the ones befor
 
 **Why:** A repeated condition's branch can never run, because the earlier one already took it.
 
-```codelaw
+```snipe
 native: js/no-dupe-else-if
 ```
 

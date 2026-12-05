@@ -15,7 +15,7 @@ A type alias declared with `: TypeAlias` in a stub is named in CamelCase: `UserI
 
 **Why:** Type aliases are types, and types are named in CamelCase.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `pathlib` keeps paths as objects.
 
-```codelaw
+```snipe
 match:
   pattern: open($P)
 constraints:

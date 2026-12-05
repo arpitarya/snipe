@@ -16,7 +16,7 @@ An element named in `forbid` isn't used. With no option set, the rule does nothi
 
 **Why:** A project replaces raw elements with its own components.
 
-```codelaw
+```snipe
 native: react/forbid-elements
 ```
 

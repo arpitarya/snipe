@@ -14,7 +14,7 @@ A value from the request is not the URL given to `requests`, `httpx` or `urllib`
 
 **Why:** The server fetches whatever address the client names, including internal services and cloud metadata (CWE-918). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: call }

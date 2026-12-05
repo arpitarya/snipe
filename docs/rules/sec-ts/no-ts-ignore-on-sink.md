@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-security-ts` (npm) |
+| **Pack** | `@snipe/rules-security-ts` (npm) |
 | **Languages** | TypeScript, TSX |
-| **Turned on by** | `codelaw:sec-ts/strict` at `warn` |
+| **Turned on by** | `snipe:sec-ts/strict` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (what the right type is depends on the value) |
@@ -24,25 +24,25 @@ A `@ts-ignore`, a `@ts-expect-error` or an `as any` is not placed on a line that
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-security-ts
+npm install --save-dev @snipe/rules-security-ts
 ```
 
-**Then extend a preset that turns it on** — `codelaw:sec-ts/strict` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:sec-ts/strict` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:sec-ts/strict"]
+extends = ["snipe:sec-ts/strict"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -56,7 +56,7 @@ extends = ["codelaw:sec-ts/strict"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -67,7 +67,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -81,13 +81,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "sec-ts/no-ts-ignore-on-sink" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "sec-ts/no-ts-ignore-on-sink": {"severity": "warn"}
     }
@@ -97,15 +97,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **TypeScript:** `// codelaw-ignore sec-ts/no-ts-ignore-on-sink: <reason>`
-- **Dated:** `// codelaw-ignore sec-ts/no-ts-ignore-on-sink expires=2026-12-31 by=you@example.com: <reason>`
+- **TypeScript:** `// snipe-ignore sec-ts/no-ts-ignore-on-sink: <reason>`
+- **Dated:** `// snipe-ignore sec-ts/no-ts-ignore-on-sink expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule sec-ts/no-ts-ignore-on-sink --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule sec-ts/no-ts-ignore-on-sink --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -113,9 +113,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain sec-ts/no-ts-ignore-on-sink       # what it wants, why, how to fix
-codelaw check --rule sec-ts/no-ts-ignore-on-sink  # only this rule
-codelaw config --print --for <file>               # the resolved setting, and where it came from
+snipe explain sec-ts/no-ts-ignore-on-sink       # what it wants, why, how to fix
+snipe check --rule sec-ts/no-ts-ignore-on-sink  # only this rule
+snipe config --print --for <file>               # the resolved setting, and where it came from
 ```
 
 ## How to fix

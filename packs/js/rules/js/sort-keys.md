@@ -13,7 +13,7 @@ The static keys of an object literal are in ascending (code-unit) order, ESLint'
 
 **Why:** Sorted keys are easy to scan and merge without conflicts.
 
-```codelaw
+```snipe
 native: js/sort-keys
 ```
 

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The numeric codes are deprecated and differ between layouts.
 
-```codelaw
+```snipe
 match:
   pattern: "$E.keyCode"
   any:

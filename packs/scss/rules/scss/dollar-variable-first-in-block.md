@@ -14,7 +14,7 @@ A block's `$variable` declarations come before its other statements.
 
 **Why:** The inputs of a block are read first.
 
-```codelaw
+```snipe
 native: scss/dollar-variable-first-in-block
 ```
 

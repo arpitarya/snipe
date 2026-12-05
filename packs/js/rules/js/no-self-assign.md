@@ -13,7 +13,7 @@ An assignment's left and right sides are not the same expression.
 
 **Why:** `a = a` has no effect; it is usually a typo for another name.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $A = $A

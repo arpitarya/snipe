@@ -13,7 +13,7 @@ A guard like `if (errors.length > 0) { throw new Error(message); }` throws away 
 
 **Why:** Whoever catches the error gets the details instead of a summary.
 
-```codelaw
+```snipe
 match:
   kind: throw_statement
   pattern: "throw new Error($M);"

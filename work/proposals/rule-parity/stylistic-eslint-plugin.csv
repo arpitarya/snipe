@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 array-bracket-newline,layout,,,,,,,auto,,,formatting; the formatter owns it
 array-bracket-spacing,layout,,,,,,,auto,,,formatting; the formatter owns it
 array-element-newline,layout,,,,,,,auto,,,formatting; the formatter owns it

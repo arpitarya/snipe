@@ -1,19 +1,19 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 abstract-class-instantiated,port,,python,py/abstract-class-instantiated,manual,P1,A,none,yes,,"E0110, basic"
 abstract-method,port,,python,py/abstract-method,manual,P2,D,none,,,"W0223, classes"
 access-member-before-definition,port,,python,py/access-member-before-definition,manual,P1,A,none,yes,,"E0203, classes"
 anomalous-backslash-in-string,port,,python,py/anomalous-backslash-in-string,manual,P2,D,none,,,"W1401, string"
 anomalous-unicode-escape-in-string,port,,python,py/anomalous-unicode-escape-in-string,manual,P2,D,none,,,"W1402, string"
 arguments-differ,port,,python,py/arguments-differ,manual,P2,D,none,,,"W0221, classes"
-arguments-out-of-order,types,,,,,,,,,,W1114; needs Python type inference — codelaw has no route for Python yet
+arguments-out-of-order,types,,,,,,,,,,W1114; needs Python type inference — snipe has no route for Python yet
 arguments-renamed,port,,python,py/arguments-renamed,manual,P2,D,none,,,"W0237, classes"
 assert-on-string-literal,same-as,,,,,,,,,,W0129; the same rule as ruff/PLW0129: counted there
 assert-on-tuple,port,,python,py/assert-on-tuple,manual,P2,D,none,,,"W0199, basic"
 assigning-non-slot,port,,python,py/assigning-non-slot,manual,P1,A,none,yes,,"E0237, classes"
-assignment-from-no-return,types,,,,,,,,,,E1111; needs Python type inference — codelaw has no route for Python yet
-assignment-from-none,types,,,,,,,,,,E1128; needs Python type inference — codelaw has no route for Python yet
+assignment-from-no-return,types,,,,,,,,,,E1111; needs Python type inference — snipe has no route for Python yet
+assignment-from-none,types,,,,,,,,,,E1128; needs Python type inference — snipe has no route for Python yet
 astroid-error,skip,,,,,,,,,,"F0002; a Pylint run message, not a rule"
-async-context-manager-with-regular-with,types,,,,,,,,,,E1145; needs Python type inference — codelaw has no route for Python yet
+async-context-manager-with-regular-with,types,,,,,,,,,,E1145; needs Python type inference — snipe has no route for Python yet
 attribute-defined-outside-init,port,,python,py/attribute-defined-outside-init,manual,P2,D,none,,,"W0201, classes"
 await-outside-async,same-as,,,,,,,,,,E1142; the same rule as ruff/PLE1142: counted there
 bad-builtin,port,,python,py/bad-builtin,manual,P2,D,none,,,"W0141, deprecated_builtins, an optional Pylint extension"
@@ -48,8 +48,8 @@ boolean-datetime,not-applicable,,python,,,,,none,,,"W1502, stdlib; ruled not-app
 break-in-finally,port,,python,py/break-in-finally,manual,P2,D,none,,,"W0137, basic"
 broad-exception-caught,port,,python,py/broad-exception-caught,manual,P2,D,none,,,"W0718, exceptions"
 broad-exception-raised,port,,python,py/broad-exception-raised,manual,P2,D,none,,,"W0719, exceptions"
-broken-collections-callable,not-applicable,,,,,,,none,,,"E6005, typing, an optional Pylint extension; not-applicable, ruled 2026-11-09: reported only for interpreters below codelaw's Python 3.9 floor"
-broken-noreturn,not-applicable,,,,,,,none,,,"E6004, typing, an optional Pylint extension; not-applicable, ruled 2026-11-09: reported only for interpreters below codelaw's Python 3.9 floor"
+broken-collections-callable,not-applicable,,,,,,,none,,,"E6005, typing, an optional Pylint extension; not-applicable, ruled 2026-11-09: reported only for interpreters below snipe's Python 3.9 floor"
+broken-noreturn,not-applicable,,,,,,,none,,,"E6004, typing, an optional Pylint extension; not-applicable, ruled 2026-11-09: reported only for interpreters below snipe's Python 3.9 floor"
 c-extension-no-member,skip,,,,,,,,,,"I1101; a Pylint run message, not a rule"
 catching-non-exception,port,,python,py/catching-non-exception,manual,P1,A,none,yes,,"E0712, exceptions"
 cell-var-from-loop,port,,python,py/cell-var-from-loop,manual,P2,D,none,,,"W0640, variables"
@@ -110,7 +110,7 @@ differing-param-doc,port,,python,py/differing-param-doc,manual,P2,D,none,,,"W901
 differing-type-doc,port,,python,py/differing-type-doc,manual,P2,D,none,,,"W9018, parameter_documentation, an optional Pylint extension"
 disallowed-name,port,,python,py/disallowed-name,manual,P2,D,none,,,"C0104, basic"
 docstring-first-line-empty,port,,python,py/docstring-first-line-empty,manual,P2,D,none,,,"C0199, docstyle, an optional Pylint extension"
-duplicate-argument-name,not-applicable,,,,,,,none,yes,,"E0108, basic; not-applicable, ruled 2026-11-09: a syntax error in every Python codelaw supports, so the file does not parse and no rule runs"
+duplicate-argument-name,not-applicable,,,,,,,none,yes,,"E0108, basic; not-applicable, ruled 2026-11-09: a syntax error in every Python snipe supports, so the file does not parse and no rule runs"
 duplicate-bases,same-as,,,,,,,,,,E0241; the same rule as ruff/PLE0241: counted there
 duplicate-code,out-of-scope,,,,,,,none,,,"R0801, similarities; out of scope, ruled 2026-11-09"
 duplicate-except,port,,python,py/duplicate-except,manual,P2,D,none,,,"W0705, exceptions"
@@ -174,22 +174,22 @@ invalid-index-returned,port,,python,py/invalid-index-returned,manual,P1,A,none,y
 invalid-length-hint-returned,port,,python,py/invalid-length-hint-returned,manual,P1,A,none,yes,,"E0310, classes"
 invalid-length-returned,port,,python,py/invalid-length-returned,manual,P1,A,none,yes,,"E0303, classes"
 invalid-match-args-definition,port,,python,py/invalid-match-args-definition,manual,P1,A,none,yes,,"E1902, match_statements"
-invalid-metaclass,types,,,,,,,,,,E1139; needs Python type inference — codelaw has no route for Python yet
+invalid-metaclass,types,,,,,,,,,,E1139; needs Python type inference — snipe has no route for Python yet
 invalid-name,port,,python,py/invalid-name,manual,P2,D,none,,,"C0103, basic"
 invalid-overridden-method,port,,python,py/invalid-overridden-method,manual,P2,D,none,,,"W0236, classes"
 invalid-repr-returned,port,,python,py/invalid-repr-returned,manual,P1,A,none,yes,,"E0306, classes"
-invalid-sequence-index,types,,,,,,,,,,E1126; needs Python type inference — codelaw has no route for Python yet
-invalid-slice-index,types,,,,,,,,,,E1127; needs Python type inference — codelaw has no route for Python yet
-invalid-slice-step,types,,,,,,,,,,E1144; needs Python type inference — codelaw has no route for Python yet
+invalid-sequence-index,types,,,,,,,,,,E1126; needs Python type inference — snipe has no route for Python yet
+invalid-slice-index,types,,,,,,,,,,E1127; needs Python type inference — snipe has no route for Python yet
+invalid-slice-step,types,,,,,,,,,,E1144; needs Python type inference — snipe has no route for Python yet
 invalid-slots,port,,python,py/invalid-slots,manual,P1,A,none,yes,,"E0238, classes"
 invalid-slots-object,port,,python,py/invalid-slots-object,manual,P1,A,none,yes,,"E0236, classes"
 invalid-star-assignment-target,port,,python,py/invalid-star-assignment-target,manual,P1,A,none,yes,,"E0113, basic"
 invalid-str-returned,port,,python,py/invalid-str-returned,manual,P1,A,none,yes,,"E0307, classes"
-invalid-unary-operand-type,types,,,,,,,,,,E1130; needs Python type inference — codelaw has no route for Python yet
+invalid-unary-operand-type,types,,,,,,,,,,E1130; needs Python type inference — snipe has no route for Python yet
 invalid-unicode-codec,port,,python,py/invalid-unicode-codec,manual,P1,A,none,yes,,"E2501, unicode_checker"
-isinstance-second-argument-not-valid-type,types,,,,,,,,,,W1116; needs Python type inference — codelaw has no route for Python yet
-keyword-arg-before-vararg,types,,,,,,,,,,W1113; needs Python type inference — codelaw has no route for Python yet
-kwarg-superseded-by-positional-arg,types,,,,,,,,,,W1117; needs Python type inference — codelaw has no route for Python yet
+isinstance-second-argument-not-valid-type,types,,,,,,,,,,W1116; needs Python type inference — snipe has no route for Python yet
+keyword-arg-before-vararg,types,,,,,,,,,,W1113; needs Python type inference — snipe has no route for Python yet
+kwarg-superseded-by-positional-arg,types,,,,,,,,,,W1117; needs Python type inference — snipe has no route for Python yet
 line-too-long,same-as,,,,,,,,,,C0301; the same rule as ruff/E501: counted there
 literal-comparison,port,,python,py/literal-comparison,manual,P2,D,none,,,"R0123, basic"
 locally-disabled,skip,,,,,,,,,,"I0011; a Pylint run message, not a rule"
@@ -219,7 +219,7 @@ missing-format-argument-key,port,,python,py/missing-format-argument-key,manual,P
 missing-format-attribute,port,,python,py/missing-format-attribute,manual,P2,D,none,,,"W1306, string"
 missing-format-string-key,port,,python,py/missing-format-string-key,manual,P1,A,none,yes,,"E1304, string"
 missing-function-docstring,port,,python,py/missing-function-docstring,manual,P2,D,none,,,"C0116, basic"
-missing-kwoa,types,,,,,,,,,,E1125; needs Python type inference — codelaw has no route for Python yet
+missing-kwoa,types,,,,,,,,,,E1125; needs Python type inference — snipe has no route for Python yet
 missing-module-docstring,port,,python,py/missing-module-docstring,manual,P2,D,none,,,"C0114, basic"
 missing-param-doc,port,,python,py/missing-param-doc,manual,P2,D,none,,,"W9015, parameter_documentation, an optional Pylint extension"
 missing-parentheses-for-call-in-test,port,,python,py/missing-parentheses-for-call-in-test,manual,P2,D,none,,,"W0126, basic"
@@ -247,27 +247,27 @@ no-else-break,port,,python,py/no-else-break,manual,P2,D,none,,,"R1723, refactori
 no-else-continue,port,,python,py/no-else-continue,manual,P2,D,none,,,"R1724, refactoring"
 no-else-raise,port,,python,py/no-else-raise,manual,P2,D,none,,,"R1720, refactoring"
 no-else-return,port,,python,py/no-else-return,manual,P2,D,none,,,"R1705, refactoring"
-no-member,types,,,,,,,,,,E1101; needs Python type inference — codelaw has no route for Python yet
+no-member,types,,,,,,,,,,E1101; needs Python type inference — snipe has no route for Python yet
 no-method-argument,port,,python,py/no-method-argument,manual,P1,A,none,yes,,"E0211, classes"
 no-name-in-module,port,,python,py/no-name-in-module,manual,P1,A,none,yes,,"E0611, variables"
 no-self-argument,port,,python,py/no-self-argument,manual,P1,A,none,yes,,"E0213, classes"
 no-self-use,same-as,,,,,,,,,,R6301; the same rule as ruff/PLR6301: counted there
 no-staticmethod-decorator,same-as,,,,,,,,,,R0203; the same rule as ruff/PLR0203: counted there
-no-value-for-parameter,types,,,,,,,,,,E1120; needs Python type inference — codelaw has no route for Python yet
+no-value-for-parameter,types,,,,,,,,,,E1120; needs Python type inference — snipe has no route for Python yet
 non-ascii-file-name,port,,python,py/non-ascii-file-name,manual,P2,D,none,,,"W2402, nonascii-checker"
 non-ascii-module-import,port,,python,py/non-ascii-module-import,manual,P2,D,none,,,"C2403, nonascii-checker"
 non-ascii-name,same-as,,,,,,,,,,C2401; the same rule as ruff/PLC2401: counted there
 non-iterator-returned,port,,python,py/non-iterator-returned,manual,P1,A,none,yes,,"E0301, classes"
 non-parent-init-called,port,,python,py/non-parent-init-called,manual,P2,D,none,,,"W0233, classes"
-non-str-assignment-to-dunder-name,types,,,,,,,,,,W1115; needs Python type inference — codelaw has no route for Python yet
+non-str-assignment-to-dunder-name,types,,,,,,,,,,W1115; needs Python type inference — snipe has no route for Python yet
 nonexistent-operator,port,,python,py/nonexistent-operator,manual,P1,A,none,yes,,"E0107, basic"
 nonlocal-and-global,same-as,,,,,,,,,,E0115; the same rule as ruff/PLE0115: counted there
 nonlocal-without-binding,same-as,,,,,,,,,,E0117; the same rule as ruff/PLE0117: counted there
-not-a-mapping,types,,,,,,,,,,E1134; needs Python type inference — codelaw has no route for Python yet
-not-an-iterable,types,,,,,,,,,,E1133; needs Python type inference — codelaw has no route for Python yet
+not-a-mapping,types,,,,,,,,,,E1134; needs Python type inference — snipe has no route for Python yet
+not-an-iterable,types,,,,,,,,,,E1133; needs Python type inference — snipe has no route for Python yet
 not-async-context-manager,port,,python,py/not-async-context-manager,manual,P1,A,none,yes,,"E1701, async"
-not-callable,types,,,,,,,,,,E1102; needs Python type inference — codelaw has no route for Python yet
-not-context-manager,types,,,,,,,,,,E1129; needs Python type inference — codelaw has no route for Python yet
+not-callable,types,,,,,,,,,,E1102; needs Python type inference — snipe has no route for Python yet
+not-context-manager,types,,,,,,,,,,E1129; needs Python type inference — snipe has no route for Python yet
 not-in-loop,port,,python,py/not-in-loop,manual,P1,A,none,yes,,"E0103, basic"
 notimplemented-raised,port,,python,py/notimplemented-raised,manual,P1,A,none,yes,,"E0711, exceptions"
 overlapping-except,port,,python,py/overlapping-except,manual,P2,D,none,,,"W0714, overlap-except, an optional Pylint extension"
@@ -296,7 +296,7 @@ redefined-loop-name,same-as,,,,,,,,,,W2901; the same rule as ruff/PLW2901: count
 redefined-outer-name,port,,python,py/redefined-outer-name,manual,P2,D,none,,,"W0621, variables"
 redefined-slots-in-subclass,same-as,,,,,,,,,,W0244; the same rule as ruff/PLW0244: counted there
 redefined-variable-type,port,,python,py/redefined-variable-type,manual,P2,D,none,,,"R0204, multiple_types, an optional Pylint extension"
-redundant-keyword-arg,types,,,,,,,,,,E1124; needs Python type inference — codelaw has no route for Python yet
+redundant-keyword-arg,types,,,,,,,,,,E1124; needs Python type inference — snipe has no route for Python yet
 redundant-returns-doc,port,,python,py/redundant-returns-doc,manual,P2,D,none,,,"W9008, parameter_documentation, an optional Pylint extension"
 redundant-typehint-argument,port,,python,py/redundant-typehint-argument,manual,P2,D,none,,,"R6006, typing, an optional Pylint extension"
 redundant-u-string-prefix,port,,python,py/redundant-u-string-prefix,manual,P2,D,none,,,"W1406, string"
@@ -304,8 +304,8 @@ redundant-unittest-assert,port,,python,py/redundant-unittest-assert,manual,P2,D,
 redundant-yields-doc,port,,python,py/redundant-yields-doc,manual,P2,D,none,,,"W9010, parameter_documentation, an optional Pylint extension"
 reimported,port,,python,py/reimported,manual,P2,D,none,,,"W0404, imports"
 relative-beyond-top-level,port,,python,py/relative-beyond-top-level,manual,P1,A,none,yes,,"E0402, imports"
-repeated-keyword,types,,,,,,,,,,E1132; needs Python type inference — codelaw has no route for Python yet
-return-arg-in-generator,not-applicable,,,,,,,none,yes,,"E0106, basic; not-applicable, ruled 2026-11-09: a syntax error in every Python codelaw supports, so the file does not parse and no rule runs"
+repeated-keyword,types,,,,,,,,,,E1132; needs Python type inference — snipe has no route for Python yet
+return-arg-in-generator,not-applicable,,,,,,,none,yes,,"E0106, basic; not-applicable, ruled 2026-11-09: a syntax error in every Python snipe supports, so the file does not parse and no rule runs"
 return-in-finally,port,,python,py/return-in-finally,manual,P2,D,none,,,"W0134, basic"
 return-in-init,same-as,,,,,,,,,,E0101; the same rule as ruff/PLE0101: counted there
 return-outside-function,covered,py/return-outside-function,,,,,,,,,E0104; through ruff/F706
@@ -341,7 +341,7 @@ too-many-arguments,covered,py/max-params,,,,,,,,,R0913
 too-many-boolean-expressions,same-as,,,,,,,,,,R0916; the same rule as ruff/PLR0916: counted there
 too-many-branches,covered,py/complexity,,,,,,,,,R0912
 too-many-format-args,port,,python,py/too-many-format-args,manual,P1,A,none,yes,,"E1305, string"
-too-many-function-args,types,,,,,,,,,,E1121; needs Python type inference — codelaw has no route for Python yet
+too-many-function-args,types,,,,,,,,,,E1121; needs Python type inference — snipe has no route for Python yet
 too-many-instance-attributes,port,,python,py/too-many-instance-attributes,manual,P2,D,none,,,"R0902, design"
 too-many-lines,covered,py/max-lines,,,,,,,,,C0302
 too-many-locals,same-as,,,,,,,,,,R0914; the same rule as ruff/PLR0914: counted there
@@ -366,11 +366,11 @@ unbalanced-tuple-unpacking,port,,python,py/unbalanced-tuple-unpacking,manual,P2,
 undefined-all-variable,port,,python,py/undefined-all-variable,manual,P1,A,none,yes,,"E0603, variables"
 undefined-loop-variable,port,,python,py/undefined-loop-variable,manual,P2,D,none,,,"W0631, variables"
 undefined-variable,port,,python,py/undefined-variable,manual,P1,A,none,yes,,"E0602, variables"
-unexpected-keyword-arg,types,,,,,,,,,,E1123; needs Python type inference — codelaw has no route for Python yet
+unexpected-keyword-arg,types,,,,,,,,,,E1123; needs Python type inference — snipe has no route for Python yet
 unexpected-line-ending-format,layout,,,,,,,,,,C0328; the formatter owns it
 unexpected-special-method-signature,same-as,,,,,,,,,,E0302; the same rule as ruff/PLE0302: counted there
 ungrouped-imports,port,,python,py/ungrouped-imports,manual,P2,D,none,,,"C0412, imports"
-unhashable-member,types,,,,,,,,,,E1143; needs Python type inference — codelaw has no route for Python yet
+unhashable-member,types,,,,,,,,,,E1143; needs Python type inference — snipe has no route for Python yet
 unidiomatic-typecheck,port,,python,py/unidiomatic-typecheck,manual,P2,D,none,,,"C0123, basic"
 unknown-option-value,not-applicable,,,,,,,none,,,"W0012, main; not-applicable, ruled 2026-11-09: checks Pylint's own configuration or inline options, not code"
 unnecessary-comprehension,same-as,,,,,,,,,,R1721; the same rule as ruff/C416: counted there
@@ -390,11 +390,11 @@ unreachable,port,,python,py/unreachable,manual,P2,D,none,,,"W0101, basic"
 unrecognized-inline-option,not-applicable,,,,,,,none,yes,,"E0011, main; not-applicable, ruled 2026-11-09: checks Pylint's own configuration or inline options, not code"
 unrecognized-option,not-applicable,,,,,,,none,yes,,"E0015, main; not-applicable, ruled 2026-11-09: checks Pylint's own configuration or inline options, not code"
 unspecified-encoding,same-as,,,,,,,,,,W1514; the same rule as ruff/PLW1514: counted there
-unsubscriptable-object,types,,,,,,,,,,E1136; needs Python type inference — codelaw has no route for Python yet
-unsupported-assignment-operation,types,,,,,,,,,,E1137; needs Python type inference — codelaw has no route for Python yet
-unsupported-binary-operation,types,,,,,,,,,,E1131; needs Python type inference — codelaw has no route for Python yet
-unsupported-delete-operation,types,,,,,,,,,,E1138; needs Python type inference — codelaw has no route for Python yet
-unsupported-membership-test,types,,,,,,,,,,E1135; needs Python type inference — codelaw has no route for Python yet
+unsubscriptable-object,types,,,,,,,,,,E1136; needs Python type inference — snipe has no route for Python yet
+unsupported-assignment-operation,types,,,,,,,,,,E1137; needs Python type inference — snipe has no route for Python yet
+unsupported-binary-operation,types,,,,,,,,,,E1131; needs Python type inference — snipe has no route for Python yet
+unsupported-delete-operation,types,,,,,,,,,,E1138; needs Python type inference — snipe has no route for Python yet
+unsupported-membership-test,types,,,,,,,,,,E1135; needs Python type inference — snipe has no route for Python yet
 unused-argument,port,,python,py/unused-argument,manual,P2,D,none,,,"W0613, variables"
 unused-format-string-argument,port,,python,py/unused-format-string-argument,manual,P2,D,none,,,"W1304, string"
 unused-format-string-key,port,,python,py/unused-format-string-key,manual,P2,D,none,,,"W1301, string"

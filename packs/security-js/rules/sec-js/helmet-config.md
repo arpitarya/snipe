@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** Each of these headers closes one class of attack (injected scripts, clickjacking, downgrade to HTTP, MIME sniffing); turning one off opens it again (CWE-693).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: helmet($$$ARGS)

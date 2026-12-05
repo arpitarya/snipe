@@ -13,7 +13,7 @@ A `try`/`finally` with no `catch` whose `finally` only lets go of resources decl
 
 **Why:** The block disposes in reverse order by itself, and keeps the original error when a disposer throws; a hand-written `finally` can replace it.
 
-```codelaw
+```snipe
 native: js/prefer-dispose
 ```
 

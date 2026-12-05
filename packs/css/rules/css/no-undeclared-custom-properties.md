@@ -18,7 +18,7 @@ A `var(--name)` without a fallback names a custom property that a stylesheet loa
 
 `var(--name, fallback)` is not reported. A stylesheet nothing loads is left alone (whoever loads it may declare the property), and so is one with anything that cannot be read whole in its scope: a stylesheet of a package or another host, a missing Sass partial, Tailwind's directives, a property named by interpolation (`--#{$n}`). `css/no-unknown-custom-properties` reads one stylesheet; this rule reads the project.
 
-```codelaw
+```snipe
 graph:
   sheets:
     properties: undeclared

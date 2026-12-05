@@ -14,7 +14,7 @@ A media feature with a fixed set of values (`orientation`, `hover`, `prefers-col
 
 **Why:** A media query with an invalid value never matches, so the block never applies.
 
-```codelaw
+```snipe
 native: css/media-feature-name-value-no-unknown
 ```
 

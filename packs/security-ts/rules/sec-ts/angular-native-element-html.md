@@ -30,7 +30,7 @@ options:
 
 **Why:** These write the value as markup without Angular's sanitizer, so a `<script>` or an `onerror=` in it runs in the page (CWE-79).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -9,11 +9,11 @@ description: "Dated lessons — what this project learned the hard way, newest f
 
 ## 2026-11-10 — a fail-open hook turns a slow debug build into a silent allow
 
-`codelaw hook --pre` allows the write when it takes over 5 s, printing the reason on stderr, which a test that reads only stdout never sees. In a debug build the per-process compile of every enabled rule's regexes (unoptimised `regex-automata`) grew with each rule slice until a loaded CI runner crossed 5 s, and `bench`'s hook_pre failed as "not refused" with no sign of a timeout. When a fail-open path's test goes red with an empty stdout, read the stderr first and time the command; the cheap cure for debug-only cost is an `opt-level` on the hot dependency in `[profile.dev.package.*]`, not a longer timeout.
+`snipe hook --pre` allows the write when it takes over 5 s, printing the reason on stderr, which a test that reads only stdout never sees. In a debug build the per-process compile of every enabled rule's regexes (unoptimised `regex-automata`) grew with each rule slice until a loaded CI runner crossed 5 s, and `bench`'s hook_pre failed as "not refused" with no sign of a timeout. When a fail-open path's test goes red with an empty stdout, read the stderr first and time the command; the cheap cure for debug-only cost is an `opt-level` on the hot dependency in `[profile.dev.package.*]`, not a longer timeout.
 
 ## 2026-11-07 — a shared cargo target hands you another worktree's binary
 
-`target/debug/codelaw` is shared by every lane (MACHINE.md). Between your `cargo build` and your test run, another worktree's build can replace it, and the test then runs code your tree doesn't hold — once it passed a rule whose `Fixed` blocks still read `XX`, once the whole pack died with exit 137. **Copy the binary right after your own build and test with the copy**; a result that contradicts the code you just wrote is the binary first, the code second.
+`target/debug/snipe` is shared by every lane (MACHINE.md). Between your `cargo build` and your test run, another worktree's build can replace it, and the test then runs code your tree doesn't hold — once it passed a rule whose `Fixed` blocks still read `XX`, once the whole pack died with exit 137. **Copy the binary right after your own build and test with the copy**; a result that contradicts the code you just wrote is the binary first, the code second.
 
 ---
 
@@ -61,7 +61,7 @@ load into each other's engine, so a commit bisect mixes both arms.
 Six agents built six worktrees into the one shared `target/`. Disk held, but
 cargo names a workspace crate's artifacts the same in every worktree and judges
 freshness by mtime, so a build reused another branch's compiled crates, and
-`target/debug/codelaw` was swapped mid-test. Agents saw "method not found",
+`target/debug/snipe` was swapped mid-test. Agents saw "method not found",
 unknown rules and tests failing on another branch's binary; one `cargo clean`
 pulled the folder from under a third session's test run. Every branch's green
 tests were suspect until one clean run on the merge (555 passed). The lesson
@@ -136,7 +136,7 @@ refuses duplicate keys (SR-RULE-FORMAT decision 3d).
 
 ## 2026-10-19 — a benchmark that writes into the repo it checks measures itself
 
-Timing `codelaw check > cold.json` inside the generated repo made the second
+Timing `snipe check > cold.json` inside the generated repo made the second
 run check `cold.json` too, so "cold" and "warm" output differed and looked
 like a cache bug. **Write a run's output outside the folder it checks** before
 reading a difference as a finding.
@@ -145,5 +145,5 @@ reading a difference as a finding.
 
 `serde-saphyr`'s default options read `message: n` as the boolean `false`
 (YAML 1.1's "Norway problem"), so a one-letter message refused a rule. ast-grep
-reads its rules as YAML 1.2; codelaw now does the same, and the rule is in
-SR-RULE-FORMAT decision 3d. A test in `codelaw-rules` pins it.
+reads its rules as YAML 1.2; snipe now does the same, and the rule is in
+SR-RULE-FORMAT decision 3d. A test in `snipe-rules` pins it.

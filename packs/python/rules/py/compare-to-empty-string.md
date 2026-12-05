@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** An empty string is falsy; the comparison spells it out at length.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   regex: '(==|!=)\s*[rbuRBU]*(""|'''')$|^[rbuRBU]*(""|'''')\s*(==|!=)'

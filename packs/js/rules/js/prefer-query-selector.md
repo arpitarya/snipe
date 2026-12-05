@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One selector API for every lookup.
 
-```codelaw
+```snipe
 match:
   pattern: "document.getElementById($I)"
 transform:

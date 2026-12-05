@@ -14,7 +14,7 @@ A link to a page of the app uses `<Link>` from `next/link`, not `<a href="/…">
 
 **Why:** A plain anchor reloads the whole app; `<Link>` navigates on the client and prefetches.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

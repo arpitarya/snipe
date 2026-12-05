@@ -14,7 +14,7 @@ An imported name written in capitals, a constant, keeps a capitals alias: `from 
 
 **Why:** The alias hides that the name is a constant.
 
-```codelaw
+```snipe
 match:
   kind: aliased_import
   all:

@@ -13,7 +13,7 @@ Two adjacent assertions on one mock, `toHaveBeenCalledOnce()` and `toHaveBeenCal
 
 **Why:** The single matcher checks both at once and reads as the intent; the pair can drift apart in an edit.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

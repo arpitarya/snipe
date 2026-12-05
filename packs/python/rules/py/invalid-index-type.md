@@ -14,7 +14,7 @@ A list, tuple or string literal is not indexed with a float, string, list, dict 
 
 **Why:** That raises TypeError every time the line runs.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   all:

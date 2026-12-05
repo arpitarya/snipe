@@ -14,7 +14,7 @@ Promises are made with `Promise.resolve`, `Promise.reject`, an `async` function 
 
 **Why:** A hand-written executor is where resolve-twice and forgotten-reject bugs live; most code that writes one is wrapping a callback API `util.promisify` already wraps.
 
-```codelaw
+```snipe
 match:
   kind: new_expression
   has: { field: constructor, regex: '^Promise$' }

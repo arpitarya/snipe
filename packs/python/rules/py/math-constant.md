@@ -13,7 +13,7 @@ A literal that approximates π, τ or e to at least two decimals (`3.14`, `6.28`
 
 **Why:** The constant is exact to double precision and says what the number is.
 
-```codelaw
+```snipe
 match:
   kind: float
   regex: '^3\.14\d*$'

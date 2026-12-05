@@ -15,7 +15,7 @@ doesn't count.
 
 **Why:** A private member nothing reads is dead code, since nothing outside the class can reach it.
 
-```codelaw
+```snipe
 native: js/no-unused-private-class-members
 ```
 

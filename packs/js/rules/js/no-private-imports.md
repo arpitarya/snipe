@@ -18,7 +18,7 @@ A name whose declaration carries a JSDoc `@private` or `@package` tag is importe
 
 Not judged: an import written in an `index` file (a folder's `index` is where it chooses what to show), a dynamic `import()`, a `require()`, a type-only import, and an export without a tag (a tag is a whole word: `@packageDocumentation` is not `@package`).
 
-```codelaw
+```snipe
 graph:
   import:
     visibility: restricted

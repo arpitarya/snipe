@@ -14,7 +14,7 @@ An `if`-`else if` chain that compares the same value with `===` three or more ti
 
 **Why:** The switch names the value once and lines up the cases.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   pattern: "if ($X === $A) { $$$S1 } else if ($X === $B) { $$$S2 } else if ($X === $C) { $$$S3 }"

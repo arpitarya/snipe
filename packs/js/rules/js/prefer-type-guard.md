@@ -13,7 +13,7 @@ A function declaration or class method with one statement, `return`, that tests 
 
 **Why:** The check says what the value is, but the compiler is not told: every caller casts again.
 
-```codelaw
+```snipe
 native: js/prefer-type-guard
 ```
 

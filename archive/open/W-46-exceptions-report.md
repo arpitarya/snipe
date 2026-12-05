@@ -10,26 +10,26 @@ updated_by: "Arpit (Cowork, Opus 5.5)"
 ball: agent
 ---
 
-# W-46 — `codelaw exceptions` — every exception, what expires, who owns it
+# W-46 — `snipe exceptions` — every exception, what expires, who owns it
 
 ## At a glance
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Define the command in SR-CLI-MCP and the exception list in SR-BASELINE | the record is the spec | ✅ |
-| 2 | Collect every exception: baseline entries, deprecations, inline `codelaw-ignore`, `[[overrides]]` with `expires` | one list | ✅ |
+| 2 | Collect every exception: baseline entries, deprecations, inline `snipe-ignore`, `[[overrides]]` with `expires` | one list | ✅ |
 | 3 | Filters: `--expiring 30d`, `--expired`, `--mine` (git `user.email`), `--rule`, `--path` | the slice you care about | ✅ |
 | 4 | `--group-by added_by|rule|file|expires-month`; `--format text|json|csv|markdown` | a table for a stand-up or a PR comment | ✅ |
 | 5 | MCP twin `list_exceptions` | agents see what's about to expire | ✅ |
 
-**Arpit, 2026-10-25:** *"Watch mode, let's build it. Then CI report formats, let's build it. Exception report, that is code law exceptions, expiring 30 days, group added by … build it. Baseline burn down over commits, build it. Code law migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."*
+**Arpit, 2026-10-25:** *"Watch mode, let's build it. Then CI report formats, let's build it. Exception report, that is snipe exceptions, expiring 30 days, group added by … build it. Baseline burn down over commits, build it. Snipe migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."*
 
 **Model:** Sonnet — a read-only report over data W-40 defines.
 
 ## Goal
 
 ```
-$ codelaw exceptions --expiring 30d --group-by added_by
+$ snipe exceptions --expiring 30d --group-by added_by
 as-of 2026-10-25 (HEAD commit date)
 arpit@example.com  3 exceptions, 7 uses
   2026-11-02  in 8 days   js/no-console        src/debug/panel.ts (2)  debug panel, ORD-1600

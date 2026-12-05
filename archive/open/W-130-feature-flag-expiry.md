@@ -18,7 +18,7 @@ ball: agent
 |---|---|---|---|
 | 1 | Read flag accessors from config, with presets for six SDKs | every flag read is found | ✅ \|
 | 2 | Find wrappers through the project graph | team helpers work with no config | ✅ \|
-| 3 | Read expiries from `.codelaw/flags.toml` and inline markers | one dated owner per flag | ✅ \|
+| 3 | Read expiries from `.snipe/flags.toml` and inline markers | one dated owner per flag | ✅ \|
 | 4 | Report at each use: unregistered, soon, expired; unused registry entries | dead flags surface on time | ✅ \|
 | 5 | Fix: `keep = "on"\|"off"` collapses the branch | the cleanup is one edit | ✅ \|
 
@@ -34,11 +34,11 @@ ball: agent
 
 | DoD | what | state |
 |---|---|---|
-| 1 · accessors | `$NAME` patterns (positional, `$$$`, object key); presets `launchdarkly`, `unleash`, `split`, `openfeature`, `growthbook`, `flagsmith` | ✅ (2026-10-30) — `[flags] accessors` (`$NAME`, `$_`, `$$$`, `{ key: $NAME }`, `key=$NAME`, `$_.` receiver); presets in `crates/codelaw-graph/src/flags/patterns.rs`, JS/TS and Python |
-| 2 · wrappers | parameter-to-`$NAME` flow, transitive, deterministic; `codelaw flags accessors` | ✅ (2026-10-30) — parameter flow to a fixpoint through the graph's imports; methods only where their file is imported; `codelaw flags accessors [--format json]` |
+| 1 · accessors | `$NAME` patterns (positional, `$$$`, object key); presets `launchdarkly`, `unleash`, `split`, `openfeature`, `growthbook`, `flagsmith` | ✅ (2026-10-30) — `[flags] accessors` (`$NAME`, `$_`, `$$$`, `{ key: $NAME }`, `key=$NAME`, `$_.` receiver); presets in `crates/snipe-graph/src/flags/patterns.rs`, JS/TS and Python |
+| 2 · wrappers | parameter-to-`$NAME` flow, transitive, deterministic; `snipe flags accessors` | ✅ (2026-10-30) — parameter flow to a fixpoint through the graph's imports; methods only where their file is imported; `snipe flags accessors [--format json]` |
 | 3 · names | literals; constants/enums via the graph; dynamic → info, uncertain | ✅ (2026-10-30) — literals; top-level constants, TS enums, Python `Enum` attributes, object keys, imported; dynamic → `info`, uncertain |
 | 4 · expiry | registry + inline, registry wins, mismatch auto fix, `inline = "registry-only"`, `warn_days`, `never` needs `reason`, as-of date | ✅ (2026-10-30) — registry wins, marker rewritten (auto), conflicting markers `error`, `registry-only`, `warn_days`, `never` needs `reason`, as-of date only |
-| 5 · fixes | `keep` collapse (suggest); unused entry removal (auto); manual + skill otherwise | ✅ (2026-10-30) — `keep-branch` (suggest, refused unless the read is the whole condition with pure arguments); `remove-entry` and marker removal (auto); manual steps via `codelaw-fix` |
+| 5 · fixes | `keep` collapse (suggest); unused entry removal (auto); manual + skill otherwise | ✅ (2026-10-30) — `keep-branch` (suggest, refused unless the read is the whole condition with pure arguments); `remove-entry` and marker removal (auto); manual steps via `snipe-fix` |
 | 6 · records, tests, docs | rule placement (below), SR-CONFIG `[flags]`, SR-PROJECT-GRAPH; fixtures per preset and a two-level wrapper; L8; L10 template if `init` writes a starter `flags.toml` | ✅ (2026-10-30) — SR-PROJECT-GRAPH 11, SR-RULE-PACKS 17, SR-CONFIG `[flags]`, SR-CLI-MCP, SR-ARCHITECTURE, SR-RULE-AUTHORING; `fixtures/flags` (six presets × JS/Python, two-level wrappers), `tests/flags.rs`; L8 measured; `init` writes no `flags.toml`, so no L10 template |
 
 ## Blockers

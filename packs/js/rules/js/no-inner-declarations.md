@@ -14,7 +14,7 @@ A function declaration sits at the top level of a file or of a function body, no
 
 **Why:** Block-level function declarations behave differently between strict and sloppy mode and between engines.
 
-```codelaw
+```snipe
 
 match:
   kind: function_declaration

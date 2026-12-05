@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One matcher for every count keeps the assertions uniform.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

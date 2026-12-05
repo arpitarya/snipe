@@ -15,7 +15,7 @@ Every test carries a tag, in its `{ tag: … }` details or as `@tag` in its titl
 
 **Why:** Tags select what CI runs (`--grep @smoke`); an untagged test is run by none of the selections.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

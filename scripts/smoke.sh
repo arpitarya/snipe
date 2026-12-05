@@ -3,12 +3,12 @@
 # pack parity) on ONE platform, from a STAGING INDEX (W-18): the assembled dist/
 # is published to a throwaway npm registry and PyPI simple index on 127.0.0.1
 # (scripts/staging-index.py, the standard library only), then installed from it
-# exactly as a user installs codelaw. Nothing is published anywhere else.
+# exactly as a user installs snipe. Nothing is published anywhere else.
 #   - publish: `npm publish` each tarball; `uv publish` each wheel (the legacy upload API)
-#   - npm: codelaw and @codelaw/rules-data, by name (npm picks @codelaw/cli-<KEY> itself),
-#     run with no Python on PATH; codelaw --version through npx, from an empty folder
-#   - PyPI: codelaw and codelaw-rules-data, by name, into a fresh venv with the staging index
-#     as its only index, run with no Node on PATH; codelaw --version through uvx
+#   - npm: snipe and @snipe/rules-data, by name (npm picks @snipe/cli-<KEY> itself),
+#     run with no Python on PATH; snipe --version through npx, from an empty folder
+#   - PyPI: snipe and snipe-rules-data, by name, into a fresh venv with the staging index
+#     as its only index, run with no Node on PATH; snipe --version through uvx
 #   - the same project checked by both: the JSON reports must be byte-equal,
 #     and must contain diagnostics, so two empty runs can't pass
 #   - the skills package (W-77), installed by name on both: `sync-agents` in
@@ -24,7 +24,7 @@ here="$(node -p 'const h = process.report.getReport().header; process.platform +
 key="${2:-$here}"
 [ "$key" = "$here" ] || { echo "✗ smoke.sh $key cannot run on a $here machine: npm and pip pick the package for the host" >&2; exit 1; }
 case "$key" in win32-*) win=1 ;; *) win=0 ;; esac
-UV_VERSION=0.11.3 # MIT OR Apache-2.0; declared in crates/codelaw-cli/tests/licences.rs (L2)
+UV_VERSION=0.11.3 # MIT OR Apache-2.0; declared in crates/snipe-cli/tests/licences.rs (L2)
 work="$(mktemp -d)"
 index_pid=""
 watch_pid=""
@@ -49,12 +49,12 @@ native() { # a path as the native program it is handed to reads it
 
 project() { # the L3 combined fixture plus a pack preset
   local d="$1"
-  mkdir -p "$d/.codelaw/rules"
-  cp -R "$root/fixtures/l3/rules/." "$d/.codelaw/rules/"
+  mkdir -p "$d/.snipe/rules"
+  cp -R "$root/fixtures/l3/rules/." "$d/.snipe/rules/"
   for l in "$root"/fixtures/l3/*/; do
     [ "$(basename "$l")" = rules ] || cp -R "$l." "$d/"
   done
-  printf 'preview = true\nextends = ["codelaw:md/recommended", "codelaw:data/recommended"]\n' >"$d/codelaw.toml"
+  printf 'preview = true\nextends = ["snipe:md/recommended", "snipe:data/recommended"]\n' >"$d/snipe.toml"
   printf '# Smoke\n\n# A second title\n\n```json\n{"a": 1, "a": 2}\n```\n' >"$d/SMOKE.md"
   printf '{"name":"smoke","private":true}\n' >"$d/package.json" # both projects hold the same files
   git -C "$d" init -q
@@ -86,7 +86,7 @@ index_pid=$!
 for _ in $(seq 1 100); do [ -s "$work/index.url" ] && break; kill -0 "$index_pid" 2>/dev/null || break; sleep 0.1; done
 [ -s "$work/index.url" ] || { echo "✗ the staging index did not start" >&2; cat "$work/index.log" >&2; exit 1; }
 url="$(cat "$work/index.url")"
-tgz="$(basename "$(ls "$dist"/npm/codelaw-[0-9]*.tgz)")"; version="${tgz#codelaw-}"; version="${version%.tgz}"
+tgz="$(basename "$(ls "$dist"/npm/snipe-[0-9]*.tgz)")"; version="${tgz#snipe-}"; version="${version%.tgz}"
 pre=""; case "$version" in *-*) pre=1 ;; esac # a pre-release: npm's `next`, pip --pre, uv --prerelease
 # npm reads only this config: the staging registry for every scope, a cache of its own
 cat >"$work/npmrc" <<EOF
@@ -120,26 +120,26 @@ for p in "${pids[@]}"; do wait "$p"; done # a failed upload fails the smoke
 npm_side() {
 project "$work/npm"
 (cd "$work/npm" && cp package.json package.json.orig &&
-  npm i --no-audit --no-fund --no-package-lock --no-save --loglevel=error codelaw @codelaw/rules-data @codelaw/skills &&
+  npm i --no-audit --no-fund --no-package-lock --no-save --loglevel=error snipelint @snipe/rules-data @snipe/skills &&
   mv package.json.orig package.json)
-[ -d "$work/npm/node_modules/@codelaw/cli-$key" ] || { echo "✗ npm did not pick @codelaw/cli-$key from the staging index" >&2; ls "$work/npm/node_modules/@codelaw" >&2; exit 1; }
+[ -d "$work/npm/node_modules/@snipe/cli-$key" ] || { echo "✗ npm did not pick @snipe/cli-$key from the staging index" >&2; ls "$work/npm/node_modules/@snipe" >&2; exit 1; }
 np="$(bare_path npm)"
 if [ "$win" = 1 ]; then # npm's .bin shims need a POSIX shell; run the launcher they call
-  (cd "$work/npm" && fenced "$np" "$np/node.exe" "$(native "$work/npm/node_modules/codelaw/bin/codelaw.js")" check --format json --no-cache >"$work/npm.json") || [ $? = 1 ]
+  (cd "$work/npm" && fenced "$np" "$np/node.exe" "$(native "$work/npm/node_modules/snipelint/bin/snipe.js")" check --format json --no-cache >"$work/npm.json") || [ $? = 1 ]
 else
-  (cd "$work/npm" && fenced "$np" "$work/npm/node_modules/.bin/codelaw" check --format json --no-cache >"$work/npm.json") || [ $? = 1 ]
+  (cd "$work/npm" && fenced "$np" "$work/npm/node_modules/.bin/snipe" check --format json --no-cache >"$work/npm.json") || [ $? = 1 ]
 fi
 
-(cd "$work/npm" && node --input-type=module -e 'import { check } from "codelaw"; process.stdout.write(JSON.stringify(check([], { noCache: true }).summary))' >"$work/api-npm.json")
+(cd "$work/npm" && node --input-type=module -e 'import { check } from "snipelint"; process.stdout.write(JSON.stringify(check([], { noCache: true }).summary))' >"$work/api-npm.json")
 }
 
 pypi_side() {
 project "$work/pypi"
 "$py" -m venv "$work/venv"
-"$vbin/python" -m pip install -q --isolated --no-cache-dir --disable-pip-version-check --index-url "$url/simple/" ${pre:+--pre} codelaw codelaw-rules-data codelaw-skills
-(cd "$work/pypi" && fenced "$(bare_path pypi)" VIRTUAL_ENV="$(native "$work/venv")" "$vbin/codelaw" check --format json --no-cache >"$work/pypi.json") || [ $? = 1 ]
+"$vbin/python" -m pip install -q --isolated --no-cache-dir --disable-pip-version-check --index-url "$url/simple/" ${pre:+--pre} snipe snipe-rules-data snipe-skills
+(cd "$work/pypi" && fenced "$(bare_path pypi)" VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" check --format json --no-cache >"$work/pypi.json") || [ $? = 1 ]
 # the Python API, through the same binary
-(cd "$work/pypi" && "$vbin/python" -c 'import codelaw, json, sys; sys.stdout.write(json.dumps(codelaw.check(no_cache=True)["summary"], separators=(",", ":")))' >"$work/api-pypi.json")
+(cd "$work/pypi" && "$vbin/python" -c 'import snipe, json, sys; sys.stdout.write(json.dumps(snipe.check(no_cache=True)["summary"], separators=(",", ":")))' >"$work/api-pypi.json")
 }
 
 # ── npm and PyPI, side by side ──
@@ -150,20 +150,20 @@ pypi_pid=$!
 wait "$npm_pid"
 wait "$pypi_pid"
 
-# ── one-shot runs: npx and uvx, side by side, fetch codelaw from the staging index into caches of their own ──
+# ── one-shot runs: npx and uvx, side by side, fetch snipe from the staging index into caches of their own ──
 mkdir -p "$work/once"
-v_npm="$(cd "$work/npm" && node "$(native "$work/npm/node_modules/codelaw/bin/codelaw.js")" --version)"
-(cd "$work/once" && npm_config_cache="$(native "$work/npx-cache")" npx --yes --loglevel=error codelaw --version >"$work/v_npx") &
+v_npm="$(cd "$work/npm" && node "$(native "$work/npm/node_modules/snipelint/bin/snipe.js")" --version)"
+(cd "$work/once" && npm_config_cache="$(native "$work/npx-cache")" npx --yes --loglevel=error snipe --version >"$work/v_npx") &
 npx_pid=$!
 (cd "$work/once" && UV_NO_CONFIG=1 UV_PYTHON_DOWNLOADS=never "$tbin/uvx" -q --isolated --cache-dir "$(native "$work/uv-cache")" \
-  --python "$(native "$tbin/python")" --default-index "$url/simple/" ${pre:+--prerelease=allow} codelaw --version >"$work/v_uvx") &
+  --python "$(native "$tbin/python")" --default-index "$url/simple/" ${pre:+--prerelease=allow} snipe --version >"$work/v_uvx") &
 uvx_pid=$!
 wait "$npx_pid"
 wait "$uvx_pid"
 v_npx="$(cat "$work/v_npx")"
 v_uvx="$(cat "$work/v_uvx")"
-[ "$v_npm" = "codelaw $version" ] && [ "$v_npx" = "$v_npm" ] && [ "$v_uvx" = "$v_npm" ] ||
-  { echo "✗ --version: npm '$v_npm', npx '$v_npx', uvx '$v_uvx'; expected 'codelaw $version'" >&2; exit 1; }
+[ "$v_npm" = "snipe $version" ] && [ "$v_npx" = "$v_npm" ] && [ "$v_uvx" = "$v_npm" ] ||
+  { echo "✗ --version: npm '$v_npm', npx '$v_npx', uvx '$v_uvx'; expected 'snipe $version'" >&2; exit 1; }
 # every install downloaded from the index: 4 tarballs for npm, 2 for npx; 3 wheels for pip, 1 for uvx
 served_npm="$(grep -c '"GET /[^ ]*/-/[^ ]*\.tgz HTTP/1.1" 200' "$work/index.log" || true)"
 served_pypi="$(grep -c '"GET /files/[^ ]*\.whl HTTP/1.1" 200' "$work/index.log" || true)"
@@ -176,23 +176,23 @@ for reg in npm pypi; do
   # inside the smoke project, so its node_modules / venv are found upwards; `root = true`
   # makes it its own project, as it is in a consumer's repo (CI run 40390477529: a nested
   # config may not set `extends`, SR-CONFIG decision 2)
-  { printf 'root = true\n'; cat "$a/codelaw.toml"; } >"$a/codelaw.toml.new" && mv "$a/codelaw.toml.new" "$a/codelaw.toml"
+  { printf 'root = true\n'; cat "$a/snipe.toml"; } >"$a/snipe.toml.new" && mv "$a/snipe.toml.new" "$a/snipe.toml"
 done
-(cd "$work/npm/agents" && node "$(native "$work/npm/node_modules/codelaw/bin/codelaw.js")" sync-agents >/dev/null &&
-  node "$(native "$work/npm/node_modules/codelaw/bin/codelaw.js")" sync-agents --check >/dev/null) ||
-  { echo "✗ npm: sync-agents did not write the agent files from @codelaw/skills" >&2; exit 1; }
-(cd "$work/pypi/agents" && VIRTUAL_ENV="$(native "$work/venv")" "$vbin/codelaw" sync-agents >/dev/null &&
-  VIRTUAL_ENV="$(native "$work/venv")" "$vbin/codelaw" sync-agents --check >/dev/null) ||
-  { echo "✗ PyPI: sync-agents did not write the agent files from codelaw-skills" >&2; exit 1; }
-[ -f "$work/npm/agents/.claude/skills/codelaw-fix/SKILL.md" ] || { echo "✗ the skills package wrote no skill" >&2; exit 1; }
+(cd "$work/npm/agents" && node "$(native "$work/npm/node_modules/snipelint/bin/snipe.js")" sync-agents >/dev/null &&
+  node "$(native "$work/npm/node_modules/snipelint/bin/snipe.js")" sync-agents --check >/dev/null) ||
+  { echo "✗ npm: sync-agents did not write the agent files from @snipe/skills" >&2; exit 1; }
+(cd "$work/pypi/agents" && VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" sync-agents >/dev/null &&
+  VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" sync-agents --check >/dev/null) ||
+  { echo "✗ PyPI: sync-agents did not write the agent files from snipe-skills" >&2; exit 1; }
+[ -f "$work/npm/agents/.claude/skills/snipe-fix/SKILL.md" ] || { echo "✗ the skills package wrote no skill" >&2; exit 1; }
 # BusyBox diff (the Alpine legs) has no -x: drop the two .git folders, which
 # only `sync-agents --check` needed, and compare the rest
 rm -rf "$work/npm/agents/.git" "$work/pypi/agents/.git"
-diff -r "$work/npm/agents" "$work/pypi/agents" >&2 || { echo "✗ @codelaw/skills and codelaw-skills wrote different agent files" >&2; exit 1; }
+diff -r "$work/npm/agents" "$work/pypi/agents" >&2 || { echo "✗ @snipe/skills and snipe-skills wrote different agent files" >&2; exit 1; }
 agent_files="$(cd "$work/npm/agents" && find . -type f -not -path './.git/*' | wc -l | tr -d ' ')"
 
 # ── compare ──
-n="$(node -e 'const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); console.log(r.diagnostics.filter(d => d.rule !== "codelaw/no-rules").length)' "$(native "$work/npm.json")")"
+n="$(node -e 'const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); console.log(r.diagnostics.filter(d => d.rule !== "snipe/no-rules").length)' "$(native "$work/npm.json")")"
 [ "$n" -gt 0 ] || { echo "✗ the smoke project produced no diagnostics — the packs were not found" >&2; cat "$work/npm.json" >&2; exit 1; }
 cmp -s "$work/npm.json" "$work/pypi.json" || { echo "✗ npm and PyPI disagree:" >&2; diff "$work/npm.json" "$work/pypi.json" >&2 || true; exit 1; }
 node -e 'const [a, b, c] = process.argv.slice(1).map(f => JSON.parse(require("fs").readFileSync(f, "utf8"))); const s = JSON.stringify(a.summary); if (s !== JSON.stringify(b) || s !== JSON.stringify(c)) { console.error("✗ an API disagrees with the CLI", s, JSON.stringify(b), JSON.stringify(c)); process.exit(1) }' \
@@ -202,7 +202,7 @@ node -e 'const [a, b, c] = process.argv.slice(1).map(f => JSON.parse(require("fs
 # The save is undone afterwards: the win32 one-shot check below compares with
 # pypi.json, taken before it (W-44: run 40388001095 failed that compare) ──
 cp "$work/pypi/SMOKE.md" "$work/SMOKE.md.before-watch"
-(cd "$work/pypi" && VIRTUAL_ENV="$(native "$work/venv")" "$vbin/codelaw" check --watch --format json --no-cache >"$work/watch.ndjson" 2>"$work/watch.err") &
+(cd "$work/pypi" && VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" check --watch --format json --no-cache >"$work/watch.ndjson" 2>"$work/watch.err") &
 watch_pid=$!
 lines() { if [ -f "$work/watch.ndjson" ]; then wc -l <"$work/watch.ndjson" | tr -d ' '; else echo 0; fi; }
 for _ in $(seq 1 300); do [ "$(lines)" -ge 1 ] && break; sleep 0.1; done
@@ -215,19 +215,19 @@ node -e 'const lines = require("fs").readFileSync(process.argv[1], "utf8").split
   "$(native "$work/watch.ndjson")" || { cat "$work/watch.err" >&2; exit 1; }
 cp "$work/SMOKE.md.before-watch" "$work/pypi/SMOKE.md"
 # ── Windows is one-shot (SR-ARCHITECTURE decision 21): no warm socket, so
-# `codelaw daemon` refuses with its stated message and exit 2, and
+# `snipe daemon` refuses with its stated message and exit 2, and
 # `--prefer-warm` runs in-process with byte-identical output ──
 oneshot=""
 if [ "$win" = 1 ]; then
-  st=0; (cd "$work/pypi" && "$vbin/codelaw" daemon status >"$work/daemon.out" 2>"$work/daemon.err") || st=$?
-  want="error: \`codelaw daemon\` needs Unix domain sockets; on this system every command runs in its own process"
+  st=0; (cd "$work/pypi" && "$vbin/snipe" daemon status >"$work/daemon.out" 2>"$work/daemon.err") || st=$?
+  want="error: \`snipe daemon\` needs Unix domain sockets; on this system every command runs in its own process"
   [ "$st" = 2 ] && [ "$(tr -d '\r' <"$work/daemon.err")" = "$want" ] ||
-    { echo "✗ win32 \`codelaw daemon status\` exited $st with '$(cat "$work/daemon.err")'; expected exit 2 and '$want'" >&2; exit 1; }
+    { echo "✗ win32 \`snipe daemon status\` exited $st with '$(cat "$work/daemon.err")'; expected exit 2 and '$want'" >&2; exit 1; }
   # against a `check` of the tree as it is now: the steps above added files to it
   # (the skills step's agents/), so pypi.json is not this tree's report
-  (cd "$work/pypi" && fenced "$(bare_path pypi)" VIRTUAL_ENV="$(native "$work/venv")" "$vbin/codelaw" check --format json --no-cache >"$work/now.json") || [ $? = 1 ]
-  (cd "$work/pypi" && fenced "$(bare_path pypi)" VIRTUAL_ENV="$(native "$work/venv")" "$vbin/codelaw" check --prefer-warm --format json --no-cache >"$work/warm.json") || [ $? = 1 ]
+  (cd "$work/pypi" && fenced "$(bare_path pypi)" VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" check --format json --no-cache >"$work/now.json") || [ $? = 1 ]
+  (cd "$work/pypi" && fenced "$(bare_path pypi)" VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" check --prefer-warm --format json --no-cache >"$work/warm.json") || [ $? = 1 ]
   cmp -s "$work/warm.json" "$work/now.json" || { echo "✗ win32: \`check --prefer-warm\` differs from \`check\`" >&2; diff "$work/now.json" "$work/warm.json" | head -20 >&2; exit 1; }
-  oneshot="; one-shot: \`codelaw daemon\` refuses (exit 2) and \`--prefer-warm\` runs in-process, byte-identical"
+  oneshot="; one-shot: \`snipe daemon\` refuses (exit 2) and \`--prefer-warm\` runs in-process, byte-identical"
 fi
-echo "✔ $key, installed from the staging index: npm (no Python on PATH) and PyPI (no Node on PATH) agree byte for byte: $n diagnostics; the JS and Python APIs agree; codelaw --version is codelaw $version through uvx and through npx; the index served $served_npm tarballs and $served_pypi wheels; check --watch re-checked a save; @codelaw/skills and codelaw-skills wrote the same $agent_files files$oneshot"
+echo "✔ $key, installed from the staging index: npm (no Python on PATH) and PyPI (no Node on PATH) agree byte for byte: $n diagnostics; the JS and Python APIs agree; snipe --version is snipe $version through uvx and through npx; the index served $served_npm tarballs and $served_pypi wheels; check --watch re-checked a save; @snipe/skills and snipe-skills wrote the same $agent_files files$oneshot"

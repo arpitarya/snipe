@@ -14,7 +14,7 @@ A `for x in items:` loop does not `append`, `remove`, `insert`, `extend` or `pop
 
 **Why:** The loop then skips or repeats items; with `append`, it may never end.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

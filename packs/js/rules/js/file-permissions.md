@@ -14,7 +14,7 @@ A file-mode argument does not give write permission to "others" (`0o777`, `0o666
 
 **Why:** Any local user or process could change the file.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

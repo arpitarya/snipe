@@ -11,19 +11,19 @@ since: 0.3.0
 
 A word in a comment, a docstring, a prose string, Markdown text, HTML text or an HTML `alt`, `title`, `aria-label` or `placeholder`, or a string value of JSON, YAML or TOML is in no word list: not in the pack's dictionary (SCOWL's US and British English up to size 60, with every form written out, plus the software terms), not on the known-typo list (`spell/known-typo` reports those) and not in `[spell] words`. A word in capitals is an acronym and is not checked; so are words shorter than four letters and every token `spell/known-typo` skips (URLs, paths, identifiers, hashes, template tags); a text that is not English, as `spell/known-typo` judges it, is not checked.
 
-**Why:** the known-typo list catches the misspellings codelaw can predict; the dictionary catches the rest (`seperately`, `responce`). It is in `spell/strict`, not `spell/recommended`, because code is full of real words no dictionary holds.
+**Why:** the known-typo list catches the misspellings snipe can predict; the dictionary catches the rest (`seperately`, `responce`). It is in `spell/strict`, not `spell/recommended`, because code is full of real words no dictionary holds.
 
 The fix replaces the word with the nearest dictionary word: fewest edits (Damerau-Levenshtein, at most two, the first letter kept), then the commoner word, then alphabetical order. The message names up to three.
 
-```codelaw
+```snipe
 native: spell/unknown-word
 ```
 
 ## How to fix
 
-1. If the word is misspelled, run `codelaw fix --unsafe` to take the first suggestion, or write the word the message names that you meant.
-2. If the word is right (a name, a product, a term of your trade), add it to the root `codelaw.toml`: `[spell]` `words = ["kubectl"]`. `spell/suspicious-word` checks the list.
-3. For a one-off, excuse the line: `// codelaw-ignore spell/unknown-word: <reason>`.
+1. If the word is misspelled, run `snipe fix --unsafe` to take the first suggestion, or write the word the message names that you meant.
+2. If the word is right (a name, a product, a term of your trade), add it to the root `snipe.toml`: `[spell]` `words = ["kubectl"]`. `spell/suspicious-word` checks the list.
+3. For a one-off, excuse the line: `// snipe-ignore spell/unknown-word: <reason>`.
 
 ## Examples
 

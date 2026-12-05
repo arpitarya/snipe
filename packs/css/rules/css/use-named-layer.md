@@ -14,7 +14,7 @@ A `@layer { … }` block without a name is reported. `@layer a, b;` statements a
 
 **Why:** An anonymous layer cannot be reordered, extended or reached from another file, so it only adds a level to the cascade that nobody can name.
 
-```codelaw
+```snipe
 match:
   kind: at_rule
   all:

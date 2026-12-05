@@ -14,7 +14,7 @@ The function passed to `new Promise(...)` is not `async`.
 **Why:** An error thrown in an async executor doesn't reject the promise, and an executor that needs
 `await` doesn't need the `Promise` wrapper.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

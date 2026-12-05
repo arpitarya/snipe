@@ -14,7 +14,7 @@ A component's prop isn't an array literal written in place: `<List items={[1, 2]
 
 **Why:** It is a new array every render, so the child always re-renders.
 
-```codelaw
+```snipe
 native: react/jsx-no-new-array-as-prop
 ```
 

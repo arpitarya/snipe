@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The array method treats the returned promise as the answer, which it never is.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$A.$M($CB)"

@@ -13,7 +13,7 @@ A value names a custom property defined in the same sheet only inside `var()`.
 
 **Why:** Without `var()` the value is the identifier `--name`, which is invalid for most properties, so the declaration is dropped.
 
-```codelaw
+```snipe
 native: css/custom-property-no-missing-var-function
 ```
 

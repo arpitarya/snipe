@@ -33,14 +33,14 @@ The files: `.nvmrc`, `.node-version`, `.python-version`, `.tool-versions`, `Dock
 | DoD | what | state |
 |---|---|---|
 | 1 · law | SR-LAW-3 amended on this ruling; CLAUDE.md's L3 line (SR-WORK-DOCS decision 7a) | ✅ 2026-10-30 — SR-LAW-3 decision 10; CLAUDE.md's L3 line; register row (02548f0) |
-| 2 · engine | a location in a listed text file is valid for a finding; `check` text/json/sarif/github, LSP diagnostics and the hook carry it | ✅ 2026-10-30 — `codelaw_core::TEXT_CONFIG_FILES`, `NativeRule::elsewhere` and the engine's copy (SR-ARCHITECTURE decision 15d, 02548f0); the LSP publishes the copy on the text file's URI and checks an open text file (SR-EDITOR decision 2a); the hook takes an edited text file (SR-AGENT-SURFACES); the extension's selector opens them |
-| 3 · tests | a fixture with `.nvmrc` ≠ `engines.node` shows both findings in every format | ✅ 2026-10-30 — `crates/codelaw-cli/tests/text_config.rs` (text, JSON, SARIF, GitHub, LSP, hook) and `crates/codelaw-engine/tests/text_config.rs`, on the test-only rule `test/node-version` |
+| 2 · engine | a location in a listed text file is valid for a finding; `check` text/json/sarif/github, LSP diagnostics and the hook carry it | ✅ 2026-10-30 — `snipe_core::TEXT_CONFIG_FILES`, `NativeRule::elsewhere` and the engine's copy (SR-ARCHITECTURE decision 15d, 02548f0); the LSP publishes the copy on the text file's URI and checks an open text file (SR-EDITOR decision 2a); the hook takes an edited text file (SR-AGENT-SURFACES); the extension's selector opens them |
+| 3 · tests | a fixture with `.nvmrc` ≠ `engines.node` shows both findings in every format | ✅ 2026-10-30 — `crates/snipe-cli/tests/text_config.rs` (text, JSON, SARIF, GitHub, LSP, hook) and `crates/snipe-engine/tests/text_config.rs`, on the test-only rule `test/node-version` |
 
 ## Decided by the agent (2026-10-30)
 
 - **`requirements*.txt` is not on the list** (B-051): not added unasked; put to the decider. SR-LAW-3 decision 10 says so.
 - **`Dockerfile` is matched by exact name**; `Dockerfile.<name>` variants are not on the list (a closed list; adding them is a ruling).
-- **A copy is `manual` unless the rule gives it edits in the text file**, and names the finding's `file:line:column`; `codelaw fix` never writes a text file — a copy's edits are the editor's quick fix.
+- **A copy is `manual` unless the rule gives it edits in the text file**, and names the finding's `file:line:column`; `snipe fix` never writes a text file — a copy's edits are the editor's quick fix.
 - **The editor re-checks an open text file on open and save**, not per keystroke: its copies come from the L3 files on disk.
 - **A rule names the text file's place after `check`** (`NativeRule::elsewhere`, like `severity_of` and `data_of`), so no rule's `NativeFinding` literal changes under W-128, W-129 or W-132.
 

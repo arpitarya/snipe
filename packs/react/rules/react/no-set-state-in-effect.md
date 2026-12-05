@@ -17,7 +17,7 @@ subscription, a timer, a promise's `then`) is fine, and so is one given a value 
 
 **Why:** An effect runs after React has committed a render; setting state there commits a second render at once, so every change costs two renders, and the first one shows stale values.
 
-```codelaw
+```snipe
 native: react/no-set-state-in-effect
 ```
 
@@ -151,5 +151,5 @@ function Name({ first, last }: { first: string; last: string }) {
 
 ## Differences from the source
 
-- Upstream follows the setter through local functions the effect calls; codelaw reports only a direct call of the setter in the effect's own body.
-- Upstream exempts a value derived from a ref by data flow; codelaw exempts a call whose arguments mention `.current`.
+- Upstream follows the setter through local functions the effect calls; snipe reports only a direct call of the setter in the effect's own body.
+- Upstream exempts a value derived from a ref by data flow; snipe exempts a call whose arguments mention `.current`.

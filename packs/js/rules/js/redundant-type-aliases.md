@@ -14,7 +14,7 @@ A type alias does not only rename a built-in type: `type Name = string` adds a n
 
 **Why:** The alias makes a reader look it up to find a plain `string`, and checks nothing a `string` wouldn't.
 
-```codelaw
+```snipe
 match:
   kind: type_alias_declaration
   has: { field: value, kind: predefined_type }

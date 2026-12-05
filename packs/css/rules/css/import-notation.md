@@ -12,7 +12,7 @@ since: 0.1.0
 
 **Why:** One notation for imports is easier to search and read.
 
-```codelaw
+```snipe
 native: css/import-notation
 ```
 

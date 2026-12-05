@@ -12,7 +12,7 @@ A default import is not written `import { default as x }`.
 
 **Why:** The plain default import says the same and is what every reader expects.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   has:

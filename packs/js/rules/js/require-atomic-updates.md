@@ -15,7 +15,7 @@ An assignment inside an `async` or generator function that stores into a variabl
 
 **Why:** Between the read and the write another call can run and change the value, and the write then undoes it: an update lost without an error.
 
-```codelaw
+```snipe
 native: js/require-atomic-updates
 ```
 

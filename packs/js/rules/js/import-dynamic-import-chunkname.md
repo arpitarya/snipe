@@ -13,7 +13,7 @@ Each `import()` of a string path carries a leading `/* webpackChunkName: "…" *
 
 **Why:** Without a name webpack numbers the chunk, so bundle reports, network panels and cache keys show `123.js` instead of what was loaded.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, kind: import }

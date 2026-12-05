@@ -13,7 +13,7 @@ An array is not rebuilt with `a = a.concat(...)` inside a loop.
 
 **Why:** Each `concat` copies the whole array, so the loop is quadratic.
 
-```codelaw
+```snipe
 match:
   kind: assignment_expression
   any:

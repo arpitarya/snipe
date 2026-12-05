@@ -13,7 +13,7 @@ A statement that follows `return`, `raise`, `continue` or `break` in the same bl
 
 **Why:** It never runs.
 
-```codelaw
+```snipe
 match:
   not: {kind: comment}
   regex: '\S'

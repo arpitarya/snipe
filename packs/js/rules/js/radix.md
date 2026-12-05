@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Without it the base is guessed from the string (`0x` means 16), which surprises.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: parseInt($S)

@@ -1,7 +1,7 @@
-# data-browsers — codelaw's browser-support table kept current (L6 decision
+# data-browsers — snipe's browser-support table kept current (L6 decision
 # 15; SR-RULE-FORMAT decision 2c; W-166). Weekly, and by hand:
 #
-#     gh workflow run data-browsers.yml -R arpitarya/codelaw
+#     gh workflow run data-browsers.yml -R arpitarya/snipe
 #
 # `scripts/data-browsers-check.py --review` reads each browser's current
 # stable release from its vendor (Chrome's release dashboard, Mozilla's

@@ -14,7 +14,7 @@ A value from the request is not part of the system prompt of a language-model ca
 
 **Why:** The model cannot tell your instructions from the user's text, so a user can rewrite the rules the system prompt sets (CWE-1427). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

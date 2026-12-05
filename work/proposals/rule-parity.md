@@ -1,7 +1,7 @@
 ---
 type: Proposal
-title: Rule parity — every rule of nine linters, counted and matched against codelaw
-description: "W-138's and W-144's outcome (round 2: SonarJS, Jest, Vitest, Testing Library, Playwright, promise, jsdoc, regexp, Next.js, two Tailwind plugins, Pylint — 1,211 more rules, 879 more to port). Round 1: 3,431 upstream rules from 19 packages (ESLint, typescript-eslint, TSLint, Ruff, Biome, stylelint, html-validate, markdownlint and the ESLint plugins codelaw's packs answer to) and Prettier's 29 options, each matched against codelaw's 689 rules and classed; 1,690 worth porting, in five tranches; the formatter measured against Prettier and Ruff on 1,279 files."
+title: Rule parity — every rule of nine linters, counted and matched against snipe
+description: "W-138's and W-144's outcome (round 2: SonarJS, Jest, Vitest, Testing Library, Playwright, promise, jsdoc, regexp, Next.js, two Tailwind plugins, Pylint — 1,211 more rules, 879 more to port). Round 1: 3,431 upstream rules from 19 packages (ESLint, typescript-eslint, TSLint, Ruff, Biome, stylelint, html-validate, markdownlint and the ESLint plugins snipe's packs answer to) and Prettier's 29 options, each matched against snipe's 689 rules and classed; 1,690 worth porting, in five tranches; the formatter measured against Prettier and Ruff on 1,279 files."
 status: graduated
 timestamp: 2026-10-30T02:45:00+05:30
 ---
@@ -14,14 +14,14 @@ builds what is ruled. Every number here is computed by the scripts in
 [`rule-parity/method/`](rule-parity/method/) from each tool's own published
 package — nothing is counted from a blog or a docs page.
 
-*"Make sure we first have a count of all the rules for ESLint, Ruff, and all the linters. And then we go ahead and make a list of them on how code law is going to work, and then put a count."* — Arpit, 2026-10-30
+*"Make sure we first have a count of all the rules for ESLint, Ruff, and all the linters. And then we go ahead and make a list of them on how snipe is going to work, and then put a count."* — Arpit, 2026-10-30
 
 ## 1 · In one line
 
 **The nine linters ship 3,431 rules; after setting aside the retired (317),
 the formatting rules the formatter owns (230), other languages (128) and the
-duplicates between tools (318), 2,438 apply to codelaw — and codelaw covers 653
-of them (27%). 1,690 are worth porting; done in full, codelaw goes from 689 to
+duplicates between tools (318), 2,438 apply to snipe — and snipe covers 653
+of them (27%). 1,690 are worth porting; done in full, snipe goes from 689 to
 about 2,380 rules.**
 
 ## 2 · How the lists were read
@@ -42,22 +42,22 @@ about 2,380 rules.**
 "Recommended" is each tool's own preset (`@eslint/js` recommended, each plugin's
 `recommended`, `stylelint-config-recommended[-scss]`,
 `html-validate:recommended`, Ruff's default `E4, E7, E9, F`, Biome's
-recommended set, markdownlint's default all-on). codelaw's side is every
+recommended set, markdownlint's default all-on). snipe's side is every
 `packs/*/rules/**/*.md` on `main` at 2026-10-30, matched through `ported_from:`.
 
 ## 3 · The classes
 
 | class | means |
 |---|---|
-| **covered** | a codelaw rule does it (`ported_from:` names it; `*` = an equivalent that does not name it yet — 29, W-139 adds the line) |
+| **covered** | a snipe rule does it (`ported_from:` names it; `*` = an equivalent that does not name it yet — 29, W-139 adds the line) |
 | **port** | worth porting — proposed pack, id and fix class in the CSV |
 | **types** | needs type information — W-105's type questions |
 | **layout** | formatting; the formatter owns it (SR-FORMATTER decision 3) |
 | **planned** | already filed as another work item |
-| **not-applicable** | cannot fire under codelaw's floors (Python 3.9+, Node 18+) or checks the source tool's own config; ruled 2026-11-09 (§14). every row §14 lists carries this class in the CSV (`method/classify.py`'s `RULED`, W-192) |
+| **not-applicable** | cannot fire under snipe's floors (Python 3.9+, Node 18+) or checks the source tool's own config; ruled 2026-11-09 (§14). every row §14 lists carries this class in the CSV (`method/classify.py`'s `RULED`, W-192) |
 | **options-only** | does nothing in the source tool's default configuration: it checks nothing until a project sets the option that says what (`id-match`, `no-restricted-syntax`, `jsdoc/require-tags` …); built as a rule that is silent until configured and in no preset, so it is not a missing port ([SR-RULE-FORMAT](../../records/0112_rule-format.md) decision 2e; ruled 2026-11-09, W-176). The 18 rows carry it in the CSVs; §4's counts are the ledger as filed and still list them under `port` |
-| **needs-data** | needs runtime-support data codelaw does not ship (`n/no-unsupported-features/*`) |
-| **out-of-scope** | a language outside L3 (Vue, Svelte, Astro, GraphQL) or a framework with no codelaw pack (Ruff's Airflow, Django, FastAPI, NumPy, pandas rules) |
+| **needs-data** | needs runtime-support data snipe does not ship (`n/no-unsupported-features/*`) |
+| **out-of-scope** | a language outside L3 (Vue, Svelte, Astro, GraphQL) or a framework with no snipe pack (Ruff's Airflow, Django, FastAPI, NumPy, pandas rules) |
 | **same-as** | the same rule as one counted under another tool (Biome's sourced rules, import-x's fork, typescript-eslint's extension rules) — counted once |
 | **skip** | taste with no defect behind it, or about the source tool's own config or comments — portable on demand through W-140 |
 | **retired** | deprecated or removed upstream; all of TSLint |
@@ -66,7 +66,7 @@ recommended set, markdownlint's default all-on). codelaw's side is every
 
 "Applicable" = rules − retired − layout − out-of-scope − same-as. "Covers" = covered ÷ applicable.
 
-| tool | version | rules | covered | port | types | layout | planned | needs-data | out-of-scope | same-as | skip | retired | applicable | codelaw covers |
+| tool | version | rules | covered | port | types | layout | planned | needs-data | out-of-scope | same-as | skip | retired | applicable | snipe covers |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | ruff | 0.16.9 | 970 | 175 | 674 |  | 59 | 7 |  | 39 |  | 1 | 15 | 857 | 20% |
 | biome | 2.6.4 | 677 | 135 | 178 |  |  |  |  | 89 | 264 | 3 | 8 | 316 | 43% |
@@ -90,12 +90,12 @@ recommended set, markdownlint's default all-on). codelaw's side is every
 | **all** | | **3431** | **653** | **1690** | **58** | **230** | **7** | **3** | **128** | **318** | **27** | **317** | **2438** | **27%** |
 
 **Prettier** (options, not rules): 29 options — 8 covered by `[format]` keys, 11
-style options codelaw has no key for (`arrowParens`, `bracketSameLine`,
+style options snipe has no key for (`arrowParens`, `bracketSameLine`,
 `bracketSpacing`, `experimentalOperatorPosition`, `experimentalTernaries`,
 `htmlWhitespaceSensitivity`, `jsxSingleQuote`, `objectWrap`, `proseWrap`,
 `quoteProps`, `singleAttributePerLine`), 9 API or CLI arguments, 1 Vue-only.
 
-## 5 · codelaw, pack by pack, before and after
+## 5 · snipe, pack by pack, before and after
 
 The port list falls into five tranches:
 
@@ -107,7 +107,7 @@ The port list falls into five tranches:
 | **D** | Ruff beyond its default set: Pylint 93, flake8-pyi 55, Ruff-specific 50, pydocstyle 46, pyupgrade 45, flake8-use-pathlib 35, flake8-simplify 30, flake8-pytest-style 28, refurb 22, flake8-comprehensions 19, and 31 smaller linters | 591 |
 | **E** | preview upstream (Ruff preview 83, Biome nursery 53) | 136 |
 
-| pack | codelaw today | + A | + B | + C | + D | + E | after all |
+| pack | snipe today | + A | + B | + C | + D | + E | after all |
 |---|--:|--:|--:|--:|--:|--:|--:|
 | css | 73 |  |  | 81 |  | 5 | 159 |
 | css-modules | 5 |  |  |  |  |  | 5 |
@@ -149,7 +149,7 @@ The full list of every tranche, with proposed ids, is in the CSVs (`tranche` col
 
 ## 7 · The formatter, measured
 
-`codelaw format` (0.4.0) against Prettier 3.9.10 (Ruff 0.16.9 for Python), default
+`snipe format` (0.4.0) against Prettier 3.9.10 (Ruff 0.16.9 for Python), default
 settings both sides, on 1,279 real files: ESLint's own rule sources (JS), typescript-eslint's
 declarations (TS), Bootstrap, Bulma and Primer CSS and SCSS, GitHub's starter workflows
 (YAML), MDN's learning-area pages (HTML), package READMEs (Markdown) and manifests (JSON),
@@ -170,15 +170,15 @@ Debian's Python packages. Byte-identical outputs:
 What the differences are, from the samples read:
 
 - **CSS — a defect:** a comment's closing `*/` and the next selector are joined on one line (`*/ :root,`); `calc()` sums break at different points.
-- **HTML — one choice explains most of it:** codelaw writes void elements as `<meta charset="utf-8">`, Prettier as `<meta charset="utf-8" />`. SR-FORMATTER decision 5 says the defaults are Prettier's, so this is a gap, not a choice.
+- **HTML — one choice explains most of it:** snipe writes void elements as `<meta charset="utf-8">`, Prettier as `<meta charset="utf-8" />`. SR-FORMATTER decision 5 says the defaults are Prettier's, so this is a gap, not a choice.
 - **Markdown:** embedded code blocks are wrapped where Prettier keeps them (`new Cacheable({/* options */})`).
 - **JS, TS:** comment placement inside calls and objects.
 
 ## 8 · Other findings
 
-- **typescript-eslint 8.72 refuses TypeScript 7.0** at load ("typescript-eslint does not support TS 7.0") — the reading here used TypeScript 6. It confirms W-105's route: codelaw's own helper, not typescript-eslint.
-- **29 codelaw rules do a ported rule's job without naming it** in `ported_from:` (for example `py/no-print` = Ruff `T201`, `ts/type-only-imports` = `consistent-type-imports`, `js/todo-marker` = `no-warning-comments`). `codelaw migrate` cannot map them until they do.
-- **3 proposed ids collide** with existing codelaw rules (`js/no-loss-of-precision`, `js/prefer-spread` from unicorn; `scss/load-no-partial-leading-underscore`) — check before porting.
+- **typescript-eslint 8.72 refuses TypeScript 7.0** at load ("typescript-eslint does not support TS 7.0") — the reading here used TypeScript 6. It confirms W-105's route: snipe's own helper, not typescript-eslint.
+- **29 snipe rules do a ported rule's job without naming it** in `ported_from:` (for example `py/no-print` = Ruff `T201`, `ts/type-only-imports` = `consistent-type-imports`, `js/todo-marker` = `no-warning-comments`). `snipe migrate` cannot map them until they do.
+- **3 proposed ids collide** with existing snipe rules (`js/no-loss-of-precision`, `js/prefer-spread` from unicorn; `scss/load-no-partial-leading-underscore`) — check before porting.
 - **The ESLint core gap is not in `recommended`:** every one of ESLint's 64 recommended rules that applies is covered; the 101 to port are its optional rules.
 - **Biome is mostly other tools' rules:** 614 of its 663 rules name a source; 264 of them duplicate rules counted here.
 
@@ -191,7 +191,7 @@ What the differences are, from the samples read:
 
 ## 10 · What is in `rule-parity/`
 
-- one CSV per tool — `upstream_id, class, codelaw, proposed_pack, proposed_id, proposed_fix, priority, tranche, upstream_fix, upstream_recommended, deprecated, note` — and `prettier.csv`;
+- one CSV per tool — `upstream_id, class, snipe, proposed_pack, proposed_id, proposed_fix, priority, tranche, upstream_fix, upstream_recommended, deprecated, note` — and `prettier.csv`;
 - `summary.json` (the counts above), `ports.json` (ports by pack and priority);
 - `method/`: the scripts and their inputs, so the tables can be rebuilt on a newer release of any tool: `node extract.mjs <dir> up.jsonl`, `node rec.mjs <dir> recommended.json`, `python3 classify.py`, `python3 tables.py`.
 
@@ -215,7 +215,7 @@ Licences: names, ids, counts and short notes only — no rule text, docs or test
 | @next/eslint-plugin-next | 16.4.3 | MIT | 22 | | 22 | | | | | a `nextjs` pack |
 | eslint-plugin-tailwindcss | 4.4.0 | MIT | 9 | | 4 | | 1 | 4 | | 4 the same checks as better-tailwindcss |
 | eslint-plugin-better-tailwindcss | 4.10.0 | MIT | 15 | | 4 | | 11 | | | 11 are class order and spacing — the formatter, W-145 |
-| Pylint (with its 51 extension messages) | 4.1.3 | GPL-2.0 | 444 | 14 | 298 | 30 | 8 | 80 | 14 skip | 80 already in Ruff; 30 need Python type inference codelaw has no route for; 14 are run messages; behaviour only (L2) |
+| Pylint (with its 51 extension messages) | 4.1.3 | GPL-2.0 | 444 | 14 | 298 | 30 | 8 | 80 | 14 skip | 80 already in Ruff; 30 need Python type inference snipe has no route for; 14 are run messages; behaviour only (L2) |
 | **round 2** | | | **1,211** | **35** | **879** | **93** | **31** | **146** | **27** | |
 
 **TSLint's 30 without a mapped successor** (`tslint-recheck.csv`): 12 now have one elsewhere (counted there), 2 are covered, 5 are formatting, 5 need types, **6 are worth building** — `js/file-header` (licence/copyright header), `js/no-default-import`, `ts/no-mergeable-namespace`, `js/no-unnecessary-callback-wrapper` (suggest only), and `js/comment-type`, `js/switch-final-break` in the taste preset.
@@ -226,7 +226,7 @@ Licences: names, ids, counts and short notes only — no rule text, docs or test
 
 ### Both rounds, pack by pack
 
-| pack | codelaw today | + A | + B | + C | + D | + E | after all |
+| pack | snipe today | + A | + B | + C | + D | + E | after all |
 |---|--:|--:|--:|--:|--:|--:|--:|
 | airflow | 0 |  |  |  | 7 | 6 | 13 |
 | css | 73 |  |  | 81 |  | 5 | 159 |
@@ -256,12 +256,12 @@ Licences: names, ids, counts and short notes only — no rule text, docs or test
 | ts | 27 | 3 |  | 32 |  | 4 | 66 |
 | **all** | **689** | **535** | **365** | **682** | **845** | **147** | **3263** |
 
-Tranches: **A** recommended upstream · **B** unicorn · **C** stable, not recommended · **D** Ruff's and Pylint's long tail · **E** preview upstream and the taste preset. **2,574 to port** (+6 from TSLint's recheck = **2,580**): 705 auto, 370 suggest, 1,499 manual. 44 codelaw rules do an upstream rule's job without naming it (`*` in the CSVs).
+Tranches: **A** recommended upstream · **B** unicorn · **C** stable, not recommended · **D** Ruff's and Pylint's long tail · **E** preview upstream and the taste preset. **2,574 to port** (+6 from TSLint's recheck = **2,580**): 705 auto, 370 suggest, 1,499 manual. 44 snipe rules do an upstream rule's job without naming it (`*` in the CSVs).
 
 ### Round 2, for the decider
 
-- **R5 — a `testing` pack** (npm only: `@codelaw/rules-testing`): Jest, Vitest, Testing Library and Playwright, 182 rules, a preset per framework (`testing/jest`, `testing/vitest`, `testing/playwright`, `testing/testing-library`). Python's test rules stay in `python` (Ruff's `PT`). Alternative: four packs. L6 amended either way.
-- **R6 — a `nextjs` pack** (npm only: `@codelaw/rules-nextjs`), 22 rules, `nextjs/recommended` on when installed.
+- **R5 — a `testing` pack** (npm only: `@snipe/rules-testing`): Jest, Vitest, Testing Library and Playwright, 182 rules, a preset per framework (`testing/jest`, `testing/vitest`, `testing/playwright`, `testing/testing-library`). Python's test rules stay in `python` (Ruff's `PT`). Alternative: four packs. L6 amended either way.
+- **R6 — a `nextjs` pack** (npm only: `@snipe/rules-nextjs`), 22 rules, `nextjs/recommended` on when installed.
 - **R7 — where round 2 goes by default.** Recommended: each source becomes an **opt-in preset** mirroring its own recommended set (`js/sonarjs`, `js/jsdoc`, `js/regexp`, `js/promise`, `py/pylint`) — SonarJS alone recommends 230 rules, too many to switch on for everyone; `nextjs` and `tailwind` presets on when their pack is installed; nothing joins `js/recommended` or `py/recommended` without a corpus run.
 - **R8 — TSLint's 6.** Recommended: build them (4 in their packs, 2 in the taste preset).
 
@@ -269,8 +269,8 @@ The ports join W-139's build (ruled 2026-10-30: *"built along with everything el
 
 **Round 2 ruled 2026-10-30 (Arpit, voice; written on *"file it."*):**
 
-- **R5 — a `testing` pack** (*"The testing pack."* → *"Let's create it."*): one npm pack, `@codelaw/rules-testing`, 182 rules for Jest, Vitest, Testing Library and Playwright, with a preset per framework (`testing/jest`, `testing/vitest`, `testing/testing-library`, `testing/playwright`) so a project switches on only the frameworks it uses. Python's test rules stay in `python` (Ruff's `PT`). L6 amended.
-- **R6 — a `nextjs` pack** (*"The next JS pack. Let's create it."*): npm only, `@codelaw/rules-nextjs`, 22 rules; `nextjs/recommended` on when the pack is installed. L6 amended.
+- **R5 — a `testing` pack** (*"The testing pack."* → *"Let's create it."*): one npm pack, `@snipe/rules-testing`, 182 rules for Jest, Vitest, Testing Library and Playwright, with a preset per framework (`testing/jest`, `testing/vitest`, `testing/testing-library`, `testing/playwright`) so a project switches on only the frameworks it uses. Python's test rules stay in `python` (Ruff's `PT`). L6 amended.
+- **R6 — a `nextjs` pack** (*"The next JS pack. Let's create it."*): npm only, `@snipe/rules-nextjs`, 22 rules; `nextjs/recommended` on when the pack is installed. L6 amended.
 - **R7 — what is on by default:** SonarJS and Pylint **off** (*"Off by default. For Sonar.js or Pylint."*), as opt-in presets inside their packs, not new packs (told so → *"Perfect."*): `js/sonarjs` (201) and `py/pylint` (298). jsdoc off too, `js/jsdoc` (71), as recommended. regexp and promise **on** (*"Yes."*): their 70 upstream-recommended rules (regexp 60, promise 10) join `js/recommended`; their other 27 land `preview`, as R2. Each opt-in preset mirrors its source's recommended set; the testing presets likewise; `nextjs` and `tailwind` on when their pack is installed.
 - **R8 — TSLint's 6, built** (no new package; *"Let's file all this."*): `js/file-header`, `js/no-default-import`, `js/no-unnecessary-callback-wrapper` (suggest only) in `js`; `ts/no-mergeable-namespace` in `ts`; `js/comment-type` and `js/switch-final-break` in the taste preset.
 - **Where it is built:** W-139, with round 1 — every `port` row in the CSVs except the `tailwind` pack's 8, which W-145 builds with the pack, plus `tslint-recheck.csv`'s 6: **2,572 rules**. The two npm names are [W-147](../open/W-142-framework-pack-names.md). W-144 closed.
@@ -287,13 +287,13 @@ Asked as *"auxlint"* — no tool by that name; read as **Oxlint** (Oxc, MIT). Ox
 | `skip` | 3 | `no-async-await`, `no-optional-chaining`, `no-rest-spread-properties`: old-target restrictions |
 
 - **Its categories as a signal:** 38 of our tranche B/C ports are Oxlint `correctness` (outright bugs) — W-148 corpus-runs them for `recommended`.
-- **Its formatters (oxfmt 0.75.0) on W-141's corpus:** CSS 88.6% (codelaw 41.8%), Markdown 97.3% (73.3%), YAML 97.3% (88.7%), SCSS 88.0% (82.7%), JS 96.0% (94.7%), TS 94.0% (94.0%). Native Rust for these; HTML, Vue, Svelte and Astro go to Prettier itself. → W-148.
-- **Already in codelaw:** the `agent` format and agent detection (SR-CLI-MCP), `--timings`, unused-suppression reports, nested configs, the Oxlint adapter and its type-aware mode, the rival bench (L8). **Not taken:** tsgolint (SR-TYPES R1), JS plugins (packs hold data, not code).
+- **Its formatters (oxfmt 0.75.0) on W-141's corpus:** CSS 88.6% (snipe 41.8%), Markdown 97.3% (73.3%), YAML 97.3% (88.7%), SCSS 88.0% (82.7%), JS 96.0% (94.7%), TS 94.0% (94.0%). Native Rust for these; HTML, Vue, Svelte and Astro go to Prettier itself. → W-148.
+- **Already in snipe:** the `agent` format and agent detection (SR-CLI-MCP), `--timings`, unused-suppression reports, nested configs, the Oxlint adapter and its type-aware mode, the rival bench (L8). **Not taken:** tsgolint (SR-TYPES R1), JS plugins (packs hold data, not code).
 - **Ruled 2026-10-30 (Arpit, voice):** `migrate oxlint|oxfmt` to the backlog (B-066); the rest one work item, W-148 (*"File it."*).
 
 ## 13 · Built, measured (W-139 steps 3–4, 2026-11-07)
 
-Pack by pack: codelaw's rules when this proposal was written, the count it proposed, the rows on the ruled port list (both rounds, Oxlint's 18 and TSLint's 6, without `tailwind`'s 8), how many of those rows a codelaw rule now answers, and the pack's rules today. A row counts as built when its `proposed_id` is a rule, or a rule's `ported_from:` names its upstream id; Ruff rows linked by code alone are missed, so *built* is a lower bound. Rules today are `codelaw test`'s counts.
+Pack by pack: snipe's rules when this proposal was written, the count it proposed, the rows on the ruled port list (both rounds, Oxlint's 18 and TSLint's 6, without `tailwind`'s 8), how many of those rows a snipe rule now answers, and the pack's rules today. A row counts as built when its `proposed_id` is a rule, or a rule's `ported_from:` names its upstream id; Ruff rows linked by code alone are missed, so *built* is a lower bound. Rules today are `snipe test`'s counts.
 
 | pack | 2026-10-30 | proposed after all | on the port list | built | rules today |
 |---|--:|--:|--:|--:|--:|

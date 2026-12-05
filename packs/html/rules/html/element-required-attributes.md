@@ -14,7 +14,7 @@ Elements have their required attributes: `src` on `<img>`, `lang` on `<html>`, `
 
 **Why:** Without them the element does nothing useful: an `<img>` without `src` shows nothing, and an `<html>` without `lang` makes screen readers guess the language.
 
-```codelaw
+```snipe
 native: html/element-required-attributes
 ```
 

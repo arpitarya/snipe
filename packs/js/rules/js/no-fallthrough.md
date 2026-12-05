@@ -14,7 +14,7 @@ through` before the next case.
 
 **Why:** Falling through is easy to do by accident and hard to see in review.
 
-```codelaw
+```snipe
 native: js/no-fallthrough
 ```
 

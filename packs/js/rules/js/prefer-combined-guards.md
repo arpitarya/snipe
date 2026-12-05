@@ -12,7 +12,7 @@ Two `if` statements in a row that each only `return;` (or only `continue;`) are 
 
 **Why:** The two guards do the same thing; one says so in a line.
 
-```codelaw
+```snipe
 utils:
   operand:
     not:

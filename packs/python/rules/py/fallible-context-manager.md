@@ -14,7 +14,7 @@ In a function decorated `@contextmanager` or `@asynccontextmanager` (from `conte
 
 **Why:** The cleanup after the `yield` — closing a file, releasing a lock, restoring a setting — is skipped exactly when something went wrong.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: yield}

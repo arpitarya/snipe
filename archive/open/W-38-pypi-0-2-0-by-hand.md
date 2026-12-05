@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-38
-description: "Arpit, 2026-10-25: the whole PyPI side of 0.2.0 in one item, blocked on Arpit while he uploads the rule packs by hand (PyPI lets him create four new projects a day), then the trusted publishers and the GitHub Release that brings `codelaw` itself from CI. Absorbs W-30, W-31's step 7 (PyPI), W-04's step 5 and W-03's step 6."
+description: "Arpit, 2026-10-25: the whole PyPI side of 0.2.0 in one item, blocked on Arpit while he uploads the rule packs by hand (PyPI lets him create four new projects a day), then the trusted publishers and the GitHub Release that brings `snipe` itself from CI. Absorbs W-30, W-31's step 7 (PyPI), W-04's step 5 and W-03's step 6."
 item: W-38
 filed: 2026-10-25
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -17,12 +17,12 @@ ball: none
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Upload the six rule-pack wheels by hand from the 0.2.0 `dist` — PyPI creates at most four new projects a day | the six projects exist, owned by Arpit | ✅ 6 of 6 live at 0.2.0 — `css`, `data` (10-25), `html`, `js`, `python`, `react` (W-86, 2026-10-28) |
-| 2 | Add a trusted publisher to each of the six projects | later releases come from CI, with no token | ✅ 6 of 6 trust `arpitarya/codelaw` · `publish.yml` · `pypi` (checked 2026-10-29) |
-| 3 | Publish the GitHub Release `v0.2.0` — on the tag W-37 created | CI creates `codelaw` on PyPI through its pending publisher, skips the six packs and everything npm already has, and attaches the checksums | ✅ 2026-10-29 — `codelaw` 0.2.0 on PyPI (by hand, W-86/W-87), trusted; the failed v0.2.0 Release published nothing |
-| 4 | Check it as a user: a fresh venv, `pip install codelaw && codelaw --version`, `uvx codelaw --version`, and the install smoke from the registry on the eight platforms | PyPI works for real | ✅ 2026-10-29 — fresh venv: `codelaw` 0.2.0 and 0.3.0 install and run; `uvx codelaw --version` → 0.3.0; `codelaw-rules-python` and `-css` install by name; `codelaw check` ran in a sibling repo (`codelaw-playground`: 17 errors, 7 warnings). The eight-platform install is CI's job, not done here |
+| 2 | Add a trusted publisher to each of the six projects | later releases come from CI, with no token | ✅ 6 of 6 trust `arpitarya/snipe` · `publish.yml` · `pypi` (checked 2026-10-29) |
+| 3 | Publish the GitHub Release `v0.2.0` — on the tag W-37 created | CI creates `snipe` on PyPI through its pending publisher, skips the six packs and everything npm already has, and attaches the checksums | ✅ 2026-10-29 — `snipe` 0.2.0 on PyPI (by hand, W-86/W-87), trusted; the failed v0.2.0 Release published nothing |
+| 4 | Check it as a user: a fresh venv, `pip install snipe && snipe --version`, `uvx snipe --version`, and the install smoke from the registry on the eight platforms | PyPI works for real | ✅ 2026-10-29 — fresh venv: `snipe` 0.2.0 and 0.3.0 install and run; `uvx snipe --version` → 0.3.0; `snipe-rules-python` and `-css` install by name; `snipe check` ran in a sibling repo (`snipe-playground`: 17 errors, 7 warnings). The eight-platform install is CI's job, not done here |
 | 5 | Write it down: an `IMPLEMENTATION.md` row, `RELEASING.md` §One time step 4 marked done, the README's preview note | the docs say PyPI is live | ✅ 2026-10-29 — README, RELEASING.md, IMPLEMENTATION |
 
-**Arpit, 2026-10-25:** *"All codelaw npm packages are published. The PyPI
+**Arpit, 2026-10-25:** *"All snipe npm packages are published. The PyPI
 packages will take 2 to 3 days because there is a limit of 4 packages per day to
 be published by hand. … For PyPI packages to be published, create just one work
 item, merge everything into it, and keep it blocked until and while I'm trying
@@ -48,32 +48,32 @@ steps 4–5.
 ```bash
 # 1 · the four packs still to create — four new projects a day at most
 #     (the 0.2.0 wheels, built by `build-packs.py --release`, byte-identical to CI's)
-twine upload --skip-existing dist/pypi/codelaw_rules_{html,js,python,react}-0.2.0-py3-none-any.whl
+twine upload --skip-existing dist/pypi/snipe_rules_{html,js,python,react}-0.2.0-py3-none-any.whl
 
 # 2 · each of the six projects: Settings → Publishing → add a trusted publisher
-#     owner arpitarya · repository codelaw · workflow publish.yml · environment pypi
+#     owner arpitarya · repository snipe · workflow publish.yml · environment pypi
 
 # 3 · after W-37 has made the v0.2.0 tag and npm is live
 #     the notes are CHANGELOG's 0.2.0 section, word for word (RELEASING.md step 3)
 awk '/^## 0\.2\.0/{f=1;next} /^## /{f=0} f' CHANGELOG.md | awk 'NF||p{p=1;print}' > /tmp/v0.2.0-notes.md
-gh release create v0.2.0 -R arpitarya/codelaw --verify-tag --title "v0.2.0 — the rule packs, one per ecosystem" --notes-file /tmp/v0.2.0-notes.md
+gh release create v0.2.0 -R arpitarya/snipe --verify-tag --title "v0.2.0 — the rule packs, one per ecosystem" --notes-file /tmp/v0.2.0-notes.md
 ```
 
 - **Step 3 must wait for step 2 on all six.** The release's PyPI job uploads with
   `skip-existing`, but a project with no trusted publisher refuses the token
   before "already exists" is ever checked.
-- **`codelaw` itself is never uploaded by hand.** Its pending publisher
+- **`snipe` itself is never uploaded by hand.** Its pending publisher
   (registered 2026-10-25) is used up by the first CI upload, which creates it.
 
-**Unblocked 2026-10-29:** `codelaw` 0.2.0 is on PyPI with its eight platform wheels and the six packs; step 4 (the user check: a fresh venv, `pip install codelaw`, `uvx codelaw --version`, a pack by name, on the platforms) and step 5 are next.
+**Unblocked 2026-10-29:** `snipe` 0.2.0 is on PyPI with its eight platform wheels and the six packs; step 4 (the user check: a fresh venv, `pip install snipe`, `uvx snipe --version`, a pack by name, on the platforms) and step 5 are next.
 
 ## Definition of done
 
-- The seven PyPI projects show 0.2.0: `codelaw` with its eight platform wheels,
+- The seven PyPI projects show 0.2.0: `snipe` with its eight platform wheels,
   each pack with one wheel.
-- Each project's *Publishing* page lists `arpitarya/codelaw` · `publish.yml` · `pypi`.
+- Each project's *Publishing* page lists `arpitarya/snipe` · `publish.yml` · `pypi`.
 - Step 4's checks pass; step 5's rows are written.
-- **The install from the registries on the eight platforms** (from W-37, 2026-10-25): `codelaw` and a pack by name, from npm and from PyPI, `codelaw --version` on each — a CI job, since `scripts/smoke.sh` installs only from a staging index.
+- **The install from the registries on the eight platforms** (from W-37, 2026-10-25): `snipe` and a pack by name, from npm and from PyPI, `snipe --version` on each — a CI job, since `scripts/smoke.sh` installs only from a staging index.
 
 ## Hazards
 

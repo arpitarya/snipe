@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** An assertion on a constant checks nothing about the page.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

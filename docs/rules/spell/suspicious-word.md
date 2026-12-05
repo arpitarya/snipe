@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-spell` (npm) · `codelaw-rules-spell` (PyPI) |
+| **Pack** | `@snipe/rules-spell` (npm) · `snipe-rules-spell` (PyPI) |
 | **Languages** | TOML |
-| **Turned on by** | `codelaw:spell/strict` at `warn` |
+| **Turned on by** | `snipe:spell/strict` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (only the team knows whether an accepted word is a real name or a misspelling it waved through) |
@@ -17,32 +17,32 @@
 
 ## What it checks
 
-An entry of `[spell] words` in the root `codelaw.toml` is itself on the known-typo list (`recieve`), or is no dictionary word yet one edit from a common one (`lenth`, one letter from `length`). Every `spell/*` rule accepts the words in that list, so a misspelling there is accepted everywhere it appears.
+An entry of `[spell] words` in the root `snipe.toml` is itself on the known-typo list (`recieve`), or is no dictionary word yet one edit from a common one (`lenth`, one letter from `length`). Every `spell/*` rule accepts the words in that list, so a misspelling there is accepted everywhere it appears.
 
 **Why:** a word list grows by people pasting in whatever the checker flagged; one typo in it silences the check for the whole project.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-spell
-pip install codelaw-rules-spell
+npm install --save-dev @snipe/rules-spell
+pip install snipe-rules-spell
 ```
 
-**Then extend a preset that turns it on** — `codelaw:spell/strict` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:spell/strict` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:spell/strict"]
+extends = ["snipe:spell/strict"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -68,7 +68,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -82,13 +82,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "spell/suspicious-word" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "spell/suspicious-word": {"severity": "warn"}
     }
@@ -98,15 +98,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **TOML:** `# codelaw-ignore spell/suspicious-word: <reason>`
-- **Dated:** `# codelaw-ignore spell/suspicious-word expires=2026-12-31 by=you@example.com: <reason>`
+- **TOML:** `# snipe-ignore spell/suspicious-word: <reason>`
+- **Dated:** `# snipe-ignore spell/suspicious-word expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule spell/suspicious-word --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule spell/suspicious-word --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -114,16 +114,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain spell/suspicious-word       # what it wants, why, how to fix
-codelaw check --rule spell/suspicious-word  # only this rule
-codelaw config --print --for <file>         # the resolved setting, and where it came from
+snipe explain spell/suspicious-word       # what it wants, why, how to fix
+snipe check --rule spell/suspicious-word  # only this rule
+snipe config --print --for <file>         # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
 1. Search the project for the word (`git grep -n -i recieve`).
 2. If it is a misspelling, fix it where it appears and take it out of `[spell] words`.
-3. If it is right (a name that looks like a typo), keep it and excuse the line: `# codelaw-ignore spell/suspicious-word: <reason>`.
+3. If it is right (a name that looks like a typo), keep it and excuse the line: `# snipe-ignore spell/suspicious-word: <reason>`.
 
 ## Examples
 
@@ -131,14 +131,14 @@ codelaw config --print --for <file>         # the resolved setting, and where it
 
 #### Don't
 
-```toml path="codelaw.toml"
+```toml path="snipe.toml"
 [spell]
 words = ["recieve", "kubectl"]
 ```
 
 #### Do
 
-```toml path="codelaw.toml"
+```toml path="snipe.toml"
 [spell]
 words = ["kubectl"]
 ```

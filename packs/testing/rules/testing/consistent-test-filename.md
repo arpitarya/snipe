@@ -15,7 +15,7 @@ A file holding tests is named `<name>.test.<ext>`, not `<name>.spec.<ext>` (the 
 
 **Why:** One naming pattern lets the runner's `include`, the editor and CI find every test file the same way.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ Inside an `async def`, a call reaches the file system through `os.path` (`os.pat
 
 **Why:** A file-system call blocks the event loop for every other task while the disk answers.
 
-```codelaw
+```snipe
 utils:
   pure: {regex: '^(altsep|anchor|as_posix|as_uri|basename|commonpath|commonprefix|curdir|defpath|devnull|dirname|drive|expandvars|extsep|genericpath|is_absolute|is_relative_to|is_reserved|isabs|join|joinpath|match|name|normcase|open|os|pardir|parent|parents|parts|pathsep|relative_to|root|samestat|sep|split|splitdrive|splitext|splitroot|stem|suffix|suffixes|supports_unicode_filenames|sys|with_name|with_segments|with_stem|with_suffix)$'}
 match:

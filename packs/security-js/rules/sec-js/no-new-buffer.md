@@ -14,7 +14,7 @@ Buffers are made with `Buffer.from`, `Buffer.alloc` or `Buffer.allocUnsafe`, nev
 
 **Why:** `new Buffer(n)` returns uninitialised memory that can hold secrets from earlier requests, and `new Buffer(x)` means two things by the type of `x` (CWE-119); `noAssert` skips the bounds check.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

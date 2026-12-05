@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `new Boolean(false)` is an object, so it is truthy; wrapper objects behave unlike their primitives everywhere.
 
-```codelaw
+```snipe
 match:
   pattern: new $W($$$A)
 constraints:

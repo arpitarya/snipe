@@ -15,14 +15,14 @@ since: 0.3.0
 
 **Why:** A consistent scheme makes names predictable across a codebase.
 
-```codelaw
+```snipe
 native: scss/dollar-variable-pattern
 ```
 
 ## How to fix
 
-1. `codelaw fix` renames the variable to kebab-case here and in every file that uses it.
-2. Where the rename is a suggestion (a user reaches the file some other way), check the diff and accept it with `codelaw fix --unsafe`.
+1. `snipe fix` renames the variable to kebab-case here and in every file that uses it.
+2. Where the rename is a suggestion (a user reaches the file some other way), check the diff and accept it with `snipe fix --unsafe`.
 3. A pattern that isn't kebab-case, or a new name already taken, offers no rename: rename it and every use by hand.
 
 ## Examples

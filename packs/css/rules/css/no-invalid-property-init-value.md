@@ -14,7 +14,7 @@ In an `@property` rule, `initial-value` is a value its `syntax` descriptor accep
 
 **Why:** A registered property whose initial value does not fit its syntax is invalid at parse time: the whole `@property` rule is dropped and the custom property stays unregistered.
 
-```codelaw
+```snipe
 native: css/no-invalid-property-init-value
 ```
 

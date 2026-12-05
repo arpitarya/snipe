@@ -15,7 +15,7 @@ A value from the request is not passed to `HttpResponse`, `make_response` or `HT
 
 **Why:** The page then contains whatever the client sent, including a script (CWE-79). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   any:
     - { pattern: 'HttpResponse($V)' }

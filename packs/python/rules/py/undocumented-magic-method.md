@@ -15,7 +15,7 @@ A dunder method of a public class (`__eq__`, `__len__`, …), other than `__init
 
 **Why:** A docstring is what `help()`, editors and generated documentation show; a public name without one makes its reader guess.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   has: {field: name, regex: '^__\w+__$', not: {regex: '^__(init|new|call)__$'}}

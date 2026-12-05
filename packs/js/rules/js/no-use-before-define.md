@@ -15,7 +15,7 @@ A reference that comes, in source order, before the declaration it resolves to i
 
 **Why:** A `let`, `const` or `class` read before its line throws; a hoisted `var` reads `undefined`; and code is easier to follow when names are defined first.
 
-```codelaw
+```snipe
 native: js/no-use-before-define
 ```
 

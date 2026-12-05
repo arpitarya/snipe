@@ -14,7 +14,7 @@ An `assert` tests a condition, not a parenthesised `(condition, message)` tuple.
 
 **Why:** A non-empty tuple is always true, so the assert can never fail.
 
-```codelaw
+```snipe
 native: py/assert-tuple
 ```
 

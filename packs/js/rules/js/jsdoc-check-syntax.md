@@ -13,7 +13,7 @@ An optional `@param` or `@property` is written `{Type} [name]`, not with Closure
 
 **Why:** `{Type=}` is Google Closure syntax; JSDoc and TypeScript tooling read the bracketed name, so the trailing `=` is either ignored or misread.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

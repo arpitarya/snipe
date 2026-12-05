@@ -13,7 +13,7 @@ A multibyte character can be split between two chunks of a fetch body. Decoding 
 
 **Why:** The text is right for ASCII and wrong for `€`, so tests pass and users see `���`.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   pattern: "$D.decode($C)"

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Awaiting a non-promise only delays the code by a tick.
 
-```codelaw
+```snipe
 match:
   pattern: "await $X"
 constraints:

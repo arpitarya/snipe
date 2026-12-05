@@ -14,7 +14,7 @@ Styles live in a linked stylesheet, not a `<style>` element.
 
 **Why:** Inline styles can't be cached or shared, and a strict Content-Security-Policy blocks them.
 
-```codelaw
+```snipe
 native: html/no-style-tag
 ```
 

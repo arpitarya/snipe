@@ -14,7 +14,7 @@ A `%` format string with two or more positional placeholders is applied to a tup
 
 **Why:** A dict is a single value, so Python raises `TypeError: not enough arguments`.
 
-```codelaw
+```snipe
 native: py/percent-format-expected-sequence
 ```
 

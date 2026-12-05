@@ -14,7 +14,7 @@ A parameter of an instance method (other than `self`) is used in its body. Names
 
 **Why:** An unused parameter is dead input that callers must still pass.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^[a-zA-Z]\w*$'

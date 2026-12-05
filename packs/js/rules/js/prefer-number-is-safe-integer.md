@@ -13,7 +13,7 @@ A test that a number is an integer within the safe range is `Number.isSafeIntege
 
 **Why:** The built-in names the check and keeps the bound right.
 
-```codelaw
+```snipe
 match:
   pattern: "Number.isInteger($X) && Math.abs($X) <= Number.MAX_SAFE_INTEGER"
 message: "Use `Number.isSafeInteger($X)`"

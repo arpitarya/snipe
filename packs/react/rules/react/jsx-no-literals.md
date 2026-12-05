@@ -14,7 +14,7 @@ JSX holds no literal text between tags; text comes from an expression, such as a
 
 **Why:** Bare strings in markup are what makes a UI hard to translate later; this rule is for projects that translate.
 
-```codelaw
+```snipe
 match:
   kind: jsx_text
   regex: '\S'

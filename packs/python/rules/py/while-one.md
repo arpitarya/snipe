@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `True` says the loop runs until a `break`.
 
-```codelaw
+```snipe
 match:
   kind: integer
   regex: '^1$'

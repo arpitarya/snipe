@@ -14,7 +14,7 @@ Three shapes are reported. A regular expression with both `g` and `y` (literal o
 
 **Why:** A global expression remembers where its last match ended; code that forgets this skips matches or loops forever.
 
-```codelaw
+```snipe
 native: js/stateful-regex
 ```
 

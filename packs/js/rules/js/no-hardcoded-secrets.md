@@ -14,7 +14,7 @@ A variable or property whose name ends in `secret`, `token`, `apiKey`, `accessKe
 
 **Why:** A committed secret is readable by everyone with the repository and stays in its history.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: variable_declarator

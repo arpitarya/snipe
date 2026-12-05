@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Template injection is code execution.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

@@ -12,7 +12,7 @@ since: 0.3.0
 
 **Why:** Every value other than `null` and `false` is truthy in Sass, so testing the value says the same thing in fewer words.
 
-```codelaw
+```snipe
 native: scss/at-if-no-null
 ```
 

@@ -13,7 +13,7 @@ Vitest's utility object is used as `vi` (`vi.fn()`, `vi.mock()`), not by its ali
 
 **Why:** Both names are the same object; one name keeps the suite searchable.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

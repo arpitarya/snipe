@@ -26,7 +26,7 @@ ball: none
 
 ## Goal
 
-Every upstream rule that does nothing in its default configuration ships in codelaw as a rule a project switches on by giving it its option. With no option it is silent: no finding, no warning about the missing option. It is its own class, so it never counts as a missing port in W-139.
+Every upstream rule that does nothing in its default configuration ships in snipe as a rule a project switches on by giving it its option. With no option it is silent: no finding, no warning about the missing option. It is its own class, so it never counts as a missing port in W-139.
 
 ## The rows
 
@@ -52,11 +52,11 @@ Not here: `js/key-name-casing` and `js/require-frontmatter-fields` (W-139's own 
 
 **The shape** (SR-RULE-FORMAT decision 2e): the option is declared with an empty default and a type from decision 2's list (a list of objects is an `object` keyed by a name the project chooses); the rule names its options in `NativeRule::needs_options`, and the engine asks it about no node, and builds no semantic model for it, while none holds a value; silent means no finding and no warning that the option is missing (a value that cannot be used is reported once, on the file's first node); `preview`, in no preset; examples carry `options=`, and each `.cases.md` has a case with no option that expects `(none)`; corpus count 0.
 
-**The 18 rules**, `crates/codelaw-native/src/options_only/`: `js/id-denylist`, `js/id-match`, `js/id-match-unicorn`, `js/no-restricted-syntax` (ast-grep patterns and tree-sitter kinds stand for ESLint's ESTree selectors), `js/no-implicit-globals` (`script`: the files that are classic scripts), `js/comment-regex`, `js/file-header`, `js/consistent-function-style`, `js/import-prefer-namespace-import`, `js/import-no-restricted-paths` (`zones`, named), `js/string-content`, `js/jsdoc-match-name`, `js/jsdoc-no-missing-syntax`, `js/jsdoc-no-restricted-syntax`, `js/jsdoc-require-tags`, `js/jsdoc-text-escaping`, `node/no-restricted-import`, `node/no-restricted-require`. Each page says what it reads of upstream and what it does not.
+**The 18 rules**, `crates/snipe-native/src/options_only/`: `js/id-denylist`, `js/id-match`, `js/id-match-unicorn`, `js/no-restricted-syntax` (ast-grep patterns and tree-sitter kinds stand for ESLint's ESTree selectors), `js/no-implicit-globals` (`script`: the files that are classic scripts), `js/comment-regex`, `js/file-header`, `js/consistent-function-style`, `js/import-prefer-namespace-import`, `js/import-no-restricted-paths` (`zones`, named), `js/string-content`, `js/jsdoc-match-name`, `js/jsdoc-no-missing-syntax`, `js/jsdoc-no-restricted-syntax`, `js/jsdoc-require-tags`, `js/jsdoc-text-escaping`, `node/no-restricted-import`, `node/no-restricted-require`. Each page says what it reads of upstream and what it does not.
 
 **Not 19:** `js/name-replacements` is in the item's list, but upstream runs it on a built-in table of about a hundred names, so it does not do nothing by default; W-139 slice 36 built it that way (801 findings in the corpus), and its ledger row stays a built port.
 
-**Checks:** `codelaw test packs/js` and `packs/node` 0 failed; `cargo test -p codelaw-native options_only` and `-p codelaw-cli --test options_only`; `cargo clippy -p codelaw-native -p codelaw-engine -- -D warnings`.
+**Checks:** `snipe test packs/js` and `packs/node` 0 failed; `cargo test -p snipe-native options_only` and `-p snipe-cli --test options_only`; `cargo clippy -p snipe-native -p snipe-engine -- -D warnings`.
 
 ## Blockers
 
@@ -69,7 +69,7 @@ SR-RULE-FORMAT (how a rule reads its `[rules]` options) and SR-RULE-PACKS (the c
 ## Hazards
 
 - W-139's js strand holds `packs/js` files while it is open: claim only these rules' files.
-- A rule that reports "option missing" is not silent. Upstream jsdoc rules do that; codelaw's do not.
+- A rule that reports "option missing" is not silent. Upstream jsdoc rules do that; snipe's do not.
 
 ## Reference
 

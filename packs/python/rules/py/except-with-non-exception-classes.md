@@ -14,7 +14,7 @@ An `except` clause names exception classes (or tuples of them), not literals or 
 
 **Why:** Catching anything else raises `TypeError` the moment an exception reaches the handler.
 
-```codelaw
+```snipe
 native: py/except-with-non-exception-classes
 ```
 

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The `operator` functions say what the lambda does, and are faster.
 
-```codelaw
+```snipe
 match:
   pattern: "lambda $X: $X[$K]"
 constraints:

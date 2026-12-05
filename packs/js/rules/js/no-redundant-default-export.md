@@ -14,7 +14,7 @@ since: 0.5.1
 
 **Why:** Two ways to import one binding invite two spellings across the project, and tools that rename the export have to find both.
 
-```codelaw
+```snipe
 native: js/no-redundant-default-export
 ```
 

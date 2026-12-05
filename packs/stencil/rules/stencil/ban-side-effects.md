@@ -20,7 +20,7 @@ changes that list).
 **Why:** Stencil's compiler loads modules to analyse them and bundles them lazily, so a call that runs
 on import runs at a time no one chose, and may not run at all when a bundle is split.
 
-```codelaw
+```snipe
 native: stencil/ban-side-effects
 ```
 

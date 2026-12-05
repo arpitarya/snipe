@@ -14,7 +14,7 @@ An exception is not raised with a `%` format string and its values as separate a
 
 **Why:** Exceptions do not format their arguments; the message shows the raw tuple.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: arguments, all: [{has: {nthChild: 1, kind: string, regex: '%[-#0 +]*\d*(\.\d+)?[sdirfgx]'}}, {has: {nthChild: 2, not: {kind: keyword_argument}}}]}

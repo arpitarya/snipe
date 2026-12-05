@@ -14,7 +14,7 @@ In a class that has no base other than `object` and a `__slots__` of string lite
 
 **Why:** Assigning an attribute that is not in `__slots__` raises `AttributeError` when the object is created.
 
-```codelaw
+```snipe
 native: py/non-slot-assignment
 ```
 

@@ -14,7 +14,7 @@ A `try` whose body ends in `return`, after other statements, and that has an `ex
 
 **Why:** Only the statements that can raise belong in the `try`; the `return` in it widens what the handler catches.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   nthChild: {position: 1, reverse: true}

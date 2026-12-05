@@ -13,7 +13,7 @@ Code tests for `NaN` with `Number.isNaN(x)`, never by comparing with `NaN`.
 
 **Why:** `NaN` is not equal to anything, itself included, so `x === NaN` is always false.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   has:

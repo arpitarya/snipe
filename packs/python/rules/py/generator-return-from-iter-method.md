@@ -13,7 +13,7 @@ A method `__iter__(self)` annotated `Generator`, or `Generator[T, None, None]` (
 
 **Why:** A caller of `iter()` gets an iterator and can only call `next()` on it; `Generator` promises `send()` and `throw()` too, which the class does not mean to offer.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

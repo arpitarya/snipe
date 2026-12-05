@@ -15,7 +15,7 @@ A method of a public class whose name does not start with `_` — `__call__` and
 
 **Why:** A docstring is what `help()`, editors and generated documentation show; a public name without one makes its reader guess.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   has: {field: name, regex: '^([^_]|__(call|new)__$)'}

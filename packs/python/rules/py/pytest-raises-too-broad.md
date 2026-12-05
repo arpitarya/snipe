@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A broad exception is raised for many reasons; without `match` the test passes when the code fails for another one.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

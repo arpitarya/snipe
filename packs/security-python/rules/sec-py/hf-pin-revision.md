@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** Without a revision the code runs whatever the repository's `main` branch holds today, so a change there reaches production unreviewed (CWE-494).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

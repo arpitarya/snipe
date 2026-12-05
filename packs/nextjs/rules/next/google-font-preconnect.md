@@ -13,7 +13,7 @@ A `<link>` to `fonts.gstatic.com` has `rel="preconnect"`.
 
 **Why:** Preconnecting opens the connection to the font host early, so the font file starts downloading sooner.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

@@ -53,14 +53,14 @@ or re-indenting a block it unwraps.
 
 **The design, in three tiers, cheapest first:**
 
-1. **ast-grep's own `transform:`**, beside `match:`. codelaw already runs on
+1. **ast-grep's own `transform:`**, beside `match:`. snipe already runs on
    `ast-grep-config` (L11 D-03). Its `replace` (a regex over a capture),
    `substring` and `convert` (camelCase, kebab-case, upper and lower) give new
    captures to the template. That is no new dependency and no new syntax of
-   codelaw's own. It covers `dom-node-dataset`, `prefer-string-starts-ends-with`,
+   snipe's own. It covers `dom-node-dataset`, `prefer-string-starts-ends-with`,
    `no-console-spaces`, `escape-case` and the case changes the naming rules
    need (§2.2).
-2. **A small, closed set of codelaw filters** for what `transform:` can't do,
+2. **A small, closed set of snipe filters** for what `transform:` can't do,
    each a pure Rust function with its own tests ([SR-RULE-FORMAT](../../records/0112_rule-format.md)
    decision 3b already has `|trim` and `|lower-first`):
    - `|map(==:===, !=:!==)`: a token table. It covers `eqeqeq`, `operator-assignment`,
@@ -102,11 +102,11 @@ or re-indenting a block it unwraps.
 **Records.** SR-RULE-FORMAT decisions 3b and 3c.
 **Prior art.** ast-grep's `transform:` is the base. ESLint and Ruff compute
 every fix in code (a JavaScript or Rust function per rule). The filters keep
-codelaw's fixes declarative, and so readable by an agent.
+snipe's fixes declarative, and so readable by an agent.
 
 ### 2.2 · Cross-file edits — 34 rules
 
-**What's missing.** A `TextEdit` has no path (`codelaw-core` `diagnostic.rs`),
+**What's missing.** A `TextEdit` has no path (`snipe-core` `diagnostic.rs`),
 so every fix lives in the finding's own file. Two different needs hide under
 one label.
 
@@ -125,7 +125,7 @@ The fix stays local but needs facts from elsewhere:
 - and what a `/// <reference>` provides (`ts/triple-slash-reference`).
 
 The project graph already holds the facts: every file's decls, exports,
-imports, CSS classes and class tokens (`codelaw-graph` `facts.rs`). Native
+imports, CSS classes and class tokens (`snipe-graph` `facts.rs`). Native
 rules already get a read-only view of other files (`NativeContext.file`). The
 change is to give fix steps the graph: `NativeContext` gains `graph`, and
 `match:` fixes gain one read-only lookup, `$GRAPH.exports(<module>)`.
@@ -170,7 +170,7 @@ mark sits in bytes the text never sees.
   reference. The write is all-or-nothing: every file, or none.
 - **Surfaces.** A multi-file fix never runs on save or from the agent's
   per-edit hook, because it rewrites files nobody has open (W-163's `on_edit`,
-  forced `false`). `codelaw fix` applies it, and LSP offers it as a code
+  forced `false`). `snipe fix` applies it, and LSP offers it as a code
   action.
 
 **Records.** SR-LAW-4 decisions 8, 9, 10 and 12 (needs a ruling, §5);
@@ -213,7 +213,7 @@ doesn't contain**, such as `prefer-for-of`'s loop variable or
 **The design.**
 
 - `rename-symbol: { scope: binding }` uses the semantic model's scopes
-  (`codelaw-semantic`).
+  (`snipe-semantic`).
 - `$FRESH(<base>)` gives the first of `base`, `base2`, … that no enclosing or
   inner scope declares or references, and that isn't a global.
 - If any name would collide, the step is refused and the finding drops to
@@ -279,7 +279,7 @@ no code fixes yet, which is why `ts/type-error` waits on W-105, not here.
 ### 2.7 · Action tags pinned to SHAs — 1 rule
 
 `data/gha-pin-sha` needs the commit a tag points to. That takes the network,
-and the engine never uses it (L5). The fix: `codelaw deps refresh`, the one
+and the engine never uses it (L5). The fix: `snipe deps refresh`, the one
 networked command, records each action tag's SHA in the deps snapshot. The
 rule then reads the snapshot offline and offers `suggest`. If the snapshot has
 no entry, the finding stays `manual`.
@@ -349,7 +349,7 @@ makes.
 - **Class tokens are guesses.** The graph's `class_tokens` are words that may
   name a class. A rename built on them is `suggest`, always.
 - **Type information sits on W-105's path** (the project's own TypeScript via
-  `codelaw-types`). Build on it, not beside it.
+  `snipe-types`). Build on it, not beside it.
 - **L8.** 2.2a makes some single-file rules read the graph. Measure the
   `check` budget before and after.
 - **Two capabilities in one rule.** `no-undef` and `jsx-no-undef` move only

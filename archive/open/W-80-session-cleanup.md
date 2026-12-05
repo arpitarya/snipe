@@ -22,7 +22,7 @@ Filed at the end of session `f331dbc4-9f91-493d-969e-2e3c84cac30b`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-77` — 7 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-77` — 7 modified, staged, deleted or untracked files
 
 ## Outcome (2026-10-27, Claude Code Opus 5.5, on Arpit's order)
 

@@ -13,7 +13,7 @@ A class that subclasses `dict` is written as a subclass of `collections.UserDict
 
 **Why:** The builtins' methods bypass overridden ones (`update` ignores your `__setitem__`); the `User*` classes don't.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^dict$'

@@ -15,7 +15,7 @@ An element written in an array literal, or returned by a `.map()` callback, has 
 **Why:** Without keys, React can't match list items between renders, which loses state and re-
 renders more than it must.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_element

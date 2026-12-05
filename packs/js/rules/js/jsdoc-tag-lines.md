@@ -12,7 +12,7 @@ A JSDoc block has no blank line between its description and the first tag, betwe
 
 **Why:** A blank line splits a tag from the description that introduces it in some tools' output, and the layout is one a formatter can hold the whole codebase to.
 
-```codelaw
+```snipe
 native: js/jsdoc-tag-lines
 ```
 

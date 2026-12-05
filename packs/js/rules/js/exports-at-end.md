@@ -14,7 +14,7 @@ Declarations are written without `export`, and the module's exports are listed i
 
 **Why:** A reader or an agent sees the module's whole public API in one place.
 
-```codelaw
+```snipe
 match:
   kind: export_statement
   has: { field: declaration, pattern: $DECL }

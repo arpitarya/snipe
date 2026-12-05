@@ -14,7 +14,7 @@ A template does not turn escaping off: Handlebars `{{{ }}}`, Jinja and Nunjucks 
 
 **Why:** The value is written into the page as markup, so any part of it a user controls is cross-site scripting.
 
-```codelaw
+```snipe
 native: sec-html/no-unsafe-template-interpolation
 ```
 

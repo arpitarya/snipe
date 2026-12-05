@@ -13,7 +13,7 @@ A JSDoc type does not use the empty object type `{}` (as `{{}}` or inside a gene
 
 **Why:** `{}` does not mean "an empty object": it accepts every value except `null` and `undefined`, so it checks nothing.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

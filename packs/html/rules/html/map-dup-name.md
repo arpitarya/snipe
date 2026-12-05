@@ -13,7 +13,7 @@ No two `<map>` elements share a `name`.
 
 **Why:** An image's `usemap` picks one by name, so the other map is unreachable.
 
-```codelaw
+```snipe
 native: html/map-dup-name
 ```
 

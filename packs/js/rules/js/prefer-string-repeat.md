@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `repeat` names the operation.
 
-```codelaw
+```snipe
 match:
   pattern: "new Array($N + 1).join($S)"
 message: "Use `.repeat()`"

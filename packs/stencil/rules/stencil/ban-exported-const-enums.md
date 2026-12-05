@@ -13,7 +13,7 @@ An exported enum is a plain `enum`, not a `const enum`.
 **Why:** A `const enum` is erased at compile time, so code that imports it from the built bundle
 finds nothing.
 
-```codelaw
+```snipe
 native: stencil/ban-exported-const-enums
 ```
 

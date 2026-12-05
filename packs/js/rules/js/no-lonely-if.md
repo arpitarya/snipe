@@ -12,7 +12,7 @@ An `else` block whose only statement is an `if` is written as `else if`.
 
 **Why:** The extra block and indentation say nothing the `else if` form doesn't, and hide that the branches are one chain.
 
-```codelaw
+```snipe
 
 match:
   kind: else_clause

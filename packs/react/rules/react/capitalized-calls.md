@@ -14,7 +14,7 @@ Inside a component or hook, a capitalised function — a component, by React's n
 
 **Why:** Calling a component runs its hooks inside the caller's, which breaks the rules of hooks the moment the call is conditional, and skips its own memoisation.
 
-```codelaw
+```snipe
 utils:
   comp-or-hook:
     any:

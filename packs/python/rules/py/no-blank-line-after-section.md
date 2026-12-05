@@ -12,7 +12,7 @@ A section of a docstring that is followed by another section ends with a blank l
 
 **Why:** The blank line is what ends a section's content; without it the next header reads as one more line of it.
 
-```codelaw
+```snipe
 native: py/no-blank-line-after-section
 ```
 

@@ -12,7 +12,7 @@ An empty deque is `deque()`, not `deque([])` or `deque(())`.
 
 **Why:** The empty literal builds and throws away an object to say nothing.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

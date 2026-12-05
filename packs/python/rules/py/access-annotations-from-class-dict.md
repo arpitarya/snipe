@@ -13,7 +13,7 @@ A class's annotations are read with `inspect.get_annotations(cls)`, not `cls.__d
 
 **Why:** From Python 3.14 annotations are evaluated lazily and are not in `__dict__`.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $C.__dict__["__annotations__"]

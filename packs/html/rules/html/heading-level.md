@@ -18,7 +18,7 @@ The first heading is `<h1>`, there is one `<h1>`, and each heading is at most on
 
 **Why:** Screen-reader users navigate the heading outline; a skipped level looks like missing content.
 
-```codelaw
+```snipe
 native: html/heading-level
 ```
 

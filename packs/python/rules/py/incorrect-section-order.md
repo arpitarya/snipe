@@ -14,7 +14,7 @@ The sections of a docstring follow the convention's order: for Google style `Arg
 
 **Why:** A fixed order lets a reader (and a tool) find a section without scanning the docstring.
 
-```codelaw
+```snipe
 native: py/incorrect-section-order
 ```
 

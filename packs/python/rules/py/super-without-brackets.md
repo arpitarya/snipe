@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `super` without the call is the builtin type, and the attribute lookup fails.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   has: {field: object, kind: identifier, regex: '^super$'}

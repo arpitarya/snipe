@@ -13,7 +13,7 @@ A form holding a password field sets `method="post"` and does not post to an `ht
 
 **Why:** A form with no `method` or with `method="get"` puts the password in the URL, where history, logs and referrers keep it; an `http:` action sends it in the clear.
 
-```codelaw
+```snipe
 native: sec-html/password-form-post
 ```
 

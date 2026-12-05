@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The side-by-side bench (W-99): codelaw beside ESLint, Prettier, Biome,
+"""The side-by-side bench (W-99): snipe beside ESLint, Prettier, Biome,
 oxlint and Ruff on L8 decision 2's three pinned repos, on one machine.
 
     bench-rivals.py --self-test          the table is well-formed (no network)
@@ -13,7 +13,7 @@ oxlint and Ruff on L8 decision 2's three pinned repos, on one machine.
 
 perf/rivals.toml is the table: per tool its exact version, its licence, its
 row in L11's list, how it is installed, the config it runs with and the
-command for lint and for format. The method is `codelaw bench`'s
+command for lint and for format. The method is `snipe bench`'s
 (SR-CLI-MCP decision 10): `--runs` runs (10 by default), the first
 discarded, the median and nearest-rank p95 of the rest, spawn to exit.
 Cold is a fresh, empty cache folder per run; warm is a cache primed by one
@@ -23,15 +23,15 @@ none). A tool with no cache is reported cold only.
 Each tool gets its own copy of each repo — without the repo's own configs
 for any of these tools (`[bench] strip`) — with the tool's config written at
 its root, so every tool runs its recommended preset on the same files.
-codelaw's packs are installed beside the copies, as a user's npm and Python
-installs hold them. Because each tool covers different languages, codelaw is
+snipe's packs are installed beside the copies, as a user's npm and Python
+installs hold them. Because each tool covers different languages, snipe is
 also timed with `--lang` set to each rival's languages: compare a rival with
 that row.
 
 NO RIVAL RUNS BEFORE THE DECIDER RATIFIES IT (L11). `install` and `run`
 refuse a tool whose row (`l11`) is not in L11's list as `ratified …` at the
 table's version; that list, not this script or CI, is the switch. Until
-then `run` times codelaw alone — the dry run — and `gate` tells
+then `run` times snipe alone — the dry run — and `gate` tells
 bench-rivals.yml to skip. Numbers from here are context rows for L8
 §Measurements, never a budget. The standard library only, Python 3.11.
 """
@@ -57,7 +57,7 @@ TABLE = ROOT / "perf" / "rivals.toml"
 L11 = ROOT / "records" / "0013_LAW-11-dependencies.md"
 PACKS = ROOT / "packs"
 OPS = ("lint", "format")
-# codelaw's `--lang` names (crates/codelaw-lang), for the table's self-test.
+# snipe's `--lang` names (crates/snipe-lang), for the table's self-test.
 LANGS = {"javascript", "jsx", "typescript", "tsx", "python", "json", "yaml", "toml", "markdown", "css", "scss", "html"}
 
 
@@ -78,7 +78,7 @@ def l11_state(tool):
     switch that lets a rival be installed or run."""
     row = tool["l11"]
     if row == "own":
-        return "own", "codelaw's own build"
+        return "own", "snipe's own build"
     line = next((l for l in L11.read_text(encoding="utf-8").splitlines() if re.match(rf"^\|\s*{re.escape(row)}\s*\|", l)), None)
     if line is None:
         return "absent", f"{row} is not in L11's list (records/0013_LAW-11-dependencies.md §3) — proposed in work/open/W-99-side-by-side-bench.md"
@@ -92,7 +92,7 @@ def l11_state(tool):
 
 
 def runnable(table, only=None):
-    """codelaw and every ratified rival, in table order; a rival named in
+    """snipe and every ratified rival, in table order; a rival named in
     `only` that is not ratified is refused, never skipped quietly."""
     out = []
     for name, tool in table["tool"].items():
@@ -111,8 +111,8 @@ def runnable(table, only=None):
 def self_test(table):
     errors = []
     tools = table.get("tool", {})
-    if "codelaw" not in tools:
-        errors.append("no [tool.codelaw]")
+    if "snipe" not in tools:
+        errors.append("no [tool.snipe]")
     for name, t in tools.items():
         for key in ("version", "licence", "l11", "rule_set", "languages", "cache", "ok_exit"):
             if key not in t:
@@ -126,9 +126,9 @@ def self_test(table):
                 errors.append(f"{name}.{op}: names {{cache}} but `cache = false`")
         if ("config" in t) != ("config_file" in t):
             errors.append(f"{name}: `config` and `config_file` go together")
-        if name == "codelaw":
+        if name == "snipe":
             if t.get("l11") != "own":
-                errors.append("codelaw: l11 = \"own\"")
+                errors.append("snipe: l11 = \"own\"")
             continue
         if not re.fullmatch(r"D-\d+", t.get("l11", "")):
             errors.append(f"{name}: l11 names a row, D-nn")
@@ -141,9 +141,9 @@ def self_test(table):
                 errors.append(f"{name}: `{spec}` is not an exact version")
         if not any(spec.endswith(t.get("version", "?")) for spec in specs):
             errors.append(f"{name}: no install spec is at `version` {t.get('version')}")
-        langs = set(t.get("codelaw_lang", "").split(","))
+        langs = set(t.get("snipe_lang", "").split(","))
         if not langs <= LANGS:
-            errors.append(f"{name}: codelaw_lang names {sorted(langs - LANGS)}, not codelaw languages")
+            errors.append(f"{name}: snipe_lang names {sorted(langs - LANGS)}, not snipe languages")
     corpus = {r["name"] for r in json.loads((ROOT / "scripts" / "corpus.json").read_text(encoding="utf-8"))["repos"]}
     for r in table["bench"]["repos"]:
         if r not in corpus:
@@ -167,7 +167,7 @@ def plan(table):
 
 
 def gate(table, github_output):
-    ratified = [n for n in runnable(table) if n != "codelaw"]
+    ratified = [n for n in runnable(table) if n != "snipe"]
     run = bool(ratified)
     print(f"run={'true' if run else 'false'} — ratified rivals: {', '.join(ratified) or 'none'}")
     if github_output:
@@ -183,7 +183,7 @@ def install(table, tools_dir, only=None):
     tools_dir.mkdir(parents=True, exist_ok=True)
     trees = {}
     for name in names:
-        if name == "codelaw":
+        if name == "snipe":
             continue
         t, at = table["tool"][name], tools_dir / name
         if at.exists():
@@ -206,7 +206,7 @@ def install(table, tools_dir, only=None):
 
 
 def bin_dir(table, name, tools_dir, binary):
-    if name == "codelaw":
+    if name == "snipe":
         return binary.parent
     t = table["tool"][name]
     at = tools_dir / name
@@ -231,11 +231,11 @@ def copy_repo(src, dst, strip):
 
 
 def install_packs(work):
-    """Every first-party pack where codelaw finds it: npm's under
+    """Every first-party pack where snipe finds it: npm's under
     `node_modules/` (found walking up from the project), the PyPI-only ones in
-    a site-packages folder named by CODELAW_SITE_PACKAGES."""
-    for pack in sorted(p for p in PACKS.iterdir() if (p / "codelaw-pack.toml").is_file()):
-        name = tomllib.loads((pack / "codelaw-pack.toml").read_text(encoding="utf-8"))["name"]
+    a site-packages folder named by SNIPE_SITE_PACKAGES."""
+    for pack in sorted(p for p in PACKS.iterdir() if (p / "snipe-pack.toml").is_file()):
+        name = tomllib.loads((pack / "snipe-pack.toml").read_text(encoding="utf-8"))["name"]
         to = work / "node_modules" / name if name.startswith("@") else work / "site-packages" / name.replace("-", "_")
         if to.exists():
             shutil.rmtree(to)
@@ -276,7 +276,7 @@ def once(cmd, cwd, env, ok_exit, logs, error_prefix=None):
 
 
 def measure(series, cmd, cwd, env, tool, runs, caches, logs, tools):
-    """`runs` timed runs, the first discarded (codelaw bench's method)."""
+    """`runs` timed runs, the first discarded (snipe bench's method)."""
     ok, prefix = tool["ok_exit"], tool.get("error_prefix")
     warm = caches / f"warm-{series.tool}-{series.op}-{series.repo}-{series.lang or 'all'}"
     if series.mode == "warm":
@@ -309,11 +309,11 @@ def run(table, args):
         die("--runs is at least 2: the first run is discarded")
     only = set(args.only.split(",")) if args.only else None
     names = runnable(table, only)
-    if "codelaw" not in names:
-        die("codelaw is the reference: it runs in every bench (add it to --only)")
+    if "snipe" not in names:
+        die("snipe is the reference: it runs in every bench (add it to --only)")
     binary = Path(args.binary).resolve()
     if not binary.is_file():
-        die(f"--binary {args.binary}: no such file (cargo build --release -p codelaw-cli)")
+        die(f"--binary {args.binary}: no such file (cargo build --release -p snipe-cli)")
     repos = args.repo or table["bench"]["repos"]
     out = Path(args.out).resolve()
     work, caches, logs = out / "work", out / "caches", out / "logs"
@@ -321,11 +321,11 @@ def run(table, args):
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True)
     install_packs(work)
-    env = {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "CODELAW_SITE_PACKAGES", "CODELAW_CACHE_DIR")}
-    env.update(NO_COLOR="1", CODELAW_SITE_PACKAGES=str(work / "site-packages"))
+    env = {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "SNIPE_SITE_PACKAGES", "SNIPE_CACHE_DIR")}
+    env.update(NO_COLOR="1", SNIPE_SITE_PACKAGES=str(work / "site-packages"))
     strip = set(table["bench"]["strip"])
     tools_dir = Path(args.tools).resolve()
-    rivals = {n: t for n, t in table["tool"].items() if n != "codelaw"}
+    rivals = {n: t for n, t in table["tool"].items() if n != "snipe"}
     results, files = [], {}
     for repo in repos:
         src = Path(args.corpus).resolve() / "repos" / repo
@@ -339,8 +339,8 @@ def run(table, args):
                 (cwd / tool["config_file"]).write_text(tool["config"].lstrip().replace("{tools}", str(tools_dir / name)), encoding="utf-8")
             bins = bin_dir(table, name, tools_dir, binary)
             modes = ("cold", "warm") if tool["cache"] else ("cold",)
-            # codelaw in full, then scoped to each rival's languages
-            scopes = [(None, None)] + ([(t["codelaw_lang"], r) for r, t in rivals.items()] if name == "codelaw" else [])
+            # snipe in full, then scoped to each rival's languages
+            scopes = [(None, None)] + ([(t["snipe_lang"], r) for r, t in rivals.items()] if name == "snipe" else [])
             for op in OPS:
                 if op not in tool:
                     continue
@@ -362,7 +362,7 @@ def run(table, args):
         "commit": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
         "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs" + (f", {os.environ['ImageOS']} {os.environ.get('ImageVersion', '')}".rstrip() if "ImageOS" in os.environ else ""),
         "runs": args.runs,
-        "dry_run": names == ["codelaw"],
+        "dry_run": names == ["snipe"],
         "tools": {n: {k: table["tool"][n][k] for k in ("version", "licence", "l11", "rule_set", "languages")} for n in names},
         "not_run": {n: l11_state(t)[1] for n, t in rivals.items() if n not in names},
         "repos": files,
@@ -380,7 +380,7 @@ def run(table, args):
 
 
 def markdown(r):
-    head = "DRY RUN — codelaw alone; no rival is ratified (L11)" if r["dry_run"] else "side by side"
+    head = "DRY RUN — snipe alone; no rival is ratified (L11)" if r["dry_run"] else "side by side"
     s = [f"### bench-rivals: {head}", "",
          f"{r['date']} · commit `{r['commit']}` · {r['machine']} · {r['runs']} runs per row, first discarded; median and nearest-rank p95, spawn to exit", ""]
     s += ["| tool | version | rule set | languages |", "|---|---|---|---|"]
@@ -392,7 +392,7 @@ def markdown(r):
         for row in (x for x in r["rows"] if x["repo"] == repo):
             scope = f"`--lang {row['lang']}` (vs {row['versus']})" if row["lang"] else "all its languages"
             s.append(f"| {row['tool']} | {row['op']} | {row['mode']} | {scope} | {row['median_ms']} | {row['p95_ms']} | {row['min_ms']} – {row['max_ms']} | {','.join(map(str, row['exits']))} |")
-    s += ["", "Context rows (L8 §Measurements), never a budget. A tool with no cache is cold only. Compare a rival with the codelaw row scoped to its languages."]
+    s += ["", "Context rows (L8 §Measurements), never a budget. A tool with no cache is cold only. Compare a rival with the snipe row scoped to its languages."]
     return "\n".join(s) + "\n"
 
 
@@ -410,7 +410,7 @@ def main():
     r.add_argument("--binary", required=True)
     r.add_argument("--corpus", default=str(ROOT / "target" / "corpus"), help="corpus.py fetch's --dir: repos are under <dir>/repos/")
     r.add_argument("--tools", default=str(ROOT / "target" / "bench-rivals" / "tools"))
-    r.add_argument("--only", help="comma-separated tools; codelaw is always one")
+    r.add_argument("--only", help="comma-separated tools; snipe is always one")
     r.add_argument("--repo", action="append", default=[], help="a repo in [bench] repos (repeatable); all three by default")
     r.add_argument("--runs", type=int, default=None)
     r.add_argument("--out", default=str(ROOT / "target" / "bench-rivals"))

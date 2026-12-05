@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-css-modules` (npm) |
+| **Pack** | `@snipe/rules-css-modules` (npm) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
-| **Turned on by** | `codelaw:css-modules/recommended` at `error` · `codelaw:css-modules/strict` at `error` |
+| **Turned on by** | `snipe:css-modules/recommended` at `error` · `snipe:css-modules/strict` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (`styles.x` is corrected to the module's class nearest in spelling, or one of the nearest when several tie (choices); a diff to accept, as adding the class may be what was meant. No near class offers no fix (SR-MULTI-FILE-FIXES)) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (`styles.x` is corrected to the module's class nearest in spelling, or one of the nearest when several tie (choices); a diff to accept, as adding the class may be what was meant. No near class offers no fix (SR-MULTI-FILE-FIXES)) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 | **Scope** | project — reads the whole repository through the project graph, not one file at a time |
@@ -27,25 +27,25 @@ What the module defines counts `:export` keys and `@value` names, and the names 
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-css-modules
+npm install --save-dev @snipe/rules-css-modules
 ```
 
-**Then extend a preset that turns it on** — `codelaw:css-modules/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:css-modules/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:css-modules/recommended"]
+extends = ["snipe:css-modules/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -71,7 +71,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -85,13 +85,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "css-modules/no-undefined-class" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "css-modules/no-undefined-class": {"severity": "warn"}
     }
@@ -116,15 +116,15 @@ modules_convention = "camelCase"
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore css-modules/no-undefined-class: <reason>`
-- **Dated:** `// codelaw-ignore css-modules/no-undefined-class expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore css-modules/no-undefined-class: <reason>`
+- **Dated:** `// snipe-ignore css-modules/no-undefined-class expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule css-modules/no-undefined-class --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule css-modules/no-undefined-class --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -132,14 +132,14 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain css-modules/no-undefined-class       # what it wants, why, how to fix
-codelaw check --rule css-modules/no-undefined-class  # only this rule
-codelaw config --print --for <file>                  # the resolved setting, and where it came from
+snipe explain css-modules/no-undefined-class       # what it wants, why, how to fix
+snipe check --rule css-modules/no-undefined-class  # only this rule
+snipe config --print --for <file>                  # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Accept the fix where it is offered: `codelaw fix --unsafe` corrects the name to the module's nearest class.
+1. Accept the fix where it is offered: `snipe fix --unsafe` corrects the name to the module's nearest class.
 2. Otherwise correct the name, or add the class to the module.
 3. If the bundler maps names (`localsConvention`), set `[css] modules_convention` so the mapped names count.
 

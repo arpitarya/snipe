@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The first positional argument is `group`, which must be `None`; the call raises.
 
-```codelaw
+```snipe
 match:
   pattern: threading.Thread($F)
 constraints:

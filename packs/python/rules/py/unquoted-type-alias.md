@@ -13,7 +13,7 @@ An explicit alias (`X: TypeAlias = …`) whose value names an import made under 
 
 **Why:** The value of a `TypeAlias` runs when the module loads, and a name that exists only under `TYPE_CHECKING` raises a `NameError`.
 
-```codelaw
+```snipe
 native: py/unquoted-type-alias
 ```
 

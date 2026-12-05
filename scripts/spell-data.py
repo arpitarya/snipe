@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The spell pack's word data: codelaw's own, generated from the ratified
+"""The spell pack's word data: snipe's own, generated from the ratified
 sources only (SR-SPELL decision 6; L11 §3 D-42, D-44; W-103).
 
     spell-data.py fetch [--cache D]     download each pinned source into D and
@@ -87,7 +87,7 @@ VOWELS = set("aeiou")
 
 
 def default_cache():
-    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "codelaw" / "spell-data"
+    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "snipe" / "spell-data"
 
 
 def sha256(path):
@@ -101,7 +101,7 @@ def fetch(cache):
         if dest.exists() and sha256(dest) == s["sha256"]:
             print(f"{name} {s['version']}: cached")
             continue
-        req = urllib.request.Request(s["url"], headers={"User-Agent": "codelaw-spell-data"})
+        req = urllib.request.Request(s["url"], headers={"User-Agent": "snipe-spell-data"})
         with urllib.request.urlopen(req, timeout=300) as r:
             data = r.read()
         got = hashlib.sha256(data).hexdigest()

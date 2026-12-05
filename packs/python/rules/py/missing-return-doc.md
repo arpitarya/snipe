@@ -15,7 +15,7 @@ A function with a `return` statement that returns a value (not a bare `return` o
 
 **Why:** A caller reads the docstring to learn what comes back.
 
-```codelaw
+```snipe
 native: py/missing-return-doc
 ```
 

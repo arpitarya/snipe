@@ -12,7 +12,7 @@ Every class method, field, accessor, constructor and constructor parameter prope
 
 **Why:** An explicit modifier makes the class's surface readable at a glance and makes a member's widening a visible change in review.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: method_definition

@@ -12,7 +12,7 @@ Navigation is written `location.assign(url)`, not an assignment to `location`.
 
 **Why:** Assigning to the global object `location` looks like a variable write.
 
-```codelaw
+```snipe
 match:
   pattern: "location = $X"
 message: "Use `location.assign()`"

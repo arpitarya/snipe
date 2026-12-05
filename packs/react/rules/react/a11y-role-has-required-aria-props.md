@@ -13,7 +13,7 @@ An element given a role that requires state (`checkbox`, `switch`, `radio`, `sli
 
 **Why:** Without `aria-checked`, a custom checkbox is announced with no state; without `aria-valuenow`, a slider with no value.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

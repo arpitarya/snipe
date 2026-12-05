@@ -15,7 +15,7 @@ A call that resolves to `paramiko.exec_command` is reported.
 
 **Why:** A command line sent to a remote shell is parsed there: a quote or `;` in any part of it runs another command (CWE-78).
 
-```codelaw
+```snipe
 native: sec-py/paramiko-call
 ```
 

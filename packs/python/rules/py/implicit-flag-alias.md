@@ -14,7 +14,7 @@ In a class deriving `enum.Flag` or `enum.IntFlag`, a member given as an integer 
 
 **Why:** `C = 3` is an alias of `A | B` that reads like a new flag, and `D = 5` beside `A = 1` is one whose meaning depends on the other members' bits.
 
-```codelaw
+```snipe
 native: py/implicit-flag-alias
 ```
 

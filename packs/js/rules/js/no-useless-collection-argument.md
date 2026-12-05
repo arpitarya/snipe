@@ -12,7 +12,7 @@ A `Set`, `Map`, `WeakSet` or `WeakMap` is not given an empty array, `undefined` 
 
 **Why:** The collection starts empty either way.
 
-```codelaw
+```snipe
 
 match:
   any: [{ pattern: "new $C([])" }, { pattern: "new $C(undefined)" }, { pattern: "new $C(null)" }]

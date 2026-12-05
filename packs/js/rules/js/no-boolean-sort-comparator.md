@@ -13,7 +13,7 @@ The comparator given to `sort` or `toSorted` does not return the result of a com
 
 **Why:** A boolean becomes 1 or 0, never negative, so the sort order is wrong in engines that rely on it.
 
-```codelaw
+```snipe
 match:
   kind: arrow_function
   all:

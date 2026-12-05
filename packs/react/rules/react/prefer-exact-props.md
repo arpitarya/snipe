@@ -14,7 +14,7 @@ A component's `propTypes` object is wrapped in the project's exact-props functio
 
 **Why:** A misspelt prop otherwise passes silently.
 
-```codelaw
+```snipe
 native: react/prefer-exact-props
 ```
 

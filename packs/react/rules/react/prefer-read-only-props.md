@@ -12,7 +12,7 @@ Each member of a component's props type is `readonly`: the inline type of a comp
 
 **Why:** Props are read-only at run time; `readonly` makes the compiler say so when code tries to assign one.
 
-```codelaw
+```snipe
 match:
   kind: property_signature
   not: { regex: '^readonly\s' }

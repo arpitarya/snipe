@@ -13,7 +13,7 @@ Every block tag is one the plugin's default (TypeScript) mode knows — JSDoc's,
 
 **Why:** A misspelt tag is silently dropped by documentation tools, and two spellings of one tag make a codebase's docs hard to search.
 
-```codelaw
+```snipe
 native: js/jsdoc-check-tag-names
 ```
 

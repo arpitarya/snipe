@@ -15,7 +15,7 @@ A file is not opened, written, listed or sent from a path built from request dat
 
 **Why:** A value with `../` in it, or an absolute path, leaves the folder the code meant and reads or overwrites any file the process can (CWE-22).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $FS.readFile($P)

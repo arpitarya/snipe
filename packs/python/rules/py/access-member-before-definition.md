@@ -14,7 +14,7 @@ A method reads `self.x` on a line before the line that first assigns it in the s
 
 **Why:** The first read raises `AttributeError` (or reads whatever a subclass assigned), so the code only works by accident.
 
-```codelaw
+```snipe
 native: py/access-member-before-definition
 ```
 

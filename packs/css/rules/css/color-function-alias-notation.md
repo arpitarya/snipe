@@ -14,7 +14,7 @@ Colours use `rgb()` and `hsl()`; their aliases `rgba()` and `hsla()` are not use
 
 **Why:** The aliases are exactly equivalent today; one spelling is easier to search and read.
 
-```codelaw
+```snipe
 native: css/color-function-alias-notation
 ```
 

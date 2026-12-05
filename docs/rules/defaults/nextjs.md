@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#nextjs).
 
-- **Installed by `codelaw init` when:** `package.json` depends on `next`.
+- **Installed by `snipe init` when:** `package.json` depends on `next`.
 - **Rules:** 22 — 0 on, 22 on with `preview = true`, 0 off in an opt-in preset, 0 in no preset.
 
 ## Presets

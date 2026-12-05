@@ -15,7 +15,7 @@ A class matching one of `restrict`'s patterns is not used. With no patterns the 
 
 **Why:** A team retires classes — `float-*`, a colour leaving the palette — and needs the stragglers found.
 
-```codelaw
+```snipe
 native: tailwind/no-restricted-classes
 ```
 

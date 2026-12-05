@@ -14,7 +14,7 @@ No `$variable` is declared: the project uses custom properties instead.
 
 **Why:** Custom properties are visible to the browser and its tools.
 
-```codelaw
+```snipe
 native: scss/no-dollar-variables
 ```
 

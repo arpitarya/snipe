@@ -13,7 +13,7 @@ In a pytest suite, `self.assertEqual(a, b)` is written `assert a == b`. (Ruff re
 
 **Why:** Plain `assert` gets pytest's detailed failure output.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: call, pattern: 'self.assertEqual($A, $B)'}

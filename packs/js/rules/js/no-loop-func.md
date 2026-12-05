@@ -14,7 +14,7 @@ A function or arrow created in a loop body or test (an immediately invoked one a
 
 **Why:** Every function made by the loop shares the one variable, so when they run they all see its last value.
 
-```codelaw
+```snipe
 native: js/no-loop-func
 ```
 

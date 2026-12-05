@@ -16,7 +16,7 @@ A subprocess is not started with a bare program name such as `"git"`.
 
 **Why:** The shell looks the name up in `PATH`, so a program of the same name in an earlier folder runs instead (CWE-426).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

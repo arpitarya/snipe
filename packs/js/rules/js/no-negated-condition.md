@@ -13,7 +13,7 @@ An `if` with an `else`, or a conditional expression, does not test a negated con
 
 **Why:** `if (!a) x else y` reads as a double negative; `if (a) y else x` says the same directly.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: if_statement

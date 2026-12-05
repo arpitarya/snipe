@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** An anonymous default export has no name to search for, auto-import guesses one, and stack traces and dev tools show it as `default` or `anonymous`.
 
-```codelaw
+```snipe
 match:
   kind: export_statement
   has:

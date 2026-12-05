@@ -14,7 +14,7 @@ A class whose name ends in `Error` extends `Error` (or another error class). Ups
 
 **Why:** Without `extends Error` the object has no stack trace and fails `instanceof Error`.
 
-```codelaw
+```snipe
 
 match:
   kind: class_declaration

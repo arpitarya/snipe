@@ -13,7 +13,7 @@ An empty object is written `{}`, not `Object()` or `new Object()`.
 
 **Why:** The literal is shorter and cannot be redirected by a shadowed `Object`.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: new $O()

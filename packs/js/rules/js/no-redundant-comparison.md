@@ -13,7 +13,7 @@ In one `a && b && …` chain, a comparison is redundant when an earlier one alre
 
 **Why:** A comparison that can't change the result is noise, and often a sign that a different variable was meant.
 
-```codelaw
+```snipe
 native: js/no-redundant-comparison
 ```
 

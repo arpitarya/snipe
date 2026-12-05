@@ -13,7 +13,7 @@ A pattern uses no syntax only the legacy mode (Annex B) allows: a lone `]` or `{
 
 **Why:** These forms are errors with the `u` flag and hide mistakes without it.
 
-```codelaw
+```snipe
 native: js/regexp-strict
 ```
 

@@ -16,7 +16,7 @@ At-rules a build tool prefixes, such as `@-webkit-keyframes`, are written withou
 
 **Why:** Prefixing is a build step; hand-written prefixes go stale and duplicate code.
 
-```codelaw
+```snipe
 native: css/at-rule-no-vendor-prefix
 ```
 

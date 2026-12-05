@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-93
-description: "Arpit, 2026-10-27: build W-05's ruled design — codelaw hook --pre checks an agent's proposed write before it lands, and codelaw brief lists only what is specific to the repo."
+description: "Arpit, 2026-10-27: build W-05's ruled design — snipe hook --pre checks an agent's proposed write before it lands, and snipe brief lists only what is specific to the repo."
 item: W-93
 filed: 2026-10-27
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -10,18 +10,18 @@ updated_by: "Claude Code (Opus 5.5)"
 ball: closed
 ---
 
-# W-93 — `codelaw hook --pre` and the repo-specific brief
+# W-93 — `snipe hook --pre` and the repo-specific brief
 
 ## At a glance
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 0 | Records first: SR-AGENT-SURFACES gains the surface kind **Gate** and the pre-write column of the agent matrix; SR-CLI-MCP gains `hook --pre`, `brief --for`, MCP `brief_for_task`, fail-open; SR-LAW-8 gains `hook_pre` (< 100 ms warm target); glossary *gate*, *brief*, *rebuilt buffer* | the spec before the code | ✅ 2026-10-27: SR-AGENT-SURFACES §1, decisions 2, 6, 7, 9; SR-CLI-MCP decisions 1, 3, 5, 8, 10, 14; SR-LAW-8 decision 1 and §Measurements; SR-LAW-10 decision 7 (the fixtures table); glossary *brief*, *pre-write check*, *gate*, *rebuilt buffer* |
-| 1 | The core: rebuild the post-edit file from disk + payload exactly as the tool would (exact match, `replace_all`/`allow_multiple`, `edits[]` in order, CRLF kept); old text not found → allow; check under its path, `ci` profile; only **new** diagnostics count | one verdict, testable with no agent | ✅ `crates/codelaw-agents/src/pre.rs` (`rebuild`, `added`, `judge`) |
-| 2 | Adapters with pinned payload fixtures: Claude Code (`Write`, `Edit`), Codex (`apply_patch` parser, multi-file), Gemini (`write_file`, `replace`), Cursor, Copilot / VS Code; Windsurf and Kiro by exit 2 + stderr | every agent with a pre-write hook | ✅ Claude Code, Codex, Gemini, Copilot / VS Code, Cursor, Windsurf, Kiro shapes, unit-tested; Claude, Codex, Gemini and Kiro through the binary (`crates/codelaw-cli/tests/hook_pre.rs`). Copilot, Kiro and Cursor fixtures are built from the docs, not captured payloads |
+| 1 | The core: rebuild the post-edit file from disk + payload exactly as the tool would (exact match, `replace_all`/`allow_multiple`, `edits[]` in order, CRLF kept); old text not found → allow; check under its path, `ci` profile; only **new** diagnostics count | one verdict, testable with no agent | ✅ `crates/snipe-agents/src/pre.rs` (`rebuild`, `added`, `judge`) |
+| 2 | Adapters with pinned payload fixtures: Claude Code (`Write`, `Edit`), Codex (`apply_patch` parser, multi-file), Gemini (`write_file`, `replace`), Cursor, Copilot / VS Code; Windsurf and Kiro by exit 2 + stderr | every agent with a pre-write hook | ✅ Claude Code, Codex, Gemini, Copilot / VS Code, Cursor, Windsurf, Kiro shapes, unit-tested; Claude, Codex, Gemini and Kiro through the binary (`crates/snipe-cli/tests/hook_pre.rs`). Copilot, Kiro and Cursor fixtures are built from the docs, not captured payloads |
 | 3 | Verdict: new `error` → deny with `--format agent` lines and each fix; new `warning`s → allow + context; `auto` fixes named, never applied through the agent's input; own crash/timeout/unknown payload → **allow**, exit 0, a stderr line | safe to switch on | ✅ deny / allow + context / silent; fail-open on bad payload, config error, panic, timeout (`--timeout-ms`) |
-| 4 | `codelaw init --agents` writes the pre hook beside the post hook; `sync-agents --check` covers it | adoption | ✅ Claude Code `PreToolUse`, Cowork plugin, Codex snippet (`templates/agents/claude/pre-hook-group.json`); Copilot and Kiro wait for a captured payload (SR-AGENT-SURFACES decision 2) |
-| 5 | `codelaw brief --for <paths>` / MCP `brief_for_task(paths)`: the repo's own rules → pack rules whose options the repo sets → rules with open baseline entries or exceptions under the path → the path's `manual` security rules → one line naming how many standard rules remain; `constructs` only for rules that declare `constructs:` | the before moment, short | ✅ `codelaw brief --for` and MCP `brief_for_task` (`crates/codelaw-report/src/brief.rs`); `constructs` not built (no rule declares it) |
+| 4 | `snipe init --agents` writes the pre hook beside the post hook; `sync-agents --check` covers it | adoption | ✅ Claude Code `PreToolUse`, Cowork plugin, Codex snippet (`templates/agents/claude/pre-hook-group.json`); Copilot and Kiro wait for a captured payload (SR-AGENT-SURFACES decision 2) |
+| 5 | `snipe brief --for <paths>` / MCP `brief_for_task(paths)`: the repo's own rules → pack rules whose options the repo sets → rules with open baseline entries or exceptions under the path → the path's `manual` security rules → one line naming how many standard rules remain; `constructs` only for rules that declare `constructs:` | the before moment, short | ✅ `snipe brief --for` and MCP `brief_for_task` (`crates/snipe-report/src/brief.rs`); `constructs` not built (no rule declares it) |
 | 6 | `hook_pre` in CI's `perf`; its budget by L8's ruled method | L8 | ✅ `hook_pre` in CI's `perf`; the method held it back (worst p95 86.2 ms × 1.5 = 129.3 > 100); ruled 2026-10-27: left `unset` — reported, not gated, as `fix_one_file` |
 | 7 | README's *While* row and hero move to ✅; W-35 then closes | the story, true | ✅ README's Before and While rows; W-35 closed |
 
@@ -35,7 +35,7 @@ Design, sources and the eight-agent matrix: [`work/proposals/write-time-guidance
 
 ## Definition of done
 
-**State, 2026-10-27 (Claude Code):** the first three met (`crates/codelaw-cli/tests/hook_pre.rs`: Claude `Write`/`Edit`, Codex `apply_patch` and Gemini `write_file`/`replace` refused with rule, line and fix; a `js/no-console` warning allowed with context; an edit on the already-failing line silent; a malformed payload, a missing file and a broken config allowed with exit 0; the panic and the timeout in `pre::tests`; the brief's own / configured / exceptions / security groups and its count line, byte-identical across runs). The fourth is half met: `hook_pre` is benched in CI's `perf` from this change on, and its budget waits for three runs on `main`.
+**State, 2026-10-27 (Claude Code):** the first three met (`crates/snipe-cli/tests/hook_pre.rs`: Claude `Write`/`Edit`, Codex `apply_patch` and Gemini `write_file`/`replace` refused with rule, line and fix; a `js/no-console` warning allowed with context; an edit on the already-failing line silent; a malformed payload, a missing file and a broken config allowed with exit 0; the panic and the timeout in `pre::tests`; the brief's own / configured / exceptions / security groups and its count line, byte-identical across runs). The fourth is half met: `hook_pre` is benched in CI's `perf` from this change on, and its budget waits for three runs on `main`.
 
 **Closed 2026-10-28 (Claude Code):** all four met. The ruling is in place: `perf/budgets.toml` `[operation.hook_pre]` keeps `budget = "unset"` with the decider's ruling on the line; SR-LAW-8 §Measurements' `hook_pre` row and its Consequences line say *unset* and quote *"We can go with unset"*. Nothing left.
 

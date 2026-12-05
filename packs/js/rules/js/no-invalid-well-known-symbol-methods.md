@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The method looks right and runs, but the protocol it was written for ignores what it returns.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   regex: '^async\b'

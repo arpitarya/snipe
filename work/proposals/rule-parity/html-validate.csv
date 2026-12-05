@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 allowed-links,port,,html,html/allowed-links,manual,P2,C,none,,,
 area-alt,covered,html/area-alt,,,,,,none,yes,,
 aria-hidden-body,covered,html/aria-hidden-body,,,,,,none,yes,,
@@ -67,7 +67,7 @@ no-style-tag,port,,html,html/no-style-tag,manual,P2,C,none,,,
 no-trailing-whitespace,layout,,,,,,,none,yes,,the formatter owns it (SR-FORMATTER decision 3)
 no-unknown-attributes,port,,html,html/no-unknown-attributes,manual,P2,C,none,,,
 no-unknown-elements,port,,html,html/no-unknown-elements,manual,P2,C,none,,,
-no-unused-disable,skip,,,,,,,none,yes,,html-validate's own disable comments (codelaw: codelaw/stale-ignore)
+no-unused-disable,skip,,,,,,,none,yes,,html-validate's own disable comments (snipe: snipe/stale-ignore)
 no-utf8-bom,covered,html/no-utf8-bom,,,,,,none,yes,,
 prefer-button,covered,html/prefer-button,,,,,,none,yes,,
 prefer-native-element,covered,html/prefer-native-element,,,,,,none,yes,,

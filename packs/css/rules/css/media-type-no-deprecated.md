@@ -16,7 +16,7 @@ Media queries use no media type the specifications deprecated: `tv`, `handheld`,
 
 **Why:** Deprecated media types match nothing, so the block never applies.
 
-```codelaw
+```snipe
 native: css/media-type-no-deprecated
 ```
 

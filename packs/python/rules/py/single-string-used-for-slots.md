@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A string is easy to mistake for an iterable of names; adding a second name to it breaks.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

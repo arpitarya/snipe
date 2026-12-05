@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The annotation repeats the value.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   pattern: '$N: Final[Literal[$V]] = $V'

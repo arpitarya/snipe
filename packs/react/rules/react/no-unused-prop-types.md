@@ -13,7 +13,7 @@ A key of a function component's `propTypes` is read by the component, through it
 
 **Why:** An unread prop is dead API that callers keep passing.
 
-```codelaw
+```snipe
 native: react/no-unused-prop-types
 ```
 

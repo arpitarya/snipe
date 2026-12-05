@@ -13,7 +13,7 @@ An `assert.equal`-style call does not put a literal (the expected value) first.
 
 **Why:** The failure message labels the arguments "actual" and "expected", so swapped ones mislead.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

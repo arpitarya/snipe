@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Without it, `"*"` is implied in some engines and the message can reach any origin.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

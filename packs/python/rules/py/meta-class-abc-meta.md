@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `ABC` is the base class made for this.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   regex: '^metaclass\s*=\s*abc\.ABCMeta$'

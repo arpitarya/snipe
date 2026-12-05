@@ -15,7 +15,7 @@ at module level, or once in `useState`.
 **Why:** A client made during render is a new, empty cache on every render: every query refetches and nothing
 is shared. An async Server Component runs once per request and may make one.
 
-```codelaw
+```snipe
 native: tanstack-query/stable-query-client
 ```
 

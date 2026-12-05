@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Sass needs none; they read as CSS.
 
-```codelaw
+```snipe
 native: scss/at-rule-conditional-no-parentheses
 ```
 

@@ -15,7 +15,7 @@ By default `path` and `chalk` (with or without `node:`) are imported with a defa
 
 **Why:** One style per module keeps names consistent across a codebase.
 
-```codelaw
+```snipe
 native: js/import-style
 ```
 

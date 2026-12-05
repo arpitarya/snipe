@@ -13,7 +13,7 @@ Code calls a dunder method directly where a builtin or an operator does the same
 
 **Why:** The builtin and the operator are what readers expect, and they follow the full protocol — reflected methods, `NotImplemented`, result checks — that a direct call skips.
 
-```codelaw
+```snipe
 utils:
   simple: {any: [{kind: identifier}, {kind: attribute}, {kind: call}, {kind: subscript}, {kind: integer}, {kind: float}, {kind: string}, {kind: list}, {kind: tuple}, {kind: dictionary}, {kind: parenthesized_expression}, {kind: "true"}, {kind: "false"}, {kind: none}]}
   safe-place: {any: [{inside: {kind: expression_statement}}, {inside: {kind: assignment, field: right}}, {inside: {kind: return_statement}}, {inside: {kind: argument_list}}, {inside: {kind: keyword_argument, field: value}}]}

@@ -14,7 +14,7 @@ An instance method of a class — not the constructor, not `static` — uses `th
 
 **Why:** A method that never touches its instance is a function in a class's clothing; as `static`, or a plain function, it says it needs no instance.
 
-```codelaw
+```snipe
 utils:
   boundary:
     any:

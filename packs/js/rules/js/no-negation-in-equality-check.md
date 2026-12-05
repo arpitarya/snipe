@@ -14,7 +14,7 @@ The left operand of an equality check is not a negation (`!a === b`).
 
 **Why:** `!` binds tighter than `===`, so the code compares a boolean with `b`.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   has:

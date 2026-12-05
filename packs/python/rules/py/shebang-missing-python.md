@@ -14,7 +14,7 @@ A `#!` line at the top of a Python file runs a Python interpreter.
 
 **Why:** A shebang for another program runs the file with the wrong interpreter.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '^#!'

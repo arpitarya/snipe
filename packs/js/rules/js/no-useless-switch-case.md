@@ -13,7 +13,7 @@ An empty `case` directly before `default` is removed.
 
 **Why:** It does what `default` does, so it only suggests a difference.
 
-```codelaw
+```snipe
 
 match:
   kind: switch_case

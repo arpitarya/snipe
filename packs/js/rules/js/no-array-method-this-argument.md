@@ -13,7 +13,7 @@ The array methods that take a callback are not given their second, `thisArg`, ar
 
 **Why:** An arrow function ignores `thisArg`, so it is dead; for a regular function, a closure or `bind` is clearer.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

@@ -14,7 +14,7 @@ Code calls `fs.promises` (or `fs/promises`), not the callback form of a `fs` fun
 
 **Why:** Callback APIs compose badly with async code: errors escape `try`/`catch`, and sequencing needs nesting.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

@@ -15,13 +15,13 @@ Custom property names (after `--`), in declarations, `var()` and `@property`, ma
 
 **Why:** A consistent naming scheme makes names predictable across a codebase.
 
-```codelaw
+```snipe
 native: css/custom-property-pattern
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the custom property everywhere it is declared or read (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the custom property everywhere it is declared or read (the diff names each file).
 2. A pattern that isn't kebab-case, or a new name already taken, offers no rename: rename it and its readers by hand.
 
 ## Examples

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A positive `tabIndex` jumps the element ahead of the page's order, which no one expects and is hard to maintain.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^tabIndex=(["'']|\{\s*)\+?0*[1-9]'

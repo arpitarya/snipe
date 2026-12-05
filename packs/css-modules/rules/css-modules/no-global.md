@@ -13,7 +13,7 @@ A CSS Module has no `:global` selector.
 
 **Why:** `:global` leaves the module's scope: the rule can match, and be matched by, any element on the page, which is what modules exist to prevent. Put global rules in a plain stylesheet.
 
-```codelaw
+```snipe
 native: css-modules/no-global
 ```
 

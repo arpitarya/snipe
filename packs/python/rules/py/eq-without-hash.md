@@ -13,7 +13,7 @@ A class that defines `__eq__` also defines `__hash__` (or sets it to `None` on p
 
 **Why:** Defining `__eq__` alone sets `__hash__` to `None`: instances silently stop working in sets and as dict keys.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   all:

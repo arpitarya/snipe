@@ -13,7 +13,7 @@ A `describe` whose title is the name of a function the file imports passes the f
 
 **Why:** Vitest takes the title from the function's name, so a rename of the function carries to the test, and the editor can jump to it.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

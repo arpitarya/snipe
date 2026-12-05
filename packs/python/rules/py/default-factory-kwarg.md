@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `defaultdict` takes its factory only by position; the keyword becomes a key in the dict and the factory stays `None`.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

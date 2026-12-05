@@ -41,7 +41,7 @@ flowchart LR
     F["a finding whose fix<br/>edits several files"] --> S{"the five safeguards"}
     S -->|"any fails"| N["nothing written;<br/>the finding drops a rung"]
     S -->|"all pass"| C{"every reference<br/>certain?"}
-    C -->|yes| A["auto — applied by codelaw fix"]
+    C -->|yes| A["auto — applied by snipe fix"]
     C -->|no| G["suggest — a diff to accept"]
 ```
 
@@ -52,7 +52,7 @@ flowchart LR
   finding (fix edits N files) --> five safeguards --any fails--> nothing written, a rung lower
                                         | all pass
                                         v
-                         every reference certain? --yes--> auto (codelaw fix only)
+                         every reference certain? --yes--> auto (snipe fix only)
                                         | no
                                         v
                                      suggest (a diff to accept)
@@ -111,7 +111,7 @@ could not climb the fix ladder without editing other files
       guesses at, such as a class token inside a string, makes the whole fix
       `suggest`.
    5. **Never in the background.** A multi-file fix is never applied on save
-      or by an agent hook (L4 decision 12). It is applied by `codelaw fix`
+      or by an agent hook (L4 decision 12). It is applied by `snipe fix`
       (`fix --unsafe` for a `suggest` one), by a pre-commit run of it, by
       choosing it as a quick fix in the editor, or by an agent accepting it
       through MCP.
@@ -131,7 +131,7 @@ could not climb the fix ladder without editing other files
      made.
    - **No setting raises a fix.** `"auto"` is a fix's best case, still bound
      by safeguard 4.
-   - `codelaw config --print` and `rules --why` show the setting in force and
+   - `snipe config --print` and `rules --why` show the setting in force and
      the line that set it.
 4. **The cache.** A finding with a multi-file fix is keyed on the content
    hashes of every file the fix reads or edits, as `scope: project` rules
@@ -144,18 +144,18 @@ could not climb the fix ladder without editing other files
 
 - **Built: yes** (W-162, 2026-11-08):
   - the edit model: `FileEdit { path, edits, strip_bom }` on `Diagnostic.files`
-    and `FixChoice.files` (`codelaw-core`); a native rule writes it into its
-    finding's edits with `in_files` and `choice_in_files` (`codelaw-native`);
-  - the pass: `codelaw fix` applies multi-file fixes after every file's own,
-    one at a time (`crates/codelaw-engine/src/multi_file.rs`); safeguard 1 is
+    and `FixChoice.files` (`snipe-core`); a native rule writes it into its
+    finding's edits with `in_files` and `choice_in_files` (`snipe-native`);
+  - the pass: `snipe fix` applies multi-file fixes after every file's own,
+    one at a time (`crates/snipe-engine/src/multi_file.rs`); safeguard 1 is
     the per-file parse count plus "the finding is gone and no rule fires in
     an edited file that did not fire there before"; safeguard 2 is
-    `codelaw_graph::dangling`, compared before and after: an unresolved
+    `snipe_graph::dangling`, compared before and after: an unresolved
     relative import, a named or default import a project module does not
     export, an undefined CSS Module class and a markup or script class token
     no stylesheet defines. Ids and custom properties are not graph facts:
     their renames are found file by file and are always `suggest`;
-    safeguard 3 is `codelaw_fix::write_all_or_nothing` (temporary files,
+    safeguard 3 is `snipe_fix::write_all_or_nothing` (temporary files,
     then renames; a failed rename restores every file already renamed);
     safeguard 5: the pass never runs with `on_edit`, and the per-file loop
     never offers such a fix;
@@ -168,18 +168,18 @@ could not climb the fix ladder without editing other files
     open text is its disk text); "fix all" on save never carries one;
   - the cost (L8): a rule reads other files only for a finding that offers
     a fix, each file once per checked file, through a read cache checked by
-    size and modification time (8 MB, `crates/codelaw-engine/src/files.rs`);
+    size and modification time (8 MB, `crates/snipe-engine/src/files.rs`);
     past 4,000 candidate files no rename is offered; the pass runs, and
     builds the graph, only when a finding offers a multi-file fix; a class
     token counts as dangling only when it named a class before the fix
-    (`codelaw_graph::introduced`);
+    (`snipe_graph::introduced`);
   - the rule tester applies them in its virtual repo, so a rule's
     multi-file `files` examples prove them;
-  - `crates/codelaw-cli/tests/multi_file.rs`, `crates/codelaw-lsp/tests/server.rs`
+  - `crates/snipe-cli/tests/multi_file.rs`, `crates/snipe-lsp/tests/server.rs`
     (`a_multi_file_fix_is_one_workspace_edit_over_every_file`) and the writer's
-    tests in `crates/codelaw-fix/src/tests.rs`.
+    tests in `crates/snipe-fix/src/tests.rs`.
 - L4 decisions 9, 10 and 12 point here; single-file fixes are unchanged.
-- **The rules moved** (W-162, 2026-11-08; each proven by `codelaw test`,
+- **The rules moved** (W-162, 2026-11-08; each proven by `snipe test`,
   multi-file examples included):
   - renames in several files, `suggest`: `css/selector-class-pattern`,
     `-id-pattern`, `custom-property-pattern`, `keyframes-name-pattern`,
@@ -221,7 +221,7 @@ could not climb the fix ladder without editing other files
 
 - [`work/proposals/fix-capabilities.md`](../work/proposals/fix-capabilities.md)
   §2.2b and §5: the design, and the question put.
-- `crates/codelaw-core/src/diagnostic.rs` (`TextEdit`): the edit that gains a
+- `crates/snipe-core/src/diagnostic.rs` (`TextEdit`): the edit that gains a
   path.
 
 ### Veto condition
@@ -229,8 +229,8 @@ could not climb the fix ladder without editing other files
 **Reopen this decision if:** a multi-file fix writes some of its files and
 not others, or leaves a reference unresolved that resolved before it.
 
-**How to check it:** `cargo test -p codelaw-cli --test multi_file` and
-`cargo test -p codelaw-fix` (the writer's all-or-nothing tests).
+**How to check it:** `cargo test -p snipe-cli --test multi_file` and
+`cargo test -p snipe-fix` (the writer's all-or-nothing tests).
 
 ---
 
@@ -240,6 +240,6 @@ not others, or leaves a reference unresolved that resolved before it.
 
 **Records** — [SR-LAW-4](0006_LAW-4-every-rule-has-a-fix.md) · [SR-LAW-5](0007_LAW-5-no-model-in-the-engine.md) · [SR-MODULE-GRAPH](0122_module-graph.md) · [SR-CONFIG](0110_config.md) · [SR-CACHE](0109_cache.md)
 
-**Code** — `crates/codelaw-core/src/diagnostic.rs` · `crates/codelaw-engine/src/multi_file.rs` · `crates/codelaw-fix/src/transaction.rs` · `crates/codelaw-graph/src/dangling.rs` · `crates/codelaw-native/src/multi_file.rs`
+**Code** — `crates/snipe-core/src/diagnostic.rs` · `crates/snipe-engine/src/multi_file.rs` · `crates/snipe-fix/src/transaction.rs` · `crates/snipe-graph/src/dangling.rs` · `crates/snipe-native/src/multi_file.rs`
 
 **Project docs** — [`work/proposals/fix-capabilities.md`](../work/proposals/fix-capabilities.md)

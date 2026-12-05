@@ -14,7 +14,7 @@ A JSDoc type is not the bare `Function`; it states the signature, `(a: string) =
 
 **Why:** `Function` accepts any callable and returns `any`, so neither the arguments nor the result are checked.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

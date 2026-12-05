@@ -13,7 +13,7 @@ The first element of a sorted copy is not read just to find the smallest or larg
 
 **Why:** Sorting does far more work than a single pass, and `.sort()` also reorders the original.
 
-```codelaw
+```snipe
 
 match:
   kind: subscript_expression

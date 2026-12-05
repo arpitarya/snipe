@@ -15,7 +15,7 @@ Code is organised with ES modules, not `namespace` or `module` blocks; `declare 
 
 **Why:** Namespaces predate ES modules and don't work with modern bundlers and tooling as well.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: internal_module

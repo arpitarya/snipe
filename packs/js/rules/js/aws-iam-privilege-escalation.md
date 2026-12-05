@@ -14,7 +14,7 @@ An AWS CDK `PolicyStatement` that allows an IAM action an attacker can use to ra
 
 **Why:** Any principal holding the policy can make itself an administrator.
 
-```codelaw
+```snipe
 match:
   kind: new_expression
   all:

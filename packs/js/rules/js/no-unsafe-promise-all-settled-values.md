@@ -14,7 +14,7 @@ In a `.map(r => …)` over the results of `await Promise.allSettled(…)` (direc
 
 **Why:** A rejected result has no `value`, so the map silently produces `undefined` for every failure.
 
-```codelaw
+```snipe
 native: js/no-unsafe-promise-all-settled-values
 ```
 

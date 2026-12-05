@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The star is the syntax PEP 646 added for the same thing.
 
-```codelaw
+```snipe
 match:
   kind: generic_type
   pattern: $U

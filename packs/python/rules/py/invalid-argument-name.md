@@ -14,7 +14,7 @@ A function's parameter name has no capital letter: `user_id`, not `userId`. A me
 
 **Why:** PEP 8 names parameters in lowercase with underscores, as it names variables.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

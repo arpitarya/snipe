@@ -14,7 +14,7 @@ A `let` or `var` declaration gives its variable a value (ESLint's default, `alwa
 
 **Why:** A variable that starts as `undefined` invites a read before the write. A matter of taste, so in the opt-in `js/taste` preset.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   not:

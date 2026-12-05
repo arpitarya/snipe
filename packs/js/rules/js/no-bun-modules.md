@@ -14,7 +14,7 @@ Nothing is imported or required from `bun` or `bun:*` (`bun:test`, `bun:sqlite`,
 
 **Why:** A `bun:` module exists only in the Bun runtime; code that imports one cannot run on Node.js, Deno or the browser.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: import_statement

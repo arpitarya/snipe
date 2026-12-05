@@ -6,22 +6,22 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
 | **Options** | `presets`, `accessors`, `inline`, `warn_days` |
-| **Fix** | `auto` — `codelaw fix` applies it; it never changes what the code does |
+| **Fix** | `auto` — `snipe fix` applies it; it never changes what the code does |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Scope** | project — reads the whole repository through the project graph, not one file at a time |
 
 ## What it checks
 
-An inline marker registers a flag where it is read, when no `.codelaw/flags.toml` entry does:
+An inline marker registers a flag where it is read, when no `.snipe/flags.toml` entry does:
 
 ```text
-// codelaw-flag new-checkout expires 2027-02-28 owner @payments ticket PAY-12 keep on reason <the rest of the line>
+// snipe-flag new-checkout expires 2027-02-28 owner @payments ticket PAY-12 keep on reason <the rest of the line>
 ```
 
 `expires` is a date (`YYYY-MM-DD`) or `never`, which needs a `reason`; `keep` is `on` or `off`. The rule is on when the root config has a `[flags]` table (SR-MODULE-GRAPH decision 11). It reports:
@@ -29,7 +29,7 @@ An inline marker registers a flag where it is read, when no `.codelaw/flags.toml
 | the marker | finding | fix |
 |---|---|---|
 | disagrees with the flag's registry entry | `warn` | `auto`: the marker is rewritten to the registry's values — the registry wins |
-| marks a flag also marked elsewhere with other values | `error` | by hand: register the flag once in `.codelaw/flags.toml` |
+| marks a flag also marked elsewhere with other values | `error` | by hand: register the flag once in `.snipe/flags.toml` |
 | cannot be read, has no `expires`, or `never` without a `reason` | `error` | by hand |
 | marks a flag with no read left | `info` | `auto`: the marker is removed |
 | any marker, under `[flags] inline = "registry-only"` | `error` | `auto` when the registry has the flag: the marker is removed |
@@ -38,29 +38,29 @@ An inline marker registers a flag where it is read, when no `.codelaw/flags.toml
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:js/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:js/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/recommended"]
+extends = ["snipe:js/recommended"]
 
 [rules]
 "js/flag-marker" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -76,7 +76,7 @@ extends = ["codelaw:js/recommended"]
 
 | Option | Type | Default | What it does |
 |---|---|---|---|
-| `presets` | `string[]` | *none* | `[flags] presets`, for this rule only: the SDKs whose reads codelaw knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith) |
+| `presets` | `string[]` | *none* | `[flags] presets`, for this rule only: the SDKs whose reads snipe knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith) |
 | `accessors` | `string[]` | *none* | `[flags] accessors`, for this rule only: calls with one `$NAME` slot that read a flag |
 | `inline` | `string` | *none* | `[flags] inline`, for this rule only: `allow` or `registry-only` |
 | `warn_days` | `integer` | *none* | `[flags] warn_days`, for this rule only: how many days before `expires` a read warns |
@@ -109,7 +109,7 @@ severity = "error"
 
 *string[]* · no default
 
-`[flags] presets`, for this rule only: the SDKs whose reads codelaw knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith)
+`[flags] presets`, for this rule only: the SDKs whose reads snipe knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith)
 
 ```toml
 [rules."js/flag-marker".options]
@@ -151,7 +151,7 @@ warn_days = 3
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/js/rules/js/flag-marker.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/js/rules/js/flag-marker.cases.md`): the options, the input, and what snipe reports.
 
 #### one flag marked in two places with different dates
 
@@ -162,10 +162,10 @@ accessors = ["isFeatureOn($NAME)"]
 
 ```js
 // src/a.js
-// codelaw-flag beta expires 2027-01-01 owner @web
+// snipe-flag beta expires 2027-01-01 owner @web
 export const a = isFeatureOn("beta");
 // src/b.js
-// codelaw-flag beta expires 2027-02-01 owner @web
+// snipe-flag beta expires 2027-02-01 owner @web
 export const b = isFeatureOn("beta");
 ```
 
@@ -180,21 +180,21 @@ inline = "registry-only"
 ```
 
 ```js
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
 // src/a.js
-// codelaw-flag beta expires 2027-01-01
+// snipe-flag beta expires 2027-01-01
 export const a = isFeatureOn("beta");
 ```
 
 **Reports** at `src/a.js:1:4`.
 
-**After `codelaw fix`:**
+**After `snipe fix`:**
 
 ```js
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -211,12 +211,12 @@ accessors = ["isFeatureOn($NAME)"]
 
 ```js
 // src/a.js
-export const x = 1; // codelaw-flag gone expires 2027-01-01
+export const x = 1; // snipe-flag gone expires 2027-01-01
 ```
 
 **Reports** at `src/a.js:1:24`.
 
-**After `codelaw fix`:**
+**After `snipe fix`:**
 
 ```js
 // src/a.js
@@ -232,7 +232,7 @@ accessors = ["isFeatureOn($NAME)"]
 
 ```js
 // src/a.js
-// codelaw-flag beta expires
+// snipe-flag beta expires
 export const a = isFeatureOn("beta");
 ```
 
@@ -240,7 +240,7 @@ export const a = isFeatureOn("beta");
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -258,7 +258,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -272,13 +272,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/flag-marker" = { severity = "warn", options = { presets = ["<name>"] } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/flag-marker": {"severity": "warn", "options": {"presets": ["<name>"]}}
     }
@@ -288,15 +288,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/flag-marker: <reason>`
-- **Dated:** `// codelaw-ignore js/flag-marker expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/flag-marker: <reason>`
+- **Dated:** `// snipe-ignore js/flag-marker expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/flag-marker --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/flag-marker --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -304,16 +304,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/flag-marker       # what it wants, why, how to fix
-codelaw check --rule js/flag-marker  # only this rule
-codelaw config --print --for <file>  # the resolved setting, and where it came from
+snipe explain js/flag-marker       # what it wants, why, how to fix
+snipe check --rule js/flag-marker  # only this rule
+snipe config --print --for <file>  # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Run `codelaw fix`: a marker that disagrees with the registry is rewritten to match it, and a marker of a flag with no read left is removed.
-2. A flag marked in several places with different values: add one `[[flag]]` entry for it to `.codelaw/flags.toml` with the values that are right, and delete the markers (or let `codelaw fix` rewrite them).
-3. An unreadable marker: write it as `codelaw-flag <name> expires YYYY-MM-DD [owner …] [ticket …] [keep on|off] [reason …]`.
+1. Run `snipe fix`: a marker that disagrees with the registry is rewritten to match it, and a marker of a flag with no read left is removed.
+2. A flag marked in several places with different values: add one `[[flag]]` entry for it to `.snipe/flags.toml` with the values that are right, and delete the markers (or let `snipe fix` rewrite them).
+3. An unreadable marker: write it as `snipe-flag <name> expires YYYY-MM-DD [owner …] [ticket …] [keep on|off] [reason …]`.
 
 ## Examples
 
@@ -324,13 +324,13 @@ codelaw config --print --for <file>  # the resolved setting, and where it came f
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```js files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
 expires = "2027-02-28"
 // src/beta.js
-// codelaw-flag beta expires 2027-01-31 owner @web
+// snipe-flag beta expires 2027-01-31 owner @web
 export const on = isFeatureOn("beta");
 ```
 
@@ -339,13 +339,13 @@ export const on = isFeatureOn("beta");
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```js files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
 expires = "2027-02-28"
 // src/beta.js
-// codelaw-flag beta expires 2027-02-28 owner @web
+// snipe-flag beta expires 2027-02-28 owner @web
 export const on = isFeatureOn("beta");
 ```
 
@@ -356,13 +356,13 @@ export const on = isFeatureOn("beta");
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```jsx files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
 expires = "2027-02-28"
 // src/beta.jsx
-// codelaw-flag beta expires 2027-01-31 owner @web
+// snipe-flag beta expires 2027-01-31 owner @web
 export const Beta = () => (isFeatureOn("beta") ? <New /> : null);
 ```
 
@@ -371,13 +371,13 @@ export const Beta = () => (isFeatureOn("beta") ? <New /> : null);
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```jsx files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
 expires = "2027-02-28"
 // src/beta.jsx
-// codelaw-flag beta expires 2027-02-28 owner @web
+// snipe-flag beta expires 2027-02-28 owner @web
 export const Beta = () => (isFeatureOn("beta") ? <New /> : null);
 ```
 
@@ -388,13 +388,13 @@ export const Beta = () => (isFeatureOn("beta") ? <New /> : null);
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```ts files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
 expires = "2027-02-28"
 // src/beta.ts
-// codelaw-flag beta expires 2027-01-31 owner @web
+// snipe-flag beta expires 2027-01-31 owner @web
 export const on = isFeatureOn("beta");
 ```
 
@@ -403,13 +403,13 @@ export const on = isFeatureOn("beta");
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```ts files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
 expires = "2027-02-28"
 // src/beta.ts
-// codelaw-flag beta expires 2027-02-28 owner @web
+// snipe-flag beta expires 2027-02-28 owner @web
 export const on = isFeatureOn("beta");
 ```
 
@@ -420,13 +420,13 @@ export const on = isFeatureOn("beta");
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```tsx files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
 expires = "2027-02-28"
 // src/beta.tsx
-// codelaw-flag beta expires 2027-01-31 owner @web
+// snipe-flag beta expires 2027-01-31 owner @web
 export const Beta = () => (isFeatureOn("beta") ? <New /> : null);
 ```
 
@@ -435,13 +435,13 @@ export const Beta = () => (isFeatureOn("beta") ? <New /> : null);
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```tsx files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
 expires = "2027-02-28"
 // src/beta.tsx
-// codelaw-flag beta expires 2027-02-28 owner @web
+// snipe-flag beta expires 2027-02-28 owner @web
 export const Beta = () => (isFeatureOn("beta") ? <New /> : null);
 ```
 

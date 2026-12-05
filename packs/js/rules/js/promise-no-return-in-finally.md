@@ -13,7 +13,7 @@ The callback passed to `.finally()` does not `return` a value.
 
 **Why:** Whatever `.finally()`'s callback returns is thrown away — the chain keeps the value before it — so a `return x` there reads as if it changed the result and never does.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: '^return\s*[^\s;]'

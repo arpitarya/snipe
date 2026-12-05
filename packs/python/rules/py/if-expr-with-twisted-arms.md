@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The negated test reads backwards.
 
-```codelaw
+```snipe
 match:
   pattern: $B if not $A else $A
 message: "Write `$A if $A else $B`"

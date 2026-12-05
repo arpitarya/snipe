@@ -14,7 +14,7 @@ A `sandbox="…"` string on an `<iframe>` that holds both `allow-scripts` and `a
 
 **Why:** A framed page with both permissions can remove its own `sandbox` attribute and run with its full origin: the sandbox is then decoration.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: jsx_opening_element }, { kind: jsx_self_closing_element }]
   all:

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** No callback is needed to look up a value.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.findIndex(($X) => $X === $V)"
 message: "Use `.indexOf()`"

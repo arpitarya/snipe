@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** Mako does not escape output unless told to, so every `${value}` is a script waiting for a hostile value (CWE-79).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: '$T($$$A)'

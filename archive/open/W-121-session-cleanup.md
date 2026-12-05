@@ -22,8 +22,8 @@ Filed at the end of session `82cd8903-ec1c-4935-af7d-5a8f28cd300a`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/save-20261029-100331` — HEAD ac490890 is not in main
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/save-20261029-100349` — HEAD 89b14bfa is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/save-20261029-100331` — HEAD ac490890 is not in main
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/save-20261029-100349` — HEAD 89b14bfa is not in main
 
 ## Record affected
 

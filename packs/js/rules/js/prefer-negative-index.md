@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Negative indexes count from the end already.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.slice($A.length - $N)"
 message: "Use a negative index"

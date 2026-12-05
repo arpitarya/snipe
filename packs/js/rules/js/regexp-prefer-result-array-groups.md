@@ -12,7 +12,7 @@ A match result's named group is read as `m.groups.name`, not `m[n]`.
 
 **Why:** The name survives a reordering of the groups.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-result-array-groups
 ```
 

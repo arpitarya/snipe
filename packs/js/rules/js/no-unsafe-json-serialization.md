@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The data silently disappears from the output, or the call throws.
 
-```codelaw
+```snipe
 utils:
   container:
     any:

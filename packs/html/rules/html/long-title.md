@@ -16,7 +16,7 @@ The `<title>` text is at most 70 characters.
 
 **Why:** Search results and browser tabs cut long titles, often before the words that matter.
 
-```codelaw
+```snipe
 native: html/long-title
 ```
 

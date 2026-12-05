@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** A key in the source is in every clone and build, so whoever reads the code decrypts the data or forges the signature; a fixed IV makes equal messages produce equal ciphertext and breaks GCM completely (CWE-321, CWE-329).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

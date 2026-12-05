@@ -13,7 +13,7 @@ Inside an `except` block, `logger.error(..., exc_info=True)` is written `logger.
 
 **Why:** `exception` says the traceback is attached.
 
-```codelaw
+```snipe
 match:
   pattern: $L.error($M, exc_info=True)
   inside: {kind: except_clause, stopBy: end}

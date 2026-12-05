@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The class form reads as a type, and supports defaults, docstrings and methods.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has:

@@ -14,7 +14,7 @@ A pattern that isn't anchored or sticky doesn't start with an unbounded quantifi
 
 **Why:** A failed search takes quadratic time on a long run of those characters.
 
-```codelaw
+```snipe
 native: js/regexp-no-super-linear-move
 ```
 

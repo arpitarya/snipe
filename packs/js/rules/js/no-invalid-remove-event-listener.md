@@ -14,7 +14,7 @@ The listener passed to `removeEventListener` is not a new function (an inline fu
 
 **Why:** A new function is never the one that was added, so the call removes nothing and the listener stays.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

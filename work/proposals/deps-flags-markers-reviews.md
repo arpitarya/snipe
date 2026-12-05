@@ -21,7 +21,7 @@ This file is the design until each item writes its record; the record then wins.
 
 ## 1 · In one line
 
-**`codelaw deps refresh` also fetches advisories (and licences) from a configurable,
+**`snipe deps refresh` also fetches advisories (and licences) from a configurable,
 merged list of sources into the committed snapshot; a new `deps` pack reads it
 offline and says, per dependency — direct or transitive — whether it is
 vulnerable, outdated, wrongly licensed, out of sync or drifting, and which exact
@@ -33,9 +33,9 @@ for new rules.**
 
 ### 2.1 The pack
 
-- **Name:** `deps` — `@codelaw/rules-deps` (npm), `codelaw-rules-deps` (PyPI), both
-  registries; Fux-index companions `@codelaw/rules-deps-fux-index`,
-  `codelaw-rules-deps-fux-index`. *"I like the first one, that is deps."* ·
+- **Name:** `deps` — `@snipe/rules-deps` (npm), `snipe-rules-deps` (PyPI), both
+  registries; Fux-index companions `@snipe/rules-deps-fux-index`,
+  `snipe-rules-deps-fux-index`. *"I like the first one, that is deps."* ·
   *"The cost part, I agree to the cost part. Let's have it as a separate package."*
 - **L6 amended:** nineteen packs, seventeen on npm, twelve on PyPI.
 - **Rules:**
@@ -52,10 +52,10 @@ for new rules.**
 | `deps/runtime-agreement` | new | warn | suggest where the pin is in an L3 file, else manual |
 
 - The renames go through the rule-deprecation path, so a config naming the old id
-  is reported with a fix to the new one. Codelaw is not widely released yet, so the
+  is reported with a fix to the new one. Snipe is not widely released yet, so the
   rename is cheap now.
 - `data/package-json` and `data/pyproject` presets stop listing the dependency
-  rules; `deps/recommended` lists them; `codelaw init` adds the `deps` pack where a
+  rules; `deps/recommended` lists them; `snipe init` adds the `deps` pack where a
   `package.json` or `pyproject.toml` exists. **One pack only** — the security packs
   do not re-export it (the decider, 2026-10-29: one place to install and configure).
 
@@ -127,7 +127,7 @@ advisory_sources = [
   15's edit). Transitive → an override in the manifest: npm `overrides`, yarn
   `resolutions`, pnpm `pnpm.overrides`, uv `[tool.uv] override-dependencies`; Poetry has
   none → manual (add a direct constraint). The message ends "then run `npm install` /
-  `uv lock`" — codelaw never runs installers. No clean version → manual; the skill
+  `uv lock`" — snipe never runs installers. No clean version → manual; the skill
   says replace, remove, or a dated ignore.
 - **Where a transitive finding lands:** on the lockfile's line where the lockfile is
   an L3 language (package-lock JSON, pnpm YAML, uv/poetry TOML); yarn classic's
@@ -151,13 +151,13 @@ advisory_sources = [
   blocked or not. … I want it to be configurable."*
   `[deps] agent = { critical = "inform", high = "inform", moderate = "inform", low = "inform" }`
   (default all `inform`). `block` stops the agent's turn until the version is fixed or
-  a dated ignore exists. CI and `codelaw check` keep the severity table — the hook
+  a dated ignore exists. CI and `snipe check` keep the severity table — the hook
   setting never changes a CI verdict.
 - **`rules_for_path`** on a manifest, or a source file importing a vulnerable or
   major-behind package, names it (builds B-052).
-- **The skills package:** codelaw-write and codelaw-fix (and every agent-facing file
+- **The skills package:** snipe-write and snipe-fix (and every agent-facing file
   that tells an agent how to add a dependency) gain one instruction — check through
-  codelaw before installing, use the version it gives.
+  snipe before installing, use the version it gives.
 
 ### 2.5 The four hygiene rules (W-129)
 
@@ -199,12 +199,12 @@ advisory_sources = [
   Presets are the same patterns, shipped. JS, TS (React hooks included) and Python.
 - **Wrappers found automatically:** a function whose own parameter flows unchanged
   into a known accessor's `$NAME` is an accessor too, transitively — deterministic,
-  through the project graph. `codelaw flags accessors` prints the list.
+  through the project graph. `snipe flags accessors` prints the list.
 - **Names:** string literals; constants and enums resolved through the graph; a
   dynamic name → `info`, marked uncertain, never an error.
-- **Where expiry lives — both** (*"Both."*): the registry `.codelaw/flags.toml`
+- **Where expiry lives — both** (*"Both."*): the registry `.snipe/flags.toml`
   (`[[flag]] name, owner, ticket, expires, keep, reason`) and/or an inline marker
-  `// codelaw-flag new-checkout expires 2027-02-28 owner @team`. Inline-only counts as
+  `// snipe-flag new-checkout expires 2027-02-28 owner @team`. Inline-only counts as
   registered; both disagree → the registry wins and the marker is reported with an
   auto fix to match; one flag inline in several places with different values → error,
   fix moves it into the registry. `inline = "registry-only"` forbids markers.
@@ -260,11 +260,11 @@ warn_days      = 14
 ## 7 · Rules from review comments (W-133)
 
 - **A skill, not engine code** (L5: a model may run outside the engine). Ships in
-  the skills package. No `codelaw` command fetches anything (L5 decision 3 stands).
+  the skills package. No `snipe` command fetches anything (L5 decision 3 stands).
 - **Platforms — all, by adapter** (*"All of them."*): GitHub (`gh`), GitLab (`glab`),
   Bitbucket Cloud and Data Center (REST through `curl`), Azure DevOps (`az repos`).
   Detected from the git remote; self-hosted via `[reviews] platform`, `url`. Logins are
-  the platforms' own CLIs or an environment token; codelaw stores no credential.
+  the platforms' own CLIs or an environment token; snipe stores no credential.
   Every adapter emits one shape: comment, file, line, diff hunk, reviewer, PR link, date.
 - **Thresholds** (*"Repeats three times or more. Reviewers, it could be one person as
   well. … configurable. Window … configurable."*):
@@ -274,9 +274,9 @@ warn_days      = 14
   propose candidates with evidence (count, reviewers, links, sample diffs), each
   graded *can be a rule* or *guidance only* (→ steering files) → for the approved
   ones, the existing rule-authoring flow builds it from the real diffs and runs
-  `codelaw test` → lands as `preview` with existing violations frozen in the baseline.
+  `snipe test` → lands as `preview` with existing violations frozen in the baseline.
   The decider approves every step; nothing turns on by itself. A reviewer's
-  `codelaw: rule` comment fast-tracks a point into the next run.
+  `snipe: rule` comment fast-tracks a point into the next run.
 
 ## 8 · Ruled after filing (2026-10-30, voice)
 
@@ -296,7 +296,7 @@ warn_days      = 14
 L5 decision 3 (advisory and licence hosts in `deps refresh`) · L6 (nineteen packs) ·
 L4 (every new rule has its fix class above) · L8 (each new rule measured before its
 budget) · L10 (any file `init` writes, e.g. a starter `flags.toml`, from a template) ·
-L11 (no new dependency: semver, PEP 440 and SPDX parsing are codelaw's own) · L3
+L11 (no new dependency: semver, PEP 440 and SPDX parsing are snipe's own) · L3
 (plain-text config files carry findings — W-136).
 
 ## 10 · Sources (read 2026-10-29)

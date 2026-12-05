@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "codelaw_version": "0.4.3",
+  "snipe_version": "0.4.3",
   "workload": {
     "kind": "graph",
     "seed": 20261018,
@@ -8,7 +8,7 @@
     "files_asked": 100000,
     "digest": "1fa91aa169f2f5b8",
     "reference": false,
-    "path": "/private/tmp/claude-501/-Users-arpitarya-my-programs-codelaw/0a172e1f-7104-4fed-983f-3baacccdc91a/scratchpad/gw/g100000",
+    "path": "/private/tmp/claude-501/-Users-arpitarya-my-programs-snipe/0a172e1f-7104-4fed-983f-3baacccdc91a/scratchpad/gw/g100000",
     "disk_mib": 422.3,
     "generated_ms": 8101.3,
     "findings": 31144,
@@ -117,7 +117,7 @@
       "repo": null,
       "unit": "ms",
       "budgeted": false,
-      "what": "`codelaw hook <file>` on one just-edited file of the graph workload, primed cache",
+      "what": "`snipe hook <file>` on one just-edited file of the graph workload, primed cache",
       "samples": [
         12377.7,
         12097.6,

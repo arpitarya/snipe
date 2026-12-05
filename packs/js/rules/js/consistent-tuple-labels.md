@@ -14,7 +14,7 @@ A TypeScript tuple type that labels some of its elements labels all of them: `[x
 
 **Why:** A partly labelled tuple documents some positions and leaves the reader to guess the others.
 
-```codelaw
+```snipe
 match:
   kind: tuple_type
   all:

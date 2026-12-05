@@ -14,7 +14,7 @@ A known array method (`sort`, `pop`, `map`, …) on a value known to be an array
 
 **Why:** A method read without `()` is a function, always truthy and never the value the code wanted.
 
-```codelaw
+```snipe
 native: js/no-uncalled-method
 ```
 

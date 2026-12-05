@@ -13,7 +13,7 @@ A `for … of` loop does not iterate `.values()` of what it loops over.
 
 **Why:** Arrays, sets and maps are iterable already; `.values()` only adds a call.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   pattern: $A.values()

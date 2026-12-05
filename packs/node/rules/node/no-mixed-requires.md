@@ -13,7 +13,7 @@ One `const`/`let`/`var` statement either requires modules or declares other valu
 
 **Why:** A `require()` hidden among other declarators is easy to miss when reading a file's dependencies.
 
-```codelaw
+```snipe
 utils:
   req:
     any:

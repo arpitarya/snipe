@@ -13,7 +13,7 @@ In an `if`/`while` condition, `d.get(k, False)` (or `None`, `0`, `""`, `[]`, `{}
 
 **Why:** `get` already returns `None`, which is falsy; the fallback changes nothing in a truth test.
 
-```codelaw
+```snipe
 match:
   pattern: $D.get($K, $F)
   inside: {any: [{kind: if_statement}, {kind: elif_clause}, {kind: while_statement}, {kind: not_operator}]}

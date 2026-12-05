@@ -13,7 +13,7 @@ In a condition, `x or True` is always true and is written `True`.
 
 **Why:** The condition decides nothing; the `or True` is usually left over from debugging.
 
-```codelaw
+```snipe
 match:
   pattern: $X or True
   inside: {any: [{kind: if_statement}, {kind: elif_clause}, {kind: while_statement}]}

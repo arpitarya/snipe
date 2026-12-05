@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `flat()` names the operation.
 
-```codelaw
+```snipe
 match:
   pattern: "[].concat(...$A)"
 message: "Use `.flat()`"

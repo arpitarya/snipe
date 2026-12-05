@@ -12,7 +12,7 @@ To put the characters `${` in a template literal without starting a substitution
 
 **Why:** Three spellings of the same text make a reader stop to check each; one is enough.
 
-```codelaw
+```snipe
 match:
   kind: template_string
   regex: '\$\\\{'

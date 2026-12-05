@@ -1,6 +1,6 @@
-codelaw-rules-security-python
+snipe-rules-security-python
 
-The rules are reimplementations written for codelaw. Rules ported from
+The rules are reimplementations written for snipe. Rules ported from
 Bandit (https://bandit.readthedocs.io/, Apache-2.0, Copyright (c) PyCQA and
 the Bandit contributors) and from Ruff's `S` rules (https://docs.astral.sh/ruff/,
 MIT License, Copyright (c) 2022 Charles Marsh) name their source check in

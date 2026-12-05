@@ -14,7 +14,7 @@ A component that reads a prop declares it: in `Component.propTypes`, or with a t
 
 **Why:** Undeclared props are the component's interface written nowhere; a typo in a caller then passes silently.
 
-```codelaw
+```snipe
 utils:
   comp-params:
     any:

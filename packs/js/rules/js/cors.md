@@ -14,7 +14,7 @@ A CORS configuration does not allow every origin (`origin: "*"` or `origin: true
 
 **Why:** A wildcard lets any page read the responses, including authenticated ones when credentials are allowed.
 
-```codelaw
+```snipe
 match:
   kind: pair
   inside:

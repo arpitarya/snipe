@@ -30,7 +30,7 @@ declares parameter properties (`constructor(private a: A, private b: B)`) can be
 **Why:** A call with many positional arguments is easy to get in the wrong order, and every added parameter is a change to every
 caller. Grouping related parameters in one object names them at the call site.
 
-```codelaw
+```snipe
 native: js/max-params
 ```
 

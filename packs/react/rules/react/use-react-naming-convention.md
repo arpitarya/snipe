@@ -14,7 +14,7 @@ A variable set to `createContext(…)` is named in PascalCase and ends in `Conte
 
 **Why:** The suffix tells a reader what the variable is before they find its declaration: a `Context` goes in `useContext`, an `Id` in an attribute, a `Ref` in a `ref` prop.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   has: { field: name, kind: identifier }

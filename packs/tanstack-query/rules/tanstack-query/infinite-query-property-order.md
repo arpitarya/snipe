@@ -14,7 +14,7 @@ In the options of `useInfiniteQuery`, `useSuspenseInfiniteQuery` and `infiniteQu
 **Why:** TypeScript infers the page type from the options in the order they are written: written first, the
 page-param callbacks get `unknown` pages instead of `queryFn`'s result.
 
-```codelaw
+```snipe
 native: tanstack-query/infinite-query-property-order
 ```
 
@@ -123,6 +123,6 @@ useInfiniteQuery({
 
 ## Differences from the source
 
-Upstream always offers the reordering. codelaw offers it only when every moved option's value is a
+Upstream always offers the reordering. snipe offers it only when every moved option's value is a
 function, a method or a name, since moving an expression changes when it runs; otherwise the finding
 has no edit.

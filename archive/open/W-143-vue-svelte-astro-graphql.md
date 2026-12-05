@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-143
-description: "Arpit, 2026-10-30 (voice): build Biome's 89 rules for Vue, Svelte, Astro and GraphQL — which means adding the four as codelaw languages, each linted and formatted."
+description: "Arpit, 2026-10-30 (voice): build Biome's 89 rules for Vue, Svelte, Astro and GraphQL — which means adding the four as snipe languages, each linted and formatted."
 item: W-143
 filed: 2026-10-30
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -10,14 +10,14 @@ updated_by: "Arpit (Cowork, Opus 5.5): moved to the backlog on the decider's rul
 ball: arpit
 ---
 
-# W-143 — Vue, Svelte, Astro and GraphQL as codelaw languages
+# W-143 — Vue, Svelte, Astro and GraphQL as snipe languages
 
 ## At a glance
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Amend L3 (four languages) and L7 (each linted and formatted) | the law allows it | ⏳ |
-| 2 | A parser for each — the decider ratifies each grammar by name (L11) | codelaw can read the files | 🔴 decider ratifies, when this starts |
+| 2 | A parser for each — the decider ratifies each grammar by name (L11) | snipe can read the files | 🔴 decider ratifies, when this starts |
 | 3 | A formatter for each, Prettier's output as the target | L7 kept | ⏳ |
 | 4 | Biome's 89 rules for these languages (`work/proposals/rule-parity/biome.csv`, class `out-of-scope`), plus each language's own ESLint plugin as round-2 research finds them | the rules Arpit asked for | ⏳ |
 

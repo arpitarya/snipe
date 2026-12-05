@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes every codelaw npm package trust publish.yml (environment `npm`) for
+# Makes every snipe npm package trust publish.yml (environment `npm`) for
 # trusted publishing, so CI publishes with no token. Run by the decider, after
 # each package exists on npm: `npm trust` needs npm 12 and an interactive
 # login (2FA, one security-key tap per name).
@@ -39,7 +39,7 @@ while read -r reg name <&3; do  # fd 3: npm keeps stdin for its login prompt
   [ "$reg" = npm ] || continue
   echo "→ $name"
   # stderr is shown and copied to $log; stdout stays on the terminal.
-  { npx -y npm@12 trust github "$name" --file publish.yml --repo arpitarya/codelaw \
+  { npx -y npm@12 trust github "$name" --file publish.yml --repo arpitarya/snipe \
       --env npm --allow-publish -y ${npm_args[@]+"${npm_args[@]}"} 2>&1 1>&4 | tee "$log" >&2
     rc=${PIPESTATUS[0]}; } 4>&1
   if [ "$rc" = 0 ]; then

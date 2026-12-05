@@ -14,7 +14,7 @@ An `import`, `export … from`, `import()` or `require()` names a module by a pa
 
 **Why:** An absolute path works only on the machine where it was written; on any other checkout the module is not found.
 
-```codelaw
+```snipe
 utils:
   source:
     kind: string

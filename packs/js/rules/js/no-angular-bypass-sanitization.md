@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A value marked trusted is inserted without sanitising, so user input becomes XSS.
 
-```codelaw
+```snipe
 
 match:
   kind: call_expression

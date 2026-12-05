@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** NaN is not equal to anything, itself included: `==` is always False.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   pattern: $X == math.nan

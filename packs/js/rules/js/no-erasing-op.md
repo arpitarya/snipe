@@ -13,7 +13,7 @@ Code writes `0`, not an operation that always yields zero: `x * 0`, `0 * x`, `x 
 
 **Why:** The other operand is computed and thrown away; usually the `0` is a typo or a leftover from debugging.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $X * 0

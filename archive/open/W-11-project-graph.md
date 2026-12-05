@@ -16,8 +16,8 @@ ball: agent
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Build `codelaw-graph`: link each file's imports and exports (from the semantic model) with its own resolver (not `oxc_resolver`: SR-PROJECT-GRAPH decision 2) | a whole-repo symbol graph | ✅ `crates/codelaw-graph`; 25 tests |
-| 2 | Run `scope: project` rules (`graph:` blocks) | `graph/no-unused-exports` in js and python, `graph/no-unused-css-classes` in css | ✅ run by `codelaw check` on the corpus |
+| 1 | Build `snipe-graph`: link each file's imports and exports (from the semantic model) with its own resolver (not `oxc_resolver`: SR-PROJECT-GRAPH decision 2) | a whole-repo symbol graph | ✅ `crates/snipe-graph`; 25 tests |
+| 2 | Run `scope: project` rules (`graph:` blocks) | `graph/no-unused-exports` in js and python, `graph/no-unused-css-classes` in css | ✅ run by `snipe check` on the corpus |
 | 3 | Add `graph refs` and `graph why-unused` | the debug commands | ✅ used to classify the corpus findings |
 | 4 | Measure false positives on pinned real repos | the veto check (was B-013) | ✅ 14 of 145 false (9.7%), none beyond config: veto not met |
 
@@ -33,9 +33,9 @@ ball: agent
 
 | DoD | what | state |
 |---|---|---|
-| 1 · graph | Imports/exports from `codelaw-semantic` are linked per project root (SR-ARCHITECTURE decision 17). | ✅ `facts.rs` reads `codelaw_semantic::build`; `link.rs` links; `crates/codelaw-graph` tests |
+| 1 · graph | Imports/exports from `snipe-semantic` are linked per project root (SR-ARCHITECTURE decision 17). | ✅ `facts.rs` reads `snipe_semantic::build`; `link.rs` links; `crates/snipe-graph` tests |
 | 2 · rules | `graph:` rules load and run; the pack rules waiting on the graph move out of the packs' "not ported yet" lists. | ✅ three `graph/` rules and the six `node/` import rules in `packs/`; none waits on W-11 in a README |
-| 3 · commands | `codelaw graph refs <symbol>`, `graph why-unused <symbol>`. | ✅ `crates/codelaw-cli/src/graph_cmd.rs`; test `why_unused_and_refs` |
+| 3 · commands | `snipe graph refs <symbol>`, `graph why-unused <symbol>`. | ✅ `crates/snipe-cli/src/graph_cmd.rs`; test `why_unused_and_refs` |
 | 4 · corpus | A false-positive rate on pinned repos is recorded in SR-PROJECT-GRAPH. | ✅ Consequences: seven repos at pinned commits, every finding classified |
 
 **2026-10-22:** the six `node/` import rules run on the graph through a new `graph: import:` query, and files outside `[files]`/`languages` count for uses but are not reported. Unverified when committed (the disk was full); verified after the merge.

@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** Without `httpOnly` a script reads the cookie, without `secure` it travels over plain HTTP, and without `sameSite` the browser sends it on cross-site requests (CWE-614, CWE-1004, CWE-352).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $C($N, $V)

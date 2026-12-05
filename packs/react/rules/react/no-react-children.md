@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** They read children as data, which fragments and wrappers break.
 
-```codelaw
+```snipe
 native: react/no-react-children
 ```
 

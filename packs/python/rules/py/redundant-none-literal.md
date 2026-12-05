@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `None` is already its own type.
 
-```codelaw
+```snipe
 match:
   kind: generic_type
   regex: '^(typing\.)?Literal\[\s*None\s*\]$'

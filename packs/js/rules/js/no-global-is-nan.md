@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The global converts its argument first, so `isNaN('abc')` is `true`; `Number.isNaN` is true only for `NaN` itself.
 
-```codelaw
+```snipe
 match:
   pattern: $F($$$ARGS)
 constraints:

@@ -12,7 +12,7 @@ An empty array declared and then filled by a `for await…of` loop whose only st
 
 **Why:** The built-in names the operation; the loop makes the reader see that it only collects.
 
-```codelaw
+```snipe
 match:
   kind: lexical_declaration
   any:

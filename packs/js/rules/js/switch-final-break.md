@@ -12,7 +12,7 @@ The last clause of a `switch` doesn't end in `break` (the upstream default, `"ne
 
 **Why:** The `break` jumps to where control already goes next; it is noise in a construct that is already noisy.
 
-```codelaw
+```snipe
 match:
   kind: break_statement
   inside:

@@ -13,7 +13,7 @@ A conditional expression does not contain another one.
 
 **Why:** Nested ternaries are hard to read; an `if` chain or a lookup is clearer.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: ternary_expression

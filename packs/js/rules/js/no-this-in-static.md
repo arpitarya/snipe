@@ -13,7 +13,7 @@ A static method of a named class refers to the class by its name, not by `this`.
 
 **Why:** `this` in a static method is the class only when called on it; called on a subclass or detached it is something else, which is rarely what the code means.
 
-```codelaw
+```snipe
 match:
   kind: this
   inside:

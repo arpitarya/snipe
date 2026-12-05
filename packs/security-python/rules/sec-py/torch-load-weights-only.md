@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** Without it the file is unpickled, so a model file from anywhere else runs code on load (CWE-502).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

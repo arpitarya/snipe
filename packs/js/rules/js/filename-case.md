@@ -15,7 +15,7 @@ A file's name (before its first `.`) and, by default, each folder on its path fr
 
 **Why:** One naming scheme makes files easy to find and avoids imports that work on one file system and fail on a case-sensitive one.
 
-```codelaw
+```snipe
 native: js/filename-case
 ```
 

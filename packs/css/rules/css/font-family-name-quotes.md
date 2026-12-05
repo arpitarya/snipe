@@ -12,7 +12,7 @@ A family name of several words is quoted, and a generic family keyword (`serif`,
 
 **Why:** A quoted keyword names a font called “serif”, not the generic family.
 
-```codelaw
+```snipe
 native: css/font-family-name-quotes
 ```
 

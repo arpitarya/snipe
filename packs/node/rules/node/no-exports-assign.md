@@ -13,7 +13,7 @@ Code doesn't assign to the CommonJS `exports` variable; `exports = module.export
 
 **Why:** Assigning to `exports` only rebinds a local variable, so nothing is exported.
 
-```codelaw
+```snipe
 match:
   kind: assignment_expression
   has: { field: left, kind: identifier, regex: ^exports$, pattern: $E }

@@ -15,7 +15,7 @@ A stub declares a named tuple as a `typing.NamedTuple` subclass, not with `colle
 
 **Why:** `collections.namedtuple` gives every field the type `Any`.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^(collections\.)?namedtuple$'}

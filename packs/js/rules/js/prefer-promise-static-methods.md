@@ -12,7 +12,7 @@ A promise that only settles with a value already at hand is `Promise.resolve(val
 
 **Why:** The static method says what the promise is without an executor to read.
 
-```codelaw
+```snipe
 utils:
   plain:
     any:

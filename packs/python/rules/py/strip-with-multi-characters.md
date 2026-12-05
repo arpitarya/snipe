@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** They remove any of the given characters, not a prefix or suffix; `"note.txt".rstrip(".txt")` gives `"no"`.
 
-```codelaw
+```snipe
 native: py/strip-with-multi-characters
 ```
 

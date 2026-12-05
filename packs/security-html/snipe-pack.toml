@@ -1,0 +1,6 @@
+name = "@snipe/rules-security-html"
+version = "0.5.1"
+min_snipe = "0.2.0"
+languages = ["html"]
+presets = ["sec-html/recommended", "sec-html/strict"]
+description = "snipe's security rules for HTML; its presets also turn on the html pack's security rules (SR-RULE-PACKS)"

@@ -13,7 +13,7 @@ A DataSource or `TypeOrmModule` configuration does not set `synchronize: true`.
 
 **Why:** `synchronize` rewrites the database to match the entities on every start: a renamed field drops a column and its data, and it runs against whatever database the app is pointed at (CWE-1188).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern:

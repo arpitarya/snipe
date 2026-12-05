@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
-| **Turned on by** | `codelaw:js/jsdoc` at `warn` |
+| **Turned on by** | `snipe:js/jsdoc` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | `defined_tags`, `inline_tags`, `jsx_tags` |
-| **Fix** | `auto` — `codelaw fix` applies it; it never changes what the code does |
+| **Fix** | `auto` — `snipe fix` applies it; it never changes what the code does |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Ported from** | `eslint-plugin-jsdoc/check-tag-names` |
@@ -24,26 +24,26 @@ Every block tag is one the plugin's default (TypeScript) mode knows — JSDoc's,
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**Then extend a preset that turns it on** — `codelaw:js/jsdoc` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:js/jsdoc` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/jsdoc"]
+extends = ["snipe:js/jsdoc"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -121,7 +121,7 @@ jsx_tags = true
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/js/rules/js/jsdoc-check-tag-names.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/js/rules/js/jsdoc-check-tag-names.cases.md`): the options, the input, and what snipe reports.
 
 #### defined_tags adds a tag
 
@@ -141,7 +141,7 @@ function f() {}
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -159,7 +159,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -173,13 +173,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/jsdoc-check-tag-names" = { severity = "warn", options = { defined_tags = ["note"] } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/jsdoc-check-tag-names": {"severity": "warn", "options": {"defined_tags": ["note"]}}
     }
@@ -189,15 +189,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/jsdoc-check-tag-names: <reason>`
-- **Dated:** `// codelaw-ignore js/jsdoc-check-tag-names expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/jsdoc-check-tag-names: <reason>`
+- **Dated:** `// snipe-ignore js/jsdoc-check-tag-names expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/jsdoc-check-tag-names --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/jsdoc-check-tag-names --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -205,9 +205,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/jsdoc-check-tag-names       # what it wants, why, how to fix
-codelaw check --rule js/jsdoc-check-tag-names  # only this rule
-codelaw config --print --for <file>            # the resolved setting, and where it came from
+snipe explain js/jsdoc-check-tag-names       # what it wants, why, how to fix
+snipe check --rule js/jsdoc-check-tag-names  # only this rule
+snipe config --print --for <file>            # the resolved setting, and where it came from
 ```
 
 ## How to fix

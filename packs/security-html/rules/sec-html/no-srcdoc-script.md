@@ -14,7 +14,7 @@ An `<iframe srcdoc>` does not contain a `<script>`, an event handler or a `javas
 
 **Why:** `srcdoc` content runs with the origin of the page that holds it unless the iframe is sandboxed, so script in it is script in the page.
 
-```codelaw
+```snipe
 native: sec-html/no-srcdoc-script
 ```
 

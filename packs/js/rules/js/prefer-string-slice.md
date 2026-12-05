@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `substr` is deprecated, and `substring` swaps and clamps its arguments in surprising ways.
 
-```codelaw
+```snipe
 match:
   pattern: "$S.substr($A)"
 message: "Use `.slice()`"

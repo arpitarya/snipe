@@ -1,0 +1,880 @@
+//! The reference workload of L8 decision 2: a deterministic, seeded,
+//! generated repo spanning every L3 language. The same seed and file count
+//! give the same bytes on every machine and every run — no network, no
+//! clock, no randomness from the OS — so only timing varies between runs
+//! (L5). `fixtures/perf/README.md` names its shape; the files themselves
+//! are generated, never committed.
+//!
+//! The mix is that of a polyglot product repo: TypeScript and Python
+//! first, then JavaScript, Markdown, JSON, YAML, CSS, HTML and TOML. Files
+//! sit 25 to a folder, import their siblings, and about one in eight
+//! carries a finding the recommended presets report.
+
+use std::fmt::Write as _;
+use std::path::Path;
+
+/// The seed of the reference workload; L8's budgets are measured on it.
+pub const SEED: u64 = 20_261_018;
+/// The file count of the `*_10k` operations.
+pub const FILES: usize = 10_000;
+/// The digest of `generate(SEED, FILES)`: the bytes L8's budgets bind.
+pub const REFERENCE_DIGEST: &str = "bf9c5bea0d8b31ee";
+/// Files per folder.
+const PER_DIR: usize = 25;
+
+/// Each language's share of the workload, in files per 10,000.
+const MIX: &[(Kind, usize)] = &[
+    (Kind::Ts, 2200),
+    (Kind::Tsx, 800),
+    (Kind::Js, 1300),
+    (Kind::Jsx, 300),
+    (Kind::Py, 2000),
+    (Kind::Json, 800),
+    (Kind::Yaml, 500),
+    (Kind::Toml, 200),
+    (Kind::Md, 1000),
+    (Kind::Css, 500),
+    (Kind::Html, 400),
+];
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Kind {
+    Ts,
+    Tsx,
+    Js,
+    Jsx,
+    Py,
+    Json,
+    Yaml,
+    Toml,
+    Md,
+    Css,
+    Html,
+}
+
+impl Kind {
+    fn ext(self) -> &'static str {
+        match self {
+            Kind::Ts => "ts",
+            Kind::Tsx => "tsx",
+            Kind::Js => "js",
+            Kind::Jsx => "jsx",
+            Kind::Py => "py",
+            Kind::Json => "json",
+            Kind::Yaml => "yaml",
+            Kind::Toml => "toml",
+            Kind::Md => "md",
+            Kind::Css => "css",
+            Kind::Html => "html",
+        }
+    }
+
+    /// The folder a language's files live under.
+    fn area(self) -> &'static str {
+        match self {
+            Kind::Ts | Kind::Tsx => "packages/ts",
+            Kind::Js | Kind::Jsx => "packages/js",
+            Kind::Py => "services",
+            Kind::Json | Kind::Yaml | Kind::Toml => "config",
+            Kind::Md => "docs",
+            Kind::Css | Kind::Html => "web",
+        }
+    }
+}
+
+/// SplitMix64: small, fast, and the same everywhere.
+struct Rng(u64);
+
+impl Rng {
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
+    }
+
+    /// In `lo..=hi`.
+    fn range(&mut self, lo: usize, hi: usize) -> usize {
+        lo + (self.next() % (hi - lo + 1) as u64) as usize
+    }
+
+    /// True `n` times in `d`.
+    fn chance(&mut self, n: u64, d: u64) -> bool {
+        self.next() % d < n
+    }
+
+    fn pick<'a>(&mut self, xs: &[&'a str]) -> &'a str {
+        xs[self.range(0, xs.len() - 1)]
+    }
+}
+
+const WORDS: &[&str] = &[
+    "account", "batch", "cache", "draft", "event", "filter", "group", "header", "index", "job", "kernel", "ledger", "metric", "node", "order",
+    "payload", "queue", "record", "session", "ticket", "user", "vector", "widget", "zone",
+];
+
+/// One generated file: its path relative to the workload root, and its bytes.
+pub struct File {
+    pub path: String,
+    pub text: String,
+}
+
+/// Every file of the workload, sorted by path.
+pub fn generate(seed: u64, files: usize) -> Vec<File> {
+    let mut rng = Rng(seed);
+    let mut out = Vec::with_capacity(files);
+    let total: usize = MIX.iter().map(|(_, n)| n).sum();
+    let mut counts: Vec<(Kind, usize)> = MIX.iter().map(|&(k, n)| (k, n * files / total)).collect();
+    // The rounding remainder goes to the first language.
+    let short = files - counts.iter().map(|(_, n)| n).sum::<usize>();
+    counts[0].1 += short;
+    for (kind, count) in counts {
+        for i in 0..count {
+            let (dir, slot) = (i / PER_DIR, i % PER_DIR);
+            let sibling = if slot > 0 { Some(rng.range(0, slot - 1)) } else { None };
+            let finding = rng.chance(1, 8);
+            let path = if kind == Kind::Py && slot == 0 {
+                format!("{}/s{dir}/__init__.py", kind.area())
+            } else {
+                format!("{}/{}{dir}/m{slot}.{}", kind.area(), kind.ext(), kind.ext())
+            };
+            let text = body(kind, &mut rng, slot, sibling, finding);
+            out.push(File { path, text });
+        }
+    }
+    out.sort_by(|a, b| a.path.cmp(&b.path));
+    out
+}
+
+/// The BLAKE3 digest of the workload's config, paths and bytes: names it
+/// in a report, and tells a reused folder from a stale one. The packs are
+/// not in it: they are the repo's own at the commit measured.
+pub fn digest(files: &[File]) -> String {
+    digest_with(&[CONFIG], files)
+}
+
+fn digest_with(configs: &[&str], files: &[File]) -> String {
+    let mut h = blake3::Hasher::new();
+    for c in configs {
+        h.update(c.as_bytes());
+    }
+    for f in files {
+        h.update(f.path.as_bytes());
+        h.update(&[0]);
+        h.update(f.text.as_bytes());
+        h.update(&[0]);
+    }
+    h.finalize().to_hex()[..16].to_owned()
+}
+
+/// The project config: every first-party pack's recommended presets, with
+/// the preview rules on (SR-RULE-PACKS decision 9) — every pack rule is
+/// preview today, and a budget set on a run that lints nothing would break
+/// the day the rules turn stable.
+pub const CONFIG: &str = "preview = true\nextends = [\n  \"snipe:js/recommended\",\n  \"snipe:js/typescript\",\n  \"snipe:ts/recommended\",\n  \"snipe:react/recommended\",\n  \"snipe:py/recommended\",\n  \"snipe:data/recommended\",\n  \"snipe:md/recommended\",\n  \"snipe:css/recommended\",\n  \"snipe:html/recommended\",\n]\n";
+
+/// Where the workload installs a first-party pack: npm's `node_modules`
+/// when the pack is on npm, else the workload's `.venv` (L6 decision 11).
+fn install_path(pack: &snipe_rules::FirstPartyPack) -> std::path::PathBuf {
+    match (pack.npm, pack.module()) {
+        (Some(npm), _) => Path::new("node_modules").join(npm),
+        (None, Some(module)) => Path::new(".venv/lib/python3.12/site-packages").join(module),
+        (None, None) => unreachable!("every first-party pack is on a registry"),
+    }
+}
+
+/// The marker naming what a workload folder holds.
+const MARKER: &str = ".snipe-bench";
+
+/// Write the workload into `dir` with the packs from `packs`: the files,
+/// `snipe.toml`, `node_modules/@snipe/rules-*` and the PyPI-only pack in `.venv`. A folder whose
+/// marker names this digest is reused as it is. Returns the digest.
+pub fn write(dir: &Path, packs: &Path, seed: u64, files: usize) -> Result<String, String> {
+    let set = generate(seed, files);
+    let digest = digest(&set);
+    // `packs 9`: the nine-pack layout of 2026-10-24; a folder written with
+    // the five-pack layout is rewritten, not reused.
+    let marker = format!("seed {seed}\nfiles {files}\ndigest {digest}\npacks {}\n", snipe_rules::FIRST_PARTY_PACKS.len());
+    if std::fs::read_to_string(dir.join(MARKER)).is_ok_and(|m| m == marker) {
+        return Ok(digest);
+    }
+    if dir.exists() {
+        // Only a folder this command made, or an empty one, is replaced.
+        let ours = dir.join(MARKER).is_file();
+        let empty = std::fs::read_dir(dir).map(|mut d| d.next().is_none()).unwrap_or(false);
+        if !ours && !empty {
+            return Err(format!("{} is not empty and holds no workload; name another folder with --workload", snipe_core::normalize_path(dir)));
+        }
+        std::fs::remove_dir_all(dir).map_err(|e| format!("cannot clear {}: {e}", snipe_core::normalize_path(dir)))?;
+    }
+    let io = |e: std::io::Error| format!("cannot write the workload in {}: {e}", snipe_core::normalize_path(dir));
+    for f in &set {
+        let path = dir.join(&f.path);
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(io)?;
+        }
+        std::fs::write(&path, &f.text).map_err(io)?;
+    }
+    std::fs::write(dir.join("snipe.toml"), CONFIG).map_err(io)?;
+    for pack in snipe_rules::FIRST_PARTY_PACKS {
+        let from = packs.join(pack.short);
+        if !from.join("snipe-pack.toml").is_file() {
+            return Err(format!("no rule pack in {}; name the packs folder with --packs", snipe_core::normalize_path(&from)));
+        }
+        copy_dir(&from, &dir.join(install_path(pack))).map_err(io)?;
+    }
+    std::fs::write(dir.join(MARKER), marker).map_err(io)?;
+    Ok(digest)
+}
+
+/// What a `--repo` copy leaves behind: its history, and what an install of
+/// its own would put where the packs go.
+const REPO_SKIP: &[&str] = &[".git", "node_modules", ".venv", "snipe.toml"];
+
+/// Copy the real repository `src` into `dir` (replacing a copy made before)
+/// with the workload's `snipe.toml` and packs, so it is checked with the
+/// same rules as the workload. Returns how many of its files were copied.
+pub fn write_repo(src: &Path, dir: &Path, packs: &Path) -> Result<usize, String> {
+    let io = |e: std::io::Error| format!("cannot copy the repo {} into {}: {e}", snipe_core::normalize_path(src), snipe_core::normalize_path(dir));
+    if !src.is_dir() {
+        return Err(format!("--repo {}: no such folder (scripts/corpus.py fetch checks the pinned repos out)", snipe_core::normalize_path(src)));
+    }
+    if dir.exists() {
+        std::fs::remove_dir_all(dir).map_err(io)?;
+    }
+    let files = copy_repo(src, dir).map_err(io)?;
+    std::fs::write(dir.join("snipe.toml"), CONFIG).map_err(io)?;
+    for pack in snipe_rules::FIRST_PARTY_PACKS {
+        copy_dir(&packs.join(pack.short), &dir.join(install_path(pack))).map_err(io)?;
+    }
+    Ok(files)
+}
+
+/// The graph workload's config (`snipe bench --graph`, W-168): the two
+/// project presets alone, preview rules on, so what is timed is the
+/// project stage (SR-ARCHITECTURE decision 4, step 4) and not the file
+/// rules, which the reference workload already times.
+pub const GRAPH_CONFIG: &str = "preview = true\nextends = [\"snipe:js/project\", \"snipe:py/project\"]\n";
+
+/// The graph workload's root `package.json`: every script folder a
+/// workspace package.
+const GRAPH_ROOT_PACKAGE: &str = "{\n  \"name\": \"bench-root\",\n  \"private\": true,\n  \"workspaces\": [\"packages/ts/*\", \"packages/js/*\"]\n}\n";
+
+/// The graph workload's `tsconfig.json`: a `paths` alias the resolver
+/// tries before the workspace packages.
+const GRAPH_TSCONFIG: &str = "{\n  \"compilerOptions\": {\n    \"baseUrl\": \".\",\n    \"paths\": { \"@ts/*\": [\"packages/ts/*\"] }\n  }\n}\n";
+
+/// The pinned digest of `generate_graph(SEED, FILES)`.
+pub const GRAPH_DIGEST_10K: &str = "fdccaee5e97504da";
+
+/// The graph workload (W-168): [`generate`]'s files, then the shape that
+/// makes the project graph work — every TypeScript and JavaScript folder a
+/// workspace package (`package.json` named `@bench/<folder>`, an `index`
+/// barrel re-exporting each module's helper), and each script and Python
+/// module importing across folders: a workspace package by name (through
+/// its barrel), a `@ts/*` path alias, a relative `../` import, and in
+/// Python a dotted import of another folder's module (`services/py<n>/`, a
+/// namespace package: the reference generator puts each folder's
+/// `__init__.py` in `services/s<n>/`, so none has a module to re-export).
+/// Same seed, same
+/// bytes. The files come out sorted by path; the count is `files` plus a
+/// `package.json` and a barrel per script folder and the two root files.
+pub fn generate_graph(seed: u64, files: usize) -> Vec<File> {
+    let mut out = generate(seed, files);
+    // Each script and Python folder, and how many modules it holds.
+    let mut folders: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
+    for f in &out {
+        if let Some((dir, name)) = f.path.rsplit_once('/')
+            && (f.path.starts_with("packages/") || f.path.starts_with("services/"))
+            && name.starts_with('m')
+        {
+            *folders.entry(dir.to_owned()).or_default() += 1;
+        }
+    }
+    // A folder another one imports from holds m1 at least.
+    let script: Vec<(&str, usize)> = folders.iter().filter(|(d, n)| d.starts_with("packages/") && **n >= 2).map(|(d, n)| (d.as_str(), *n)).collect();
+    let ts: Vec<(&str, usize)> = script.iter().copied().filter(|(d, _)| d.starts_with("packages/ts/")).collect();
+    let py: Vec<(&str, usize)> = folders.iter().filter(|(d, n)| d.starts_with("services/") && **n >= 1).map(|(d, n)| (d.as_str(), *n)).collect();
+    let mut rng = Rng(seed ^ 0x6772_6170_6800);
+    for f in out.iter_mut() {
+        let Some((dir, name)) = f.path.rsplit_once('/') else { continue };
+        let Some(ext) = name.rsplit_once('.').map(|(_, e)| e) else { continue };
+        let own = |d: &str| d == dir;
+        if matches!(ext, "ts" | "tsx" | "js" | "jsx") && !script.is_empty() {
+            let mut head = String::new();
+            let mut tail = String::new();
+            // A workspace package, through its barrel.
+            let (d, n) = script[rng.range(0, script.len() - 1)];
+            if !own(d) {
+                let k = rng.range(0, n - 1);
+                let pkg = d.rsplit('/').next().unwrap_or(d);
+                let _ = writeln!(head, "import {{ helper{k} as {pkg}h{k} }} from \"@bench/{pkg}\";");
+                let _ = writeln!(tail, "const via{pkg}h{k} = {pkg}h{k};");
+            }
+            // A `@ts/*` alias, one in two.
+            if rng.chance(1, 2) && !ts.is_empty() {
+                let (d, n) = ts[rng.range(0, ts.len() - 1)];
+                if !own(d) {
+                    let k = rng.range(0, n - 1);
+                    let pkg = d.rsplit('/').next().unwrap_or(d);
+                    let _ = writeln!(head, "import {{ helper{k} as {pkg}a{k} }} from \"@ts/{pkg}/m{k}\";");
+                    let _ = writeln!(tail, "const alias{pkg}a{k} = {pkg}a{k};");
+                }
+            }
+            // A relative import of a folder beside it, one in four.
+            if rng.chance(1, 4) {
+                let area = dirname_of(dir);
+                let near: Vec<&(&str, usize)> = script.iter().filter(|(d, _)| dirname_of(d) == area && !own(d)).collect();
+                if !near.is_empty() {
+                    let (d, n) = *near[rng.range(0, near.len() - 1)];
+                    let k = rng.range(0, n - 1);
+                    let pkg = d.rsplit('/').next().unwrap_or(d);
+                    let _ = writeln!(head, "import {{ helper{k} as {pkg}r{k} }} from \"../{pkg}/m{k}\";");
+                    let _ = writeln!(tail, "const rel{pkg}r{k} = {pkg}r{k};");
+                }
+            }
+            // Most of a real repo's exports are used: only each module's
+            // helper stays exported, and the one-in-eight finding.
+            let body: String = f
+                .text
+                .lines()
+                .map(|l| match l.strip_prefix("export ") {
+                    Some(rest) if !KEPT_EXPORTS.iter().any(|k| rest.starts_with(k)) => format!("{rest}\n"),
+                    _ => format!("{l}\n"),
+                })
+                .collect();
+            f.text = if head.is_empty() { body } else { format!("{head}{body}\n{tail}") };
+        } else if ext == "py" && name != "__init__.py" && !py.is_empty() {
+            // The module's own names, read by its helper: used in their own
+            // module, so kept, as most of a real repo's are (the finding's
+            // `risky` and `same` are left unused).
+            let mut names: Vec<String> = f
+                .text
+                .lines()
+                .filter_map(|l| l.strip_prefix("def ").or_else(|| l.strip_prefix("class ")))
+                .filter_map(|l| l.split(['(', ':']).next())
+                .filter(|n| !n.starts_with("helper_") && *n != "risky" && *n != "same")
+                .map(str::to_owned)
+                .collect();
+            let (d, n) = py[rng.range(0, py.len() - 1)];
+            if !own(d) {
+                let k = rng.range(1, n);
+                let module = d.replace('/', ".");
+                let pkg = d.rsplit('/').next().unwrap_or(d);
+                f.text = f.text.replacen("import os\n", &format!("import os\n\nfrom {module}.m{k} import helper_{k} as {pkg}_h{k}\n"), 1);
+                names.push(format!("{pkg}_h{k}"));
+            }
+            if !names.is_empty()
+                && let Some(at) = f.text.find("\ndef helper_").and_then(|i| f.text[i + 1..].find('\n').map(|j| i + 1 + j + 1)) {
+                f.text.insert_str(at, &format!("    _ = ({},)\n", names.join(", ")));
+            }
+        }
+    }
+    // The barrels and manifests.
+    for f in out.iter_mut().filter(|f| f.path.ends_with("/__init__.py")) {
+        let dir = dirname_of(&f.path);
+        let n = folders.get(dir).copied().unwrap_or(0);
+        let mut text = String::new();
+        for k in 1..=n {
+            let _ = writeln!(text, "from .m{k} import helper_{k}");
+        }
+        f.text = format!("{text}\n{}", f.text);
+    }
+    for (dir, n) in &script {
+        let pkg = dir.rsplit('/').next().unwrap_or(dir);
+        let index = if dir.starts_with("packages/ts/") { "ts" } else { "js" };
+        let mut barrel = String::new();
+        for k in 0..*n {
+            let _ = writeln!(barrel, "export {{ helper{k} }} from \"./m{k}\";");
+        }
+        out.push(File { path: format!("{dir}/index.{index}"), text: barrel });
+        out.push(File {
+            path: format!("{dir}/package.json"),
+            text: format!("{{\n  \"name\": \"@bench/{pkg}\",\n  \"private\": true,\n  \"main\": \"index.{index}\"\n}}\n"),
+        });
+    }
+    out.push(File { path: "package.json".into(), text: GRAPH_ROOT_PACKAGE.into() });
+    out.push(File { path: "tsconfig.json".into(), text: GRAPH_TSCONFIG.into() });
+    out.sort_by(|a, b| a.path.cmp(&b.path));
+    out
+}
+
+/// The script exports the graph workload keeps: each module's helper, and
+/// the one-in-eight finding nothing imports.
+const KEPT_EXPORTS: &[&str] = &["function helper", "function debugHere", "function check(", "function loose"];
+
+fn dirname_of(path: &str) -> &str {
+    path.rsplit_once('/').map(|(d, _)| d).unwrap_or("")
+}
+
+/// The digest of the graph workload: its config and its files.
+pub fn graph_digest(files: &[File]) -> String {
+    digest_with(&[GRAPH_CONFIG], files)
+}
+
+/// Write the graph workload into `dir` with the packs from `packs`, as
+/// [`write`] does the reference one. A folder whose marker names this
+/// digest is reused. Returns the digest and the file count.
+pub fn write_graph(dir: &Path, packs: &Path, seed: u64, files: usize) -> Result<(String, usize), String> {
+    let set = generate_graph(seed, files);
+    let digest = graph_digest(&set);
+    let marker = format!("graph\nseed {seed}\nfiles {files}\ndigest {digest}\npacks {}\n", snipe_rules::FIRST_PARTY_PACKS.len());
+    if std::fs::read_to_string(dir.join(MARKER)).is_ok_and(|m| m == marker) {
+        return Ok((digest, set.len()));
+    }
+    if dir.exists() {
+        let ours = dir.join(MARKER).is_file();
+        let empty = std::fs::read_dir(dir).map(|mut d| d.next().is_none()).unwrap_or(false);
+        if !ours && !empty {
+            return Err(format!("{} is not empty and holds no workload; name another folder with --workload", snipe_core::normalize_path(dir)));
+        }
+        std::fs::remove_dir_all(dir).map_err(|e| format!("cannot clear {}: {e}", snipe_core::normalize_path(dir)))?;
+    }
+    let io = |e: std::io::Error| format!("cannot write the graph workload in {}: {e}", snipe_core::normalize_path(dir));
+    for f in &set {
+        let path = dir.join(&f.path);
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(io)?;
+        }
+        std::fs::write(&path, &f.text).map_err(io)?;
+    }
+    std::fs::write(dir.join("snipe.toml"), GRAPH_CONFIG).map_err(io)?;
+    for pack in snipe_rules::FIRST_PARTY_PACKS {
+        let from = packs.join(pack.short);
+        if !from.join("snipe-pack.toml").is_file() {
+            return Err(format!("no rule pack in {}; name the packs folder with --packs", snipe_core::normalize_path(&from)));
+        }
+        copy_dir(&from, &dir.join(install_path(pack))).map_err(io)?;
+    }
+    std::fs::write(dir.join(MARKER), marker).map_err(io)?;
+    Ok((digest, set.len()))
+}
+
+/// The `spell` operation's config (SR-SPELL decision 9, ruled 2026-10-29):
+/// the spell pack's `recommended` preset alone, preview rules on, so what is
+/// timed is the spell pass and not the shared workload's rules.
+pub const SPELL_CONFIG: &str = "preview = true\nextends = [\"snipe:spell/recommended\"]\n";
+
+/// Copy the pinned real repositories `srcs` into `dir` (replacing what a run
+/// before wrote), one folder each, as one project with [`SPELL_CONFIG`] and
+/// the spell pack: one `check` over all of them is one sample of `spell`.
+/// Returns how many files were copied.
+pub fn write_spell(srcs: &[std::path::PathBuf], dir: &Path, packs: &Path) -> Result<usize, String> {
+    let io = |e: std::io::Error| format!("cannot write the spell workload in {}: {e}", snipe_core::normalize_path(dir));
+    if dir.exists() {
+        std::fs::remove_dir_all(dir).map_err(io)?;
+    }
+    let mut files = 0;
+    for src in srcs {
+        if !src.is_dir() {
+            return Err(format!("--repo {}: no such folder (scripts/corpus.py fetch checks the pinned repos out)", snipe_core::normalize_path(src)));
+        }
+        let name = src.file_name().ok_or_else(|| format!("--repo {}: not a folder name", snipe_core::normalize_path(src)))?;
+        files += copy_repo(src, &dir.join(name)).map_err(io)?;
+    }
+    std::fs::write(dir.join("snipe.toml"), SPELL_CONFIG).map_err(io)?;
+    let spell = snipe_rules::FIRST_PARTY_PACKS.iter().find(|p| p.short == "spell").expect("the spell pack");
+    copy_dir(&packs.join(spell.short), &dir.join(install_path(spell))).map_err(io)?;
+    Ok(files)
+}
+
+/// The type-aware operations' config (`check_types_cold`,
+/// `check_types_warm`; SR-TYPES): the `ts` pack's `type-checked` preset
+/// alone, so what is timed is the type rules and their program.
+pub const TYPES_CONFIG: &str = "preview = true\nextends = [\"snipe:ts/type-checked\"]\n";
+
+/// The type workload's `tsconfig.json`: one strict program over every file.
+pub const TSCONFIG: &str = "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"target\": \"es2022\",\n    \"module\": \"esnext\",\n    \"moduleResolution\": \"bundler\",\n    \"lib\": [\"es2022\"],\n    \"noEmit\": true\n  },\n  \"include\": [\"packages\"]\n}\n";
+
+/// The type workload's files: the reference workload's `.ts` files (its
+/// `packages/ts` tree, 2,200 of the 10,000), which import their siblings.
+/// `.tsx` is left out: it would need React's types installed.
+pub fn types_files(seed: u64, files: usize) -> Vec<File> {
+    generate(seed, files).into_iter().filter(|f| f.path.ends_with(".ts")).collect()
+}
+
+/// Write the type workload into `dir` (replacing what a run before wrote):
+/// [`types_files`], [`TSCONFIG`], [`TYPES_CONFIG`], the `ts` pack, and
+/// `node_modules/typescript` linked to `typescript` — the package the
+/// project would compile with (SR-TYPES decision 5). Returns its digest and
+/// file count.
+pub fn write_types(dir: &Path, packs: &Path, seed: u64, files: usize, typescript: &Path) -> Result<(String, usize), String> {
+    let io = |e: std::io::Error| format!("cannot write the type workload in {}: {e}", snipe_core::normalize_path(dir));
+    if !typescript.join("package.json").is_file() {
+        return Err(format!("--typescript {}: not a `typescript` package folder (no package.json)", snipe_core::normalize_path(typescript)));
+    }
+    let typescript = std::fs::canonicalize(typescript).map_err(io)?;
+    let set = types_files(seed, files);
+    if dir.exists() {
+        std::fs::remove_dir_all(dir).map_err(io)?;
+    }
+    for f in &set {
+        let path = dir.join(&f.path);
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(io)?;
+        }
+        std::fs::write(&path, &f.text).map_err(io)?;
+    }
+    std::fs::write(dir.join("snipe.toml"), TYPES_CONFIG).map_err(io)?;
+    std::fs::write(dir.join("tsconfig.json"), TSCONFIG).map_err(io)?;
+    let ts_pack = snipe_rules::FIRST_PARTY_PACKS.iter().find(|p| p.short == "ts").expect("the ts pack");
+    copy_dir(&packs.join(ts_pack.short), &dir.join(install_path(ts_pack))).map_err(io)?;
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(&typescript, dir.join("node_modules/typescript")).map_err(io)?;
+    #[cfg(not(unix))]
+    copy_dir(&typescript, &dir.join("node_modules/typescript")).map_err(io)?;
+    Ok((digest_with(&[TYPES_CONFIG, TSCONFIG], &set), set.len()))
+}
+
+fn copy_repo(from: &Path, to: &Path) -> std::io::Result<usize> {
+    std::fs::create_dir_all(to)?;
+    let mut n = 0;
+    for e in std::fs::read_dir(from)? {
+        let e = e?;
+        if REPO_SKIP.iter().any(|s| e.file_name() == *s) {
+            continue;
+        }
+        let kind = e.file_type()?;
+        if kind.is_dir() {
+            n += copy_repo(&e.path(), &to.join(e.file_name()))?;
+        } else if kind.is_file() {
+            std::fs::copy(e.path(), to.join(e.file_name()))?;
+            n += 1;
+        }
+    }
+    Ok(n)
+}
+
+fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for e in std::fs::read_dir(from)? {
+        let e = e?;
+        let target = to.join(e.file_name());
+        if e.file_type()?.is_dir() {
+            copy_dir(&e.path(), &target)?;
+        } else {
+            std::fs::copy(e.path(), target)?;
+        }
+    }
+    Ok(())
+}
+
+/// The bytes of one file. `units` blocks of the language's own shapes, an
+/// import of a sibling where the language has one, and with `finding` one
+/// thing the recommended presets report.
+fn body(kind: Kind, rng: &mut Rng, slot: usize, sibling: Option<usize>, finding: bool) -> String {
+    let units = rng.range(2, 12);
+    let mut s = String::new();
+    match kind {
+        Kind::Ts | Kind::Tsx | Kind::Js | Kind::Jsx => script(&mut s, kind, rng, slot, sibling, finding, units),
+        Kind::Py => python(&mut s, rng, slot, sibling, finding, units),
+        Kind::Json => json(&mut s, rng, finding, units),
+        Kind::Yaml => yaml(&mut s, rng, finding, units),
+        Kind::Toml => toml(&mut s, rng, finding, units),
+        Kind::Md => markdown(&mut s, rng, finding, units),
+        Kind::Css => css(&mut s, rng, finding, units),
+        Kind::Html => html(&mut s, rng, finding, units),
+    }
+    // One final newline, as the formatters leave it.
+    let end = s.trim_end_matches('\n').len();
+    s.truncate(end);
+    s.push('\n');
+    s
+}
+
+fn script(s: &mut String, kind: Kind, rng: &mut Rng, slot: usize, sibling: Option<usize>, finding: bool, units: usize) {
+    let typed = matches!(kind, Kind::Ts | Kind::Tsx);
+    let jsx = matches!(kind, Kind::Tsx | Kind::Jsx);
+    if let Some(j) = sibling {
+        let _ = writeln!(s, "import {{ helper{j} }} from \"./m{j}\";");
+    }
+    if jsx {
+        s.push_str("import { useState } from \"react\";\n");
+    }
+    s.push('\n');
+    for u in 0..units {
+        let w = rng.pick(WORDS);
+        let k = rng.range(1, 99);
+        let name = format!("{w}{slot}x{u}");
+        match rng.range(0, 3) {
+            0 if typed => {
+                let _ = writeln!(s, "export interface {}{u} {{\n  id: number;\n  name: string;\n  tags: string[];\n}}\n", cap(w));
+                let _ = writeln!(
+                    s,
+                    "export function {name}(items: {}{u}[], factor: number): number {{\n  let total = 0;\n  for (const item of items) {{\n    if (item.tags.length > {k}) {{\n      total += item.id * factor;\n    }} else {{\n      total -= {k};\n    }}\n  }}\n  return total;\n}}\n",
+                    cap(w)
+                );
+            }
+            0 | 1 => {
+                let p = if typed { ": number[]" } else { "" };
+                let r = if typed { ": number" } else { "" };
+                let _ = writeln!(
+                    s,
+                    "export function {name}(values{p}){r} {{\n  const kept = values.filter((v) => v % {k} !== 0);\n  return kept.reduce((a, b) => a + b, 0);\n}}\n"
+                );
+            }
+            2 if typed => {
+                let _ = writeln!(
+                    s,
+                    "export class {}{slot}x{u} {{\n  constructor(\n    private readonly name: string,\n    private readonly size: number,\n  ) {{}}\n\n  scaled(factor: number): number {{\n    return this.size > {k} ? this.size * factor : this.size + {k};\n  }}\n}}\n",
+                    cap(w)
+                );
+            }
+            2 => {
+                let _ = writeln!(
+                    s,
+                    "export class {}{slot}x{u} {{\n  constructor(name, size) {{\n    this.name = name;\n    this.size = size;\n  }}\n\n  scaled(factor) {{\n    return this.size > {k} ? this.size * factor : this.size + {k};\n  }}\n}}\n",
+                    cap(w)
+                );
+            }
+            _ if jsx => {
+                let _ = writeln!(
+                    s,
+                    "export function {}View{u}() {{\n  const [count, setCount] = useState({k});\n  return (\n    <section className=\"{w}\">\n      <h2>{w} {u}</h2>\n      <button onClick={{() => setCount(count + 1)}}>{{count}}</button>\n    </section>\n  );\n}}\n",
+                    cap(w)
+                );
+            }
+            _ => {
+                let _ = writeln!(s, "export const {name} = Object.freeze({{\n  key: \"{w}\",\n  limit: {k},\n  enabled: {},\n}});\n", k.is_multiple_of(2));
+            }
+        }
+    }
+    if jsx {
+        let _ = writeln!(
+            s,
+            "export function View{slot}() {{\n  const [open, setOpen] = useState(false);\n  return (\n    <button onClick={{() => setOpen(!open)}}>{{open ? \"close\" : \"open\"}}</button>\n  );\n}}\n"
+        );
+    }
+    let t = if typed { ": number" } else { "" };
+    let base = sibling.map(|j| format!("helper{j}(value)")).unwrap_or_else(|| "value".into());
+    let _ = writeln!(s, "export function helper{slot}(value{t}){t} {{\n  return {base} * {};\n}}", slot + 1);
+    if finding {
+        match rng.range(0, 2) {
+            0 => s.push_str("\nexport function debugHere() {\n  debugger;\n}\n"),
+            1 => s.push_str("\nexport function check(a, b) {\n  if (a) {\n  }\n  return b;\n}\n"),
+            _ => s.push_str("\nexport function loose(a, b) {\n  return a == b;\n}\n"),
+        }
+    }
+}
+
+fn python(s: &mut String, rng: &mut Rng, slot: usize, sibling: Option<usize>, finding: bool, units: usize) {
+    // Standard library, then local: the order isort keeps.
+    let sibling = sibling.filter(|j| *j > 0);
+    s.push_str("import os\n");
+    if let Some(j) = sibling {
+        let _ = writeln!(s, "\nfrom .m{j} import helper_{j}");
+    }
+    s.push_str("\n\n");
+    for u in 0..units {
+        let w = rng.pick(WORDS);
+        let k = rng.range(1, 99);
+        if rng.chance(1, 2) {
+            let _ = writeln!(
+                s,
+                "class {}{slot}x{u}:\n    def __init__(self, name: str, size: int) -> None:\n        self.name = name\n        self.size = size\n\n    def scaled(self, factor: int) -> int:\n        if self.size > {k}:\n            return self.size * factor\n        return self.size + {k}\n\n",
+                cap(w)
+            );
+        } else {
+            let _ = writeln!(
+                s,
+                "def {w}_{slot}_{u}(values: list[int]) -> int:\n    total = 0\n    for value in values:\n        if value % {k} == 0:\n            continue\n        total += value\n    return total + len(os.sep)\n\n"
+            );
+        }
+    }
+    let base = sibling.map(|j| format!("helper_{j}(value)")).unwrap_or_else(|| "value".into());
+    let _ = writeln!(s, "def helper_{slot}(value: int) -> int:\n    return {base} * {} + len(os.sep)", slot + 1);
+    if finding {
+        match rng.range(0, 1) {
+            0 => s.push_str("\n\ndef risky(path):\n    try:\n        return open(path).read()\n    except:\n        return None\n"),
+            _ => s.push_str("\n\ndef same(a):\n    return a == None\n"),
+        }
+    }
+}
+
+fn json(s: &mut String, rng: &mut Rng, finding: bool, units: usize) {
+    s.push_str("{\n");
+    for u in 0..units {
+        let w = rng.pick(WORDS);
+        let k = rng.range(1, 999);
+        let _ = write!(s, "  \"{w}{u}\": {{\n    \"enabled\": {},\n    \"limit\": {k},\n    \"tags\": [\"{w}\", \"t{k}\"]\n  }}", k.is_multiple_of(2));
+        s.push_str(if u + 1 < units || finding { ",\n" } else { "\n" });
+    }
+    if finding {
+        // A duplicate key.
+        s.push_str("  \"dup\": 1,\n  \"dup\": 2\n");
+    }
+    s.push_str("}\n");
+}
+
+fn yaml(s: &mut String, rng: &mut Rng, finding: bool, units: usize) {
+    s.push_str("name: service\n");
+    if finding {
+        s.push_str("name: duplicate\n");
+    }
+    s.push_str("jobs:\n");
+    for u in 0..units {
+        let w = rng.pick(WORDS);
+        let k = rng.range(1, 60);
+        let _ = writeln!(s, "  {w}{u}:\n    runs-on: ubuntu-latest\n    timeout-minutes: {k}\n    steps:\n      - run: make {w}\n      - run: make test-{w}");
+    }
+}
+
+fn toml(s: &mut String, rng: &mut Rng, finding: bool, units: usize) {
+    s.push_str("[package]\nname = \"service\"\nversion = \"1.0.0\"\n\n");
+    for u in 0..units {
+        let w = rng.pick(WORDS);
+        let k = rng.range(1, 999);
+        let _ = writeln!(s, "[{w}{u}]\nenabled = {}\nlimit = {k}\ntags = [\"{w}\", \"t{k}\"]\n", k.is_multiple_of(2));
+    }
+    if finding {
+        s.push_str("# TODO: remove the old limits\n");
+    }
+}
+
+fn markdown(s: &mut String, rng: &mut Rng, finding: bool, units: usize) {
+    s.push_str("# Guide\n\n");
+    for u in 0..units {
+        let w = rng.pick(WORDS);
+        let k = rng.range(1, 99);
+        let _ = writeln!(
+            s,
+            "## The {w} step {u}\n\nEach {w} is checked before it is stored. A {w} older than {k} days is moved\nto the archive, and its owner is told.\n\n- read the {w}\n- check its limit\n- store it\n\n```sh\nmake {w}\n```\n"
+        );
+    }
+    if finding {
+        s.push_str("#### Skipped level\n\nThis heading skips a level.\n");
+    }
+}
+
+fn css(s: &mut String, rng: &mut Rng, finding: bool, units: usize) {
+    for u in 0..units {
+        let w = rng.pick(WORDS);
+        let k = rng.range(1, 64);
+        let _ = writeln!(s, ".{w}-{u} {{\n  display: flex;\n  margin: {k}px 0;\n  padding: 0 {}px;\n  color: #333;\n}}\n", k / 2);
+    }
+    if finding {
+        s.push_str(".loud {\n  color: red !important;\n}\n");
+    }
+}
+
+fn html(s: &mut String, rng: &mut Rng, finding: bool, units: usize) {
+    s.push_str("<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Page</title>\n  </head>\n  <body>\n");
+    for u in 0..units {
+        let w = rng.pick(WORDS);
+        let _ = writeln!(s, "    <section id=\"{w}-{u}\">\n      <h2>{w}</h2>\n      <p>Each {w} is listed here.</p>\n      <a href=\"/{w}\">More</a>\n    </section>");
+    }
+    if finding {
+        s.push_str("    <img src=\"/logo.png\">\n");
+    }
+    s.push_str("  </body>\n</html>\n");
+}
+
+fn cap(w: &str) -> String {
+    let mut c = w.chars();
+    c.next().map(|f| f.to_ascii_uppercase().to_string() + c.as_str()).unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_repo_is_copied_without_its_history_and_with_the_workload_packs() {
+        let packs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packs");
+        let tmp = std::env::temp_dir().join(format!("snipe-bench-repo-{}", std::process::id()));
+        let src = tmp.join("src");
+        for f in ["a.py", "web/b.ts", ".git/HEAD", "node_modules/x/index.js", "snipe.toml"] {
+            std::fs::create_dir_all(src.join(f).parent().unwrap()).unwrap();
+            std::fs::write(src.join(f), "x\n").unwrap();
+        }
+        let dir = tmp.join("copy");
+        assert_eq!(write_repo(&src, &dir, &packs).unwrap(), 2);
+        assert!(dir.join("web/b.ts").is_file() && !dir.join(".git").exists());
+        assert_eq!(std::fs::read_to_string(dir.join("snipe.toml")).unwrap(), CONFIG);
+        for pack in snipe_rules::FIRST_PARTY_PACKS {
+            assert!(dir.join(install_path(pack)).join("snipe-pack.toml").is_file(), "{} installed", pack.short);
+        }
+        assert!(write_repo(&tmp.join("nope"), &dir, &packs).unwrap_err().contains("corpus.py fetch"));
+        std::fs::remove_dir_all(&tmp).unwrap();
+    }
+
+    #[test]
+    fn the_spell_workload_is_every_repo_as_one_project_with_the_spell_pack_alone() {
+        let packs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packs");
+        let tmp = std::env::temp_dir().join(format!("snipe-bench-spell-{}", std::process::id()));
+        for f in ["one/a.md", "one/.git/HEAD", "two/b.py", "two/snipe.toml"] {
+            std::fs::create_dir_all(tmp.join(f).parent().unwrap()).unwrap();
+            std::fs::write(tmp.join(f), "x\n").unwrap();
+        }
+        let dir = tmp.join("spell");
+        assert_eq!(write_spell(&[tmp.join("one"), tmp.join("two")], &dir, &packs).unwrap(), 2);
+        assert!(dir.join("one/a.md").is_file() && dir.join("two/b.py").is_file() && !dir.join("one/.git").exists());
+        assert_eq!(std::fs::read_to_string(dir.join("snipe.toml")).unwrap(), SPELL_CONFIG);
+        for pack in snipe_rules::FIRST_PARTY_PACKS {
+            assert_eq!(dir.join(install_path(pack)).join("snipe-pack.toml").is_file(), pack.short == "spell", "{}", pack.short);
+        }
+        assert!(write_spell(&[tmp.join("nope")], &dir, &packs).unwrap_err().contains("corpus.py fetch"));
+        std::fs::remove_dir_all(&tmp).unwrap();
+    }
+
+    #[test]
+    fn the_same_seed_gives_the_same_bytes() {
+        let a = generate(SEED, 600);
+        let b = generate(SEED, 600);
+        assert_eq!(digest(&a), digest(&b));
+        assert_ne!(digest(&a), digest(&generate(SEED + 1, 600)));
+        assert_eq!(a.len(), 600);
+    }
+
+    #[test]
+    fn every_l3_language_is_in_the_mix() {
+        let set = generate(SEED, 1000);
+        for ext in ["ts", "tsx", "js", "jsx", "py", "json", "yaml", "toml", "md", "css", "html"] {
+            assert!(set.iter().any(|f| f.path.ends_with(&format!(".{ext}"))), "no .{ext} file");
+        }
+        let mut paths: Vec<&str> = set.iter().map(|f| f.path.as_str()).collect();
+        paths.dedup();
+        assert_eq!(paths.len(), 1000, "a path is generated twice");
+    }
+
+    /// The reference workload is pinned: budgets measured on one set of
+    /// bytes bind only that set. A change to the generator changes this
+    /// digest, and every budget must then be re-measured (L8 decision 5).
+    #[test]
+    fn the_reference_workload_is_pinned() {
+        let set = generate(SEED, FILES);
+        assert_eq!(set.len(), FILES);
+        assert_eq!(digest(&set), REFERENCE_DIGEST, "the reference workload changed: every L8 budget must be re-measured on it");
+    }
+
+    /// The graph workload is pinned too (W-168): its numbers bind one set
+    /// of bytes. Its imports resolve across folders and packages.
+    #[test]
+    fn the_graph_workload_is_pinned_and_crosses_packages() {
+        let set = generate_graph(SEED, FILES);
+        assert_eq!(graph_digest(&set), GRAPH_DIGEST_10K, "the graph workload changed: W-168's numbers must be re-measured on it");
+        assert_eq!(digest(&generate_graph(SEED, 600)), digest(&generate_graph(SEED, 600)));
+        let has = |needle: &str| set.iter().any(|f| f.text.contains(needle));
+        assert!(has("from \"@bench/") && has("from \"@ts/") && has("from \"../") && has("from services."));
+        assert!(set.iter().any(|f| f.path == "packages/ts/ts0/index.ts" && f.text.contains("export { helper0 } from \"./m0\";")));
+        assert!(set.iter().any(|f| f.path == "packages/ts/ts0/package.json" && f.text.contains("\"@bench/ts0\"")));
+        // The reference generator puts a folder's `__init__.py` in `services/s<n>/`
+        // and its modules in `services/py<n>/`: the modules are namespace
+        // packages, imported by their dotted path, and no `__init__.py` has a
+        // module to re-export (the shape W-168 measured).
+        assert!(has("from services.py"));
+        assert!(set.iter().filter(|f| f.path.ends_with("/__init__.py")).all(|f| !f.text.contains("from .m")));
+        let mut paths: Vec<&str> = set.iter().map(|f| f.path.as_str()).collect();
+        paths.dedup();
+        assert_eq!(paths.len(), set.len(), "a path is generated twice");
+    }
+
+    #[test]
+    fn the_type_workload_is_the_reference_workloads_ts_files() {
+        let set = types_files(SEED, FILES);
+        assert_eq!(set.len(), 2200);
+        assert!(set.iter().all(|f| f.path.starts_with("packages/ts/") && f.path.ends_with(".ts")));
+        assert_eq!(digest_with(&[TYPES_CONFIG, TSCONFIG], &set), "5341cd61a21e66c7", "the type workload changed: check_types_* must be re-measured on it");
+    }
+}

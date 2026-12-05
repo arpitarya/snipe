@@ -3,7 +3,7 @@ id: js/jsdoc-require-yields-type
 title: "@yields has a type"
 languages: [javascript, jsx, typescript, tsx]
 fix: manual
-fix_reason: "the type is the author's to name; codelaw cannot infer it"
+fix_reason: "the type is the author's to name; snipe cannot infer it"
 fix_exception: value
 stability: preview
 ported_from: [eslint-plugin-jsdoc/require-yields-type]
@@ -14,7 +14,7 @@ A JSDoc `@yields` tag gives the `{type}` of the yielded values.
 
 **Why:** Without the type, consumers of the generator cannot check what they receive.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

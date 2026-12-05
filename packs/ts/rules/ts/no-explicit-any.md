@@ -14,7 +14,7 @@ Types are not written as `any`.
 **Why:** `any` silently disables checking for everything it touches; `unknown` keeps the checks and
 forces a narrowing.
 
-```codelaw
+```snipe
 match:
   kind: predefined_type
   regex: ^any$

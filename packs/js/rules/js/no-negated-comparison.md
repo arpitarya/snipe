@@ -12,7 +12,7 @@ An equality comparison is not negated as a whole: `!(a === b)` is `a !== b`, and
 
 **Why:** The operator says it directly; the negation and its parentheses make the reader invert it.
 
-```codelaw
+```snipe
 match:
   kind: unary_expression
   any:

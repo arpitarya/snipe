@@ -14,7 +14,7 @@ An AWS CDK `PolicyStatement` does not grant `resources: ["*"]`.
 
 **Why:** A wildcard resource extends the permission to everything the account creates later.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

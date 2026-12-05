@@ -12,7 +12,7 @@ A colour is written as a hex value, not by name: `red` is `#ff0000`.
 
 **Why:** Names hide the exact value, and some are surprising (`darkgray` is lighter than `gray`).
 
-```codelaw
+```snipe
 native: css/color-named
 ```
 

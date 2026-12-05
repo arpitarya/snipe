@@ -13,7 +13,7 @@ Every `aria-*` attribute is one WAI-ARIA 1.2 defines.
 
 **Why:** A misspelled ARIA attribute (`aria-labeledby`) is silently ignored by assistive technology.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^aria-'

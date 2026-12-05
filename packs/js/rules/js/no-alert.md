@@ -14,7 +14,7 @@ The browser's `alert`, `confirm` and `prompt` dialogs are not called.
 
 **Why:** They block the page, cannot be styled, and are usually debugging left behind.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $F($$$A)

@@ -13,7 +13,7 @@ Where the language has the same operation, the lodash call is the built-in: `_.i
 
 **Why:** One fewer dependency for operations the platform already has.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

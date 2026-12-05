@@ -13,7 +13,7 @@ The comma operator is used only in a `for` loop's header or inside its own paren
 
 **Why:** `a, b` evaluates and discards `a`: easy to write by mistake and hard to spot.
 
-```codelaw
+```snipe
 utils:
   plain:
     kind: sequence_expression

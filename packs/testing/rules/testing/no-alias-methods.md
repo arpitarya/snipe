@@ -13,7 +13,7 @@ An assertion uses each matcher's canonical name: `toHaveBeenCalled`, not `toBeCa
 
 **Why:** Two names for one matcher make a suite inconsistent to read and search; the aliases are deprecated and Jest 30 removed them.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

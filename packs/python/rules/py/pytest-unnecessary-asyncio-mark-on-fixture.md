@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Marks apply to tests; on a fixture it does nothing.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   regex: '^@pytest\.mark\.asyncio(\(\))?$'

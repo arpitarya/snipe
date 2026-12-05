@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** Extending a class drags every selector that mentions the class into the output, including ones far from the code at hand.
 
-```codelaw
+```snipe
 native: scss/at-extend-no-missing-placeholder
 ```
 

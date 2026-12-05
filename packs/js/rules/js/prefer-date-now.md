@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `Date.now()` reads the time without allocating a `Date`.
 
-```codelaw
+```snipe
 match:
   pattern: "new Date().getTime()"
 message: "Use `Date.now()`"

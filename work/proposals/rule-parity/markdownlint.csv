@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 MD001,covered,md/heading-increment,,,,,,none,yes,,
 MD003,layout,,,,,,,none,yes,,the formatter owns it (SR-FORMATTER decision 3)
 MD004,layout,,,,,,,none,yes,,the formatter owns it (SR-FORMATTER decision 3)

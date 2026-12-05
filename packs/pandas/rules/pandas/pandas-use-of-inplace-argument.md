@@ -13,7 +13,7 @@ A pandas method is not called with `inplace=True`; its result is assigned instea
 
 **Why:** `inplace=True` rarely saves memory, returns `None` (a common source of bugs when chained) and is being deprecated across pandas.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   regex: '^inplace\s*=\s*True$'

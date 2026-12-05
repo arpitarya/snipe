@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Left in, they stop the program waiting for a debugger.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: call, nthChild: 1, has: {field: function, regex: '^(breakpoint|(pdb|ipdb|pudb|pdbr|celery\.contrib\.rdb|debugpy|ptvsd)\.(set_trace|post_mortem|breakpoint|wait_for_client)|rdb\.set_trace)$'}}

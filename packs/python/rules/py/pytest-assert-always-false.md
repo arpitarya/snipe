@@ -14,7 +14,7 @@ A test does not fail with an assertion that is always false — `assert False`, 
 
 **Why:** An always-false assert reads like a check, and Python drops it under `-O`.
 
-```codelaw
+```snipe
 match:
   kind: assert_statement
   has: {nthChild: 1, any: [{kind: 'false'}, {kind: none}, {kind: integer, regex: '^0+$'}, {kind: string, regex: '^[rbuRBU]*(""|'')$'}, {kind: list, not: {has: {nthChild: 1}}}, {kind: tuple, not: {has: {nthChild: 1}}}, {kind: dictionary, not: {has: {nthChild: 1}}}]}

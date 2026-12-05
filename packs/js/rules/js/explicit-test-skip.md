@@ -13,7 +13,7 @@ A test that starts with `if (condition) { return; }` reports a pass it never ear
 
 **Why:** The report shows which tests ran.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   pattern: "if ($C) { return; }"

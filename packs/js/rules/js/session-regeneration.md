@@ -14,7 +14,7 @@ A route that logs a user in with `passport.authenticate(…)` and keeps the sess
 
 **Why:** The session id must change when the user's privileges do.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

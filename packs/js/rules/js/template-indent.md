@@ -14,7 +14,7 @@ A multi-line template literal that upstream is told is whitespace-insensitive is
 
 **Why:** A template whose whitespace does not matter should look like the code around it, not hang at the left margin or float at a stale indent.
 
-```codelaw
+```snipe
 native: js/template-indent
 ```
 

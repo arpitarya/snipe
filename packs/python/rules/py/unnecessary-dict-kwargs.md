@@ -12,7 +12,7 @@ A call does not unpack a dict literal whose keys are all identifier strings: `f(
 
 **Why:** Keyword arguments say the same thing without building a dict.
 
-```codelaw
+```snipe
 match:
   kind: dictionary_splat
   pattern: $S

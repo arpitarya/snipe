@@ -14,7 +14,7 @@ A JSDoc type is not `any` or `*`, alone or inside a union or generic.
 
 **Why:** `any` switches type checking off for the value and everything it flows into, so the documented API promises nothing.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

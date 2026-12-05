@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The method says what the expression does.
 
-```codelaw
+```snipe
 match:
   kind: conditional_expression
   any:

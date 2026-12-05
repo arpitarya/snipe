@@ -15,7 +15,7 @@ In a stub, an `if` tests `sys.version_info` in a form type checkers do not evalu
 
 **Why:** A check the type checker cannot evaluate makes it consider both branches, so the stub declares names for versions that do not have them.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   any:

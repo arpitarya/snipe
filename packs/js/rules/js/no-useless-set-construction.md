@@ -13,7 +13,7 @@ The set-algebra methods (`union`, `intersection`, `difference`, `symmetricDiffer
 
 **Why:** Each extra `Set` copies every element for nothing; the method already reads the collection it is given.
 
-```codelaw
+```snipe
 native: js/no-useless-set-construction
 ```
 

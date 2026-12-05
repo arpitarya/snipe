@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** String concatenation hard-codes one separator and keeps `..` and doubled slashes; `path.join` writes a path for the platform the code runs on.
 
-```codelaw
+```snipe
 match:
   pattern: $D + $S
 constraints:

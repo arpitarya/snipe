@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** A value with `%s`, `%d` or `%o` in it is a format string, so it can print values the author did not mean to log, and a formatter given too few arguments drops text (CWE-134).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: util.format($V)

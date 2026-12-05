@@ -1,4 +1,4 @@
-# L8's performance budgets (SR-LAW-8). The gate is `codelaw bench --budgets
+# L8's performance budgets (SR-LAW-8). The gate is `snipe bench --budgets
 # perf/budgets.toml`, run by ci.yml's `perf` job.
 #
 # EIGHT OF TWELVE ARE SET (2026-10-25, W-19; spell set 2026-11-05 by the decider at 2,500 ms, over the method's 2,152, W-103; hook_pre added unset 2026-10-27, W-93, and left unset by the decider the same day; check_types_cold and check_types_warm added unset 2026-10-28, W-105), by the method the decider ruled
@@ -34,7 +34,7 @@
 [reference]
 machine = "GitHub-hosted ubuntu-24.04 runner (the decider, 2026-10-24)"
 repos = ["djangoproject.com", "full-stack-fastapi-template", "html5-boilerplate"] # pinned in scripts/corpus.json; benched as `check_cold_repo` / `check_warm_repo` context rows (W-19, 2026-10-25)
-workload = "codelaw bench --seed 20261018 --files 10000 (digest bf9c5bea0d8b31ee)"
+workload = "snipe bench --seed 20261018 --files 10000 (digest bf9c5bea0d8b31ee)"
 
 [operation.startup]
 unit = "ms"
@@ -96,7 +96,7 @@ set_on = 2026-11-15
 measured_p95 = 86.1
 
 # check_types_cold / check_types_warm (L8 decision 1, added 2026-10-27, W-104)
-# enter with the bench that times them (W-105, 2026-10-28): `codelaw bench
+# enter with the bench that times them (W-105, 2026-10-28): `snipe bench
 # --typescript <dir>` on the type workload (the reference workload's 2,200
 # .ts files as one tsconfig program, `ts/type-checked` only; digest
 # 5341cd61a21e66c7). No design target exists. Each `proposed` is 1.5 x the p95
@@ -132,7 +132,7 @@ measured_p95 = 1434.2
 # rules which sizes, if any, get an L8 budget. RULED 2026-11-07 (Arpit, W-168
 # step 6): "No budget yet (Recommended)" — context-only until W-167's design is
 # built; then 10k and 100k get budgets from CI runs (decision 4's method).
-# `codelaw bench --graph --files <n>`; measured on a LOADED developer Mac, not
+# `snipe bench --graph --files <n>`; measured on a LOADED developer Mac, not
 # the reference machine — experiments/graph-scale/RESULTS.md has every size.
 # Each comment is the 10k median / p95 (10 runs, first discarded).
 

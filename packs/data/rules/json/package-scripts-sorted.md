@@ -12,7 +12,7 @@ The `scripts` of a `package.json` are in name order. A `pre<name>` or `post<name
 
 **Why:** A sorted list is quicker to scan and gives smaller diffs when scripts are added; npm runs scripts by name, so their order means nothing to it.
 
-```codelaw
+```snipe
 native: json/package-scripts-sorted
 ```
 
@@ -29,7 +29,7 @@ native: json/package-scripts-sorted
     "test": "vitest",
     "build": "tsc",
     "pretest": "npm run build",
-    "lint": "codelaw check"
+    "lint": "snipe check"
   }
 }
 ```
@@ -41,7 +41,7 @@ native: json/package-scripts-sorted
   "name": "app",
   "scripts": {
     "build": "tsc",
-    "lint": "codelaw check",
+    "lint": "snipe check",
     "pretest": "npm run build",
     "test": "vitest"
   }

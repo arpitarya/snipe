@@ -12,7 +12,7 @@ since: 0.3.0
 
 **Why:** Sass finds `_colors.scss` from `"colors"`; the underscore in the path is noise, and a file renamed to drop it breaks every load.
 
-```codelaw
+```snipe
 native: scss/load-no-partial-leading-underscore
 ```
 

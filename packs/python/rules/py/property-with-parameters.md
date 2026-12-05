@@ -14,7 +14,7 @@ A method marked `@property` takes no parameter besides `self`.
 
 **Why:** A property is read as `obj.name`; there is no way to pass it an argument.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   has: {field: parameters, has: {nthChild: 2}}

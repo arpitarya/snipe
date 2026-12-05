@@ -16,11 +16,11 @@ Every key of a JSON object, a YAML mapping or a TOML table is written in the sty
 
 With no `case` set the rule is silent: it reports nothing, not even that the option is missing, and the engine does not run it on a single node. A `case` that is not one of the five is reported once, on the first key. It is in no preset; a project switches it on under `[rules]`, usually in a `[scope.<name>]` for the files whose keys are its own, since a file that follows another tool's schema keeps that tool's casing (`package.json`'s `devDependencies`, a workflow's `runs-on`).
 
-In `codelaw.toml`, under `[rules]`: `"data/key-name-casing" = { severity = "warn", options = { case = "camelCase", ignore = ["/^[A-Z_]+$/"] } }`.
+In `snipe.toml`, under `[rules]`: `"data/key-name-casing" = { severity = "warn", options = { case = "camelCase", ignore = ["/^[A-Z_]+$/"] } }`.
 
 **Why:** A config file read by hand and by code is easier to read, and to search, when its keys follow one style.
 
-```codelaw
+```snipe
 native: data/key-name-casing
 ```
 

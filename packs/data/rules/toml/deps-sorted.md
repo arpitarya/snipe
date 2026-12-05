@@ -12,7 +12,7 @@ The requirement lists in `[project].dependencies` and in each `[project.optional
 
 **Why:** A sorted list is quicker to scan, shows a duplicate at once and gives smaller diffs; installers don't depend on the order.
 
-```codelaw
+```snipe
 native: toml/deps-sorted
 ```
 

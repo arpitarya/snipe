@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `classList.add("a b")` throws an `InvalidCharacterError` at run time.
 
-```codelaw
+```snipe
 match:
   pattern: "$E.classList.$M($S)"
 constraints:

@@ -13,7 +13,7 @@ In `check() && ready`, the call runs even when `ready` is false. Putting the pla
 
 **Why:** Simple tests first make a condition quicker to read and to evaluate.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   not: { inside: { kind: binary_expression } }

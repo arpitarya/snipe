@@ -13,7 +13,7 @@ A `jest.mock(path, factory)` call names the module's type: `jest.mock<typeof imp
 
 **Why:** Without the type argument the factory can return anything, and a mock that drifts from the module still compiles.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

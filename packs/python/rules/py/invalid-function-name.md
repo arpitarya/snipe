@@ -14,7 +14,7 @@ A function or method name has no capital letter: `load_user`, not `loadUser`. un
 
 **Why:** PEP 8 names functions in lowercase with underscores, so a function reads apart from a class.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

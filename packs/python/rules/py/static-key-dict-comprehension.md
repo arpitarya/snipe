@@ -13,7 +13,7 @@ A dict comprehension's key depends on the loop variables.
 
 **Why:** A constant key gives a dict with one entry, keeping only the last value.
 
-```codelaw
+```snipe
 native: py/static-key-dict-comprehension
 ```
 

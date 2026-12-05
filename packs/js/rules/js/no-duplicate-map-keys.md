@@ -14,7 +14,7 @@ A `new Map([...])` whose array literal holds two entries with the same string or
 
 **Why:** The later entry replaces the earlier one without a word, so one of the two values written is dead code.
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: "[$K, $V]"

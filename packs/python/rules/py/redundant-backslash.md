@@ -12,7 +12,7 @@ A line continuation `\` inside parentheses, brackets or braces is removed.
 
 **Why:** Lines already continue inside brackets; the backslash is noise and breaks if a space follows it.
 
-```codelaw
+```snipe
 match:
   kind: line_continuation
   inside: {stopBy: end, any: [{kind: parenthesized_expression}, {kind: argument_list}, {kind: list}, {kind: tuple}, {kind: dictionary}, {kind: set}, {kind: parameters}, {kind: subscript}]}

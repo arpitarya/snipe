@@ -15,7 +15,7 @@ Code doesn't use `with`.
 **Why:** `with` makes it impossible to tell which names are properties and which are variables, and
 is an error in strict code.
 
-```codelaw
+```snipe
 match:
   kind: with_statement
 message: "`with` makes every name inside it ambiguous"

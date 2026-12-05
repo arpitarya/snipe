@@ -17,7 +17,7 @@ A top-level module — a file at the project root or in `src/`, or a package's `
 
 **Why:** A top-level module named `logging` is what `import logging` finds first, here and in every library the program imports.
 
-```codelaw
+```snipe
 native: py/stdlib-module-shadowing
 ```
 

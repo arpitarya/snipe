@@ -12,7 +12,7 @@ In a function that returns values elsewhere, a bare `return` is written `return 
 
 **Why:** The explicit `None` shows the function's result on every path.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: '^return$'

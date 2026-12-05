@@ -13,7 +13,7 @@ JSX text that ends in `$` directly before a `{…}` expression is reported: it i
 
 **Why:** `<p>Total: ${total}</p>` prints `Total: $5`, not `Total: 5`: the `$` was carried over from a template string.
 
-```codelaw
+```snipe
 match:
   kind: jsx_expression
   follows: { kind: jsx_text, regex: '\$$', pattern: $T }

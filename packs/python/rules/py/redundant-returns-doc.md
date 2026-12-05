@@ -13,7 +13,7 @@ A docstring that documents a return value (`:returns:`, `:rtype:`, a `Returns:` 
 
 **Why:** Documentation of a value that is not returned misleads the caller.
 
-```codelaw
+```snipe
 native: py/redundant-returns-doc
 ```
 

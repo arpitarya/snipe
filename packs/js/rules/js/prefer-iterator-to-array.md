@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `.toArray()` states the conversion and keeps a helper chain reading left to right.
 
-```codelaw
+```snipe
 native: js/prefer-iterator-to-array
 ```
 

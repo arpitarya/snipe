@@ -12,7 +12,7 @@ A lookahead that ends with a lookahead, or a lookbehind that starts with a lookb
 
 **Why:** The inner assertion adds nothing but brackets.
 
-```codelaw
+```snipe
 native: js/regexp-no-extra-lookaround-assertions
 ```
 

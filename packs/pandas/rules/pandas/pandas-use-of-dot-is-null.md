@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** pandas documents `isna`; one name for one operation reads better.
 
-```codelaw
+```snipe
 match:
   pattern: $X.isnull($$$A)
   inside: { kind: module, stopBy: end, has: { any: [{kind: import_statement}, {kind: import_from_statement}], regex: '^(import|from)\s+pandas\b' } }

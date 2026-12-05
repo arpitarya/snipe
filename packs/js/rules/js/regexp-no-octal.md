@@ -13,7 +13,7 @@ A pattern doesn't use an octal escape such as `\07`; `\0` alone is allowed.
 
 **Why:** It reads like a backreference.
 
-```codelaw
+```snipe
 native: js/regexp-no-octal
 ```
 

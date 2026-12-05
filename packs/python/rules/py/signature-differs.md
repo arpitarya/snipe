@@ -14,7 +14,7 @@ A method overrides one from an ancestor in this file with the same parameters, b
 
 **Why:** `Base().run()` works and `Child().run()` raises `TypeError`, though a `Child` is meant to be usable wherever a `Base` is.
 
-```codelaw
+```snipe
 native: py/signature-differs
 ```
 

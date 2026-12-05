@@ -110,7 +110,7 @@ Also widen `sec-js/no-unsanitized-html`'s sinks: `Range.createContextualFragment
 | DoD | what | state |
 |---|---|---|
 | 1 · | every rule has Do/Don't examples and cases, `security:` metadata and a fix | ✅ 2026-10-26 |
-| 2 · | `codelaw test packs/security-js` green | ✅ 2026-10-26 — 66 rules · 1482 checks · 0 failed |
+| 2 · | `snipe test packs/security-js` green | ✅ 2026-10-26 — 66 rules · 1482 checks · 0 failed |
 | 3 · | `recommended` false-positive rate under 5% on the corpus | ✅ 2026-10-26 — see step 4 |
 | 4 · | README's not-ported table covers every eslint-plugin-security rule | ✅ 2026-10-26 — all 14 |
 

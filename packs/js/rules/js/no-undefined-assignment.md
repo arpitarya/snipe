@@ -14,7 +14,7 @@ A variable is not assigned `undefined`; an absent value is `null`, and `undefine
 
 **Why:** Keeping `undefined` for never-set lets a reader tell a forgotten value from one cleared on purpose.
 
-```codelaw
+```snipe
 match:
   pattern: "$X = undefined"
   kind: assignment_expression

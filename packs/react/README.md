@@ -1,12 +1,12 @@
-# @codelaw/rules-react · codelaw-rules-react
+# @snipe/rules-react · snipe-rules-react
 
-codelaw's React rules — one of codelaw's first-party rule packs
+snipe's React rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The
-same files ship on npm as `@codelaw/rules-react` and on PyPI as `codelaw-rules-react`.
+same files ship on npm as `@snipe/rules-react` and on PyPI as `snipe-rules-react`.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended", "codelaw:react/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended", "snipe:react/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
@@ -18,14 +18,14 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 |---|---|---|
 | `react/recommended` | 77 | eslint-plugin-react 7.37.5 `recommended` + `jsx-runtime` (17 of its 20 active rules); eslint-plugin-react-hooks 7.1.1's `rules-of-hooks`, `exhaustive-deps` and 8 of the 14 React Compiler rules its `recommended` turns on; and 2 of @eslint-react 5.28.8's hooks rules (`no-unnecessary-use-prefix`, the lazy-initialisation part of `use-state`), at `warn` as there; and, through `react/a11y`, eslint-plugin-jsx-a11y's `recommended`; and Biome 2.6.4's `noSvgWithoutTitle` and `noSuspiciousSemicolonInJsx` (W-139) |
 | `react/a11y` | 31 | eslint-plugin-jsx-a11y 6.10.2 `recommended` — all 31 rules, at `error` (W-139); `react/recommended` extends it, and it can be used alone |
-| `react/conventions` | 2 | codelaw's starter catalogue: `react/hook-prefix`, `react/props-type-name` — opt in |
+| `react/conventions` | 2 | snipe's starter catalogue: `react/hook-prefix`, `react/props-type-name` — opt in |
 | `react/size` | 3 | Component size: lines per component, props per component and JSX nesting depth; opt in |
 
 <!-- /docs-sync:presets -->
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -45,7 +45,7 @@ are written fresh, and each rule's `ported_from:` names the source rule.
 ## How the ports differ
 
 Every rule matches its source's documented behaviour on the source's own
-examples. Where codelaw differs, the rule's `## Differences from the source`
+examples. Where snipe differs, the rule's `## Differences from the source`
 section says so. The larger ones:
 
 | rule | difference |
@@ -64,7 +64,7 @@ section says so. The larger ones:
 | rule | why |
 |---|---|
 | `react/prop-types` | needs the component's declared prop types matched to its uses; TypeScript types do this job |
-| `react/jsx-uses-vars` | marks JSX names as used for `no-unused-vars`; codelaw's semantic model already counts them |
+| `react/jsx-uses-vars` | marks JSX names as used for `no-unused-vars`; snipe's semantic model already counts them |
 | `react/react-in-jsx-scope`, `react/jsx-uses-react` | turned off by `jsx-runtime` |
 | eslint-plugin-react-hooks' `immutability`, `preserve-manual-memoization` | need the compiler's alias and mutation analysis, or its own memoisation |
 | eslint-plugin-react-hooks' `config`, `gating`, `incompatible-library`, `unsupported-syntax` | check the compiler's configuration, a list of libraries it can't memoise, and syntax it can't compile: about the React Compiler, not about the code's correctness |

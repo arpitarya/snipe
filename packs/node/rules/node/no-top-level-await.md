@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Top-level await makes every importer wait for this module, and a module graph that uses it can't be loaded with `require()`.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: await_expression

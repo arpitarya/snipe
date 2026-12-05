@@ -14,7 +14,7 @@ An RSA or DSA key is not generated shorter than 2048 bits, and an elliptic curve
 
 **Why:** Short keys can be factored or searched with hardware that is within reach (CWE-326).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

@@ -13,7 +13,7 @@ The function passed to `forwardRef` takes a second parameter, the ref.
 
 **Why:** `forwardRef` around a function that ignores the ref forwards nothing; either use the ref or drop the wrapper.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: arrow_function }, { kind: function_expression }]
   inside: { kind: arguments, inside: { kind: call_expression, has: { field: function, regex: '^(React\.)?forwardRef$' } } }

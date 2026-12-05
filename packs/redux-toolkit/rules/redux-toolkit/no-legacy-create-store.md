@@ -16,7 +16,7 @@ Toolkit's `configureStore`.
 checks that catch the Priority A mistakes; `createStore` sets up none of them. *Style Guide, Priority
 B: Use Redux Toolkit for Writing Redux Logic.*
 
-```codelaw
+```snipe
 match:
   kind: import_specifier
   has: { field: name, regex: ^(createStore|legacy_createStore)$ }

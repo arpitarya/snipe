@@ -1,0 +1,6 @@
+name = "@snipe/rules-security-js"
+version = "0.5.1"
+min_snipe = "0.2.0"
+languages = ["javascript", "jsx", "typescript", "tsx"]
+presets = ["sec-js/recommended", "sec-js/strict"]
+description = "snipe's security rules for JavaScript and JSX, and the TypeScript that runs them: CWE and OWASP Top 10:2025 mapped (SR-RULE-PACKS)"

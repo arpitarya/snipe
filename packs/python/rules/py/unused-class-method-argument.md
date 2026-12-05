@@ -14,7 +14,7 @@ A parameter of a `@classmethod` (other than `cls`) is used in its body; `_`-pref
 
 **Why:** An unused parameter is dead input that callers must still pass.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^[a-zA-Z]\w*$'

@@ -12,7 +12,7 @@ The hue of `hsl()`, `hwb()`, `lch()` and `oklch()` is written as an angle (`120d
 
 **Why:** An explicit unit makes the value's meaning plain.
 
-```codelaw
+```snipe
 native: css/hue-degree-notation
 ```
 

@@ -14,7 +14,7 @@ A `logging` call whose message literal has more `%` placeholders than the positi
 
 **Why:** logging formats the message only when it is emitted, and then reports `not enough arguments for format string` instead of the message.
 
-```codelaw
+```snipe
 native: py/logging-too-few-args
 ```
 

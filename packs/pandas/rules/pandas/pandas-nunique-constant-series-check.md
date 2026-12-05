@@ -13,7 +13,7 @@ Whether a series is constant is not tested with `.nunique() == 1`.
 
 **Why:** `nunique` counts every distinct value; comparing the first value with the rest stops early and is much faster.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

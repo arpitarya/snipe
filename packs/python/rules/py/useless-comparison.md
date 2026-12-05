@@ -13,7 +13,7 @@ A comparison isn't written as a statement on its own.
 
 **Why:** Its result is discarded; usually `=` or `assert` was meant.
 
-```codelaw
+```snipe
 native: py/useless-comparison
 ```
 

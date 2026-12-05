@@ -13,7 +13,7 @@ Code converts `arguments` to an array (or uses a rest parameter) before calling 
 
 **Why:** `arguments` is array-like, not an array: `arguments.map(...)` throws a TypeError.
 
-```codelaw
+```snipe
 match:
   pattern: $ARGS.$M($$$A)
 constraints:

@@ -14,7 +14,7 @@ A function declaration or method declares its return type.
 
 **Why:** An explicit return type documents the contract and catches a wrong return at the function, not at every caller.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

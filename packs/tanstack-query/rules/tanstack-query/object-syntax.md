@@ -16,7 +16,7 @@ methods that take a query key or filters (`invalidateQueries`, `refetchQueries`,
 there is not a query. *Migrating to TanStack Query v5: "Supports a single signature, one object … now we
 only support the object format."*
 
-```codelaw
+```snipe
 native: tanstack-query/object-syntax
 ```
 
@@ -103,7 +103,7 @@ useQuery({ queryKey: ['todos'], queryFn: fetchTodos, staleTime: 5000 });
 ## Differences from the source
 
 The source is TanStack Query v5's migration guide, and the guide's codemod (`remove-overloads`) does the
-same rewrite. codelaw reports a call whose first argument is a key written in place (an array or a
+same rewrite. snipe reports a call whose first argument is a key written in place (an array or a
 string; a string is wrapped in an array) or, for `useMutation`, a function; a key passed by name is not
 checked, since v5's options object can be passed by name too. `queryCache.find` and `findAll` are left
 out: their names are too common to read as TanStack Query's. The v4 plugin's

@@ -13,7 +13,7 @@ A docstring whose text is one line is written on one line with its quotes: `"""R
 
 **Why:** Spreading one line over three adds nothing a reader needs.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

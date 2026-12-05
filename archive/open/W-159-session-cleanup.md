@@ -22,14 +22,14 @@ Filed at the end of session `91fa9b84-153a-455b-834e-9548467dc213`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-139-js2` — 136 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-139-native` — HEAD 517fa8df is not in main; 357 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-139-py` — 3914 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-139-testing` — HEAD 1e120dfe is not in main; 54 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-145` — HEAD 729a2d94 is not in main; 426 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-146-close` — HEAD f8c8477c is not in main; 8 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-156` — HEAD ff6a38b6 is not in main; 188 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-157` — HEAD 7e60d1f7 is not in main; 372 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-139-js2` — 136 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-139-native` — HEAD 517fa8df is not in main; 357 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-139-py` — 3914 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-139-testing` — HEAD 1e120dfe is not in main; 54 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-145` — HEAD 729a2d94 is not in main; 426 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-146-close` — HEAD f8c8477c is not in main; 8 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-156` — HEAD ff6a38b6 is not in main; 188 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-157` — HEAD 7e60d1f7 is not in main; 372 modified, staged, deleted or untracked files
 
 ## Ruling — 2026-11-05
 

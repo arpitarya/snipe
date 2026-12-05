@@ -16,7 +16,7 @@ A DOM element doesn't take a prop named in `forbid`. With no option set, the rul
 
 **Why:** A project steers styling or ids through its own components.
 
-```codelaw
+```snipe
 native: react/forbid-dom-props
 ```
 

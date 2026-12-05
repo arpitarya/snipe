@@ -14,7 +14,7 @@ An exported function declaration does not use `this`. Arrow functions inside it 
 
 **Why:** An imported function is called as `f()`, not as a method, so `this` is `undefined` (or the global object) and the code fails at its first property read.
 
-```codelaw
+```snipe
 match:
   kind: this
   inside:

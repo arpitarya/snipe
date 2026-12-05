@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The outer call copies a dict just built.
 
-```codelaw
+```snipe
 match:
   pattern: dict($D)
 constraints:

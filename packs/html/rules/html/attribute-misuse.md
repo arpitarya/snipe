@@ -13,7 +13,7 @@ An attribute that only works in a given context is used there: `formaction` on a
 
 **Why:** Outside that context the browser ignores the attribute, so the author's intent is lost.
 
-```codelaw
+```snipe
 native: html/attribute-misuse
 ```
 

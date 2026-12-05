@@ -14,7 +14,7 @@ The body of `with pytest.warns(...):` is one simple statement — not several, a
 
 **Why:** An earlier statement that emits the same warning makes the test pass without reaching the line it is about.
 
-```codelaw
+```snipe
 match:
   kind: with_statement
   all:

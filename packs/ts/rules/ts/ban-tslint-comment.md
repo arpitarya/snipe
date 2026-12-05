@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** TSLint is retired; its directives do nothing and mislead.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '^(//|/\*)\s*tslint:(enable|disable)'

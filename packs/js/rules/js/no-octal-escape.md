@@ -12,7 +12,7 @@ Strings do not use octal escape sequences such as `\251`.
 
 **Why:** They are deprecated and forbidden in strict mode; a Unicode escape says the same.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '(^|[^\\])(\\\\)*\\([1-7]|0[0-7])'

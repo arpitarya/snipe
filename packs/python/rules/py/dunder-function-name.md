@@ -14,7 +14,7 @@ A function that is not a method is not named with double underscores at both end
 
 **Why:** Names like `__x__` are reserved for Python's own protocols; a plain function named so reads as one.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^__\w+__$'

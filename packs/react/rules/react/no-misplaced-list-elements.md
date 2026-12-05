@@ -14,7 +14,7 @@ A JSX `<li>` whose parent element is a lowercase HTML element other than `<ul>`,
 
 **Why:** A list item outside a list has no list semantics: assistive technology does not announce the list or its length.
 
-```codelaw
+```snipe
 match:
   kind: jsx_element
   all:

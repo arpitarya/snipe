@@ -14,7 +14,7 @@ An object does not have a key that is the empty string (`"": …`). Behaviour of
 
 **Why:** An empty key is almost always a missing name: some parsers and mappers drop it or turn it into `undefined`.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has: { field: key, kind: string, regex: '^""$' }

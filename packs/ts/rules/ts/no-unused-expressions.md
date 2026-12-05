@@ -14,7 +14,7 @@ Every expression statement does something: a call, an assignment, an update, `aw
 
 **Why:** An expression whose value is thrown away is usually a forgotten call or assignment.
 
-```codelaw
+```snipe
 native: ts/no-unused-expressions
 ```
 

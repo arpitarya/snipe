@@ -16,7 +16,7 @@ ball: agent
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Give every component an owner: `crates/codelaw-graph` → SR-PROJECT-GRAPH; `fixtures/perf`, `perf/budgets.toml` → SR-LAW-8 (table rows and `owns:`); make `check-work-system.py` fail when a top-level entry of `crates/`, `scripts/`, `.claude/hooks/`, `fixtures/`, `packs/` has no row | the commit guard sees the graph crate and the budgets | ✅ 2026-10-24 |
+| 1 | Give every component an owner: `crates/snipe-graph` → SR-PROJECT-GRAPH; `fixtures/perf`, `perf/budgets.toml` → SR-LAW-8 (table rows and `owns:`); make `check-work-system.py` fail when a top-level entry of `crates/`, `scripts/`, `.claude/hooks/`, `fixtures/`, `packs/` has no row | the commit guard sees the graph crate and the budgets | ✅ 2026-10-24 |
 | 2 | Set the register's `built` column from the tree: SR-LAW-7, SR-FORMATTER, SR-PROJECT-GRAPH, SR-AGENT-SURFACES, SR-CONSUMER-LAYOUT, SR-LAW-8, SR-BASELINE; make the check refuse `built: no` for a record whose `owns:` all exist | the register stops contradicting the records | ✅ 2026-10-24 |
 | 3 | Rewrite the sentences that say nothing checks a law while the test exists (SR-LAW-3, SR-LAW-4 → `tests/laws.rs` `l3_*`/`l4_*`), and give SR-LINTER a veto that names a command that exists | law zero: a record's claim about its own enforcement is true | ✅ 2026-10-24 |
 | 4 | Replace every backlog id that is no longer in `BACKLOG.md` (B-009, B-010, B-012, B-020, B-021, B-030, B-038) with the item or test that absorbed it; SR-EDITOR cites W-09, not W-08, for the extension | no pointer points at nothing (queue rule 45) | ✅ 2026-10-24 |
@@ -55,7 +55,7 @@ None. **Closed 2026-10-24** (W-25/W-26 close-out): every step and DoD holds; `ch
 ## Hazards
 
 - **Concurrent sessions edit the same work files** (`work/LESSONS.md`): re-derive `git status` before staging each step.
-- **Step 1 widens the guard:** the first commit after it that touches `crates/codelaw-graph` must touch SR-PROJECT-GRAPH too.
+- **Step 1 widens the guard:** the first commit after it that touches `crates/snipe-graph` must touch SR-PROJECT-GRAPH too.
 - **Found by:** the 2026-10-22 review (`work/WORKLOG.md`, that date).
 
 ## Reference

@@ -15,7 +15,7 @@ A `for` or `while` loop whose body starts with a `try` that has an `except` hand
 
 **Why:** On Python 3.10 and earlier, setting up the handler is paid on every pass through the loop.
 
-```codelaw
+```snipe
 match:
   kind: try_statement
   nthChild: 1

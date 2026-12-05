@@ -14,7 +14,7 @@ A string contains no `\8` or `\9` escape.
 **Why:** `\8` and `\9` are legacy escapes that just mean the digits, and are errors in template
 literals and strict code.
 
-```codelaw
+```snipe
 match:
   kind: escape_sequence
   regex: ^\\[89]$

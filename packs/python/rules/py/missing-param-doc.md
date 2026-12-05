@@ -15,7 +15,7 @@ A function whose docstring documents some of its parameters documents all of the
 
 **Why:** A reader of the docstring learns the parameters from it; the one left out is the one they have to read the code for.
 
-```codelaw
+```snipe
 native: py/missing-param-doc
 ```
 

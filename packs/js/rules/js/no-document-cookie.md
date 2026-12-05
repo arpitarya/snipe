@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Its string format is easy to get wrong (encoding, attributes), and each assignment silently sets one cookie.
 
-```codelaw
+```snipe
 
 match:
   kind: assignment_expression

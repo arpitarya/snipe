@@ -13,7 +13,7 @@ A URL or host is not checked with `includes`, `indexOf`, a bare `startsWith`/`en
 
 **Why:** `url.includes("example.com")` is true for `https://evil.com/?example.com` and `https://example.com.evil.com`; the same holds for the other checks, so an attacker passes the test with a URL of their own (CWE-20).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

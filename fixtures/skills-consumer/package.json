@@ -2,8 +2,8 @@
   "name": "skills-consumer",
   "private": true,
   "devDependencies": {
-    "codelaw": "*",
-    "@codelaw/rules-data": "*",
-    "@codelaw/skills": "*"
+    "snipelint": "*",
+    "@snipe/rules-data": "*",
+    "@snipe/skills": "*"
   }
 }

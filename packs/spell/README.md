@@ -1,25 +1,25 @@
-# @codelaw/rules-spell
+# @snipe/rules-spell
 
-codelaw's spell checker — one of the first-party rule packs
+snipe's spell checker — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)), on npm and PyPI
-(`codelaw-rules-spell`). It reads the prose of every L3 language from the tree
+(`snipe-rules-spell`). It reads the prose of every L3 language from the tree
 the engine parsed: comments and docstrings, prose strings, Markdown and HTML
 text, the string values of JSON, YAML and TOML, and the names a file
-declares — identifiers, keys, classes and ids. It is codelaw's own
-code and codelaw's own word data, generated from SCOWL
+declares — identifiers, keys, classes and ids. It is snipe's own
+code and snipe's own word data, generated from SCOWL
 ([SR-SPELL](../../records/0116_spell.md)); it does not wrap CSpell.
 
-`codelaw init` never adds it: a team installs it on purpose.
+`snipe init` never adds it: a team installs it on purpose.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:spell/recommended"]
+# snipe.toml
+extends = ["snipe:spell/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
 ```sh
-npm i -D @codelaw/rules-spell      # or
-pip install codelaw-rules-spell
+npm i -D @snipe/rules-spell      # or
+pip install snipe-rules-spell
 ```
 
 ## Presets
@@ -28,14 +28,14 @@ pip install codelaw-rules-spell
 
 | preset | rules | ported from |
 |---|---|---|
-| `spell/recommended` | 3 | codelaw's own: known typos from a list generated from SCOWL, fixed unattended |
+| `spell/recommended` | 3 | snipe's own: known typos from a list generated from SCOWL, fixed unattended |
 | `spell/strict` | 6 | `spell/recommended` plus the dictionary check, one spelling per word across the project and the `[spell] words` check |
 
 <!-- /docs-sync:presets -->
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -64,7 +64,7 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 ## Config
 
 ```toml
-# codelaw.toml (the root config only)
+# snipe.toml (the root config only)
 [spell]
 locale = "en-US"            # or "en-GB"; spell/locale-variant reports the other one
 words = ["kubectl", "Acme"] # accepted by every spell/* rule; spell/suspicious-word checks them

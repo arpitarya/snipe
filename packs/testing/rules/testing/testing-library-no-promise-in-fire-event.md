@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `fireEvent` does not await its argument: given a promise it throws, or fires on nothing.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

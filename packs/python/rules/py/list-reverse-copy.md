@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Reversing in place does not copy the list.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: assignment, pattern: '$X = $X[::-1]'}

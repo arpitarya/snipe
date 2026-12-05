@@ -13,7 +13,7 @@ A skipped or focused test is written with `.skip` or `.only` — `it.skip`, `des
 
 **Why:** One spelling is easier to search for and to catch in review; the prefixes are easy to miss.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -13,7 +13,7 @@ A ternary that negates negative values is written `Math.abs`.
 
 **Why:** The function names the intent.
 
-```codelaw
+```snipe
 match:
   pattern: "$X < 0 ? -$X : $X"
 message: "Use `Math.abs()`"

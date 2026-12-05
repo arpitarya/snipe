@@ -14,7 +14,7 @@ An object passed to `this.setState` is not built from `this.state`.
 
 **Why:** State updates are batched, so `this.state` may already be stale: two quick clicks of `count: this.state.count + 1` add one.
 
-```codelaw
+```snipe
 match:
   kind: member_expression
   regex: '^this\.state\b'

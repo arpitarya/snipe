@@ -13,7 +13,7 @@ A class pattern gives positional sub-patterns (`case Point(0, 0)`) for a class o
 
 **Why:** A positional pattern depends on the order of `__match_args__`; reordering the attributes there silently changes what every `case` matches.
 
-```codelaw
+```snipe
 native: py/match-class-positional-attributes
 ```
 

@@ -1,0 +1,5 @@
+extends = ["snipe:css/recommended", "snipe:css-modules/recommended"]
+preview = true
+
+[format]
+check = false

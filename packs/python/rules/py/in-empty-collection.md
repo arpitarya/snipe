@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The result is constant; the collection was probably meant to hold something.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   regex: '\s(not\s+)?in\s+(\[\s*\]|\(\s*\)|\{\s*\}|""|''''|set\(\s*\)|list\(\s*\)|dict\(\s*\)|tuple\(\s*\))$'

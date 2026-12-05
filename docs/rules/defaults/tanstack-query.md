@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#tanstack-query).
 
-- **Installed by `codelaw init` when:** `package.json` depends on `@tanstack/react-query` or `react-query`.
+- **Installed by `snipe init` when:** `package.json` depends on `@tanstack/react-query` or `react-query`.
 - **Rules:** 14 — 0 on, 13 on with `preview = true`, 0 off in an opt-in preset, 1 in no preset.
 
 ## Presets

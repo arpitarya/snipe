@@ -14,7 +14,7 @@ Under the `v` flag, each string of a `\q{…}` class string literal is a single 
 
 **Why:** A class reads as a set of characters; a word inside it is easy to miss.
 
-```codelaw
+```snipe
 native: js/regexp-grapheme-string-literal
 ```
 

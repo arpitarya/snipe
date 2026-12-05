@@ -6,19 +6,19 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
 | **Options** | `presets`, `accessors`, `inline`, `warn_days` |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (Keeping one branch of a flag removes the other branch's code; a person or agent accepts the diff.) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (Keeping one branch of a flag removes the other branch's code; a person or agent accepts the diff.) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Scope** | project — reads the whole repository through the project graph, not one file at a time |
 
 ## What it checks
 
-Each call that reads a feature flag names a flag that is registered — in `.codelaw/flags.toml` or by an inline `codelaw-flag` marker — and that has not expired on the as-of date. The rule is on when the root config has a `[flags]` table (SR-MODULE-GRAPH decision 11), and reads nothing until `[flags]` names a preset or an accessor.
+Each call that reads a feature flag names a flag that is registered — in `.snipe/flags.toml` or by an inline `snipe-flag` marker — and that has not expired on the as-of date. The rule is on when the root config has a `[flags]` table (SR-MODULE-GRAPH decision 11), and reads nothing until `[flags]` names a preset or an accessor.
 
 ```toml
 [flags]
@@ -28,7 +28,7 @@ inline    = "allow"                          # or "registry-only"
 warn_days = 14
 ```
 
-A function whose parameter flows unchanged into an accessor's `$NAME` is an accessor too — a team's wrapper over LaunchDarkly, Unleash or Split, and a wrapper of that wrapper — found through the project graph, across files and imports; `codelaw flags accessors` lists them all. A flag's name is a string literal, or a constant, enum member or object key the graph resolves; a name computed at run time is reported as `info`, uncertain, never an error.
+A function whose parameter flows unchanged into an accessor's `$NAME` is an accessor too — a team's wrapper over LaunchDarkly, Unleash or Split, and a wrapper of that wrapper — found through the project graph, across files and imports; `snipe flags accessors` lists them all. A flag's name is a string literal, or a constant, enum member or object key the graph resolves; a name computed at run time is reported as `info`, uncertain, never an error.
 
 | at a read of a flag that is | finding |
 |---|---|
@@ -39,35 +39,35 @@ A function whose parameter flows unchanged into an accessor's `$NAME` is an acce
 | registered with `expires = "never"` and a `reason` | nothing |
 | read with a computed name | `info`, uncertain |
 
-Dates are judged on the as-of date (`--as-of`, `CODELAW_AS_OF`, else `HEAD`'s commit date), never the clock; with no as-of date only unregistered and decided flags are reported. codelaw never asks a flag service whether a flag is live (L5): the registry is the truth.
+Dates are judged on the as-of date (`--as-of`, `SNIPE_AS_OF`, else `HEAD`'s commit date), never the clock; with no as-of date only unregistered and decided flags are reported. snipe never asks a flag service whether a flag is live (L5): the registry is the truth.
 
 **Why:** a flag left in the code after its rollout is a branch nobody tests, and every one makes the next change slower. A flag with an owner and a date is one someone removes.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:js/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:js/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/recommended"]
+extends = ["snipe:js/recommended"]
 
 [rules]
 "js/flag-expiry" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -83,7 +83,7 @@ extends = ["codelaw:js/recommended"]
 
 | Option | Type | Default | What it does |
 |---|---|---|---|
-| `presets` | `string[]` | *none* | `[flags] presets`, for this rule only: the SDKs whose reads codelaw knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith) |
+| `presets` | `string[]` | *none* | `[flags] presets`, for this rule only: the SDKs whose reads snipe knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith) |
 | `accessors` | `string[]` | *none* | `[flags] accessors`, for this rule only: calls with one `$NAME` slot that read a flag |
 | `inline` | `string` | *none* | `[flags] inline`, for this rule only: `allow` or `registry-only` |
 | `warn_days` | `integer` | *none* | `[flags] warn_days`, for this rule only: how many days before `expires` a read warns |
@@ -116,7 +116,7 @@ severity = "error"
 
 *string[]* · no default
 
-`[flags] presets`, for this rule only: the SDKs whose reads codelaw knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith)
+`[flags] presets`, for this rule only: the SDKs whose reads snipe knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith)
 
 ```toml
 [rules."js/flag-expiry".options]
@@ -158,7 +158,7 @@ warn_days = 3
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/js/rules/js/flag-expiry.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/js/rules/js/flag-expiry.cases.md`): the options, the input, and what snipe reports.
 
 #### an unregistered flag is an error, and has no fix
 
@@ -210,7 +210,7 @@ export enum Flag { Beta = "beta" }
 // src/app.ts
 import { Flag } from "./names";
 export const on = isFeatureOn(Flag.Beta);
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2030-01-01"
@@ -241,7 +241,7 @@ accessors = ["isFeatureOn($NAME)"]
 ```
 
 ```js
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
@@ -260,7 +260,7 @@ accessors = ["isFeatureOn($NAME)"]
 ```
 
 ```js
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -281,7 +281,7 @@ accessors = ["isFeatureOn($NAME)"]
 ```
 
 ```js
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -303,7 +303,7 @@ accessors = ["isFeatureOn($NAME)"]
 ```
 
 ```js
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -318,10 +318,10 @@ end();
 
 **Reports** at `src/a.js:2:5`.
 
-**After `codelaw fix`:**
+**After `snipe fix`:**
 
 ```js
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -339,7 +339,7 @@ accessors = ["isFeatureOn($NAME)"]
 ```
 
 ```js
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "kill"
 expires = "never"
@@ -352,7 +352,7 @@ export const on = isFeatureOn("kill");
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -370,7 +370,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -384,13 +384,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/flag-expiry" = { severity = "warn", options = { presets = ["launchdarkly"] } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/flag-expiry": {"severity": "warn", "options": {"presets": ["launchdarkly"]}}
     }
@@ -400,15 +400,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/flag-expiry: <reason>`
-- **Dated:** `// codelaw-ignore js/flag-expiry expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/flag-expiry: <reason>`
+- **Dated:** `// snipe-ignore js/flag-expiry expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/flag-expiry --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/flag-expiry --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -416,16 +416,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/flag-expiry       # what it wants, why, how to fix
-codelaw check --rule js/flag-expiry  # only this rule
-codelaw config --print --for <file>  # the resolved setting, and where it came from
+snipe explain js/flag-expiry       # what it wants, why, how to fix
+snipe check --rule js/flag-expiry  # only this rule
+snipe config --print --for <file>  # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Unregistered: add the flag to `.codelaw/flags.toml` (`[[flag]] name, owner, ticket, expires`), or mark it inline above the read: `// codelaw-flag <name> expires YYYY-MM-DD owner @team`.
-2. Expiring or expired: decide which branch stays. Set `keep = "on"` or `keep = "off"` on its registry entry and run `codelaw fix --unsafe`: an `if` or a conditional whose whole condition is the read keeps that branch. Where the read is anything else (`&&`, `!`, a variable), keep the branch by hand.
-3. When the flag has no read left, `codelaw fix` removes its registry entry (`data/flag-registry`).
+1. Unregistered: add the flag to `.snipe/flags.toml` (`[[flag]] name, owner, ticket, expires`), or mark it inline above the read: `// snipe-flag <name> expires YYYY-MM-DD owner @team`.
+2. Expiring or expired: decide which branch stays. Set `keep = "on"` or `keep = "off"` on its registry entry and run `snipe fix --unsafe`: an `if` or a conditional whose whole condition is the read keeps that branch. Where the read is anything else (`&&`, `!`, a variable), keep the branch by hand.
+3. When the flag has no read left, `snipe fix` removes its registry entry (`data/flag-registry`).
 4. A flag meant to stay (a kill switch): `expires = "never"` with a `reason`.
 
 ## Examples
@@ -437,7 +437,7 @@ codelaw config --print --for <file>  # the resolved setting, and where it came f
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```js files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -456,7 +456,7 @@ if (isFeatureOn("new-checkout")) {
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```js files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -473,7 +473,7 @@ renderNew();
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```jsx files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -488,7 +488,7 @@ export const Checkout = () => (isFeatureOn("new-checkout") ? <NewCheckout /> : <
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```jsx files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -505,7 +505,7 @@ export const Checkout = () => (<NewCheckout />);
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```ts files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -526,7 +526,7 @@ export function total(cart: Cart): number {
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```ts files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -545,7 +545,7 @@ export function total(cart: Cart): number {
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```tsx files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -560,7 +560,7 @@ export const Checkout = (): JSX.Element => (isFeatureOn("new-checkout") ? <NewCh
 *With these options:* `{ accessors = ["isFeatureOn($NAME)"] }`
 
 ```tsx files
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"

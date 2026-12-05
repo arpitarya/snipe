@@ -1,28 +1,28 @@
 # Hooks for the pre-commit framework (https://pre-commit.com), SR-CLI-MCP
-# decision 11. `codelaw` must be on PATH (npm i -D codelaw, or pip install
-# codelaw): the framework builds nothing from this repository. To have the
-# framework install codelaw itself, from PyPI at the tag's version, use the
-# mirror instead: https://github.com/arpitarya/codelaw-pre-commit (W-97).
+# decision 11. `snipe` must be on PATH (npm i -D snipelint, or pip install
+# snipe): the framework builds nothing from this repository. To have the
+# framework install snipe itself, from PyPI at the tag's version, use the
+# mirror instead: https://github.com/arpitarya/snipe-pre-commit (W-97).
 #
 #   repos:
-#     - repo: https://github.com/arpitarya/codelaw
+#     - repo: https://github.com/arpitarya/snipe
 #       rev: v0.4.3
 #       hooks:
-#         - id: codelaw-fix
-#         - id: codelaw-check
+#         - id: snipe-fix
+#         - id: snipe-check
 
-- id: codelaw-check
-  name: codelaw check
+- id: snipe-check
+  name: snipe check
   description: Check the staged files; an error blocks the commit.
-  entry: codelaw check --staged
+  entry: snipe check --staged
   language: system
   pass_filenames: true
   require_serial: true
 
-- id: codelaw-fix
-  name: codelaw fix
+- id: snipe-fix
+  name: snipe fix
   description: Apply the safe (auto) fixes to the staged files; the framework fails the hook when a file changed, so re-stage and commit again.
-  entry: codelaw fix --staged
+  entry: snipe fix --staged
   language: system
   pass_filenames: true
   require_serial: true

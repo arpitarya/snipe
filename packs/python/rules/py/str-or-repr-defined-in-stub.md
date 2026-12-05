@@ -13,7 +13,7 @@ A stub class does not declare `__str__` or `__repr__` returning `str`.
 
 **Why:** `object` already declares them; the declaration adds nothing.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

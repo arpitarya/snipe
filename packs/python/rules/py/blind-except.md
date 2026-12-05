@@ -14,7 +14,7 @@ An `except Exception:` or `except BaseException:` handler (alone or in a tuple) 
 
 **Why:** A broad handler that does neither hides every error, including the bugs it was not written for.
 
-```codelaw
+```snipe
 utils:
   broad:
     any:

@@ -12,7 +12,7 @@ A docstring of more than one line, whose closing quotes are on their own line, s
 
 **Why:** One place for the summary keeps docstrings consistent; `inspect.getdoc` reads both the same.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

@@ -6,19 +6,19 @@
 
 | | |
 |---|---|
-| **Pack** | `codelaw-rules-python` (PyPI) |
+| **Pack** | `snipe-rules-python` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
 | **Options** | `presets`, `accessors`, `inline`, `warn_days` |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (Keeping one branch of a flag removes the other branch's code; a person or agent accepts the diff.) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (Keeping one branch of a flag removes the other branch's code; a person or agent accepts the diff.) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Scope** | project — reads the whole repository through the project graph, not one file at a time |
 
 ## What it checks
 
-Each call that reads a feature flag names a flag that is registered — in `.codelaw/flags.toml` or by an inline `codelaw-flag` marker — and that has not expired on the as-of date. The rule is on when the root config has a `[flags]` table (SR-MODULE-GRAPH decision 11), and reads nothing until `[flags]` names a preset or an accessor. It is `js/flag-expiry` for Python: the same `[flags]`, registry, markers and findings.
+Each call that reads a feature flag names a flag that is registered — in `.snipe/flags.toml` or by an inline `snipe-flag` marker — and that has not expired on the as-of date. The rule is on when the root config has a `[flags]` table (SR-MODULE-GRAPH decision 11), and reads nothing until `[flags]` names a preset or an accessor. It is `js/flag-expiry` for Python: the same `[flags]`, registry, markers and findings.
 
 ```toml
 [flags]
@@ -26,7 +26,7 @@ presets   = ["unleash"]
 accessors = ["flags.is_on($NAME)", "feature(key=$NAME)"]
 ```
 
-A function whose parameter flows unchanged into an accessor's `$NAME` is an accessor too, a method included (`self` aside), found through the project graph across modules and imports; `codelaw flags accessors` lists them. A flag's name is a string literal, or a module constant or class attribute (an `Enum` member, `.value` or not) the graph resolves; a name computed at run time is reported as `info`, uncertain.
+A function whose parameter flows unchanged into an accessor's `$NAME` is an accessor too, a method included (`self` aside), found through the project graph across modules and imports; `snipe flags accessors` lists them. A flag's name is a string literal, or a module constant or class attribute (an `Enum` member, `.value` or not) the graph resolves; a name computed at run time is reported as `info`, uncertain.
 
 | at a read of a flag that is | finding |
 |---|---|
@@ -43,28 +43,28 @@ Dates are judged on the as-of date, never the clock, and no flag service is ever
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install codelaw-rules-python
+pip install snipe-rules-python
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:py/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:py/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:py/recommended"]
+extends = ["snipe:py/recommended"]
 
 [rules]
 "py/flag-expiry" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -80,7 +80,7 @@ extends = ["codelaw:py/recommended"]
 
 | Option | Type | Default | What it does |
 |---|---|---|---|
-| `presets` | `string[]` | *none* | `[flags] presets`, for this rule only: the SDKs whose reads codelaw knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith) |
+| `presets` | `string[]` | *none* | `[flags] presets`, for this rule only: the SDKs whose reads snipe knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith) |
 | `accessors` | `string[]` | *none* | `[flags] accessors`, for this rule only: calls with one `$NAME` slot that read a flag |
 | `inline` | `string` | *none* | `[flags] inline`, for this rule only: `allow` or `registry-only` |
 | `warn_days` | `integer` | *none* | `[flags] warn_days`, for this rule only: how many days before `expires` a read warns |
@@ -113,7 +113,7 @@ severity = "error"
 
 *string[]* · no default
 
-`[flags] presets`, for this rule only: the SDKs whose reads codelaw knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith)
+`[flags] presets`, for this rule only: the SDKs whose reads snipe knows (launchdarkly, unleash, split, openfeature, growthbook, flagsmith)
 
 ```toml
 [rules."py/flag-expiry".options]
@@ -155,7 +155,7 @@ warn_days = 3
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/python/rules/py/flag-expiry.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/python/rules/py/flag-expiry.cases.md`): the options, the input, and what snipe reports.
 
 #### a method wrapper and an enum member, across modules
 
@@ -188,7 +188,7 @@ accessors = ["is_on($NAME)"]
 ```
 
 ```python
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -205,10 +205,10 @@ def f(x):
 
 **Reports** at `app/a.py:2:8`.
 
-**After `codelaw fix`:**
+**After `snipe fix`:**
 
 ```python
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -229,7 +229,7 @@ accessors = ["is_on($NAME)"]
 ```
 
 ```python
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -240,10 +240,10 @@ LIMIT = 10 if is_on("beta") else 5
 
 **Reports** at `app/a.py:1:15`.
 
-**After `codelaw fix`:**
+**After `snipe fix`:**
 
 ```python
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -269,7 +269,7 @@ def f(k):
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -287,7 +287,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -301,13 +301,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "py/flag-expiry" = { severity = "warn", options = { presets = ["launchdarkly"] } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "py/flag-expiry": {"severity": "warn", "options": {"presets": ["launchdarkly"]}}
     }
@@ -317,15 +317,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **Python:** `# codelaw-ignore py/flag-expiry: <reason>`
-- **Dated:** `# codelaw-ignore py/flag-expiry expires=2026-12-31 by=you@example.com: <reason>`
+- **Python:** `# snipe-ignore py/flag-expiry: <reason>`
+- **Dated:** `# snipe-ignore py/flag-expiry expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule py/flag-expiry --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule py/flag-expiry --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -333,16 +333,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain py/flag-expiry       # what it wants, why, how to fix
-codelaw check --rule py/flag-expiry  # only this rule
-codelaw config --print --for <file>  # the resolved setting, and where it came from
+snipe explain py/flag-expiry       # what it wants, why, how to fix
+snipe check --rule py/flag-expiry  # only this rule
+snipe config --print --for <file>  # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Unregistered: add the flag to `.codelaw/flags.toml`, or mark it above the read: `# codelaw-flag <name> expires YYYY-MM-DD owner @team`.
-2. Expiring or expired: set `keep = "on"` or `"off"` on its entry and run `codelaw fix --unsafe`: an `if` or a conditional expression whose whole condition is the read keeps that branch, dedented. Elsewhere, keep the branch by hand.
-3. When the flag has no read left, `codelaw fix` removes its registry entry (`data/flag-registry`).
+1. Unregistered: add the flag to `.snipe/flags.toml`, or mark it above the read: `# snipe-flag <name> expires YYYY-MM-DD owner @team`.
+2. Expiring or expired: set `keep = "on"` or `"off"` on its entry and run `snipe fix --unsafe`: an `if` or a conditional expression whose whole condition is the read keeps that branch, dedented. Elsewhere, keep the branch by hand.
+3. When the flag has no read left, `snipe fix` removes its registry entry (`data/flag-registry`).
 
 ## Examples
 
@@ -353,7 +353,7 @@ codelaw config --print --for <file>  # the resolved setting, and where it came f
 *With these options:* `{ accessors = ["is_feature_on($NAME)"] }`
 
 ```python files
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"
@@ -372,7 +372,7 @@ def total(cart):
 *With these options:* `{ accessors = ["is_feature_on($NAME)"] }`
 
 ```python files
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "new-checkout"
 owner = "@payments"

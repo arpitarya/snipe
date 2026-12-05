@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** Watching anything else never fires, so the handler is dead code.
 
-```codelaw
+```snipe
 native: stencil/no-unused-watch
 ```
 

@@ -13,7 +13,7 @@ The overload signatures of one function or method are written one after another,
 
 **Why:** Overloads read as one declaration; one split from the others is easy to miss when the function changes.
 
-```codelaw
+```snipe
 utils:
   member:
     any:

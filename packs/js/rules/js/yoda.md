@@ -13,7 +13,7 @@ An equality comparison does not put the literal on the left (`"red" === color`).
 
 **Why:** Reading "if red is the color" is backwards; the variable comes first in speech and in code.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   has:

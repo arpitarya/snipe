@@ -13,7 +13,7 @@ A constructor does not only pass its parameters on to `super`; the TypeScript fo
 
 **Why:** The language supplies exactly that constructor, so writing it out adds lines and nothing else.
 
-```codelaw
+```snipe
 
 match:
   kind: method_definition

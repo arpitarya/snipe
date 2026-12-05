@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** Untyped, a mock accepts any call and returns `any`, so a test can drift from the code it mocks and still compile.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

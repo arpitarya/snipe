@@ -36,8 +36,8 @@ body:
   - type: textarea
     id: output
     attributes:
-      label: What codelaw printed
-      description: The output of `codelaw check <file>`. Add `codelaw match <rule id> <file> --explain` if you can.
+      label: What snipe printed
+      description: The output of `snipe check <file>`. Add `snipe match <rule id> <file> --explain` if you can.
       render: text
   - type: textarea
     id: expected
@@ -49,6 +49,6 @@ body:
     id: version
     attributes:
       label: Version
-      description: The output of `codelaw --version`.
+      description: The output of `snipe --version`.
     validations:
       required: true

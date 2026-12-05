@@ -12,7 +12,7 @@ In an array literal, `...(cond ? array : '')` uses `[]` for the empty branch.
 
 **Why:** Spreading `''` happens to add nothing, but mixes a string into code that builds an array; `[]` says what is meant.
 
-```codelaw
+```snipe
 
 match:
   kind: spread_element

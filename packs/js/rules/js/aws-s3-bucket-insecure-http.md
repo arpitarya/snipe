@@ -13,7 +13,7 @@ An AWS CDK `Bucket` is not created with `enforceSSL: false`.
 
 **Why:** Requests over HTTP can be read and changed in transit.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

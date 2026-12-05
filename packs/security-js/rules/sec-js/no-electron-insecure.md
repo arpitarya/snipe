@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** Each switch removes a wall between web content and the machine: with Node integration on or context isolation off, one XSS bug in a window is code execution on the user's computer (CWE-79, CWE-829).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern:

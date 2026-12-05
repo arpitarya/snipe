@@ -14,7 +14,7 @@ An `if` or `elif` condition isn't a non-empty tuple.
 
 **Why:** A non-empty tuple is always true, so the branch always runs.
 
-```codelaw
+```snipe
 native: py/if-tuple
 ```
 

@@ -13,13 +13,13 @@ since: 0.5.0
 
 An `import` or `from … import` of a standard-library module that CPython's documentation deprecates (`asyncore`, `distutils`, `imp`, `cgi`, `telnetlib` and the other PEP 594 modules), reported when the project's target is at or past the version that deprecates it. A submodule is read as its module: `from distutils.core import setup` is `distutils`'s.
 
-**The table** is the data package `@codelaw/data-python-deprecations` / `codelaw-data-python-deprecations` (generated from CPython's library reference, the Python Software Foundation License; L6 decision 15), read only when this rule is on. Without the package the rule reports nothing. It lists only names the documentation deprecates as a whole, by the Python version that deprecates them (and the one that removes them): a deprecation of one way of calling a function is not in it.
+**The table** is the data package `@snipe/data-python-deprecations` / `snipe-data-python-deprecations` (generated from CPython's library reference, the Python Software Foundation License; L6 decision 15), read only when this rule is on. Without the package the rule reports nothing. It lists only names the documentation deprecates as a whole, by the Python version that deprecates them (and the one that removes them): a deprecation of one way of calling a function is not in it.
 
 **The target** is the project's oldest supported Python (`[targets] python`, else `requires-python`; SR-CONFIG decision 11f). A name is reported once the target has reached the version that deprecates it, as Pylint's `py-version` does; with no target the rule does nothing.
 
 **Why:** A deprecated module warns when imported and is removed in a later Python: on the target versions that have already removed it, the import is an `ImportError`.
 
-```codelaw
+```snipe
 native: py/deprecated-module
 ```
 
@@ -54,4 +54,4 @@ async def handle(reader, writer):
 
 ## Differences from the source
 
-Pylint's rule also knows modules the user lists in its `deprecated-modules` option; codelaw reads only the documentation's table, and the project's target takes the place of Pylint's `py-version`. A module the documentation no longer marks deprecated is not reported.
+Pylint's rule also knows modules the user lists in its `deprecated-modules` option; snipe reads only the documentation's table, and the project's target takes the place of Pylint's `py-version`. A module the documentation no longer marks deprecated is not reported.

@@ -13,7 +13,7 @@ A method is decorated `@functools.singledispatchmethod`, not `@functools.singled
 
 **Why:** `singledispatch` dispatches on the first argument, which for a method is `self`.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   regex: '^@functools\.singledispatch$'

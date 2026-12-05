@@ -14,7 +14,7 @@ Inside `for (… of x)` (or `x.keys()`, `x.values()`, `x.entries()`), a call tha
 
 **Why:** Adding while iterating can loop forever, and removing skips items, because the iterator sees the change.
 
-```codelaw
+```snipe
 native: js/no-loop-iterable-mutation
 ```
 

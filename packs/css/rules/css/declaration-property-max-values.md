@@ -16,7 +16,7 @@ A declaration of a property named in `max` has at most that many values: `{ "mar
 
 **Why:** A project keeps shorthands readable.
 
-```codelaw
+```snipe
 native: css/declaration-property-max-values
 ```
 

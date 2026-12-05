@@ -14,7 +14,7 @@ A `%` placeholder in a logging call's format string uses a conversion `%` format
 
 **Why:** `logging` reports a formatting error instead of the message.
 
-```codelaw
+```snipe
 match:
   kind: string
   nthChild: 1

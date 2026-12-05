@@ -16,7 +16,7 @@ returns `undefined` or `void`, hands TanStack Query nothing to cache.
 **Why:** TanStack Query stores what the query function returns, and treats `undefined` as an error: the query
 fails, or every consumer reads `undefined`.
 
-```codelaw
+```snipe
 native: tanstack-query/no-void-query-fn
 ```
 
@@ -129,6 +129,6 @@ const todosQuery = {
 
 ## Differences from the source
 
-Upstream asks the TypeScript type checker for the function's return type. codelaw reads the function
+Upstream asks the TypeScript type checker for the function's return type. snipe reads the function
 itself: it reports only a `queryFn` written in place whose body cannot return a value. A function
 passed by name, or one that returns a value typed as possibly `undefined`, is not checked.

@@ -13,7 +13,7 @@ A TLS option object does not set `rejectUnauthorized: false`.
 
 **Why:** Turning off verification accepts any certificate, so the connection is not authenticated.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

@@ -1,6 +1,6 @@
-@codelaw/rules-security-html · codelaw-rules-security-html
+@snipe/rules-security-html · snipe-rules-security-html
 
-Every rule in this pack is written for codelaw. The catalogue was read against
+Every rule in this pack is written for snipe. The catalogue was read against
 the OWASP HTML5 Security, Content Security Policy and Cross-Site Request
 Forgery cheat sheets (CC BY-SA 4.0; ideas only, no text taken), MDN's
 Subresource Integrity page and CodeQL's query list (MIT; ideas only).

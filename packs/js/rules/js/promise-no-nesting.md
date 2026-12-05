@@ -14,7 +14,7 @@ A `.then()` or `.catch()` is not called inside another `.then()` or `.catch()` c
 
 **Why:** Nested chains rebuild the callback pyramid promises were meant to remove, and a rejection inside one is easy to lose.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   any:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `==` converts types before comparing, so `"0" == 0` and `[] == false` are true.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $A == $B

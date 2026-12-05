@@ -16,11 +16,11 @@ A Markdown file starts with front matter that has every field in `fields`: `fiel
 
 With no `fields` set the rule is silent: it reports nothing, not even that the option is missing, and the engine does not run it on a single node. It is in no preset; a project switches it on under `[rules]` or in a `[scope.<name>]` for the folder whose pages need the fields (`files = ["docs/**/*.md"]`).
 
-In `codelaw.toml`, under `[rules]`: `"md/require-frontmatter-fields" = { severity = "warn", options = { fields = ["title", "description"] } }`.
+In `snipe.toml`, under `[rules]`: `"md/require-frontmatter-fields" = { severity = "warn", options = { fields = ["title", "description"] } }`.
 
 **Why:** A documentation site or a search index reads its page titles and summaries from front matter; a page without them shows up blank.
 
-```codelaw
+```snipe
 native: md/require-frontmatter-fields
 ```
 

@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** They pass for any error at all, including a typo in the code under test.
 
-```codelaw
+```snipe
 native: py/assert-raises-exception
 ```
 

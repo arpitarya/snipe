@@ -13,7 +13,7 @@ Inside `with open(...) as f:`, a `for` loop whose body is only `f.write(expr)` i
 
 **Why:** `writelines` says the loop's whole job in one call.
 
-```codelaw
+```snipe
 utils:
   loop:
     kind: for_statement

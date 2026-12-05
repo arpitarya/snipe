@@ -13,7 +13,7 @@ An attribute or item isn't annotated without a value (`obj.x: 1`, `d["k"]: v`).
 
 **Why:** This is almost always a typo for `=`: nothing is assigned.
 
-```codelaw
+```snipe
 native: py/unintentional-type-annotation
 ```
 

@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 a11y/noAccessKey,same-as,,,,,,,suggest,yes,,counted under eslint-plugin-jsx-a11y/no-access-key
 a11y/noAmbiguousAnchorText,same-as,,,,,,,none,yes,,counted under eslint-plugin-jsx-a11y/anchor-ambiguous-text
 a11y/noAriaHiddenOnFocusable,same-as,,,,,,,suggest,yes,,counted under eslint-plugin-jsx-a11y/no-aria-hidden-on-focusable
@@ -130,14 +130,14 @@ correctness/noPlaywrightMissingAwait,same-as,,,,,,,suggest,,,counted under eslin
 correctness/noPrecisionLoss,covered,js/no-loss-of-precision,,,,,,none,yes,,"through its source: eslint/no-loss-of-precision, typescript-eslint/no-loss-of-precision, clippy/lossy_float_literal, eslint-plugin-vue/no-loss-of-precision"
 correctness/noPrivateImports,port,,js,js/no-private-imports,manual,P2,C,none,,,"Biome only; built on the project graph — `graph: { import: { visibility: restricted } }` (W-199)"
 correctness/noProcessGlobal,port,,js,js/no-process-global,auto,P2,C,auto,,,source: deno_lint/no-process-global
-correctness/noQwikUseVisibleTask,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
-correctness/noReactNativeRawText,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/noQwikUseVisibleTask,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/noReactNativeRawText,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
 correctness/noReactPropAssignments,same-as,,,,,,,none,,,counted under eslint-plugin-react-hooks/react-compiler
 correctness/noRenderReturnValue,covered,react/no-render-return-value,,,,,,none,,,"through its source: eslint-plugin-react/no-render-return-value, EslintReactDom/no-render-return-value, @eslint-react/dom-no-render-return-value"
 correctness/noRestrictedElements,same-as,,,,,,,none,,,counted under eslint-plugin-react/forbid-elements
 correctness/noSelfAssign,covered,js/no-self-assign,,,,,,none,yes,,"through its source: eslint/no-self-assign, clippy/self_assignment"
 correctness/noSetterReturn,covered,js/no-setter-return,,,,,,none,yes,,through its source: eslint/no-setter-return
-correctness/noSolidDestructuredProps,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Solid (eslint-plugin-solid) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/noSolidDestructuredProps,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Solid (eslint-plugin-solid) — to a new pack, the decider's call (names: W-142); not built (W-196)"
 correctness/noStringCaseMismatch,port,,js,js/no-string-case-mismatch,suggest,P1,A,suggest,yes,,source: clippy/match_str_case_mismatch
 correctness/noSwitchDeclarations,covered,js/no-case-declarations,,,,,,auto,yes,,through its source: eslint/no-case-declarations
 correctness/noUndeclaredDependencies,same-as,,,,,,,none,,,counted under eslint-plugin-import/no-extraneous-dependencies
@@ -176,7 +176,7 @@ correctness/preset,skip,,,,,P2,C,none,,,"a group switch of Biome's configuration
 correctness/useExhaustiveDependencies,covered,react/exhaustive-deps,,,,,,suggest,,,"through its source: eslint-plugin-react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps, @eslint-react/exhaustive-deps"
 correctness/useGraphqlNamedOperations,out-of-scope,,,,,,,suggest,yes,,language outside L3: graphql — W-143
 correctness/useHookAtTopLevel,covered,react/rules-of-hooks,,,,,,none,,,through its source: eslint-plugin-react-hooks/rules-of-hooks
-correctness/useImageSize,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/useImageSize,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
 correctness/useImportExtensions,same-as,,,,,,,auto,,,counted under eslint-plugin-import/extensions
 correctness/useInlineScriptId,same-as,,,,,,,none,,,counted under @next/eslint-plugin-next/inline-script-id
 correctness/useIsNan,covered,js/use-isnan,,,,,,suggest,yes,,through its source: eslint/use-isnan
@@ -185,12 +185,12 @@ correctness/useJsxKeyInIterable,covered,react/jsx-key,,,,,,none,,,"through its s
 correctness/useLoneAnonymousOperation,out-of-scope,,,,,,,none,yes,,language outside L3: graphql — W-143
 correctness/useParseIntRadix,same-as,,,,,,,suggest,yes,,counted under eslint/radix
 correctness/usePlaywrightValidDescribeCallback,same-as,,,,,,,none,,,counted under eslint-plugin-playwright/valid-describe-callback
-correctness/useQwikClasslist,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
-correctness/useQwikLoaderLocation,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
-correctness/useQwikMethodUsage,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
-correctness/useQwikValidLexicalScope,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/useQwikClasslist,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/useQwikLoaderLocation,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/useQwikMethodUsage,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/useQwikValidLexicalScope,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Qwik (eslint-plugin-qwik) — to a new pack, the decider's call (names: W-142); not built (W-196)"
 correctness/useReactAsyncServerFunction,same-as,,,,,,,suggest,,,counted under eslint-plugin-react/async-server-action
-correctness/useReactNativePlatformComponents,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
+correctness/useReactNativePlatformComponents,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
 correctness/useSingleJsDocAsterisk,same-as,,,,,,,suggest,,,counted under eslint-plugin-jsdoc/no-multi-asterisks
 correctness/useUniqueElementIds,port,,react,react/use-unique-element-ids,manual,P2,C,none,,,Biome only
 correctness/useValidForDirection,covered,js/for-direction,,,,,,none,yes,,through its source: eslint/for-direction
@@ -251,7 +251,7 @@ nursery/noPlaywrightNthMethods,port,,js,js/no-playwright-nth-methods,manual,P3,E
 nursery/noProcessExit,covered,node/no-process-exit,,,,,,none,,,"through its source: eslint/no-process-exit, eslint-plugin-n/no-process-exit, eslint-plugin-unicorn/no-process-exit"
 nursery/noPromiseExecutorReturn,same-as,,,,,,,suggest,,,counted under eslint/no-promise-executor-return
 nursery/noReactObjectTypeAsDefaultProp,same-as,,,,,,,none,,,counted under eslint-plugin-react/no-object-type-as-default-prop
-nursery/noRestrictedDependencies,needs-data,,,,,P3,E,none,,,"needs e18e's module-replacements table, which codelaw does not ship; the decider rules whether to ship it as data (W-196)"
+nursery/noRestrictedDependencies,needs-data,,,,,P3,E,none,,,"needs e18e's module-replacements table, which snipe does not ship; the decider rules whether to ship it as data (W-196)"
 nursery/noReturnArrayPush,same-as,,,,,,,suggest,yes,,counted under eslint-plugin-unicorn/no-return-array-push
 nursery/noReturnInFinally,same-as,,,,,,,none,yes,,counted under eslint-plugin-promise/no-return-in-finally
 nursery/noSelfImport,same-as,,,,,,,none,,,counted under eslint-plugin-import/no-self-import
@@ -327,7 +327,7 @@ nursery/useConsistentFunctionStyle,same-as,,,,,,,none,,,counted under eslint/fun
 nursery/useConsistentHeadingLevel,port,,js,js/use-consistent-heading-level,manual,P3,E,none,yes,,nursery upstream; Biome only
 nursery/useConsistentJsonFileRead,same-as,,,,,,,suggest,,,counted under eslint-plugin-unicorn/consistent-json-file-read
 nursery/useConsistentLightnessNotation,covered,css/lightness-notation,,,,,,auto,,,through its source: stylelint/lightness-notation
-nursery/useConsistentObjectKeys,needs-data,,,,,P3,E,suggest,yes,,needs Unicode normalization (NFC) tables codelaw does not ship; the only source is a dependency (L11) (W-196)
+nursery/useConsistentObjectKeys,needs-data,,,,,P3,E,suggest,yes,,needs Unicode normalization (NFC) tables snipe does not ship; the only source is a dependency (L11) (W-196)
 nursery/useConsistentUnicodeBom,same-as,,,,,,,auto,,,counted under eslint/unicode-bom
 nursery/useControlLabel,same-as,,,,,,,none,,,counted under eslint-plugin-jsx-a11y/control-has-associated-label
 nursery/useDisposables,types,,,,,P3,E,suggest,,,needs type information — W-105; not built (W-196)
@@ -352,10 +352,10 @@ nursery/useNullishCoalescing,same-as,,,,,,,auto,,,counted under typescript-eslin
 nursery/usePackageJsonValidCpu,port,,data,json/use-package-json-valid-cpu,manual,P3,E,none,yes,,nursery upstream; source: eslint-plugin-package-json/valid-cpu
 nursery/usePackageJsonValidEngines,port,,data,json/use-package-json-valid-engines,manual,P3,E,none,yes,,nursery upstream; source: eslint-plugin-package-json/valid-engines
 nursery/usePromiseRejectErrors,same-as,,,,,,,none,,,"counted under eslint/prefer-promise-reject-errors, typescript-eslint/prefer-promise-reject-errors"
-nursery/useReactCompiler,out-of-scope,,,,,P3,E,none,,,runs React's own compiler in lint mode; codelaw has no model of it and takes no dependency (L11); `react-hooks/*` rules cover its checks one by one (W-196)
+nursery/useReactCompiler,out-of-scope,,,,,P3,E,none,,,runs React's own compiler in lint mode; snipe has no model of it and takes no dependency (L11); `react-hooks/*` rules cover its checks one by one (W-196)
 nursery/useReactFunctionComponentDefinition,same-as,,,,,,,suggest,,,counted under eslint-plugin-react/function-component-definition
 nursery/useReactNamingConvention,port,,react,react/use-react-naming-convention,manual,P3,E,none,,,"nursery upstream; source: @eslint-react/naming-convention-context-name, EslintReactNamingConvention/context-name, @eslint-react/naming-convention-id-name, EslintReactNamingConvention/id-name, @eslint-react/naming-convention-ref-name, EslintReactNamingConvention/ref-name"
-nursery/useReactNativeValidPlatformColors,out-of-scope,,,,,P3,E,none,,,"framework with no codelaw pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
+nursery/useReactNativeValidPlatformColors,out-of-scope,,,,,P3,E,none,,,"framework with no snipe pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
 nursery/useRegexpExec,same-as,,,,,,,none,,,"counted under typescript-eslint/prefer-regexp-exec, eslint-plugin-regexp/prefer-regexp-exec"
 nursery/useSimplifiedBooleanReturn,same-as,,,,,,,auto,yes,,counted under eslint-plugin-unicorn/prefer-boolean-return
 nursery/useSingleTopLevelHeading,port,,js,js/use-single-top-level-heading,manual,P3,E,none,yes,,nursery upstream; Biome only
@@ -407,7 +407,7 @@ performance/noUnwantedPolyfillio,same-as,,,,,,,none,,,counted under @next/eslint
 performance/preset,skip,,,,,P2,C,none,,,"a group switch of Biome's configuration, not a rule (W-196)"
 performance/useDomNodeTextContent,same-as,,,,,,,suggest,yes,,counted under eslint-plugin-unicorn/prefer-dom-node-text-content
 performance/useGoogleFontPreconnect,same-as,,,,,,,auto,,,counted under @next/eslint-plugin-next/google-font-preconnect
-performance/useSolidForComponent,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Solid (eslint-plugin-solid) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+performance/useSolidForComponent,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Solid (eslint-plugin-solid) — to a new pack, the decider's call (names: W-142); not built (W-196)"
 performance/useTopLevelRegex,port,,js,js/use-top-level-regex,manual,P2,C,none,,,Biome only
 performance/useVueVapor,out-of-scope,,,,,,,suggest,,,language outside L3: vue — W-143
 security/noBlankTarget,covered,react/jsx-no-target-blank,,,,,,auto,yes,,"through its source: eslint-plugin-react/jsx-no-target-blank, EslintReactDom/no-unsafe-target-blank, @eslint-react/dom-no-unsafe-target-blank, eslint-plugin-svelte/no-target-blank, eslint-plugin-vue/no-template-target-blank, @html-eslint/no-target-blank"
@@ -447,7 +447,7 @@ style/noPlaywrightElementHandle,same-as,,,,,,,suggest,,,counted under eslint-plu
 style/noPlaywrightEval,same-as,,,,,,,none,,,counted under eslint-plugin-playwright/no-eval
 style/noPlaywrightWaitForSelector,same-as,,,,,,,suggest,,,counted under eslint-plugin-playwright/no-wait-for-selector
 style/noProcessEnv,same-as,,,,,,,none,,,"counted under eslint-plugin-n/no-process-env, eslint/no-process-env"
-style/noReactNativeLiteralColors,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
+style/noReactNativeLiteralColors,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
 style/noRestrictedGlobals,covered,js/use-instead*,,,,,,none,,,through its source: eslint/no-restricted-globals
 style/noRestrictedImports,covered,js/use-instead*,,,,,,none,,,"through its source: eslint/no-restricted-imports, typescript-eslint/no-restricted-imports"
 style/noRestrictedTypes,same-as,,,,,,,auto,,,counted under typescript-eslint/no-restricted-types
@@ -560,8 +560,8 @@ suspicious/noDeprecatedMediaType,covered,css/media-type-no-deprecated,,,,,,none,
 suspicious/noDocumentCookie,port,,js,js/no-document-cookie-biome,manual,P1,A,none,yes,,Biome only
 suspicious/noDocumentImportInPage,same-as,,,,,,,none,,,counted under @next/eslint-plugin-next/no-document-import-in-page
 suspicious/noDoubleEquals,same-as,,,,,,,suggest,yes,,counted under eslint/eqeqeq
-suspicious/noDrizzleDeleteWithoutWhere,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Drizzle ORM — to a new pack, the decider's call (names: W-142); not built (W-196)"
-suspicious/noDrizzleUpdateWithoutWhere,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Drizzle ORM — to a new pack, the decider's call (names: W-142); not built (W-196)"
+suspicious/noDrizzleDeleteWithoutWhere,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Drizzle ORM — to a new pack, the decider's call (names: W-142); not built (W-196)"
+suspicious/noDrizzleUpdateWithoutWhere,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Drizzle ORM — to a new pack, the decider's call (names: W-142); not built (W-196)"
 suspicious/noDuplicateAtImportRules,covered,css/no-duplicate-at-import-rules,,,,,,none,yes,,"through its source: stylelint/no-duplicate-at-import-rules, EslintCss/no-duplicate-imports"
 suspicious/noDuplicateCase,covered,js/no-duplicate-case,,,,,,none,yes,,through its source: eslint/no-duplicate-case
 suspicious/noDuplicateClassMembers,covered,js/no-dupe-class-members,,,,,,none,yes,,"through its source: eslint/no-dupe-class-members, typescript-eslint/no-dupe-class-members"
@@ -625,8 +625,8 @@ suspicious/noProto,same-as,,,,,,,none,yes,,counted under eslint/no-proto
 suspicious/noPrototypeBuiltins,covered,js/no-prototype-builtins,,,,,,auto,yes,,"through its source: eslint/no-prototype-builtins, eslint/prefer-object-has-own, @e18e/eslint-plugin/prefer-object-has-own"
 suspicious/noQuickfixBiome,skip,,,,,,,auto,yes,,about Biome's own config or comments
 suspicious/noReactForwardRef,port,,react,react/no-react-forward-ref,suggest,P2,C,suggest,,,"source: @eslint-react/no-forward-ref, @eslint-react/no-forward-ref"
-suspicious/noReactNativeDeepImports,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
-suspicious/noReactSpecificProps,out-of-scope,,,,,P2,C,auto,,,"framework with no codelaw pack: Solid (eslint-plugin-solid) — to a new pack, the decider's call (names: W-142); not built (W-196)"
+suspicious/noReactNativeDeepImports,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: React Native — to a new pack, the decider's call (names: W-142); not built (W-196)"
+suspicious/noReactSpecificProps,out-of-scope,,,,,P2,C,auto,,,"framework with no snipe pack: Solid (eslint-plugin-solid) — to a new pack, the decider's call (names: W-142); not built (W-196)"
 suspicious/noReactStringRefs,covered,react/no-string-refs,,,,,,none,,,through its source: eslint-plugin-react/no-string-refs
 suspicious/noRedeclare,covered,js/no-redeclare,,,,,,none,yes,,"through its source: eslint/no-redeclare, typescript-eslint/no-redeclare"
 suspicious/noRedundantUseStrict,port,,js,js/no-redundant-use-strict,auto,P1,A,auto,yes,,Biome only
@@ -642,7 +642,7 @@ suspicious/noTemplateCurlyInString,same-as,,,,,,,none,yes,,counted under eslint/
 suspicious/noThenProperty,same-as,,,,,,,none,yes,,counted under eslint-plugin-unicorn/no-thenable
 suspicious/noTsIgnore,covered,ts/ban-ts-comment,,,,,,auto,yes,,through its source: typescript-eslint/ban-ts-comment
 suspicious/noUnassignedVariables,covered,js/no-unassigned-vars,,,,,,none,,,"through its source: eslint/no-unassigned-vars, eslint/init-declarations"
-suspicious/noUndeclaredEnvVars,out-of-scope,,,,,P2,C,none,,,"framework with no codelaw pack: Turborepo — to a new pack, the decider's call (names: W-142); not built (W-196)"
+suspicious/noUndeclaredEnvVars,out-of-scope,,,,,P2,C,none,,,"framework with no snipe pack: Turborepo — to a new pack, the decider's call (names: W-142); not built (W-196)"
 suspicious/noUnknownAtRules,covered,css/at-rule-no-unknown,,,,,,none,yes,,"through its source: stylelint/at-rule-no-unknown, EslintCss/no-invalid-at-rules"
 suspicious/noUnknownAttribute,covered,react/no-unknown-property,,,,,,none,,,through its source: eslint-plugin-react/no-unknown-property
 suspicious/noUnnecessaryConditions,same-as,,,,,,,none,,,counted under typescript-eslint/no-unnecessary-condition
@@ -659,7 +659,7 @@ suspicious/preset,skip,,,,,P2,C,none,,,"a group switch of Biome's configuration,
 suspicious/useAdjacentOverloadSignatures,same-as,,,,,,,none,yes,,counted under typescript-eslint/adjacent-overload-signatures
 suspicious/useArraySortCompare,same-as,,,,,,,none,,,counted under typescript-eslint/require-array-sort-compare
 suspicious/useAwait,same-as,,,,,,,none,,,"counted under eslint/require-await, typescript-eslint/require-await"
-suspicious/useBaseline,needs-data,,,,,P2,C,none,,,"needs the web-features Baseline table (which feature is widely available), which codelaw does not ship (W-196)"
+suspicious/useBaseline,needs-data,,,,,P2,C,none,,,"needs the web-features Baseline table (which feature is widely available), which snipe does not ship (W-196)"
 suspicious/useBiomeIgnoreFolder,skip,,,,,,,auto,yes,,about Biome's own config or comments
 suspicious/useDefaultSwitchClauseLast,same-as,,,,,,,none,yes,,counted under eslint/default-case-last
 suspicious/useDeprecatedDate,retired,,,,,,,none,,yes,

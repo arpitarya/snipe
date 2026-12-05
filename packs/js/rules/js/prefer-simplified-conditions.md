@@ -12,7 +12,7 @@ In a condition, `!(!a && !b)` is `a || b`, `!(!a || !b)` is `a && b`, `!(a === b
 
 **Why:** Fewer negations are fewer things to keep in mind while reading the test.
 
-```codelaw
+```snipe
 utils:
   cond:
     any:

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Both read as harmless and throw at run time on some input.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   any:

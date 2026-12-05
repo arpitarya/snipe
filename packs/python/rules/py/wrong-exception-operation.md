@@ -14,7 +14,7 @@ An `except` names an exception or a tuple of them, not `A or B` or `A + B`.
 
 **Why:** `A or B` is just `A`, so `B` is never caught.
 
-```codelaw
+```snipe
 match:
   all:
     - any:

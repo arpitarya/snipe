@@ -12,7 +12,7 @@ In a function that never returns a value, `return None` is written `return`.
 
 **Why:** The explicit `None` suggests the function returns values.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: ^return\s+None$

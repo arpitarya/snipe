@@ -16,7 +16,7 @@ An `if` or `elif` whose condition joins more than `max` terms with `and` and `or
 
 **Why:** A long condition hides which case it is for; named parts (`is_admin = …`) or a helper function say it.
 
-```codelaw
+```snipe
 native: py/too-many-boolean-expressions
 ```
 

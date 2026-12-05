@@ -16,7 +16,7 @@ Every query in `@media` and `@custom-media` is grammatical under Media Queries l
 
 **Why:** A browser treats an invalid query as `not all`, so the block never applies.
 
-```codelaw
+```snipe
 native: css/media-query-no-invalid
 ```
 

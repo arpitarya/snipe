@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `melt` names its id and value columns explicitly; `stack` moves data into the index.
 
-```codelaw
+```snipe
 match:
   pattern: $X.stack($$$A)
   inside: { kind: module, stopBy: end, has: { any: [{kind: import_statement}, {kind: import_from_statement}], regex: '^(import|from)\s+pandas\b' } }

@@ -13,7 +13,7 @@ Code uses the global `timer functions` rather than importing it from `timers` (t
 
 **Why:** The global is the same object as the module's export; the import is one more line that says nothing and invites the two to be confused.
 
-```codelaw
+```snipe
 match:
   any:
     - any: [{kind: lexical_declaration}, {kind: variable_declaration}]

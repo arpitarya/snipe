@@ -13,7 +13,7 @@ A name is not assigned to itself.
 
 **Why:** It does nothing; a different name was probably meant.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: assignment, pattern: $X = $X, not: {has: {field: type, kind: type}}}

@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 accessor-pairs,port,,js,js/accessor-pairs,manual,P2,C,none,,,
 array-bracket-newline,retired,,,,,,,auto,,yes,deprecated upstream
 array-bracket-spacing,retired,,,,,,,auto,,yes,deprecated upstream

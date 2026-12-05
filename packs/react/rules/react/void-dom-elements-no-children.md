@@ -14,7 +14,7 @@ A void DOM element (`<br>`, `<img>`, `<input>`, …) has no children, no `childr
 
 **Why:** React throws when a void element is given children.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_element

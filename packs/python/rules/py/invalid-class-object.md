@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python raises `TypeError`: `__class__` must be a class.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

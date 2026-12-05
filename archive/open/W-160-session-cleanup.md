@@ -22,8 +22,8 @@ Filed at the end of session `91fa9b84-153a-455b-834e-9548467dc213`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-156-a6` — HEAD 54b4660b is not in main; 503 modified, staged, deleted or untracked files
-- `/Users/arpitarya/my_programs/codelaw/.claude/worktrees/W-156-moves` — 511 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-156-a6` — HEAD 54b4660b is not in main; 503 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/snipe/.claude/worktrees/W-156-moves` — 511 modified, staged, deleted or untracked files
 
 ## Ruling — 2026-11-05
 

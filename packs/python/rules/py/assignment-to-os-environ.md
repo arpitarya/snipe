@@ -14,7 +14,7 @@ Code changes the environment through `os.environ`'s items, never by assigning a 
 
 **Why:** Assigning replaces Python's mapping but not the process environment, so child processes don't see the change.
 
-```codelaw
+```snipe
 native: py/assignment-to-os-environ
 ```
 

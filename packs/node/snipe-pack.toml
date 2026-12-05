@@ -1,0 +1,6 @@
+name = "@snipe/rules-node"
+version = "0.5.1"
+min_snipe = "0.1.0"
+languages = ["javascript", "jsx", "typescript", "tsx"]
+presets = ["node/recommended"]
+description = "snipe's Node.js rules, from eslint-plugin-n; npm only (SR-RULE-PACKS)"

@@ -1,13 +1,13 @@
-# @codelaw/rules-data · codelaw-rules-data
+# @snipe/rules-data · snipe-rules-data
 
-codelaw's rules for JSON, YAML, TOML and Markdown — one of the
+snipe's rules for JSON, YAML, TOML and Markdown — one of the
 first-party rule packs ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The
-same files ship on npm as `@codelaw/rules-data` and on PyPI as
-`codelaw-rules-data`.
+same files ship on npm as `@snipe/rules-data` and on PyPI as
+`snipe-rules-data`.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:data/recommended", "codelaw:md/recommended"]
+# snipe.toml
+extends = ["snipe:data/recommended", "snipe:md/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
@@ -31,7 +31,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -44,7 +44,7 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 58 rules: 17 `auto`, 18 `suggest`, 23 `manual`. Every rule is
 **reimplemented**, not vendored: the checks, messages and docs are written
 fresh, and each ported rule's `ported_from:` names its source. Rules that need
-more than a pattern are native rules in `crates/codelaw-native/src/data_*.rs`;
+more than a pattern are native rules in `crates/snipe-native/src/data_*.rs`;
 rules about a path in a JSON, YAML or TOML file are `target:` + `assert:` rules
 (SR-RULE-FORMAT decision 3e).
 
@@ -81,7 +81,7 @@ The starter-catalogue rules are all here under their starter ids:
 | `md/link-image-reference-definitions` | markdownlint MD053 | auto |
 | `md/table-column-count` | markdownlint MD056 | manual |
 | `md/descriptive-link-text` | markdownlint MD059 | manual |
-| `md/relative-links` | codelaw's starter catalogue | manual |
+| `md/relative-links` | snipe's starter catalogue | manual |
 | `json/package-json-schema` | SchemaStore `package.json` | manual |
 | `json/tsconfig-schema` | SchemaStore `tsconfig.json` | manual |
 | `toml/pyproject-schema` | SchemaStore `pyproject.json` | manual |

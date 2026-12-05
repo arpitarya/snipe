@@ -13,7 +13,7 @@ A Jest suite does not use Jasmine's globals. `jasmine.any`, `anything`, `objectC
 
 **Why:** Jest's Jasmine compatibility is legacy: the `jest-circus` runner, the default since Jest 27, does not define them.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -18,7 +18,7 @@ A class written in a static `className` (or `class`) string of a JSX element is 
 
 Only a word that can be a class is read: a name made of letters, digits, `-` and `_`, so a utility framework's `md:w-1/2` or `[&>p]:x` is not. A template with an interpolation, a variable and a call are not read. The rule is silent for a file that no stylesheet loads with, and whenever something that loads with it cannot be read whole: a stylesheet of a package or another host (`@import "bootstrap/…"`, `@import url(https://…)`), a Sass partial or `@import` it cannot find, Tailwind's directives, a class name built by interpolation (`.#{$n}`), a page with an inline `<style>`. A CSS Module is not a global stylesheet: its classes are read as `styles.name` (`css-modules/no-undefined-class`).
 
-```codelaw
+```snipe
 graph:
   sheets:
     classes: undeclared

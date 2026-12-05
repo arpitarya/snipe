@@ -14,7 +14,7 @@ Children with a required order are in it: in a table, `<caption>` then `<colgrou
 
 **Why:** Out of order, browsers ignore or move the element, so it doesn't do its job.
 
-```codelaw
+```snipe
 native: html/element-permitted-order
 ```
 

@@ -14,7 +14,7 @@ A label is put only on a loop or a `switch`, where `break` and `continue` can us
 
 **Why:** A label on any other statement is almost always a leftover, or an object literal's key mistaken for a statement.
 
-```codelaw
+```snipe
 match:
   kind: labeled_statement
   not:

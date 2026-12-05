@@ -14,7 +14,7 @@ A `for` target is read after the loop, and the loop may not have run: its iterab
 
 **Why:** With an empty iterable the name is unbound (or still holds an older value) at the read.
 
-```codelaw
+```snipe
 native: py/undefined-loop-variable
 ```
 

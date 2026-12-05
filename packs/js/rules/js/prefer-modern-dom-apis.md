@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The modern method needs no reference to the parent and reads in the order things happen.
 
-```codelaw
+```snipe
 
 match:
   pattern: $P.replaceChild($N, $O)

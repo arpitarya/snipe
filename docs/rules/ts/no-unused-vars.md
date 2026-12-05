@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-ts` (npm) |
+| **Pack** | `@snipe/rules-ts` (npm) |
 | **Languages** | TypeScript, TSX |
-| **Turned on by** | `codelaw:ts/recommended` at `error` |
+| **Turned on by** | `snipe:ts/recommended` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | `vars`, `args`, `caughtErrors`, `ignoreRestSiblings`, `varsIgnorePattern`, `argsIgnorePattern`, `caughtErrorsIgnorePattern`, `destructuredArrayIgnorePattern` |
-| **Fix** | `auto` — `codelaw fix` applies it; it never changes what the code does (auto for a name nothing reads or writes: an import with another binding left, a variable (an initialiser that could do something kept as a statement), a function, an interface or type alias, a catch binding; removing an import's last binding drops the module's load and is suggest; a parameter, a destructured name or a class is manual) |
+| **Fix** | `auto` — `snipe fix` applies it; it never changes what the code does (auto for a name nothing reads or writes: an import with another binding left, a variable (an initialiser that could do something kept as a statement), a function, an interface or type alias, a catch binding; removing an import's last binding drops the module's load and is suggest; a parameter, a destructured name or a class is manual) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.1.0 |
 | **Ported from** | `typescript-eslint/no-unused-vars`, `eslint/no-unused-vars` |
@@ -25,25 +25,25 @@ somewhere. Parameters before the last used one are allowed (`args: after-used`).
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-ts
+npm install --save-dev @snipe/rules-ts
 ```
 
-**Then extend a preset that turns it on** — `codelaw:ts/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:ts/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:ts/recommended"]
+extends = ["snipe:ts/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -170,7 +170,7 @@ destructuredArrayIgnorePattern = "<your value>"
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -188,7 +188,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -202,13 +202,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "ts/no-unused-vars" = { severity = "warn", options = { vars = "all" } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "ts/no-unused-vars": {"severity": "warn", "options": {"vars": "all"}}
     }
@@ -218,15 +218,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **TypeScript:** `// codelaw-ignore ts/no-unused-vars: <reason>`
-- **Dated:** `// codelaw-ignore ts/no-unused-vars expires=2026-12-31 by=you@example.com: <reason>`
+- **TypeScript:** `// snipe-ignore ts/no-unused-vars: <reason>`
+- **Dated:** `// snipe-ignore ts/no-unused-vars expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule ts/no-unused-vars --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule ts/no-unused-vars --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -234,9 +234,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain ts/no-unused-vars       # what it wants, why, how to fix
-codelaw check --rule ts/no-unused-vars  # only this rule
-codelaw config --print --for <file>     # the resolved setting, and where it came from
+snipe explain ts/no-unused-vars       # what it wants, why, how to fix
+snipe check --rule ts/no-unused-vars  # only this rule
+snipe config --print --for <file>     # the resolved setting, and where it came from
 ```
 
 ## How to fix

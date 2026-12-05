@@ -13,7 +13,7 @@ The last element that matches is found with `arr.findLast(fn)`, not by reversing
 
 **Why:** `findLast` walks from the end without copying the array.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "[...$A].reverse().find($F)"

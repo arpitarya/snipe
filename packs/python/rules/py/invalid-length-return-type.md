@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `len()` raises TypeError or ValueError on anything else.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   has: {any: [{kind: float}, {kind: string}, {kind: none}, {kind: 'true'}, {kind: 'false'}, {kind: list}, {kind: tuple}, {kind: dictionary}, {kind: unary_operator, regex: '^-'}]}

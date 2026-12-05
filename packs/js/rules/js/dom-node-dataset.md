@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `dataset` maps `data-user-id` to `userId` and back, and reads as property access.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

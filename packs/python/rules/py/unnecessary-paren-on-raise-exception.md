@@ -12,7 +12,7 @@ An exception raised with no arguments is written without empty parentheses.
 
 **Why:** `raise` instantiates the class itself.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

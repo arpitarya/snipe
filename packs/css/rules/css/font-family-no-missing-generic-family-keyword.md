@@ -15,7 +15,7 @@ A `font-family` list (or the family part of `font`) includes a generic family su
 
 **Why:** When none of the named fonts is available the browser falls back to its default font, which may look nothing like the design.
 
-```codelaw
+```snipe
 native: css/font-family-no-missing-generic-family-keyword
 ```
 

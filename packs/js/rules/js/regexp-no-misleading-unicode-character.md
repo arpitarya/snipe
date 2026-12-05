@@ -12,7 +12,7 @@ A quantifier doesn't follow a character built from several code points (an emoji
 
 **Why:** `/👍🏻+/` repeats the skin tone, not the thumb.
 
-```codelaw
+```snipe
 native: js/regexp-no-misleading-unicode-character
 ```
 

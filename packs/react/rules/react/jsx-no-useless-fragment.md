@@ -13,7 +13,7 @@ A short fragment `<>…</>` that holds exactly one element, and no text or expre
 
 **Why:** A fragment exists to group several children; around one child it's noise.
 
-```codelaw
+```snipe
 match:
   kind: jsx_element
   has: { field: open_tag, regex: '^<>$' }

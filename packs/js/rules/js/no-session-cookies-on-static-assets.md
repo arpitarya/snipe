@@ -14,7 +14,7 @@ An Express app that registers `session(…)` before `express.static(…)` starts
 
 **Why:** Session cookies on public assets can leak between users through caches, and cost a store write per file.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   pattern: "$APP.use(express.static($$$));"

@@ -12,7 +12,7 @@ A class doesn't list a character, range or escape that another of its elements a
 
 **Why:** A duplicate is noise, and often a typo for another character.
 
-```codelaw
+```snipe
 native: js/regexp-no-dupe-characters-character-class
 ```
 

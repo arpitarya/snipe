@@ -13,7 +13,7 @@ The function passed to `new Promise` does not return a value.
 
 **Why:** The executor's return value is ignored; returning one usually means `resolve` was forgotten.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: return_statement

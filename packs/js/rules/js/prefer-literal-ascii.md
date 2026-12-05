@@ -12,7 +12,7 @@ A numeric escape (`\x41`, `\u0042`, `\u{43}`) of a printable ASCII character (sp
 
 **Why:** An escape makes the reader decode a character they could just read.
 
-```codelaw
+```snipe
 native: js/prefer-literal-ascii
 ```
 

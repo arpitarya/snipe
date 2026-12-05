@@ -13,15 +13,15 @@ A name declared in the file — a variable, a function, a class, a parameter, a 
 
 The fix renames the declaration and every use in the file, and only when that is safe from this file alone: the name is not exported, not a module-level name of a script or a Python module, not a Python parameter (a caller may pass it by keyword), not a class attribute or member (read through `.`), not a shorthand property (`{ recieve }` is a key too), the new name is not already taken, and every place the name is written in the file is a use the semantic model resolved to it. Otherwise the finding has no edit, and the steps below apply. Imported names are another module's and are not reported.
 
-```codelaw
+```snipe
 native: spell/known-typo-identifier
 ```
 
 ## How to fix
 
-1. Run `codelaw fix`: a file-local name is renamed at its declaration and every use.
+1. Run `snipe fix`: a file-local name is renamed at its declaration and every use.
 2. For an exported name, a module-level name or a member, rename it with your editor's rename across the project, and keep the old name as a deprecated alias if other packages import it.
-3. For a name that is right as it stands (a product name, a field another system defines), excuse the line: `// codelaw-ignore spell/known-typo-identifier: <reason>`.
+3. For a name that is right as it stands (a product name, a field another system defines), excuse the line: `// snipe-ignore spell/known-typo-identifier: <reason>`.
 
 ## Examples
 

@@ -13,7 +13,7 @@ Outside comments and strings, the sheet uses only ordinary whitespace: no no-bre
 
 **Why:** An irregular space is part of the name around it, so `.menu .item` is one class name and the selector matches nothing.
 
-```codelaw
+```snipe
 native: css/no-irregular-whitespace
 ```
 

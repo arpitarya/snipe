@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#html).
 
-- **Installed by `codelaw init` when:** an HTML file.
+- **Installed by `snipe init` when:** an HTML file.
 - **Rules:** 85 — 0 on, 64 on with `preview = true`, 10 off in an opt-in preset, 11 in no preset.
 
 ## Presets

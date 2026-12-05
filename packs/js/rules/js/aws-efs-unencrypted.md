@@ -13,7 +13,7 @@ An AWS CDK EFS `FileSystem` is not created with `encrypted: false`.
 
 **Why:** Unencrypted storage exposes data to anyone who gets the disks or snapshots.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

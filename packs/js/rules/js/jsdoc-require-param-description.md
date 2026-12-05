@@ -14,7 +14,7 @@ A JSDoc `@param` tag carries a description after the parameter name.
 
 **Why:** A name and a type alone rarely say what a parameter means or which values it accepts.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

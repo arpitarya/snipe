@@ -13,7 +13,7 @@ A stub class body that has other statements has no `...` statement.
 
 **Why:** `...` is only needed in an empty body.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   regex: '^\.\.\.$'

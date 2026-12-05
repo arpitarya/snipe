@@ -13,7 +13,7 @@ A `for` loop whose body is only `s.add(expr)` or `s.discard(expr)`, where `s` wa
 
 **Why:** One call says the loop's whole job.
 
-```codelaw
+```snipe
 utils:
   loop:
     kind: for_statement

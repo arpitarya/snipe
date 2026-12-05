@@ -12,7 +12,7 @@ Text written as `(text)[url]` is a link with its brackets swapped. Footnote refe
 
 **Why:** The reversed form doesn't render as a link: readers see the brackets and the raw URL.
 
-```codelaw
+```snipe
 native: md/no-reversed-links
 ```
 

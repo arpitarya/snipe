@@ -96,7 +96,7 @@ def check() -> int:
 
 
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "codelaw-data-polyfills"})
+    req = urllib.request.Request(url, headers={"User-Agent": "snipe-data-polyfills"})
     with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 — the registry, CI only (L5)
         return r.read()
 

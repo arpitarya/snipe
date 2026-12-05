@@ -14,7 +14,7 @@ An AWS CDK `CfnNotebookInstance` is created with a `kmsKeyId`.
 
 **Why:** Without one, the notebook's storage volume is not encrypted with a key the account controls.
 
-```codelaw
+```snipe
 match:
   kind: new_expression
   has: { field: constructor, regex: '(^|\.)CfnNotebookInstance$' }

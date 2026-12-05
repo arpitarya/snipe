@@ -13,7 +13,7 @@ A `<label>` that wraps its control doesn't also point at it with `for`.
 
 **Why:** Wrapping already associates them; the `for` is one more id reference to keep in sync.
 
-```codelaw
+```snipe
 native: html/no-redundant-for
 ```
 

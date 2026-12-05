@@ -54,7 +54,7 @@ def version_key(v: str) -> tuple:
 
 class Handler(BaseHTTPRequestHandler):
     root: pathlib.Path
-    server_version = "codelaw-staging"
+    server_version = "snipe-staging"
 
     def log_message(self, fmt: str, *args: object) -> None:
         sys.stderr.write("staging-index: %s\n" % (fmt % args))

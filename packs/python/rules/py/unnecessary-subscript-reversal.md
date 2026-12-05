@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Reversing first changes nothing about the set.
 
-```codelaw
+```snipe
 match:
   pattern: set($X[::-1])
 message: "The reversal changes nothing; write `set($X)`"

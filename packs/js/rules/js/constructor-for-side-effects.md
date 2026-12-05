@@ -14,7 +14,7 @@ A `new` expression is not a statement on its own: the object it builds is kept, 
 
 **Why:** Constructing an object and dropping it means the constructor does work a function should do, and readers look for the object.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: { kind: new_expression }

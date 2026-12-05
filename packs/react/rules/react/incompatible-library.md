@@ -15,7 +15,7 @@ A component does not use library APIs that return functions or objects whose res
 
 **Why:** The React Compiler memoises by identity; these APIs mutate in place, so memoised output goes stale.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call_expression

@@ -14,7 +14,7 @@ A document has at most one `<main>` without the `hidden` attribute.
 
 **Why:** Assistive technology jumps to "the" main content; with two, users land on one and miss the other.
 
-```codelaw
+```snipe
 native: html/no-multiple-main
 ```
 

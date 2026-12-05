@@ -15,7 +15,7 @@ In a test, a `.then`, `.catch` or `.finally` callback that calls `expect` belong
 
 **Why:** Otherwise the test finishes before the callback runs, and its assertion is never counted.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

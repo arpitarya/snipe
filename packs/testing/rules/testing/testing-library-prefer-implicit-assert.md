@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The assertion repeats what the query does.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

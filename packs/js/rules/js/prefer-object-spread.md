@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The spread says "a new object made of these" directly and is easier to type-check.
 
-```codelaw
+```snipe
 
 match:
   pattern: Object.assign({}, $$$A)

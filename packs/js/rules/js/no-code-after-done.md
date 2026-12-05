@@ -14,7 +14,7 @@ In a test that takes a `done` callback, no statement follows the `done()` call i
 
 **Why:** After `done()` the test is over; what runs next is outside it, and its failures land on another test.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   pattern: "done();"

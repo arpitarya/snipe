@@ -14,7 +14,7 @@ A test (`it`, `test`, `specify`) given a function calls something that asserts: 
 
 **Why:** A test that asserts nothing passes whatever the code does.
 
-```codelaw
+```snipe
 match:
   pattern: "$T($S, $F)"
 constraints:

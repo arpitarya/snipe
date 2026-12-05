@@ -22,7 +22,7 @@ ball: arpit
 | 4 | `junit` and `checkstyle` XML | Jenkins, Azure DevOps, Bitbucket, SonarQube | ✅ |
 | 5 | Docs: one CI snippet per platform in USAGE | copy-paste setup | ✅ |
 
-**Arpit, 2026-10-25:** *"Watch mode, let's build it. Then CI report formats, let's build it. Exception report, that is code law exceptions, expiring 30 days, group added by … build it. Baseline burn down over commits, build it. Code law migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."*
+**Arpit, 2026-10-25:** *"Watch mode, let's build it. Then CI report formats, let's build it. Exception report, that is snipe exceptions, expiring 30 days, group added by … build it. Baseline burn down over commits, build it. Snipe migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."*
 
 **Model:** Sonnet — four fixed output schemas with tests against each schema.
 
@@ -39,25 +39,25 @@ ball: arpit
 | DoD | what | state |
 |---|---|---|
 | 1 · | each format validated against its published schema/XSD in a test | ✅ |
-| 2 · | GitHub: a real run on this repo shows annotations on a PR | ✅ 2026-10-27 — Arpit looked at PR [#3](https://github.com/arpitarya/codelaw/pull/3): *"I did look into the PR, everything looks good."* |
+| 2 · | GitHub: a real run on this repo shows annotations on a PR | ✅ 2026-10-27 — Arpit looked at PR [#3](https://github.com/arpitarya/snipe/pull/3): *"I did look into the PR, everything looks good."* |
 | 3 · | the same input gives byte-identical output (L5) | ✅ |
 | 4 · | exit codes unchanged | ✅ |
 
 ## What is left
 
-- DoD 2: **PR [#3](https://github.com/arpitarya/codelaw/pull/3) is open** (draft; its run did put the 5 annotations on `a.js`/`a.py` per the check-runs API; branch `demo/W-45-annotations-v2`, workflow `w45-annotations-demo`). The one step left is Arpit's: open Files changed, confirm the 2 errors and 3 warnings show inline on `w45-demo/a.js` and `a.py`, say so here; then close the PR and delete the branch. (Was: push, open a PR with `codelaw check --format github` in the workflow, and look at the annotations.)
+- DoD 2: **PR [#3](https://github.com/arpitarya/snipe/pull/3) is open** (draft; its run did put the 5 annotations on `a.js`/`a.py` per the check-runs API; branch `demo/W-45-annotations-v2`, workflow `w45-annotations-demo`). The one step left is Arpit's: open Files changed, confirm the 2 errors and 3 warnings show inline on `w45-demo/a.js` and `a.py`, say so here; then close the PR and delete the branch. (Was: push, open a PR with `snipe check --format github` in the workflow, and look at the annotations.)
 - JUnit/Checkstyle schema checks need `xmllint` (libxml2); the test skips loudly without it. Checkstyle publishes no schema, so `checkstyle.xsd` is its format description written down.
 
 
 ## Rulings
 
-**Arpit, 2026-10-26 (docket):** *"Claude Code opens the PR"*. Claude Code, on the Mac with `gh`, pushes a branch whose workflow runs `codelaw check --format github` on a file with known findings, opens the PR, and links it in this file; Arpit looks at the annotations and says so — then DoD 2 is met.
+**Arpit, 2026-10-26 (docket):** *"Claude Code opens the PR"*. Claude Code, on the Mac with `gh`, pushes a branch whose workflow runs `snipe check --format github` on a file with known findings, opens the PR, and links it in this file; Arpit looks at the annotations and says so — then DoD 2 is met.
 
 **Model:** Claude Code, Sonnet — it needs `git push` and `gh`, which this Cowork bridge lacks.
 
 ## Blockers
 
-**The decider's move (2026-10-25):** DoD 2 needs a real pull request with `codelaw check --format github` in a workflow, so the annotations can be seen on GitHub — an agent cannot push or open one here.
+**The decider's move (2026-10-25):** DoD 2 needs a real pull request with `snipe check --format github` in a workflow, so the annotations can be seen on GitHub — an agent cannot push or open one here.
 
 None.
 

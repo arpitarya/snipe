@@ -16,7 +16,7 @@ A class whose methods assign more than `max` distinct attributes on their first 
 
 **Why:** Many attributes mean the object holds several things at once; grouping them in smaller objects names each.
 
-```codelaw
+```snipe
 native: py/too-many-instance-attributes
 ```
 

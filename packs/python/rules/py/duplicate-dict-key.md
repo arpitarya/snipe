@@ -13,7 +13,7 @@ A dict literal names each literal key (`"a"`, `1`, `True`) once.
 
 **Why:** Only the last value is kept, so the earlier one is silently lost.
 
-```codelaw
+```snipe
 native: py/duplicate-dict-key
 ```
 

@@ -14,7 +14,7 @@ A class takes its value from the theme (`w-4`), not an arbitrary one in brackets
 
 **Why:** Arbitrary values bypass the design scale; every one is a size, colour or spacing nobody chose for the system.
 
-```codelaw
+```snipe
 native: tailwind/no-arbitrary-value
 ```
 

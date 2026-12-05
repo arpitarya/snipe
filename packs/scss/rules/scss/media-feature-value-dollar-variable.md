@@ -14,7 +14,7 @@ A media feature's value is a `$variable`, not a literal.
 
 **Why:** Breakpoints live in one place.
 
-```codelaw
+```snipe
 native: scss/media-feature-value-dollar-variable
 ```
 

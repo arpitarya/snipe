@@ -3,7 +3,7 @@ id: js/jsdoc-require-throws-type
 title: "@throws has a type"
 languages: [javascript, jsx, typescript, tsx]
 fix: manual
-fix_reason: "the type is the author's to name; codelaw cannot infer it"
+fix_reason: "the type is the author's to name; snipe cannot infer it"
 fix_exception: value
 stability: preview
 ported_from: [eslint-plugin-jsdoc/require-throws-type]
@@ -14,7 +14,7 @@ A JSDoc `@throws` tag gives the `{type}` of the error thrown.
 
 **Why:** The error type is what callers branch on in `catch`; a description alone cannot be checked.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

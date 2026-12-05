@@ -13,7 +13,7 @@ An arrow function that only forwards its own parameters, in order, to another fu
 
 **Why:** The wrapper is a closure allocated on every evaluation and one more layer to read through for no behaviour.
 
-```codelaw
+```snipe
 match:
   kind: arrow_function
   not: { regex: ^async\b }

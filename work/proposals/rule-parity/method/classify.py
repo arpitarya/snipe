@@ -1,5 +1,5 @@
-"""W-138, W-144: match every upstream rule against codelaw and class each one.
-Inputs (all in this folder): up.jsonl, ruff.json, biome.json, tslint-map.json, codelaw.json, biome-sources.json.
+"""W-138, W-144: match every upstream rule against snipe and class each one.
+Inputs (all in this folder): up.jsonl, ruff.json, biome.json, tslint-map.json, snipe.json, biome-sources.json.
 Outputs: out/<tool>.csv, out/summary.json. Deterministic: same inputs, same bytes."""
 import json, csv, re, os, sys, collections
 
@@ -10,10 +10,10 @@ J = lambda f: json.load(open(os.path.join(D, f)))
 up = [json.loads(l) for l in open(os.path.join(D, 'up.jsonl')) if l.strip()]
 REC = {k: set(v) for k, v in J('recommended.json').items()}
 ruff = J('ruff-rules.json'); pylint = J('pylint.json'); biome = J('biome.json'); tsmap = J('tslint-map.json')
-cl = J('codelaw.json'); bsrc = J('biome-sources.json')['sources']
+cl = J('snipe.json'); bsrc = J('biome-sources.json')['sources']
 cl_ids = {r[1] for r in cl}
 
-# ---------- coverage: (tool, upstream id) -> [codelaw ids] ----------
+# ---------- coverage: (tool, upstream id) -> [snipe ids] ----------
 ruff_by_name = {(r['linter'], r['name']): r['code'] for r in ruff}
 cov = collections.defaultdict(set)
 for pack, cid, fix, stab, pf in cl:
@@ -30,7 +30,7 @@ for pack, cid, fix, stab, pf in cl:
         else:
             cov[(tool, rid)].add(cid)
 
-# Equivalents a codelaw rule implements without naming them in ported_from (checked by hand, W-138).
+# Equivalents a snipe rule implements without naming them in ported_from (checked by hand, W-138).
 # Counted as covered; W-139 adds the missing ported_from line.
 UNLINKED = {
     ('eslint-plugin-import', 'no-default-export'): 'js/no-default-export', ('eslint-plugin-import', 'exports-last'): 'js/exports-at-end',
@@ -89,8 +89,8 @@ TASTE = {  # 'skip': taste with no defect behind it; still portable on demand (W
                'init-declarations', 'no-continue', 'func-names', 'id-match', 'id-denylist'},
 }
 PLUMBING = {  # skip: about the source tool's own config, directives or runtime, not about the code
-    ('html-validate', 'deprecated-rule'): "html-validate's own config", ('html-validate', 'no-unused-disable'): "html-validate's own disable comments (codelaw: codelaw/stale-ignore)",
-    ('eslint-plugin-react', 'jsx-uses-react'): "marks React used for ESLint's no-unused-vars; codelaw's semantic model reads JSX", ('eslint-plugin-react', 'jsx-uses-vars'): "marks JSX names used for ESLint's no-unused-vars; codelaw's semantic model reads JSX",
+    ('html-validate', 'deprecated-rule'): "html-validate's own config", ('html-validate', 'no-unused-disable'): "html-validate's own disable comments (snipe: snipe/stale-ignore)",
+    ('eslint-plugin-react', 'jsx-uses-react'): "marks React used for ESLint's no-unused-vars; snipe's semantic model reads JSX", ('eslint-plugin-react', 'jsx-uses-vars'): "marks JSX names used for ESLint's no-unused-vars; snipe's semantic model reads JSX",
     ('eslint-plugin-react', 'react-in-jsx-scope'): 'only for the legacy JSX runtime (before React 17)',
     ('eslint-plugin-react-hooks', 'config'): "validates the React Compiler's own config", ('eslint-plugin-react-hooks', 'gating'): "validates the React Compiler's gating config",
     ('ruff', 'E902'): 'a file Ruff cannot read: a tool error, not a rule',
@@ -104,7 +104,7 @@ MD_LAYOUT = {'MD003', 'MD004', 'MD005', 'MD007', 'MD009', 'MD010', 'MD012', 'MD0
 RUFF_OUT = {'Airflow', 'flake8-django', 'FastAPI', 'NumPy-specific rules', 'pandas-vet'}
 
 # Ruled 2026-11-09 (Arpit, voice docket; the proposal's §14): rows that are not ports, by tool and upstream id.
-# Consulted by plan() after what a codelaw rule already does and what upstream retired; the class and the note
+# Consulted by plan() after what a snipe rule already does and what upstream retired; the class and the note
 # replace the port's (a ruling can only take a row off the port list, never put one on it).
 _FMT = 'formatter-owned, ruled 2026-11-09 (SR-FORMATTER decision 3)'
 _OUT = 'out of scope, ruled 2026-11-09'
@@ -138,12 +138,12 @@ for _i in ['bad-configuration-section', 'bad-plugin-value', 'unknown-option-valu
     RULED[('pylint', _i)] = ('not-applicable', _NA + ": checks Pylint's own configuration or inline options, not code")
 RULED[('pylint', 'boolean-datetime')] = ('not-applicable', _NA + ' (W-174): Pylint reports it only below Python 3.5, the floor is 3.9')
 for _i in ['broken-noreturn', 'broken-collections-callable']:
-    RULED[('pylint', _i)] = ('not-applicable', _NA + ": reported only for interpreters below codelaw's Python 3.9 floor")
+    RULED[('pylint', _i)] = ('not-applicable', _NA + ": reported only for interpreters below snipe's Python 3.9 floor")
 for _i in ['using-assignment-expression-in-unsupported-version', 'using-comprehension-unpacking-in-unsupported-version',
            'using-f-string-in-unsupported-version', 'using-final-decorator-in-unsupported-version', 'using-positional-only-args-in-unsupported-version']:
     RULED[('pylint', _i)] = ('not-applicable', _NA + ': flags syntax newer than the target version, and the 3.9 floor already has it')
 for _i in ['duplicate-argument-name', 'return-arg-in-generator']:
-    RULED[('pylint', _i)] = ('not-applicable', _NA + ': a syntax error in every Python codelaw supports, so the file does not parse and no rule runs')
+    RULED[('pylint', _i)] = ('not-applicable', _NA + ': a syntax error in every Python snipe supports, so the file does not parse and no rule runs')
 
 # Ruled 2026-11-09 (Arpit, voice docket; W-176): rows whose upstream rule does nothing in its default configuration are
 # built as rules that are silent until a project sets their option (SR-RULE-FORMAT decision 2e), a class of their own.
@@ -177,7 +177,7 @@ BUILT_AS = {('eslint-plugin-unicorn', 'key-name-casing'): ('data', 'data/key-nam
 def emit(tool, version, rid, cls, *, deprecated=False, ufix='', rec=False, cids=(), pack='', newid='', nfix='', prio='', note=''):
     if cls == 'port' and (tool, rid) in BUILT_AS: pack, newid, nfix = BUILT_AS[(tool, rid)]
     rows[tool].append(dict(tool=tool, version=version, upstream_id=rid, class_=cls, deprecated='yes' if deprecated else '',
-                           upstream_fix=ufix, upstream_recommended='yes' if rec else '', codelaw=' '.join(cids),
+                           upstream_fix=ufix, upstream_recommended='yes' if rec else '', snipe=' '.join(cids),
                            proposed_pack=pack, proposed_id=newid, proposed_fix=nfix, priority=prio, note=note))
 FIX = {'auto': 'auto', 'suggest': 'suggest', 'none': 'manual', '': 'manual'}
 
@@ -196,16 +196,16 @@ def plan(tool, version, rid, *, name=None, deprecated=False, ufix='none', rec=Fa
         if b: return emit(tool, version, rid, 'covered', ufix=ufix, rec=rec, cids=b, note=f'through its base, eslint/{rid if extends == "base" else extends}')
         base = rid if extends == 'base' else extends
         if not types and any(r['tool'] == 'eslint' and r['id'] == base for r in up):
-            return emit(tool, version, rid, 'same-as', ufix=ufix, rec=rec, note=f'extends eslint/{base}: counted there (codelaw js rules cover TypeScript)')
+            return emit(tool, version, rid, 'same-as', ufix=ufix, rec=rec, note=f'extends eslint/{base}: counted there (snipe js rules cover TypeScript)')
     if layout: return emit(tool, version, rid, 'layout', ufix=ufix, rec=rec, note='the formatter owns it (SR-FORMATTER decision 3)')
     if types: return emit(tool, version, rid, 'types', ufix=ufix, rec=rec, note='needs type information: W-105')
     if out: return emit(tool, version, rid, 'out-of-scope', ufix=ufix, rec=rec, note=note)
     if (tool, rid) in PLUMBING: return emit(tool, version, rid, 'skip', ufix=ufix, rec=rec, note=PLUMBING[(tool, rid)])
-    if (tool, rid) in NEEDS_DATA: return emit(tool, version, rid, 'needs-data', ufix=ufix, rec=rec, note='needs runtime support data codelaw does not ship')
+    if (tool, rid) in NEEDS_DATA: return emit(tool, version, rid, 'needs-data', ufix=ufix, rec=rec, note='needs runtime support data snipe does not ship')
     if rid in TASTE.get(tool, ()): note = 'taste, no defect behind it: the opt-in taste preset (ruled 2026-10-30)'; preview = True
     prio = 'P1' if rec else ('P3' if preview else 'P2')
     nid = pid(ns, name or rid, tool.split('-')[-1])
-    if nid in COLLIDE: note = (note + '; ' if note else '') + f'codelaw already has {COLLIDE[nid]}: check it is not the same rule'
+    if nid in COLLIDE: note = (note + '; ' if note else '') + f'snipe already has {COLLIDE[nid]}: check it is not the same rule'
     return emit(tool, version, rid, 'port', ufix=ufix, rec=rec, pack=pk, newid=nid, nfix=FIX[ufix], prio=prio, note=note)
 
 # ---------- ESLint-shaped tools ----------
@@ -337,17 +337,17 @@ for m in pylint:
     if m['checker'] == 'format':
         emit('pylint', v, sym, 'layout', note=f"{m['id']}; the formatter owns it"); continue
     if m['checker'] in ('typecheck',):
-        emit('pylint', v, sym, 'types', note=f"{m['id']}; needs Python type inference — codelaw has no route for Python yet"); continue
+        emit('pylint', v, sym, 'types', note=f"{m['id']}; needs Python type inference — snipe has no route for Python yet"); continue
     plan('pylint', v, sym, name=sym, rec=(m['category'] == 'error' and not m['extension']),
          note=f"{m['id']}, {m['checker']}" + (', an optional Pylint extension' if m['extension'] else ''))
 
 # ---------- TSLint's 30 without a mapped successor, rechecked by hand against today's rules (W-144) ----------
 TSLINT_RECHECK = {
-    'ban': ('covered', 'js/use-instead*', 'eslint no-restricted-syntax / codelaw js/use-instead'),
+    'ban': ('covered', 'js/use-instead*', 'eslint no-restricted-syntax / snipe js/use-instead'),
     'comment-format': ('layout', '', '@stylistic/spaced-comment'),
     'comment-type': ('port', 'js/comment-type', 'taste: the opt-in taste preset'),
     'completed-docs': ('same-as', '', 'eslint-plugin-jsdoc/require-jsdoc'),
-    'encoding': ('layout', '', 'codelaw reads and writes UTF-8 (SR-ARCHITECTURE); eslint unicode-bom is layout'),
+    'encoding': ('layout', '', 'snipe reads and writes UTF-8 (SR-ARCHITECTURE); eslint unicode-bom is layout'),
     'file-header': ('port', 'js/file-header', 'no successor in any tool read; a licence/copyright header check'),
     'import-spacing': ('layout', '', 'formatting'),
     'invalid-void': ('same-as', '', 'typescript-eslint/no-invalid-void-type'),
@@ -375,11 +375,11 @@ TSLINT_RECHECK = {
     'whitespace': ('layout', '', 'formatting'),
 }
 with open(os.path.join(OUT, 'tslint-recheck.csv'), 'w', newline='') as f:
-    w = csv.writer(f, lineterminator='\n'); w.writerow(['upstream_id', 'class', 'codelaw_or_proposed', 'today'])
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['upstream_id', 'class', 'snipe_or_proposed', 'today'])
     for k in sorted(TSLINT_RECHECK): w.writerow([k, *TSLINT_RECHECK[k]])
 
 # ---------- write ----------
-COLS = ['upstream_id', 'class_', 'codelaw', 'proposed_pack', 'proposed_id', 'proposed_fix', 'priority', 'upstream_fix', 'upstream_recommended', 'deprecated', 'note']
+COLS = ['upstream_id', 'class_', 'snipe', 'proposed_pack', 'proposed_id', 'proposed_fix', 'priority', 'upstream_fix', 'upstream_recommended', 'deprecated', 'note']
 summary = {}
 for tool in sorted(rows):
     rs = sorted(rows[tool], key=lambda x: x['upstream_id'])
@@ -405,11 +405,11 @@ prow = []
 for r in sorted(pr, key=lambda x: x['id']):
     n = r['id']
     if n in PMAP: prow.append([n, 'covered', PMAP[n], r.get('category', ''), ''])
-    elif n in ('requirePragma', 'insertPragma', 'checkIgnorePragma'): prow.append([n, 'skip', '', r.get('category', ''), 'codelaw has its own ignore markers (SR-FORMATTER decision 6)'])
+    elif n in ('requirePragma', 'insertPragma', 'checkIgnorePragma'): prow.append([n, 'skip', '', r.get('category', ''), 'snipe has its own ignore markers (SR-FORMATTER decision 6)'])
     elif n in ('cursorOffset', 'rangeStart', 'rangeEnd', 'parser', 'filepath', 'plugins'): prow.append([n, 'skip', '', r.get('category', ''), 'an API or CLI argument, not a style'])
     elif n == 'vueIndentScriptAndStyle': prow.append([n, 'out-of-scope', '', r.get('category', ''), 'Vue is outside L3'])
-    else: prow.append([n, 'port', '', r.get('category', ''), 'a style option codelaw has no key for: add a [format] key, or rule that it stays at Prettier\'s default'])
+    else: prow.append([n, 'port', '', r.get('category', ''), 'a style option snipe has no key for: add a [format] key, or rule that it stays at Prettier\'s default'])
 with open(os.path.join(OUT, 'prettier.csv'), 'w', newline='') as f:
-    w = csv.writer(f, lineterminator='\n'); w.writerow(['option', 'class', 'codelaw', 'category', 'note']); w.writerows(prow)
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['option', 'class', 'snipe', 'category', 'note']); w.writerows(prow)
 summary['prettier'] = dict(version=pr[0]['version'], total=len(prow), file='prettier.csv', **collections.Counter(x[1] for x in prow))
 json.dump(summary, open(os.path.join(OUT, 'summary.json'), 'w'), indent=1, sort_keys=True)

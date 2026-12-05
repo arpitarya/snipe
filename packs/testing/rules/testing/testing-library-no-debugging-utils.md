@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Debug output floods the test log and slows the run; it is meant for a one-off look.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

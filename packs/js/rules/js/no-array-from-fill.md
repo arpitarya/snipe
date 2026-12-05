@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** It makes one array instead of two passes, and the mapper creates a fresh value each time.
 
-```codelaw
+```snipe
 
 match:
   kind: call_expression

@@ -12,7 +12,7 @@ A type selector is written in lower case; SVG's camel-case element names keep th
 
 **Why:** HTML element names are case-insensitive; one case reads alike.
 
-```codelaw
+```snipe
 native: css/selector-type-case
 ```
 

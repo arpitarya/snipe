@@ -14,7 +14,7 @@ Class-based Vue components — a class extending `Vue`, or decorated with `@Comp
 
 **Why:** The pattern locks the code to libraries that no longer follow Vue's releases.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

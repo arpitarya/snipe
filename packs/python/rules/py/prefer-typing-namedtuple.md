@@ -14,7 +14,7 @@ A call to `collections.namedtuple` — imported from `collections`, or written `
 
 **Why:** A class with annotated fields documents the tuple and lets a type checker see it.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^(collections\.)?namedtuple$'}

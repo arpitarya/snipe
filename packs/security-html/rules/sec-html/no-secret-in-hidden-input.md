@@ -14,7 +14,7 @@ A hidden input named like a password, token, secret or API key does not hold a l
 
 **Why:** A hidden field is part of the page everyone receives, so a secret written into it is disclosed to every visitor.
 
-```codelaw
+```snipe
 native: sec-html/no-secret-in-hidden-input
 ```
 

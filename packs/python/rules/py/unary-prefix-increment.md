@@ -13,7 +13,7 @@ Code doesn't write `++x` or `--x`.
 
 **Why:** Python has no increment operator: `++x` is `+(+x)`, which leaves `x` unchanged.
 
-```codelaw
+```snipe
 native: py/unary-prefix-increment
 ```
 

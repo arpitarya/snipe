@@ -15,7 +15,7 @@ A GitHub Actions workflow matches SchemaStore's schema for workflows: every key 
 
 **Why:** GitHub rejects a malformed workflow only when it is pushed, and a misspelt key such as `runs_on` or `timeout-minute` fails the whole workflow file, so the mistake shows up as a red run instead of in review.
 
-```codelaw
+```snipe
 target: $
 assert: { schema: schemas/github-workflow }
 message: "$ERROR"
@@ -25,7 +25,7 @@ message: "$ERROR"
 
 1. Read the message: it names the key and what the schema expects, and suggests the key meant when the name is misspelt.
 2. Correct the key or the value.
-3. Run `codelaw check` on the file again until it is clean.
+3. Run `snipe check` on the file again until it is clean.
 
 ## Examples
 

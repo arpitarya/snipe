@@ -12,7 +12,7 @@ An element is emptied with `replaceChildren()`, not by assigning `""` to `innerH
 
 **Why:** `replaceChildren` says what it does and does not invoke the HTML parser.
 
-```codelaw
+```snipe
 match:
   pattern: "$E.innerHTML = \"\""
 message: "Use `.replaceChildren()`"

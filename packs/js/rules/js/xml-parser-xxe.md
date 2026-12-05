@@ -14,7 +14,7 @@ An XML parser is not given `noent: true`.
 
 **Why:** Entity expansion lets a document pull in files and URLs (XML external entities).
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

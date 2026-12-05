@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Elsewhere `void` is confusing: it means "ignored", not `undefined`.
 
-```codelaw
+```snipe
 match:
   kind: predefined_type
   regex: '^void$'

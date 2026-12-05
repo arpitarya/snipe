@@ -16,13 +16,13 @@ A class of a CSS Module is named so that JavaScript reads it as `styles.name`: c
 
 The bundler's `localsConvention` (`[css] modules_convention`) counts: under `camelCase` or `dashes` a kebab-case class is reached as `styles.btnPrimary`, so it passes. Classes inside `:global(…)` are not checked.
 
-```codelaw
+```snipe
 native: css-modules/class-naming
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the class in the module and every `styles.…` that reads it (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the class in the module and every `styles.…` that reads it (the diff names each file).
 2. Or set `[css] modules_convention = "camelCase"` if the bundler already maps the names.
 
 ## Examples

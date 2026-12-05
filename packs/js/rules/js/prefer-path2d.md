@@ -14,7 +14,7 @@ A function passed to `requestAnimationFrame` or `setInterval`, or a loop body, t
 
 **Why:** Rebuilding a constant path every frame costs time for nothing.
 
-```codelaw
+```snipe
 utils:
   repeated:
     any:

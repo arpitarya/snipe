@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** An empty heading is announced as a heading with no name and breaks navigation by headings.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: jsx_self_closing_element

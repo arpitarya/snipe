@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** A link that carries `?next=https://evil.example` sends the visitor, who trusts your site, to a page of the attacker's (CWE-601).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: res.redirect($U)

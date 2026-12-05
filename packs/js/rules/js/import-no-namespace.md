@@ -14,7 +14,7 @@ A module is imported by the names used (`import { a, b } from "m"`), not as a na
 
 **Why:** Named imports say what the file depends on and let bundlers drop the rest.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   has: { stopBy: end, kind: namespace_import }

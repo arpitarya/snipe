@@ -30,13 +30,13 @@ ball: agent
 
 ## Goal
 
-A README that sells codelaw honestly: what it does today, proved with real output, and what is still designed but not built.
+A README that sells snipe honestly: what it does today, proved with real output, and what is still designed but not built.
 
 ## Definition of done
 
 - Every command and output block in the README was run against the 0.1.0 binary.
 - Built versus not built matches the open items W-07–W-21 in `work/OPEN-WORK.md`.
-- The new docs pass `codelaw:md/recommended` and `codelaw:data/recommended`.
+- The new docs pass `snipe:md/recommended` and `snipe:data/recommended`.
 
 ## Hazards
 

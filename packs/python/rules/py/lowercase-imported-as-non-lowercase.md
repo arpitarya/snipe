@@ -14,7 +14,7 @@ An imported name in lowercase keeps a lowercase alias: `from os import path as P
 
 **Why:** A capitalised alias makes a function or module read as a class or a constant.
 
-```codelaw
+```snipe
 match:
   kind: aliased_import
   all:

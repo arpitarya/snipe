@@ -14,13 +14,13 @@ A test file has no `.only` (`it.only`, `test.only`, `describe.only`, `test.descr
 
 **Why:** A focused test makes the runner skip every other test in the run, and the run still passes. It is meant as a debugging aid for one minute on a laptop and it reaches the main branch as a suite that checks almost nothing.
 
-```codelaw
+```snipe
 native: js/no-focused-tests
 ```
 
 ## How to fix
 
-1. Remove the focus: `it.only(…)` becomes `it(…)`, `fit` becomes `it`, `fdescribe` becomes `describe` (`codelaw fix --unsafe` does).
+1. Remove the focus: `it.only(…)` becomes `it(…)`, `fit` becomes `it`, `fdescribe` becomes `describe` (`snipe fix --unsafe` does).
 2. Run the whole suite once; tests that were hidden may now fail, and that is the point.
 
 ## Examples

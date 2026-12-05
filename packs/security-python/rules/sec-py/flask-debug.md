@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** The debugger serves an interactive console that runs code on the server, and a stack trace shows source and settings (CWE-489).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

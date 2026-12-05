@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `AbortSignal.timeout()` is the timer and the signal in one, and is cleaned up by the platform.
 
-```codelaw
+```snipe
 native: js/prefer-abort-signal-timeout
 ```
 

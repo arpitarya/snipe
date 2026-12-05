@@ -14,7 +14,7 @@ Express's `errorhandler` middleware, which sends stack traces to the client, is 
 
 **Why:** Stack traces in production tell an attacker the code's structure, paths and versions.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   pattern: "$A.use(errorhandler($$$O));"

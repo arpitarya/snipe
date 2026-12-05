@@ -14,7 +14,7 @@ A string does not name a file directly in `/tmp`, `/var/tmp`, `/dev/shm` or `/us
 
 **Why:** Other users can predict the name, read the file, or plant a symlink there first.
 
-```codelaw
+```snipe
 
 match:
   kind: string_fragment

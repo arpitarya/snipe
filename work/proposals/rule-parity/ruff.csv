@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 (no code) pytest-fixture-autouse,port,,python,py/pytest-fixture-autouse,manual,P3,E,none,,,", preview upstream"
 A001,port,,python,py/builtin-variable-shadowing,manual,P2,D,none,,,flake8-builtins
 A002,port,,python,py/builtin-argument-shadowing,manual,P2,D,none,,,flake8-builtins

@@ -14,7 +14,7 @@ A class field or method is not named with a leading underscore to mark it privat
 
 **Why:** `#name` is enforced by the language; `_name` is only a convention anyone can break.
 
-```codelaw
+```snipe
 
 match:
   any:

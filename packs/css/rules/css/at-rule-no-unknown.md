@@ -16,7 +16,7 @@ Every at-rule is one the CSS specifications define (a vendor prefix is allowed).
 
 **Why:** A browser skips an at-rule it does not know, block and all, so a typo silently disables its contents.
 
-```codelaw
+```snipe
 native: css/at-rule-no-unknown
 ```
 

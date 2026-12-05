@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** A bare `return` already returns `undefined`.
 
-```codelaw
+```snipe
 match:
   pattern: "return undefined;"
 message: "A bare `return` already returns `undefined`"

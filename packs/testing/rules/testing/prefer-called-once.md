@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The named matcher says it in a word.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

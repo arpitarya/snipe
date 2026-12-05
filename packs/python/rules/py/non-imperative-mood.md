@@ -17,7 +17,7 @@ The first line of a function's docstring is written as a command: `Return the me
 
 **Why:** [PEP 257](https://peps.python.org/pep-0257/) asks that the summary describe the function's effect as a command, so every docstring in a project reads the same.
 
-```codelaw
+```snipe
 native: py/non-imperative-mood
 ```
 

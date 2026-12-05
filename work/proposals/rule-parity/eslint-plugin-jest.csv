@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 consistent-test-it,port,,testing,test/consistent-test-it,auto,P2,C,auto,,,
 expect-expect,port,,testing,test/expect-expect,manual,P1,A,none,yes,,
 max-expects,port,,testing,test/max-expects,manual,P2,C,none,,,

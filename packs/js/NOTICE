@@ -1,11 +1,11 @@
-@codelaw/rules-js / codelaw-rules-js
+@snipe/rules-js / snipe-rules-js
 
 data/globals/*.json are derived from the `globals` package, version 17.13.0,
 https://github.com/sindresorhus/globals — Copyright (c) Sindre Sorhus
 <sindresorhus@gmail.com> (https://sindresorhus.com), released under the MIT
 License.
 
-The rules are reimplementations written for codelaw. Their `ported_from:`
+The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the ESLint rules (https://eslint.org, MIT License) whose documented
 behaviour they reproduce; no ESLint code or documentation text is included.
 
@@ -30,5 +30,5 @@ documentation text of any of them is included.
 The `js/regexp-*` rules, and the rules whose `ported_from:` names an
 `eslint-plugin-regexp/` rule, reproduce the documented behaviour of
 eslint-plugin-regexp 3.3.2 (https://github.com/ota-meshi/eslint-plugin-regexp,
-MIT License) on a regular-expression parser written for codelaw; no code or
+MIT License) on a regular-expression parser written for snipe; no code or
 documentation text of it is included.

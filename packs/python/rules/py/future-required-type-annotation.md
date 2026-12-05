@@ -13,7 +13,7 @@ A parameter, a return type or a variable outside a function is annotated with a 
 
 **Why:** Without the import the interpreter evaluates the annotation when the function is defined, and `int | None` or `list[int]` then raises a `TypeError` on the older version.
 
-```codelaw
+```snipe
 native: py/future-required-type-annotation
 ```
 

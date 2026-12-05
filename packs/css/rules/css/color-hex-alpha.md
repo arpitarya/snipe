@@ -14,7 +14,7 @@ With `mode: never` (the default), a hex colour has no alpha channel (`#0008`): t
 
 **Why:** The transparency of `#ff000080` is hard to read.
 
-```codelaw
+```snipe
 native: css/color-hex-alpha
 ```
 

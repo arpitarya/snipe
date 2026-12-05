@@ -13,7 +13,7 @@ Jest's removed and deprecated functions are replaced: `jest.resetModuleRegistry`
 
 **Why:** Each was renamed and later removed; a suite that calls one breaks on upgrade.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ A call `f(a=1)` to a plain module-level function of this file, defined `def f(a,
 
 **Why:** Python raises `TypeError: f() got some positional-only arguments passed as keyword arguments`.
 
-```codelaw
+```snipe
 native: py/positional-only-arguments-expected
 ```
 

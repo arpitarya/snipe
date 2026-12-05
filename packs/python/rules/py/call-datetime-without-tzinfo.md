@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A naive datetime has no zone; comparing or converting it silently assumes local time.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: datetime.datetime($$$A)

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The lambda adds a call and a name for nothing.
 
-```codelaw
+```snipe
 match:
   kind: lambda
   pattern: "lambda $A: $F($A)"

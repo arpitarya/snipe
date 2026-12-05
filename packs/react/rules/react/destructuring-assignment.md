@@ -14,7 +14,7 @@ A component reads its props and state by destructuring them (`const { name } = p
 
 **Why:** Destructuring at the top lists in one place what the component reads.
 
-```codelaw
+```snipe
 utils:
   comp-fn:
     any:

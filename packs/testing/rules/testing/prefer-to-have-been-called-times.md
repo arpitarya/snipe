@@ -13,7 +13,7 @@ A mock's call count is asserted with `expect(fn).toHaveBeenCalledTimes(n)`, not 
 
 **Why:** The matcher states the intent and prints the calls on failure; reading `mock.calls` by hand does neither.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

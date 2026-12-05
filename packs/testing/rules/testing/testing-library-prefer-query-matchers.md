@@ -16,7 +16,7 @@ A matcher the project lists in `get_matchers` is used with a `getBy…` query, a
 
 **Why:** `getBy` fails with the DOM printed when the element is missing; `queryBy` returns `null` for absence checks. Pairing each matcher with its query keeps failures readable.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

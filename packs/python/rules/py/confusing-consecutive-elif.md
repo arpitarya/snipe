@@ -14,7 +14,7 @@ The block of an `if` (or of an earlier `elif`) ends with a nested `if` chain tha
 
 **Why:** Indentation is the only thing telling the reader which `if` the `elif` belongs to.
 
-```codelaw
+```snipe
 match:
   kind: elif_clause
   follows:

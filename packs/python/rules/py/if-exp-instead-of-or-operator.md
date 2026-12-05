@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `or` says the same in one operator.
 
-```codelaw
+```snipe
 match:
   pattern: $X if $X else $Y
 constraints:

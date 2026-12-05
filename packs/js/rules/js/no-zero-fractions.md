@@ -12,7 +12,7 @@ A number literal does not end in `.` or `.0`.
 
 **Why:** A zero fraction looks like a precise decimal and is the same integer.
 
-```codelaw
+```snipe
 
 match:
   kind: number

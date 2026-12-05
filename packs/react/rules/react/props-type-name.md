@@ -12,7 +12,7 @@ The type of a component's props is named after the component: `CardProps` for `C
 
 **Why:** One naming pattern makes props types easy to find and import.
 
-```codelaw
+```snipe
 native: react/props-type-name
 ```
 

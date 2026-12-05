@@ -13,7 +13,7 @@ A replacement that starts or ends with `$1`, where group 1 is the pattern's firs
 
 **Why:** The capture and the reinsertion say less than a lookaround.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-lookaround
 ```
 

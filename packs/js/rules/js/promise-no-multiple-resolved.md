@@ -13,7 +13,7 @@ A promise executor does not call `resolve` or `reject` twice in a row in the sam
 
 **Why:** Only the first call settles the promise; the second is silently ignored, which is almost always a missing `return`.
 
-```codelaw
+```snipe
 utils:
   settle:
     kind: expression_statement

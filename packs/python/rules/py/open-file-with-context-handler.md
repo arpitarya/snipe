@@ -14,7 +14,7 @@ A file opened with `open()` and assigned to a name is opened in a `with` stateme
 
 **Why:** `with` closes the file even when an exception is raised; a bare `open` leaks it until garbage collection.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has: {field: right, kind: call, has: {field: function, regex: '^(open|io\.open|codecs\.open|tempfile\.(TemporaryFile|NamedTemporaryFile))$'}}

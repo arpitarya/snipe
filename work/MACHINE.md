@@ -32,8 +32,8 @@ changes only by the decider's ruling. `.claude/hooks/disk-budget.py` reads the
 | approvals reset | when the project is back under the budget |
 | not counted | shared caches outside the repo: `~/.cargo`, the pnpm store, pip's cache |
 | see it | `python3 .claude/hooks/disk-budget.py fresh` |
-| codelaw's cargo | one shared `CARGO_TARGET_DIR` (`.claude/settings.local.json`) and no debug info for dev and test |
-| at filing (2026-10-24) | codelaw is 15 GB — past the budget; `target/` alone is 15 GB, rebuildable with `cargo clean` (the installer offers it) |
+| snipe's cargo | one shared `CARGO_TARGET_DIR` (`.claude/settings.local.json`) and no debug info for dev and test |
+| at filing (2026-10-24) | snipe is 15 GB — past the budget; `target/` alone is 15 GB, rebuildable with `cargo clean` (the installer offers it) |
 
 ### Where the disk goes — measured 2026-11-08, when the laptop ran out
 
@@ -41,13 +41,13 @@ The laptop's disk is **228 GB**; on 2026-11-08 it was at **99 % — 2.8 GB free*
 
 | what | size at the time | where | counted by `disk-budget.py`? | rebuildable? |
 |---|---:|---|---|---|
-| codelaw's shared cargo target | **23.7 GB** | `target/` (the `CARGO_TARGET_DIR` in `.claude/settings.local.json`) | yes | yes — `cargo clean` |
-| agents' scratch cargo targets (sanitizer, bisect, perf builds) | **17.2 GB** (5.6 + 2.3 + 9.3) | the session scratchpads under `/private/tmp/claude-501/-Users-arpitarya-my-programs-codelaw/<session>/scratchpad/` | **no** — outside the repo | yes — `cargo clean --target-dir <dir>` |
-| copied `codelaw` binaries, generated bench workloads | ~1.5 GB | the same scratchpads (`bin/`, `cl*`, `wl*`) | no | yes |
+| snipe's shared cargo target | **23.7 GB** | `target/` (the `CARGO_TARGET_DIR` in `.claude/settings.local.json`) | yes | yes — `cargo clean` |
+| agents' scratch cargo targets (sanitizer, bisect, perf builds) | **17.2 GB** (5.6 + 2.3 + 9.3) | the session scratchpads under `/private/tmp/claude-501/-Users-arpitarya-my-programs-snipe/<session>/scratchpad/` | **no** — outside the repo | yes — `cargo clean --target-dir <dir>` |
+| copied `snipe` binaries, generated bench workloads | ~1.5 GB | the same scratchpads (`bin/`, `cl*`, `wl*`) | no | yes |
 | each agent worktree | ~100–110 MB | `.claude/worktrees/W-nn` | yes | only once landed |
 | `~/.cargo/registry`, pnpm store | 0.6 GB, 0.2 GB | home | no (shared caches) | yes |
 
 - **What fills it:** several agents building at once. Each worktree's paths hash differently, so the one shared `target/` holds a full build **per worktree** (5 agents ≈ 20 GB+), and every agent that bisects or runs a sanitizer adds its own scratch target dir on top — which the budget hook does not see.
 - **What freed it (2026-11-08):** all agents stopped; `cargo clean` (23.7 GB); `cargo clean --target-dir` on three scratch targets (17.2 GB); scratch binaries and workloads deleted — **2.8 GB → 43 GB free**. Nothing that was not build output was deleted; unlanded work stayed in its worktree.
-- **To check it:** `df -h ~` (the real free space) and `python3 .claude/hooks/disk-budget.py fresh` (the project) and `du -sh /private/tmp/claude-501/-Users-arpitarya-my-programs-codelaw/*/scratchpad/* | sort -h | tail` (what the hook misses).
+- **To check it:** `df -h ~` (the real free space) and `python3 .claude/hooks/disk-budget.py fresh` (the project) and `du -sh /private/tmp/claude-501/-Users-arpitarya-my-programs-snipe/*/scratchpad/* | sort -h | tail` (what the hook misses).
 - **To free it fast, safely:** stop the builds first; then `cargo clean`; then, for every scratchpad directory that holds a `CACHEDIR.TAG`, `cargo clean --target-dir <dir>`. Never delete a worktree or a scratchpad spec folder without checking it is landed.

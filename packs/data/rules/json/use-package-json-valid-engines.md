@@ -15,7 +15,7 @@ since: 0.5.1
 
 **Why:** npm and Node's package managers read `engines` as ranges; a value they cannot parse is ignored, so the guard the author wrote does nothing.
 
-```codelaw
+```snipe
 target: engines
 assert:
   type: object

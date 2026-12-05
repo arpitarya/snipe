@@ -13,7 +13,7 @@ Only the static methods the language defines are called on `Promise`.
 
 **Why:** A method a promise library adds to the global (`Promise.map`, `Promise.delay`) breaks when that library is not loaded first, or is swapped out.
 
-```codelaw
+```snipe
 match:
   pattern: Promise.$M
   any:

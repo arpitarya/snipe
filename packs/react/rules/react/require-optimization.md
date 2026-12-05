@@ -14,7 +14,7 @@ A class extending `Component` defines `shouldComponentUpdate`, or extends `PureC
 
 **Why:** Without either, the component re-renders whenever its parent does, changed props or not.
 
-```codelaw
+```snipe
 match:
   kind: class_declaration
   has: { kind: class_heritage, regex: '\b(React\.)?Component$' }

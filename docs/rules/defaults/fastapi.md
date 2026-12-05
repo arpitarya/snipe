@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#fastapi).
 
-- **Installed by `codelaw init` when:** never — installing the pack is the opt-in.
+- **Installed by `snipe init` when:** never — installing the pack is the opt-in.
 - **Rules:** 3 — 0 on, 0 on with `preview = true`, 2 off in an opt-in preset, 1 in no preset.
 
 ## Presets

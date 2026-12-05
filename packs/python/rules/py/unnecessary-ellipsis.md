@@ -12,7 +12,7 @@ A `...` statement in a block that has other statements (a docstring counts) is r
 
 **Why:** `...` is only a placeholder for an empty block.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   regex: '^\.\.\.$'

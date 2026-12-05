@@ -14,7 +14,7 @@ A JSDoc `@property` tag carries a description after the property name.
 
 **Why:** A name and a type alone rarely say what a property holds or which values are valid.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

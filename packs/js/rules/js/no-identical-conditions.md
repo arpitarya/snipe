@@ -14,7 +14,7 @@ An `if … else if` chain does not test the same condition twice (checked for th
 
 **Why:** The second branch is dead code: the first one always takes its cases.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   has:

@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** Raising a literal is a `TypeError` in Python 3.
 
-```codelaw
+```snipe
 native: py/raise-literal
 ```
 

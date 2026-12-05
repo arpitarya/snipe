@@ -14,7 +14,7 @@ A `<button>`, or an element with an interactive role, has text inside it or an `
 
 **Why:** A control with no name is announced as "button" and nothing more.
 
-```codelaw
+```snipe
 utils:
   labelled: { has: { kind: jsx_attribute, regex: '^(aria-label|aria-labelledby|title)\b' } }
   control:

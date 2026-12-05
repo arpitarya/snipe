@@ -13,7 +13,7 @@ A docstring that holds a backslash, other than one ending a line, is written as 
 
 **Why:** In a plain string `\d` is an invalid escape, a warning today and an error later, and `\n` silently becomes a newline.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

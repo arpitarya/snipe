@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `codelaw-rules-security-python` (PyPI) |
+| **Pack** | `snipe-rules-security-python` (PyPI) |
 | **Languages** | Python |
-| **Turned on by** | `codelaw:sec-py/recommended` at `error` · `codelaw:sec-py/strict` at `error` |
+| **Turned on by** | `snipe:sec-py/recommended` at `error` · `snipe:sec-py/strict` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the reviewer confirms each cookie or redirect flag turned on suits the deployment; DEBUG, SECRET_KEY and ALLOWED_HOSTS get no edit (the value comes from the deployment)) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the reviewer confirms each cookie or redirect flag turned on suits the deployment; DEBUG, SECRET_KEY and ALLOWED_HOSTS get no edit (the value comes from the deployment)) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.2.0 |
 | **Files** | only `**/settings.py`, `**/settings/**/*.py`, `**/*_settings.py`, `**/settings_*.py`; never `**/*dev*.py`, `**/*local*.py`, `**/*test*.py` |
@@ -26,25 +26,25 @@ In a settings module, `DEBUG`, `ALLOWED_HOSTS`, `SECRET_KEY` and the cookie flag
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install codelaw-rules-security-python
+pip install snipe-rules-security-python
 ```
 
-**Then extend a preset that turns it on** — `codelaw:sec-py/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:sec-py/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:sec-py/recommended"]
+extends = ["snipe:sec-py/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -58,7 +58,7 @@ extends = ["codelaw:sec-py/recommended"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -69,7 +69,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -83,13 +83,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "sec-py/django-settings" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "sec-py/django-settings": {"severity": "warn"}
     }
@@ -99,15 +99,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **Python:** `# codelaw-ignore sec-py/django-settings: <reason>`
-- **Dated:** `# codelaw-ignore sec-py/django-settings expires=2026-12-31 by=you@example.com: <reason>`
+- **Python:** `# snipe-ignore sec-py/django-settings: <reason>`
+- **Dated:** `# snipe-ignore sec-py/django-settings expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule sec-py/django-settings --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule sec-py/django-settings --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -115,9 +115,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain sec-py/django-settings       # what it wants, why, how to fix
-codelaw check --rule sec-py/django-settings  # only this rule
-codelaw config --print --for <file>          # the resolved setting, and where it came from
+snipe explain sec-py/django-settings       # what it wants, why, how to fix
+snipe check --rule sec-py/django-settings  # only this rule
+snipe config --print --for <file>          # the resolved setting, and where it came from
 ```
 
 ## How to fix

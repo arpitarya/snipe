@@ -14,7 +14,7 @@ An object made with `new` is used, not thrown away.
 
 **Why:** A constructor called only for its side effects is a function in disguise.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: { kind: new_expression }

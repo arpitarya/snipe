@@ -16,7 +16,7 @@ nothing is compared with a newly created object or with `null` when it can never
 **Why:** Such an expression always gives the same answer, which usually means the author misread
 operator precedence.
 
-```codelaw
+```snipe
 native: js/no-constant-binary-expression
 ```
 

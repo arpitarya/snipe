@@ -12,7 +12,7 @@ A `Literal[...]` is not nested inside another `Literal[...]`.
 
 **Why:** Nested literals flatten to the same type; the nesting is noise.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   regex: '^(typing\.)?Literal\['

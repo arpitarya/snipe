@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The spread is shorter and reads as "the items of x".
 
-```codelaw
+```snipe
 match:
   pattern: "Array.from($X)"
 message: "Use `[...$X]`"

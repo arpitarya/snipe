@@ -1,18 +1,18 @@
 #!/bin/sh
-# codelaw-hook: pre-commit
-# Installed by `codelaw init --git-hooks` (SR-CLI-MCP decision 7). Delete this
+# snipe-hook: pre-commit
+# Installed by `snipe init --git-hooks` (SR-CLI-MCP decision 7). Delete this
 # file to uninstall; a hook that was here before is kept beside it as
-# `pre-commit.pre-codelaw` and runs first. Skip once with `git commit --no-verify`.
+# `pre-commit.pre-snipe` and runs first. Skip once with `git commit --no-verify`.
 #
-# Extra flags for both commands, e.g. CODELAW_HOOK_ARGS="--profile ci".
+# Extra flags for both commands, e.g. SNIPE_HOOK_ARGS="--profile ci".
 
 here=$(dirname "$0")
-if [ -f "$here/pre-commit.pre-codelaw" ]; then
-  "$here/pre-commit.pre-codelaw" "$@" || exit $?
+if [ -f "$here/pre-commit.pre-snipe" ]; then
+  "$here/pre-commit.pre-snipe" "$@" || exit $?
 fi
 
-if ! command -v codelaw >/dev/null 2>&1; then
-  echo "codelaw: not on PATH, so the pre-commit check was skipped" >&2
+if ! command -v snipe >/dev/null 2>&1; then
+  echo "snipe: not on PATH, so the pre-commit check was skipped" >&2
   exit 0
 fi
 
@@ -34,12 +34,12 @@ if [ -s "$fixable" ]; then
   set --
   while IFS= read -r f; do set -- "$@" "$f"; done <"$fixable"
   # shellcheck disable=SC2086
-  codelaw fix --staged $CODELAW_HOOK_ARGS -- "$@" || true
+  snipe fix --staged $SNIPE_HOOK_ARGS -- "$@" || true
   git add -- "$@"
 fi
 
 set --
 while IFS= read -r f; do set -- "$@" "$f"; done <"$staged"
 # shellcheck disable=SC2086
-codelaw check --staged $CODELAW_HOOK_ARGS -- "$@"
+snipe check --staged $SNIPE_HOOK_ARGS -- "$@"
 exit $?

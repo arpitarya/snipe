@@ -12,7 +12,7 @@ A `splice` call used as a statement that adds or removes one end of the array is
 
 **Why:** The named method says which end and which way; the splice arguments make the reader work it out.
 
-```codelaw
+```snipe
 utils:
   simple:
     any:

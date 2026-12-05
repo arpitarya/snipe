@@ -15,7 +15,7 @@ A `@Prop()` of a Stencil component doesn't default to `true`.
 **Why:** An HTML boolean attribute can only switch something on; a prop that starts `true` can't be
 turned off from markup.
 
-```codelaw
+```snipe
 native: stencil/ban-default-true
 ```
 

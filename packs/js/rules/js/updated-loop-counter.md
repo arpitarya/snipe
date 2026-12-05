@@ -14,7 +14,7 @@ The variable a `for` loop declares as its counter is not assigned in the loop bo
 
 **Why:** Changing the counter in two places makes the iteration hard to follow and easy to break.
 
-```codelaw
+```snipe
 
 match:
   any:

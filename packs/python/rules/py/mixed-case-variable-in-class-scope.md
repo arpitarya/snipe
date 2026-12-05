@@ -14,7 +14,7 @@ A name assigned in a class body is not mixedCase: `maxRetries = 3` is reported; 
 
 **Why:** PEP 8 names attributes in lowercase with underscores; mixedCase is the style of neither a variable nor a constant.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

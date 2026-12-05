@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Once the handler suspends, dispatch has finished and the default action has already happened: the late call does nothing.
 
-```codelaw
+```snipe
 native: js/no-late-event-control
 ```
 

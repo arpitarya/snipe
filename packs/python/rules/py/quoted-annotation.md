@@ -12,7 +12,7 @@ In a module that has `from __future__ import annotations`, a parameter, return o
 
 **Why:** With postponed evaluation every annotation is already a string; the quotes only hide the name from tools.
 
-```codelaw
+```snipe
 match:
   kind: string
   pattern: $S

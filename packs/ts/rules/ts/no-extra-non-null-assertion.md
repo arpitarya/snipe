@@ -12,7 +12,7 @@ A non-null assertion `!` is not repeated.
 
 **Why:** `x!!` means the same as `x!`; the second `!` is a typo.
 
-```codelaw
+```snipe
 match:
   pattern: $X!!
 message: "One `!` is enough"

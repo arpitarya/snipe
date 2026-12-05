@@ -14,7 +14,7 @@ A class that `extends` another class of the same file and defines only `get x` o
 
 **Why:** After `set v` alone, reading `v` on the subclass gives `undefined` instead of calling the inherited getter.
 
-```codelaw
+```snipe
 native: js/no-incomplete-accessor-override
 ```
 

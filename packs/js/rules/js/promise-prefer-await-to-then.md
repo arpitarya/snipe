@@ -14,7 +14,7 @@ A promise's result is taken with `await`, not `.then()`.
 
 **Why:** `await` reads top to bottom, keeps values in scope without nesting, and works with `try`/`catch`.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, kind: member_expression, has: { field: property, regex: '^then$' } }

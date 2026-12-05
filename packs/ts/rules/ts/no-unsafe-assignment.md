@@ -17,7 +17,7 @@ another type.
 **Why:** The declared type is what every later reader trusts; an `any` assigned to it puts an
 unchecked value behind a type that says it was checked.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: variable_declarator

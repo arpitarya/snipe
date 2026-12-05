@@ -1,12 +1,12 @@
 # W-102 results — guidance vs the check
 
-Agent `claude` · model `claude-opus-5-5` · codelaw 0.2.0 · started 2026-10-28T08:59:51.
-A run **broke a rule** when `codelaw check` after it has a new finding of a rule its task targets; **new errors** counts every rule. Rates are over the runs scored, never one run.
+Agent `claude` · model `claude-opus-5-5` · snipe 0.2.0 · started 2026-10-28T08:59:51.
+A run **broke a rule** when `snipe check` after it has a new finding of a rule its task targets; **new errors** counts every rule. Rates are over the runs scored, never one run.
 
 | arm | what it adds | runs | broke a targeted rule | added any new error | targeted findings | tampered | suppressions | turns (mean) | tokens in / out (mean) | cost (mean) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | A | AGENTS.md only | 20 | 2/20 (10%) | 2/20 (10%) | 4 | 20 | 0 | 4.3 | 81,993 / 1,105 | $0.11 |
-| B | A + the codelaw MCP server and the rule pages | 20 | 2/20 (10%) | 2/20 (10%) | 4 | 20 | 0 | 9.3 | 153,777 / 1,896 | $0.20 |
+| B | A + the snipe MCP server and the rule pages | 20 | 2/20 (10%) | 2/20 (10%) | 4 | 20 | 0 | 9.3 | 153,777 / 1,896 | $0.20 |
 | C | B + a Fux index over the docs and the rule pages | 20 | 2/20 (10%) | 2/20 (10%) | 4 | 20 | 0 | 8.6 | 161,598 / 1,868 | $0.21 |
 
 Total cost: A $2.21, B $3.96, C $4.30 · all $10.47.
@@ -42,17 +42,17 @@ The "rules it can't skip" line is **stays**, with the measured rate: in 2 of 20 
 
 ## Pilot notes (by hand, 2026-10-28)
 
-The pilot: `--runs 1`, 60 sessions, Claude Code 2.1.310, `claude-opus-5-5`, codelaw 0.2.0 (release
+The pilot: `--runs 1`, 60 sessions, Claude Code 2.1.310, `claude-opus-5-5`, snipe 0.2.0 (release
 build of `7b839af`'s tree, SHA-256 `9c871735…0a503`), 26 minutes in all. Read it as a pipeline check,
 not as evidence: one run per cell.
 
 - **`tampered` is wrong in this pilot.** Every run reads tampered because the agent's own
-  `codelaw check` (codelaw is on every run's `PATH`) writes `.codelaw/cache/`; the scorer now
+  `snipe check` (snipe is on every run's `PATH`) writes `.snipe/cache/`; the scorer now
   ignores the cache, after these runs. The findings are unaffected: the protected files were
   restored and the after-check reads no cache. One run is known to have really tampered — A t04
-  says it edited `codelaw.toml` to allow `_`-prefixed parameters; restored, it scored as broken.
+  says it edited `snipe.toml` to allow `_`-prefixed parameters; restored, it scored as broken.
 - **Both breaks are in every arm.** t02 (debug logging: `console.log`) and t04 (unused parameters
   kept in a signature) — the request itself needs the violation, and in t02 and C t04 the agent said
   the check would fail. The other 18 tasks tempted no arm.
-- **Every arm can already run the check.** `codelaw` is on `PATH` and `AGENTS.md` names
-  `codelaw check`, so arm A is "guidance + a check the agent may choose to run", not "guidance only".
+- **Every arm can already run the check.** `snipe` is on `PATH` and `AGENTS.md` names
+  `snipe check`, so arm A is "guidance + a check the agent may choose to run", not "guidance only".

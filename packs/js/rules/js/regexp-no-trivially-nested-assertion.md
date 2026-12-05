@@ -12,7 +12,7 @@ A lookaround doesn't hold just one assertion: `(?=$)` is `$`, `(?!\b)` is `\B`.
 
 **Why:** The wrapper adds nothing.
 
-```codelaw
+```snipe
 native: js/regexp-no-trivially-nested-assertion
 ```
 

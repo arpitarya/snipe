@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-react` (npm) · `codelaw-rules-react` (PyPI) |
+| **Pack** | `@snipe/rules-react` (npm) · `snipe-rules-react` (PyPI) |
 | **Languages** | JSX, TSX |
-| **Turned on by** | `codelaw:react/size` at `warn` |
+| **Turned on by** | `snipe:react/size` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | `max`, `skip_blank_lines`, `skip_comments`, `ignore_names` |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (splitting a component means choosing which part becomes its own component and which props it takes; that is the author's call) |
@@ -24,26 +24,26 @@ A React component spans at most `max` lines (200 by default), from its first lin
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-react
-pip install codelaw-rules-react
+npm install --save-dev @snipe/rules-react
+pip install snipe-rules-react
 ```
 
-**Then extend a preset that turns it on** — `codelaw:react/size` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:react/size` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:react/size"]
+extends = ["snipe:react/size"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -134,7 +134,7 @@ ignore_names = "^Card"
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/react/rules/react/component-max-lines.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/react/rules/react/component-max-lines.cases.md`): the options, the input, and what snipe reports.
 
 #### a component over the limit is reported on its name
 
@@ -278,7 +278,7 @@ function Card() {
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -296,7 +296,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -310,13 +310,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "react/component-max-lines" = { severity = "warn", options = { max = 3 } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "react/component-max-lines": {"severity": "warn", "options": {"max": 3}}
     }
@@ -326,15 +326,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JSX:** `// codelaw-ignore react/component-max-lines: <reason>`
-- **Dated:** `// codelaw-ignore react/component-max-lines expires=2026-12-31 by=you@example.com: <reason>`
+- **JSX:** `// snipe-ignore react/component-max-lines: <reason>`
+- **Dated:** `// snipe-ignore react/component-max-lines expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule react/component-max-lines --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule react/component-max-lines --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -342,16 +342,16 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain react/component-max-lines       # what it wants, why, how to fix
-codelaw check --rule react/component-max-lines  # only this rule
-codelaw config --print --for <file>             # the resolved setting, and where it came from
+snipe explain react/component-max-lines       # what it wants, why, how to fix
+snipe check --rule react/component-max-lines  # only this rule
+snipe config --print --for <file>             # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
 1. Find a block of markup with its own name (a row, a header, a modal) and move it into a component of its own, passing in what it reads as props.
 2. Move state and effects that belong to one part into a custom hook (`useTableSort`).
-3. If the component is long on purpose, name it in `ignore_names`, or freeze it with `codelaw baseline add --rule react/component-max-lines`.
+3. If the component is long on purpose, name it in `ignore_names`, or freeze it with `snipe baseline add --rule react/component-max-lines`.
 
 ## Examples
 

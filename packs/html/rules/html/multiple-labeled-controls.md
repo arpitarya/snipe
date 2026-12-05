@@ -15,7 +15,7 @@ A `<label>` is associated with at most one control, by nesting or by `for`.
 
 **Why:** A label names one control; assistive technology announces the others without the right name.
 
-```codelaw
+```snipe
 native: html/multiple-labeled-controls
 ```
 

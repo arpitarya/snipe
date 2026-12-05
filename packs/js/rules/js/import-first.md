@@ -12,7 +12,7 @@ Every `import` sits at the top of the module, before any other statement (direct
 
 **Why:** Imports run before the module body wherever they are written, so an import placed after code misleads the reader about what runs first.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   inside: { kind: program }

@@ -14,7 +14,7 @@ A JSDoc `@next` tag carries a description of the value the generator receives fr
 
 **Why:** The type alone rarely says what the value sent in means to the generator.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

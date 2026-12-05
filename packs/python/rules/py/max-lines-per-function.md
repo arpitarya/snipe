@@ -26,7 +26,7 @@ function's name: `render_orders is 84 lines (max 50)`. A `lambda` is an expressi
 **Why:** A function that long does several jobs, and its name can say only one. The limit is a prompt to extract, not a goal in
 itself: a long table of test data is long on purpose, so exempt it with `ignore_names`.
 
-```codelaw
+```snipe
 native: py/max-lines-per-function
 ```
 
@@ -34,7 +34,7 @@ native: py/max-lines-per-function
 
 1. Find a block inside the function that does one thing (a loop body, a branch, a run of statements that build one value).
 2. Extract it into a well-named function, and pass in what it reads.
-3. Repeat until each piece fits `max`. If the function is long on purpose, name it in `ignore_names`, or freeze it with `codelaw baseline add --rule py/max-lines-per-function`.
+3. Repeat until each piece fits `max`. If the function is long on purpose, name it in `ignore_names`, or freeze it with `snipe baseline add --rule py/max-lines-per-function`.
 
 ## Examples
 

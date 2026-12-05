@@ -17,7 +17,7 @@ since: 0.1.0
 
 **Why:** On a plain `<span>` or `<div>` screen readers ignore the label, so the text never reaches the user.
 
-```codelaw
+```snipe
 native: html/aria-label-misuse
 ```
 

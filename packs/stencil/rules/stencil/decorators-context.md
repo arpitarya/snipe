@@ -15,7 +15,7 @@ appear only in a class decorated with `@Component`.
 
 **Why:** Outside a component Stencil ignores them, so the code silently does nothing.
 
-```codelaw
+```snipe
 native: stencil/decorators-context
 ```
 

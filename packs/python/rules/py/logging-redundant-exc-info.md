@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `exception` already attaches the traceback.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   regex: '^exc_info\s*=\s*True$'

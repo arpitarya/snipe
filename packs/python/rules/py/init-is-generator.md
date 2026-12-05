@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A generator `__init__` returns a generator, and Python raises `TypeError` when the class is called.
 
-```codelaw
+```snipe
 match:
   kind: yield
   inside:

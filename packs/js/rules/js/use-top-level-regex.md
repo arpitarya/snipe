@@ -14,7 +14,7 @@ A regular expression literal inside a function, method or arrow function is repo
 
 **Why:** A literal inside a function is compiled again on every call; a constant at the top of the module is compiled once.
 
-```codelaw
+```snipe
 match:
   kind: regex
   all:

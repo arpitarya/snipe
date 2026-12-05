@@ -13,7 +13,7 @@ An optional chain (`a?.b`) is not followed by a non-null assertion (`!`).
 
 **Why:** The two contradict each other: `?.` allows `undefined`, and `!` asserts it never happens.
 
-```codelaw
+```snipe
 match:
   pattern: $X!
   has:

@@ -2,11 +2,11 @@
 """build-packs — the rule packs as npm tarballs and PyPI wheels.
 
 SR-PACKAGES decision 9 and SR-RULE-PACKS decision 3: each `packs/<name>/` is
-built into `@codelaw/rules-<name>` (an npm tarball whose `package/` is the
-folder) when it is on npm, and `codelaw-rules-<name>` (one pure
-`py3-none-any` wheel whose `codelaw_rules_<name>/` is the folder) when it is
+built into `@snipe/rules-<name>` (an npm tarball whose `package/` is the
+folder) when it is on npm, and `snipe-rules-<name>` (one pure
+`py3-none-any` wheel whose `snipe_rules_<name>/` is the folder) when it is
 on PyPI — which pack is on which registry is FIRST_PARTY_PACKS in
-`crates/codelaw-rules/src/pack.rs` (L6 decision 11). Every artefact holds the
+`crates/snipe-rules/src/pack.rs` (L6 decision 11). Every artefact holds the
 pack's files, byte for byte; only the registry's own metadata
 (`package.json`, `*.dist-info/`) is added. The version comes from the one file, the workspace `Cargo.toml`
 (SR-LAW-6 decision 9).
@@ -19,7 +19,7 @@ builder (W-27): the tarball and the wheel built here are byte-for-byte the ones
 here too. No npm is needed.
 
     python3 scripts/build-packs.py                    # build into dist/packs/
-    python3 scripts/build-packs.py --verify CODELAW   # and install both ways, compare
+    python3 scripts/build-packs.py --verify SNIPE   # and install both ways, compare
     python3 scripts/build-packs.py --release          # refuse to build without a LICENSE
 
 Stdlib only, Python 3.9 syntax (work/MACHINE.md). Nothing is published.
@@ -78,16 +78,16 @@ def pack_files(pack_dir):
 
 def read_pack(name, version, release):
     pack_dir = ROOT / "packs" / name
-    manifest = (pack_dir / "codelaw-pack.toml").read_text(encoding="utf-8")
-    npm_name = "@codelaw/rules-" + name if name in package.NPM_PACKS else None
-    pypi_name = "codelaw-rules-" + name if name in package.PYPI_PACKS else None
+    manifest = (pack_dir / "snipe-pack.toml").read_text(encoding="utf-8")
+    npm_name = "@snipe/rules-" + name if name in package.NPM_PACKS else None
+    pypi_name = "snipe-rules-" + name if name in package.PYPI_PACKS else None
     want = npm_name or pypi_name
     if manifest_field(manifest, "name") != want:
-        fail("{}: `name` must be {!r}".format(pack_dir / "codelaw-pack.toml", want))
+        fail("{}: `name` must be {!r}".format(pack_dir / "snipe-pack.toml", want))
     if manifest_field(manifest, "version") != version:
         fail(
             "{}: `version = {!r}` but Cargo.toml says {!r}; one version for everything (SR-LAW-6 decision 9)".format(
-                pack_dir / "codelaw-pack.toml", manifest_field(manifest, "version"), version
+                pack_dir / "snipe-pack.toml", manifest_field(manifest, "version"), version
             )
         )
     files = pack_files(pack_dir)
@@ -138,37 +138,37 @@ def check_parity(pack, npm_path, wheel_path):
 def recommended(names):
     out = []
     for name in names:
-        manifest = (ROOT / "packs" / name / "codelaw-pack.toml").read_text(encoding="utf-8")
+        manifest = (ROOT / "packs" / name / "snipe-pack.toml").read_text(encoding="utf-8")
         listed = re.search(r"^presets\s*=\s*\[(.*?)\]", manifest, re.M | re.S)
         out += [p for p in re.findall(r'"([^"]+)"', listed.group(1)) if p.endswith("/recommended")]
     return out
 
 
-def verify(codelaw, built, version):
+def verify(snipe, built, version):
     """Install each registry's packs in its own layout and check the L3 fixtures: the
     packs on both registries give byte-identical output from either layout, and each
     layout loads every pack it has."""
-    env = {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "CODELAW_SITE_PACKAGES")}
+    env = {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "SNIPE_SITE_PACKAGES")}
     common = [p["name"] for p, n, w in built if n and w]
     outputs = {}
     with tempfile.TemporaryDirectory() as tmp:
         def check(layout, names, tag):
             project = Path(tmp) / "{}-{}".format(layout, tag)
             shutil.copytree(ROOT / "fixtures" / "l3", project / "src", ignore=shutil.ignore_patterns("rules", "README.md"))
-            config = "preview = true\nextends = [{}]\n".format(", ".join('"codelaw:{}"'.format(p) for p in recommended(names)))
-            (project / "codelaw.toml").write_text(config, encoding="utf-8")
+            config = "preview = true\nextends = [{}]\n".format(", ".join('"snipe:{}"'.format(p) for p in recommended(names)))
+            (project / "snipe.toml").write_text(config, encoding="utf-8")
             for pack, npm_path, wheel_path in built:
                 if layout == "npm" and npm_path:
-                    dest = project / "node_modules" / "@codelaw" / ("rules-" + pack["name"])
+                    dest = project / "node_modules" / "@snipe" / ("rules-" + pack["name"])
                     for rel, data in npm_contents(npm_path).items():
                         (dest / rel).parent.mkdir(parents=True, exist_ok=True)
                         (dest / rel).write_bytes(data)
                 elif layout == "pypi" and wheel_path:
                     with zipfile.ZipFile(wheel_path) as zf:
                         zf.extractall(project / ".venv" / "lib" / "python3.11" / "site-packages")
-            run = subprocess.run([codelaw, "check", "--format", "json"], cwd=str(project), env=env, capture_output=True)
+            run = subprocess.run([snipe, "check", "--format", "json"], cwd=str(project), env=env, capture_output=True)
             if run.returncode not in (0, 1):
-                fail("verify ({}, {}): `codelaw check` exited {}:\n{}".format(layout, tag, run.returncode, run.stderr.decode("utf-8", "replace")))
+                fail("verify ({}, {}): `snipe check` exited {}:\n{}".format(layout, tag, run.returncode, run.stderr.decode("utf-8", "replace")))
             return run.stdout
 
         for layout in ("npm", "pypi"):
@@ -176,7 +176,7 @@ def verify(codelaw, built, version):
             own = [p["name"] for p, n, w in built if (n if layout == "npm" else w)]
             check(layout, own, "all")
     if outputs["npm"] != outputs["pypi"]:
-        fail("verify: `codelaw check` output differs between the npm and the PyPI installs of the packs on both")
+        fail("verify: `snipe check` output differs between the npm and the PyPI installs of the packs on both")
     report = json.loads(outputs["npm"].decode("utf-8"))
     diagnostics = report.get("diagnostics", report) if isinstance(report, dict) else report
     print("verify: {} presets of the {} packs on both registries, {} diagnostics on fixtures/l3, byte-identical output; "
@@ -187,7 +187,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", default=str(ROOT / "dist" / "packs"), help="output folder (default dist/packs)")
     parser.add_argument("--release", action="store_true", help="refuse a pack without LICENSE")
-    parser.add_argument("--verify", metavar="CODELAW", help="a codelaw binary: install both ways and compare `check` output")
+    parser.add_argument("--verify", metavar="SNIPE", help="a snipe binary: install both ways and compare `check` output")
     args = parser.parse_args()
 
     version = workspace_version()

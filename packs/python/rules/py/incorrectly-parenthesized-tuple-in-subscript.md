@@ -12,7 +12,7 @@ A tuple used as a subscript is written without parentheses: `grid[x, y]`.
 
 **Why:** The parentheses add nothing; the tuple is built the same way.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   pattern: $D[($A, $$$R)]

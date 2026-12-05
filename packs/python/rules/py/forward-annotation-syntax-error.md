@@ -14,7 +14,7 @@ A type annotation written as a string parses as a Python expression.
 
 **Why:** Type checkers and `typing.get_type_hints()` fail on an annotation they can't parse.
 
-```codelaw
+```snipe
 native: py/forward-annotation-syntax-error
 ```
 

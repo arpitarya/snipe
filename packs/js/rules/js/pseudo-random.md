@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Its output can be predicted from earlier values, so a token made from it can be guessed.
 
-```codelaw
+```snipe
 
 match:
   pattern: Math.random()

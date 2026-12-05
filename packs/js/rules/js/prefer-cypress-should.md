@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Single-shot checks are the classic source of flaky Cypress tests.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

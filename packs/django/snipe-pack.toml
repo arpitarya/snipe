@@ -1,0 +1,6 @@
+name = "snipe-rules-django"
+version = "0.5.1"
+min_snipe = "0.4.0"
+languages = ["python"]
+presets = ["django/recommended"]
+description = "snipe's rules for Django code, from flake8-django; PyPI only (SR-RULE-PACKS)"

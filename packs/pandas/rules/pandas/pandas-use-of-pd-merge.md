@@ -13,7 +13,7 @@ Frames are joined with the `.merge()` method, not `pd.merge()`.
 
 **Why:** The method form reads left to right and chains with the rest of the pipeline.
 
-```codelaw
+```snipe
 match:
   pattern: pd.merge($L, $$$R)
   inside: { kind: module, stopBy: end, has: { any: [{kind: import_statement}, {kind: import_from_statement}], regex: '^(import|from)\s+pandas\b' } }

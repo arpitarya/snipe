@@ -15,7 +15,7 @@ The half of `import/export` that needs other modules: a name that two `export * 
 
 **Why:** the language drops the name from the module's exports when two stars supply it, so importers get a link error or `undefined` instead of either.
 
-```codelaw
+```snipe
 graph:
   export:
     star: conflicts

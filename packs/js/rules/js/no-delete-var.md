@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** Deleting a variable does nothing in sloppy mode and is a syntax error in strict mode.
 
-```codelaw
+```snipe
 match:
   pattern: delete $X
 constraints:

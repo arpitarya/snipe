@@ -23,7 +23,7 @@ app/views.py:3:11 py/flag-expiry
 ### case: a decided flag in an `elif` chain keeps the rest of the chain
 
 ```python options={"accessors":["is_on($NAME)"]}
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -43,7 +43,7 @@ app/a.py:2:8 py/flag-expiry
 ```
 
 ```fixed
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -59,7 +59,7 @@ def f(x):
 ### case: a decided flag in a conditional expression
 
 ```python options={"accessors":["is_on($NAME)"]}
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -73,7 +73,7 @@ app/a.py:1:15 py/flag-expiry
 ```
 
 ```fixed
-# .codelaw/flags.toml
+# .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"

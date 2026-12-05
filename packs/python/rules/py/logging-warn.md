@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `warn` is a deprecated alias, removed in Python 3.13.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   pattern: $L.warn

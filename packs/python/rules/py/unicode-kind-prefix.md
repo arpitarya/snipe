@@ -12,7 +12,7 @@ String literals do not carry the `u` prefix (the fix covers double-quoted string
 
 **Why:** Every Python 3 string is Unicode.
 
-```codelaw
+```snipe
 match:
   kind: string_start
   regex: '^[uU]"$'

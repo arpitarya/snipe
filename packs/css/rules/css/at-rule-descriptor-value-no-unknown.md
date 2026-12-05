@@ -14,7 +14,7 @@ Descriptors that take a fixed set of keywords — `font-display`, `system`, `inh
 
 **Why:** The browser drops a descriptor with a value it does not recognise, so the at-rule falls back to its default.
 
-```codelaw
+```snipe
 native: css/at-rule-descriptor-value-no-unknown
 ```
 
@@ -70,4 +70,4 @@ native: css/at-rule-descriptor-value-no-unknown
 
 ## Differences from the source
 
-Checks keyword-valued descriptors and the `@property` `syntax` type only; stylelint validates every descriptor value against the full CSSTree grammar, whose data derives from MDN data (CC0), which codelaw does not ship.
+Checks keyword-valued descriptors and the `@property` `syntax` type only; stylelint validates every descriptor value against the full CSSTree grammar, whose data derives from MDN data (CC0), which snipe does not ship.

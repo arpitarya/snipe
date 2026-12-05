@@ -9,16 +9,16 @@ ported_from: [eslint/no-inline-comments]
 since: 0.5.0
 ---
 
-A line comment does not share a line with code (taste preset). Directive comments (`eslint-`, `codelaw-`, `@ts-`) are left alone.
+A line comment does not share a line with code (taste preset). Directive comments (`eslint-`, `snipe-`, `@ts-`) are left alone.
 
 **Why:** A comment above the code is easier to read and survives line edits.
 
-```codelaw
+```snipe
 
 match:
   kind: comment
   regex: '^//'
-  not: { regex: '^//\s*(eslint|codelaw|@ts-|prettier)' }
+  not: { regex: '^//\s*(eslint|snipe|@ts-|prettier)' }
   follows: { regex: ".", pattern: $P }
   inside: { kind: program, stopBy: end }
 where:

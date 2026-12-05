@@ -12,7 +12,7 @@ A string is not continued onto the next line with a trailing backslash.
 
 **Why:** The backslash-newline is easy to break with trailing whitespace; a template literal or `+` says the same clearly.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '\\\r?\n'

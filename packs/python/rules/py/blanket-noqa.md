@@ -14,7 +14,7 @@ A `# noqa` comment names the rules it silences: `# noqa: E501`.
 
 **Why:** A blanket `noqa` also hides every new finding on the line.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '(?i)#\s*noqa\s*($|#)|(?i)#\s*noqa:\s*$'

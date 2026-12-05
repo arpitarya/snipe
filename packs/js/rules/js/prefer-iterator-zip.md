@@ -13,7 +13,7 @@ A `for` loop with a block body, a `let` index starting at `0`, stepped by one (`
 
 **Why:** Reading several arrays at one index says "walk them together" in a way the reader has to reconstruct; `Iterator.zip` says it and stops at the shortest by itself. No engine ships it yet, so check the runtime before applying the suggestion.
 
-```codelaw
+```snipe
 native: js/prefer-iterator-zip
 ```
 

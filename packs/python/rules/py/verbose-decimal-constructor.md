@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** An int converts exactly; the string adds a parse.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

@@ -14,7 +14,7 @@ A block does not declare every longhand of a shorthand (`margin-top`, `margin-ri
 
 **Why:** One shorthand is shorter and says plainly that every side is set.
 
-```codelaw
+```snipe
 native: css/declaration-block-no-redundant-longhand-properties
 ```
 

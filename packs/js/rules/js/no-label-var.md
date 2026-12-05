@@ -14,7 +14,7 @@ A label does not reuse the name of a variable declared in the file.
 
 **Why:** Labels and variables live in different namespaces, so the shared name reads as one thing when it is two.
 
-```codelaw
+```snipe
 
 match:
   kind: labeled_statement

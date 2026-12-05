@@ -14,7 +14,7 @@ A class component whose only member is `render`, and which reads no state, refs 
 
 **Why:** A function component is shorter and has no instance to reason about.
 
-```codelaw
+```snipe
 match:
   kind: class_declaration
   all:

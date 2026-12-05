@@ -15,7 +15,7 @@ A module the project lists in `modules` is imported whole and its members are re
 
 **Why:** Some modules read better qualified at every use, so a reader sees where a name comes from.
 
-```codelaw
+```snipe
 match:
   kind: import_from_statement
   has: {field: module_name, pattern: $M}

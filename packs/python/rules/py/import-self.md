@@ -14,7 +14,7 @@ A module that imports its own dotted name — `import pkg.mod` or `from pkg impo
 
 **Why:** The import runs the module a second time under another name or hands back the half-built module; either way it is not what was meant.
 
-```codelaw
+```snipe
 native: py/import-self
 ```
 

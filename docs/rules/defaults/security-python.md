@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#security-python).
 
-- **Installed by `codelaw init` when:** never — a security pack is chosen, not detected.
+- **Installed by `snipe init` when:** never — a security pack is chosen, not detected.
 - **Rules:** 66 — 0 on, 0 on with `preview = true`, 61 off in an opt-in preset, 5 in no preset.
 
 ## Presets

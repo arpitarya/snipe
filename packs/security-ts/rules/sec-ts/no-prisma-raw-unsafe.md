@@ -13,7 +13,7 @@ Prisma's `$queryRawUnsafe` and `$executeRawUnsafe` are not given a SQL string th
 
 **Why:** The `Unsafe` calls take a plain string, so a value spliced into it changes the statement (CWE-89); the tagged templates send each `${…}` as a parameter.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

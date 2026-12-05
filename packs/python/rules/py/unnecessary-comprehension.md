@@ -12,7 +12,7 @@ A list comprehension that only copies its iterable, `[x for x in y]`, is written
 
 **Why:** `list` says it is a copy.
 
-```codelaw
+```snipe
 match:
   kind: list_comprehension
   pattern: "[$X for $X in $Y]"

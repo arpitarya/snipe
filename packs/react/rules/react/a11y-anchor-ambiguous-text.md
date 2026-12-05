@@ -14,7 +14,7 @@ A link's whole text is not an ambiguous phrase such as "click here", "here", "li
 
 **Why:** Screen-reader users often list a page's links out of context; a list of "click here" says nothing.
 
-```codelaw
+```snipe
 match:
   kind: jsx_element
   all:

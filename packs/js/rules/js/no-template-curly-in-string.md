@@ -13,7 +13,7 @@ A plain string does not contain `${…}`.
 
 **Why:** It is almost always a template literal written with the wrong quotes, so the placeholder is printed as is.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '\$\{[^}]*\}'

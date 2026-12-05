@@ -13,7 +13,7 @@ A test or `describe` title starts with a lower-case letter: `test("adds")`, not 
 
 **Why:** Titles read as a sentence after the block name in reports (`cart › adds an item`); one style keeps them readable.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

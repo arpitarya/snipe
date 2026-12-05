@@ -1,12 +1,12 @@
-# bench-rivals — codelaw beside ESLint, Prettier, Biome, oxlint and Ruff (W-99).
+# bench-rivals — snipe beside ESLint, Prettier, Biome, oxlint and Ruff (W-99).
 # Weekly, and by hand:
 #
-#     gh workflow run bench-rivals.yml -R arpitarya/codelaw
+#     gh workflow run bench-rivals.yml -R arpitarya/snipe
 #
 # L8's reference machine (ubuntu-24.04) and three pinned repos
 # (scripts/corpus.json), one run, one day, so every number in the table was
 # measured beside the others. `scripts/bench-rivals.py` reads the tools from
-# perf/rivals.toml and times each the way `codelaw bench` does: lint and
+# perf/rivals.toml and times each the way `snipe bench` does: lint and
 # format apart, cold and warm, the median and p95 of 10 runs.
 #
 # ⛔ SKIPPED UNTIL THE DECIDER RATIFIES THE RIVALS (L11). The switch is L11's
@@ -56,7 +56,7 @@ jobs:
         with:
           node-version: 22
       - if: steps.gate.outputs.run == 'true'
-        run: cargo build --release --locked -p codelaw-cli
+        run: cargo build --release --locked -p snipe-cli
       - name: the ratified rivals, at their pins (perf/rivals.toml; L11 §3)
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/bench-rivals.py install --tools "$RUNNER_TEMP/tools"
@@ -77,7 +77,7 @@ jobs:
       - name: bench-rivals.py run
         if: steps.gate.outputs.run == 'true'
         run: |
-          python3 scripts/bench-rivals.py run --binary target/release/codelaw --corpus "$RUNNER_TEMP/corpus" --tools "$RUNNER_TEMP/tools" --out "$RUNNER_TEMP/bench-rivals"
+          python3 scripts/bench-rivals.py run --binary target/release/snipe --corpus "$RUNNER_TEMP/corpus" --tools "$RUNNER_TEMP/tools" --out "$RUNNER_TEMP/bench-rivals"
           cat "$RUNNER_TEMP/bench-rivals/results.md" >> "$GITHUB_STEP_SUMMARY"
           cp "$RUNNER_TEMP/tools/installed.json" "$RUNNER_TEMP/bench-rivals/"
       - if: always() && steps.gate.outputs.run == 'true'

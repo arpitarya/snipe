@@ -15,7 +15,7 @@ A test does not wait for the `"networkidle"` load state (in `waitForLoadState`, 
 
 **Why:** Network-idle is a guess: pages that poll never reach it and pages that load lazily reach it early. A web-first assertion waits for what the test needs.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

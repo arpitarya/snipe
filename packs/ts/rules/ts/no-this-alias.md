@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** Arrow functions keep the outer `this`, so an alias only adds a name to keep track of.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   all:

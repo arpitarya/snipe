@@ -18,7 +18,7 @@ A function's cyclomatic complexity is 1 plus the number of ways control can bran
 
 **Why:** Each branch is another path a reader must hold in mind and a test must cover. Past about twenty a function is not understood, only trusted. The limit is a prompt to split, not a goal in itself.
 
-```codelaw
+```snipe
 native: js/complexity
 ```
 
@@ -27,7 +27,7 @@ native: js/complexity
 1. Find a branch that decides one thing (a `switch` over a kind, a run of `if`s that validate input) and extract it into a well-named function that returns the result.
 2. Replace a long `if`/`else if` chain on one value with a lookup table or a small map of handlers.
 3. Return early on the guard cases so the main path has fewer nested branches.
-4. If the function is complex on purpose, name it in `ignore_names`, or freeze it with `codelaw baseline add --rule js/complexity`.
+4. If the function is complex on purpose, name it in `ignore_names`, or freeze it with `snipe baseline add --rule js/complexity`.
 
 ## Examples
 

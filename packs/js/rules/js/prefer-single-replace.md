@@ -12,7 +12,7 @@ A chain of two or more `.replaceAll("c", r)` or `.replace(/c/g, r)` calls that e
 
 **Why:** One pass over the string with one pattern does what the chain does in several.
 
-```codelaw
+```snipe
 native: js/prefer-single-replace
 ```
 

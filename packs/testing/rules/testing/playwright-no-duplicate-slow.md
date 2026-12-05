@@ -13,7 +13,7 @@ A test or block calls `test.slow()` once; the fix removes a repeated call.
 
 **Why:** `test.slow()` triples the timeout once; a second call does nothing and suggests otherwise.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

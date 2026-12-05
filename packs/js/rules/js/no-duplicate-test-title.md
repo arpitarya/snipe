@@ -14,7 +14,7 @@ Two tests in the same block do not have the same title.
 
 **Why:** A failure report names the test by its title; with two alike, nobody knows which one failed.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   pattern: "$T($S, $$$A);"

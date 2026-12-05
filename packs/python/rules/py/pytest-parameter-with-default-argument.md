@@ -14,7 +14,7 @@ A test function's parameter has no default value.
 
 **Why:** pytest does not treat a parameter with a default as a fixture, so the default is always used and a fixture of that name is silently ignored.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: default_parameter

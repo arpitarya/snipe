@@ -13,7 +13,7 @@ A document starts with `<!DOCTYPE html>`.
 
 **Why:** Without it browsers render in quirks mode, which lays the page out differently from the standard.
 
-```codelaw
+```snipe
 native: html/missing-doctype
 ```
 

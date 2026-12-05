@@ -12,7 +12,7 @@ A `Literal[...]` lists each value once.
 
 **Why:** The duplicate adds nothing.
 
-```codelaw
+```snipe
 match:
   kind: type
   pattern: $V

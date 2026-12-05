@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-tanstack-query` (npm) |
+| **Pack** | `@snipe/rules-tanstack-query` (npm) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
-| **Turned on by** | `codelaw:tanstack-query/recommended` at `error` |
+| **Turned on by** | `snipe:tanstack-query/recommended` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the positional arguments are moved into a new object, which changes the call's shape) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the positional arguments are moved into a new object, which changes the call's shape) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.3.0 |
 
@@ -27,25 +27,25 @@ only support the object format."*
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-tanstack-query
+npm install --save-dev @snipe/rules-tanstack-query
 ```
 
-**Then extend a preset that turns it on** — `codelaw:tanstack-query/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:tanstack-query/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:tanstack-query/recommended"]
+extends = ["snipe:tanstack-query/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -59,7 +59,7 @@ extends = ["codelaw:tanstack-query/recommended"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -70,7 +70,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -84,13 +84,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "tanstack-query/object-syntax" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "tanstack-query/object-syntax": {"severity": "warn"}
     }
@@ -100,15 +100,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore tanstack-query/object-syntax: <reason>`
-- **Dated:** `// codelaw-ignore tanstack-query/object-syntax expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore tanstack-query/object-syntax: <reason>`
+- **Dated:** `// snipe-ignore tanstack-query/object-syntax expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule tanstack-query/object-syntax --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule tanstack-query/object-syntax --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -116,9 +116,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain tanstack-query/object-syntax       # what it wants, why, how to fix
-codelaw check --rule tanstack-query/object-syntax  # only this rule
-codelaw config --print --for <file>                # the resolved setting, and where it came from
+snipe explain tanstack-query/object-syntax       # what it wants, why, how to fix
+snipe check --rule tanstack-query/object-syntax  # only this rule
+snipe config --print --for <file>                # the resolved setting, and where it came from
 ```
 
 ## How to fix
@@ -204,7 +204,7 @@ useQuery({ queryKey: ['todos'], queryFn: fetchTodos, staleTime: 5000 });
 ## Differences from the source
 
 The source is TanStack Query v5's migration guide, and the guide's codemod (`remove-overloads`) does the
-same rewrite. codelaw reports a call whose first argument is a key written in place (an array or a
+same rewrite. snipe reports a call whose first argument is a key written in place (an array or a
 string; a string is wrapped in an array) or, for `useMutation`, a function; a key passed by name is not
 checked, since v5's options object can be passed by name too. `queryCache.find` and `findAll` are left
 out: their names are too common to read as TanStack Query's. The v4 plugin's

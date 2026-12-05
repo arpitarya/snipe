@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `delattr` with a constant is no safer than `del`, only harder to read.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: call, pattern: 'delattr($O, $S)', has: {stopBy: end, kind: string_content, pattern: $C}}

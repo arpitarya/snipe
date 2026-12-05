@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `Text` was an alias kept for Python 2 and is deprecated.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^Text$'

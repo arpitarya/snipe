@@ -13,7 +13,7 @@ Annotations use the builtin generics `list`, `dict`, `set`, `frozenset`, `tuple`
 
 **Why:** The `typing` aliases are deprecated since Python 3.9.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^List$'

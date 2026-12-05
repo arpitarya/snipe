@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `fromkeys` stores the one value under every key; appending to one appends to all.
 
-```codelaw
+```snipe
 match:
   pattern: dict.fromkeys($K, $V)
 constraints:

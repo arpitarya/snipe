@@ -15,7 +15,7 @@ Every path through a getter ends in `return <value>` or a `throw`.
 **Why:** A getter that falls off its end returns `undefined`, which is almost always a forgotten
 `return`.
 
-```codelaw
+```snipe
 native: js/getter-return
 ```
 

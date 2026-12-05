@@ -1,6 +1,6 @@
-@codelaw/rules-scss / codelaw-rules-scss
+@snipe/rules-scss / snipe-rules-scss
 
-The rules are reimplementations written for codelaw. Their `ported_from:`
+The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the stylelint-scss rules (https://github.com/stylelint-scss/stylelint-scss,
 MIT License, Copyright (c) 2015 - present stylelint-scss contributors) and
 the stylelint rule (https://stylelint.io, MIT License) whose documented
@@ -12,7 +12,7 @@ rule.
 
 The data tables in data/scss/ are lists of names:
 
-- at-rules.json: the CSS at-rule names of codelaw-rules-css's table
+- at-rules.json: the CSS at-rule names of snipe-rules-css's table
   (extracted from stylelint 17.16.0's reference lists, MIT License) and
   Sass's own at-rule names.
 - functions.json: CSS function names (from the CSS specifications) and the

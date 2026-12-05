@@ -14,7 +14,7 @@ A class defined in the file whose `__slots__` lists a name that a base class def
 
 **Why:** A repeated slot adds a second descriptor and wastes memory in every instance.
 
-```codelaw
+```snipe
 native: py/redefined-slots-in-subclass
 ```
 

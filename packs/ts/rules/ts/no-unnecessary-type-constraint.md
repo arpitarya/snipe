@@ -13,7 +13,7 @@ A type parameter isn't constrained to `any` or `unknown`.
 
 **Why:** Every type extends both, so the constraint says nothing.
 
-```codelaw
+```snipe
 match:
   kind: type_parameter
   all:

@@ -14,7 +14,7 @@ A `ContextVar`'s `default=` isn't a list, dict, set or the result of a call.
 
 **Why:** The default is one object shared by every context, so mutating it leaks state between them.
 
-```codelaw
+```snipe
 native: py/mutable-contextvar-default
 ```
 

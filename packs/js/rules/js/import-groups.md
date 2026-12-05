@@ -17,7 +17,7 @@ between groups.
 **Why:** Grouped imports show at a glance what a module depends on, and keep diffs of the import
 block small.
 
-```codelaw
+```snipe
 native: js/import-groups
 ```
 

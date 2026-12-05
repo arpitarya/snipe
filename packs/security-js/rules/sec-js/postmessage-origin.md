@@ -13,7 +13,7 @@ since: 0.3.0
 
 **Why:** With `"*"` any page that holds the window receives the message, and a listener that skips the origin check accepts messages from any page that can open or frame this one (CWE-346).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $W.postMessage($M, $STAR)

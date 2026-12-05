@@ -13,7 +13,7 @@ A lazy quantifier isn't the last thing in the pattern: `a+?` at the end always m
 
 **Why:** The quantifier reads as a range but matches its minimum.
 
-```codelaw
+```snipe
 native: js/regexp-no-lazy-ends
 ```
 

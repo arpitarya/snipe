@@ -13,7 +13,7 @@ An assignment's value is not itself an assignment (`a = b = c`).
 
 **Why:** Chained assignments read left to right but run right to left, and with `const a = b = 1` create an implicit global.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: assignment_expression

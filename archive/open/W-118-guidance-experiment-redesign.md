@@ -17,7 +17,7 @@ ball: none
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Why the pilot failed: A = B = C at 2/20, both breaks on tasks whose request asks for the violating code (t02 `console.log`, t04 unused parameters); 18 tasks tempted no arm | the diagnosis, from the pilot's data | ✅ [proposal](../../work/proposals/guidance-experiment-redesign.md) §2–3 |
-| 2 | A new design: tasks where the tempting mistake is not requested; a true baseline with no codelaw at all; enough runs to separate a real difference | a run that can answer the question | ✅ proposal §4–5 |
+| 2 | A new design: tasks where the tempting mistake is not requested; a true baseline with no snipe at all; enough runs to separate a real difference | a run that can answer the question | ✅ proposal §4–5 |
 | 3 | Downsides and open questions: cost, how many tasks and runs, how "tempting" is judged without bias, model and CLI versions pinned | what to settle first | ✅ proposal §6–7 |
 | 4 | A proposal in `work/proposals/` for the decider; on his ruling, W-102 runs it | the next run, or a reason not to | ✅ ruled 2026-10-30 — *"whatever you propose"*: R1 adopted, R2 5% (0/60), R3 ~$85, screen not gated; **closed**, W-102 runs it |
 

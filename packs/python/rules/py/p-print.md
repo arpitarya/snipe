@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Debug output left in code clutters stdout.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: call, nthChild: 1, has: {field: function, regex: '^(pprint\.)?pprint$'}}

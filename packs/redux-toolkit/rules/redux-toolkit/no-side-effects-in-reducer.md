@@ -16,7 +16,7 @@ clock or a random source, touch storage, or dispatch.
 **Why:** A reducer must give the same next state for the same state and action, so that replaying actions
 reproduces the state. *Style Guide, Priority A: Reducers Must Not Have Side Effects.*
 
-```codelaw
+```snipe
 native: redux-toolkit/no-side-effects-in-reducer
 ```
 

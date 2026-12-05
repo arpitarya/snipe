@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** It does nothing there.
 
-```codelaw
+```snipe
 native: scss/at-root-no-redundant
 ```
 

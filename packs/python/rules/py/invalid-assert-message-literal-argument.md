@@ -14,7 +14,7 @@ An `assert`'s message is not a list, tuple, set or dict literal mistaken for a s
 
 **Why:** `assert x, [y]` asserts only `x`; the literal becomes the message.
 
-```codelaw
+```snipe
 match:
   kind: assert_statement
   pattern: assert $C, $M

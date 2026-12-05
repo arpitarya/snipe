@@ -14,7 +14,7 @@ Two `namespace` (or `module`) declarations of the same name in one file are writ
 
 **Why:** TypeScript merges them silently; a reader who finds one rarely looks for the other.
 
-```codelaw
+```snipe
 utils:
   ns:
     any:

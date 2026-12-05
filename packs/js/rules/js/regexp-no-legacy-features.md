@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** They are a global record of the last match anywhere: any other match overwrites them.
 
-```codelaw
+```snipe
 native: js/regexp-no-legacy-features
 ```
 

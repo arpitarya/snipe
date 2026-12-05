@@ -13,7 +13,7 @@ The first node of `element.childNodes` is `element.firstChild`, and the first el
 
 **Why:** The named property says which child is read, and doesn't build or index a collection.
 
-```codelaw
+```snipe
 match:
   kind: subscript_expression
   any:

@@ -14,7 +14,7 @@ An `import` or `require()` whose path contains `node_modules` reaches into a dep
 
 **Why:** Those files are the dependency's internals: they move between versions and break the import without warning.
 
-```codelaw
+```snipe
 native: js/no-internal-api-use
 ```
 

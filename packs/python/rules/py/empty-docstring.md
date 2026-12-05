@@ -14,7 +14,7 @@ A docstring is not empty or only whitespace.
 
 **Why:** An empty docstring tells tools there is documentation, and gives none.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

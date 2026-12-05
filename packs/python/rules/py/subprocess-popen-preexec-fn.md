@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** It is not safe with threads and can deadlock the child; the newer keyword arguments cover most uses.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   has: {field: name, regex: '^preexec_fn$'}

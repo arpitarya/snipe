@@ -13,7 +13,7 @@ The `default` clause of a `switch` is its last clause.
 
 **Why:** A `default` in the middle is easy to miss and makes fall-through order hard to follow.
 
-```codelaw
+```snipe
 utils:
   jump: { any: [{ kind: break_statement }, { kind: return_statement }, { kind: throw_statement }, { kind: continue_statement }] }
 match:

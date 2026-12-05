@@ -13,7 +13,7 @@ Elements whose end tag HTML lets you leave out (`<li>`, `<p>`, `<td>`, `<option>
 
 **Why:** Implied end tags make nesting hard to read, and an element closed by the next tag is easy to break when markup moves.
 
-```codelaw
+```snipe
 native: html/no-implicit-close
 ```
 

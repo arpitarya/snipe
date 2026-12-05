@@ -14,7 +14,7 @@ lodash's, lodash-es's or underscore's `memoize(fn)` with no resolver (or `undefi
 
 **Why:** Calls that differ only in a later argument return the first call's cached result.
 
-```codelaw
+```snipe
 native: js/memoize-cache-key
 ```
 

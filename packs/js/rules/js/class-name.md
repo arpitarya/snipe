@@ -14,7 +14,7 @@ A class name matches `^[A-Z][a-zA-Z0-9]*$` (the upstream default).
 
 **Why:** One naming style tells classes from functions and values at a glance.
 
-```codelaw
+```snipe
 
 match:
   any: [{kind: class_declaration}, {kind: class}]

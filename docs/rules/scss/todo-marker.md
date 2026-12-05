@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-scss` (npm) · `codelaw-rules-scss` (PyPI) |
+| **Pack** | `@snipe/rules-scss` (npm) · `snipe-rules-scss` (PyPI) |
 | **Languages** | SCSS |
-| **Turned on by** | `codelaw:scss/markers` at `error` |
+| **Turned on by** | `snipe:scss/markers` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (a ticket and a date are facts about the work that only the author knows; the engine can't invent them) |
@@ -19,11 +19,11 @@
 
 A comment line that opens with a marker tag (`TODO`, `FIXME`, `HACK` by default) in a `//` or `/* … */` comment carries a ticket, and a date when the project asks for one: `TODO(ABC-123, 2027-01-31): text`. The ticket and the date go in the parentheses, in either order, either one optional unless required; any other item in them (an owner's name) is ignored. The tag must start the comment line, so a sentence that merely mentions a TODO is not a marker.
 
-A date that is written is always enforced, whether or not `require_date` is set: it is **expired** from the as-of date on (`--as-of`, `CODELAW_AS_OF`, else `HEAD`'s commit date, never the clock: [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md) decision 9) and is a **warning** for the `warn_days` before it. A date that is not a calendar day is reported too. With no as-of date, only the missing and the malformed are reported.
+A date that is written is always enforced, whether or not `require_date` is set: it is **expired** from the as-of date on (`--as-of`, `SNIPE_AS_OF`, else `HEAD`'s commit date, never the clock: [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md) decision 9) and is a **warning** for the `warn_days` before it. A date that is not a calendar day is reported too. With no as-of date, only the missing and the malformed are reported.
 
 **Why:** A TODO with no ticket has no owner and no place to be tracked, and one with no date never comes due; both outlive the people who wrote them. Naming a ticket ties the comment to the work, and a date makes the comment fail loudly the day it is overdue instead of rotting quietly.
 
-**Configuration** is the `[todo]` table of `codelaw.toml` ([SR-CONFIG](../../../records/0110_config.md) decision 11a), one for every language:
+**Configuration** is the `[todo]` table of `snipe.toml` ([SR-CONFIG](../../../records/0110_config.md) decision 11a), one for every language:
 
 ```toml
 [todo]
@@ -34,30 +34,30 @@ ticket_pattern = "[A-Z][A-Z0-9]+-\\d+"        # a whole ticket must match this r
 warn_days      = 14                           # warn this many days before the date
 ```
 
-**A repo full of bare TODOs** gets every one of them at once. Take them into the baseline (`codelaw baseline`) and pay them down, or set `require_ticket = false` and let the rule enforce only the dates that are written.
+**A repo full of bare TODOs** gets every one of them at once. Take them into the baseline (`snipe baseline`) and pay them down, or set `require_ticket = false` and let the rule enforce only the dates that are written.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-scss
-pip install codelaw-rules-scss
+npm install --save-dev @snipe/rules-scss
+pip install snipe-rules-scss
 ```
 
-**Then extend a preset that turns it on** — `codelaw:scss/markers` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:scss/markers` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:scss/markers"]
+extends = ["snipe:scss/markers"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -83,7 +83,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -97,13 +97,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "scss/todo-marker" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "scss/todo-marker": {"severity": "warn"}
     }
@@ -113,15 +113,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **SCSS:** `// codelaw-ignore scss/todo-marker: <reason>`
-- **Dated:** `// codelaw-ignore scss/todo-marker expires=2026-12-31 by=you@example.com: <reason>`
+- **SCSS:** `// snipe-ignore scss/todo-marker: <reason>`
+- **Dated:** `// snipe-ignore scss/todo-marker expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule scss/todo-marker --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule scss/todo-marker --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -129,9 +129,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain scss/todo-marker       # what it wants, why, how to fix
-codelaw check --rule scss/todo-marker  # only this rule
-codelaw config --print --for <file>    # the resolved setting, and where it came from
+snipe explain scss/todo-marker       # what it wants, why, how to fix
+snipe check --rule scss/todo-marker  # only this rule
+snipe config --print --for <file>    # the resolved setting, and where it came from
 ```
 
 ## How to fix

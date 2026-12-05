@@ -14,7 +14,7 @@ A property is not read off a parenthesized `await` (`(await x).y`).
 
 **Why:** The parentheses are easy to misplace and hard to read; a destructuring or a variable says the same plainly.
 
-```codelaw
+```snipe
 
 match:
   kind: member_expression

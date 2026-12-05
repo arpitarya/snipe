@@ -14,7 +14,7 @@ A `for` loop over a dict (`d`, `d.keys()`, `d.values()`, `d.items()`) does not a
 
 **Why:** Python raises `RuntimeError: dictionary changed size during iteration`.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

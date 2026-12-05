@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python raises `TypeError: C() accepts N positional sub-patterns (M given)` when the `case` is reached.
 
-```codelaw
+```snipe
 native: py/too-many-positional-sub-patterns
 ```
 

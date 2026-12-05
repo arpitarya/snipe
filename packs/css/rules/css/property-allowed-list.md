@@ -16,7 +16,7 @@ Every property is in the `list` option. With no option set, the rule does nothin
 
 **Why:** A project keeps to the subset of CSS it has agreed on.
 
-```codelaw
+```snipe
 native: css/property-allowed-list
 ```
 

@@ -3,10 +3,10 @@
 
 Two signals, both public and both sent by people who chose to:
 
-- **code** — `.codelaw/rules/**.md` files on public GitHub whose
+- **code** — `.snipe/rules/**.md` files on public GitHub whose
   `ported_from:` names a source rule: projects that ported it themselves
-  with the `codelaw-port-rule` skill (`gh search code`);
-- **issues** — issues on arpitarya/codelaw titled `port: <tool>/<rule>` or
+  with the `snipe-port-rule` skill (`gh search code`);
+- **issues** — issues on arpitarya/snipe titled `port: <tool>/<rule>` or
   labelled `ported-rule`: the skill's opt-in share prompt (`gh search issues`).
 
 One row per source rule: the repositories that carry a port, the issues that
@@ -29,7 +29,7 @@ import re
 import subprocess
 import sys
 
-REPO = "arpitarya/codelaw"
+REPO = "arpitarya/snipe"
 LABEL = "ported-rule"
 TITLE_RE = re.compile(r"^\s*port:\s*([A-Za-z0-9@._-]+(?:/[A-Za-z0-9@._-]+)*/[A-Za-z0-9@._-]+)\s*$", re.I)
 INLINE_RE = re.compile(r"^ported_from:\s*\[([^\]]*)\]", re.M)
@@ -67,7 +67,7 @@ def table(raw):
 
     for f in raw.get("code", []):
         if f.get("repo") == REPO:
-            continue  # codelaw's own fixtures are not demand
+            continue  # snipe's own fixtures are not demand
         for source in f.get("ported_from") or ported_from(f.get("text", "")):
             r = row(source)
             r["repos"].add(f["repo"])
@@ -124,7 +124,7 @@ def fetch(limit, dates):
     code = []
     for h in hits:
         path = h.get("path", "")
-        if "/.codelaw/rules/" not in "/" + path:
+        if "/.snipe/rules/" not in "/" + path:
             continue
         repo = h["repository"]["nameWithOwner"]
         fragments = "\n".join(m.get("fragment", "") for m in h.get("textMatches") or [])
@@ -150,12 +150,12 @@ def fetch(limit, dates):
 
 SAMPLE = {
     "code": [
-        {"repo": "a/web", "path": ".codelaw/rules/a/no-nested-ternary.md",
+        {"repo": "a/web", "path": ".snipe/rules/a/no-nested-ternary.md",
          "text": "---\nid: a/no-nested-ternary\nported_from: [eslint/no-nested-ternary]\n---\n", "first_seen": "2026-11-02T10:00:00Z"},
-        {"repo": "b/app", "path": "tools/.codelaw/rules/b/ternary.md",
+        {"repo": "b/app", "path": "tools/.snipe/rules/b/ternary.md",
          "text": "ported_from:\n  - eslint/no-nested-ternary\n  - 'biome/noNestedTernary'\n"},
-        {"repo": "b/app", "path": ".codelaw/rules/b/glob.md", "ported_from": ["pylint/global-statement"]},
-        {"repo": REPO, "path": "fixtures/port-rule/.codelaw/rules/acme/no-important.md",
+        {"repo": "b/app", "path": ".snipe/rules/b/glob.md", "ported_from": ["pylint/global-statement"]},
+        {"repo": REPO, "path": "fixtures/port-rule/.snipe/rules/acme/no-important.md",
          "ported_from": ["stylelint/declaration-no-important"]},
     ],
     "issues": [

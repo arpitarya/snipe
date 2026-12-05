@@ -13,7 +13,7 @@ A CommonJS module writes its exports through `module.exports`, not the `exports`
 
 **Why:** Two names for one object invite the bug where `module.exports` is replaced and the properties set on `exports` silently go nowhere.
 
-```codelaw
+```snipe
 match:
   pattern: $E.$P
   inside:

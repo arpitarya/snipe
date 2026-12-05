@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `cwd` names what is meant.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

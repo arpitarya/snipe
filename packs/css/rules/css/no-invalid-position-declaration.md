@@ -14,7 +14,7 @@ A declaration sits inside a style rule, in an at-rule nested inside one, or in a
 
 **Why:** A declaration with no rule around it applies to nothing; the browser drops it.
 
-```codelaw
+```snipe
 native: css/no-invalid-position-declaration
 ```
 

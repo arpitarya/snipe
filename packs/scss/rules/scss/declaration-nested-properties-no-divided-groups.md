@@ -14,7 +14,7 @@ A block doesn't hold two nested-property groups with the same prefix.
 
 **Why:** The second group is easy to miss.
 
-```codelaw
+```snipe
 native: scss/declaration-nested-properties-no-divided-groups
 ```
 

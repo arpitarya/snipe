@@ -20,8 +20,8 @@ ball: done
 | 2 | Parser/rules: accept `:global(…)`, `:local(…)`, `composes:`, `:export {}`, `@value` — no `css/*` false positives | existing rules stay quiet | ✅ |
 | 3 | Project graph: an import of a module stylesheet binds its class names as exports; `styles.foo`, `styles["foo"]` and destructuring are uses | the join the rules need | ✅ |
 | 4 | Rules below, with cases across CSS and TS files | the checks | ✅ |
-| 5 | **A separate pack `css-modules`** — `@codelaw/rules-css-modules`, npm only (CSS Modules are a JS-bundler feature) — holding the `css-modules/*` rules; presets `css-modules/recommended` and `css-modules/strict`; amend L6 with W-62 | only projects using CSS Modules install it | ✅ |
-| 6 | `codelaw init` adds the pack when it finds `*.module.*` files | adoption | ✅ |
+| 5 | **A separate pack `css-modules`** — `@snipe/rules-css-modules`, npm only (CSS Modules are a JS-bundler feature) — holding the `css-modules/*` rules; presets `css-modules/recommended` and `css-modules/strict`; amend L6 with W-62 | only projects using CSS Modules install it | ✅ |
+| 6 | `snipe init` adds the pack when it finds `*.module.*` files | adoption | ✅ |
 
 **Arpit, 2026-10-26:** *"I want max lines rule for HTML CSS files as well. Research and create a work item for it. The CSS pack should work with SCSS, and CSS modules as well."*
 
@@ -56,7 +56,7 @@ ball: done
 - Detection: `*.module.css`, `*.module.scss` and `[css] modules` (globs), with `[css] modules_convention` (css-loader's `localsConvention`; `asIs` by default); the `[css]` section is root-only, validated, in the schema and in `config --print`.
 - The `css/*` rules read a module stylesheet in a module mode (`@value`, `composes:`, `:export {}`, `:import() {}` kept apart, `:global`/`:local` known): no `css/*` finding on the fixture's module syntax. Rules take `[css]` as a config section so a `[css] modules` glob reaches them.
 - The graph: `ModuleFacts` per stylesheet (text scan: local classes, `:global`/`:local`, `&-suffix`, `composes`, `:export`, `@value`), JS facts read `styles["x"]` and `const { x } = styles`, two queries (`module: { classes: unused | undefined }`).
-- The `css-modules` pack, npm only: five rules, `recommended` and `strict`; L6 to seventeen packs (fifteen npm, ten PyPI); `codelaw init` adds it for `*.module.*` files.
+- The `css-modules` pack, npm only: five rules, `recommended` and `strict`; L6 to seventeen packs (fifteen npm, ten PyPI); `snipe init` adds it for `*.module.*` files.
 
 ## Left
 

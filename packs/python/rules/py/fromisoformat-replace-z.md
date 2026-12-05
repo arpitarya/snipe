@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Since 3.11 `fromisoformat` accepts the `Z` suffix.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

@@ -12,7 +12,7 @@ A `finally:` whose body is only `pass` is removed (when the `try` keeps an `exce
 
 **Why:** It runs nothing.
 
-```codelaw
+```snipe
 match:
   kind: finally_clause
   regex: '^finally\s*:\s*(pass|\.\.\.)\s*$'

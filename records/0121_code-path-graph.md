@@ -3,7 +3,7 @@ type: Standing Record
 kind: component
 name: SR-CODE-PATH-GRAPH
 title: "SR-CODE-PATH-GRAPH (0121) — a code-path graph for JavaScript: proposed, its shape open"
-description: "Names the code-path graph — the routes through one JavaScript function across await, loops and try — as a graph codelaw will build, and leaves its shape to W-189's research."
+description: "Names the code-path graph — the routes through one JavaScript function across await, loops and try — as a graph snipe will build, and leaves its shape to W-189's research."
 status: proposed
 date: 2026-11-09
 feature: the JavaScript code-path graph
@@ -22,7 +22,7 @@ ratifies: "W-191 (2026-11-09): Arpit asked for the record now and its design fro
 go at an `await`, around a loop, into a `catch`. Two JavaScript rules need
 one — `js/require-atomic-updates` (a value read before an `await` and written
 after it) and `js/no-multiple-promise-resolver-calls` (`resolve` or `reject`
-reached twice). codelaw has no such graph for JavaScript yet.
+reached twice). snipe has no such graph for JavaScript yet.
 
 **This record is proposed, not accepted.** It names the graph so it has one
 home from the start. The research item W-189 proposes its shape; the decider
@@ -77,7 +77,7 @@ assignment (SR-PY-INFERENCE); JavaScript has none. Two ported rows wait on one.
 
 ### Reference (required)
 
-- [`crates/codelaw-semantic/src/py_flow.rs`](../crates/codelaw-semantic/src/py_flow.rs) — the nearest thing codelaw has: a flow pass over one Python scope.
+- [`crates/snipe-semantic/src/py_flow.rs`](../crates/snipe-semantic/src/py_flow.rs) — the nearest thing snipe has: a flow pass over one Python scope.
 - [`work/open/W-189-js-code-path-graph-research.md`](../work/open/W-189-js-code-path-graph-research.md) — the research.
 
 ### Veto condition
@@ -96,7 +96,7 @@ assignment (SR-PY-INFERENCE); JavaScript has none. Two ported rows wait on one.
 
 **Code**
 
-- [`crates/codelaw-semantic/src/py_flow.rs`](../crates/codelaw-semantic/src/py_flow.rs)
+- [`crates/snipe-semantic/src/py_flow.rs`](../crates/snipe-semantic/src/py_flow.rs)
 
 **Project docs**
 

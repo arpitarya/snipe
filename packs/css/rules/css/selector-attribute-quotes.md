@@ -12,7 +12,7 @@ The value in an attribute selector is quoted: `[type=text]` is `[type="text"]`.
 
 **Why:** A quoted value can hold any character.
 
-```codelaw
+```snipe
 native: css/selector-attribute-quotes
 ```
 

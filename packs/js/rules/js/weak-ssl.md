@@ -14,7 +14,7 @@ A TLS options object does not allow SSL 3, TLS 1.0 or TLS 1.1.
 
 **Why:** These versions have known attacks and are disabled by modern clients.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

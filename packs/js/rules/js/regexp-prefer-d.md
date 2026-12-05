@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The escape is shorter and plainer.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-d
 ```
 

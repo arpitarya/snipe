@@ -15,7 +15,7 @@ A test or hook callback takes no `done` parameter; asynchronous work is `async`/
 
 **Why:** A `done` that is never called times the test out, and an exception thrown before it is called is reported as a timeout, not as the error.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

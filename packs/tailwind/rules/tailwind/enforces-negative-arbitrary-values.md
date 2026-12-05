@@ -12,7 +12,7 @@ A negative arbitrary value is written `m-[-4px]`, not `-m-[4px]`.
 
 **Why:** Tailwind CSS v4 canonicalises the value form; the prefix form is an older spelling that mixes two ways of saying the same thing.
 
-```codelaw
+```snipe
 native: tailwind/enforces-negative-arbitrary-values
 ```
 

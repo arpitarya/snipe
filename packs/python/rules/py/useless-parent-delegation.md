@@ -13,7 +13,7 @@ A method whose whole body calls the parent's method of the same name with the sa
 
 **Why:** Inheritance already does that.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   all:

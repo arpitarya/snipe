@@ -14,7 +14,7 @@ A query is not described by an object written at the call. `useQuery`, `useInfin
 
 **Why:** A key written at each call site drifts from the key the query is fetched with, so an invalidation or a cache read silently misses. `queryOptions()` holds the key and the function in one place and types the data that comes back.
 
-```codelaw
+```snipe
 native: tanstack-query/prefer-query-options
 ```
 
@@ -124,4 +124,4 @@ function useTodos() {
 
 ## Differences from the source
 
-A QueryClient is recognised as upstream recognises it: a binding initialised by `useQueryClient()` or `new QueryClient()`, followed through `const` bindings and type assertions. A client that arrives as a parameter or a property is not found (codelaw has no type checker). Opt-in: upstream puts the rule in its `strict` preset only.
+A QueryClient is recognised as upstream recognises it: a binding initialised by `useQueryClient()` or `new QueryClient()`, followed through `const` bindings and type assertions. A client that arrives as a parameter or a property is not found (snipe has no type checker). Opt-in: upstream puts the rule in its `strict` preset only.

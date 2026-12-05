@@ -12,7 +12,7 @@ A new `Set`'s element count is read with `.size`, not by spreading it into an ar
 
 **Why:** `.size` is the count already kept; building an array only to measure it allocates for nothing.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "[...new Set($X)].length"

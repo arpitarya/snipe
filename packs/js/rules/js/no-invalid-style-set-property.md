@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The call does nothing and gives no error, so the style just doesn't apply.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, kind: member_expression, has: { field: property, regex: '^setProperty$' } }

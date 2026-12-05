@@ -12,7 +12,7 @@ The `other` parameter of `__eq__` and `__ne__` is annotated `object`, not `Any`.
 
 **Why:** `object` is what the protocol accepts; `Any` turns type checking off for the argument.
 
-```codelaw
+```snipe
 match:
   kind: type
   regex: '^(typing\.)?Any$'

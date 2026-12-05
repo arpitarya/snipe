@@ -14,7 +14,7 @@ Refs are objects or callbacks, never strings (`ref="input"`, `this.refs.input`).
 
 **Why:** String refs are legacy, slow, and removed in React 19.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_attribute

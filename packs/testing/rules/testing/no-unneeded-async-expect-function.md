@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The wrapper adds nothing: `resolves` and `rejects` already await the promise.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

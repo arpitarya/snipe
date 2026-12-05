@@ -14,7 +14,7 @@ A variable, function or parameter is not named after a word the language reserve
 
 **Why:** The name is a syntax error in strict mode and in modules.
 
-```codelaw
+```snipe
 
 match:
   kind: identifier

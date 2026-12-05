@@ -45,7 +45,7 @@ ball: done
 
 | DoD | what | state |
 |---|---|---|
-| 1 · rules | every kept rule has cases and a fix class; `codelaw test packs/tanstack-query` 0 failed | ✅ 13 rules, 304 checks, 0 failed |
+| 1 · rules | every kept rule has cases and a fix class; `snipe test packs/tanstack-query` 0 failed | ✅ 13 rules, 304 checks, 0 failed |
 | 2 · corpus | `corpus.py run --pack tanstack-query` 0 failed; each new rule's count recorded | ✅ 0 failed; counts in §Corpus and `packs/tanstack-query/corpus.toml` |
 | 3 · docs | pack README, CHANGELOG, `docs-sync.py --check` | ✅ 11 packs, 446 rules |
 
@@ -85,7 +85,7 @@ and one `suspense: true` in a `query-core` test, which led to dropping `suspense
 gone, all six are in `tanstack-query/recommended` (13 rules; `no-mutating-set-query-data` at `warn`, the
 rest `error`).
 
-**For the decider:** `codelaw init` adds this pack for `react-query` (v3) and any `@tanstack/react-query`,
+**For the decider:** `snipe init` adds this pack for `react-query` (v3) and any `@tanstack/react-query`,
 v4 included; on v4 code `object-syntax` and the two `v4-options` rules report every v4 call, correctly for
 v5 but loudly for a repo not yet migrated. Not a blocker; named so the preset's reach is a choice.
 
@@ -95,4 +95,4 @@ None.
 
 ## Record affected
 
-[SR-RULE-PACKS](../../records/0101_rule-packs.md) (the pack's rule list) · [SR-ARCHITECTURE](../../records/0108_architecture.md) 15b (`codelaw-native`).
+[SR-RULE-PACKS](../../records/0101_rule-packs.md) (the pack's rule list) · [SR-ARCHITECTURE](../../records/0108_architecture.md) 15b (`snipe-native`).

@@ -14,7 +14,7 @@ A JSX `id` attribute is not a string literal (`id="name"` or `id={"name"}`). Beh
 
 **Why:** A component can be rendered twice on one page, and the second copy then repeats the id: labels, anchors and ARIA references point at the wrong element. `useId()` gives each copy its own.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   all:

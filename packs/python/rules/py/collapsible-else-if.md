@@ -13,7 +13,7 @@ An `else:` whose only statement is an `if` (with a one-statement body and no `el
 
 **Why:** `elif` flattens the nesting.
 
-```codelaw
+```snipe
 match:
   kind: else_clause
   has:

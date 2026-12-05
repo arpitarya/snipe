@@ -14,7 +14,7 @@ A function's `**kwargs` has a type annotation: `**options: str`.
 
 **Why:** An annotated parameter lets a type checker check every call, and tells the reader what to pass.
 
-```codelaw
+```snipe
 match:
   kind: dictionary_splat_pattern
   inside: {kind: parameters, inside: {kind: function_definition}}

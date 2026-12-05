@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `capture_output` says it directly.
 
-```codelaw
+```snipe
 match:
   pattern: subprocess.run($C, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 message: "Write `capture_output=True`"

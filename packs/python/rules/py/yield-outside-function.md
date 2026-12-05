@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** Outside a function they are a `SyntaxError`.
 
-```codelaw
+```snipe
 native: py/yield-outside-function
 ```
 
@@ -42,4 +42,4 @@ def numbers():
 
 ## Differences from the source
 
-Ruff allows a top-level `await` in notebooks; codelaw doesn't lint notebooks.
+Ruff allows a top-level `await` in notebooks; snipe doesn't lint notebooks.

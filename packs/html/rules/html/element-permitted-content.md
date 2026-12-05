@@ -14,7 +14,7 @@ Each element contains only the elements its content model allows: no `<div>` ins
 
 **Why:** Browsers repair forbidden nesting by moving elements, so the DOM differs from the markup and styles and scripts miss.
 
-```codelaw
+```snipe
 native: html/element-permitted-content
 ```
 

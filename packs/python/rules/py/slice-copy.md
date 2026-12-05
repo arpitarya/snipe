@@ -13,7 +13,7 @@ A full-slice copy `x[:]` assigned to a name is written `x.copy()`.
 
 **Why:** `copy` names the operation.
 
-```codelaw
+```snipe
 match:
   kind: subscript
   pattern: $X[:]

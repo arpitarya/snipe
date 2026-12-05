@@ -14,7 +14,7 @@ A style rule at the top of a stylesheet, or in a block that is not inside `@laye
 
 **Why:** Rules outside every layer beat the rules in any layer, whatever their specificity, so one stray selector overrides the whole layer order.
 
-```codelaw
+```snipe
 match:
   kind: rule_set
   not:

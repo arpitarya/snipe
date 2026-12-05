@@ -13,7 +13,7 @@ A JSX child is not written `{x && <El />}` with a left side that may be a number
 
 **Why:** `{count && <Badge />}` shows a stray `0` when the count is zero, and on React Native it crashes.
 
-```codelaw
+```snipe
 match:
   kind: jsx_expression
   inside: { kind: jsx_element }

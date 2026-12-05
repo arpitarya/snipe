@@ -14,7 +14,7 @@ A property whose value is one keyword from a fixed set — `position`, `display`
 
 **Why:** The browser drops a declaration whose value it does not recognise.
 
-```codelaw
+```snipe
 native: css/declaration-property-value-no-unknown
 ```
 
@@ -62,4 +62,4 @@ a {
 
 ## Differences from the source
 
-Checks single-keyword values of about forty keyword-valued properties, from a table written for this pack; stylelint validates every value against the full CSSTree grammar, whose data derives from MDN data (CC0), which codelaw does not ship.
+Checks single-keyword values of about forty keyword-valued properties, from a table written for this pack; stylelint validates every value against the full CSSTree grammar, whose data derives from MDN data (CC0), which snipe does not ship.

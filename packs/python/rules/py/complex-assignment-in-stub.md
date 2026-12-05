@@ -15,7 +15,7 @@ A stub does not chain assignments (`a = b = 1`), unpack (`a, b = 1, 2`) or assig
 
 **Why:** Type checkers read only a simple `name: type` or `name = value` in a stub.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   any:

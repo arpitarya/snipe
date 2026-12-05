@@ -14,7 +14,7 @@ A `raise` builds an exception with a message of several words as its first argum
 
 **Why:** The same message is retyped at each `raise` and drifts; a class that builds it keeps one wording and lets a handler read the values.
 
-```codelaw
+```snipe
 match:
   kind: call
   inside: {kind: raise_statement}

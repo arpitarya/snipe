@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The built-in parser already handles the cases the split misses.
 
-```codelaw
+```snipe
 utils:
   pipeline:
     any:

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Vitest hoists these calls to the top of the file whatever their position; written inside a test they read as if they ran there.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

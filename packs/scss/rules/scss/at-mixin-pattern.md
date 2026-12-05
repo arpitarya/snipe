@@ -15,14 +15,14 @@ Mixin names match a pattern, kebab-case by default.
 
 **Why:** A consistent scheme makes names predictable across a codebase.
 
-```codelaw
+```snipe
 native: scss/at-mixin-pattern
 ```
 
 ## How to fix
 
-1. `codelaw fix` renames the mixin to kebab-case here and in every `@include` of it.
-2. Where the rename is a suggestion, check the diff and accept it with `codelaw fix --unsafe`.
+1. `snipe fix` renames the mixin to kebab-case here and in every `@include` of it.
+2. Where the rename is a suggestion, check the diff and accept it with `snipe fix --unsafe`.
 3. A pattern that isn't kebab-case, or a new name already taken, offers no rename: rename it by hand.
 
 ## Examples

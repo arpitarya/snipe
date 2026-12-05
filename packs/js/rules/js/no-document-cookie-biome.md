@@ -14,7 +14,7 @@ Cookies are not set by assigning to `document.cookie`.
 
 **Why:** The string format is easy to get wrong (encoding, attributes) and each assignment silently sets one cookie; the Cookie Store API or a helper says what it does.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: document.cookie = $V

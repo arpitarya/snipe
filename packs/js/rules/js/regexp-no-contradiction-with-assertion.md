@@ -13,7 +13,7 @@ An optional element right after a `\b` or `\B` either can never match there or m
 
 **Why:** The quantifier claims a choice the assertion has already made.
 
-```codelaw
+```snipe
 native: js/regexp-no-contradiction-with-assertion
 ```
 

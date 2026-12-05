@@ -13,7 +13,7 @@ The non-null assertion operator `!` is not used.
 
 **Why:** It silences the compiler's null check instead of handling the null.
 
-```codelaw
+```snipe
 match:
   kind: non_null_expression
   not: { inside: { kind: assignment_expression, field: left } }

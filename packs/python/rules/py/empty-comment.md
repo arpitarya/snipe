@@ -4,7 +4,7 @@ title: "No empty comments"
 languages: [python]
 fix: auto
 on_edit: false
-fix_reason: "Deletes a placeholder still being filled in, so save and the agent hook leave it for codelaw fix."
+fix_reason: "Deletes a placeholder still being filled in, so save and the agent hook leave it for snipe fix."
 stability: preview
 ported_from: [ruff/PLR2044]
 since: 0.5.0
@@ -14,7 +14,7 @@ A comment with no text after `#` is removed.
 
 **Why:** It says nothing.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '^#\s*$'

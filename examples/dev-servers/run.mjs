@@ -3,10 +3,10 @@
 //   node examples/dev-servers/run.mjs <vite|webpack|rspack|next|next-turbopack> --dist dist
 // It copies examples/dev-servers/<host> into a temp directory, installs the host
 // THERE (L11: no host is in any manifest or lockfile of this repo — the example
-// folders carry no package.json), installs the plugin and `@codelaw/rules-js`
+// folders carry no package.json), installs the plugin and `@snipe/rules-js`
 // from the release tarballs in <dist>/npm, starts the dev server, saves a file
 // holding a `debugger`, and times the save to the finding. Node >= 22, no deps.
-// Pins: the HOSTS table below; CODELAW_EXAMPLE_<HOST>=<range> overrides one.
+// Pins: the HOSTS table below; SNIPE_EXAMPLE_<HOST>=<range> overrides one.
 import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -44,22 +44,22 @@ const tgz = (stem) => {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const work = mkdtempSync(join(tmpdir(), `codelaw-example-${name}-`));
+const work = mkdtempSync(join(tmpdir(), `snipe-example-${name}-`));
 let child;
 let ok = false;
 try {
   const app = join(work, "app");
   cpSync(join(here, host.dir), app, { recursive: true });
-  const deps = Object.fromEntries(Object.entries(host.deps).map(([k, v]) => [k, process.env[`CODELAW_EXAMPLE_${k.replace(/\W/g, "_").toUpperCase()}`] ?? v]));
-  writeFileSync(join(app, "package.json"), JSON.stringify({ name: "codelaw-example", private: true, type: "module", dependencies: deps }, null, 2));
+  const deps = Object.fromEntries(Object.entries(host.deps).map(([k, v]) => [k, process.env[`SNIPE_EXAMPLE_${k.replace(/\W/g, "_").toUpperCase()}`] ?? v]));
+  writeFileSync(join(app, "package.json"), JSON.stringify({ name: "snipe-example", private: true, type: "module", dependencies: deps }, null, 2));
   // the binary: out of the linux-x64-gnu CLI tarball of the same run (L6 decision 2)
   const unpack = join(work, "bin");
   sh("mkdir", ["-p", unpack]);
-  sh("tar", ["-xzf", tgz("codelaw-cli-linux-x64-gnu"), "-C", unpack]);
-  const binary = join(unpack, "package", "codelaw");
+  sh("tar", ["-xzf", tgz("snipe-cli-linux-x64-gnu"), "-C", unpack]);
+  const binary = join(unpack, "package", "snipe");
   if (!existsSync(binary)) throw new Error(`no binary at ${binary}`);
-  sh("npm", ["install", "--no-audit", "--no-fund", "--no-package-lock", tgz(`codelaw-${host.plugin}`), tgz("codelaw-rules-js")], { cwd: app });
-  const env = { ...process.env, CODELAW_BINARY: binary, CODELAW_CACHE_DIR: join(work, "cache"), NEXT_TELEMETRY_DISABLED: "1", FORCE_COLOR: "0", CI: "1" };
+  sh("npm", ["install", "--no-audit", "--no-fund", "--no-package-lock", tgz(`snipe-${host.plugin}`), tgz("snipe-rules-js")], { cwd: app });
+  const env = { ...process.env, SNIPE_BINARY: binary, SNIPE_CACHE_DIR: join(work, "cache"), NEXT_TELEMETRY_DISABLED: "1", FORCE_COLOR: "0", CI: "1" };
 
   let out = "";
   child = spawn(join(app, "node_modules", ".bin", host.bin[0]), host.bin.slice(1), { cwd: app, env, stdio: ["ignore", "pipe", "pipe"] });
@@ -73,7 +73,7 @@ try {
     }
   };
   // up: the server answers, and the plugin has printed its first (clean) report
-  await waitFor(() => /\[codelaw\]/.test(out) || /ready|Local:|compiled|Ready/i.test(out), 180_000, "the dev server to start");
+  await waitFor(() => /\[snipe\]/.test(out) || /ready|Local:|compiled|Ready/i.test(out), 180_000, "the dev server to start");
   for (let i = 0; i < 1200; i++) {
     try {
       if ((await fetch(host.url)).status < 500) break;

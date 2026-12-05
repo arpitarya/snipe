@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Entries live in the collection, not in properties: a bracket write is lost to `has()`, `get()` and iteration, and a bracket read returns `undefined`.
 
-```codelaw
+```snipe
 native: js/no-collection-bracket-access
 ```
 

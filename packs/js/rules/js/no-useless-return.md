@@ -12,7 +12,7 @@ A function does not end with a bare `return;`.
 
 **Why:** The function returns there anyway.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: '^return\s*;?$'

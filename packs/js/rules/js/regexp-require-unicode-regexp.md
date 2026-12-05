@@ -13,7 +13,7 @@ A regular expression has the `u` (or `v`) flag.
 
 **Why:** It reads code points, not halves of them, and rejects mistaken escapes.
 
-```codelaw
+```snipe
 native: js/regexp-require-unicode-regexp
 ```
 

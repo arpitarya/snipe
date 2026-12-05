@@ -14,7 +14,7 @@ A function the file declares (a name, not a member) that is called with `new` in
 
 **Why:** A function is either a constructor or not: one of the two calls does something other than the author thinks.
 
-```codelaw
+```snipe
 native: js/inconsistent-function-call
 ```
 

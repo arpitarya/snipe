@@ -13,7 +13,7 @@ A `for` loop iterates a name bound once to a set (a `{1, 2}` display, a set comp
 
 **Why:** Python raises `RuntimeError: Set changed size during iteration`, or skips elements.
 
-```codelaw
+```snipe
 native: py/modified-iterating-set
 ```
 

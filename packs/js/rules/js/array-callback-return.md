@@ -14,7 +14,7 @@ A block-bodied callback passed to an array method that uses its return value —
 
 **Why:** Without a `return` the callback gives `undefined`, so `map` fills the array with it and `filter` keeps nothing.
 
-```codelaw
+```snipe
 utils:
   boundary:
     any:

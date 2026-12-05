@@ -16,7 +16,7 @@ An `except` that catches everything (bare, `Exception` or `BaseException`) does 
 
 **Why:** A failure that is dropped hides a broken check or a failed login step, and the code goes on as though it had worked (CWE-703).
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: except_clause }

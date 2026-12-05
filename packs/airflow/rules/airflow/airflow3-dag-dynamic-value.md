@@ -14,7 +14,7 @@ A DAG's `start_date` and similar arguments are not computed from the current tim
 
 **Why:** The file is parsed again and again; a `start_date` of `datetime.now()` moves each time, so the DAG never runs as scheduled.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   all:

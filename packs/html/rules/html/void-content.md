@@ -13,7 +13,7 @@ Void elements (`<br>`, `<img>`, `<input>`, `<meta>`, …) are written without an
 
 **Why:** They can't have content; browsers ignore most such end tags, and read `</br>` and `</p>` as new elements.
 
-```codelaw
+```snipe
 native: html/void-content
 ```
 

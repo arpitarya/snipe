@@ -12,7 +12,7 @@ Box shorthands such as `margin`, `padding`, `inset`, `gap` and `border-radius` g
 
 **Why:** The shorter form says the same thing.
 
-```codelaw
+```snipe
 native: css/shorthand-property-no-redundant-values
 ```
 

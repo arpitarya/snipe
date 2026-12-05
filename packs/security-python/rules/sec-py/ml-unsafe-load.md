@@ -13,7 +13,7 @@ since: 0.2.0
 
 **Why:** Each one unpickles the file, so a model or dataset from anywhere else runs code on load (CWE-502).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX |
-| **Turned on by** | `codelaw:js/recommended` at `error` · `codelaw:js/sonarjs` at `error` |
+| **Turned on by** | `snipe:js/recommended` at `error` · `snipe:js/sonarjs` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | `env`, `globals`, `typeof` |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (where a project module exports the name, the fix imports it from there (the nearest first; choices when several do); a diff to accept, as the right declaration may be a local or an environment instead. A name no project module exports offers no fix (SR-MULTI-FILE-FIXES)) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (where a project module exports the name, the fix imports it from there (the nearest first; choices when several do); a diff to accept, as the right declaration may be a local or an environment instead. A name no project module exports offers no fix (SR-MULTI-FILE-FIXES)) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.1.0 |
 | **Ported from** | `eslint/no-undef`, `eslint-plugin-sonarjs/no-implicit-global`, `eslint-plugin-sonarjs/no-reference-error` |
@@ -28,26 +28,26 @@ that line runs.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**Then extend a preset that turns it on** — `codelaw:js/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:js/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/recommended"]
+extends = ["snipe:js/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -125,7 +125,7 @@ typeof = true
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -143,7 +143,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -157,13 +157,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/no-undef" = { severity = "warn", options = { env = ["shared-node-browser"] } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/no-undef": {"severity": "warn", "options": {"env": ["shared-node-browser"]}}
     }
@@ -173,15 +173,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/no-undef: <reason>`
-- **Dated:** `// codelaw-ignore js/no-undef expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/no-undef: <reason>`
+- **Dated:** `// snipe-ignore js/no-undef expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/no-undef --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/no-undef --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -189,14 +189,14 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/no-undef          # what it wants, why, how to fix
-codelaw check --rule js/no-undef     # only this rule
-codelaw config --print --for <file>  # the resolved setting, and where it came from
+snipe explain js/no-undef          # what it wants, why, how to fix
+snipe check --rule js/no-undef     # only this rule
+snipe config --print --for <file>  # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Where an import is offered, check it and accept it: `codelaw fix --unsafe` (with choices, pick the module).
+1. Where an import is offered, check it and accept it: `snipe fix --unsafe` (with choices, pick the module).
 2. If it's a typo, correct the name.
 3. If it's a global of the runtime (browser, Node), add that environment to the rule's `env` option.
 

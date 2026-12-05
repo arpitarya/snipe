@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 consistent-each-for,port,,testing,test/consistent-each-for,manual,P2,C,none,,,
 consistent-test-filename,port,,testing,test/consistent-test-filename,manual,P2,C,none,,,
 consistent-test-it,same-as,,,,,,,auto,,,the same rule as eslint-plugin-jest/consistent-test-it: counted there

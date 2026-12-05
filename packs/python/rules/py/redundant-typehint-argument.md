@@ -12,7 +12,7 @@ A variable annotation names one type twice in a union — `x: int | int`, `x: Un
 
 **Why:** The repeat adds nothing to the type and suggests a different type was meant.
 
-```codelaw
+```snipe
 match:
   any:
     - {kind: binary_operator, all: [{pattern: $A | $A}, {pattern: $U}]}

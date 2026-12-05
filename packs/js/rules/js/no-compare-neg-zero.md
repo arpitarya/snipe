@@ -13,7 +13,7 @@ Code doesn't compare a value with `-0` using `==`, `===`, `<` or the other compa
 
 **Why:** These operators treat `-0` and `0` as equal, so the comparison doesn't test what it says.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   all:

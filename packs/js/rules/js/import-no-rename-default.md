@@ -15,7 +15,7 @@ A default import (`import x from "./m"`, or `import { default as x } from "./m"`
 
 **Why:** a default export has no name at the import, so the name each importer picks is the only name the thing has; one module imported under three names is three names to search for.
 
-```codelaw
+```snipe
 graph:
   import:
     default_name: differs

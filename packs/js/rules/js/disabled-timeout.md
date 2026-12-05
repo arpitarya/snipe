@@ -14,7 +14,7 @@ A Mocha test does not turn its timeout off with `this.timeout(0)`.
 
 **Why:** A hanging test then blocks CI until the job itself is killed.
 
-```codelaw
+```snipe
 
 match:
   pattern: this.timeout(0)

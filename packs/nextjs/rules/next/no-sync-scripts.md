@@ -13,7 +13,7 @@ A `<script>` with a `src` is `async` or `defer` (or a module).
 
 **Why:** A synchronous script blocks the page from rendering until it has downloaded and run.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

@@ -14,7 +14,7 @@ An SQL statement passed to `prepare()` or `exec()` (`node:sqlite`, better-sqlite
 
 **Why:** An interpolated value becomes SQL, so a quote in it changes the statement: SQL injection.
 
-```codelaw
+```snipe
 match:
   pattern: "$DB.$M($T)"
 constraints:

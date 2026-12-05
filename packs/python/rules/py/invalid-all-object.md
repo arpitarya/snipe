@@ -13,7 +13,7 @@ Every item of `__all__` is a string, not the object itself.
 
 **Why:** `from module import *` raises TypeError on a non-string item.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

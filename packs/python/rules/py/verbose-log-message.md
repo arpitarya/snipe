@@ -14,7 +14,7 @@ Inside `except … as e:`, a `.exception(...)` logging call does not pass `e` ag
 
 **Why:** The exception's text then appears twice in the log line.
 
-```codelaw
+```snipe
 match:
   kind: call
   inside:

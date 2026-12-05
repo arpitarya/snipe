@@ -13,7 +13,7 @@ A class that subclasses a `namedtuple(...)` call defines `__slots__`.
 
 **Why:** Without it every instance carries a `__dict__`, losing the namedtuple's compactness.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   has: {field: superclasses, regex: '^\(\s*(collections\.)?namedtuple\('}

@@ -13,7 +13,7 @@ Names that NumPy 2.0 removed from the main namespace are not used.
 
 **Why:** Code that uses them fails on import or at the call under NumPy 2.
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: np.$_F

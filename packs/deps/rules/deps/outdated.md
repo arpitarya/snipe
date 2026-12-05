@@ -9,7 +9,7 @@ stability: preview
 since: 0.3.0
 ---
 
-Each dependency of a `package.json` (`dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies`) and of a `pyproject.toml` (`[project] dependencies`, `[project.optional-dependencies]`, `[dependency-groups]`) is compared with `.codelaw/deps-snapshot.json`, the registry facts `codelaw deps refresh` wrote. The rule reads only that file and the lockfiles; it never reads a registry, so `check` gives the same answer offline. With no snapshot, nothing is reported.
+Each dependency of a `package.json` (`dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies`) and of a `pyproject.toml` (`[project] dependencies`, `[project.optional-dependencies]`, `[dependency-groups]`) is compared with `.snipe/deps-snapshot.json`, the registry facts `snipe deps refresh` wrote. The rule reads only that file and the lockfiles; it never reads a registry, so `check` gives the same answer offline. With no snapshot, nothing is reported.
 
 The version in use is the lockfile's (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `uv.lock` or `poetry.lock`, beside the manifest or above it), else the one the range starts from. The latest is the highest stable version in the snapshot — by semver for npm, PEP 440 for Python — that is not deprecated or yanked and is at least `[deps] min_release_age` old on the snapshot's `fetched` date.
 
@@ -26,13 +26,13 @@ The fix moves the range's version to the latest and keeps its operator: `^`, `~`
 
 **Why:** A dependency left behind stops getting fixes and security patches, and the jump grows with every release; a deprecated or yanked version was withdrawn by its own maintainers.
 
-```codelaw
+```snipe
 native: deps/outdated
 ```
 
 ## How to fix
 
-1. Run `codelaw fix --unsafe` to move the range to the latest version, or edit the version by hand.
+1. Run `snipe fix --unsafe` to move the range to the latest version, or edit the version by hand.
 2. Run your package manager's install (`npm install`, `uv lock`, …) so the lockfile follows.
 3. For a major version, read the package's changelog and update the code that uses it.
 4. If the project must stay on this version, add the package to `[deps] ignore`, with an `expires` date when the stay is temporary.
@@ -44,7 +44,7 @@ native: deps/outdated
 #### Don't
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-25",
   "packages": {
@@ -62,7 +62,7 @@ native: deps/outdated
 #### Do
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-25",
   "packages": {
@@ -82,7 +82,7 @@ native: deps/outdated
 #### Don't
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-25",
   "packages": {
@@ -98,7 +98,7 @@ dependencies = ["django~=4.2"]
 #### Do
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 {
   "fetched": "2026-10-25",
   "packages": {

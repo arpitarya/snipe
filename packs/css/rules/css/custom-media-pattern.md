@@ -15,13 +15,13 @@ The name of each `@custom-media` (after `--`) matches a pattern, kebab-case by d
 
 **Why:** A consistent naming scheme makes names predictable across a codebase.
 
-```codelaw
+```snipe
 native: css/custom-media-pattern
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the custom media and every query that uses it (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the custom media and every query that uses it (the diff names each file).
 2. A pattern that isn't kebab-case, or a new name already taken, offers no rename: rename it by hand.
 
 ## Examples

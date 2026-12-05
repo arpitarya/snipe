@@ -14,7 +14,7 @@ A component (an element whose name is capitalised or dotted) is not passed `clas
 
 **Why:** A component that accepts arbitrary classes and styles has no stable look: every caller can restyle its insides.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^(className|style)\b'

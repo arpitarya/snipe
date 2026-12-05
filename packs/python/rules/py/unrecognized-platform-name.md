@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** A misspelt or unknown platform makes the branch dead for every checker.
 
-```codelaw
+```snipe
 match:
   kind: string
   pattern: $S

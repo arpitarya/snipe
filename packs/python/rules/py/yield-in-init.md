@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A generator `__init__` returns a generator, and creating the object raises TypeError.
 
-```codelaw
+```snipe
 match:
   kind: yield
   inside:

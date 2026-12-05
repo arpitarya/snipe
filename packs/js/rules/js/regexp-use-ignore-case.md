@@ -12,7 +12,7 @@ A pattern whose every class lists both cases of the same letters (`[a-zA-Z]`) us
 
 **Why:** The flag says it once.
 
-```codelaw
+```snipe
 native: js/regexp-use-ignore-case
 ```
 

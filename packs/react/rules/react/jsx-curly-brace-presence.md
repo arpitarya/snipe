@@ -12,7 +12,7 @@ A prop whose value is a string literal in braces (`title={"Save"}`) is written a
 
 **Why:** The braces add nothing to a fixed string, and the plain form is what the rest of the markup uses.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: jsx_attribute

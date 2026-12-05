@@ -4,7 +4,7 @@ title: "Every positional argument to `.format` is used"
 languages: [python]
 fix: auto
 on_edit: false
-fix_reason: "Deletes a name a draft may be about to use, so save and the agent hook leave it for codelaw fix."
+fix_reason: "Deletes a name a draft may be about to use, so save and the agent hook leave it for snipe fix."
 stability: preview
 ported_from: [ruff/F523, pylint/unused-format-string-argument]
 since: 0.1.0
@@ -14,7 +14,7 @@ A `.format()` call has no positional arguments the string never refers to.
 
 **Why:** An extra argument is usually a missing `{}` field.
 
-```codelaw
+```snipe
 native: py/format-unused-positional-argument
 ```
 

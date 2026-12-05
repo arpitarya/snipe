@@ -15,7 +15,7 @@ A private type alias in a stub is not named with a `T` suffix (`_FooT`), which i
 
 **Why:** A reader takes `_FooT` for a type variable.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

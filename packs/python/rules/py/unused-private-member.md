@@ -14,7 +14,7 @@ A class defines a name-mangled member — a method, a class variable, or an attr
 
 **Why:** A private member nothing reads is dead code, and its name cannot be reached from a subclass or from outside the class.
 
-```codelaw
+```snipe
 native: py/unused-private-member
 ```
 

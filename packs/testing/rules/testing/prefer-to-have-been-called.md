@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** It says what is meant, and the failure message lists the calls that were made.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

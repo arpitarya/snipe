@@ -13,7 +13,7 @@ A test file that calls one of Vitest's globals (`describe`, `it`, `test`, `suite
 
 **Why:** With `globals: false` (Vitest's default) the names are not defined at run time, and an import makes the dependency visible to the editor and the type checker.
 
-```codelaw
+```snipe
 native: testing/prefer-importing-vitest-globals
 ```
 

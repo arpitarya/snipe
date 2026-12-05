@@ -12,7 +12,7 @@ A simple array type is written `T[]`, not `Array<T>` (and `readonly T[]`, not `R
 
 **Why:** One spelling for one type reads faster; `T[]` is the one TypeScript prints.
 
-```codelaw
+```snipe
 match:
   kind: generic_type
   all:

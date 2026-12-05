@@ -12,7 +12,7 @@ A `for` loop with no initialiser and no update is written as `while`.
 
 **Why:** `while` says the same with less punctuation.
 
-```codelaw
+```snipe
 
 match:
   kind: for_statement

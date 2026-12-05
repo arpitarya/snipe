@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** Without a size limit one request fills the disk or memory, and without a filter any file type is stored and may later be served as a page or run (CWE-434, CWE-770).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: multer($$$ARGS)

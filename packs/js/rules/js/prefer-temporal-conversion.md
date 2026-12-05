@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The conversion method keeps every field, including the sub-millisecond ones and the calendar, that a rebuild by hand can drop.
 
-```codelaw
+```snipe
 native: js/prefer-temporal-conversion
 ```
 

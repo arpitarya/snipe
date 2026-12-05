@@ -13,7 +13,7 @@ An `<iframe>` whose `src` is on another origin does not list `camera`, `micropho
 
 **Why:** The framed site gets the permission prompt, with the page's name on it, and whatever that site serves later inherits the grant.
 
-```codelaw
+```snipe
 native: sec-html/iframe-allow-powerful
 ```
 

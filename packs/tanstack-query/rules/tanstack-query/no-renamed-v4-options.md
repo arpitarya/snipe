@@ -15,7 +15,7 @@ and `throwOnError`, not `useErrorBoundary`.
 Query v5: "Rename `cacheTime` to `gcTime`" and "The `useErrorBoundary` option has been renamed to
 `throwOnError`".*
 
-```codelaw
+```snipe
 native: tanstack-query/no-renamed-v4-options
 ```
 
@@ -139,7 +139,7 @@ useQuery({
 
 ## Differences from the source
 
-The source is TanStack Query v5's migration guide, not a lint rule. codelaw reads option objects written
+The source is TanStack Query v5's migration guide, not a lint rule. snipe reads option objects written
 in place: an options object built elsewhere and passed by name is not checked. A hook or helper is
 recognised only when it is imported from a `@tanstack/*-query` package; a QueryClient method
 (`prefetchQuery`, `fetchQuery`, `ensureQueryData`, the infinite variants, `setQueryDefaults`,

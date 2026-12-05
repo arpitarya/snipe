@@ -16,7 +16,7 @@ ball: cowork
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Read prior art: ESLint's code-path analysis, codelaw's Python flow pass | what such a graph holds | ⏳ |
+| 1 | Read prior art: ESLint's code-path analysis, snipe's Python flow pass | what such a graph holds | ⏳ |
 | 2 | Propose two or three shapes, each with its cost against L8 | a choice the decider can make | ⏳ |
 | 3 | The decider picks a shape | SR-CODE-PATH-GRAPH accepted | 🔴 decider decides |
 
@@ -32,7 +32,7 @@ A proposal for the graph `js/require-atomic-updates` and `js/no-multiple-promise
 
 | DoD | what | state |
 |---|---|---|
-| 1 · prior art | ESLint's code-path analysis, the Python flow pass (`crates/codelaw-semantic/src/py_flow.rs`), what others ship | ⏳ |
+| 1 · prior art | ESLint's code-path analysis, the Python flow pass (`crates/snipe-semantic/src/py_flow.rs`), what others ship | ⏳ |
 | 2 · proposal | a proposal in `work/proposals/`, two or three options with their cost | ⏳ |
 | 3 · record | SR-CODE-PATH-GRAPH filled in on the decider's pick | ⏳ |
 

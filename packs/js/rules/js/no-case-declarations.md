@@ -14,7 +14,7 @@ A `let`, `const`, `function` or `class` inside a `case` sits in a block `{ … }
 **Why:** Declarations in a case are scoped to the whole `switch`, so another case can see them
 uninitialised.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: lexical_declaration

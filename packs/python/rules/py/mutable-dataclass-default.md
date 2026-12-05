@@ -13,7 +13,7 @@ A dataclass field defaults to a fresh list, dict or set through `field(default_f
 
 **Why:** A literal default is shared by every instance; dataclasses refuse `list`, `dict` and `set` literals at runtime.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has: {field: type, kind: type}

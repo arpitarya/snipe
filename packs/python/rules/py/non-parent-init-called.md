@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `Other.__init__` initialises attributes of a class `self` is not an instance of, or runs an `__init__` the class never meant to inherit.
 
-```codelaw
+```snipe
 native: py/non-parent-init-called
 ```
 

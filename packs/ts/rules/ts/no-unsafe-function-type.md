@@ -14,7 +14,7 @@ The built-in `Function` type is not used as a type.
 
 **Why:** `Function` accepts any function and its calls are unchecked, like `any` for functions.
 
-```codelaw
+```snipe
 match:
   kind: type_identifier
   regex: ^Function$

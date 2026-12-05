@@ -14,7 +14,7 @@ A call of lodash's, lodash-es's or underscore's `debounce()` or `throttle()` dir
 
 **Why:** Each render makes a new debounced function with its own timer, so the delay never takes effect.
 
-```codelaw
+```snipe
 native: js/no-debounce-throttle-in-render
 ```
 

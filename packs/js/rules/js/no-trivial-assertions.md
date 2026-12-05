@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A test that can't fail gives a false sense of coverage.
 
-```codelaw
+```snipe
 utils:
   lit:
     any:

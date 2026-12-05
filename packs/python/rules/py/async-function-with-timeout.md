@@ -14,7 +14,7 @@ An `async def` does not take a `timeout` parameter; the caller bounds it with `a
 
 **Why:** A timeout context cancels the whole operation, every await in it; a parameter has to be threaded through by hand and is easy to get wrong.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^timeout$'

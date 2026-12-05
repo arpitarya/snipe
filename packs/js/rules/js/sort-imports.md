@@ -12,7 +12,7 @@ The names in an `import { … }` are in ascending (code-unit) order by their loc
 
 **Why:** Sorted members are easy to scan and merge.
 
-```codelaw
+```snipe
 native: js/sort-imports
 ```
 

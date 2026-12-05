@@ -13,7 +13,7 @@ An element of the array given to `Promise.all`, `allSettled`, `any` or `race` is
 
 **Why:** Awaiting an element serialises it before the others start, which defeats the point of running them together.
 
-```codelaw
+```snipe
 
 match:
   kind: await_expression

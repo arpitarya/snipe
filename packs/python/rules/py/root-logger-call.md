@@ -14,7 +14,7 @@ A module logs through its own logger, not with `logging.info(...)`, `logging.war
 
 **Why:** The root logger cannot be configured per module, and its calls hide which module logged.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^logging\.(debug|info|warning|warn|error|critical|exception|log)$'}

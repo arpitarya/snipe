@@ -13,7 +13,7 @@ A module is imported by one `import` statement; type-only imports are counted ap
 
 **Why:** Two imports of the same module are noise and make it easy to import a name twice.
 
-```codelaw
+```snipe
 
 match:
   kind: import_statement

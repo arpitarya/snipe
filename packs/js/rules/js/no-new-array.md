@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `new Array(3)` makes three empty slots but `new Array("3")` an array holding "3": one call, two meanings.
 
-```codelaw
+```snipe
 match:
   pattern: "new Array($N)"
 message: "Use `Array.from({ length })` or an array literal"

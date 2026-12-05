@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `Response.json` also sets the `Content-Type` header.
 
-```codelaw
+```snipe
 match:
   pattern: "new Response(JSON.stringify($X))"
 message: "Use `Response.json()`"

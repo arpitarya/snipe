@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#ts).
 
-- **Installed by `codelaw init` when:** a TypeScript file.
+- **Installed by `snipe init` when:** a TypeScript file.
 - **Rules:** 67 — 0 on, 25 on with `preview = true`, 11 off in an opt-in preset, 31 in no preset.
 
 ## Presets
@@ -12,7 +12,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | Preset | Written by `init` | Rules | Severities | What it is |
 |---|---|--:|---|---|
 | `ts/recommended` | yes, once the pack is installed | 25 | 25 error | typescript-eslint's recommended preset (8.71.2, not type-checked), reimplemented |
-| `ts/conventions` | no — opt in | 1 | 1 error | House conventions from codelaw's starter catalogue |
+| `ts/conventions` | no — opt in | 1 | 1 error | House conventions from snipe's starter catalogue |
 | `ts/type-checked` | no — opt in | 10 | 10 error | typescript-eslint's type-checked rules, answered by the project's own TypeScript ≥ 7.1 (SR-TYPES) |
 
 ## Rules

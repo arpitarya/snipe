@@ -46,7 +46,7 @@ An exported function in a `"use server"` file that takes arguments calls a valid
 
 **Why:** A server action is a public HTTP endpoint: its arguments come from the client whatever the form looks like, so an unchecked one writes what an attacker sends (CWE-20, CWE-862). Whether the function also checks who is calling is not decided from the syntax.
 
-```codelaw
+```snipe
 match:
   all:
     - kind: function_declaration

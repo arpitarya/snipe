@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """law-gate — refuse a release whose engine is not complete.
 
-L7: codelaw is a linter AND a formatter, and neither ships without the other.
-L6 decision 3: every `codelaw` package carries every language, the formatter,
+L7: snipe is a linter AND a formatter, and neither ships without the other.
+L6 decision 3: every `snipe` package carries every language, the formatter,
 the MCP server and the LSP. A binary missing any of `format`, `mcp` or `lsp`
 must never reach a registry (SR-PACKAGES decision 11).
 
@@ -34,16 +34,16 @@ def host_key() -> str:
     os_ = {"darwin": "darwin", "linux": "linux", "win32": "win32"}.get(sys.platform)
     cpu = {"x86_64": "x64", "amd64": "x64", "arm64": "arm64", "aarch64": "arm64"}.get(platform.machine().lower())
     if not os_ or not cpu:
-        sys.exit(f"law-gate: no codelaw binary is built for {sys.platform}/{platform.machine()}")
+        sys.exit(f"law-gate: no snipe binary is built for {sys.platform}/{platform.machine()}")
     return f"{os_}-{cpu}-gnu" if os_ == "linux" else f"{os_}-{cpu}"
 
 
 def binary_from_dist(dist: pathlib.Path, into: pathlib.Path) -> pathlib.Path:
     key = host_key()
-    tgz = sorted((dist / "npm").glob(f"codelaw-cli-{key}-*.tgz"))
+    tgz = sorted((dist / "npm").glob(f"snipe-cli-{key}-*.tgz"))
     if len(tgz) != 1:
-        sys.exit(f"law-gate: expected one {dist}/npm/codelaw-cli-{key}-*.tgz, found {len(tgz)}")
-    name = "package/codelaw.exe" if key.startswith("win32") else "package/codelaw"
+        sys.exit(f"law-gate: expected one {dist}/npm/snipe-cli-{key}-*.tgz, found {len(tgz)}")
+    name = "package/snipe.exe" if key.startswith("win32") else "package/snipe"
     with tarfile.open(tgz[0], "r:gz") as tf:
         data = tf.extractfile(tf.getmember(name)).read()
     b = into / pathlib.Path(name).name
@@ -77,7 +77,7 @@ def main() -> None:
     if not missing:
         print("law-gate: the engine is complete — format, mcp and lsp are present (L6 decision 3, L7)")
         return
-    lines = [f"  - no `codelaw {c}` — required by {REQUIRED[c][0]}; built by {REQUIRED[c][1]}" for c in missing]
+    lines = [f"  - no `snipe {c}` — required by {REQUIRED[c][0]}; built by {REQUIRED[c][1]}" for c in missing]
     msg = "the engine is incomplete, so it may not be released:\n" + "\n".join(lines)
     if a.report:
         if "GITHUB_ACTIONS" in os.environ:

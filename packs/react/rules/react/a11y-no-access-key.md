@@ -13,7 +13,7 @@ DOM elements carry no `accessKey`.
 
 **Why:** Access keys clash with the shortcuts of screen readers and browsers, differently on every platform.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^accessKey\b'

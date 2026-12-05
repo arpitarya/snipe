@@ -12,7 +12,7 @@ Alternatives of plain letters and digits, none a prefix of another, are in sorte
 
 **Why:** A sorted list is easier to scan and to diff.
 
-```codelaw
+```snipe
 native: js/regexp-sort-alternatives
 ```
 

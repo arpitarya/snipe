@@ -30,7 +30,7 @@ AngularJS's `$sce` stays on, `resourceUrlWhitelist` has no `"**"`, the href and 
 
 **Why:** `$sce` is what stops a bound string from becoming HTML, a script or a frame source; switching it off or trusting every value turns each binding into an XSS sink (CWE-79).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $SP.enabled($OFF)

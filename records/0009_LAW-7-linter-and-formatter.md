@@ -2,8 +2,8 @@
 type: Standing Record
 kind: law
 name: SR-LAW-7
-title: "SR-LAW-7 (0009) — L7 — codelaw is always both a linter and a formatter"
-description: "For every L3 language, codelaw lints and formats, from one binary and one config; neither ships without the other, and each stays on its side of the meaning/layout line."
+title: "SR-LAW-7 (0009) — L7 — snipe is always both a linter and a formatter"
+description: "For every L3 language, snipe lints and formats, from one binary and one config; neither ships without the other, and each stays on its side of the meaning/layout line."
 status: accepted
 date: 2026-10-18
 feature: "linter and formatter, always both"
@@ -13,13 +13,13 @@ timestamp: 2026-10-26T14:00:00Z
 content_sha: ""
 ---
 
-# SR-LAW-7 — L7 — codelaw is always both a linter and a formatter
+# SR-LAW-7 — L7 — snipe is always both a linter and a formatter
 
 ## §1 — For humans
 
 **The law (L7).**
 
-> **codelaw is a linter and a formatter, for every [L3](0005_LAW-3-languages.md) language, in one binary with one config.** Neither ships without the other. **The formatter never changes what code means; the linter never rules on layout.**
+> **snipe is a linter and a formatter, for every [L3](0005_LAW-3-languages.md) language, in one binary with one config.** Neither ships without the other. **The formatter never changes what code means; the linter never rules on layout.**
 
 **Ruled by Arpit, 2026-10-18.**
 
@@ -27,7 +27,7 @@ content_sha: ""
 
 ```mermaid
 flowchart LR
-    C["codelaw.toml"] --> B["one binary"]
+    C["snipe.toml"] --> B["one binary"]
     B --> LI["linter: meaning, structure"]
     B --> FO["formatter: layout"]
 ```
@@ -36,7 +36,7 @@ flowchart LR
 <summary><b>ASCII twin</b></summary>
 
 ```text
-   codelaw.toml --> one binary --+--> linter    (meaning, structure)
+   snipe.toml --> one binary --+--> linter    (meaning, structure)
                                  +--> formatter (layout)
 ```
 
@@ -48,12 +48,12 @@ flowchart LR
 
 ### Context
 
-The decider ruled that codelaw is both a linter and a formatter. Until now that lived only in a proposed record (SR-FORMATTER), which a later decision could quietly drop.
+The decider ruled that snipe is both a linter and a formatter. Until now that lived only in a proposed record (SR-FORMATTER), which a later decision could quietly drop.
 
 ### Decision
 
 1. **Both, for every language.** A language enters [L3](0005_LAW-3-languages.md) only with a lint engine **and** a formatter for it. **SCSS entered on 2026-10-26 (W-62) on that footing:** its formatter is Biome's SCSS one ([SR-FORMATTER](0105_formatter.md) decision 2), measured against Prettier's SCSS at 98.6 % identical files, and its layout-only lint rule, `scss/operator-no-unspaced`, was not shipped because decision 3 below refuses it.
-2. **One binary, one config.** `codelaw check` lints and reports unformatted files, `codelaw format` formats, and `codelaw fix` does both. Each job's mechanism is its own record: [SR-LINTER](0106_linter.md) and [SR-FORMATTER](0105_formatter.md).
+2. **One binary, one config.** `snipe check` lints and reports unformatted files, `snipe format` formats, and `snipe fix` does both. Each job's mechanism is its own record: [SR-LINTER](0106_linter.md) and [SR-FORMATTER](0105_formatter.md).
 3. **The line between the jobs.**
    - Layout (whitespace, line breaks, quotes, semicolons, trailing commas) belongs to the formatter.
    - Meaning and structure belong to the linter.
@@ -64,7 +64,7 @@ The decider ruled that codelaw is both a linter and a formatter. Until now that 
 #### How L7 is enforced
 
 - The [L3](0005_LAW-3-languages.md) fixture matrix also asserts that every language has at least one lint rule and a formatter that round-trips its fixtures.
-- Built 2026-10-21 (`W-07`): `crates/codelaw-cli/tests/laws.rs` `l7_every_language_has_a_lint_rule_and_a_formatter_that_round_trips_its_fixtures`. For each L3 language it checks four things: a fixture rule fires; `format --check` passes on the fixtures and `format` changes no byte; an unformatted file is reported by `check` and `format --check`, then rewritten; the result is idempotent. `l7_a_format_that_fails_is_reported_and_the_file_kept` covers SR-FORMATTER decision 4.
+- Built 2026-10-21 (`W-07`): `crates/snipe-cli/tests/laws.rs` `l7_every_language_has_a_lint_rule_and_a_formatter_that_round_trips_its_fixtures`. For each L3 language it checks four things: a fixture rule fires; `format --check` passes on the fixtures and `format` changes no byte; an unformatted file is reported by `check` and `format --check`, then rewritten; the result is idempotent. `l7_a_format_that_fails_is_reported_and_the_file_kept` covers SR-FORMATTER decision 4.
 - **The release gate:** `scripts/law-gate.py` refuses to release a binary that has no `format` command, in `publish.yml` and before the one-time hand publish ([SR-PACKAGES](0107_packages.md) decision 11). Added 2026-10-20, after a release was put to the decider while the formatter did not exist.
 
 ### Consequences

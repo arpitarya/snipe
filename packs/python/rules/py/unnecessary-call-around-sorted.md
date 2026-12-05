@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `sorted` already returns a new list.
 
-```codelaw
+```snipe
 match:
   pattern: list(sorted($$$A))
 message: "`sorted` already returns a list"

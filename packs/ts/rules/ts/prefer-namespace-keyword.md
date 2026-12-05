@@ -14,7 +14,7 @@ unaffected.
 **Why:** `module Foo {}` is the old spelling and is easy to confuse with an external module
 declaration.
 
-```codelaw
+```snipe
 match:
   kind: module
   all:

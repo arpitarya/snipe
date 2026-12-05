@@ -16,7 +16,7 @@ Every `::` pseudo-element is one the specifications define. Vendor-prefixed ones
 
 **Why:** A browser drops a whole rule whose selector has a pseudo-element it does not know.
 
-```codelaw
+```snipe
 native: css/selector-pseudo-element-no-unknown
 ```
 

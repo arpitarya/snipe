@@ -14,7 +14,7 @@ Code doesn't assign a new value to the parameter of a `catch` clause.
 
 **Why:** Reassigning the caught error discards it, so nothing can report or rethrow it.
 
-```codelaw
+```snipe
 match:
   kind: identifier
 where:

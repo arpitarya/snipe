@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** A query string is written to access logs, browser history, proxies and the `Referer` header, so a secret in it is copied to all of them (CWE-598).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: req.query.$K

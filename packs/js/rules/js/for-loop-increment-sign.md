@@ -14,7 +14,7 @@ A `for` loop's update moves the counter towards the bound its condition tests.
 
 **Why:** Counting the wrong way makes the loop run forever or not at all.
 
-```codelaw
+```snipe
 
 match:
   kind: for_statement

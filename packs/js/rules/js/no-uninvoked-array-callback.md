@@ -13,7 +13,7 @@ Code builds an array of `n` items with `Array.from({ length: n }, ...)`, not by 
 
 **Why:** `new Array(n)` has `n` empty slots, not `n` undefined values, and the iterating methods skip empty slots: the callback is never called.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: new Array($N).$M($$$A)

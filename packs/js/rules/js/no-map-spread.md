@@ -13,7 +13,7 @@ A `map()` or `flatMap()` callback that adds properties to its item does so witho
 
 **Why:** Spreading copies every property of every item, allocating a whole new object per element: on large arrays it is a measurable cost.
 
-```codelaw
+```snipe
 match:
   kind: parenthesized_expression
   pattern: "({ ...$P, $$$R })"

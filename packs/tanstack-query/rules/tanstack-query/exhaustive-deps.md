@@ -17,7 +17,7 @@ component that the query function reads.
 **Why:** TanStack Query caches by key. A value the function reads but the key leaves out makes two different
 queries share one cache entry, so a change to it shows stale data and refetches nothing.
 
-```codelaw
+```snipe
 native: tanstack-query/exhaustive-deps
 ```
 
@@ -117,4 +117,4 @@ A value counts when it is declared in the outermost function around the options 
 query function; upstream counts only that function's own top-level names. A member path stops at the
 first subscript (`a[i].b` needs `a`). A key held in a `const` is followed to its array, and the
 suggested edit lands there. `allowlist.types` matches the type names written in the value's own
-annotation; codelaw has no type checker to resolve an inferred type.
+annotation; snipe has no type checker to resolve an inferred type.

@@ -13,7 +13,7 @@ A strict comparison and an equality test of the same two operands, joined by `||
 
 **Why:** One operator says the same with half the reading.
 
-```codelaw
+```snipe
 
 match:
   kind: binary_expression

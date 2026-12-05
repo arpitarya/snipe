@@ -13,7 +13,7 @@ A plain `//` or `/* */` comment directly above a function, method or function-va
 
 **Why:** Editors, TypeScript and documentation tools show a JSDoc block on hover and in generated docs; a line comment above a function is invisible to all of them.
 
-```codelaw
+```snipe
 utils:
   fn-value:
     has:

@@ -12,7 +12,7 @@ A method in an interface or type literal is written as a property with a functio
 
 **Why:** Property signatures are checked strictly (contravariantly) under `strictFunctionTypes`; method signatures are not.
 
-```codelaw
+```snipe
 match:
   kind: method_signature
   all:

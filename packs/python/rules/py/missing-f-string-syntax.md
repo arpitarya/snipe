@@ -13,7 +13,7 @@ A plain string literal has `{name}` placeholders and every simple name in them i
 
 **Why:** The placeholders print as written instead of being filled.
 
-```codelaw
+```snipe
 native: py/missing-f-string-syntax
 ```
 

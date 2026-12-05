@@ -34,42 +34,42 @@ ball: arpit
 
 | pack | PyPI | its Fux index (L6 decision 12) |
 |---|---|---|
-| Django | `codelaw-rules-django` | `codelaw-rules-django-fux-index` |
-| FastAPI | `codelaw-rules-fastapi` | `codelaw-rules-fastapi-fux-index` |
-| Airflow | `codelaw-rules-airflow` | `codelaw-rules-airflow-fux-index` |
-| NumPy | `codelaw-rules-numpy` | `codelaw-rules-numpy-fux-index` |
-| pandas | `codelaw-rules-pandas` | `codelaw-rules-pandas-fux-index` |
+| Django | `snipe-rules-django` | `snipe-rules-django-fux-index` |
+| FastAPI | `snipe-rules-fastapi` | `snipe-rules-fastapi-fux-index` |
+| Airflow | `snipe-rules-airflow` | `snipe-rules-airflow-fux-index` |
+| NumPy | `snipe-rules-numpy` | `snipe-rules-numpy-fux-index` |
+| pandas | `snipe-rules-pandas` | `snipe-rules-pandas-fux-index` |
 
-Form values for each: owner `arpitarya` · repository `codelaw` · workflow `publish.yml` · environment `pypi`.
+Form values for each: owner `arpitarya` · repository `snipe` · workflow `publish.yml` · environment `pypi`.
 
 **Added 2026-11-05 by W-145 (closed):** the `tailwind` pack and its provider need their names too, before the release that carries them —
 
 | package | registry | its Fux index |
 |---|---|---|
-| `codelaw-rules-tailwind` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | `codelaw-rules-tailwind-fux-index` |
-| `@codelaw/rules-tailwind` | npm (first publish by hand, as `nextjs`'s in § W-147) | `@codelaw/rules-tailwind-fux-index` |
-| `@codelaw/provider-tailwind` | npm (first publish by hand; `publish.yml` uploads it in the binaries' tier, before the packs) | — (holds no rules) |
+| `snipe-rules-tailwind` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | `snipe-rules-tailwind-fux-index` |
+| `@snipe/rules-tailwind` | npm (first publish by hand, as `nextjs`'s in § W-147) | `@snipe/rules-tailwind-fux-index` |
+| `@snipe/provider-tailwind` | npm (first publish by hand; `publish.yml` uploads it in the binaries' tier, before the packs) | — (holds no rules) |
 
 **Added 2026-11-05 by W-166:** the browser-support data package (L6 decision 15) needs its names before the release that first carries it —
 
 | package | registry | its Fux index |
 |---|---|---|
-| `codelaw-data-browsers` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
-| `@codelaw/data-browsers` | npm (first publish by hand) | — (holds no rules) |
+| `snipe-data-browsers` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
+| `@snipe/data-browsers` | npm (first publish by hand) | — (holds no rules) |
 
 **Added 2026-11-08 by W-175:** the polyfill data package (L6 decision 15; ruled by Arpit the same day) needs its names before the release that first carries it —
 
 | package | registry | its Fux index |
 |---|---|---|
-| `codelaw-data-polyfills` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
-| `@codelaw/data-polyfills` | npm (first publish by hand) | — (holds no rules) |
-| `codelaw-data-confusables` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
-| `@codelaw/data-confusables` | npm (first publish by hand) | — (holds no rules) |
+| `snipe-data-polyfills` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
+| `@snipe/data-polyfills` | npm (first publish by hand) | — (holds no rules) |
+| `snipe-data-confusables` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
+| `@snipe/data-confusables` | npm (first publish by hand) | — (holds no rules) |
 
 *Added 2026-11-17 by W-182:* the confusables table (Unicode's `confusables.txt`; L6 decision 15, L11 D-54) is the third data package, built and checked in `data-packages/confusables`; its two names are above.
 
 
-**PyPI only:** L6 ships `python` and `security-python` on PyPI alone (*"each registry carries only the packs its users install"*); these five follow them. Said by voice as also on npm (`@codelaw/rules-django` …) — not filed; say so if npm is wanted, and L6's table changes with it.
+**PyPI only:** L6 ships `python` and `security-python` on PyPI alone (*"each registry carries only the packs its users install"*); these five follow them. Said by voice as also on npm (`@snipe/rules-django` …) — not filed; say so if npm is wanted, and L6's table changes with it.
 
 ## Definition of done
 
@@ -107,7 +107,7 @@ None from other items: W-182 and W-187 (the two data packages) closed 2026-11-19
 |---|---|---|---|
 | 1 | Wait until the release that carries the two packs | the names are bound when they are needed | ✅ the packs are built (W-139 closed 2026-11-09); bound with the rest, step 1 above |
 | 2 | Arpit publishes the four names below once by hand, as RELEASING.md does for a new pack | the names exist on npm | 🔴 Arpit |
-| 3 | Add `arpitarya/codelaw` · `publish.yml` · `npm` as each package's trusted publisher | every later release publishes them from CI | 🔴 Arpit |
+| 3 | Add `arpitarya/snipe` · `publish.yml` · `npm` as each package's trusted publisher | every later release publishes them from CI | 🔴 Arpit |
 
 **Arpit, 2026-10-30 (voice):** testing pack — *"Let's create it."* · *"The next JS pack. Let's create it."*
 
@@ -117,10 +117,10 @@ None from other items: W-182 and W-187 (the two data packages) closed 2026-11-19
 
 | pack | npm | its Fux index (L6 decision 12) |
 |---|---|---|
-| testing (Jest, Vitest, Testing Library, Playwright) | `@codelaw/rules-testing` | `@codelaw/rules-testing-fux-index` |
-| Next.js | `@codelaw/rules-nextjs` | `@codelaw/rules-nextjs-fux-index` |
+| testing (Jest, Vitest, Testing Library, Playwright) | `@snipe/rules-testing` | `@snipe/rules-testing-fux-index` |
+| Next.js | `@snipe/rules-nextjs` | `@snipe/rules-nextjs-fux-index` |
 
-**npm only:** Python's test rules live in `python`; Next.js is JavaScript. Under the `@codelaw` scope, so no outside name can take them.
+**npm only:** Python's test rules live in `python`; Next.js is JavaScript. Under the `@snipe` scope, so no outside name can take them.
 
 ### Definition of done
 

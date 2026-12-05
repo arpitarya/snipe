@@ -14,7 +14,7 @@ A union names a type and also a `Literal[...]` of that type: `str | Literal["aut
 
 **Why:** The literal reads as a special value the code treats differently, and the type says any value of it is accepted.
 
-```codelaw
+```snipe
 utils:
   member-str: {kind: identifier, regex: '^str$', inside: {any: [{kind: binary_operator}, {kind: subscript, has: {field: value, regex: '^((typing|typing_extensions)\.)?Union$'}}, {kind: type, inside: {kind: type_parameter, inside: {kind: generic_type, has: {nthChild: 1, regex: '^((typing|typing_extensions)\.)?Union$'}}}}]}}
   member-bytes: {kind: identifier, regex: '^bytes$', inside: {any: [{kind: binary_operator}, {kind: subscript, has: {field: value, regex: '^((typing|typing_extensions)\.)?Union$'}}, {kind: type, inside: {kind: type_parameter, inside: {kind: generic_type, has: {nthChild: 1, regex: '^((typing|typing_extensions)\.)?Union$'}}}}]}}

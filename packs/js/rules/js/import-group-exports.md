@@ -14,7 +14,7 @@ A module's named exports are gathered in one `export { … }` statement rather t
 
 **Why:** One list shows the module's interface in one place. Off unless a project opts in.
 
-```codelaw
+```snipe
 utils:
   named:
     kind: export_statement

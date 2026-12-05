@@ -12,7 +12,7 @@ A name appears once in `__all__`.
 
 **Why:** The duplicate adds nothing and suggests a different name was meant.
 
-```codelaw
+```snipe
 match:
   kind: string
   pattern: $S

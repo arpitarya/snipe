@@ -14,7 +14,7 @@ Unpacking a tuple, list or set literal into a different number of targets — `a
 
 **Why:** The assignment always raises `ValueError`.
 
-```codelaw
+```snipe
 native: py/unbalanced-tuple-unpacking
 ```
 

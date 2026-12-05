@@ -13,7 +13,7 @@ The major version is read from `sys.version_info[0]`, not `sys.version[:1]`.
 
 **Why:** One character breaks once the major version has two digits.
 
-```codelaw
+```snipe
 match:
   pattern: sys.version[:1]
 message: "Use `sys.version_info[0]`"

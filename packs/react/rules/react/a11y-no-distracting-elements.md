@@ -13,7 +13,7 @@ Neither `<marquee>` nor `<blink>` is used.
 
 **Why:** Moving and flashing content is hard to read and can trigger seizures; both elements are obsolete.
 
-```codelaw
+```snipe
 match:
   any:
   - all:

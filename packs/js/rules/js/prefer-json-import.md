@@ -13,7 +13,7 @@ A module-level `const data = JSON.parse(readFileSync('./data.json', 'utf8'))` (o
 
 **Why:** The import says the module depends on the data, and bundlers and type checkers can see it.
 
-```codelaw
+```snipe
 match:
   kind: lexical_declaration
   inside: { kind: program }

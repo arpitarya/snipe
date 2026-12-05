@@ -14,7 +14,7 @@ A `@pytest.fixture(...)` (or `pytest_asyncio.fixture`) decorator passes `autouse
 
 **Why:** A test's setup should be visible in its signature; an autouse fixture runs work, and can change state, that no test asked for.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   regex: '^autouse\s*=\s*True$'

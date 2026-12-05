@@ -14,7 +14,7 @@ A string does not start with `javascript:`.
 
 **Why:** Such a URL runs code when followed, bypasses content-security policies that forbid inline script, and is an injection risk.
 
-```codelaw
+```snipe
 
 match:
   kind: string_fragment

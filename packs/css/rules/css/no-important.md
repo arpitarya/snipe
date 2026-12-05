@@ -14,7 +14,7 @@ No declaration is marked `!important`.
 
 **Why:** `!important` overrides the cascade, and the only way to override it is another `!important`, which escalates.
 
-```codelaw
+```snipe
 native: css/no-important
 ```
 

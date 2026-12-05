@@ -12,7 +12,7 @@ A `let` or `var` is not initialised to `undefined`.
 
 **Why:** A variable declared without a value is already `undefined`.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   all:

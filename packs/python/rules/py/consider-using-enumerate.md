@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `enumerate` gives the index and the item together, without indexing.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

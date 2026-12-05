@@ -15,7 +15,7 @@ A function at module level whose name does not start with `_` has a docstring. `
 
 **Why:** A docstring is what `help()`, editors and generated documentation show; a public name without one makes its reader guess.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   has: {field: name, regex: '^[^_]'}

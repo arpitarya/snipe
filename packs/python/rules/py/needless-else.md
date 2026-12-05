@@ -12,7 +12,7 @@ An `else:` whose body is only `pass` or `...` is removed.
 
 **Why:** It says nothing and makes the reader look for a missing branch.
 
-```codelaw
+```snipe
 match:
   kind: else_clause
   has: {field: body, regex: '^(pass|\.\.\.)$'}

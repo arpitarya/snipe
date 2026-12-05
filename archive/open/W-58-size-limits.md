@@ -17,8 +17,8 @@ ball: agent
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Write the six rule pages (below) with options, examples and cases | the spec | ✅ |
-| 2 | Implement them as `native:` rules in `codelaw-native` (SR-ARCHITECTURE decision 15b): line and parameter counting needs no pattern | the rules | ✅ |
-| 3 | Add opt-in presets `codelaw:js/size` and `codelaw:py/size`; not in `recommended` | one line to turn all three on | ✅ |
+| 2 | Implement them as `native:` rules in `snipe-native` (SR-ARCHITECTURE decision 15b): line and parameter counting needs no pattern | the rules | ✅ |
+| 3 | Add opt-in presets `snipe:js/size` and `snipe:py/size`; not in `recommended` | one line to turn all three on | ✅ |
 | 4 | Put the measured value in JSON/SARIF (`data: { lines: 412, max: 300 }`) | dashboards and burn-down (W-47) can chart it | ✅ |
 | 5 | Docs: USAGE "size limits" section, both packs' READMEs, CHANGELOG | users find it | ✅ |
 
@@ -28,7 +28,7 @@ ball: agent
 
 ## Goal — the six rules
 
-JS rules live in the `js` pack and run on `.js`, `.jsx`, `.ts`, `.tsx` (as `js/no-console` does); Python rules in the `python` pack. Defaults follow ESLint and Pylint so `codelaw migrate` (W-48) maps them one to one.
+JS rules live in the `js` pack and run on `.js`, `.jsx`, `.ts`, `.tsx` (as `js/no-console` does); Python rules in the `python` pack. Defaults follow ESLint and Pylint so `snipe migrate` (W-48) maps them one to one.
 
 ### `js/max-lines` · `py/max-lines` — lines per file
 
@@ -81,19 +81,19 @@ All six are `fix: manual` — splitting a file or a function changes structure, 
 | DoD | what | state |
 |---|---|---|
 | 1 · | each rule's cases cover blank and comment lines, nested functions, every function form, and every option | ✅ |
-| 2 · | `codelaw test packs/js packs/python` green | ✅ |
+| 2 · | `snipe test packs/js packs/python` green | ✅ |
 | 3 · | a wrong option type (e.g. `max = "300"`) is a load error, exit 2 | ✅ |
-| 4 · | `codelaw baseline add --rule js/max-lines` freezes today's long files; a new long file errors | ✅ |
+| 4 · | `snipe baseline add --rule js/max-lines` freezes today's long files; a new long file errors | ✅ |
 | 5 · | JSON and SARIF carry the measured value and the limit | ✅ |
 | 6 · | L8: `check_warm_10k` unchanged (counting reuses the parsed tree) | ✅ 2026-10-27 — CI run 40382552494, `perf` job on `a5c2a5b` (GitHub ubuntu-24.04 runner, the L8 reference machine; the six rules landed 2026-10-26): `check_warm_10k` p95 157.0 ms (median 154.1) against 331 ms; `check_cold_10k` p95 4969.6 ms (median 4677.1) against 13118 ms; every budgeted operation within. The six rules are in no preset the workload extends, so the opt-in cost stays unmeasured (a later item if the decider wants it) |
 
 ## Built, and what is left
 
-Landed 2026-10-26 (Claude Code, Sonnet 5.5): `crates/codelaw-native/src/size.rs` (the six rules as one `Size` rule over three measures), the six rule pages and cases, `js/size` and `py/size`, `NativeRule::data_of` and `Diagnostic::data` (JSON `data`, SARIF `properties.data`), and `options=<json>` on an example or case fence so a Don't can exceed a threshold (SR-RULE-FORMAT decision 5). `codelaw test packs/js` and `packs/python` pass; `crates/codelaw-cli/tests/size_limits.rs` covers DoD 3, 4 and 5 through the binary.
+Landed 2026-10-26 (Claude Code, Sonnet 5.5): `crates/snipe-native/src/size.rs` (the six rules as one `Size` rule over three measures), the six rule pages and cases, `js/size` and `py/size`, `NativeRule::data_of` and `Diagnostic::data` (JSON `data`, SARIF `properties.data`), and `options=<json>` on an example or case fence so a Don't can exceed a threshold (SR-RULE-FORMAT decision 5). `snipe test packs/js` and `packs/python` pass; `crates/snipe-cli/tests/size_limits.rs` covers DoD 3, 4 and 5 through the binary.
 
 Left, on a runner I do not have (the corpus counts landed on 2026-10-26, in the CI repair; confirmed present 2026-10-26):
 
-1. ~~**Corpus counts:** `scripts/corpus.py run --binary <codelaw> --update --pack js` and `--pack python`, then commit the six new `[findings]` rows in `packs/js/corpus.toml` and `packs/python/corpus.toml` (needs the pinned repositories cloned).~~ Done.
+1. ~~**Corpus counts:** `scripts/corpus.py run --binary <snipe> --update --pack js` and `--pack python`, then commit the six new `[findings]` rows in `packs/js/corpus.toml` and `packs/python/corpus.toml` (needs the pinned repositories cloned).~~ Done.
 2. ~~**DoD 6:** CI's `perf` job on the merge, for `check_warm_10k` and `check_cold_10k`.~~ Done 2026-10-27 (run 40382552494; numbers in the DoD table). Not done, and not in this item's DoD: the same workload with `js/size` on, to put a number on the opt-in cost — only if the decider asks.
 
 **Closed 2026-10-27:** every DoD met.

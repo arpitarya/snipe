@@ -12,7 +12,7 @@ A `font-family` list (or the family part of `font`) names each family once. A qu
 
 **Why:** The second mention can never be used, and usually hides a typo.
 
-```codelaw
+```snipe
 native: css/font-family-no-duplicate-names
 ```
 

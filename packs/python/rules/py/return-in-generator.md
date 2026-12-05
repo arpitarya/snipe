@@ -14,7 +14,7 @@ A function that `yield`s does not also `return` a value.
 
 **Why:** The value goes to `StopIteration.value`, which a `for` loop discards; it was usually meant to be yielded.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: '^return\s+\S'

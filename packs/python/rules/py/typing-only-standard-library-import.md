@@ -13,7 +13,7 @@ An import from a standard-library module (from the pack's table of module names)
 
 **Why:** An import used only to describe types is paid for at start-up and can make an import cycle; under `TYPE_CHECKING` only the type checker reads it.
 
-```codelaw
+```snipe
 native: py/typing-only-standard-library-import
 ```
 

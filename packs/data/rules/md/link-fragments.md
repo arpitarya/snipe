@@ -16,7 +16,7 @@ A link to `#fragment` in the same document matches an anchor: a heading's GitHub
 
 **Why:** A fragment that matches nothing scrolls nowhere; it is usually a heading that was renamed after the link was written.
 
-```codelaw
+```snipe
 native: md/link-fragments
 ```
 

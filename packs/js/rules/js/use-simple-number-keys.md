@@ -12,7 +12,7 @@ A numeric object key is written as a plain decimal: not hexadecimal, octal, bina
 
 **Why:** The key becomes the decimal string anyway (`0x1` is the key `"1"`); writing it another way hides which key it is.
 
-```codelaw
+```snipe
 match:
   kind: number
   regex: '^(0[xXoObB]|.*[eE_]|\.|.*\.$|0[0-9])'

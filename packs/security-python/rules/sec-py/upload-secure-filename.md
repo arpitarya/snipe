@@ -13,7 +13,7 @@ A file from a request is not saved under the name the client gave it.
 
 **Why:** The name can be `../../app.py` or an absolute path, so the upload overwrites a file outside the upload folder (CWE-434, CWE-22).
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: call }

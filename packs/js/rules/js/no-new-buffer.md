@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `new Buffer` is deprecated: given a number it returns uninitialised memory.
 
-```codelaw
+```snipe
 match:
   pattern: "new Buffer($X)"
 constraints:

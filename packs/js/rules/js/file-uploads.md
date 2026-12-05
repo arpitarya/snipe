@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Without a limit a client can upload files until the disk or memory runs out.
 
-```codelaw
+```snipe
 match:
   pattern: "multer($O)"
   not:

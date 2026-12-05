@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A name added by a method call is exported at run time but not to the tools that read the list without running the module.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, kind: attribute, regex: '^__all__\.(append|extend|remove)$'}

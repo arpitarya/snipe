@@ -16,7 +16,7 @@ A link's text is not a generic phrase such as "click here", "here", "link" or "m
 
 **Why:** Screen-reader users often jump from link to link, hearing only the link text; "here" tells them nothing.
 
-```codelaw
+```snipe
 native: md/descriptive-link-text
 ```
 

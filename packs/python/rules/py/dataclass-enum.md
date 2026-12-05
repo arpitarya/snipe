@@ -13,7 +13,7 @@ An `Enum` subclass is not decorated `@dataclass`.
 
 **Why:** Enum members are created by the metaclass; the dataclass machinery conflicts with it and the docs say not to combine them.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   regex: '^@(dataclasses\.)?dataclass\b'

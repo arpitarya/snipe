@@ -14,7 +14,7 @@ The name passed to `os.getenv` is a string.
 
 **Why:** Any other type raises TypeError.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

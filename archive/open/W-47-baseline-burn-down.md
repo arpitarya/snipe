@@ -10,26 +10,26 @@ updated_by: "Claude Code (Opus 5.5), parallel merge"
 ball: done
 ---
 
-# W-47 — `codelaw baseline history` — the burn-down over commits
+# W-47 — `snipe baseline history` — the burn-down over commits
 
 ## At a glance
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Define `baseline history` in SR-BASELINE | the record is the spec | ✅ |
-| 2 | Walk the commits that touched `.codelaw/baseline/` (`git log`), read each version with `git show`, sum counts per rule | a series per rule, fast | ✅ |
+| 2 | Walk the commits that touched `.snipe/baseline/` (`git log`), read each version with `git show`, sum counts per rule | a series per rule, fast | ✅ |
 | 3 | Options: `--since <ref|date>`, `--rule`, `--by day|week|commit` | the window you want | ✅ |
 | 4 | Output: text table with a sparkline; `json` and `csv` for dashboards; `markdown` for PR comments | shareable | ✅ |
 | 5 | Docs: a weekly CI job that posts it | the trend lands where people look | ✅ |
 
-**Arpit, 2026-10-25:** *"Watch mode, let's build it. Then CI report formats, let's build it. Exception report, that is code law exceptions, expiring 30 days, group added by … build it. Baseline burn down over commits, build it. Code law migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."*
+**Arpit, 2026-10-25:** *"Watch mode, let's build it. Then CI report formats, let's build it. Exception report, that is snipe exceptions, expiring 30 days, group added by … build it. Baseline burn down over commits, build it. Snipe migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."*
 
 **Model:** Sonnet — git plumbing and a sum; fixed output.
 
 ## Goal
 
 ```
-$ codelaw baseline history --since 90d --by week
+$ snipe baseline history --since 90d --by week
 rule                       start  now  change  trend
 graph/no-deprecated-usage    212   97   −115   █▇▆▅▄▃▃▂
 react/no-context              41   38     −3   ████▇▇▇▇

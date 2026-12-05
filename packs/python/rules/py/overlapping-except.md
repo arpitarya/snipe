@@ -14,7 +14,7 @@ An `except (A, B)` tuple does not list `Exception` (or `BaseException`) beside a
 
 **Why:** The narrower name is dead; the tuple reads as if it were handled separately.
 
-```codelaw
+```snipe
 match:
   kind: tuple
   inside: {kind: except_clause}

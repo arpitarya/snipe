@@ -15,7 +15,7 @@ truthy or always falsy; `while (true)` is allowed.
 
 **Why:** A constant condition is usually leftover debugging or a typo, and hides dead code.
 
-```codelaw
+```snipe
 match:
   kind: parenthesized_expression
   inside:

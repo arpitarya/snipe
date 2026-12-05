@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** 0 is the default start.
 
-```codelaw
+```snipe
 match:
   pattern: range(0, $N)
 constraints:

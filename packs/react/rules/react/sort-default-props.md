@@ -15,7 +15,7 @@ The keys of `defaultProps` are in alphabetical order.
 
 **Why:** A sorted list is easy to scan.
 
-```codelaw
+```snipe
 native: react/sort-default-props
 ```
 

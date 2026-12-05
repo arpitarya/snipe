@@ -16,7 +16,7 @@ A function (`def` or `async def`, a method included) with more than `max` `retur
 
 **Why:** Many exits make a function hard to follow and to change; a lookup table or smaller functions usually say it more plainly.
 
-```codelaw
+```snipe
 native: py/too-many-return-statements
 ```
 

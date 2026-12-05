@@ -13,7 +13,7 @@ A value from the request is not written into a response header or a cookie value
 
 **Why:** A CR or LF in the value ends the header and starts a new one, so an attacker can add headers or a second response (CWE-113). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   any:
     - { pattern: '$R.headers[$K] = $V' }

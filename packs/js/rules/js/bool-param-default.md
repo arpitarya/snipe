@@ -14,7 +14,7 @@ An optional parameter typed `boolean` (`flag?: boolean`) is given a default valu
 
 **Why:** Without a default the parameter is `true`, `false` or `undefined`, and the code must handle three cases where two were meant.
 
-```codelaw
+```snipe
 match:
   kind: optional_parameter
   has: { kind: type_annotation, has: { kind: predefined_type, regex: '^boolean$' } }

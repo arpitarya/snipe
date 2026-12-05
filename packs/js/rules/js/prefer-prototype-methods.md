@@ -12,7 +12,7 @@ A method borrowed from a literal (`[].slice`, `{}.hasOwnProperty`) is taken from
 
 **Why:** The literal allocates an object just to reach its prototype.
 
-```codelaw
+```snipe
 match:
   pattern: "[].$M.call($$$A)"
 message: "Borrow the method from `Array.prototype`"

@@ -17,7 +17,7 @@ ball: agent
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Arpit publishes the three at 0.4.0 by hand from v0.4.0's `dist` (`ci` run 40932052080) | they catch up now | ✅ 2026-10-30 10:30 IST — Arpit, `npm publish` from v0.4.0's `dist` (`ci` 40932052080, checksums verified); all three at 0.4.0 on the registry |
-| 2 | `publish.yml`'s npm job: a tier for `codelaw-vite-plugin-*.tgz`, `codelaw-webpack-plugin-*.tgz`, `codelaw-next-*.tgz` (after `codelaw`, since they spawn it) | every release ships them | ✅ 2026-10-30 — in `@codelaw/skills`' tier, after `codelaw`; the Fux index packages (B-063) a last tier |
+| 2 | `publish.yml`'s npm job: a tier for `snipe-vite-plugin-*.tgz`, `snipe-webpack-plugin-*.tgz`, `snipe-next-*.tgz` (after `snipe`, since they spawn it) | every release ships them | ✅ 2026-10-30 — in `@snipe/skills`' tier, after `snipe`; the Fux index packages (B-063) a last tier |
 | 3 | `scripts/package.py check` (or the gate) fails when `dist/npm` holds a tarball no tier uploads | this cannot happen again | ✅ 2026-10-30 — `package.py check` reads `publish.yml`'s `tier` globs (`publish_tiers()`); on v0.4.0's real `dist/npm` the old tiers leave exactly the three untiered, the new ones none |
 | 4 | B-063: the Fux index packages from `dist/fux-index/` — npm (after their pack's tier) and PyPI (the pypi job; all eleven projects already have a trusted publisher, checked 2026-10-30) | every release ships them at its version | ✅ 2026-10-30 — attested by `ci.yml`'s `fux-index` job, checked and verified in the gate, trust-checked, npm's last tier (after every pack), PyPI with the rest; a missing PyPI project skipped and named |
 | 5 | Arpit: `scripts/npm-trust.sh --fux-index` (one security-key tap per name) before the release that first uploads them — the trust check stops a release otherwise | CI may publish them | 🔴 Arpit, before that release |
@@ -32,7 +32,7 @@ ball: agent
 
 ## Found
 
-- npm: all three at **0.2.0** (2026-10-27, by hand, W-49); every release since built them into `dist/npm/` (`scripts/package.py`, `DEV_PLUGINS`) and listed them in `package.py names`, so `npm-trust.sh` and the trust check cover them — but the tiers upload only `codelaw-cli-*`, `codelaw-rules-*`, `codelaw-[0-9]*` and `codelaw-skills-*`.
+- npm: all three at **0.2.0** (2026-10-27, by hand, W-49); every release since built them into `dist/npm/` (`scripts/package.py`, `DEV_PLUGINS`) and listed them in `package.py names`, so `npm-trust.sh` and the trust check cover them — but the tiers upload only `snipe-cli-*`, `snipe-rules-*`, `snipe-[0-9]*` and `snipe-skills-*`.
 
 ## Definition of done
 
@@ -49,13 +49,13 @@ None for step 2.
 
 [SR-PACKAGES](../../records/0107_packages.md) decision 3a · RELEASING.md.
 
-## Found 2026-10-30 — `@codelaw/rules-stencil-fux-index` 0.4.0 is *staged*
+## Found 2026-10-30 — `@snipe/rules-stencil-fux-index` 0.4.0 is *staged*
 
 Arpit's `npm publish` printed `+ …@0.4.0`, but the registry shows only `0.0.0-stage` and `0.2.0`; a re-run answered *E409 "Cannot publish over previously staged version 0.4.0"*. A staged version is in the registry but not public until `npm stage approve` ([npm stage](https://docs.npmjs.com/cli/v11/commands/npm-stage)). Left as is by the ruling above: the next release's CI upload is a new version. The odd `0.0.0-stage` hints an earlier staging run — find what stages, and that CI's upload never does.
 
 ## Hazards
 
-- They run `codelaw`; upload them after the `codelaw` tier, as `codelaw-skills` is.
+- They run `snipe`; upload them after the `snipe` tier, as `snipe-skills` is.
 
 ## Reference
 

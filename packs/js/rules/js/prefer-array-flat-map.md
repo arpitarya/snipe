@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** One pass instead of two, and no intermediate array.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.map($F).flat()"
 message: "Use `.flatMap()`"

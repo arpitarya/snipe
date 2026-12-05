@@ -13,7 +13,7 @@ The name read from `os.environ[...]`, `os.environ.get(...)` or `os.getenv(...)` 
 
 **Why:** Environment variables are named in capitals by convention; a lowercase name is usually a typo for one.
 
-```codelaw
+```snipe
 match:
   kind: string_content
   pattern: $C

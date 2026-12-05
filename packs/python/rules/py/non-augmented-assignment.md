@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The augmented form names the target once.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   pattern: $X = $X + $Y

@@ -14,7 +14,7 @@ A variable declared at the top of a module (an import included) is not assigned,
 
 **Why:** A function that rewrites module state hides a dependency between its callers and makes the module's behaviour depend on the order its functions are called in.
 
-```codelaw
+```snipe
 native: js/no-top-level-assignment-in-function
 ```
 

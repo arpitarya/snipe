@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The module is already named that.
 
-```codelaw
+```snipe
 native: scss/at-use-no-redundant-alias
 ```
 

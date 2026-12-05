@@ -14,7 +14,7 @@ A file defines one component. Every component after the first is reported.
 
 **Why:** One component per file keeps files small and makes each component findable by its file name.
 
-```codelaw
+```snipe
 utils:
   comp:
     any:

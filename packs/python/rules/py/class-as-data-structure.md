@@ -14,7 +14,7 @@ A class whose only method is an `__init__` that copies its arguments onto `self`
 
 **Why:** The dataclass generates `__init__`, `__repr__` and `__eq__` from the fields, and states the shape.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   not: {has: {field: superclasses, kind: argument_list}}

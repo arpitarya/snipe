@@ -12,7 +12,7 @@ A literal backspace character (U+0008) inside a string or an f-string's text is 
 
 **Why:** The character is invisible in an editor and a diff, and some tools stop at it; the escape shows what the string holds.
 
-```codelaw
+```snipe
 native: py/invalid-character-backspace
 ```
 

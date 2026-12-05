@@ -14,7 +14,7 @@ A file does not assign to `module.exports` or `exports`, and does not read `__di
 
 **Why:** ES modules are the standard; CommonJS needs a build step for browsers and interoperates awkwardly.
 
-```codelaw
+```snipe
 
 match:
   any:

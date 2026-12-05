@@ -14,7 +14,7 @@ An import does not climb to a parent package with `..`: `from ..models import Us
 
 **Why:** A parent-relative import ties a module to where it sits in the tree, and reads as a puzzle.
 
-```codelaw
+```snipe
 match:
   kind: relative_import
   regex: '^\.\.'

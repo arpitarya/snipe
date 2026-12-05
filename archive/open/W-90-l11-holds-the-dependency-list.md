@@ -19,8 +19,8 @@ ball: done
 | 1 | Rename L11 "no dependencies" → **"dependencies"**: `records/0013_LAW-11-dependencies.md` → `records/0013_LAW-11-dependencies.md`; its decisions keep their numbers | the law's name says what it holds | ✅ 2026-10-27 |
 | 2 | Move every table of `DEPENDENCIES.md` (D-01…D-36, statuses and the decider's words verbatim) into the law as its list | one home for the rule and the list | ✅ 2026-10-27 |
 | 3 | `DEPENDENCIES.md` → `archive/DEPENDENCIES.md`, byte for byte plus a banner naming L11 as its successor; `archive/README.md` row (L1: archived, never deleted) | the old file is history, not a second source | ✅ 2026-10-27 |
-| 4 | Repoint every reference in the same change: `CLAUDE.md` and `AGENTS.md` law lines, SR-LAWS, `records/README.md` register, SR-WORK-REGISTRY, SR-PACKAGES, SR-ARCHITECTURE, `crates/codelaw-cli/tests/dependencies.rs` and `licences.rs` (they read the file), `scripts/package.py`, `Cargo.toml` comments, the tree-sitter-scss README, `CHANGELOG.md` *Unreleased* | nothing points at a file that moved | ✅ 2026-10-27 |
-| 5 | `cargo test -p codelaw-cli --test dependencies --test licences`, `check-work-system.py`, `docs-sync.py --check` green; CI's `lint` | the move broke nothing | ✅ 2026-10-27 |
+| 4 | Repoint every reference in the same change: `CLAUDE.md` and `AGENTS.md` law lines, SR-LAWS, `records/README.md` register, SR-WORK-REGISTRY, SR-PACKAGES, SR-ARCHITECTURE, `crates/snipe-cli/tests/dependencies.rs` and `licences.rs` (they read the file), `scripts/package.py`, `Cargo.toml` comments, the tree-sitter-scss README, `CHANGELOG.md` *Unreleased* | nothing points at a file that moved | ✅ 2026-10-27 |
+| 5 | `cargo test -p snipe-cli --test dependencies --test licences`, `check-work-system.py`, `docs-sync.py --check` green; CI's `lint` | the move broke nothing | ✅ 2026-10-27 |
 
 **Arpit, 2026-10-27 (voice docket):** *"Remove dependencies.md and everything that goes into dependencies.md should be moved into the law that was created. Rather than having that law named no dependency, let's call that law as dependency."* Then, archive or delete: *"Move it to archive."*
 

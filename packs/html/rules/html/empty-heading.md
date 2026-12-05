@@ -15,7 +15,7 @@ Every `<h1>`–`<h6>` has text, or an image with `alt` text.
 
 **Why:** Screen-reader users navigate by headings; an empty heading is a stop with nothing to announce.
 
-```codelaw
+```snipe
 native: html/empty-heading
 ```
 

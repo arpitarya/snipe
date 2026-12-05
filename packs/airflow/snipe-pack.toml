@@ -1,0 +1,6 @@
+name = "snipe-rules-airflow"
+version = "0.5.1"
+min_snipe = "0.4.0"
+languages = ["python"]
+presets = ["airflow/recommended"]
+description = "snipe's rules for Apache Airflow code, from Ruff's `AIR` rules (Ruff 0.16.9); PyPI only (SR-RULE-PACKS)"

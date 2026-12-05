@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** One lookup instead of two, and the intent reads directly.
 
-```codelaw
+```snipe
 match:
   pattern: $K in $D and $D[$K]
 constraints:

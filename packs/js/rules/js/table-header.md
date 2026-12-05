@@ -14,7 +14,7 @@ A JSX `<table>` that has rows has at least one `<th>` (or a cell with `role="col
 
 **Why:** Screen readers announce each cell with its header; without one a table is a stream of values.
 
-```codelaw
+```snipe
 match:
   kind: jsx_element
   has: { field: open_tag, has: { field: name, regex: '^table$' } }

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `map` takes several iterables directly; the zip and unpacking are extra steps.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: itertools.starmap($F, zip($$$A))

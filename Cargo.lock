@@ -866,339 +866,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
 
 [[package]]
-name = "codelaw-adapters"
-version = "0.5.1"
-dependencies = [
- "codelaw-config",
- "codelaw-core",
- "semver",
- "serde",
- "serde_json",
- "toml",
-]
-
-[[package]]
-name = "codelaw-agents"
-version = "0.5.1"
-dependencies = [
- "clap",
- "codelaw-config",
- "codelaw-core",
- "codelaw-engine",
- "codelaw-report",
- "codelaw-rules",
- "serde_json",
-]
-
-[[package]]
-name = "codelaw-baseline"
-version = "0.5.1"
-dependencies = [
- "codelaw-core",
- "globset",
- "toml",
-]
-
-[[package]]
-name = "codelaw-cache"
-version = "0.5.1"
-dependencies = [
- "blake3",
- "codelaw-core",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "codelaw-cli"
-version = "0.5.1"
-dependencies = [
- "blake3",
- "boon",
- "clap",
- "codelaw-agents",
- "codelaw-baseline",
- "codelaw-cache",
- "codelaw-config",
- "codelaw-core",
- "codelaw-engine",
- "codelaw-fix",
- "codelaw-format",
- "codelaw-graph",
- "codelaw-lang",
- "codelaw-lsp",
- "codelaw-match",
- "codelaw-mcp",
- "codelaw-native",
- "codelaw-report",
- "codelaw-rules",
- "codelaw-test",
- "codelaw-types",
- "ignore",
- "libc",
- "semver",
- "serde-saphyr",
- "serde_json",
- "similar 2.7.0",
- "toml",
- "toml_edit",
- "tree-sitter",
-]
-
-[[package]]
-name = "codelaw-config"
-version = "0.5.1"
-dependencies = [
- "boon",
- "codelaw-cache",
- "codelaw-core",
- "globset",
- "regex",
- "semver",
- "serde",
- "serde_json",
- "toml",
-]
-
-[[package]]
-name = "codelaw-core"
-version = "0.5.1"
-dependencies = [
- "libc",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "codelaw-engine"
-version = "0.5.1"
-dependencies = [
- "codelaw-adapters",
- "codelaw-baseline",
- "codelaw-cache",
- "codelaw-config",
- "codelaw-core",
- "codelaw-fix",
- "codelaw-format",
- "codelaw-graph",
- "codelaw-lang",
- "codelaw-match",
- "codelaw-native",
- "codelaw-rules",
- "codelaw-semantic",
- "codelaw-types",
- "globset",
- "ignore",
- "rayon",
- "regex",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "codelaw-fix"
-version = "0.5.1"
-dependencies = [
- "codelaw-cache",
- "codelaw-core",
- "codelaw-lang",
- "codelaw-match",
- "codelaw-rules",
- "codelaw-semantic",
- "regex",
- "serde",
- "serde_json",
- "tree-sitter",
-]
-
-[[package]]
-name = "codelaw-format"
-version = "0.5.1"
-dependencies = [
- "biome_formatter",
- "biome_js_formatter",
- "biome_js_parser",
- "biome_json_formatter",
- "biome_json_parser",
- "biome_languages",
- "codelaw-core",
- "codelaw-lang",
- "globset",
- "markup_fmt",
- "oxc_allocator",
- "oxc_formatter_core",
- "oxc_formatter_css",
- "oxc_formatter_markdown",
- "oxc_formatter_yaml",
- "ruff_formatter",
- "ruff_python_ast",
- "ruff_python_formatter",
- "ruff_python_parser",
- "ruff_text_size",
- "serde-saphyr",
- "serde_json",
- "taplo",
- "toml",
-]
-
-[[package]]
-name = "codelaw-graph"
-version = "0.5.1"
-dependencies = [
- "codelaw-core",
- "codelaw-lang",
- "codelaw-semantic",
- "globset",
- "serde",
- "serde_json",
- "toml",
- "tree-sitter",
-]
-
-[[package]]
-name = "codelaw-lang"
-version = "0.5.1"
-dependencies = [
- "ast-grep-core",
- "ast-grep-language",
- "codelaw-core",
- "libc",
- "tree-sitter",
- "tree-sitter-md",
- "tree-sitter-scss",
- "tree-sitter-toml-ng",
-]
-
-[[package]]
-name = "codelaw-lsp"
-version = "0.5.1"
-dependencies = [
- "codelaw-config",
- "codelaw-core",
- "codelaw-engine",
- "codelaw-rules",
- "lsp-server",
- "lsp-types",
- "serde_json",
- "similar 2.7.0",
-]
-
-[[package]]
-name = "codelaw-match"
-version = "0.5.1"
-dependencies = [
- "ast-grep-config",
- "ast-grep-core",
- "codelaw-config",
- "codelaw-core",
- "codelaw-lang",
- "codelaw-rules",
- "codelaw-semantic",
- "codelaw-types",
- "regex",
- "serde_json",
- "tree-sitter",
-]
-
-[[package]]
-name = "codelaw-mcp"
-version = "0.5.1"
-dependencies = [
- "codelaw-core",
- "codelaw-engine",
- "codelaw-native",
- "codelaw-report",
- "codelaw-rules",
- "serde_json",
-]
-
-[[package]]
-name = "codelaw-native"
-version = "0.5.1"
-dependencies = [
- "ast-grep-core",
- "codelaw-core",
- "codelaw-lang",
- "codelaw-semantic",
- "globset",
- "regex",
- "semver",
- "serde",
- "serde-saphyr",
- "serde_json",
- "toml",
- "tree-sitter",
-]
-
-[[package]]
-name = "codelaw-report"
-version = "0.5.1"
-dependencies = [
- "blake3",
- "codelaw-config",
- "codelaw-core",
- "codelaw-engine",
- "codelaw-fix",
- "codelaw-lang",
- "codelaw-match",
- "codelaw-rules",
- "serde",
- "serde_json",
- "tree-sitter",
-]
-
-[[package]]
-name = "codelaw-rules"
-version = "0.5.1"
-dependencies = [
- "codelaw-cache",
- "codelaw-config",
- "codelaw-core",
- "pulldown-cmark",
- "semver",
- "serde",
- "serde-saphyr",
- "serde_json",
- "toml",
-]
-
-[[package]]
-name = "codelaw-semantic"
-version = "0.5.1"
-dependencies = [
- "codelaw-core",
- "codelaw-lang",
- "tree-sitter",
-]
-
-[[package]]
-name = "codelaw-test"
-version = "0.5.1"
-dependencies = [
- "codelaw-cache",
- "codelaw-config",
- "codelaw-core",
- "codelaw-engine",
- "codelaw-format",
- "codelaw-lang",
- "codelaw-rules",
- "codelaw-semantic",
- "ignore",
- "serde_json",
- "toml",
-]
-
-[[package]]
-name = "codelaw-types"
-version = "0.5.1"
-dependencies = [
- "codelaw-core",
- "semver",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "collection_literals"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3305,6 +2972,339 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e8e2fb0f499abb4d162f2bedad68f5ef91a1682b5a03596ddb67efd37768d100"
 
 [[package]]
+name = "snipe-adapters"
+version = "0.5.1"
+dependencies = [
+ "semver",
+ "serde",
+ "serde_json",
+ "snipe-config",
+ "snipe-core",
+ "toml",
+]
+
+[[package]]
+name = "snipe-agents"
+version = "0.5.1"
+dependencies = [
+ "clap",
+ "serde_json",
+ "snipe-config",
+ "snipe-core",
+ "snipe-engine",
+ "snipe-report",
+ "snipe-rules",
+]
+
+[[package]]
+name = "snipe-baseline"
+version = "0.5.1"
+dependencies = [
+ "globset",
+ "snipe-core",
+ "toml",
+]
+
+[[package]]
+name = "snipe-cache"
+version = "0.5.1"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+ "snipe-core",
+]
+
+[[package]]
+name = "snipe-cli"
+version = "0.5.1"
+dependencies = [
+ "blake3",
+ "boon",
+ "clap",
+ "ignore",
+ "libc",
+ "semver",
+ "serde-saphyr",
+ "serde_json",
+ "similar 2.7.0",
+ "snipe-agents",
+ "snipe-baseline",
+ "snipe-cache",
+ "snipe-config",
+ "snipe-core",
+ "snipe-engine",
+ "snipe-fix",
+ "snipe-format",
+ "snipe-graph",
+ "snipe-lang",
+ "snipe-lsp",
+ "snipe-match",
+ "snipe-mcp",
+ "snipe-native",
+ "snipe-report",
+ "snipe-rules",
+ "snipe-test",
+ "snipe-types",
+ "toml",
+ "toml_edit",
+ "tree-sitter",
+]
+
+[[package]]
+name = "snipe-config"
+version = "0.5.1"
+dependencies = [
+ "boon",
+ "globset",
+ "regex",
+ "semver",
+ "serde",
+ "serde_json",
+ "snipe-cache",
+ "snipe-core",
+ "toml",
+]
+
+[[package]]
+name = "snipe-core"
+version = "0.5.1"
+dependencies = [
+ "libc",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "snipe-engine"
+version = "0.5.1"
+dependencies = [
+ "globset",
+ "ignore",
+ "rayon",
+ "regex",
+ "serde",
+ "serde_json",
+ "snipe-adapters",
+ "snipe-baseline",
+ "snipe-cache",
+ "snipe-config",
+ "snipe-core",
+ "snipe-fix",
+ "snipe-format",
+ "snipe-graph",
+ "snipe-lang",
+ "snipe-match",
+ "snipe-native",
+ "snipe-rules",
+ "snipe-semantic",
+ "snipe-types",
+]
+
+[[package]]
+name = "snipe-fix"
+version = "0.5.1"
+dependencies = [
+ "regex",
+ "serde",
+ "serde_json",
+ "snipe-cache",
+ "snipe-core",
+ "snipe-lang",
+ "snipe-match",
+ "snipe-rules",
+ "snipe-semantic",
+ "tree-sitter",
+]
+
+[[package]]
+name = "snipe-format"
+version = "0.5.1"
+dependencies = [
+ "biome_formatter",
+ "biome_js_formatter",
+ "biome_js_parser",
+ "biome_json_formatter",
+ "biome_json_parser",
+ "biome_languages",
+ "globset",
+ "markup_fmt",
+ "oxc_allocator",
+ "oxc_formatter_core",
+ "oxc_formatter_css",
+ "oxc_formatter_markdown",
+ "oxc_formatter_yaml",
+ "ruff_formatter",
+ "ruff_python_ast",
+ "ruff_python_formatter",
+ "ruff_python_parser",
+ "ruff_text_size",
+ "serde-saphyr",
+ "serde_json",
+ "snipe-core",
+ "snipe-lang",
+ "taplo",
+ "toml",
+]
+
+[[package]]
+name = "snipe-graph"
+version = "0.5.1"
+dependencies = [
+ "globset",
+ "serde",
+ "serde_json",
+ "snipe-core",
+ "snipe-lang",
+ "snipe-semantic",
+ "toml",
+ "tree-sitter",
+]
+
+[[package]]
+name = "snipe-lang"
+version = "0.5.1"
+dependencies = [
+ "ast-grep-core",
+ "ast-grep-language",
+ "libc",
+ "snipe-core",
+ "tree-sitter",
+ "tree-sitter-md",
+ "tree-sitter-scss",
+ "tree-sitter-toml-ng",
+]
+
+[[package]]
+name = "snipe-lsp"
+version = "0.5.1"
+dependencies = [
+ "lsp-server",
+ "lsp-types",
+ "serde_json",
+ "similar 2.7.0",
+ "snipe-config",
+ "snipe-core",
+ "snipe-engine",
+ "snipe-rules",
+]
+
+[[package]]
+name = "snipe-match"
+version = "0.5.1"
+dependencies = [
+ "ast-grep-config",
+ "ast-grep-core",
+ "regex",
+ "serde_json",
+ "snipe-config",
+ "snipe-core",
+ "snipe-lang",
+ "snipe-rules",
+ "snipe-semantic",
+ "snipe-types",
+ "tree-sitter",
+]
+
+[[package]]
+name = "snipe-mcp"
+version = "0.5.1"
+dependencies = [
+ "serde_json",
+ "snipe-core",
+ "snipe-engine",
+ "snipe-native",
+ "snipe-report",
+ "snipe-rules",
+]
+
+[[package]]
+name = "snipe-native"
+version = "0.5.1"
+dependencies = [
+ "ast-grep-core",
+ "globset",
+ "regex",
+ "semver",
+ "serde",
+ "serde-saphyr",
+ "serde_json",
+ "snipe-core",
+ "snipe-lang",
+ "snipe-semantic",
+ "toml",
+ "tree-sitter",
+]
+
+[[package]]
+name = "snipe-report"
+version = "0.5.1"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+ "snipe-config",
+ "snipe-core",
+ "snipe-engine",
+ "snipe-fix",
+ "snipe-lang",
+ "snipe-match",
+ "snipe-rules",
+ "tree-sitter",
+]
+
+[[package]]
+name = "snipe-rules"
+version = "0.5.1"
+dependencies = [
+ "pulldown-cmark",
+ "semver",
+ "serde",
+ "serde-saphyr",
+ "serde_json",
+ "snipe-cache",
+ "snipe-config",
+ "snipe-core",
+ "toml",
+]
+
+[[package]]
+name = "snipe-semantic"
+version = "0.5.1"
+dependencies = [
+ "snipe-core",
+ "snipe-lang",
+ "tree-sitter",
+]
+
+[[package]]
+name = "snipe-test"
+version = "0.5.1"
+dependencies = [
+ "ignore",
+ "serde_json",
+ "snipe-cache",
+ "snipe-config",
+ "snipe-core",
+ "snipe-engine",
+ "snipe-format",
+ "snipe-lang",
+ "snipe-rules",
+ "snipe-semantic",
+ "toml",
+]
+
+[[package]]
+name = "snipe-types"
+version = "0.5.1"
+dependencies = [
+ "semver",
+ "serde",
+ "serde_json",
+ "snipe-core",
+]
+
+[[package]]
 name = "stable_deref_trait"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3637,7 +3637,7 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-css"
-version = "0.25.0+codelaw.3"
+version = "0.25.0+snipe.3"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -3701,7 +3701,7 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-scss"
-version = "1.0.0+codelaw.2"
+version = "1.0.0+snipe.2"
 dependencies = [
  "cc",
  "tree-sitter-language",

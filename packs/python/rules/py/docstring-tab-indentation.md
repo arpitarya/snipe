@@ -14,7 +14,7 @@ The lines of a docstring are indented with spaces, not tabs.
 
 **Why:** `inspect.cleandoc` expands tabs to eight columns, so a tab-indented docstring renders out of line with the code.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

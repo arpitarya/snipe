@@ -14,7 +14,7 @@ A Cypress or Playwright test does not wait a fixed time — `cy.wait(1000)`, `pa
 
 **Why:** A fixed wait is too long on a fast machine and too short on a slow one, so the suite is slow and flaky at once.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "cy.wait($N)"

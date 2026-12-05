@@ -13,7 +13,7 @@ Variables are declared with `let` or `const`, never `var`.
 
 **Why:** `var` is function-scoped and hoisted, which causes bugs `let` and `const` rule out.
 
-```codelaw
+```snipe
 native: js/no-var
 ```
 

@@ -14,7 +14,7 @@ No element has an inline event handler (`onclick`, `onerror`, `onload`, …).
 
 **Why:** An inline handler runs script from an attribute, so a strict Content Security Policy that blocks inline script blocks it too, and a value interpolated into it becomes cross-site scripting.
 
-```codelaw
+```snipe
 native: sec-html/no-inline-event-handler
 ```
 

@@ -16,7 +16,7 @@ since: 0.1.0
 
 **Why:** Sound that starts by itself talks over screen readers and startles users; WCAG asks that users control playback.
 
-```codelaw
+```snipe
 native: html/no-autoplay
 ```
 

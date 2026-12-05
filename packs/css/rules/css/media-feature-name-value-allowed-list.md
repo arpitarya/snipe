@@ -16,7 +16,7 @@ A media feature named in `list` takes only its listed values: `{ "min-width": ["
 
 **Why:** A project keeps to its breakpoints.
 
-```codelaw
+```snipe
 native: css/media-feature-name-value-allowed-list
 ```
 

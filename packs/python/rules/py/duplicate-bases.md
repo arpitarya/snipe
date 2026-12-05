@@ -13,7 +13,7 @@ A class does not list the same base twice.
 
 **Why:** That raises TypeError when the class is defined.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $B

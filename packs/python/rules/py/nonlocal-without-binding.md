@@ -14,7 +14,7 @@ A `nonlocal` statement in a function names a variable that no enclosing function
 
 **Why:** Python refuses to compile it: `SyntaxError: no binding for nonlocal 'x' found`.
 
-```codelaw
+```snipe
 native: py/nonlocal-without-binding
 ```
 

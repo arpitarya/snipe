@@ -13,7 +13,7 @@ A React test imports from `@testing-library/react`, not from `@testing-library/d
 
 **Why:** The framework package wraps each query and event in `act()`; importing the DOM package directly skips that and gives `act` warnings and stale renders.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ A `while` loop whose body is only `await asyncio.sleep(...)` (or `trio.sleep`, `
 
 **Why:** The loop wakes on a timer, not when the condition changes: it either polls too often or reacts late.
 
-```codelaw
+```snipe
 match:
   kind: while_statement
   has:

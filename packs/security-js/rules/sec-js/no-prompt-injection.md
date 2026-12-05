@@ -14,7 +14,7 @@ Request data is not written into the system prompt, the instructions or the syst
 
 **Why:** The system prompt is the model's rulebook; a client who can edit it can rewrite the rules, so keep their text in a user message where the model treats it as data (CWE-1427).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern:

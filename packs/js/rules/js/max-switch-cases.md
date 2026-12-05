@@ -14,7 +14,7 @@ A `switch` has at most 30 `case` clauses (SonarJS's default).
 
 **Why:** A switch that long is a lookup table written as code; a map or an object says so and is easier to extend.
 
-```codelaw
+```snipe
 match:
   kind: switch_statement
   has:

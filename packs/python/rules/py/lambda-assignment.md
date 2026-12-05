@@ -13,7 +13,7 @@ A name is bound to a function with `def`, not by assigning a `lambda`.
 
 **Why:** A `def` has a real name in tracebacks, can have a docstring, and reads as a definition.
 
-```codelaw
+```snipe
 native: py/lambda-assignment
 ```
 

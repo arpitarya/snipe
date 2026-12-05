@@ -14,7 +14,7 @@ The `value` of a `<Context.Provider>` is not an object, array, function or `new`
 
 **Why:** A new value on every render re-renders every consumer of the context, changed or not.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^value\b'

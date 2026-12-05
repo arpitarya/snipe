@@ -14,7 +14,7 @@ A value is not multiplied by the literal `0`.
 
 **Why:** The result is always 0 (or `NaN`), so the expression is a leftover or a typo.
 
-```codelaw
+```snipe
 
 match:
   kind: binary_expression

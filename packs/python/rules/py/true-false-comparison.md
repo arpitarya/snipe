@@ -13,7 +13,7 @@ A condition tests a value directly (`if ready:`, `if not ready:`) instead of com
 
 **Why:** `== True` is noise and is false for truthy values that aren't exactly `True`.
 
-```codelaw
+```snipe
 native: py/true-false-comparison
 ```
 

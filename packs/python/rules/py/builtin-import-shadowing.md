@@ -15,7 +15,7 @@ An import does not bind a builtin's name: `from os import open` and `import json
 
 **Why:** The builtin is hidden for the whole module, and `open(...)` then calls `os.open`, which takes other arguments.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

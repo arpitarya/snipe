@@ -15,7 +15,7 @@ A file written while unpacking an archive is not named by the entry's own path o
 
 **Why:** An entry named `../../etc/cron.d/x` or an absolute path writes outside the folder the code meant: the zip-slip bug (CWE-22).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $FS.createWriteStream($P)

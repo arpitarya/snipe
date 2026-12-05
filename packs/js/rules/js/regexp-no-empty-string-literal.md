@@ -14,7 +14,7 @@ A `\q{}` string literal holds something; an empty one makes the class match the 
 
 **Why:** It is almost always a forgotten edit.
 
-```codelaw
+```snipe
 native: js/regexp-no-empty-string-literal
 ```
 

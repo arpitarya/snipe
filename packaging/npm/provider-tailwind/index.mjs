@@ -1,6 +1,6 @@
-// @codelaw/provider-tailwind — builds the `tailwind` pack's class table from
+// @snipe/provider-tailwind — builds the `tailwind` pack's class table from
 // the Tailwind CSS installed in the project (SR-RULE-PACKS decision 19,
-// SR-ARCHITECTURE decision 28a). codelaw's engine runs this file with Node:
+// SR-ARCHITECTURE decision 28a). snipe's engine runs this file with Node:
 // one JSON request on stdin, one JSON answer on stdout, then it exits.
 //
 // It holds no copy of Tailwind's order: every answer comes from the project's
@@ -22,7 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const PROTOCOL = 1;
-const NAME = "@codelaw/provider-tailwind";
+const NAME = "@snipe/provider-tailwind";
 const SELF_DIR = path.dirname(new URL(import.meta.url).pathname);
 
 function readStdin() {
@@ -185,7 +185,7 @@ async function main() {
     },
   });
   const wanted = [...new Set((req.classes ?? []).filter((c) => typeof c === "string" && c.length > 0))].sort();
-  const timing = process.env.CODELAW_PROVIDER_TIMING ? (label, t0) => process.stderr.write(`${label} ${Math.round(performance.now() - t0)}ms\n`) : () => {};
+  const timing = process.env.SNIPE_PROVIDER_TIMING ? (label, t0) => process.stderr.write(`${label} ${Math.round(performance.now() - t0)}ms\n`) : () => {};
   let t0 = performance.now();
   const order = new Map(design.getClassOrder(wanted));
   timing("order", t0);

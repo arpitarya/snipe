@@ -15,7 +15,7 @@ since: 0.3.0
 
 It reports `composes: a from "./b.module.css"` when `b.module.css` does not exist or defines no `.a`, a local `composes: a` with no `.a` in the file, and a `composes` inside a nested rule, an at-rule, or a rule whose selector is not one class. `from global` and a package path (`from "lib/x.css"`) are not judged.
 
-```codelaw
+```snipe
 native: css-modules/composes-valid
 ```
 

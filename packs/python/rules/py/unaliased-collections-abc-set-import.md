@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `Set` next to the builtin `set` is easy to read wrong; the alias keeps the abstract class apart.
 
-```codelaw
+```snipe
 native: py/unaliased-collections-abc-set-import
 ```
 

@@ -16,7 +16,7 @@ A `@function`'s name matches `pattern`, kebab-case by default.
 
 **Why:** Consistent names are predictable.
 
-```codelaw
+```snipe
 native: scss/at-function-pattern
 ```
 

@@ -14,7 +14,7 @@ A value from the request is not passed to `open`, `send_file`, `send_from_direct
 
 **Why:** `../../etc/passwd` in the value reads any file the process can (CWE-22). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: call }

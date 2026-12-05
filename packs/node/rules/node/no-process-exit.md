@@ -14,7 +14,7 @@ Code doesn't call `process.exit()`.
 **Why:** `process.exit()` ends the process at once, dropping pending writes and skipping cleanup;
 libraries that call it take that choice away from the program.
 
-```codelaw
+```snipe
 match:
   pattern: process.exit($$$ARGS)
 message: "Don't end the process from here; throw, or set `process.exitCode`"

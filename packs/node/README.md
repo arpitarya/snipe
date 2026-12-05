@@ -1,12 +1,12 @@
-# @codelaw/rules-node
+# @snipe/rules-node
 
-codelaw's Node.js rules — one of codelaw's first-party rule packs
+snipe's Node.js rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on
-npm only, as `@codelaw/rules-node`; PyPI has no copy (L6 decision 11).
+npm only, as `@snipe/rules-node`; PyPI has no copy (L6 decision 11).
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended", "codelaw:node/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended", "snipe:node/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
@@ -22,7 +22,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -38,7 +38,7 @@ are written fresh, and each rule's `ported_from:` names the source rule.
 ## How the ports differ
 
 Every rule matches its source's documented behaviour on the source's own
-examples. Where codelaw differs, the rule's `## Differences from the source`
+examples. Where snipe differs, the rule's `## Differences from the source`
 section says so. The larger ones:
 
 | rule | difference |

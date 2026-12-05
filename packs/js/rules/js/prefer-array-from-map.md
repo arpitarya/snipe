@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One array instead of two.
 
-```codelaw
+```snipe
 match:
   pattern: "Array.from($X).map($F)"
 message: "Pass the mapper to `Array.from()`"

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python raises `TypeError: %d format: a real number is required, not str`.
 
-```codelaw
+```snipe
 native: py/bad-string-format-type
 ```
 

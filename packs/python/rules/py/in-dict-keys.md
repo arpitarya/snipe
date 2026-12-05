@@ -13,7 +13,7 @@ Membership in a dict is tested with `k in d`, not `k in d.keys()`.
 
 **Why:** `in` on the dict is the same test without building a view.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   all:

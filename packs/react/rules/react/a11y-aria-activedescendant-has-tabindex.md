@@ -13,7 +13,7 @@ A non-interactive element with `aria-activedescendant` also has a `tabIndex`.
 
 **Why:** `aria-activedescendant` points focus into the element's children; it does nothing if the element itself can never be focused.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

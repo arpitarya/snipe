@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A broad warning is emitted for many reasons; without `match` the test passes for another one.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

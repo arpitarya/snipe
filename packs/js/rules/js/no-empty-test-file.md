@@ -15,7 +15,7 @@ A file named `*.test.*` or `*.spec.*` contains at least one `it`, `test` or `spe
 
 **Why:** An empty test file is counted as tested and checks nothing.
 
-```codelaw
+```snipe
 match:
   kind: program
   not:

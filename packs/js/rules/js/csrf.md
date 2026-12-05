@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A forged form post from another site goes through unchecked.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

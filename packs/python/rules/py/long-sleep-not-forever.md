@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A sleep that long means forever; saying so is clearer.
 
-```codelaw
+```snipe
 match:
   pattern: $L.sleep($N)
 constraints:

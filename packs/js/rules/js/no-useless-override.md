@@ -3,7 +3,7 @@ id: js/no-useless-override
 title: "No method override that only calls super"
 languages: [javascript, jsx, typescript, tsx]
 fix: auto
-fix_reason: "Deletes an override stub someone may be about to fill in, so save and the agent hook leave it for codelaw fix."
+fix_reason: "Deletes an override stub someone may be about to fill in, so save and the agent hook leave it for snipe fix."
 on_edit: false
 stability: preview
 ported_from: [eslint-plugin-unicorn/no-useless-override]
@@ -14,7 +14,7 @@ A class method that only returns the parent's method of the same name, called wi
 
 **Why:** The override adds a call and lines and changes nothing.
 
-```codelaw
+```snipe
 match:
   kind: method_definition
   any:

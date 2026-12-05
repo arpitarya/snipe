@@ -14,7 +14,7 @@ A number literal is not used in an expression where its meaning is unnamed; it i
 
 **Why:** `timeout * 60000` makes the reader guess; `timeout * MS_PER_MINUTE` doesn't.
 
-```codelaw
+```snipe
 utils:
   definition:
     any:

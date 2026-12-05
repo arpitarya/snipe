@@ -14,7 +14,7 @@ Event handlers are added with `addEventListener`, not by assigning an `on…` pr
 
 **Why:** An assignment replaces whatever handler was there before; listeners stack.
 
-```codelaw
+```snipe
 match:
   kind: assignment_expression
   has:

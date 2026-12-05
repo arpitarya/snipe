@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** One number says it.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-two-nums-quantifier
 ```
 

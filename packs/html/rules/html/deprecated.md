@@ -14,7 +14,7 @@ The document uses no element HTML has made obsolete: `<center>`, `<font>`, `<mar
 
 **Why:** Obsolete elements have no defined meaning, and some are rendered differently, or not at all, by current browsers.
 
-```codelaw
+```snipe
 native: html/deprecated
 ```
 

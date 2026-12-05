@@ -14,7 +14,7 @@ A name brought in by `import` and then listed in `export { … }` (no `from`) is
 
 **Why:** `export … from` says in one statement that the module only passes the name on, and it does not add a local binding that nothing reads.
 
-```codelaw
+```snipe
 native: js/no-exported-imports
 ```
 

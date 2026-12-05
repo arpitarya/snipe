@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Every slot gets the same reference, so changing one row changes them all.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

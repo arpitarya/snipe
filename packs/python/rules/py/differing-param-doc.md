@@ -15,7 +15,7 @@ A name documented as a parameter (`:param x:`, an `Args` entry, a NumPy `Paramet
 
 **Why:** An entry for a parameter that is not there is a misspelling, or documentation that was not updated with the code.
 
-```codelaw
+```snipe
 native: py/differing-param-doc
 ```
 

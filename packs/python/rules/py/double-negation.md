@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Two negations cancel; `bool` says the conversion is the point.
 
-```codelaw
+```snipe
 match:
   kind: not_operator
   pattern: not not $X

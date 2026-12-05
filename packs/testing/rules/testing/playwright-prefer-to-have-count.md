@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The web-first matcher waits for the count; reading `count()` once races the page.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

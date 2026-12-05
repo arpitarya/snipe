@@ -1,6 +1,6 @@
-codelaw-rules-pandas
+snipe-rules-pandas
 
-The rules are reimplementations written for codelaw. Their `ported_from:`
+The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the Ruff rule codes (https://docs.astral.sh/ruff, MIT License)
 whose documented behaviour they reproduce; for pandas these come from
 pandas-vet (MIT) and Ruff (MIT). No code or documentation text of either is included.

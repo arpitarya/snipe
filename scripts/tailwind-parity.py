@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tailwind-parity.py — W-145's DoD 3 (SR-FORMATTER decision 9): codelaw's
+"""tailwind-parity.py — W-145's DoD 3 (SR-FORMATTER decision 9): snipe's
 Tailwind class sorting against prettier-plugin-tailwindcss, file by file.
 
 The instrument is L11's D-49 (`prettier-plugin-tailwindcss@0.8.1` with
@@ -7,23 +7,23 @@ The instrument is L11's D-49 (`prettier-plugin-tailwindcss@0.8.1` with
 used by hand or in CI only, never by the engine. `--tools` is a folder whose
 `node_modules` holds those three; this script installs nothing.
 
-    python3 scripts/tailwind-parity.py --binary target/debug/codelaw \\
+    python3 scripts/tailwind-parity.py --binary target/debug/snipe \\
         --tools <folder with node_modules/{prettier,prettier-plugin-tailwindcss,tailwindcss}> \\
         --corpus <checkout> [--corpus <checkout> …]
 
 Each corpus file (`.js .jsx .ts .tsx .html`, `node_modules` left out) is
 formatted by Prettier without the plugin (P0) and with it (P1). Two numbers:
 
-- **sorting** — codelaw sorts the class lists of P0 and nothing else
-  (`codelaw debug sort-classes`); identical to P1 is the sorter's parity, the
+- **sorting** — snipe sorts the class lists of P0 and nothing else
+  (`snipe debug sort-classes`); identical to P1 is the sorter's parity, the
   layouts being the same by construction. This is DoD 3's measure.
-- **format** — `codelaw format` with sorting on the original, against P1: the
+- **format** — `snipe format` with sorting on the original, against P1: the
   whole formatter, so the engines' own layout gaps (SR-FORMATTER's tables)
   count too. Printed for context.
 
 Both tools use Tailwind's default theme (`theme.css`), the stylesheet the
 plugin uses when it is given none, so they ask one design system. The class
-functions are codelaw's defaults (`clsx`, `cn`, `cva`, `tw`), given to the
+functions are snipe's defaults (`clsx`, `cn`, `cva`, `tw`), given to the
 plugin as `tailwindFunctions`. Standard library only.
 """
 
@@ -79,11 +79,11 @@ def files_of(corpus: pathlib.Path) -> list[pathlib.Path]:
 
 def link_tools(work: pathlib.Path, tools: pathlib.Path) -> None:
     nm = work / "node_modules"
-    (nm / "@codelaw").mkdir(parents=True)
+    (nm / "@snipe").mkdir(parents=True)
     for name in ("prettier", "prettier-plugin-tailwindcss", "tailwindcss"):
         (nm / name).symlink_to(tools / "node_modules" / name)
-    (nm / "@codelaw" / "provider-tailwind").symlink_to(ROOT / "packaging" / "npm" / "provider-tailwind")
-    (nm / "@codelaw" / "rules-tailwind").symlink_to(ROOT / "packs" / "tailwind")
+    (nm / "@snipe" / "provider-tailwind").symlink_to(ROOT / "packaging" / "npm" / "provider-tailwind")
+    (nm / "@snipe" / "rules-tailwind").symlink_to(ROOT / "packs" / "tailwind")
 
 
 def main() -> int:
@@ -101,7 +101,7 @@ def main() -> int:
     work.mkdir(parents=True)
     link_tools(work, tools)
     stylesheet = str(work / "node_modules" / "tailwindcss" / "theme.css")
-    toml = 'extends = ["codelaw:tailwind/recommended"]\npreview = true\n[providers.tailwind]\nstylesheet = "node_modules/tailwindcss/theme.css"\n'
+    toml = 'extends = ["snipe:tailwind/recommended"]\npreview = true\n[providers.tailwind]\nstylesheet = "node_modules/tailwindcss/theme.css"\n'
     rows = []
     for c in a.corpus:
         corpus = pathlib.Path(c).resolve()
@@ -113,7 +113,7 @@ def main() -> int:
                 (d / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(corpus / rel, d / rel)
         for d in (p0, orig):
-            (d / "codelaw.toml").write_text(toml.replace("node_modules/", "../../node_modules/"))
+            (d / "snipe.toml").write_text(toml.replace("node_modules/", "../../node_modules/"))
         lst = work / name / "files.txt"
         lst.write_text("\n".join(r.as_posix() for r in rels) + "\n")
         script = work / "prettier.mjs"
@@ -126,9 +126,9 @@ def main() -> int:
         kept = [rel for rel in rels if (p1 / rel).is_file()]
         # how many files the plugin's sorting changes at all
         moved = sum(1 for rel in kept if (p0 / rel).read_bytes() != (p1 / rel).read_bytes())
-        # sorting: P0 sorted by codelaw, against P1
+        # sorting: P0 sorted by snipe, against P1
         subprocess.run([str(binary), "debug", "sort-classes", "--write", *[str(p0 / rel) for rel in kept]], cwd=p0, check=True)
-        # format: the original through codelaw format, against P1
+        # format: the original through snipe format, against P1
         subprocess.run([str(binary), "format", "."], cwd=orig, capture_output=True)
         same_sort = [rel for rel in kept if (p0 / rel).read_bytes() == (p1 / rel).read_bytes()]
         same_fmt = [rel for rel in kept if (orig / rel).read_bytes() == (p1 / rel).read_bytes()]

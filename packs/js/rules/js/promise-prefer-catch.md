@@ -13,7 +13,7 @@ Rejections are handled with `.catch()`, not with `.then()`'s second argument.
 
 **Why:** A reader looking for error handling looks for `.catch`; the second argument of `.then` is easy to miss.
 
-```codelaw
+```snipe
 match:
   pattern: $P.then($A, $B)
 message: "Handle the rejection with `.catch()` instead of `.then()`'s second argument"

@@ -14,7 +14,7 @@ A function doesn't read a name before assigning it, when that name also exists i
 
 **Why:** Assigning makes the name local for the whole function, so the earlier read raises `UnboundLocalError` instead of seeing the outer value.
 
-```codelaw
+```snipe
 native: py/undefined-local
 ```
 

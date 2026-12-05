@@ -13,7 +13,7 @@ In an assignment or a `return`, `cond and False or value` always gives `value`: 
 
 **Why:** The expression looks like a choice between two values and is not one: the first branch can never be taken.
 
-```codelaw
+```snipe
 match:
   kind: boolean_operator
   pattern: $C and $F or $V

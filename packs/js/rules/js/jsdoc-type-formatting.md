@@ -13,7 +13,7 @@ The `{type}` of `@param`, `@property`, `@returns`, `@this`, `@throws`, `@type`, 
 
 **Why:** One way of writing a type makes a codebase's docs easy to scan, and lets a person tell a real difference from a stylistic one.
 
-```codelaw
+```snipe
 native: js/jsdoc-type-formatting
 ```
 

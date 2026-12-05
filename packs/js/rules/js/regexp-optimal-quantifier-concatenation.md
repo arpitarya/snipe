@@ -12,7 +12,7 @@ Two adjacent quantified elements aren't simpler as one: `a+a*` is `a+`; in `\w+\
 
 **Why:** Redundant quantifiers backtrack for nothing.
 
-```codelaw
+```snipe
 native: js/regexp-optimal-quantifier-concatenation
 ```
 

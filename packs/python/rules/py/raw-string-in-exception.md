@@ -13,7 +13,7 @@ An exception is not raised with a string literal written into the call: `raise V
 
 **Why:** The traceback prints the `raise` line and then the message, so a literal there appears twice.
 
-```codelaw
+```snipe
 match:
   kind: string
   not: {has: {kind: interpolation}}

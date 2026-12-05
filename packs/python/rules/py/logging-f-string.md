@@ -14,7 +14,7 @@ A logging call's message is not an f-string.
 
 **Why:** Logging formats lazily, only when the message is emitted; an f-string formats every time, and loses the message template log tools group by.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '^[rR]?[fF]'

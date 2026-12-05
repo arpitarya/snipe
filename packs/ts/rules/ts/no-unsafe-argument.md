@@ -16,7 +16,7 @@ A value typed `any` is not passed to a parameter declared with another type.
 **Why:** The parameter's type is a promise the caller makes; an `any` argument breaks it unchecked,
 and the function receives whatever the value turns out to be.
 
-```codelaw
+```snipe
 match:
   pattern: $A
   inside: { kind: arguments, stopBy: neighbor }

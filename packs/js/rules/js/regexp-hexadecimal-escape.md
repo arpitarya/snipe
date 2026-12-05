@@ -12,7 +12,7 @@ A character up to U+00FF written as an escape uses `\xHH`, not `\u00HH` or `\u{H
 
 **Why:** One short form for the Latin-1 range.
 
-```codelaw
+```snipe
 native: js/regexp-hexadecimal-escape
 ```
 

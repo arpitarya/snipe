@@ -15,7 +15,7 @@ A stub marks positional-only parameters with `/`, not with PEP 484's double-unde
 
 **Why:** `/` is the syntax for it since Python 3.8; the prefix is a convention only type checkers understand.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^__\w*[^_]_?$'

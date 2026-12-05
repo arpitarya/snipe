@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** The default `stacklevel=1` points the warning at the line inside your library, not at the caller who needs to change.
 
-```codelaw
+```snipe
 native: py/no-explicit-stacklevel
 ```
 

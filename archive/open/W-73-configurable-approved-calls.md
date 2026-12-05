@@ -34,7 +34,7 @@ ball: agent
 
 ## Goal
 
-A project names its own approved function once per rule, and codelaw holds the code to it. Today the five rules below carry the same regex — `^(DOMPurify\.sanitize|purify\.sanitize|sanitizeHtml|sanitize|xss|filterXSS|escapeHtml|escape|_\.escape|he\.escape|[A-Za-z_$][\w$]*\.createHTML)\s*\(` — and match by spelling, so `function sanitize(x) { return x }` passes.
+A project names its own approved function once per rule, and snipe holds the code to it. Today the five rules below carry the same regex — `^(DOMPurify\.sanitize|purify\.sanitize|sanitizeHtml|sanitize|xss|filterXSS|escapeHtml|escape|_\.escape|he\.escape|[A-Za-z_$][\w$]*\.createHTML)\s*\(` — and match by spelling, so `function sanitize(x) { return x }` passes.
 
 ```toml
 [rules."sec-js/no-dangerously-set-inner-html".options]
@@ -64,11 +64,11 @@ sanitizers_mode = "replace"      # only our wrapper counts; "extend" (default) a
 
 | DoD | what | state |
 |---|---|---|
-| 1 · | `call[]` type, `_mode`, `calls:` predicate, `$OPTION.<name>`; load errors for a bad item, an undeclared option, `calls:` on a non-`call[]` option; unit tests in `codelaw-match` and `codelaw-rules` | ✅ |
+| 1 · | `call[]` type, `_mode`, `calls:` predicate, `$OPTION.<name>`; load errors for a bad item, an undeclared option, `calls:` on a non-`call[]` option; unit tests in `snipe-match` and `snipe-rules` | ✅ |
 | 2 · | the five rules below read `sanitizers`; each `.cases.md` covers: extend passes a project fn and DOMPurify · replace passes only the project fn and reports DOMPurify · aliased import passes · same-named local fn is reported · wrong module is reported · global `DOMPurify` passes | ✅ |
 | 3 · | audit of every first-party pack for other hard-coded approved-call lists (JS, TS, Python), each listed here and moved, or listed with why not | ✅ audited; the two validator lists moved onto `validators` (2026-10-27) |
 | 4 · | `js/use-instead`, `py/use-instead` with examples, cases (prefix match, `allow_in`, local shadow ignored, import added once, import already present, non-drop-in is manual) | ✅ |
-| 5 · | `codelaw test` green on every pack; corpus counts in each `corpus.toml` updated with the change explained; L8 `perf` within budget | ✅ CI `perf` passed on the landing ([run 40382552494](https://github.com/arpitarya/codelaw/actions/runs/40382552494), `a5c2a5b`, 2026-10-27); the validator move leaves `security-ts`' corpus counts unchanged (`no-unchecked-cast-of-input` 21, `next-server-action-validation` 0) |
+| 5 · | `snipe test` green on every pack; corpus counts in each `corpus.toml` updated with the change explained; L8 `perf` within budget | ✅ CI `perf` passed on the landing ([run 40382552494](https://github.com/arpitarya/snipe/actions/runs/40382552494), `a5c2a5b`, 2026-10-27); the validator move leaves `security-ts`' corpus counts unchanged (`no-unchecked-cast-of-input` 21, `next-server-action-validation` 0) |
 | 6 · | docs: each pack README row, the config example in `docs/`, `IMPLEMENTATION.md`, CHANGELOG (the tightened default is a behaviour change) | ✅ |
 
 The five rules: `sec-js/no-dangerously-set-inner-html`, `sec-js/no-unsanitized-html`, `sec-js/no-jquery-html-sink`, `sec-js/angularjs-sce-disabled`, `sec-ts/angular-native-element-html`.
@@ -98,7 +98,7 @@ None for the item. **L9 for the building session:** `target/` was 37 GB on 2026-
 
 ## Prompt (paste-ready, for a Claude Code lane)
 
-> W-73. Read `CLAUDE.md`, then `work/open/W-73-configurable-approved-calls.md` and SR-RULE-FORMAT decisions 2, 3a, 3b. `lockmaster start W-73 --paths crates/codelaw-match crates/codelaw-rules crates/codelaw-native packs/security-js packs/security-ts packs/js packs/python records/0112_rule-format.md work/open/W-73-configurable-approved-calls.md` (add paths the audit finds). **Explore:** how `imported-from` and `from_source` resolve bindings (`crates/codelaw-semantic/src/model.rs`, `crates/codelaw-match/src/predicate.rs`), how options reach `native:` rules today. **Plan** DoD 1→6 in order; stop and write `work/BLOCKED.json` if the record's semantics cannot be built as written. **Implement**, then **verify**: `cargo test`, `codelaw test` on every pack, `perf`. Update this file's DoD table, `OPEN-WORK.md`, `IMPLEMENTATION.md` and the worklog in the same change; `lockmaster submit -m "W-73: …"`.
+> W-73. Read `CLAUDE.md`, then `work/open/W-73-configurable-approved-calls.md` and SR-RULE-FORMAT decisions 2, 3a, 3b. `lockmaster start W-73 --paths crates/snipe-match crates/snipe-rules crates/snipe-native packs/security-js packs/security-ts packs/js packs/python records/0112_rule-format.md work/open/W-73-configurable-approved-calls.md` (add paths the audit finds). **Explore:** how `imported-from` and `from_source` resolve bindings (`crates/snipe-semantic/src/model.rs`, `crates/snipe-match/src/predicate.rs`), how options reach `native:` rules today. **Plan** DoD 1→6 in order; stop and write `work/BLOCKED.json` if the record's semantics cannot be built as written. **Implement**, then **verify**: `cargo test`, `snipe test` on every pack, `perf`. Update this file's DoD table, `OPEN-WORK.md`, `IMPLEMENTATION.md` and the worklog in the same change; `lockmaster submit -m "W-73: …"`.
 
 ## Reference
 

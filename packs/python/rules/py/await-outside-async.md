@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Elsewhere it is a SyntaxError.
 
-```codelaw
+```snipe
 match:
   kind: await
   inside:

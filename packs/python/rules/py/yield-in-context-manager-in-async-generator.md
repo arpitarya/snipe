@@ -14,7 +14,7 @@ An async generator does not `yield` from inside a `with` or `async with` block. 
 
 **Why:** The generator may be suspended at the yield and never resumed; the block's exit then runs late, or in another task, or not at all.
 
-```codelaw
+```snipe
 match:
   kind: yield
   inside:

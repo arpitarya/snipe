@@ -14,7 +14,7 @@ With `mode: numeric` (the default) `font-weight: bold` is `700` and `normal` is 
 
 **Why:** One notation is easier to compare.
 
-```codelaw
+```snipe
 native: css/font-weight-notation
 ```
 

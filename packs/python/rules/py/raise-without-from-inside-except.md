@@ -14,7 +14,7 @@ A `raise` inside an `except` block that raises a new exception says `from err` o
 
 **Why:** Without it, the traceback reads as if a second error happened while handling the first.
 
-```codelaw
+```snipe
 native: py/raise-without-from-inside-except
 ```
 

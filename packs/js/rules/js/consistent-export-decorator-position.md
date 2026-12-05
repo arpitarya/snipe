@@ -12,7 +12,7 @@ A decorated exported class puts its decorators before `export` (`@decorator` on 
 
 **Why:** Both positions are valid; one throughout the code base keeps exports easy to scan.
 
-```codelaw
+```snipe
 match:
   kind: decorator
   inside:

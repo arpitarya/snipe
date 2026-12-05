@@ -12,7 +12,7 @@ An `if`-`else` whose two branches each only return a value, or each only assign 
 
 **Why:** The ternary says once what both branches do, and leaves only the difference.
 
-```codelaw
+```snipe
 utils:
   not-ternary-operand:
     not:

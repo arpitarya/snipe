@@ -72,12 +72,12 @@ test("each kind has its icon, and the tone follows the severity", () => {
   assert.equal(iconOf({ kind: "code", baseline: true }, ERROR), "circle-large-outline");
 });
 
-test("green squiggle only when codelaw fixes it on save; dotted grey for the baseline", () => {
+test("green squiggle only when snipe fixes it on save; dotted grey for the baseline", () => {
   assert.equal(squiggleOf({ fix: "auto", fixable: true }, true), "fixOnSave");
   assert.equal(squiggleOf({ fix: "auto", fixable: true }, false), "severity");
   assert.equal(squiggleOf({ fix: "suggest", fixable: true }, true), "severity");
   assert.equal(squiggleOf({ fix: "auto", fixable: true, baseline: true }, true), "baseline");
-  assert.equal(squiggleOf({ fix: "auto", fixable: true, ignored: true }, true), "baseline", "a .codelawignore exemption is drawn as the baseline's");
+  assert.equal(squiggleOf({ fix: "auto", fixable: true, ignored: true }, true), "baseline", "a .snipeignore exemption is drawn as the baseline's");
 });
 
 test("every sidebar group's kinds are distinct", () => {
@@ -138,8 +138,8 @@ test("each card has one primary action, as board K draws it", () => {
 
 test("the footer links only trusted commands, the first in bold", () => {
   const args = { uri: "file:///a.ts", line: 1, character: 2, endLine: 1, endCharacter: 4, rule: "js/x", message: "m" };
-  const md = footerOf([{ title: "Apply fix", command: "codelaw.applyFix" }, { title: "Rule page", command: "codelaw.explainRule" }], args);
-  assert.ok(md.startsWith("**[Apply fix](command:codelaw.applyFix?"), md);
+  const md = footerOf([{ title: "Apply fix", command: "snipe.applyFix" }, { title: "Rule page", command: "snipe.explainRule" }], args);
+  assert.ok(md.startsWith("**[Apply fix](command:snipe.applyFix?"), md);
   assert.ok(md.includes(encodeURIComponent(JSON.stringify([args]))), md);
 });
 
@@ -157,7 +157,7 @@ test("an inserted line uses the language's comment", () => {
   assert.equal(commentLeader("json"), undefined);
 });
 
-test("every codelaw colour the sources name is contributed, and the settings have the design's defaults", () => {
+test("every snipe colour the sources name is contributed, and the settings have the design's defaults", () => {
   const fs = require("node:fs") as typeof import("node:fs");
   const path = require("node:path") as typeof import("node:path");
   const root = path.join(__dirname, "..", "..");
@@ -165,18 +165,18 @@ test("every codelaw colour the sources name is contributed, and the settings hav
   const contributed = new Set<string>(pkg.contributes.colors.map((c: { id: string }) => c.id));
   const src = ["decorations.ts", "sidebar.ts", "status.ts"].map((f) => fs.readFileSync(path.join(root, "src", f), "utf8")).join("\n");
   const named = new Set<string>();
-  for (const m of src.matchAll(/"(codelaw\.[a-zA-Z]+)"/g)) if (/(Foreground|Background|Border|file[A-Z]|squiggle)/.test(m[1])) named.add(m[1]);
-  for (const m of src.matchAll(/`codelaw\.badge\$\{id\}(Foreground|Background|Border)`/g)) for (const t of ["Error", "Warning", "Info", "Ok", "Muted"]) named.add(`codelaw.badge${t}${m[1]}`);
-  named.add("codelaw.squiggleFixOnSave");
-  named.add("codelaw.squiggleBaseline");
+  for (const m of src.matchAll(/"(snipe\.[a-zA-Z]+)"/g)) if (/(Foreground|Background|Border|file[A-Z]|squiggle)/.test(m[1])) named.add(m[1]);
+  for (const m of src.matchAll(/`snipe\.badge\$\{id\}(Foreground|Background|Border)`/g)) for (const t of ["Error", "Warning", "Info", "Ok", "Muted"]) named.add(`snipe.badge${t}${m[1]}`);
+  named.add("snipe.squiggleFixOnSave");
+  named.add("snipe.squiggleBaseline");
   for (const id of named) assert.ok(contributed.has(id), `${id} is not in contributes.colors`);
   for (const c of pkg.contributes.colors) for (const theme of ["dark", "light", "highContrast", "highContrastLight"]) assert.ok(c.defaults[theme], `${c.id} has no ${theme} default`);
   const props = pkg.contributes.configuration.properties;
-  assert.equal(props["codelaw.view.code"].default, "squiggles");
-  assert.equal(props["codelaw.view.manifests"].default, "badges");
-  assert.equal(props["codelaw.view.markers"].default, "badges");
-  assert.equal(props["codelaw.sidebar"].default, true);
-  assert.equal(props["codelaw.badges.clean"].default, true);
+  assert.equal(props["snipe.view.code"].default, "squiggles");
+  assert.equal(props["snipe.view.manifests"].default, "badges");
+  assert.equal(props["snipe.view.markers"].default, "badges");
+  assert.equal(props["snipe.sidebar"].default, true);
+  assert.equal(props["snipe.badges.clean"].default, true);
   const commands = new Set<string>(pkg.contributes.commands.map((c: { command: string }) => c.command));
   for (const id of CARD_COMMANDS) assert.ok(commands.has(id), `${id} is not contributed`);
 });

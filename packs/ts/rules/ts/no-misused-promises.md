@@ -18,7 +18,7 @@ expected.
 rejection inside it goes unnoticed, and the caller carries on before the work is done
 (`forEach`, an event listener, a `setTimeout`).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: arrow_function

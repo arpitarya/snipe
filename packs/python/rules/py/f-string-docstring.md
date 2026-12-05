@@ -14,7 +14,7 @@ The first statement of a module, class or function isn't an f-string meant as it
 
 **Why:** Python treats an f-string there as an expression, so `__doc__` stays empty.
 
-```codelaw
+```snipe
 native: py/f-string-docstring
 ```
 

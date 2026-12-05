@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The array method already does the conversion; the cast repeats it.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   pattern: "Boolean($E)"

@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 anchor-precedence,types,,,,,,,none,yes,,needs type information: W-105
 argument-type,types,,,,,,,none,yes,,needs type information: W-105
 arguments-order,types,,,,,,,none,yes,,needs type information: W-105

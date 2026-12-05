@@ -14,7 +14,7 @@ An `async def` does not call a blocking HTTP client — `requests.get` and the r
 
 **Why:** While the call blocks, no other task on the loop runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^(requests\.(get|post|put|patch|delete|head|options|request)|httpx\.(get|post|put|patch|delete|head|options|request|stream)|urllib\.request\.urlopen|urllib3\.request)$'}

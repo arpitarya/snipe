@@ -14,7 +14,7 @@ A call `Cls(...)` where `Cls` is a class of this file built on `ABC` (or `metacl
 
 **Why:** Python raises `TypeError: Can't instantiate abstract class` at the call.
 
-```codelaw
+```snipe
 native: py/abstract-class-instantiated
 ```
 

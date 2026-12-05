@@ -15,7 +15,7 @@ A `from m import _name`, or an import whose module path has a part that starts w
 
 **Why:** A leading underscore says the name is the package's own to change; code that imports it breaks on a release the maintainers called compatible.
 
-```codelaw
+```snipe
 graph:
   python:
     imports: private

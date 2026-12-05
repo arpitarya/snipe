@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** `import helper from` reads like the named `helper` and is the module's default, which is a different value; the code runs and does the wrong thing.
 
-```codelaw
+```snipe
 graph:
   import:
     default_name: named

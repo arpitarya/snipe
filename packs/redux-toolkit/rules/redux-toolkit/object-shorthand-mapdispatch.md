@@ -15,7 +15,7 @@ of `dispatch`. A function that takes `ownProps` too is left alone.
 **Why:** `connect` binds an object of action creators to `dispatch` itself; the function form only repeats
 that by hand. *Style Guide, Priority B: Use the Object Shorthand Form of mapDispatch with connect.*
 
-```codelaw
+```snipe
 native: redux-toolkit/object-shorthand-mapdispatch
 ```
 

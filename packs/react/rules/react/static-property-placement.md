@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** One place for them; this is the style for codebases that keep the class body for behaviour.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: field_definition }, { kind: public_field_definition }]
   regex: '^static\s+(propTypes|defaultProps|contextTypes|childContextTypes|contextType|displayName)\b'

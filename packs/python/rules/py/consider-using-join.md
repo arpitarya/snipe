@@ -14,7 +14,7 @@ A loop whose body is only `s += item`, where `s` was assigned `""` just before, 
 
 **Why:** Each `+=` copies the string built so far; `join` builds it once.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

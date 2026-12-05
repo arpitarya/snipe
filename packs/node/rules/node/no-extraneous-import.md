@@ -14,7 +14,7 @@ Every package an `import`, `export … from` or `import()` names is declared in 
 
 **Why:** an undeclared package works only while something else happens to install it — a hoisted monorepo dependency or a transitive one — and breaks for every user who doesn't have it.
 
-```codelaw
+```snipe
 graph:
   import:
     form: [import, export, dynamic]
@@ -29,7 +29,7 @@ fix:
 
 ## How to fix
 
-1. Accept the fix where it is offered: `codelaw fix --unsafe --choice dependencies` (or `devDependencies` if only tests and tooling use it) adds the installed version to the nearest `package.json`.
+1. Accept the fix where it is offered: `snipe fix --unsafe --choice dependencies` (or `devDependencies` if only tests and tooling use it) adds the installed version to the nearest `package.json`.
 2. Otherwise add it with your package manager's `add` command.
 3. A type-only import is satisfied by its `@types/` package.
 

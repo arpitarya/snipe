@@ -14,7 +14,7 @@ A module is not imported or required only for its side effects (`import "./setup
 
 **Why:** An import that binds nothing hides what it changes; a reader can't see what depends on it.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: import_statement

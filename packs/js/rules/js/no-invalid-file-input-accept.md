@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** A misspelt entry silently filters out the files the user should be able to pick.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^accept\s*='

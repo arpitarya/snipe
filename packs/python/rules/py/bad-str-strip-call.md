@@ -13,7 +13,7 @@ A `strip`, `lstrip` or `rstrip` call on a string (or bytes) whose argument liter
 
 **Why:** `"wwwxyz.www".lstrip("www.")` strips every leading `w` and `.`, which is rarely what was meant.
 
-```codelaw
+```snipe
 native: py/bad-str-strip-call
 ```
 

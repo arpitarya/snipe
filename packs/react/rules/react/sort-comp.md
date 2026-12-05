@@ -14,7 +14,7 @@ A class component lists static methods, then lifecycle members in React's order,
 
 **Why:** Every component reads the same way.
 
-```codelaw
+```snipe
 native: react/sort-comp
 ```
 

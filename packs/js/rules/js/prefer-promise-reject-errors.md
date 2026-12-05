@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A rejection without an `Error` has no stack trace, and handlers reading `err.message` break.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: Promise.reject($L)

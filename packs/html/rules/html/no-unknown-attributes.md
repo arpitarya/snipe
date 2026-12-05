@@ -14,7 +14,7 @@ An attribute is one the element (or every element) defines; `data-*`, `aria-*` a
 
 **Why:** A misspelt attribute does nothing.
 
-```codelaw
+```snipe
 native: html/no-unknown-attributes
 ```
 

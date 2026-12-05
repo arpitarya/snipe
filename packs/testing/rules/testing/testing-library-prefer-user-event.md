@@ -15,7 +15,7 @@ A test simulates input with `userEvent` (`await user.click(…)`), not `fireEven
 
 **Why:** `fireEvent` dispatches one DOM event; `userEvent` plays the whole interaction a user makes (focus, pointer, keyboard), so it catches what a single event misses.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

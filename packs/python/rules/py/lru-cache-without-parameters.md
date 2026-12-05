@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Since Python 3.8 the decorator takes the function directly.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

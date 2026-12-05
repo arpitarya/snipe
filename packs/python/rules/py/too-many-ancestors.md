@@ -15,7 +15,7 @@ A class with more ancestors than `[graph] max_ancestors` (default 7, Pylint's `m
 
 **Why:** a class that inherits from a deep hierarchy is hard to read: where a method comes from, and what a change to any ancestor breaks, is spread over many files.
 
-```codelaw
+```snipe
 graph:
   python:
     classes: ancestors

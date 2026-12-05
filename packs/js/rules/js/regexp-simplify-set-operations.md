@@ -12,7 +12,7 @@ Under the `v` flag, `[a&&[^b]]` is `[a--[b]]`, `[a--[^b]]` is `[a&&[b]]`, and `[
 
 **Why:** Fewer negations are easier to read.
 
-```codelaw
+```snipe
 native: js/regexp-simplify-set-operations
 ```
 

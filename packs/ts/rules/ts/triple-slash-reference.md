@@ -15,7 +15,7 @@ Files are connected with `import`, not `/// <reference path="…" />`.
 **Why:** Reference directives predate ES modules and hide dependencies from bundlers and other
 tools.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: ^///\s*<reference\s+path=

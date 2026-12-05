@@ -14,7 +14,7 @@ A token, a JWT, a secret or a password is not stored in `localStorage` or `sessi
 
 **Why:** Web storage is readable by every script on the origin, so one XSS bug or one compromised dependency reads the token and uses it from anywhere (CWE-922).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

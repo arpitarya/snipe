@@ -12,7 +12,7 @@ In a NumPy-style docstring a section name stands alone on its line, followed by 
 
 **Why:** NumPy style marks a section by the underline; a colon after the name is Google style, and mixing them confuses the parsers.
 
-```codelaw
+```snipe
 native: py/missing-new-line-after-section-name
 ```
 

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** It runs a string as code: slow, impossible to analyse, and an injection risk.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $F($$$A)

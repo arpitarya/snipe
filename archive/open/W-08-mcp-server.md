@@ -10,13 +10,13 @@ updated_by: "Arpit (Cowork, Opus 5.5)"
 ball: agent
 ---
 
-# W-08 — Build the MCP server — `codelaw mcp`
+# W-08 — Build the MCP server — `snipe mcp`
 
 ## At a glance
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Add `codelaw-mcp` and `codelaw mcp` (stdio) with the tools SR-CLI-MCP decision 5 lists | agents query codelaw directly | ✅ |
+| 1 | Add `snipe-mcp` and `snipe mcp` (stdio) with the tools SR-CLI-MCP decision 5 lists | agents query snipe directly | ✅ |
 | 2 | Every tool calls the same engine functions as the CLI | one engine, two doors | ✅ |
 | 3 | A parity test: CLI and MCP give the same answer on every fixture | SR-CLI-MCP decision 6 checked (was B-025) | ✅ |
 
@@ -26,13 +26,13 @@ ball: agent
 
 ## Goal
 
-`codelaw mcp` serves SR-CLI-MCP's tools over stdio, with answers byte-equal to the CLI's JSON.
+`snipe mcp` serves SR-CLI-MCP's tools over stdio, with answers byte-equal to the CLI's JSON.
 
 ## Definition of done
 
 | DoD | what | state |
 |---|---|---|
-| 1 · server | `codelaw mcp` speaks MCP over stdio; every tool of SR-CLI-MCP decision 5 is listed and works. | ✅ |
+| 1 · server | `snipe mcp` speaks MCP over stdio; every tool of SR-CLI-MCP decision 5 is listed and works. | ✅ |
 | 2 · parity | One test runs every fixture through CLI and MCP and compares the JSON. | ✅ |
 | 3 · gate | `scripts/law-gate.py` no longer lists `mcp`. | ✅ |
 

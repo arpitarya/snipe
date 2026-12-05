@@ -14,7 +14,7 @@ removed or moved; hoisted function declarations and uninitialised `var`s are all
 
 **Why:** Unreachable code never runs, so it misleads every reader who assumes it does.
 
-```codelaw
+```snipe
 native: js/no-unreachable
 ```
 

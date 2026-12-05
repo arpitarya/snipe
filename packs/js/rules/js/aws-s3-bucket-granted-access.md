@@ -14,7 +14,7 @@ An AWS CDK `Bucket` is not given a `PUBLIC_READ`, `PUBLIC_READ_WRITE` or `AUTHEN
 
 **Why:** These ACLs open the bucket beyond the account.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

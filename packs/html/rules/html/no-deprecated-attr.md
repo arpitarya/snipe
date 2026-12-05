@@ -14,7 +14,7 @@ Elements don't use attributes HTML has made obsolete, such as `align`, `bgcolor`
 
 **Why:** Browsers support them unevenly; CSS and current attributes do the same job reliably.
 
-```codelaw
+```snipe
 native: html/no-deprecated-attr
 ```
 

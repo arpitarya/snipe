@@ -14,7 +14,7 @@ An imported CamelCase name (a class) keeps a CamelCase alias: `from models impor
 
 **Why:** A lowercase alias makes a class read as a function or a variable.
 
-```codelaw
+```snipe
 match:
   kind: aliased_import
   all:

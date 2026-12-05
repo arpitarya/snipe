@@ -14,7 +14,7 @@ A `requests.get`, `post`, `put`, `patch`, `delete`, `head`, `options` or `reques
 
 **Why:** Without one, `requests` waits forever on a server that does not answer.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^requests\.(get|post|put|patch|delete|head|options|request)$'}

@@ -16,7 +16,7 @@ A class defining more than `max` public methods (20 by default) is reported. As 
 
 **Why:** A class with many public methods has many reasons to change; splitting it gives each a name.
 
-```codelaw
+```snipe
 native: py/too-many-public-methods
 ```
 

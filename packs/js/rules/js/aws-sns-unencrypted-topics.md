@@ -14,7 +14,7 @@ An AWS CDK SNS `Topic` is created with a `masterKey`, and a `CfnTopic` with a `k
 
 **Why:** Without one, messages at rest are not encrypted with a key the account controls.
 
-```codelaw
+```snipe
 utils:
   keyed:
     kind: object

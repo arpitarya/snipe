@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** A literal key is in the repository (CWE-798), turning off CSRF protection lets other sites submit forms as the user (CWE-352), and a cookie without `Secure` travels over plain HTTP (CWE-614).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

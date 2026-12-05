@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The equality is false on Python 4, which then takes the Python 2 branch.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   pattern: sys.version_info[0] == 3

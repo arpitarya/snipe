@@ -14,7 +14,7 @@ A parameter default is not an object literal with properties.
 
 **Why:** Passing `{ size: 2 }` drops the `color` default too, which is rarely meant.
 
-```codelaw
+```snipe
 
 match:
   any:

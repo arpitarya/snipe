@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The `%` operator raises `KeyError` for the field the key was meant to fill.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   all:

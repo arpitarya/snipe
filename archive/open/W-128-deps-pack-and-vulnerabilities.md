@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-128
-description: "Arpit asked 2026-10-29 (Cowork, voice) for codelaw to tell him and his agents which npm and Python dependencies are vulnerable and the exact version to move to, from configurable merged sources, in a new deps pack."
+description: "Arpit asked 2026-10-29 (Cowork, voice) for snipe to tell him and his agents which npm and Python dependencies are vulnerable and the exact version to move to, from configurable merged sources, in a new deps pack."
 item: W-128
 filed: 2026-10-30
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -50,14 +50,14 @@ None. The release waits on W-134 and W-135. The yarn classic `yarn.lock` copy is
 
 ## Closed 2026-10-30 — what was decided where the proposal was silent
 
-- **The rule rename** goes through a new `RENAMED_RULES` table in `crates/codelaw-config` (SR-CONFIG decision 5): an old id still loads, its setting moved to the new id, with a warning, for one minor release.
+- **The rule rename** goes through a new `RENAMED_RULES` table in `crates/snipe-config` (SR-CONFIG decision 5): an old id still loads, its setting moved to the new id, with a warning, for one minor release.
 - **`uv.lock` and `poetry.lock` are not L3 files** (`.lock` is no TOML extension), so their transitive findings sit on the `pyproject.toml` in the lockfile's folder, as yarn's sit on `package.json`; uv's edit adds `[tool.uv] override-dependencies`, Poetry's is manual. The design said "uv/poetry TOML"; detection by extension does not read them.
 - **A lockfile-located finding (package-lock, pnpm) carries no edit** — an edit can only be in the file the finding is on; the message names the exact `overrides` / `pnpm.overrides` text. Overrides pin the exact target, never a range, so nothing unverified can resolve.
 - **An advisory no source grades counts as `high`** (the safer answer); the message says no source graded it.
 - **Coverage is what a source was asked:** npm's bulk endpoint is sent every kept version of a vulnerable package in a second pass, and PyPI's JSON is asked for each fixed version and the latest, three rounds at most.
 - **`[deps] agent`:** `block` makes the pre-write Gate refuse a write that adds the finding and the post-edit hook say so; `inform` never refuses on its account. CI never changes.
 - **`registry` sources take optional `npm_url` / `pypi_url`;** `osv` takes `url` (default `https://api.osv.dev`). PyPI's JSON API is the index URL with `simple/` replaced by `pypi/`.
-- **L8:** `codelaw check` on a 3,000-entry `package-lock.json` with 300 vulnerable packages took 0.55 s with the debug build (2026-10-30, a machine shared with five agents' builds); no release build was made (L9 disk).
+- **L8:** `snipe check` on a 3,000-entry `package-lock.json` with 300 vulnerable packages took 0.55 s with the debug build (2026-10-30, a machine shared with five agents' builds); no release build was made (L9 disk).
 - **Corpus:** `deps` is in `scripts/corpus.py` and covers four corpus repos; its counts are 0 by construction — no corpus repo commits a snapshot — so no corpus run was made.
 
 ## Record affected
@@ -75,4 +75,4 @@ L5 decision 3 · L6 decisions 11–12 · SR-RULE-PACKS decision 15 · SR-CONFIG 
 
 ## Reference
 
-[Proposal](../../work/proposals/deps-flags-markers-reviews.md) · `archive/open/W-52-dependency-latest-versions.md` · `crates/codelaw-cli/src/deps_cmd.rs` · `crates/codelaw-native/src/deps/`
+[Proposal](../../work/proposals/deps-flags-markers-reviews.md) · `archive/open/W-52-dependency-latest-versions.md` · `crates/snipe-cli/src/deps_cmd.rs` · `crates/snipe-native/src/deps/`

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The chained form states the equality once.
 
-```codelaw
+```snipe
 match:
   pattern: $A == $B and $B == $C
 constraints:

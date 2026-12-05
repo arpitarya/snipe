@@ -14,7 +14,7 @@ Attributes that refer to ids — `for`, `form`, `list`, `headers`, `aria-labelle
 
 **Why:** A reference to a missing id silently does nothing: the label, description or relation is lost.
 
-```codelaw
+```snipe
 native: html/no-missing-references
 ```
 

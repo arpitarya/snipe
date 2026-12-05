@@ -13,7 +13,7 @@ Each enum member is given its value explicitly.
 
 **Why:** Implicit values change when members are reordered or inserted, which silently changes stored data.
 
-```codelaw
+```snipe
 match:
   kind: property_identifier
   inside: { kind: enum_body }

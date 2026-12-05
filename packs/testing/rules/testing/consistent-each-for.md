@@ -15,7 +15,7 @@ A parameterised Vitest test uses `test.for` / `describe.for`, not `.each`. Opt-i
 
 **Why:** `.for` passes the row as one value and gives the callback the test context as its second argument, which `.each` cannot; one form per project keeps the tables readable.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -1,20 +1,20 @@
-// @codelaw/webpack-plugin — codelaw's findings in webpack's (and Rspack's) errors
+// @snipe/webpack-plugin — snipe's findings in webpack's (and Rspack's) errors
 // and warnings (W-49). Rspack runs this plugin unchanged: it uses only the
 // hooks and `compilation.errors` / `compilation.warnings` that both have.
 // Watch: `check --watch --profile local`; build: one `check --profile ci`.
 import { formatDiagnostic, partition, runCheck, signature, startWatch } from "./core.js";
 
-const NAME = "CodelawPlugin";
+const NAME = "SnipePlugin";
 
 function toError(compiler, d) {
   const WebpackError = compiler.webpack?.WebpackError ?? Error;
   const e = new WebpackError(formatDiagnostic(d));
-  e.name = "CodelawError";
+  e.name = "SnipeError";
   e.file = d.file;
   return e;
 }
 
-export class CodelawPlugin {
+export class SnipePlugin {
   constructor(options = {}) {
     this.options = options;
   }
@@ -50,7 +50,7 @@ export class CodelawPlugin {
           // A report that arrives after the save's own compile: compile again with it.
           if (signature(r) !== injected) compiler.watching?.invalidate();
         },
-        onMessage: (m) => console.warn(`[codelaw] ${m}`),
+        onMessage: (m) => console.warn(`[snipe] ${m}`),
       });
     });
 
@@ -59,4 +59,4 @@ export class CodelawPlugin {
   }
 }
 
-export default CodelawPlugin;
+export default SnipePlugin;

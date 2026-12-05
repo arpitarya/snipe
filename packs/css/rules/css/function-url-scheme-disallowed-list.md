@@ -16,7 +16,7 @@ No URL scheme named in the `list` option is used. With no option set, the rule d
 
 **Why:** A project keeps to the subset of CSS it has agreed on.
 
-```codelaw
+```snipe
 native: css/function-url-scheme-disallowed-list
 ```
 

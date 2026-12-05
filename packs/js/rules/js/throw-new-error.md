@@ -12,7 +12,7 @@ An error is thrown with `new` (`throw new Error(…)`).
 
 **Why:** Consistency with every other constructor; `Error()` works without `new` only by accident of history.
 
-```codelaw
+```snipe
 match:
   pattern: "$E($$$A)"
   inside: { kind: throw_statement }

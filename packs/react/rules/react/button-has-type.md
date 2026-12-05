@@ -13,7 +13,7 @@ A `<button>` has an explicit `type` of `button`, `submit` or `reset`. A `type` w
 
 **Why:** A button's default type is `submit`, so a button meant only for a click handler submits the form around it, and a misspelt `type` is dropped by the browser and falls back to the same default.
 
-```codelaw
+```snipe
 match:
   any: [{ kind: jsx_opening_element }, { kind: jsx_self_closing_element }]
   all:

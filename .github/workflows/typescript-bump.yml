@@ -2,17 +2,17 @@
 # (SR-TYPES decision 7; W-105, was W-106 step 4; L11 §3 D-45). Modelled on
 # fux-bump.yml. Daily, and by hand:
 #
-#     gh workflow run typescript-bump.yml -R arpitarya/codelaw                      # npm's newest
-#     gh workflow run typescript-bump.yml -R arpitarya/codelaw -f version=7.1.0-rc  # an exact release (a test of this job)
+#     gh workflow run typescript-bump.yml -R arpitarya/snipe                      # npm's newest
+#     gh workflow run typescript-bump.yml -R arpitarya/snipe -f version=7.1.0-rc  # an exact release (a test of this job)
 #
 # `scripts/typescript-watch.py latest` reads npm's dist-tags (`latest`, `rc`,
 # `beta`; never `next`, which ci.yml's nightly `types-next` reports on) and
 # compares the newest with the 7.1 API to the version fixtures/types pins.
 # The same: nothing is written, the run is green. Newer: `typescript-watch.py
-# bump <v>` pins it, widening codelaw_types::TESTED (and SR-TYPES decision 7)
+# bump <v>` pins it, widening snipe_types::TESTED (and SR-TYPES decision 7)
 # when <v> is past it and naming the pin in D-45; `npm install` rewrites the
 # lock; then the type rules' tests run on it — `cargo test --test types` and
-# `codelaw test packs/ts`:
+# `snipe test packs/ts`:
 #   - green → the change is committed on `deps/typescript-<v>` and proposed as
 #     ONE pull request, exactly as fux-bump.yml does (rebuilt from main each
 #     run, pushed only when its tree changed, an older `deps/typescript-*` PR
@@ -94,15 +94,15 @@ jobs:
         id: try
         env:
           V: ${{ steps.want.outputs.version }}
-          CODELAW_TYPES_REQUIRED: '1'
-          CODELAW_TYPESCRIPT: ${{ github.workspace }}/fixtures/types/node_modules/typescript
+          SNIPE_TYPES_REQUIRED: '1'
+          SNIPE_TYPESCRIPT: ${{ github.workspace }}/fixtures/types/node_modules/typescript
         run: |
           python3 scripts/typescript-watch.py bump "$V" | tee "$RUNNER_TEMP/what"
           (cd fixtures/types && npm install --ignore-scripts --no-audit --no-fund)
           set +e
           {
-            cargo test --locked -p codelaw-cli --test types &&
-            target/debug/codelaw test packs/ts
+            cargo test --locked -p snipe-cli --test types &&
+            target/debug/snipe test packs/ts
           } > "$RUNNER_TEMP/test.log" 2>&1
           code=$?
           set -e
@@ -120,7 +120,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -q -c "$branch"
-          git add fixtures/types/package.json fixtures/types/package-lock.json crates/codelaw-types/src/lib.rs records/0117_types.md records/0013_LAW-11-dependencies.md
+          git add fixtures/types/package.json fixtures/types/package-lock.json crates/snipe-types/src/lib.rs records/0117_types.md records/0013_LAW-11-dependencies.md
           # A re-pin inside the range changes no record but L11's D-45 row,
           # which names the pin; a widening also amends SR-TYPES decision 7.
           case "$what" in widened:*) escape='' ;; *) escape=$'\n\nno SR affected' ;; esac
@@ -138,7 +138,7 @@ jobs:
             "typescript **$OLD → $V**, found by [typescript-bump.yml]($run_url) (SR-TYPES decision 7; L11 §3 D-45)." \
             "" \
             "- $what" \
-            "- \`cargo test --test types\` and \`codelaw test packs/ts\` passed on it in that run." \
+            "- \`cargo test --test types\` and \`snipe test packs/ts\` passed on it in that run." \
             "- ci.yml runs on this branch as a \`workflow_dispatch\` run (a PR opened with GITHUB_TOKEN starts no \`pull_request\` run). Merge when it is green." \
             > "$RUNNER_TEMP/body.md"
           pr="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')"

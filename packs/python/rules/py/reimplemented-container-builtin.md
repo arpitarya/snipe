@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `list` is the factory the lambda spells out.
 
-```codelaw
+```snipe
 match:
   kind: lambda
   regex: '^lambda\s*:\s*\[\s*\]$'

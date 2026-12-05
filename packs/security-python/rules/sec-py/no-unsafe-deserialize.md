@@ -15,7 +15,7 @@ Data is not loaded with `pickle`, `cPickle`, `dill`, `marshal`, `shelve` or `jso
 
 **Why:** Loading runs code chosen by whoever wrote the bytes, so untrusted input is remote code execution (CWE-502).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

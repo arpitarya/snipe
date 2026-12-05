@@ -14,7 +14,7 @@ A covariant `TypeVar` is named with a `_co` suffix and a contravariant one with 
 
 **Why:** The suffix is how a reader of a generic class's signature knows its variance.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

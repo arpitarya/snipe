@@ -13,7 +13,7 @@ A string, template or comment holding an `http://` URL whose host has a public t
 
 **Why:** Plain HTTP lets anyone on the path read and change the response.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: string

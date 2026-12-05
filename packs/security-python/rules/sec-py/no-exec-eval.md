@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** The string is run as code, so whoever controls it controls the program (CWE-94).
 
-```codelaw
+```snipe
 match:
   any:
     - { pattern: 'exec($X)' }

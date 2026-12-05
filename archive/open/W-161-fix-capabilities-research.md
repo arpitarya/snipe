@@ -17,7 +17,7 @@ ball: done
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Count the rules waiting on each capability, from their `fix_pending: "…; needs <capability>"` lines | the real demand per capability | ✅ 2026-11-05 |
-| 2 | For each capability, read how the tools the rules came from do it, and what codelaw's engine already has | a design grounded in prior art | ✅ 2026-11-05 |
+| 2 | For each capability, read how the tools the rules came from do it, and what snipe's engine already has | a design grounded in prior art | ✅ 2026-11-05 |
 | 3 | Write one design per capability: the engine change, how the fix is verified, its L8 cost, any L11 dependency | W-162 builds without guessing | ✅ 2026-11-05 |
 | 4 | Rank the six for W-162 by rules unlocked per unit of work | the build's order | ✅ 2026-11-05 |
 
@@ -50,7 +50,7 @@ None.
 
 ## Hazards
 
-- Type information already has a path — W-105, the project's own TypeScript through `codelaw-types` ([SR-TYPES](../../records/0117_types.md)). Design on it, not beside it.
+- Type information already has a path — W-105, the project's own TypeScript through `snipe-types` ([SR-TYPES](../../records/0117_types.md)). Design on it, not beside it.
 - Cross-file edits meet L4 decision 10 ("fixes touch only their own range") as written: the design says how verification spans files.
 
 ## Reference

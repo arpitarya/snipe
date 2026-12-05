@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""typescript-watch — the TypeScript codelaw's type rules are tested on, kept current (SR-TYPES decision 7; W-105, was W-106).
+"""typescript-watch — the TypeScript snipe's type rules are tested on, kept current (SR-TYPES decision 7; W-105, was W-106).
 
     python3 scripts/typescript-watch.py latest [--version V] [--below 7.2]   # "newer <v>" or "current <pinned>"
     python3 scripts/typescript-watch.py bump <v>               # pin <v>; widen the tested range if <v> is past it
@@ -14,8 +14,8 @@ range on npm would pick a nightly: `dev` sorts after `beta` and `rc`).
 
 `bump` writes the exact pin into `fixtures/types/package.json` (the lock is
 rewritten by `npm install` after it), and, when the version is past
-`codelaw_types::TESTED`'s upper bound, moves that bound to the next minor —
-in `crates/codelaw-types/src/lib.rs` and in SR-TYPES decision 7 — and names
+`snipe_types::TESTED`'s upper bound, moves that bound to the next minor —
+in `crates/snipe-types/src/lib.rs` and in SR-TYPES decision 7 — and names
 the new pin in L11 §3 D-45. It prints one line saying which it did.
 typescript-bump.yml runs both; the standard library only (L11).
 """
@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = ROOT / "fixtures/types/package.json"
-LIB = ROOT / "crates/codelaw-types/src/lib.rs"
+LIB = ROOT / "crates/snipe-types/src/lib.rs"
 SR_TYPES = ROOT / "records/0117_types.md"
 L11 = ROOT / "records/0013_LAW-11-dependencies.md"
 DIST_TAGS = "https://registry.npmjs.org/-/package/typescript/dist-tags"

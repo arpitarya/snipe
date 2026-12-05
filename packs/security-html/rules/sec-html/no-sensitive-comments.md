@@ -12,7 +12,7 @@ An HTML comment does not hold a password, key, token, private IP address, intern
 
 **Why:** Comments are sent to every visitor, so a developer's note becomes a disclosure.
 
-```codelaw
+```snipe
 native: sec-html/no-sensitive-comments
 ```
 

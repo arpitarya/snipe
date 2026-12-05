@@ -14,7 +14,7 @@ A class is not made only of static members.
 
 **Why:** Such a class is never instantiated; module-level functions say the same and tree-shake better.
 
-```codelaw
+```snipe
 match:
   kind: class_body
   has:

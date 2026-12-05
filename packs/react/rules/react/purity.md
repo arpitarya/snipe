@@ -17,7 +17,7 @@ is a local binding that shadows the global (`Math` as a parameter).
 
 **Why:** React may render a component any number of times and expects the same output for the same props and state; a value that changes on every call makes the output change on every render and breaks hydration.
 
-```codelaw
+```snipe
 native: react/purity
 ```
 
@@ -136,6 +136,6 @@ function Field({ label }: { label: string }) {
 
 ## Differences from the source
 
-- eslint-plugin-react-hooks 7 knows `Math.random`, `Date.now` and `performance.now`; codelaw adds `crypto.randomUUID`, `crypto.getRandomValues` and `new Date()` from @eslint-react's list, and leaves out the rest of that list (DOM, storage, network and timer calls), which reads as side effects more than impurity and is better reported by a rule of its own.
-- Upstream follows a global through an alias (`const { random } = Math`); codelaw reports only the direct `Math.random()` form.
+- eslint-plugin-react-hooks 7 knows `Math.random`, `Date.now` and `performance.now`; snipe adds `crypto.randomUUID`, `crypto.getRandomValues` and `new Date()` from @eslint-react's list, and leaves out the rest of that list (DOM, storage, network and timer calls), which reads as side effects more than impurity and is better reported by a rule of its own.
+- Upstream follows a global through an alias (`const { random } = Math`); snipe reports only the direct `Math.random()` form.
 - A call in a function the component calls during render is not followed.

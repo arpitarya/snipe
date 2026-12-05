@@ -6,43 +6,43 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-node` (npm) |
+| **Pack** | `@snipe/rules-node` (npm) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
-| **Turned on by** | `codelaw:node/recommended` at `error` |
+| **Turned on by** | `snipe:node/recommended` at `error` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (deleting the code is right only when it was really dead, not misplaced) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (deleting the code is right only when it was really dead, not misplaced) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Ported from** | `eslint-plugin-n/process-exit-as-throw` |
 
 ## What it checks
 
-Statements after a `process.exit(…)` call in the same block are reported, because the call ends the process as a `throw` ends a function. eslint-plugin-n's rule reports nothing itself: it makes ESLint's code-path rules (`no-unreachable`, `consistent-return`, `no-fallthrough`, …) read `process.exit()` as a `throw`. codelaw has no engine-wide code-path graph, so this rule carries the one consequence that stands alone in a file — what follows the call never runs. A block that already ends in a `return`, `throw`, `break` or `continue` before the call is `js/no-unreachable`'s; a file that makes its own `process` is skipped; hoisted function declarations are allowed, as there.
+Statements after a `process.exit(…)` call in the same block are reported, because the call ends the process as a `throw` ends a function. eslint-plugin-n's rule reports nothing itself: it makes ESLint's code-path rules (`no-unreachable`, `consistent-return`, `no-fallthrough`, …) read `process.exit()` as a `throw`. snipe has no engine-wide code-path graph, so this rule carries the one consequence that stands alone in a file — what follows the call never runs. A block that already ends in a `return`, `throw`, `break` or `continue` before the call is `js/no-unreachable`'s; a file that makes its own `process` is skipped; hoisted function declarations are allowed, as there.
 
 **Why:** Code written after a call that never returns misleads every reader who assumes it does.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-node
+npm install --save-dev @snipe/rules-node
 ```
 
-**Then extend a preset that turns it on** — `codelaw:node/recommended` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:node/recommended` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:node/recommended"]
+extends = ["snipe:node/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -56,7 +56,7 @@ extends = ["codelaw:node/recommended"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -67,7 +67,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -81,13 +81,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "node/process-exit-as-throw" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "node/process-exit-as-throw": {"severity": "warn"}
     }
@@ -97,15 +97,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore node/process-exit-as-throw: <reason>`
-- **Dated:** `// codelaw-ignore node/process-exit-as-throw expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore node/process-exit-as-throw: <reason>`
+- **Dated:** `// snipe-ignore node/process-exit-as-throw expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule node/process-exit-as-throw --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule node/process-exit-as-throw --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -113,9 +113,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain node/process-exit-as-throw       # what it wants, why, how to fix
-codelaw check --rule node/process-exit-as-throw  # only this rule
-codelaw config --print --for <file>              # the resolved setting, and where it came from
+snipe explain node/process-exit-as-throw       # what it wants, why, how to fix
+snipe check --rule node/process-exit-as-throw  # only this rule
+snipe config --print --for <file>              # the resolved setting, and where it came from
 ```
 
 ## Examples

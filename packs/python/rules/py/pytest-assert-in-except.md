@@ -14,7 +14,7 @@ An `assert` inside an `except` block does not check the caught exception: use `p
 
 **Why:** If nothing is raised, the `except` block never runs and the test passes.
 
-```codelaw
+```snipe
 match:
   kind: assert_statement
   has: {kind: identifier, pattern: $N, stopBy: end}

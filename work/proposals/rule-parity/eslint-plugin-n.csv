@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 callback-return,port,,node,node/callback-return,manual,P2,C,none,,,
 exports-style,port,,node,node/exports-style,auto,P2,C,auto,,,
 file-extension-in-import,port,,node,node/file-extension-in-import,auto,P2,C,auto,,,
@@ -25,9 +25,9 @@ no-top-level-await,port,,node,node/no-top-level-await,manual,P2,C,none,,,
 no-unpublished-bin,port,,node,node/no-unpublished-bin,manual,P2,C,none,,,
 no-unpublished-import,covered,node/no-unpublished-import,,,,,,none,yes,,
 no-unpublished-require,covered,node/no-unpublished-require,,,,,,none,yes,,
-no-unsupported-features/es-builtins,needs-data,,,,,,,none,yes,,needs runtime support data codelaw does not ship
-no-unsupported-features/es-syntax,needs-data,,,,,,,none,yes,,needs runtime support data codelaw does not ship
-no-unsupported-features/node-builtins,needs-data,,,,,,,none,yes,,needs runtime support data codelaw does not ship
+no-unsupported-features/es-builtins,needs-data,,,,,,,none,yes,,needs runtime support data snipe does not ship
+no-unsupported-features/es-syntax,needs-data,,,,,,,none,yes,,needs runtime support data snipe does not ship
+no-unsupported-features/node-builtins,needs-data,,,,,,,none,yes,,needs runtime support data snipe does not ship
 prefer-global/buffer,port,,node,node/prefer-global-buffer,manual,P2,C,none,,,
 prefer-global/console,port,,node,node/prefer-global-console,manual,P2,C,none,,,
 prefer-global/crypto,port,,node,node/prefer-global-crypto,manual,P2,C,none,,,

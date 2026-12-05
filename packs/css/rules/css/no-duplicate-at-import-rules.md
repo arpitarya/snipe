@@ -13,7 +13,7 @@ Each stylesheet is imported once with the same media conditions.
 
 **Why:** The second import loads the same rules again, which costs a request and can reorder the cascade.
 
-```codelaw
+```snipe
 native: css/no-duplicate-at-import-rules
 ```
 

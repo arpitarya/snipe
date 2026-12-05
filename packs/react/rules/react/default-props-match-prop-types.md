@@ -14,7 +14,7 @@ Each key of a component's `defaultProps` is declared in its `propTypes`. Compone
 
 **Why:** A default for an undeclared prop is a leftover or a typo: it is never validated and is usually never read.
 
-```codelaw
+```snipe
 match:
   kind: pair
   all:

@@ -14,7 +14,7 @@ A prop declared `PropTypes.bool` has a name starting `is` or `has` (`isOpen`, `h
 
 **Why:** The prefix tells the reader the prop is a flag without looking up its type.
 
-```codelaw
+```snipe
 match:
   kind: pair
   all:

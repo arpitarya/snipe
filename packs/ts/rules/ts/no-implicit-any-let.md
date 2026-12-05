@@ -14,7 +14,7 @@ A `let` declared without a value carries a type annotation.
 
 **Why:** Without one its type is `any` until TypeScript's control-flow analysis guesses, and type errors slip past.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   all:

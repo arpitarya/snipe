@@ -13,7 +13,7 @@ A stub's functions and classes have no docstrings.
 
 **Why:** Docstrings belong with the implementation; tools read them from there.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: string, nthChild: 1}

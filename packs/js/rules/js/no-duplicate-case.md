@@ -13,7 +13,7 @@ Each `case` in a `switch` tests a different expression.
 
 **Why:** A repeated case can never match: the first one always wins.
 
-```codelaw
+```snipe
 native: js/no-duplicate-case
 ```
 

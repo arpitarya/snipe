@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The inner literal's entries can be written in place.
 
-```codelaw
+```snipe
 match:
   kind: dictionary_splat
   has: {kind: dictionary, has: {kind: pair, pattern: $P}, not: {has: {any: [{kind: dictionary_splat}, {kind: pair, nthChild: 2}, {kind: comment}]}}}

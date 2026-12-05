@@ -13,13 +13,13 @@ A function called with `new` has a name starting with a capital letter. Upstream
 
 **Why:** The capital is the only sign at the call site that `new` is required.
 
-```codelaw
+```snipe
 native: js/new-cap
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the constructor where it is declared and wherever it is used (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the constructor where it is declared and wherever it is used (the diff names each file).
 2. A constructor this project doesn't declare (a global, a member, a package's) offers no rename: rename it by hand, or keep it and suppress the line with a reason.
 
 ## Examples

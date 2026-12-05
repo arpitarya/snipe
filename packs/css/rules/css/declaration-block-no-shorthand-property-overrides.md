@@ -13,7 +13,7 @@ A shorthand property does not follow, in the same block, a longhand it covers.
 
 **Why:** The shorthand resets the longhand declared before it, so the longhand never applies.
 
-```codelaw
+```snipe
 native: css/declaration-block-no-shorthand-property-overrides
 ```
 

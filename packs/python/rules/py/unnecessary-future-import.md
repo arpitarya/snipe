@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** These are always on in Python 3.
 
-```codelaw
+```snipe
 match:
   kind: future_import_statement
   regex: '^from\s+__future__\s+import\s+\(?\s*(print_function|division|absolute_import|unicode_literals|generators|nested_scopes|with_statement|generator_stop)(\s*,\s*(print_function|division|absolute_import|unicode_literals|generators|nested_scopes|with_statement|generator_stop))*\s*\)?$'

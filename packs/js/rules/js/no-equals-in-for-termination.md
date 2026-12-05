@@ -14,7 +14,7 @@ A `for` loop that steps its counter by more than one does not end on `!=` or `==
 
 **Why:** A step can jump over the exact value, so the loop never ends.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   has:

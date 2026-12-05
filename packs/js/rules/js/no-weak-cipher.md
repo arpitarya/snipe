@@ -14,7 +14,7 @@ A cipher is not created with DES, 3DES, RC2, RC4 or Blowfish.
 
 **Why:** These ciphers have short keys or known attacks.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

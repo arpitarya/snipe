@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The name is bound where it is tested, and the statement that only feeds the test goes.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   all:

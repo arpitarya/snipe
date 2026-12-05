@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** These have no reverse order (a dict's `reversed` needs 3.8 and reads only keys), and `reversed` raises `TypeError` on most of them.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

@@ -13,7 +13,7 @@ Elements that are never rendered or have no accessible role — `<meta>`, `<html
 
 **Why:** Assistive technology ignores ARIA on these elements, so the attribute does nothing but suggest it does.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^(role|aria-[a-z]+)\b'

@@ -13,7 +13,7 @@ The result of `charAt()` is compared only with one-character strings. A comparis
 
 **Why:** `charAt()` returns one character, so comparing it with a longer string is always false (or always true with `!==`).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -12,7 +12,7 @@ A `break` or `continue` does not name a label that is the innermost loop or `swi
 
 **Why:** The label says nothing the bare statement does not.
 
-```codelaw
+```snipe
 
 match:
   any: [{kind: break_statement}, {kind: continue_statement}]

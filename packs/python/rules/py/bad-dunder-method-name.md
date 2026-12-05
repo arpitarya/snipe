@@ -14,7 +14,7 @@ A method named `__like_this__` is one of Python's special methods.
 
 **Why:** An unknown dunder is never called by Python; it is usually a misspelling (`__inti__`).
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   has:

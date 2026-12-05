@@ -14,7 +14,7 @@ A comment does not contain `NOSONAR`.
 
 **Why:** It hides every finding on the line, including ones nobody looked at.
 
-```codelaw
+```snipe
 
 match:
   kind: comment

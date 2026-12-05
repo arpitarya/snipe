@@ -13,7 +13,7 @@ A view is not decorated with `@csrf_exempt`.
 
 **Why:** Without the token check any page the user visits can submit the form as the user (CWE-352).
 
-```codelaw
+```snipe
 match:
   kind: decorator
   regex: '^@\s*((django\.views\.decorators\.csrf\.)|(csrf\.))?csrf_exempt\b'

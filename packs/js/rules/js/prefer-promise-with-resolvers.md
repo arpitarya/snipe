@@ -12,7 +12,7 @@ A `new Promise((resolve, reject) => { … })` whose executor does nothing but co
 
 **Why:** `Promise.withResolvers()` says what the code does — get a promise and its resolvers — without a callback and `let`s.
 
-```codelaw
+```snipe
 native: js/prefer-promise-with-resolvers
 ```
 

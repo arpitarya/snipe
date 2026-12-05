@@ -14,7 +14,7 @@ A `var` declaration sits at the top of its function or file — after directives
 
 **Why:** `var` is hoisted to the top of the function anyway; writing it there shows its real scope. A matter of taste, so in the opt-in `js/taste` preset.
 
-```codelaw
+```snipe
 utils:
   top-scope:
     any:

@@ -14,7 +14,7 @@ A MongoDB-style query is not given `req.body`, `req.query` or `req.params` whole
 
 **Why:** A request that sends `{ "$ne": null }` instead of a string turns the filter into an operator expression, and `$where` runs a JavaScript string on the database (CWE-943).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $O.find($ARG)

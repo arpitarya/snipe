@@ -16,7 +16,7 @@ Every attribute operator is in the `list` option. With no option set, the rule d
 
 **Why:** A project keeps to the subset of CSS it has agreed on.
 
-```codelaw
+```snipe
 native: css/selector-attribute-operator-allowed-list
 ```
 

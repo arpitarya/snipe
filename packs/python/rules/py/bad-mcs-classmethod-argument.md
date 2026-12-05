@@ -13,7 +13,7 @@ In a metaclass, a `@classmethod`'s first parameter is named `mcs`.
 
 **Why:** It receives the metaclass itself; `mcs` keeps it apart from the `cls` of its instances.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $P

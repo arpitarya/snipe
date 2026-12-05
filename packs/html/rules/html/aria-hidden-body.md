@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** It hides the whole page from assistive technology, while sighted users still see it.
 
-```codelaw
+```snipe
 native: html/aria-hidden-body
 ```
 

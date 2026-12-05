@@ -14,7 +14,7 @@ A class's bases are not literals — a number, a string, `None`, a list.
 
 **Why:** Python raises `TypeError` when the class is created.
 
-```codelaw
+```snipe
 match:
   any: [{kind: integer}, {kind: float}, {kind: string}, {kind: none}, {kind: 'true'}, {kind: 'false'}, {kind: list}, {kind: dictionary}, {kind: tuple}]
   inside: {kind: argument_list, inside: {kind: class_definition, field: superclasses}}

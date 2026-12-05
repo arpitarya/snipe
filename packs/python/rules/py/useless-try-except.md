@@ -13,7 +13,7 @@ An `except` handler whose body is only `raise` (or `raise e`, its own exception)
 
 **Why:** Catching an exception to raise it again unchanged does nothing but add a level of nesting.
 
-```codelaw
+```snipe
 utils:
   reraise:
     kind: except_clause

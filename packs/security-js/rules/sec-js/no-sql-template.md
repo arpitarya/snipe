@@ -15,7 +15,7 @@ A SQL string passed to `query`, `execute`, `raw` and similar calls is a literal 
 
 **Why:** A value spliced into SQL changes the statement itself, which is SQL injection (CWE-89); a placeholder sends the value apart from the statement.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $O.query($SQL)

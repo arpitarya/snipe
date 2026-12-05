@@ -15,7 +15,7 @@ A permission, role or authentication test is not written as an `assert`.
 
 **Why:** `python -O` removes every `assert`, so the check disappears in an optimised run (CWE-703).
 
-```codelaw
+```snipe
 match:
   all:
     - { kind: assert_statement }

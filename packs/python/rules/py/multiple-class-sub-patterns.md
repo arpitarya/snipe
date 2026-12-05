@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The module does not import; the error shows up only when it runs.
 
-```codelaw
+```snipe
 match:
   kind: class_pattern
   has:

@@ -13,7 +13,7 @@ A `const` declaring one variable from the property of the same name is destructu
 
 **Why:** Destructuring names the property once.
 
-```codelaw
+```snipe
 
 match:
   kind: lexical_declaration

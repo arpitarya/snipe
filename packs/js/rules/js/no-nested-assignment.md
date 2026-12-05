@@ -14,7 +14,7 @@ An assignment is a statement of its own, not part of a larger expression (loop h
 
 **Why:** An assignment hidden in an expression is easily read as a comparison.
 
-```codelaw
+```snipe
 match:
   kind: assignment_expression
   not:

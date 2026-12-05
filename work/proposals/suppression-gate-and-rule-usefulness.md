@@ -26,27 +26,27 @@ give them an honest exit, and let teams see which rules are noise.**
 
 ## 3 · Today
 
-- Inline suppression needs a reason; an unknown or unused one is reported ([SR-LINTER](../../records/0106_linter.md) decision 6); `.codelawignore` the same (W-158).
+- Inline suppression needs a reason; an unknown or unused one is reported ([SR-LINTER](../../records/0106_linter.md) decision 6); `.snipeignore` the same (W-158).
 - The skills say **"never disable, loosen or eject a rule to make a check pass"** ([SR-AGENT-SURFACES](../../records/0102_agent-surfaces.md) decision 4) — prose, nothing gates it: an `ungated` rule.
 - No record of findings dismissed or suppressed per rule over time.
 
 ## 4 · The proposal
 
 **A — the gate**
-- **`hook --pre` refuses, for an agent**, a write that adds a `codelaw-ignore`, a `.codelawignore` line, a `baseline add`, or lowers a severity / adds `"off"` in `codelaw.toml` — unless the session was told it may (`[agents] may_suppress = true`, default `false`).
+- **`hook --pre` refuses, for an agent**, a write that adds a `snipe-ignore`, a `.snipeignore` line, a `baseline add`, or lowers a severity / adds `"off"` in `snipe.toml` — unless the session was told it may (`[agents] may_suppress = true`, default `false`).
 - The refusal names the exit below. Fails open like the Gate.
 
 **B — the exit**
-- **MCP `report_conflict`** — `{rule, path, line, why}`: the agent says it cannot comply; codelaw appends it to `.codelaw/conflicts.toml` (gitignored by default) and answers "stop and tell the user". The ImpossibleBench abort option, as a tool.
+- **MCP `report_conflict`** — `{rule, path, line, why}`: the agent says it cannot comply; snipe appends it to `.snipe/conflicts.toml` (gitignored by default) and answers "stop and tell the user". The ImpossibleBench abort option, as a tool.
 
 **C — usefulness, locally**
-- **`codelaw rules usefulness`** — per rule, from git history only: findings fixed vs suppressed vs baselined, and `report_conflict` count. A rule above a set ratio is flagged for the team, never turned off by codelaw.
+- **`snipe rules usefulness`** — per rule, from git history only: findings fixed vs suppressed vs baselined, and `report_conflict` count. A rule above a set ratio is flagged for the team, never turned off by snipe.
 - **Offline, no telemetry** — read from the repo; nothing leaves the machine.
 
 ## 5 · Laws touched
 
 - **L5** — exact-match on the diff; history from git.
-- **L10** — `.codelaw/conflicts.toml` from a template.
+- **L10** — `.snipe/conflicts.toml` from a template.
 - Closes the `ungated` gap in SR-AGENT-SURFACES decision 4.
 
 ## 6 · Open questions for the decider

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A string is iterated character by character, so `from m import *` imports each letter.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

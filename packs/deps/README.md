@@ -1,23 +1,23 @@
-# @codelaw/rules-deps
+# @snipe/rules-deps
 
-codelaw's dependency rules — one of the first-party rule packs
+snipe's dependency rules — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md) decision 15), on npm and
-PyPI (`codelaw-rules-deps`). It tells you, and your coding agent, which npm
+PyPI (`snipe-rules-deps`). It tells you, and your coding agent, which npm
 and Python dependencies are vulnerable and the exact version to move to, and
 which are behind their latest release.
 
-`codelaw init` adds it when the repo has a `package.json` or `pyproject.toml`.
+`snipe init` adds it when the repo has a `package.json` or `pyproject.toml`.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:deps/recommended"]
+# snipe.toml
+extends = ["snipe:deps/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
 ```sh
-npm i -D @codelaw/rules-deps      # or
-pip install codelaw-rules-deps
-codelaw deps refresh              # the one command that reads the network
+npm i -D @snipe/rules-deps      # or
+pip install snipe-rules-deps
+snipe deps refresh              # the one command that reads the network
 ```
 
 ## Presets
@@ -26,13 +26,13 @@ codelaw deps refresh              # the one command that reads the network
 
 | preset | rules | what it holds |
 |---|---|---|
-| `deps/recommended` | 8 | Vulnerable and outdated dependencies of package.json and pyproject.toml, from the committed snapshot `codelaw deps refresh` writes |
+| `deps/recommended` | 8 | Vulnerable and outdated dependencies of package.json and pyproject.toml, from the committed snapshot `snipe deps refresh` writes |
 
 <!-- /docs-sync:presets -->
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -61,9 +61,9 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 
 ## How it works
 
-The rules read `.codelaw/deps-snapshot.json`, which `codelaw deps refresh`
+The rules read `.snipe/deps-snapshot.json`, which `snipe deps refresh`
 writes and the project commits, and the lockfiles — never the network, so
-`codelaw check` gives the same answer offline and in CI.
+`snipe check` gives the same answer offline and in CI.
 
 - **Advisory sources** are `[deps] advisory_sources`, each on or off:
   `registry` (the npm registry and Python index you already install from)
@@ -72,7 +72,7 @@ writes and the project commits, and the lockfiles — never the network, so
   cannot be read is recorded, and `deps/incomplete-scan` says so.
 - **The version to move to** is the lowest version every advisory leaves
   clean and some source actually covered, inside the major in use first.
-- **Agents** ask `check_dependency` (MCP) or `codelaw deps check` before
+- **Agents** ask `check_dependency` (MCP) or `snipe deps check` before
   adding a package; `[deps] agent` sets, per severity, whether the hooks
   only inform or also block.
 

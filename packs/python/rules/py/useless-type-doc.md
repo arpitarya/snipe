@@ -14,7 +14,7 @@ A parameter whose name starts with `_`, `ignored_` or `unused_` is one the funct
 
 **Why:** A type for a parameter the function ignores says it matters.
 
-```codelaw
+```snipe
 native: py/useless-type-doc
 ```
 

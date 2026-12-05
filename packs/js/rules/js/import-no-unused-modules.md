@@ -14,7 +14,7 @@ Both halves of the upstream rule, on (upstream's options both default to off). *
 
 **Why:** an export nothing imports is dead code that still looks like API, and a module with no exports is a script that nothing can reuse.
 
-```codelaw
+```snipe
 graph:
   module:
     exports: [missing, unused]

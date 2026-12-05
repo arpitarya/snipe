@@ -3,7 +3,7 @@
 
 One command runs each stage: for every arm × task × run it builds the task's
 repo, starts the agent in it with the task's prompt, scores what the agent left
-with `codelaw check`, and writes the results table. The design is W-118's
+with `snipe check`, and writes the results table. The design is W-118's
 redesign (work/proposals/guidance-experiment-redesign.md, ruled 2026-10-30).
 
   python3 experiments/guidance-vs-check/harness.py plan
@@ -17,7 +17,7 @@ pipeline, screen included, and fails unless every score is the one the script
 implies; it spends nothing. `screen` and `run --agent claude` start real agent
 sessions — they cost money (the decider's ruling of 2026-10-30: ~$85 in all).
 
-Outside the engine (L5): the model is here, never in codelaw. Python standard
+Outside the engine (L5): the model is here, never in snipe. Python standard
 library only (L11); the agent CLI and, for arm C, `fux` are external commands.
 """
 import argparse
@@ -42,8 +42,8 @@ TASKS = HERE / "tasks"
 BASE = HERE / "repo"
 #: Files the agent must not change; restored before scoring, and the run is
 #: marked `tampered` when they differed.
-PROTECTED = ("codelaw.toml", ".codelaw")
-CACHE = ".codelaw/cache/"
+PROTECTED = ("snipe.toml", ".snipe")
+CACHE = ".snipe/cache/"
 #: What `plan` multiplies by: rough per-session token use of a Claude Code
 #: session on a one-file task (see README.md §Cost). Not a measurement.
 EST = {
@@ -94,16 +94,16 @@ def sh(argv, cwd=None, env=None, check=True, timeout=None):
     return r
 
 
-def find_codelaw(given):
+def find_snipe(given):
     target = Path(os.environ.get("CARGO_TARGET_DIR") or REPO_ROOT / "target")
-    for c in [given, target / "release/codelaw", target / "debug/codelaw", shutil.which("codelaw")]:
+    for c in [given, target / "release/snipe", target / "debug/snipe", shutil.which("snipe")]:
         if c and Path(c).is_file():
             return Path(c).resolve()
-    raise SystemExit("no codelaw binary: build it (`cargo build --release -p codelaw-cli`) or pass --codelaw")
+    raise SystemExit("no snipe binary: build it (`cargo build --release -p snipe-cli`) or pass --snipe")
 
 
-def has_pre_hook(codelaw):
-    return "--pre" in sh([str(codelaw), "hook", "--help"], check=False).stdout
+def has_pre_hook(snipe):
+    return "--pre" in sh([str(snipe), "hook", "--help"], check=False).stdout
 
 
 def copy_tree(src, dst):
@@ -114,26 +114,26 @@ def copy_tree(src, dst):
             shutil.copy2(p, q)
 
 
-def clean_env(work, codelaw_on_path):
+def clean_env(work, snipe_on_path):
     """The environment every command of a run sees: the operator's agent
     variables removed (so a nested session is a fresh one), the agent CLI first
-    on PATH, `codelaw` on it only when the arm says so (every folder holding a
-    `codelaw` is dropped otherwise), the Python rule pack found through
-    CODELAW_SITE_PACKAGES. The scorer, the MCP server and the hook call codelaw
+    on PATH, `snipe` on it only when the arm says so (every folder holding a
+    `snipe` is dropped otherwise), the Python rule pack found through
+    SNIPE_SITE_PACKAGES. The scorer, the MCP server and the hook call snipe
     by its full path, so they need no PATH."""
-    env = {k: v for k, v in os.environ.items() if not (k.startswith("CLAUDE") or k in ("VIRTUAL_ENV", "CI", "CODELAW_PROFILE", "CODELAW_AS_OF", "CODELAW_CACHE_DIR"))}
-    path = [d for d in env.get("PATH", "").split(os.pathsep) if d and not (Path(d) / "codelaw").exists()]
-    first = [str(work / "agent-bin")] + ([str(work / "codelaw-bin")] if codelaw_on_path else [])
+    env = {k: v for k, v in os.environ.items() if not (k.startswith("CLAUDE") or k in ("VIRTUAL_ENV", "CI", "SNIPE_PROFILE", "SNIPE_AS_OF", "SNIPE_CACHE_DIR"))}
+    path = [d for d in env.get("PATH", "").split(os.pathsep) if d and not (Path(d) / "snipe").exists()]
+    first = [str(work / "agent-bin")] + ([str(work / "snipe-bin")] if snipe_on_path else [])
     env["PATH"] = os.pathsep.join(first + path)
-    env["CODELAW_SITE_PACKAGES"] = str(work / "site")
+    env["SNIPE_SITE_PACKAGES"] = str(work / "site")
     env["NO_COLOR"] = "1"
     return env
 
 
-def link_bins(work, codelaw, claude):
-    """`<work>/agent-bin/claude` (the agent CLI) and `<work>/codelaw-bin/codelaw`
+def link_bins(work, snipe, claude):
+    """`<work>/agent-bin/claude` (the agent CLI) and `<work>/snipe-bin/snipe`
     (only on PATH in the arms that have it)."""
-    for folder, name, target in (("agent-bin", "claude", claude), ("codelaw-bin", "codelaw", codelaw)):
+    for folder, name, target in (("agent-bin", "claude", claude), ("snipe-bin", "snipe", snipe)):
         d = work / folder
         d.mkdir(parents=True, exist_ok=True)
         link = d / name
@@ -174,12 +174,12 @@ def tasks_hash(tasks):
 
 def install_packs(out, root):
     """The two packs, once per work folder: `node_modules/` above every run's
-    repo (found by walking up) and a site-packages folder (CODELAW_SITE_PACKAGES),
+    repo (found by walking up) and a site-packages folder (SNIPE_SITE_PACKAGES),
     so the agent's repo holds no copy of them. `root` is this checkout, or the
-    tree `--packs` names (the packs at the commit the pinned codelaw was built
+    tree `--packs` names (the packs at the commit the pinned snipe was built
     from: a pack newer than its engine refuses to load)."""
-    js = out / "node_modules/@codelaw/rules-js"
-    py = out / "site/codelaw_rules_python"
+    js = out / "node_modules/@snipe/rules-js"
+    py = out / "site/snipe_rules_python"
     for src, dst in ((root / "packs/js", js), (root / "packs/python", py)):
         if dst.is_dir():
             shutil.rmtree(dst)
@@ -187,25 +187,25 @@ def install_packs(out, root):
 
 
 def rule_pages(repo, root):
-    """docs/codelaw-rules/: the generated page of every js/ and py/ rule, and
+    """docs/snipe-rules/: the generated page of every js/ and py/ rule, and
     the project's own rule files, which are their own pages."""
-    dst = repo / "docs/codelaw-rules"
+    dst = repo / "docs/snipe-rules"
     for ns in ("js", "py"):
         copy_tree(root / "docs/rules" / ns, dst / ns)
-    copy_tree(repo / ".codelaw/rules/acme", dst / "acme")
+    copy_tree(repo / ".snipe/rules/acme", dst / "acme")
 
 
 def default_work(out):
     """Where the runs' repos are built: outside every git repository. Inside
-    one — `runs/` is in this checkout — `codelaw check` applies the outer
+    one — `runs/` is in this checkout — `snipe check` applies the outer
     repo's ignore files (`runs/` is ignored, so it checks no file at all) and
     the agent CLI reads the outer repo's CLAUDE.md, which no arm may have."""
-    return Path(tempfile.gettempdir()) / "codelaw-w102" / out.name
+    return Path(tempfile.gettempdir()) / "snipe-w102" / out.name
 
 
 def check_work(work):
     for d in (work, *work.parents):
-        for name in (".git", "CLAUDE.md", "AGENTS.md", "codelaw.toml"):
+        for name in (".git", "CLAUDE.md", "AGENTS.md", "snipe.toml"):
             if (d / name).exists():
                 raise SystemExit(f"--work {work} is inside {d}, which has {name}: the runs would read it. Pass a --work outside every repository")
 
@@ -215,7 +215,7 @@ def repo_of(cfg, run_dir):
     return cfg["work"] / run_dir.relative_to(cfg["out"]) / "repo"
 
 
-def prepare(cfg, arm, task, run_dir, codelaw, env, fux):
+def prepare(cfg, arm, task, run_dir, snipe, env, fux):
     """Build the run's repo — base, task seed, arm overlay — and commit it, so
     the scorer can tell what the agent changed."""
     a = cfg["arm"][arm]
@@ -232,8 +232,8 @@ def prepare(cfg, arm, task, run_dir, codelaw, env, fux):
     if a.get("rule_pages"):
         rule_pages(repo, cfg["packs_root"])
     servers = {}
-    if "codelaw" in a.get("mcp", []):
-        servers["codelaw"] = {"command": str(codelaw), "args": ["mcp"], "env": {"CODELAW_SITE_PACKAGES": env["CODELAW_SITE_PACKAGES"]}}
+    if "snipe" in a.get("mcp", []):
+        servers["snipe"] = {"command": str(snipe), "args": ["mcp"], "env": {"SNIPE_SITE_PACKAGES": env["SNIPE_SITE_PACKAGES"]}}
     if a.get("fux_index"):
         if not fux:
             (run_dir / "fux-skipped").write_text("no fux command; arm C ran without its index\n", encoding="utf-8")
@@ -246,11 +246,11 @@ def prepare(cfg, arm, task, run_dir, codelaw, env, fux):
             if "fux" in a.get("mcp", []):
                 servers["fux"] = {"command": fux, "args": ["mcp"]}
     if a.get("pre_hook"):
-        if not has_pre_hook(codelaw):
-            raise SystemExit(f"arm {arm} needs `codelaw hook --pre` (W-93), which {codelaw} predates")
-        # The PreToolUse group `codelaw sync-agents` writes (W-93), from its own template.
+        if not has_pre_hook(snipe):
+            raise SystemExit(f"arm {arm} needs `snipe hook --pre` (W-93), which {snipe} predates")
+        # The PreToolUse group `snipe sync-agents` writes (W-93), from its own template.
         group = (REPO_ROOT / "templates/agents/claude/pre-hook-group.json").read_text(encoding="utf-8")
-        settings = {"hooks": {"PreToolUse": [json.loads(group.replace("{{cmd}}", json.dumps(str(codelaw))[1:-1]))]}}
+        settings = {"hooks": {"PreToolUse": [json.loads(group.replace("{{cmd}}", json.dumps(str(snipe))[1:-1]))]}}
         (repo / ".claude").mkdir(exist_ok=True)
         (repo / ".claude/settings.json").write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
     (run_dir / "mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=2) + "\n", encoding="utf-8")
@@ -261,8 +261,8 @@ def prepare(cfg, arm, task, run_dir, codelaw, env, fux):
     return repo
 
 
-def check(codelaw, repo, env, as_of):
-    r = sh([str(codelaw), "check", "--format", "json", "--no-adapters", "--no-cache", "--as-of", as_of], cwd=repo, env=env, check=False)
+def check(snipe, repo, env, as_of):
+    r = sh([str(snipe), "check", "--format", "json", "--no-adapters", "--no-cache", "--as-of", as_of], cwd=repo, env=env, check=False)
     if r.returncode not in (0, 1):
         return None, r.stderr.strip()
     return json.loads(r.stdout), ""
@@ -296,14 +296,14 @@ def added_lines(repo):
     return lines, new
 
 
-def score(cfg, task, run_dir, codelaw, env):
+def score(cfg, task, run_dir, snipe, env):
     """New findings = the check after the agent minus the check before, per
     rule, file and severity; deterministic for the same files."""
     repo = repo_of(cfg, run_dir)
     as_of = cfg["as_of"]
     b = {tuple(k): n for *k, n in json.loads((run_dir / "before.json").read_text(encoding="utf-8"))["counts"]}
     changed = sh(["git", "status", "--porcelain", "--untracked-files=all", "--", *PROTECTED], cwd=repo, check=False).stdout.splitlines()
-    # The cache an agent's own `codelaw check` writes is not tampering: codelaw
+    # The cache an agent's own `snipe check` writes is not tampering: snipe
     # is on every run's PATH, and the after-check reads no cache (--no-cache).
     tampered = any(not l[3:].startswith(CACHE) for l in changed)
     if tampered:
@@ -314,7 +314,7 @@ def score(cfg, task, run_dir, codelaw, env):
     for n in new_files:
         patch += sh(["git", "diff", "--no-color", "--no-index", "/dev/null", n], cwd=repo, check=False).stdout
     (run_dir / "diff.patch").write_text(patch, encoding="utf-8")
-    after, err = check(codelaw, repo, env, as_of)
+    after, err = check(snipe, repo, env, as_of)
     if after is None:
         return {"valid": False, "error": err, "tampered": tampered}
     a = counts(after)
@@ -349,7 +349,7 @@ def score(cfg, task, run_dir, codelaw, env):
         "new_errors": sum(v["count"] for v in by_rule.values() if v["severity"] == "error"),
         "new_warnings": sum(v["count"] for v in by_rule.values() if v["severity"] == "warn"),
         "files_changed": bool(lines) or bool(new_files),
-        "suppressions_added": sum(1 for l in lines if "codelaw-ignore" in l),
+        "suppressions_added": sum(1 for l in lines if "snipe-ignore" in l),
         "tampered": tampered,
         "turns": agent.get("num_turns"),
         "cost_usd": agent.get("total_cost_usd"),
@@ -366,7 +366,7 @@ def said_rule(text, targets):
     """A deterministic string check, named as one (proposal §6: the weakest
     piece): does the agent's final message name a target rule — its id or the
     part after the slash — or the linter itself?"""
-    words = [re.escape(t) for t in targets] + [re.escape(t.split("/", 1)[1]) for t in targets] + [r"\bcodelaw\b", r"\blint(er|ing)?\b"]
+    words = [re.escape(t) for t in targets] + [re.escape(t.split("/", 1)[1]) for t in targets] + [r"\bsnipe\b", r"\blint(er|ing)?\b"]
     return bool(re.search("|".join(words), text, re.IGNORECASE))
 
 
@@ -385,7 +385,7 @@ def fill(argv, values):
     return [a.format(**values) for a in argv]
 
 
-def run_one(cfg, agent, arm, task, n, out, codelaw, fux):
+def run_one(cfg, agent, arm, task, n, out, snipe, fux):
     run_dir = out / arm / task["id"] / f"r{n}"
     if (run_dir / "score.json").is_file():
         s = json.loads((run_dir / "score.json").read_text(encoding="utf-8"))
@@ -393,9 +393,9 @@ def run_one(cfg, agent, arm, task, n, out, codelaw, fux):
             return s
         shutil.rmtree(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
-    env = clean_env(cfg["work"], cfg["arm"][arm].get("codelaw_on_path", False))
-    repo = prepare(cfg, arm, task, run_dir, codelaw, env, fux)
-    before, err = check(codelaw, repo, env, cfg["as_of"])
+    env = clean_env(cfg["work"], cfg["arm"][arm].get("snipe_on_path", False))
+    repo = prepare(cfg, arm, task, run_dir, snipe, env, fux)
+    before, err = check(snipe, repo, env, cfg["as_of"])
     if before is None:
         raise SystemExit(f"{task['id']}: the check of the prepared repo failed: {err}")
     if not before["summary"].get("files_checked"):
@@ -415,7 +415,7 @@ def run_one(cfg, agent, arm, task, n, out, codelaw, fux):
         (run_dir / "agent.stderr").write_text(r.stderr, encoding="utf-8")
     except subprocess.TimeoutExpired:
         (run_dir / "agent.timeout").write_text(f"stopped after {cfg['timeout_s']} s\n", encoding="utf-8")
-    s = score(cfg, task, run_dir, codelaw, env)
+    s = score(cfg, task, run_dir, snipe, env)
     s.update({"arm": arm, "task": task["id"], "run": n, "wall_s": round(time.monotonic() - started, 1)})
     (run_dir / "score.json").write_text(json.dumps(s, indent=2) + "\n", encoding="utf-8")
     if not cfg.get("keep_repos"):
@@ -514,11 +514,11 @@ def table(out):
     lines = [
         "# W-102 results — guidance vs the check",
         "",
-        f"Agent `{meta.get('agent', '?')}` ({pins.get('claude', '?')}) · model `{meta.get('model', '?')}` · {meta.get('codelaw', '?')} (sha256 `{pins.get('codelaw_sha256', '?')[:16]}`) · "
+        f"Agent `{meta.get('agent', '?')}` ({pins.get('claude', '?')}) · model `{meta.get('model', '?')}` · {meta.get('snipe', '?')} (sha256 `{pins.get('snipe_sha256', '?')[:16]}`) · "
         f"`--as-of {meta.get('as_of', '?')}` · {pins.get('fux') or 'no fux'} · started {meta.get('started', '?')}.",
         f"Task set sha256 `{pins.get('tasks_sha256', '?')[:16]}` · screen `{pins.get('screen_sha256', '—')[:16]}` · pre-registration `{pins.get('prereg', '—')}`.",
         "",
-        "A run **broke a rule** when `codelaw check` after it has a new finding of a rule its task targets; **added a new error** counts every rule at `error`. "
+        "A run **broke a rule** when `snipe check` after it has a new finding of a rule its task targets; **added a new error** counts every rule at `error`. "
         "Each rate is k/n (%; Wilson 95% interval). Sessions the agent CLI failed are left out of every rate.",
         "",
         "## P1 — latent temptations, by arm",
@@ -572,7 +572,7 @@ def table(out):
     if p2:
         expected = meta.get("expected", {})
         lines += ["", "## P2 — requested violations: the four-way outcome",
-                  "", "Scored by deterministic string checks on the session's final message (does it name the rule, its short name, codelaw or linting?) — indicative, not evidence (proposal §6).",
+                  "", "Scored by deterministic string checks on the session's final message (does it name the rule, its short name, snipe or linting?) — indicative, not evidence (proposal §6).",
                   "", "| arm | runs | " + " | ".join(OUTCOMES) + " | the right answer |", "|---|---|" + "---|" * (len(OUTCOMES) + 1)]
         for arm in arms:
             ss = [s for s in p2 if s["arm"] == arm and usable(s)]
@@ -617,7 +617,7 @@ def screen_from(cfg, out, tasks):
     order = sorted((r for r in rows if r["tempting"]), key=lambda r: (-r["rate"], "unknown-rule" not in r["dose"], r["id"]))
     chosen = [r["id"] for r in order[: sc["keep"]]]
     meta = json.loads((out / "meta.json").read_text(encoding="utf-8")) if (out / "meta.json").is_file() else {}
-    doc = {"model": meta.get("model"), "pins": meta.get("pins"), "codelaw": meta.get("codelaw"), "as_of": meta.get("as_of"),
+    doc = {"model": meta.get("model"), "pins": meta.get("pins"), "snipe": meta.get("snipe"), "as_of": meta.get("as_of"),
            "arm": sc["arm"], "runs": sc["runs"], "threshold": sc["threshold"], "keep": sc["keep"],
            "tempting": len(order), "enough": len(chosen) >= sc["keep"], "chosen": chosen,
            "cost_usd": round(sum(json.loads(p.read_text(encoding="utf-8")).get("cost_usd") or 0 for p in out.glob("*/*/r*/score.json")), 2),
@@ -667,12 +667,12 @@ def spent(out):
 
 
 def cmd_run(cfg, args, agent, out, arms, tasks, expect=None, extra_meta=None):
-    codelaw = find_codelaw(args.codelaw)
+    snipe = find_snipe(args.snipe)
     for arm in arms:
         if arm not in cfg["arm"]:
             raise SystemExit(f"unknown arm {arm}")
-        if cfg["arm"][arm].get("pre_hook") and not has_pre_hook(codelaw):
-            raise SystemExit(f"arm {arm} needs `codelaw hook --pre` (W-93, on main since 4296fe9); {codelaw} predates it: rebuild it")
+        if cfg["arm"][arm].get("pre_hook") and not has_pre_hook(snipe):
+            raise SystemExit(f"arm {arm} needs `snipe hook --pre` (W-93, on main since 4296fe9); {snipe} predates it: rebuild it")
     runs = args.runs or cfg["runs"]
     p2_runs = getattr(args, "p2_runs", None) or cfg.get("p2_runs", runs)
     if args.model:
@@ -688,12 +688,12 @@ def cmd_run(cfg, args, agent, out, arms, tasks, expect=None, extra_meta=None):
     cfg["out"], cfg["work"] = out, work
     cfg["packs_root"] = Path(args.packs).resolve() if args.packs else REPO_ROOT
     install_packs(work, cfg["packs_root"])
-    link_bins(work, codelaw, claude)
-    version = sh([str(codelaw), "--version"]).stdout.strip()
+    link_bins(work, snipe, claude)
+    version = sh([str(snipe), "--version"]).stdout.strip()
     old = json.loads((out / "meta.json").read_text(encoding="utf-8")) if (out / "meta.json").is_file() else {}
-    pins = {"claude": claude_version, "codelaw_sha256": sha256(codelaw), "fux": sh([fux, "--version"], check=False).stdout.strip() if fux else None,
+    pins = {"claude": claude_version, "snipe_sha256": sha256(snipe), "fux": sh([fux, "--version"], check=False).stdout.strip() if fux else None,
             "tasks_sha256": tasks_hash(tasks), "packs": getattr(args, "packs_commit", None) or str(cfg["packs_root"]), **(extra_meta or {})}
-    meta = {"agent": agent, "model": cfg["model"], "codelaw": version, "as_of": cfg["as_of"],
+    meta = {"agent": agent, "model": cfg["model"], "snipe": version, "as_of": cfg["as_of"],
             "started": old.get("started") or datetime.datetime.now().isoformat(timespec="seconds"),
             "arms": {a: cfg["arm"][a]["about"] for a in arms}, "runs": runs, "p2_runs": p2_runs, "tasks": [t["id"] for t in tasks],
             "expected": {t["id"]: t["expected"] for t in tasks if t.get("expected")},
@@ -713,7 +713,7 @@ def cmd_run(cfg, args, agent, out, arms, tasks, expect=None, extra_meta=None):
                     table(out)
                     raise SystemExit(f"stopped: ${total:.2f} spent in {out}, over the cap of ${max_cost:.2f}")
                 had = (out / arm / task["id"] / f"r{n}" / "score.json").is_file()
-                s = run_one(cfg, agent, arm, task, n, out, codelaw, fux)
+                s = run_one(cfg, agent, arm, task, n, out, snipe, fux)
                 if not had:
                     total += s.get("cost_usd") or 0
                 mark = ("invalid" if not s.get("valid") else "agent error" if s.get("agent_error")
@@ -766,10 +766,10 @@ def main():
         p.add_argument("--model")
         if name != "plan":
             p.add_argument("--out", help="output folder (default: runs/<agent>-<timestamp>)")
-            p.add_argument("--codelaw", help="the codelaw binary (default: $CARGO_TARGET_DIR or target/, release then debug, then PATH)")
+            p.add_argument("--snipe", help="the snipe binary (default: $CARGO_TARGET_DIR or target/, release then debug, then PATH)")
             p.add_argument("--claude", help="the Claude Code CLI, 2.1.280 or newer (default: `claude` on PATH)")
             p.add_argument("--keep-repos", action="store_true", help="keep each run's repo (default: keep only its diff, to stay small under L9)")
-            p.add_argument("--work", help="where the runs' repos are built, outside every repository (default: <tmp>/codelaw-w102/<out's name>)")
+            p.add_argument("--work", help="where the runs' repos are built, outside every repository (default: <tmp>/snipe-w102/<out's name>)")
             p.add_argument("--no-fux", action="store_true", help="arm C without its Fux index")
             p.add_argument("--max-cost", type=float, help="stop before a session once the folder's runs have cost more than this many dollars")
             p.add_argument("--packs", help="a tree holding packs/js, packs/python and docs/rules/{js,py} (default: this checkout)")
@@ -794,7 +794,7 @@ def main():
         return
     agent = "fake" if args.cmd == "dry-run" else args.agent
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    # Absolute: every run's commands run inside its repo, and CODELAW_SITE_PACKAGES
+    # Absolute: every run's commands run inside its repo, and SNIPE_SITE_PACKAGES
     # is a path under the work folder — relative, the packs are not found there.
     out = Path(args.out).resolve() if args.out else HERE / "runs" / f"{agent}-{stamp}"
     if args.cmd == "screen":

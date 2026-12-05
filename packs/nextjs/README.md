@@ -1,17 +1,17 @@
-# @codelaw/rules-nextjs
+# @snipe/rules-nextjs
 
-codelaw's Next.js rules — one of codelaw's first-party rule packs
+snipe's Next.js rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@codelaw/rules-nextjs`: Next.js is a Node framework. Its rules use the
+`@snipe/rules-nextjs`: Next.js is a Node framework. Its rules use the
 namespace `next`.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended", "codelaw:react/recommended", "codelaw:next/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended", "snipe:react/recommended", "snipe:next/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` adds it when `package.json` depends on `next`.
+`snipe init` adds it when `package.json` depends on `next`.
 
 ## Presets
 
@@ -25,7 +25,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 

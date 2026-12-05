@@ -11,13 +11,13 @@ ported_from: [eslint-plugin-better-tailwindcss/no-unknown-classes]
 since: 0.5.0
 ---
 
-Every class in a class list is one the project's own Tailwind CSS generates, its theme and plugins included, as `@codelaw/provider-tailwind` reports. Name the project's own classes in `ignore`.
+Every class in a class list is one the project's own Tailwind CSS generates, its theme and plugins included, as `@snipe/provider-tailwind` reports. Name the project's own classes in `ignore`.
 
 **Why:** A typo (`fleex`) or a class from another version silently styles nothing.
 
-It reads the class table `@codelaw/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
+It reads the class table `@snipe/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
 
-```codelaw
+```snipe
 native: tailwind/no-unknown-classes
 ```
 

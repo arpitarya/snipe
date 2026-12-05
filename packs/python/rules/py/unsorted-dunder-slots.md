@@ -12,7 +12,7 @@ A class's `__slots__`, a list, tuple or set of string literals, lists its names 
 
 **Why:** A sorted `__slots__` is easy to scan and to keep in step with the attributes the class sets.
 
-```codelaw
+```snipe
 native: py/unsorted-dunder-slots
 ```
 

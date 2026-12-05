@@ -14,7 +14,7 @@ A zero length is written `0`, without a unit. Custom properties, `line-height`, 
 
 **Why:** `0px`, `0em` and `0` are the same length; the unit is noise.
 
-```codelaw
+```snipe
 native: css/length-zero-no-unit
 ```
 

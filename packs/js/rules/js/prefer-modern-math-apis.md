@@ -12,7 +12,7 @@ Hand-written logarithms in base 10 or 2 use `Math.log10`/`Math.log2`. This port 
 
 **Why:** The modern function is exact and readable.
 
-```codelaw
+```snipe
 match:
   pattern: "Math.log($X) * Math.LOG10E"
 message: "Use `Math.log10()`"

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `clear` names the operation.
 
-```codelaw
+```snipe
 match:
   kind: delete_statement
   pattern: del $X[:]

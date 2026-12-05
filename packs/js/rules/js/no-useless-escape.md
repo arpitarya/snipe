@@ -14,7 +14,7 @@ A string or template literal escapes only characters that need it: quotes that m
 **Why:** A useless escape suggests the author meant something else, and makes the string harder to
 read.
 
-```codelaw
+```snipe
 native: js/no-useless-escape
 ```
 

@@ -13,7 +13,7 @@ In a bytes literal, `\u`, `\U` and `\N{…}` are not escapes: `b"\u0041"` is six
 
 **Why:** The literal looks like it holds a character and holds the escape's spelling instead; Python warns about it and will refuse it.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '^[bB]["'']'

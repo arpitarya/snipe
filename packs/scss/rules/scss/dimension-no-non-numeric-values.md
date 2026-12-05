@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Interpolation builds a string that looks like a number.
 
-```codelaw
+```snipe
 native: scss/dimension-no-non-numeric-values
 ```
 

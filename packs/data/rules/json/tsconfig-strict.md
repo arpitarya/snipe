@@ -13,7 +13,7 @@ A `tsconfig.json` sets `"strict": true` in `compilerOptions`. A config that `ext
 
 **Why:** Strict mode turns on the checks that catch `null` and `undefined` mistakes and implicit `any`; without it the compiler lets most of those bugs through.
 
-```codelaw
+```snipe
 native: json/tsconfig-strict
 ```
 

@@ -14,7 +14,7 @@ Code raises a specific exception class, its own or a builtin one, not `Exception
 
 **Why:** A caller can only catch a bare `Exception` with a broad handler that also catches every bug.
 
-```codelaw
+```snipe
 match:
   kind: raise_statement
   any:

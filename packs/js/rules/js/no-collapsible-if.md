@@ -12,7 +12,7 @@ An `if` without `else` whose only statement is another `if` without `else` is me
 
 **Why:** One condition reads faster than two levels of nesting.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   not:

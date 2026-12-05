@@ -13,7 +13,7 @@ A URL attribute does not carry `user:password@` in front of its host.
 
 **Why:** A URL is stored in history, logs, referrers and bookmarks, so a credential written into one is disclosed to all of them.
 
-```codelaw
+```snipe
 native: sec-html/no-credentials-in-url
 ```
 

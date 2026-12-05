@@ -13,7 +13,7 @@ for all of the items"*. Item 3 of 7.
 
 ## 1 · In one line
 
-**AI-written code is insecure often enough to be codelaw's best argument; the
+**AI-written code is insecure often enough to be snipe's best argument; the
 security packs need a measured detection rate and fixes an agent can apply.**
 
 ## 2 · Evidence
@@ -37,7 +37,7 @@ ready diff should do better. A measured rate is a claim a reader can check.
 ## 4 · The proposal
 
 - **A pinned recall set** in `fixtures/security-recall/`: LLM-generated vulnerable snippets with their CWE labels, from a set whose licence passes L2, plus their fixed versions.
-- **`scripts/security-recall.py`** — runs `codelaw check` per snippet: per CWE, found / missed / false alarm on the fixed version. Output to `docs/` as a table, regenerated in CI.
+- **`scripts/security-recall.py`** — runs `snipe check` per snippet: per CWE, found / missed / false alarm on the fixed version. Output to `docs/` as a table, regenerated in CI.
 - **One published number per pack** — recall on the set, false alarms on the fixed half — in each pack's README; never a claim the table does not back.
 - **A second fix-ladder pass, security only:** each `manual` security rule whose fix is a local rewrite (parameterise a query, escape an output, drop `eval`) gets a `suggest` fix or a recorded reason.
 

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Outside a class, `this` is whatever the caller binds, so the same function behaves differently depending on how it is called.
 
-```codelaw
+```snipe
 native: js/no-this-outside-of-class
 ```
 

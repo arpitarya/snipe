@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `utcnow()` returns a naive datetime that most code then treats as local time; it is deprecated.
 
-```codelaw
+```snipe
 match:
   pattern: datetime.datetime.utcnow()
 message: "Use `datetime.datetime.now(datetime.timezone.utc)`"

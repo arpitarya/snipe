@@ -11,7 +11,7 @@ An `<a>` or `<area>` with `target="_blank"` and an `href` (or a `<form>` with an
 
 **Why:** Without it, older browsers give the opened page a handle on this one (`window.opener`), which it can use to redirect it.
 
-```codelaw
+```snipe
 native: html/target-blank-rel
 ```
 

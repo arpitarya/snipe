@@ -16,7 +16,7 @@ Every pseudo-class is one the specifications define, and pseudo-elements are wri
 
 **Why:** A browser drops a whole rule whose selector has a pseudo-class it does not know.
 
-```codelaw
+```snipe
 native: css/selector-pseudo-class-no-unknown
 ```
 

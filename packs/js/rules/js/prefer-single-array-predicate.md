@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One pass, and the two conditions sit together where they can be read as one test.
 
-```codelaw
+```snipe
 utils:
   arr:
     any:

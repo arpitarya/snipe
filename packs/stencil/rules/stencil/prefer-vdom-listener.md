@@ -16,7 +16,7 @@ A component handles DOM events on itself (`click`, `keydown`, â€¦) with an `onâ€
 **Why:** Handlers in `render()` are scoped to the element they're on and cheaper than a host-wide
 listener.
 
-```codelaw
+```snipe
 native: stencil/prefer-vdom-listener
 ```
 

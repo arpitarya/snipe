@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-react` (npm) · `codelaw-rules-react` (PyPI) |
+| **Pack** | `@snipe/rules-react` (npm) · `snipe-rules-react` (PyPI) |
 | **Languages** | JavaScript, JSX, TSX |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the component is renamed in PascalCase where it is declared and wherever it is used, its importers and closing tags included, as one fix; a diff to accept, as code outside the project may import it. A component this project doesn't declare offers no rename (SR-MULTI-FILE-FIXES)) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the component is renamed in PascalCase where it is declared and wherever it is used, its importers and closing tags included, as one fix; a diff to accept, as code outside the project may import it. A component this project doesn't declare offers no rename (SR-MULTI-FILE-FIXES)) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Ported from** | `eslint-plugin-react/jsx-pascal-case` |
@@ -24,29 +24,29 @@ A component named in JSX is PascalCase: no underscores (`<User_Card>`) and not a
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-react
-pip install codelaw-rules-react
+npm install --save-dev @snipe/rules-react
+pip install snipe-rules-react
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:react/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:react/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:react/recommended"]
+extends = ["snipe:react/recommended"]
 
 [rules]
 "react/jsx-pascal-case" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -60,7 +60,7 @@ extends = ["codelaw:react/recommended"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -71,7 +71,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -85,13 +85,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "react/jsx-pascal-case" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "react/jsx-pascal-case": {"severity": "warn"}
     }
@@ -101,15 +101,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore react/jsx-pascal-case: <reason>`
-- **Dated:** `// codelaw-ignore react/jsx-pascal-case expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore react/jsx-pascal-case: <reason>`
+- **Dated:** `// snipe-ignore react/jsx-pascal-case expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule react/jsx-pascal-case --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule react/jsx-pascal-case --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -117,14 +117,14 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain react/jsx-pascal-case       # what it wants, why, how to fix
-codelaw check --rule react/jsx-pascal-case  # only this rule
-codelaw config --print --for <file>         # the resolved setting, and where it came from
+snipe explain react/jsx-pascal-case       # what it wants, why, how to fix
+snipe check --rule react/jsx-pascal-case  # only this rule
+snipe config --print --for <file>         # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Accept the rename: `codelaw fix --unsafe` renames the component where it is declared and wherever it is used (the diff names each file).
+1. Accept the rename: `snipe fix --unsafe` renames the component where it is declared and wherever it is used (the diff names each file).
 2. A component this project doesn't declare offers no rename: rename it by hand.
 
 ## Examples

@@ -14,7 +14,7 @@ A `case name:` — a bare name, which captures anything — is not followed by o
 
 **Why:** It matches every value, so the cases after it are unreachable; a constant meant there needs a dotted name (`Color.RED`).
 
-```codelaw
+```snipe
 match:
   kind: case_clause
   has: {kind: case_pattern, all: [{has: {nthChild: 1, kind: dotted_name, regex: '^[A-Za-z_]\w*$', not: {regex: '^_$'}}}, {not: {has: {nthChild: 2}}}]}

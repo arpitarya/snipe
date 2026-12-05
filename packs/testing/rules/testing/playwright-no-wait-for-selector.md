@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `waitForSelector` returns an element handle that goes stale; locators re-find the element.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

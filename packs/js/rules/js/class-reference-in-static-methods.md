@@ -13,7 +13,7 @@ Inside a static method, a member of the class itself is read through `this` (`th
 
 **Why:** One spelling throughout says plainly that the static members are meant to follow subclass dispatch.
 
-```codelaw
+```snipe
 utils:
   nested_fn:
     any:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The generator says the same without a function call per item.
 
-```codelaw
+```snipe
 match:
   pattern: "map(lambda $X: $E, $Y)"
 constraints:

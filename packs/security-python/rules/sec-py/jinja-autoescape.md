@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** Without autoescape a value written into a page can carry a script (CWE-79); a template built from a non-literal runs template code on the server (CWE-1336).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

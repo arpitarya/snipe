@@ -13,7 +13,7 @@ A `touch*` or `wheel` listener is added with `{ passive: true }`.
 
 **Why:** The browser otherwise waits for the listener before scrolling, which makes the page feel sluggish.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

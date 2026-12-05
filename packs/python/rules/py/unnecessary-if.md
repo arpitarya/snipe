@@ -13,7 +13,7 @@ An `if` with no `else` whose body is only `pass` is removed when its condition h
 
 **Why:** It does nothing.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   all:

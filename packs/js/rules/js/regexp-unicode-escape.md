@@ -12,7 +12,7 @@ With the `u` or `v` flag, a character above U+00FF written as an escape uses `\u
 
 **Why:** One escape form for every code point.
 
-```codelaw
+```snipe
 native: js/regexp-unicode-escape
 ```
 

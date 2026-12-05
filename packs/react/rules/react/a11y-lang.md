@@ -14,7 +14,7 @@ The `lang` of `<html>`, written as a string, is a well-formed BCP 47 language ta
 
 **Why:** An invalid tag (`lang="english"`) is ignored, and screen readers fall back to guessing the language.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^lang=["'']'

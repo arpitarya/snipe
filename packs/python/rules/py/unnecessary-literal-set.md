@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The literal builds the set directly.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: set([$A, $$$B])

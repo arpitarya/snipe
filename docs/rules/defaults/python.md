@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#python).
 
-- **Installed by `codelaw init` when:** a Python file.
+- **Installed by `snipe init` when:** a Python file.
 - **Rules:** 915 — 0 on, 97 on with `preview = true`, 710 off in an opt-in preset, 108 in no preset.
 
 ## Presets
@@ -12,7 +12,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | Preset | Written by `init` | Rules | Severities | What it is |
 |---|---|--:|---|---|
 | `py/recommended` | yes, once the pack is installed | 97 | 96 error, 1 warn | Ruff 0.17.1's long-standing default (E4, E7, E9, F) plus flake8-bugbear (B), isort's import order (I001) and sorted __all__ (RUF022), reimplemented |
-| `py/conventions` | no — opt in | 2 | 2 warn | House conventions from codelaw's starter catalogue that no upstream preset covers |
+| `py/conventions` | no — opt in | 2 | 2 warn | House conventions from snipe's starter catalogue that no upstream preset covers |
 | `py/project` | no — opt in | 8 | 4 error, 4 warn | The rules that read the whole repo, so they build the project graph: module-level names nothing imports (vulture), and Pylint's import and class rules that read other files (cyclic-import, import-error, no-name-in-module, relative-beyond-top-level, unused-wildcard-import, too-many-ancestors, W-185 |
 | `py/size` | no — opt in | 5 | 5 warn | Size limits: lines per module and function, parameters, complexity and nesting depth (Pylint's and Ruff's defaults) |
 | `py/markers` | no — opt in | 2 | 2 error | TODO comments with a ticket (and a date when asked), skipped tests with a reason and an expiry |

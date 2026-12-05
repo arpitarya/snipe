@@ -28,7 +28,7 @@ import {
 } from "./findings";
 
 export function settings(): { views: ViewSettings; clean: boolean; fixOnSave: boolean; sidebar: boolean } {
-  const c = vscode.workspace.getConfiguration("codelaw");
+  const c = vscode.workspace.getConfiguration("snipe");
   return {
     views: {
       code: parseView(c.get("view.code"), DEFAULT_VIEWS.code),
@@ -41,14 +41,14 @@ export function settings(): { views: ViewSettings; clean: boolean; fixOnSave: bo
   };
 }
 
-/** Every codelaw finding by document, as the server published it. */
+/** Every snipe finding by document, as the server published it. */
 export class Store {
   private readonly by = new Map<string, Finding[]>();
   private readonly emitter = new vscode.EventEmitter<vscode.Uri[]>();
   readonly onDidChange = this.emitter.event;
 
   set(uri: vscode.Uri, diagnostics: readonly vscode.Diagnostic[]): void {
-    const list = diagnostics.filter((d) => d.source === "codelaw").map((d) => toFinding(uri, d));
+    const list = diagnostics.filter((d) => d.source === "snipe").map((d) => toFinding(uri, d));
     if (list.length) this.by.set(uri.toString(), list);
     else this.by.delete(uri.toString());
     this.emitter.fire([uri]);
@@ -82,20 +82,20 @@ function toFinding(uri: vscode.Uri, d: vscode.Diagnostic): Finding {
     endCharacter: d.range.end.character,
     severity: d.severity,
     message: d.message,
-    rule: String(code ?? data.rule ?? "codelaw"),
+    rule: String(code ?? data.rule ?? "snipe"),
     data,
   };
 }
 
 /**
- * What the Problems panel and the squiggle get: a finding codelaw fixes on
+ * What the Problems panel and the squiggle get: a finding snipe fixes on
  * save, or one the baseline holds, becomes a hint (no squiggle of its
  * own), and the extension draws its green or dotted grey line instead.
  */
 export function restyle(diagnostics: vscode.Diagnostic[]): vscode.Diagnostic[] {
   const { fixOnSave } = settings();
   for (const d of diagnostics) {
-    if (d.source !== "codelaw") continue;
+    if (d.source !== "snipe") continue;
     const data = (d as unknown as { data?: FindingData }).data ?? {};
     if (squiggleOf(data, fixOnSave) !== "severity") d.severity = vscode.DiagnosticSeverity.Hint;
   }
@@ -154,10 +154,10 @@ export class Painter implements vscode.Disposable {
         tone,
         vscode.window.createTextEditorDecorationType({
           after: {
-            color: color(`codelaw.badge${id}Foreground`),
-            backgroundColor: color(`codelaw.badge${id}Background`),
+            color: color(`snipe.badge${id}Foreground`),
+            backgroundColor: color(`snipe.badge${id}Background`),
             border: "1px solid",
-            borderColor: color(`codelaw.badge${id}Border`),
+            borderColor: color(`snipe.badge${id}Border`),
             margin: "0 0 0 1.5em",
             fontWeight: "normal",
           },
@@ -166,18 +166,18 @@ export class Painter implements vscode.Disposable {
       );
     }
     const tint = (id: string) => vscode.window.createTextEditorDecorationType({ isWholeLine: true, backgroundColor: color(id) });
-    this.tints = { error: tint("codelaw.rowErrorBackground"), warn: tint("codelaw.rowWarningBackground") };
+    this.tints = { error: tint("snipe.rowErrorBackground"), warn: tint("snipe.rowWarningBackground") };
     // The editor exposes every theme colour as a CSS variable.
-    this.fixOnSave = vscode.window.createTextEditorDecorationType({ textDecoration: "underline wavy var(--vscode-codelaw-squiggleFixOnSave)" });
-    this.baseline = vscode.window.createTextEditorDecorationType({ textDecoration: "underline dotted var(--vscode-codelaw-squiggleBaseline)" });
+    this.fixOnSave = vscode.window.createTextEditorDecorationType({ textDecoration: "underline wavy var(--vscode-snipe-squiggleFixOnSave)" });
+    this.baseline = vscode.window.createTextEditorDecorationType({ textDecoration: "underline dotted var(--vscode-snipe-squiggleBaseline)" });
     const chip = (bg: string, fg: string) =>
       vscode.window.createTextEditorDecorationType({ backgroundColor: color(bg), color: color(fg), borderRadius: "3px", fontWeight: "bold" });
     this.chips = {
-      tag: chip("codelaw.chipTagBackground", "codelaw.chipTagForeground"),
-      tagLate: chip("codelaw.chipLateBackground", "codelaw.chipLateForeground"),
-      ticket: chip("codelaw.chipTicketBackground", "codelaw.chipTicketForeground"),
-      date: chip("codelaw.chipDateBackground", "codelaw.chipDateForeground"),
-      dateLate: chip("codelaw.chipLateBackground", "codelaw.chipLateForeground"),
+      tag: chip("snipe.chipTagBackground", "snipe.chipTagForeground"),
+      tagLate: chip("snipe.chipLateBackground", "snipe.chipLateForeground"),
+      ticket: chip("snipe.chipTicketBackground", "snipe.chipTicketForeground"),
+      date: chip("snipe.chipDateBackground", "snipe.chipDateForeground"),
+      dateLate: chip("snipe.chipLateBackground", "snipe.chipLateForeground"),
     };
   }
 

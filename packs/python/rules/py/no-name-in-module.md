@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** the import raises `ImportError: cannot import name` when it runs.
 
-```codelaw
+```snipe
 graph:
   python:
     imports: unexported

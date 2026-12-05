@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `pathlib` keeps paths as objects with their own operations, one API instead of several string functions.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^py\.path\.local$'}

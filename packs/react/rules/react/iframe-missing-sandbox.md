@@ -13,7 +13,7 @@ Every `<iframe>` has a `sandbox` attribute. A `sandbox` written as a string that
 
 **Why:** An unsandboxed frame runs its scripts with the full rights the browser gives its origin; a misspelt word is ignored by the browser, so the frame is more open than the author meant.
 
-```codelaw
+```snipe
 utils:
   unknown-token:
     kind: string

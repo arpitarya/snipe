@@ -12,7 +12,7 @@ The quantifier `{0,}` is written `*`.
 
 **Why:** It is the usual form.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-star-quantifier
 ```
 

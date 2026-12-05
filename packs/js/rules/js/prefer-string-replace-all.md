@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** `replaceAll` says "every occurrence" in its name instead of in a flag.
 
-```codelaw
+```snipe
 
 match:
   pattern: $S.replace($R, $T)

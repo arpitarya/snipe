@@ -13,7 +13,7 @@ A mock implementation that only returns a primitive literal, `mockImplementation
 
 **Why:** The shorthand states that the mock returns a constant.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

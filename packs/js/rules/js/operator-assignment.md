@@ -12,7 +12,7 @@ An assignment of the form `x = x op y` uses `x op= y`.
 
 **Why:** The shorter form names `x` once, so the two names cannot drift apart.
 
-```codelaw
+```snipe
 match:
   kind: assignment_expression
   has:

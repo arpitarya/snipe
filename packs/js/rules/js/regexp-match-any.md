@@ -12,7 +12,7 @@ A class that matches every character is written `[\s\S]`, not `[\d\D]`, `[\w\W]`
 
 **Why:** One recognisable spelling of “any character”.
 
-```codelaw
+```snipe
 native: js/regexp-match-any
 ```
 

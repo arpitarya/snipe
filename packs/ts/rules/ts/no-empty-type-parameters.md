@@ -12,7 +12,7 @@ A type parameter list `<>` is not left empty.
 
 **Why:** An empty list declares nothing and is a leftover of an edit.
 
-```codelaw
+```snipe
 match:
   kind: type_parameters
   regex: '^<\s*>$'

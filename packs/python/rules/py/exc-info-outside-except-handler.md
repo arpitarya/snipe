@@ -13,7 +13,7 @@ Outside an `except` block (and outside functions, which may be called from one) 
 
 **Why:** There is no exception to attach.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   regex: '^exc_info\s*=\s*True$'

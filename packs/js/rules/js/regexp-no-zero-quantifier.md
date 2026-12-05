@@ -13,7 +13,7 @@ An element isn't quantified `{0}` or `{0,0}`: it then matches only the empty str
 
 **Why:** The element might as well not be there, which is rarely what was meant.
 
-```codelaw
+```snipe
 native: js/regexp-no-zero-quantifier
 ```
 

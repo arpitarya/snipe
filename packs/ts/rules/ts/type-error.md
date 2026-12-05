@@ -15,7 +15,7 @@ A file has none of the errors the project's own TypeScript reports for it.
 **Why:** These are the errors `tsc` would stop on; reporting them with the rest of the check means
 one run, one report, and no second tool to wire up.
 
-```codelaw
+```snipe
 native: ts-type-error
 message: "TypeScript reports an error here"
 ```

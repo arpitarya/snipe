@@ -13,7 +13,7 @@ A `const` or `let` whose value is plainly a boolean — `true`, `false`, a compa
 
 **Why:** The prefix tells the reader the name holds a yes-or-no without looking at its value.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   inside:

@@ -14,7 +14,7 @@ An element keyboard focus can reach — a link, a form control, anything with `t
 
 **Why:** Keyboard users land on it while screen readers say nothing, so blind keyboard users reach a silent stop.
 
-```codelaw
+```snipe
 native: html/hidden-focusable
 ```
 

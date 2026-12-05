@@ -12,7 +12,7 @@ Two `const` destructurings of the same variable in a row are one: `const { a } =
 
 **Why:** One statement shows everything taken from the object.
 
-```codelaw
+```snipe
 match:
   kind: lexical_declaration
   pattern: "const { $$$A } = $O;"

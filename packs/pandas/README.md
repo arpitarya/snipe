@@ -1,17 +1,17 @@
-# codelaw-rules-pandas
+# snipe-rules-pandas
 
-codelaw's pandas rules — one of codelaw's first-party rule packs
+snipe's pandas rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as
-`codelaw-rules-pandas` (pandas is a Python framework). Its rules use the namespace
+`snipe-rules-pandas` (pandas is a Python framework). Its rules use the namespace
 `pandas`.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:py/recommended", "codelaw:pandas/recommended"]
+# snipe.toml
+extends = ["snipe:py/recommended", "snipe:pandas/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-Installing the pack is the opt-in: `codelaw init` does not add it yet.
+Installing the pack is the opt-in: `snipe init` does not add it yet.
 
 ## Presets
 
@@ -25,7 +25,7 @@ Installing the pack is the opt-in: `codelaw init` does not add it yet.
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 

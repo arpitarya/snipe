@@ -14,7 +14,7 @@ An action (`click`, `fill`, `press`, …) is not given its own `timeout`; the pr
 
 **Why:** A per-call timeout hides a slow page behind one long wait and drifts from the configured limit.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

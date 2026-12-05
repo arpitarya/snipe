@@ -13,7 +13,7 @@ In a condition, `x == 0` is written `not x` (Pylint's optional check).
 
 **Why:** Zero is already falsy.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   pattern: $X == 0

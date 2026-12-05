@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The constant needs no string parse and reads as the value.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

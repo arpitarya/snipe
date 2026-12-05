@@ -14,7 +14,7 @@ A chain of three or more operands mixes operators from different groups: orderin
 
 **Why:** Python chains every comparison operator the same way, so a mixed chain rarely means what it reads as.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   has: {nthChild: 3}

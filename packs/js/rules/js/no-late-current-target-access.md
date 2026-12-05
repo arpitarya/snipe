@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `currentTarget` is only set during dispatch; a read after the handler suspends gets `null` and fails later.
 
-```codelaw
+```snipe
 native: js/no-late-current-target-access
 ```
 

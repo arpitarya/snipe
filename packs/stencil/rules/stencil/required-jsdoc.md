@@ -14,7 +14,7 @@ Every `@Prop()`, `@Method()` and `@Event()` has a `/** … */` comment.
 
 **Why:** Stencil turns these comments into the component's documentation and editor hints.
 
-```codelaw
+```snipe
 native: stencil/required-jsdoc
 ```
 

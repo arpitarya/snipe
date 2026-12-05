@@ -14,7 +14,7 @@ A variable, property or assignment whose name contains `password`, `passwd`, `pw
 
 **Why:** Anyone with the source has the password, and it cannot be rotated without a release.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: variable_declarator

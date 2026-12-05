@@ -1,8 +1,8 @@
 # fux-bump — fux-engine at its latest, every commit still pinned (W-91; D-34;
 # SR-PACKAGES decision 14). Daily, and by hand:
 #
-#     gh workflow run fux-bump.yml -R arpitarya/codelaw                    # PyPI's latest
-#     gh workflow run fux-bump.yml -R arpitarya/codelaw -f version=5.1.0   # an exact release: a rollback, or a test of this job
+#     gh workflow run fux-bump.yml -R arpitarya/snipe                    # PyPI's latest
+#     gh workflow run fux-bump.yml -R arpitarya/snipe -f version=5.1.0   # an exact release: a rollback, or a test of this job
 #
 # `scripts/fux-index.py latest` compares fux-engine's latest release on PyPI
 # (one read-only GET) with FUX_VERSION. The same: nothing is written, the run is

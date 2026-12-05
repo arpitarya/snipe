@@ -16,7 +16,7 @@ A selector does not come after a more specific selector that targets the same el
 
 **Why:** The earlier, more specific rule wins whatever the order, so reading the sheet top to bottom misleads.
 
-```codelaw
+```snipe
 native: css/no-descending-specificity
 ```
 

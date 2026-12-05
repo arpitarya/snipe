@@ -14,7 +14,7 @@ Properties aren't nested under a shared prefix (`font: { family: x; }`): each is
 
 **Why:** A reader searches for `font-family`, not `family`.
 
-```codelaw
+```snipe
 native: scss/declaration-nested-properties
 ```
 

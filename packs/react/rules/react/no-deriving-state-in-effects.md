@@ -14,7 +14,7 @@ A `useEffect` whose body does nothing but call setters — at least one of them 
 
 **Why:** Deriving state in an effect renders twice, once with the stale value, and keeps two sources of truth in step by hand.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

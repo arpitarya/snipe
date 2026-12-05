@@ -8,11 +8,11 @@ ported_from: [eslint-plugin-unicorn/comment-content]
 since: 0.5.0
 ---
 
-A comment writes `JavaScript`, `TypeScript`, `Node.js`, `GitHub`, `GitLab`, `ECMAScript`, `WebAssembly`, `GraphQL`, `PostgreSQL`, `MongoDB`, `macOS` and `YouTube` as their owners do — not `javascript`, `Github` or `TYPESCRIPT`. A name that is part of a path, a domain, a file name or code (next to `.`, `/`, `@`, `-` or `_`) is left, and so is any comment holding backticks or a URL. This list is codelaw's own; upstream's is longer and configurable.
+A comment writes `JavaScript`, `TypeScript`, `Node.js`, `GitHub`, `GitLab`, `ECMAScript`, `WebAssembly`, `GraphQL`, `PostgreSQL`, `MongoDB`, `macOS` and `YouTube` as their owners do — not `javascript`, `Github` or `TYPESCRIPT`. A name that is part of a path, a domain, a file name or code (next to `.`, `/`, `@`, `-` or `_`) is left, and so is any comment holding backticks or a URL. This list is snipe's own; upstream's is longer and configurable.
 
 **Why:** Consistent names read as care; a lowercase brand in prose reads as a typo.
 
-```codelaw
+```snipe
 match:
   kind: comment
   regex: '(^|[^.\w/@`-])(javascript|Javascript|javaScript|JAVASCRIPT|typescript|Typescript|typeScript|TYPESCRIPT|nodejs|NodeJS|Nodejs|NODEJS|node\.JS|github|Github|GITHUB|gitlab|Gitlab|GITLAB|ecmascript|Ecmascript|ECMAscript|webassembly|Webassembly|WebAssmebly|graphql|Graphql|GraphQl|postgresql|Postgresql|PostgresQL|mongodb|Mongodb|MongoDb|macos|MacOS|MacOs|Macos|youtube|Youtube|YOUTUBE)([^.\w/@-]|$)'

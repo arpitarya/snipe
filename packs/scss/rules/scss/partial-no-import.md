@@ -14,7 +14,7 @@ A partial (`_name.scss`) doesn't `@import`: the file that loads it does.
 
 **Why:** Imports in partials repeat and reorder styles.
 
-```codelaw
+```snipe
 native: scss/partial-no-import
 ```
 

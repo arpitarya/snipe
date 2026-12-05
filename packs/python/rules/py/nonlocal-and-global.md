@@ -14,7 +14,7 @@ A function does not declare the same name `nonlocal` and `global`.
 
 **Why:** That is a SyntaxError.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

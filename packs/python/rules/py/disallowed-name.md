@@ -14,7 +14,7 @@ A variable, function, class or parameter is not named `foo`, `bar`, `baz`, `toto
 
 **Why:** A placeholder name says nothing about what the value is.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^(foo|bar|baz|toto|tutu|tata)$'

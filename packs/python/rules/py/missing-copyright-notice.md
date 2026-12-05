@@ -14,7 +14,7 @@ A non-empty Python file has a comment with a copyright notice — `Copyright 202
 
 **Why:** Some projects require every file to say who holds its copyright, for when files are copied out alone.
 
-```codelaw
+```snipe
 match:
   kind: module
   has: {nthChild: 1}

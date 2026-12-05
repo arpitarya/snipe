@@ -15,7 +15,7 @@ In a file that imports Testing Library, a test does not walk the DOM — `.paren
 
 **Why:** Walking the DOM ties the test to markup structure; a harmless wrapper `div` breaks it, and it checks nothing a user perceives.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

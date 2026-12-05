@@ -15,7 +15,7 @@ A file that declares tests exports nothing. The Playwright Test counterpart of `
 
 **Why:** Importing a test file from another runs its tests again there; shared helpers belong in a module of their own.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

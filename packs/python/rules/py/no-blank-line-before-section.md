@@ -12,7 +12,7 @@ A section header of a docstring has a blank line above it. The fix adds one. The
 
 **Why:** The blank line separates the section from the paragraph or section above.
 
-```codelaw
+```snipe
 native: py/no-blank-line-before-section
 ```
 

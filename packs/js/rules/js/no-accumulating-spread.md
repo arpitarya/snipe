@@ -13,7 +13,7 @@ A `reduce` callback does not build a new array or object by spreading its accumu
 
 **Why:** Each step copies everything accumulated so far, which turns a linear pass into a quadratic one.
 
-```codelaw
+```snipe
 match:
   any:
     - all: [{ pattern: $W1 }, { pattern: "$XS.reduce(($ACC, $$$P) => [...$ACC, $$$R], $$$I)" }]

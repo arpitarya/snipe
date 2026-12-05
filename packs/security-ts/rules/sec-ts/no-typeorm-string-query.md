@@ -15,7 +15,7 @@ TypeORM's `.query(…)` and the query builder's `.where`, `.andWhere`, `.orWhere
 
 **Why:** A value spliced into the string changes the statement (CWE-89); `:name` placeholders with a parameters object are sent apart from it.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $O.query($SQL)

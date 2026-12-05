@@ -14,7 +14,7 @@ Every row of a pipe table has the same number of cells as its header row.
 
 **Why:** Renderers drop extra cells and leave missing ones empty, so a misplaced pipe silently loses or shifts data.
 
-```codelaw
+```snipe
 native: md/table-column-count
 ```
 

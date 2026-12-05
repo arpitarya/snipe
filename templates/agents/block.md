@@ -1,4 +1,4 @@
-<!-- codelaw:begin -->
+<!-- snipe:begin -->
 {{note}}
 
-{{body}}<!-- codelaw:end -->
+{{body}}<!-- snipe:end -->

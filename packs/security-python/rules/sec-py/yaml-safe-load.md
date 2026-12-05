@@ -14,7 +14,7 @@ YAML is read with `yaml.safe_load`, or with `yaml.load` and `SafeLoader`.
 
 **Why:** The default and full loaders build arbitrary Python objects, so a crafted document runs code (CWE-502).
 
-```codelaw
+```snipe
 match:
   any:
     - { pattern: 'yaml.load($X)' }

@@ -14,7 +14,7 @@ An `import`, `export … from` or `import()` path does not climb to a parent fol
 
 **Why:** Imports that reach up the tree tie a folder to its surroundings, so it cannot be moved or extracted, and the dependency graph stops following the folder structure.
 
-```codelaw
+```snipe
 utils:
   source:
     kind: string

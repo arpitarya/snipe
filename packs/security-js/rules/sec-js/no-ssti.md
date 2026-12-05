@@ -14,7 +14,7 @@ A template engine's `compile` and `render` of a string are not given request dat
 
 **Why:** A template is code: a request that supplies it runs on the server (CWE-1336), and request data as the whole data object lets a client set the engine's own options, such as EJS `settings`, and reach files or code (CWE-73).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: ejs.render($T)

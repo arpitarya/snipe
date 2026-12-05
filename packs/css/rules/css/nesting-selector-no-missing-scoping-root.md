@@ -14,7 +14,7 @@ The nesting selector `&` is used only inside a style rule (or under `@scope`), w
 
 **Why:** At the top level `&` matches the root element, which is almost never what was meant.
 
-```codelaw
+```snipe
 native: css/nesting-selector-no-missing-scoping-root
 ```
 

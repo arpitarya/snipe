@@ -14,7 +14,7 @@ A JSX element of the table below does not set an attribute HTML has made obsolet
 
 **Why:** The browser still reads some of these and ignores others; the presentation belongs in CSS where one place decides it.
 
-```codelaw
+```snipe
 match:
   all:
     - any: [{ kind: jsx_opening_element }, { kind: jsx_self_closing_element }]

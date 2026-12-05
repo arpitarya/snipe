@@ -16,7 +16,7 @@ Numbers have at most four decimal places.
 
 **Why:** Extra precision is noise no screen can render.
 
-```codelaw
+```snipe
 native: css/number-max-precision
 ```
 

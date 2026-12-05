@@ -13,7 +13,7 @@ The `void` operator is not used.
 
 **Why:** `void 0` is `undefined` written obscurely; `void promise` hides an unhandled promise.
 
-```codelaw
+```snipe
 match:
   kind: unary_expression
   regex: '^void\b'

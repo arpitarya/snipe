@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** Trimming only the side that matters says what the check depends on.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   any:

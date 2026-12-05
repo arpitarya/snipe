@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The alias is deprecated and adds nothing over the built-in.
 
-```codelaw
+```snipe
 match:
   pattern: "axios.all($X)"
 message: "Use `Promise.all`"

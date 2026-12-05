@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Type checkers already accept an `int` where `float` is annotated.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   pattern: int | float

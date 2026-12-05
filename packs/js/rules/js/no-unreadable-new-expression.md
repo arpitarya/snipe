@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `new`'s precedence depends on whether there's an argument list, and few readers keep that in their head.
 
-```codelaw
+```snipe
 match:
   kind: member_expression
   has: { field: object, kind: new_expression }

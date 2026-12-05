@@ -13,7 +13,7 @@ Code uses the global `URL` rather than importing it from `url` (the upstream def
 
 **Why:** The global is the same object as the module's export; the import is one more line that says nothing and invites the two to be confused.
 
-```codelaw
+```snipe
 match:
   any:
     - any: [{kind: lexical_declaration}, {kind: variable_declaration}]

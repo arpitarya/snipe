@@ -14,7 +14,7 @@ An `except Exception:` (or `BaseException`, or a bare `except:`) handler is the 
 
 **Why:** Handlers are tried in order; the broad one catches what the later one was written for.
 
-```codelaw
+```snipe
 match:
   kind: except_clause
   any:

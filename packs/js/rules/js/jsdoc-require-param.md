@@ -14,7 +14,7 @@ A JSDoc block on a function that takes parameters has `@param` tags. Ported in p
 
 **Why:** A comment that documents a function but not what it takes leaves the reader guessing at its inputs.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

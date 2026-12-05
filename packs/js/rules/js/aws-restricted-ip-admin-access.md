@@ -14,7 +14,7 @@ A security group does not open port 22 or 3389 (or all traffic) to `Peer.anyIpv4
 
 **Why:** Admin ports open to the internet are scanned and brute-forced within minutes.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

@@ -14,7 +14,7 @@ Random numbers come from a `np.random.Generator` (`np.random.default_rng()`), no
 
 **Why:** The legacy functions share hidden global state, which makes results depend on call order and hard to reproduce.
 
-```codelaw
+```snipe
 match:
   pattern: np.random.$F($$$A)
   inside: { kind: module, stopBy: end, has: { any: [{kind: import_statement}, {kind: import_from_statement}], regex: '^(import|from)\s+numpy\b' } }

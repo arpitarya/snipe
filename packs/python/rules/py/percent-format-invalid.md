@@ -14,7 +14,7 @@ A string formatted with `%` has no unfinished placeholder such as `%(name` or a 
 
 **Why:** Python raises `ValueError` when the string is formatted.
 
-```codelaw
+```snipe
 native: py/percent-format-invalid
 ```
 

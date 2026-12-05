@@ -13,7 +13,7 @@ In a complete `if / else if / else` chain whose branches are blocks, statements 
 
 **Why:** Code repeated in every branch is not conditional; written once it can't drift apart.
 
-```codelaw
+```snipe
 native: js/prefer-hoisting-branch-code
 ```
 

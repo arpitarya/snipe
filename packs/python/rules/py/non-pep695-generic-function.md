@@ -14,7 +14,7 @@ A function defined at module level (not in a class or another function) whose pa
 
 **Why:** Type parameters are scoped to the function and need no module-level `TypeVar`.
 
-```codelaw
+```snipe
 native: py/non-pep695-generic-function
 ```
 

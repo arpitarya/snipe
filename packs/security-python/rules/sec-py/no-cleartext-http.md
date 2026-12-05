@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** The data, and any token in it, crosses the network readable and changeable by anyone on the path (CWE-319).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

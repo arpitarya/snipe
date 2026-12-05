@@ -13,7 +13,7 @@ Creating a locator (`page.locator(…)`, `getByRole(…)`, `.first()`, `.filter(
 
 **Why:** Awaiting a locator does not wait for the element; it only suggests that it does.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

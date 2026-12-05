@@ -14,7 +14,7 @@ An `import` is not inside a function or method.
 
 **Why:** An import at the top shows a module's dependencies in one place, and fails at import time rather than at the first call.
 
-```codelaw
+```snipe
 match:
   any: [{kind: import_statement}, {kind: import_from_statement}]
   inside: {kind: function_definition, stopBy: end}

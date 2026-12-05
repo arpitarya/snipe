@@ -1,16 +1,16 @@
-# @codelaw/rules-redux-toolkit
+# @snipe/rules-redux-toolkit
 
-codelaw's Redux Toolkit rules — one of codelaw's first-party rule packs
+snipe's Redux Toolkit rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@codelaw/rules-redux-toolkit`: Redux is a JavaScript library.
+`@snipe/rules-redux-toolkit`: Redux is a JavaScript library.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:js/recommended", "codelaw:redux-toolkit/recommended"]
+# snipe.toml
+extends = ["snipe:js/recommended", "snipe:redux-toolkit/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
-`codelaw init` adds it when `package.json` depends on `@reduxjs/toolkit` or
+`snipe init` adds it when `package.json` depends on `@reduxjs/toolkit` or
 `redux`.
 
 ## Presets
@@ -25,7 +25,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -36,7 +36,7 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 <!-- /rule-docs:fix-ladder -->
 
 There is no official Redux Toolkit ESLint plugin, so **these rules are
-codelaw's own** (the decider's ruling of 2026-10-24, option (a)): each is
+snipe's own** (the decider's ruling of 2026-10-24, option (a)): each is
 written fresh from one or more rules of the official
 [Redux Style Guide](https://redux.js.org/style-guide/), and no rule has a
 `ported_from:`. A Style Guide rule is guidance; only those with a
@@ -84,5 +84,5 @@ not a pattern a check can find:
 | B · Allow Many Reducers to Respond to the Same Action | advice to allow something; nothing to find |
 | B · Evaluate Where Each Piece of State Should Live | the choice between Redux and component state is the app's |
 | B · Connect More Components to Read Data from the Store | how far down to read is a performance judgment |
-| B · Use Static Typing | the language of a file, not a pattern in it; codelaw's `ts` pack covers TypeScript |
+| B · Use Static Typing | the language of a file, not a pattern in it; snipe's `ts` pack covers TypeScript |
 | B · Use the Redux DevTools Extension for Debugging | `configureStore` turns it on; turning it off in production is deliberate |

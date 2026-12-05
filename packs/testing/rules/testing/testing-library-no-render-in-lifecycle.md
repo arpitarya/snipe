@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** Rendering in a hook shares one rendered tree across tests and hides what each one renders; Testing Library cleans up after every test, so a `beforeAll` render is gone by the second.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

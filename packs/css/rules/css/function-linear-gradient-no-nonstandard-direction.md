@@ -12,7 +12,7 @@ A `linear-gradient()` direction is written `to <side>`: the legacy `top` (the si
 
 **Why:** Browsers read the legacy form only with a prefix; unprefixed it drops the declaration.
 
-```codelaw
+```snipe
 native: css/function-linear-gradient-no-nonstandard-direction
 ```
 

@@ -14,7 +14,7 @@ A section of a docstring (`Args:`, `Returns`, …) is followed by something othe
 
 **Why:** A header with nothing under it documents nothing.
 
-```codelaw
+```snipe
 native: py/empty-docstring-section
 ```
 

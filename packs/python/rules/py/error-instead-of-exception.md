@@ -13,7 +13,7 @@ Inside an `except` block, `logger.error(...)` is written `logger.exception(...)`
 
 **Why:** `exception` attaches the traceback the handler is about.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   pattern: $L.error

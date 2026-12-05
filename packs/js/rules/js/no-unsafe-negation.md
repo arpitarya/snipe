@@ -14,7 +14,7 @@ since: 0.1.0
 **Why:** `!a in b` means `(!a) in b`, which tests whether `true` or `false` is a key — never what
 was meant.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   all:

@@ -1,6 +1,6 @@
 # The project graph at 10k to 1M files — results (W-168)
 
-Measured 2026-11-05 22:13 → 2026-11-07 10:34 by `codelaw bench --graph`
+Measured 2026-11-05 22:13 → 2026-11-07 10:34 by `snipe bench --graph`
 (a release build of 0.4.3 at the W-168 branch), on the decider's Mac:
 macOS on Apple silicon, 10 threads, 16 GiB of memory.
 **The machine was loaded.** The 10k–100k runs ran while other agents built in
@@ -14,7 +14,7 @@ Ruled 2026-11-07 (Arpit, W-168 step 6): *"No budget yet (Recommended)"* — cont
 
 ## Method
 
-- **Workload** — `codelaw bench --graph --files <n>`: the reference generator
+- **Workload** — `snipe bench --graph --files <n>`: the reference generator
   (seed 20261018), then every TypeScript and JavaScript folder a workspace
   package with an `index` barrel, a root `package.json` with workspaces and
   a `tsconfig.json` `@ts/*` alias. Each script module imports a package by
@@ -24,11 +24,11 @@ Ruled 2026-11-07 (Arpit, W-168 step 6): *"No budget yet (Recommended)"* — cont
   generator writes each folder's `__init__.py` to `services/s<n>/`, so no
   Python barrel re-exports — a gap in the shape, named here). Only each module's helper and
   the one-in-eight finding stay exported, so about one export in ten is
-  unused, as in a real repo. `codelaw.toml` extends only `js/project` and
+  unused, as in a real repo. `snipe.toml` extends only `js/project` and
   `py/project` (preview). The 10k digest is pinned: `fdccaee5e97504da`.
 - **Rows** — `graph_cold` (empty cache, `check --timings --format json`),
   `graph_warm` (`--prefer-warm`, the daemon), `graph_warm_no_daemon` (primed
-  cache, own process), `graph_hook_one_file` (`codelaw hook <file>` after
+  cache, own process), `graph_hook_one_file` (`snipe hook <file>` after
   adding an export to one module), `graph_peak_memory` (`ru_maxrss` of the
   cold runs), `graph_cache_size` (the cache folder's allocated bytes).
 - **Runs** — 10 at 10k, 5 at 50k and 100k, 2 at 500k and 1M; the first run
@@ -80,7 +80,7 @@ Warm, own process (`graph_warm_no_daemon`):
 No real repo of 50k+ files is on disk and none was cloned. The two largest
 pinned corpus repos (`scripts/corpus.json`, already checked out under
 `target/corpus/repos/`) were copied to the scratchpad with the same
-`codelaw.toml` and timed with `check --timings`, 5 runs after one discarded:
+`snipe.toml` and timed with `check --timings`, 5 runs after one discarded:
 
 | repo (commit) | files | cold | warm (own process) | peak memory | resolve / link, cold |
 |---|---|---|---|---|---|

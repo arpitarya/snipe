@@ -14,7 +14,7 @@ A generator that yields values other than `None` has a `Yields` section in its d
 
 **Why:** Callers read the docstring to learn what a generator produces.
 
-```codelaw
+```snipe
 native: py/docstring-missing-yields
 ```
 

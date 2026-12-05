@@ -1,6 +1,6 @@
 # The side-by-side bench's tools (W-99): what `scripts/bench-rivals.py` times
-# beside codelaw, each at an exact version, with the command it runs for
-# lint and for format. The method is `codelaw bench`'s (SR-CLI-MCP decision
+# beside snipe, each at an exact version, with the command it runs for
+# lint and for format. The method is `snipe bench`'s (SR-CLI-MCP decision
 # 10): N runs, the first discarded, median and nearest-rank p95, spawn to
 # exit; cold = a fresh empty cache folder per run, warm = a primed cache in
 # its own process.
@@ -21,8 +21,8 @@
 # preset with no project config: the repo's own configs for these tools are
 # removed from each copy (`strip`), and the config below is written at the
 # copy's root. Each tool covers different languages, so the table also times
-# codelaw scoped to the same languages (`codelaw_lang`, codelaw's `--lang`);
-# compare a rival with the scoped codelaw row, never with the full one.
+# snipe scoped to the same languages (`snipe_lang`, snipe's `--lang`);
+# compare a rival with the scoped snipe row, never with the full one.
 
 [bench]
 runs = 10
@@ -37,7 +37,7 @@ strip = [
   ".git",
   "node_modules",
   ".venv",
-  "codelaw.toml",
+  "snipe.toml",
   ".eslintrc",
   ".eslintrc.js",
   ".eslintrc.cjs",
@@ -71,34 +71,34 @@ strip = [
   ".ruff.toml",
 ]
 
-# codelaw itself: the reference workload's config (every first-party pack's
+# snipe itself: the reference workload's config (every first-party pack's
 # recommended presets, preview on), with format checking left out of `check`
 # so lint and format are timed apart (SR-FORMATTER decision 1).
-[tool.codelaw]
+[tool.snipe]
 version = "this commit's build"
 licence = "MIT"
 l11 = "own"
 rule_set = "every first-party pack's recommended presets, preview = true"
 languages = "all nine L3 languages"
 cache = true
-env = { CODELAW_CACHE_DIR = "{cache}" }
-lint = ["{bin}/codelaw", "check", "--no-adapters"]
-format = ["{bin}/codelaw", "format", "--check"]
+env = { SNIPE_CACHE_DIR = "{cache}" }
+lint = ["{bin}/snipe", "check", "--no-adapters"]
+format = ["{bin}/snipe", "format", "--check"]
 ok_exit = [0, 1]
-error_prefix = "error:" # a finding is exit 1; `error:` on stderr is not (as `codelaw bench`)
-config_file = "codelaw.toml"
+error_prefix = "error:" # a finding is exit 1; `error:` on stderr is not (as `snipe bench`)
+config_file = "snipe.toml"
 config = '''
 preview = true
 extends = [
-  "codelaw:js/recommended",
-  "codelaw:js/typescript",
-  "codelaw:ts/recommended",
-  "codelaw:react/recommended",
-  "codelaw:py/recommended",
-  "codelaw:data/recommended",
-  "codelaw:md/recommended",
-  "codelaw:css/recommended",
-  "codelaw:html/recommended",
+  "snipe:js/recommended",
+  "snipe:js/typescript",
+  "snipe:ts/recommended",
+  "snipe:react/recommended",
+  "snipe:py/recommended",
+  "snipe:data/recommended",
+  "snipe:md/recommended",
+  "snipe:css/recommended",
+  "snipe:html/recommended",
 ]
 
 [format]
@@ -112,7 +112,7 @@ l11 = "D-37"
 install = { npm = ["eslint@10.13.0", "@eslint/js@10.0.1"] }
 rule_set = "@eslint/js recommended"
 languages = "JavaScript, JSX (TypeScript needs typescript-eslint, not proposed)"
-codelaw_lang = "javascript,jsx"
+snipe_lang = "javascript,jsx"
 cache = true
 lint = [
   "{bin}/eslint",
@@ -142,7 +142,7 @@ l11 = "D-38"
 install = { npm = ["prettier@3.9.10"] }
 rule_set = "Prettier's defaults (--no-config)"
 languages = "JavaScript, TypeScript, JSX, TSX, JSON, CSS, SCSS, HTML, YAML, Markdown"
-codelaw_lang = "javascript,jsx,typescript,tsx,json,css,scss,html,yaml,markdown"
+snipe_lang = "javascript,jsx,typescript,tsx,json,css,scss,html,yaml,markdown"
 cache = true
 format = [
   "{bin}/prettier",
@@ -166,7 +166,7 @@ l11 = "D-39"
 install = { npm = ["@biomejs/biome@2.6.3"] }
 rule_set = "recommended rules, default formatter options"
 languages = "JavaScript, TypeScript, JSX, TSX, JSON, CSS"
-codelaw_lang = "javascript,jsx,typescript,tsx,json,css"
+snipe_lang = "javascript,jsx,typescript,tsx,json,css"
 cache = false
 lint = ["{bin}/biome", "lint", "."]
 format = ["{bin}/biome", "format", "."]
@@ -189,7 +189,7 @@ l11 = "D-40"
 install = { npm = ["oxlint@1.89.0"] }
 rule_set = "default (the correctness category)"
 languages = "JavaScript, TypeScript, JSX, TSX"
-codelaw_lang = "javascript,jsx,typescript,tsx"
+snipe_lang = "javascript,jsx,typescript,tsx"
 cache = false
 lint = ["{bin}/oxlint", "-c", ".oxlintrc.json", "."]
 ok_exit = [0, 1]
@@ -205,7 +205,7 @@ l11 = "D-41"
 install = { pypi = ["ruff==0.17.3"] }
 rule_set = "default (E4, E7, E9, F), --isolated"
 languages = "Python"
-codelaw_lang = "python"
+snipe_lang = "python"
 cache = true
 lint = ["{bin}/ruff", "check", "--isolated", "--cache-dir", "{cache}", "."]
 format = [

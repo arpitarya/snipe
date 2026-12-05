@@ -14,7 +14,7 @@ A function that returns a value other than `None` has a `Returns` section in its
 
 **Why:** Callers read the docstring to learn what comes back.
 
-```codelaw
+```snipe
 native: py/docstring-missing-returns
 ```
 

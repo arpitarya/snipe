@@ -15,7 +15,7 @@ Functions take a rest parameter `...args` instead of reading `arguments`.
 **Why:** `arguments` is not a real array, isn't available in arrow functions, and hides how many
 arguments a function takes.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: ^arguments$

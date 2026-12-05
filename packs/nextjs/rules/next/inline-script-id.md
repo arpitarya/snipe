@@ -14,7 +14,7 @@ A `<Script>` from `next/script` with inline content (children or `dangerouslySet
 
 **Why:** Next.js uses the `id` to track and de-duplicate an inline script; without it the script can run more than once.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: jsx_element

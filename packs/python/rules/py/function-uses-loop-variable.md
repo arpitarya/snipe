@@ -14,7 +14,7 @@ A function or lambda defined in a loop doesn't read a variable the loop rebinds,
 
 **Why:** Python closures look names up when they run, so every closure sees the loop's last value.
 
-```codelaw
+```snipe
 native: py/function-uses-loop-variable
 ```
 

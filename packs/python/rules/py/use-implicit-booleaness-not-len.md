@@ -13,7 +13,7 @@ A condition tests a sequence's truth, `if items:`, not `if len(items):`.
 
 **Why:** Empty containers are already falsy.
 
-```codelaw
+```snipe
 match:
   pattern: len($X)
   inside: {any: [{kind: if_statement}, {kind: elif_clause}, {kind: while_statement}, {kind: not_operator}]}

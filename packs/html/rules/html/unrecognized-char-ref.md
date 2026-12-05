@@ -17,7 +17,7 @@ Every named character reference (`&name;`) is one HTML defines, and ends with `;
 
 **Why:** An unknown reference is shown literally, and an unterminated one may be read with the text after it.
 
-```codelaw
+```snipe
 native: html/unrecognized-char-ref
 ```
 

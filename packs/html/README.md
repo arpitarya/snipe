@@ -1,12 +1,12 @@
-# @codelaw/rules-html · codelaw-rules-html
+# @snipe/rules-html · snipe-rules-html
 
-codelaw's rules for HTML — one of the first-party rule packs
+snipe's rules for HTML — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm
-as `@codelaw/rules-html` and on PyPI as `codelaw-rules-html`.
+as `@snipe/rules-html` and on PyPI as `snipe-rules-html`.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:html/recommended"]
+# snipe.toml
+extends = ["snipe:html/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
@@ -20,7 +20,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 | `html/a11y` | 26 | html-validate 11.16.4 `html-validate:a11y`: every rule it turns on |
 | `html/document` | 5 | html-validate 11.16.4 `html-validate:document`: checks that only make sense for a complete page |
 | `html/conventions` | 3 | opt-in: the starter rule `html/target-blank-rel`, and HTMLHint's `inline-style-disabled` and `inline-script-disabled` |
-| `html/security` | 5 | the html pack's security rules: subresource integrity, reverse tabnabbing, inline scripts, password autocomplete, meta refresh; codelaw:sec-html/recommended extends it |
+| `html/security` | 5 | the html pack's security rules: subresource integrity, reverse tabnabbing, inline scripts, password autocomplete, meta refresh; snipe:sec-html/recommended extends it |
 | `html/size` | 1 | Size limits for pages and templates, opt-in: a line limit per file |
 | `html/markers` | 1 | TODO comments with a ticket (and a date when asked); opt in (SR-CONFIG decision 11a) |
 
@@ -28,7 +28,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -41,13 +41,13 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 `html/a11y` is a subset of `html/recommended`, as upstream; turn it on alone
 for an accessibility-only check. `html/document` adds to `html/recommended`.
 `html/security` gathers the pack's five security rules so that
-`codelaw:sec-html/recommended` (the `security-html` pack) can extend it
+`snipe:sec-html/recommended` (the `security-html` pack) can extend it
 instead of copying them.
 
 Every rule is **reimplemented**, not vendored: the checks, messages and docs are
 written fresh, and each rule's `ported_from:` names the source rule. Every rule
 is a `native:` rule, sharing one model of the document
-(`crates/codelaw-native/src/html_dom.rs`): tree-sitter-html knows only a few of
+(`crates/snipe-native/src/html_dom.rs`): tree-sitter-html knows only a few of
 HTML's implied end tags, so the model rebuilds the element tree the way a
 browser (and html-validate) does, from the element table in `data/`.
 
@@ -147,7 +147,7 @@ its WCAG technique rules, which are named for what they check
 | html-validate `attr-delimiter`, `attr-spacing`, `no-trailing-whitespace` | never: layout — whitespace belongs to the formatter |
 | html-validate `attr-quotes`, `doctype-style` | never: layout — quoting and the doctype's case belong to the formatter (also switched off by its `prettier` preset) |
 | html-validate `attribute-boolean-style`, `attribute-empty-style`, `void-style`, `no-self-closing` | never: cosmetic — how `disabled`, `alt=""` and void tags are spelled is the formatter's call (switched off by its `browser` and `prettier` presets) |
-| html-validate `deprecated-rule`, `no-unused-disable` | about html-validate's own configuration and inline directives; codelaw reports its own |
+| html-validate `deprecated-rule`, `no-unused-disable` | about html-validate's own configuration and inline directives; snipe reports its own |
 | html-validate `svg-focusable` | switched off in every upstream preset (it only matters for Internet Explorer) |
 | html-validate `no-inline-style` in `recommended` | moved to the opt-in `html/conventions`: its `browser` preset switches it off, and it is a style policy, not a correctness check |
 | HTMLHint `attr-lowercase`, `tagname-lowercase`, `attr-value-double-quotes`, `attr-value-single-quotes`, `attr-whitespace`, `attr-no-unnecessary-whitespace`, `space-tab-mixed-disabled`, `tag-self-close`, `empty-tag-not-self-closed`, `attr-sorted` | never: layout |

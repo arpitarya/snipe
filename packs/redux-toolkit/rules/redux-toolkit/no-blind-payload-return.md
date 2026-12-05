@@ -17,7 +17,7 @@ extra field changes it without the reducer knowing. *Style Guide, Priority B: Re
 State Shape.* The guide allows a spread for a form that edits every field; `redux-toolkit/recommended`
 warns rather than errs.
 
-```codelaw
+```snipe
 native: redux-toolkit/no-blind-payload-return
 ```
 

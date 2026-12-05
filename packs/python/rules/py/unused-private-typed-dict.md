@@ -13,7 +13,7 @@ A class derived from `TypedDict`, or a `TypedDict(...)` call assigned to a name,
 
 **Why:** A private typed dict nothing refers to is dead code.
 
-```codelaw
+```snipe
 native: py/unused-private-typed-dict
 ```
 

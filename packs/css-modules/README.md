@@ -1,14 +1,14 @@
-# @codelaw/rules-css-modules
+# @snipe/rules-css-modules
 
-codelaw's rules for CSS Modules — one of the first-party rule packs
+snipe's rules for CSS Modules — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)), **on npm only**: CSS Modules are
 a JavaScript bundler feature. The rules read the join between a module stylesheet
 (`*.module.css`, `*.module.scss`, or what `[css] modules` names) and the JavaScript or
 TypeScript that imports it.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:css/recommended", "codelaw:css-modules/recommended"]
+# snipe.toml
+extends = ["snipe:css/recommended", "snipe:css-modules/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 
 [css]
@@ -32,7 +32,7 @@ The `css` pack's rules also run on module stylesheets and know `:global`, `:loca
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 

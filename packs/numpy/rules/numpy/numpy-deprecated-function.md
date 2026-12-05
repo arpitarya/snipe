@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** They are deprecated aliases (removed in NumPy 2); `round`, `prod`, `cumprod`, `any` and `all` are the names.
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: np.$_F

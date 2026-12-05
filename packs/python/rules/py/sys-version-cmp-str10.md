@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Strings compare by character, so the test breaks once the major version has two digits.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   all:

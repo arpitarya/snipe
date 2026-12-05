@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** `enableCors()` allows every origin, and `origin: true` reflects the caller's; with credentials any website can use the visitor's session on your API (CWE-942).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $A.enableCors()

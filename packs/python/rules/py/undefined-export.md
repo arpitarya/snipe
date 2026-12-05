@@ -15,7 +15,7 @@ Every name in a module's `__all__` is defined or imported in that module.
 
 **Why:** `from module import *` raises `AttributeError` on a missing name, and readers trust `__all__` as the module's API.
 
-```codelaw
+```snipe
 native: py/undefined-export
 ```
 

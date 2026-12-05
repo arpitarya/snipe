@@ -14,7 +14,7 @@ A JSDoc block on a generic function, class, interface or type alias has `@templa
 
 **Why:** A generic's type parameters are part of its contract, and readers look for them next to `@param`.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

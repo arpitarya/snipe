@@ -12,7 +12,7 @@ A nested selector that starts with a combinator writes the nesting selector: `> 
 
 **Why:** The `&` shows what the combinator is relative to.
 
-```codelaw
+```snipe
 native: css/relative-selector-nesting-notation
 ```
 

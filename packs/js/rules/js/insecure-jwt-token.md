@@ -14,7 +14,7 @@ A JWT sign or verify option does not name the `none` algorithm.
 
 **Why:** An unsigned token can be forged by anyone.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

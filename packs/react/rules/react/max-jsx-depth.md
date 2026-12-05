@@ -16,7 +16,7 @@ JSX elements nest at most `max` deep (6 by default). Every element and fragment 
 
 **Why:** Deep markup hides what is a component and what is just layout, and an indent at that depth leaves little room for the content. Naming a subtree makes it testable and reusable.
 
-```codelaw
+```snipe
 native: react/max-jsx-depth
 ```
 

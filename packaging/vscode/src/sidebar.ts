@@ -1,4 +1,4 @@
-// The codelaw sidebar (W-137, board D): Dependencies, Deadlines, Tests and
+// The snipe sidebar (W-137, board D): Dependencies, Deadlines, Tests and
 // Ownership, each group a kind of finding, every row a finding to open;
 // above them, while the dependency scan is incomplete, its banner with
 // Refresh and "turn the source off". Built from what the server has
@@ -18,11 +18,11 @@ type Node =
   | { type: "finding"; finding: Finding };
 
 const TONE_COLOUR: Record<string, string> = {
-  error: "codelaw.badgeErrorForeground",
-  warn: "codelaw.badgeWarningForeground",
-  info: "codelaw.badgeInfoForeground",
-  ok: "codelaw.badgeOkForeground",
-  muted: "codelaw.badgeMutedForeground",
+  error: "snipe.badgeErrorForeground",
+  warn: "snipe.badgeWarningForeground",
+  info: "snipe.badgeInfoForeground",
+  ok: "snipe.badgeOkForeground",
+  muted: "snipe.badgeMutedForeground",
 };
 
 export class Sidebar implements vscode.TreeDataProvider<Node> {
@@ -55,9 +55,9 @@ export class Sidebar implements vscode.TreeDataProvider<Node> {
     }
     switch (node.type) {
       case "banner": {
-        const actions: Node[] = [{ type: "action", label: "Refresh", icon: "refresh", command: { title: "Refresh", command: "codelaw.refreshDeps" } }];
+        const actions: Node[] = [{ type: "action", label: "Refresh", icon: "refresh", command: { title: "Refresh", command: "snipe.refreshDeps" } }];
         for (const source of missingSources(node.message)) {
-          actions.push({ type: "action", label: `Turn ${source} off`, icon: "circle-slash", command: { title: "Turn off", command: "codelaw.turnSourceOff", arguments: [source] } });
+          actions.push({ type: "action", label: `Turn ${source} off`, icon: "circle-slash", command: { title: "Turn off", command: "snipe.turnSourceOff", arguments: [source] } });
         }
         return actions;
       }
@@ -78,7 +78,7 @@ export class Sidebar implements vscode.TreeDataProvider<Node> {
         const item = new vscode.TreeItem("Scan incomplete", vscode.TreeItemCollapsibleState.Expanded);
         item.description = node.message;
         item.tooltip = node.message;
-        item.iconPath = new vscode.ThemeIcon("warning", new vscode.ThemeColor("codelaw.badgeWarningForeground"));
+        item.iconPath = new vscode.ThemeIcon("warning", new vscode.ThemeColor("snipe.badgeWarningForeground"));
         return item;
       }
       case "action": {

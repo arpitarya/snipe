@@ -13,7 +13,7 @@ since: 0.5.1
 
 **Why:** The strict module makes `assert.equal` mean `===` and `assert.deepEqual` mean `deepStrictEqual`, so a test cannot pass on a loose comparison by accident.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   has: { field: source, kind: string, regex: '^["'']((node:)?assert)["'']$', pattern: $S }

@@ -14,7 +14,7 @@ In an `onUpdated()` callback, or the `updated` member of a component object (`ex
 
 **Why:** The change re-renders the component, which runs the `updated` hook again: an endless update loop.
 
-```codelaw
+```snipe
 native: js/no-mutate-reactive-state-in-updated-hook
 ```
 

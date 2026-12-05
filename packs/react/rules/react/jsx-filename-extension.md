@@ -15,7 +15,7 @@ A `.js` file contains no JSX; JSX goes in a `.jsx` file (or `.tsx`). The rule re
 
 **Why:** The extension tells tools and readers that the file needs a JSX transform.
 
-```codelaw
+```snipe
 match:
   kind: program
   has: { stopBy: end, any: [{ kind: jsx_element }, { kind: jsx_self_closing_element }] }

@@ -13,7 +13,7 @@ An assertion's outcome isn't fixed by its neighbours: `a^` (without `m`) always 
 
 **Why:** Such an assertion is a mistake or noise.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-assertions
 ```
 

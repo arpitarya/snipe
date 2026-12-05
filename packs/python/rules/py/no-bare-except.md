@@ -13,7 +13,7 @@ Every `except` clause names the exceptions it handles.
 
 **Why:** A bare `except:` also catches `KeyboardInterrupt` and `SystemExit`, so Ctrl-C and `sys.exit()` stop working inside it.
 
-```codelaw
+```snipe
 native: py/no-bare-except
 ```
 

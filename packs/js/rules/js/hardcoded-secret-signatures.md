@@ -14,7 +14,7 @@ A JWT is not signed or verified with a string literal as the key.
 
 **Why:** Anyone with the source can mint valid tokens.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Readers recognise the conventional alias at a glance.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   not: {regex: '^np$'}

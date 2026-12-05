@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `cache` is the unbounded cache under its own name.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: functools.lru_cache(maxsize=None)

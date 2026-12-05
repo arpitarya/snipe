@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The option restates the default and hides the options that matter.
 
-```codelaw
+```snipe
 utils:
   get-method:
     kind: pair

@@ -14,7 +14,7 @@ A `finally` block doesn't end the function or loop with `return`, `throw`, `brea
 **Why:** Control flow in `finally` silently replaces whatever the `try` or `catch` block returned or
 threw.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: return_statement

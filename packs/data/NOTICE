@@ -1,4 +1,4 @@
-@codelaw/rules-data / codelaw-rules-data
+@snipe/rules-data / snipe-rules-data
 
 data/schemas/*.json are derived from the JSON schemas of SchemaStore
 (https://github.com/SchemaStore/schemastore, served at https://json.schemastore.org),
@@ -12,7 +12,7 @@ deprecationMessage, errorMessage, tsType, allowTrailingCommas and the x-*
 editor keys) were removed and each file was written without whitespace; every
 validation keyword is as published.
 
-The Markdown rules are reimplementations written for codelaw. Their
+The Markdown rules are reimplementations written for snipe. Their
 `ported_from:` fields name the markdownlint rules (version 0.42.0,
 https://github.com/DavidAnson/markdownlint — Copyright (c) David Anson,
 released under the MIT License) whose documented behaviour they reproduce; no
@@ -28,4 +28,4 @@ The JSON, YAML and TOML rules are written from the format specifications
 specifications (PEP 503, PEP 621). No code, documentation text, options or
 messages are taken from yamllint (GPL-3.0). One rule name coincides with one of
 yamllint's: `yaml/document-start` and yamllint's `document-start` both describe
-the `---` document marker; the rule's behaviour and text are codelaw's own.
+the `---` document marker; the rule's behaviour and text are snipe's own.

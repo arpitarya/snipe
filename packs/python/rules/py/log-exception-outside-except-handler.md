@@ -13,7 +13,7 @@ Outside an `except` block, `logger.exception(...)` is written `logger.error(...)
 
 **Why:** There is no exception to attach; `exception` logs `NoneType: None`.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   pattern: $L.exception

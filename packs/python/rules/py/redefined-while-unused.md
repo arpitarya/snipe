@@ -14,7 +14,7 @@ A function, class or import isn't redefined (by another `def`, `class`, import o
 
 **Why:** The first definition is dead: usually a copy-paste mistake, or a name clash with an import.
 
-```codelaw
+```snipe
 native: py/redefined-while-unused
 ```
 

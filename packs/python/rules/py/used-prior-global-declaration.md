@@ -14,7 +14,7 @@ A function names a variable in an earlier statement and then declares it `global
 
 **Why:** The module does not import at all.
 
-```codelaw
+```snipe
 match:
   kind: global_statement
   has: {kind: identifier, pattern: $N}

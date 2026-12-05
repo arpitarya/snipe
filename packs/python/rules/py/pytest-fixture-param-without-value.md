@@ -14,7 +14,7 @@ A test's parameter whose name starts with `_` — a fixture the test needs only 
 
 **Why:** A parameter the test never reads looks like a mistake; `usefixtures` says it is wanted for its effect.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   regex: '^_'

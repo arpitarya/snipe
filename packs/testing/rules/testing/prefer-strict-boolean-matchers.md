@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** The loose matchers pass for `1`, `""` or `null`, which hides a value of the wrong type.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

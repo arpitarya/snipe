@@ -14,7 +14,7 @@ Certificate verification is not switched off (`verify=False`, `_create_unverifie
 
 **Why:** Without the check anyone on the network path can pose as the server and read or change the traffic (CWE-295).
 
-```codelaw
+```snipe
 match:
   any:
     - kind: call

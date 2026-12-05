@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** It stops the run for the inspector; in CI it hangs until the timeout.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

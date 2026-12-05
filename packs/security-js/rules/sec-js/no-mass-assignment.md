@@ -14,7 +14,7 @@ A model is not created or updated from `req.body` whole: `Model.create(req.body)
 
 **Why:** The client sets every field it names, including `isAdmin`, `role` or `userId`, and any field the form never showed (CWE-915).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $M.create($B)

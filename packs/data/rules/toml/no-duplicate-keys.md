@@ -13,7 +13,7 @@ A key is defined once in its table, and a `[table]` header appears once. That co
 
 **Why:** TOML forbids defining a key or table twice and conforming parsers refuse the file, so the mistake breaks every tool that reads it.
 
-```codelaw
+```snipe
 native: toml/no-duplicate-keys
 ```
 

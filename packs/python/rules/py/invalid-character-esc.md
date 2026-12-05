@@ -12,7 +12,7 @@ A literal ESC character (U+001B) inside a string or an f-string's text is writte
 
 **Why:** The character is invisible in an editor and a diff, and some tools stop at it; the escape shows what the string holds.
 
-```codelaw
+```snipe
 native: py/invalid-character-esc
 ```
 

@@ -13,14 +13,14 @@ A word in a comment, a docstring, a prose string, Markdown text, HTML text or an
 
 A string is read only when it holds whitespace and no interpolation; keys are names, not prose. URLs, email addresses, paths, dotted names, hashes, UUIDs, base64, code and identifiers (`snake_case`, `camelCase`, letters and digits mixed) are skipped, as is any word shorter than four letters. Template tags (`{% … %}`, `{{ … }}`, `{# … #}`) are code, not prose. A text of three words or more of which fewer than half are English words or known typos — lorem ipsum, a translated README, a comment in another language — is not checked: its words are not English typos.
 
-```codelaw
+```snipe
 native: spell/known-typo
 ```
 
 ## How to fix
 
-1. Run `codelaw fix`: each typo becomes its correction.
-2. For a word that is right where it stands (a product name, a quoted misspelling), excuse the line: `// codelaw-ignore spell/known-typo: <reason>`.
+1. Run `snipe fix`: each typo becomes its correction.
+2. For a word that is right where it stands (a product name, a quoted misspelling), excuse the line: `// snipe-ignore spell/known-typo: <reason>`.
 
 ## Examples
 

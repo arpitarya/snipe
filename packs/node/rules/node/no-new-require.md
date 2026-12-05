@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `new require('x')` constructs `require` with `'x'` as its argument; it only appears to work, and reads as constructing the module.
 
-```codelaw
+```snipe
 match:
   kind: new_expression
   pattern: new $R($$$A)

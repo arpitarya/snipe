@@ -17,7 +17,7 @@ in plain functions.
 **Why:** React matches hook calls to state by their order, so a hook that runs on some renders and
 not others mixes up every hook after it.
 
-```codelaw
+```snipe
 native: react/rules-of-hooks
 ```
 

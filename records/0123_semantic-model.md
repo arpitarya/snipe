@@ -8,11 +8,11 @@ status: accepted
 date: 2026-10-18
 feature: "the per-file semantic model"
 owns:
-  - crates/codelaw-semantic
+  - crates/snipe-semantic
 laws: [L0, L2, L3, L5, L8]
 timestamp: 2026-11-15T12:00:00Z
 content_sha: ""
-ratifies: "W-191 (2026-11-09): Arpit asked that each graph codelaw builds have a record of its own; this one is decision 15a of SR-ARCHITECTURE, moved here whole."
+ratifies: "W-191 (2026-11-09): Arpit asked that each graph snipe builds have a record of its own; this one is decision 15a of SR-ARCHITECTURE, moved here whole."
 ---
 
 # SR-SEMANTIC-MODEL — the per-file semantic model: scopes, bindings, references, imports and exports for JS/TS and Python, no type information
@@ -55,7 +55,7 @@ A pattern sees one node and its neighbours; "is this name used", "does this iden
 ### Decision
 
 1. **What it holds.** For JS/TS (JSX and TSX included) and Python, each file gets scopes, bindings, references, imports and exports.
-2. **How it is built.** From the same syntax tree, in one pass after parsing (crate `codelaw-semantic`), and only when at least one active rule needs it.
+2. **How it is built.** From the same syntax tree, in one pass after parsing (crate `snipe-semantic`), and only when at least one active rule needs it.
 3. **How rules use it.** `match:` rules query it through the predicates of [SR-RULE-FORMAT](0112_rule-format.md) decision 3a, written under `where:`; native rules read it directly.
 4. **Shared with the graph.** Its imports and exports are the per-file facts the module graph links, so they are computed once ([SR-MODULE-GRAPH](0122_module-graph.md)).
 5. **Python specifics** (W-17). PEP 695 type parameters live in an annotation scope around their `def`, `class` or `type` statement — annotations, bases, the body and methods see them, defaults and the enclosing scope don't. An `__all__` the model can read (lists, tuples, `+`, `+=`, `.extend()`, `.append()` of string literals) is the export list; one with any other part (`sub.__all__`, a call) is unknowable, and every public module-level name, imports included, counts as exported — a deliberate false negative over a false `unused-import`. The model keeps what it read — `SemanticModel::py_all` (the literal names, `None` without an `__all__`) and `py_all_dynamic` — for the module graph's Python queries (SR-MODULE-GRAPH decision 12, W-185).
@@ -77,13 +77,13 @@ A pattern sees one node and its neighbours; "is this name used", "does this iden
 ### Reference (required)
 
 - [`oxc_semantic`](https://docs.rs/oxc_semantic) and [Ruff's semantic model](https://github.com/astral-sh/ruff/tree/main/crates/ruff_python_semantic): the approaches this ports.
-- [`crates/codelaw-semantic/src/lib.rs`](../crates/codelaw-semantic/src/lib.rs): `build` and `supports`; `model.rs` holds the queries.
+- [`crates/snipe-semantic/src/lib.rs`](../crates/snipe-semantic/src/lib.rs): `build` and `supports`; `model.rs` holds the queries.
 
 ### Veto condition
 
-**Reopen this decision if:** the model is built for a file that no active rule needs it for, or a type checker, stub package or network call enters `codelaw-semantic`.
+**Reopen this decision if:** the model is built for a file that no active rule needs it for, or a type checker, stub package or network call enters `snipe-semantic`.
 
-**How to check it:** `cargo tree -p codelaw-semantic -e normal` lists no type checker, and `codelaw bench` `check_cold_10k` is unchanged with the pack's default presets.
+**How to check it:** `cargo tree -p snipe-semantic -e normal` lists no type checker, and `snipe bench` `check_cold_10k` is unchanged with the pack's default presets.
 
 ---
 
@@ -95,6 +95,6 @@ A pattern sees one node and its neighbours; "is this name used", "does this iden
 
 **Code**
 
-- [`crates/codelaw-semantic/src/lib.rs`](../crates/codelaw-semantic/src/lib.rs)
+- [`crates/snipe-semantic/src/lib.rs`](../crates/snipe-semantic/src/lib.rs)
 
 **External** — [`oxc_semantic`](https://docs.rs/oxc_semantic) · [Ruff's semantic model](https://github.com/astral-sh/ruff/tree/main/crates/ruff_python_semantic)

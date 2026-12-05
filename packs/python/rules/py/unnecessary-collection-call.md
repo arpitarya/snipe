@@ -12,7 +12,7 @@ An empty dict is written `{}`, not `dict()`. (Ruff also rewrites `list()`, `tupl
 
 **Why:** The literal is faster and reads as the value it is.
 
-```codelaw
+```snipe
 match:
   pattern: dict()
 message: "Write `{}`"

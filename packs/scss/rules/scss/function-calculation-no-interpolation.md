@@ -12,7 +12,7 @@ Inside `calc()`, `min()`, `max()` and `clamp()`, a variable is written plainly: 
 
 **Why:** Sass reads variables there directly.
 
-```codelaw
+```snipe
 native: scss/function-calculation-no-interpolation
 ```
 

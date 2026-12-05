@@ -13,7 +13,7 @@ A viewport or container unit with a flow-relative equivalent uses it: `vw` is `v
 
 **Why:** The size then follows the writing direction.
 
-```codelaw
+```snipe
 native: css/unit-layout-mappings
 ```
 

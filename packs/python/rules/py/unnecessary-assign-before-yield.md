@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The name holds the value for one line and adds nothing.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: yield, pattern: yield $X}

@@ -14,7 +14,7 @@ A route that signs in, resets a password or checks a one-time code is registered
 
 **Why:** Without a limit an attacker tries passwords, codes and reset tokens as fast as the server answers (CWE-307, CWE-770).
 
-```codelaw
+```snipe
 match:
   all:
     - pattern: $A.post($P, $H)

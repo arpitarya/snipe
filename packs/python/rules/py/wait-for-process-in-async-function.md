@@ -14,7 +14,7 @@ An `async def` does not call `os.wait`, `os.wait3`, `os.wait4`, `os.waitid` or `
 
 **Why:** While the call blocks, no other task on the loop runs.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, regex: '^os\.(wait|wait3|wait4|waitid|waitpid)$'}

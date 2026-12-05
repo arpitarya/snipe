@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Base 0 reads the prefix itself.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: int($S[2:], 16)

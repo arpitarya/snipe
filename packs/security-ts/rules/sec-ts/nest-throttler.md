@@ -14,7 +14,7 @@ A controller with a login, register, reset or one-time-code route carries `@Thro
 
 **Why:** Without a limit an attacker tries passwords, codes and reset tokens as fast as the server answers (CWE-307, CWE-770).
 
-```codelaw
+```snipe
 match:
   all:
     - any:

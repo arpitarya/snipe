@@ -13,7 +13,7 @@ A bare function name is not passed as the callback of an array method (built-in 
 
 **Why:** Array methods pass `(element, index, array)`; a function with optional parameters, like `parseInt`, silently takes the index too.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

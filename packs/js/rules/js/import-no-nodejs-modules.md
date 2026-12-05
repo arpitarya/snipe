@@ -14,7 +14,7 @@ Code meant to run outside Node.js (a browser bundle, an edge function) does not 
 
 **Why:** A built-in module does not exist in the browser: the bundle fails to build, or ships a polyfill nobody asked for.
 
-```codelaw
+```snipe
 utils:
   source:
     kind: string

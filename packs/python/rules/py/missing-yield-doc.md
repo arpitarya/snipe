@@ -15,7 +15,7 @@ A function with a `yield` (or `yield from`) has a description of the yielded val
 
 **Why:** A caller reads the docstring to learn what the generator produces.
 
-```codelaw
+```snipe
 native: py/missing-yield-doc
 ```
 

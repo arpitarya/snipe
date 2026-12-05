@@ -14,7 +14,7 @@ A file that the nearest `package.json` names in `bin` (directly, without `.js`, 
 
 **Why:** npm creates the command's link to a file it did not ship, and the command fails after install.
 
-```codelaw
+```snipe
 native: node/no-unpublished-bin
 ```
 

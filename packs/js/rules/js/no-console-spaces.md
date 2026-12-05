@@ -13,7 +13,7 @@ A string argument of a `console.log` (or `debug`, `info`, `warn`, `error`) call 
 
 **Why:** `console` joins arguments with a space, so the extra one prints two.
 
-```codelaw
+```snipe
 match:
   kind: string_fragment
   any:

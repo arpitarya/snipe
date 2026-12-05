@@ -14,7 +14,7 @@ The result of `useState` is destructured into exactly two names, the second star
 
 **Why:** The pair naming makes the setter findable from the value, and the reverse.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   has: { field: value, kind: call_expression, has: { field: function, regex: '^(React\.)?useState$' } }

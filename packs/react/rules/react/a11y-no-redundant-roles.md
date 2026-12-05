@@ -13,7 +13,7 @@ An element is not given the role it has by default (`<button role="button">`, `<
 
 **Why:** The role says nothing new and invites drift when the element changes.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   any:

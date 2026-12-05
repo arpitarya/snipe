@@ -13,7 +13,7 @@ A function's last parameter is used in its body, or named with a leading undersc
 
 **Why:** An unused parameter suggests a forgotten use, or a signature that promises more than it does.
 
-```codelaw
+```snipe
 utils:
   fn:
     any: [{kind: function_declaration}, {kind: function_expression}, {kind: arrow_function}, {kind: method_definition}, {kind: generator_function_declaration}, {kind: generator_function}]

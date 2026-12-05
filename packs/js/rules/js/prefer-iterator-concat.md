@@ -13,7 +13,7 @@ An array of two or more spreads and nothing else (`[...a, ...b]`) passed where a
 
 **Why:** The temporary array holds every element of every part only to be walked once.
 
-```codelaw
+```snipe
 native: js/prefer-iterator-concat
 ```
 

@@ -14,7 +14,7 @@ The two operands of a comparison, logical, subtraction, division or xor operator
 
 **Why:** The result is constant (`a - a` is 0, `a === a` is true but for NaN), so one operand is almost certainly a typo.
 
-```codelaw
+```snipe
 match:
   kind: binary_expression
   any:

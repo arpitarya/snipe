@@ -14,7 +14,7 @@ A default-exported function or class has a name.
 
 **Why:** A name shows in stack traces and lets editors import it by name; unicorn derives it from the file name.
 
-```codelaw
+```snipe
 
 match:
   kind: export_statement

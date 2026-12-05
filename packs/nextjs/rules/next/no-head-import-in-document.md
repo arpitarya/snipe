@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `next/head` is for pages; in the document it does nothing useful and Next.js warns.
 
-```codelaw
+```snipe
 match:
   kind: import_statement
   regex: 'from\s*["'']next/head["'']'

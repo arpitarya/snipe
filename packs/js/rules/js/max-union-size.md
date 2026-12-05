@@ -14,7 +14,7 @@ A union written in place has at most three members (SonarJS's default); a longer
 
 **Why:** A long union repeated at each use is hard to read and easy to let drift.
 
-```codelaw
+```snipe
 match:
   kind: union_type
   has: { kind: union_type, has: { kind: union_type } }

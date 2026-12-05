@@ -16,7 +16,7 @@ ball: done
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Give `codelaw bench` a graph workload: the generated repo with `js/project` and `py/project` on, and imports that cross folders and packages | a workload where the graph does real work — today's 10k run never builds it | ✅ `--graph` |
+| 1 | Give `snipe bench` a graph workload: the generated repo with `js/project` and `py/project` on, and imports that cross folders and packages | a workload where the graph does real work — today's 10k run never builds it | ✅ `--graph` |
 | 2 | Time each graph stage apart: extract, resolve, link, project rules, cache read and write | where the time goes, not only the total | ✅ `--timings` `graph-*` phases |
 | 3 | Run it at 10k, 50k, 100k, 500k and 1M files: cold, warm, one edited file (hook), peak memory, cache size on disk | the scaling curve | ✅ all five sizes (loaded Mac) |
 | 4 | Check the curve on real repos at the sizes that exist | proof the generated repo is not flattering us | ✅ ionic-framework 10.5k, tanstack-query 3.7k: totals within 1.2×, resolve and link 4–11× heavier per file |
@@ -25,7 +25,7 @@ ball: done
 
 **Arpit, 2026-11-05:** *"add few work items — 2. measurement for very large repos 10k, 50k, 100k, 500k, 1million"* — after *"is it performant for very large repo??"*
 
-**Model:** Opus: bench code in `crates/codelaw-cli/src/bench/` and a careful, reproducible measurement method.
+**Model:** Opus: bench code in `crates/snipe-cli/src/bench/` and a careful, reproducible measurement method.
 
 ## State (2026-11-07, Claude Code)
 
@@ -51,7 +51,7 @@ Measured time and memory for the project graph from 10,000 to 1,000,000 files, p
 
 ## Why
 
-- `codelaw bench`'s workload extends only each pack's `recommended` preset (`bench/workload.rs` `CONFIG`). The graph rules are in `js/project` and `py/project`, and with no project rule on, step 4 of the engine builds no graph (SR-ARCHITECTURE decision 4, step 4).
+- `snipe bench`'s workload extends only each pack's `recommended` preset (`bench/workload.rs` `CONFIG`). The graph rules are in `js/project` and `py/project`, and with no project rule on, step 4 of the engine builds no graph (SR-ARCHITECTURE decision 4, step 4).
 - So `check_warm_10k` (p95 221 ms), `check_cold_10k` (8.7 s) and `peak_memory_10k` (48 MiB) **do not include the graph**.
 - SR-PROJECT-GRAPH decision 5's hook target — *under 300 ms on 10,000 files, warm* — has never been measured.
 - The generated files import only their 24 siblings: no cross-folder, cross-package or barrel imports — not the shape that stresses resolution and linking.
@@ -60,7 +60,7 @@ Measured time and memory for the project graph from 10,000 to 1,000,000 files, p
 
 | DoD | what | state |
 |---|---|---|
-| 1 · workload | `--graph` workload: same seed and generator, plus `codelaw:js/project` and `codelaw:py/project`, workspace packages, barrels (`index.ts` re-exports), cross-package imports and Python packages; its own digest, pinned | ✅ `fdccaee5e97504da` |
+| 1 · workload | `--graph` workload: same seed and generator, plus `snipe:js/project` and `snipe:py/project`, workspace packages, barrels (`index.ts` re-exports), cross-package imports and Python packages; its own digest, pinned | ✅ `fdccaee5e97504da` |
 | 2 · stages | per-stage timings in the bench report (extract, resolve, link, rules, cache) from the engine's own timers, no profiler needed | ✅ `graph_stages` |
 | 3 · sizes | 10k, 50k, 100k, 500k, 1M — each: `graph_cold`, `graph_warm`, `graph_hook_one_file`, `graph_peak_memory`, cache bytes; 10 runs, first discarded, median and p95 (L8 decision 3); 500k and 1M may use fewer runs if stated | ✅ 10 / 5 / 5 / 2 / 2 runs, stated |
 | 4 · real repos | at least two real JS/TS or Python repos near 10k and 50k+ files, pinned by commit in `scripts/corpus.json` (candidates to be checked for size and licence) — their numbers beside the generated ones | 🟨 two already-pinned repos (10.5k, 3.7k); none at 50k+ on disk, none cloned |
@@ -87,5 +87,5 @@ Measured time and memory for the project graph from 10,000 to 1,000,000 files, p
 ## Reference
 
 - [SR-PROJECT-GRAPH](../../records/0103_project-graph.md) decision 5 · [SR-ARCHITECTURE](../../records/0108_architecture.md) decisions 4 and 17 · [L8](../../records/0010_LAW-8-performance-budgets.md) · [L9](../../records/0011_LAW-9-machine-budget.md) · [`work/MACHINE.md`](../MACHINE.md)
-- `crates/codelaw-cli/src/bench/workload.rs` (`CONFIG`, `PER_DIR`) · `perf/budgets.toml`
+- `crates/snipe-cli/src/bench/workload.rs` (`CONFIG`, `PER_DIR`) · `perf/budgets.toml`
 - [W-167](W-167-graph-architecture-design.md) — reads these numbers

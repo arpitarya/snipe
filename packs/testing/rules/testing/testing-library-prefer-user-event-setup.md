@@ -15,7 +15,7 @@ user-event's actions are called on an instance from `userEvent.setup()`, not on 
 
 **Why:** The direct calls each start a fresh session, so held keys and pointer state do not carry from one call to the next as they do for a real user.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

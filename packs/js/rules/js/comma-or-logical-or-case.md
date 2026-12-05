@@ -14,7 +14,7 @@ A `case` value is not a comma or `||`/`&&` expression.
 
 **Why:** The expression is evaluated to one value, so `case 1, 2:` matches only 2 and `case "a" || "b":` only "a".
 
-```codelaw
+```snipe
 
 match:
   kind: switch_case

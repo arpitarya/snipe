@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The full name says what the flag does.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   regex: '^re\.I$'

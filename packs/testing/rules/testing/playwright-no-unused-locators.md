@@ -15,7 +15,7 @@ A locator (`page.getByRole(…)`, `page.locator(…)`) is not created as a state
 
 **Why:** Locators are lazy, so a bare one neither waits nor checks; it reads as if it asserted that the element exists.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

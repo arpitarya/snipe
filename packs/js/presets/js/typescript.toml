@@ -1,4 +1,4 @@
-description = "The four core rules typescript-eslint's eslint-recommended switches on for TypeScript (8.71.2); use with codelaw:ts/recommended"
+description = "The four core rules typescript-eslint's eslint-recommended switches on for TypeScript (8.71.2); use with snipe:ts/recommended"
 
 [rules]
 "js/no-var" = "error"

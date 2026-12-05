@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** At module or class level it is a `SyntaxError`.
 
-```codelaw
+```snipe
 native: py/return-outside-function
 ```
 

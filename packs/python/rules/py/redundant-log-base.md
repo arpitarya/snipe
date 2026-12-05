@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The dedicated function is exact for powers of the base.
 
-```codelaw
+```snipe
 match:
   pattern: math.log($X, 2)
 message: "Write `math.log2($X)`"

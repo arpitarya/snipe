@@ -14,7 +14,7 @@ A method overrides one from an ancestor in this file with fewer positional param
 
 **Why:** A call written for the base (`obj.save(path, mode)`) fails or misbehaves on the subclass.
 
-```codelaw
+```snipe
 native: py/arguments-differ
 ```
 

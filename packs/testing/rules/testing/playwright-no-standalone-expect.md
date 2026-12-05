@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** An `expect` outside a test runs while the file is collected: its failure is reported as a broken file, or not at all.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ A class that derives from a class whose name ends in `Exception` — `Exception`
 
 **Why:** PEP 8 asks that an exception that is an error carry the suffix, so `except` clauses read for what they catch.
 
-```codelaw
+```snipe
 match:
   kind: class_definition
   all:

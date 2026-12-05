@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A failure without a reason tells the reader of the test report nothing.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

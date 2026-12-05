@@ -12,7 +12,7 @@ A line inside a multi-line docstring starts at least as far right as the line th
 
 **Why:** Documentation tools strip the common indentation of a docstring's lines; one line pulled to the left changes what they strip from the rest.
 
-```codelaw
+```snipe
 native: py/under-indentation
 ```
 

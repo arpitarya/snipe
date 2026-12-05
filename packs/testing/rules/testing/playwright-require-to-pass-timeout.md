@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** Without one `toPass` retries until the test's own timeout, so a stuck check uses up the whole test.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

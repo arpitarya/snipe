@@ -13,7 +13,7 @@ A top-level `$variable` is declared with `!default`.
 
 **Why:** A module's settings are then configurable with `@use … with (…)`.
 
-```codelaw
+```snipe
 native: scss/dollar-variable-default
 ```
 

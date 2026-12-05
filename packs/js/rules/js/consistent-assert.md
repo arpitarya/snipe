@@ -12,7 +12,7 @@ The `assert` module is called through its methods (`assert.ok(…)`), not as a f
 
 **Why:** `assert.ok` names the check; the bare call reads the same but hides which assertion it is.
 
-```codelaw
+```snipe
 
 match:
   kind: call_expression

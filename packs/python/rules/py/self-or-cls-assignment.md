@@ -14,7 +14,7 @@ A method does not rebind its `self` or `cls` parameter.
 
 **Why:** Rebinding changes only the local name; it reads as if it changed the instance.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has: {field: left, kind: identifier, regex: '^(self|cls)$'}

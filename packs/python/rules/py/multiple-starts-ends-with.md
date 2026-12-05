@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One call takes the tuple of prefixes.
 
-```codelaw
+```snipe
 match:
   pattern: $S.$M($A) or $S.$M($B)
 constraints:

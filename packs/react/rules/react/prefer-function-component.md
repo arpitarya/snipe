@@ -14,7 +14,7 @@ A component is a function, not a class extending `React.Component` (error bounda
 
 **Why:** Function components with hooks are React's current form.
 
-```codelaw
+```snipe
 native: react/prefer-function-component
 ```
 

@@ -12,7 +12,7 @@ A backslash in a pattern changes what the next character means: `\a` is `a`; `[\
 
 **Why:** A needless escape makes a reader look for a meaning that isn't there.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-escape
 ```
 

@@ -13,7 +13,7 @@ A `src`, a form `action`, a stylesheet or script `href` and a download link neve
 
 **Why:** A resource fetched over plain HTTP can be read and changed by anyone on the network, and a browser blocks or warns about it on an HTTPS page.
 
-```codelaw
+```snipe
 native: sec-html/no-mixed-content
 ```
 

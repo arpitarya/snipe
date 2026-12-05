@@ -14,7 +14,7 @@ A resource declared with `using` or `await using` is disposed when its scope exi
 
 **Why:** The disposer has run by the time the caller sees the resource: a file handle closed, a connection released.
 
-```codelaw
+```snipe
 native: js/no-using-resource-escape
 ```
 

@@ -14,7 +14,7 @@ The builtin `exec()` is not called.
 
 **Why:** `exec` runs any code it is given; with input from outside, that is code injection.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, kind: identifier, regex: '^exec$', pattern: $F}

@@ -16,7 +16,7 @@ The sheet uses no property the specifications deprecated, such as `word-wrap`, `
 
 **Why:** Deprecated properties are kept only as aliases or not at all, and may stop working.
 
-```codelaw
+```snipe
 native: css/property-no-deprecated
 ```
 

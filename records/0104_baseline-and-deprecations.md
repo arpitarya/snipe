@@ -8,8 +8,8 @@ status: accepted
 date: 2026-10-18
 feature: "grandfathering violations and deprecations"
 owns:
-  - crates/codelaw-baseline
-  - crates/codelaw-cli/tests/codelawignore.rs
+  - crates/snipe-baseline
+  - crates/snipe-cli/tests/snipeignore.rs
 laws: [L0, L4, L5]
 timestamp: 2026-10-31T12:00:00Z
 content_sha: ""
@@ -81,10 +81,10 @@ Deprecating a function means three things: no new uses, old uses allowed until a
 
 #### 1. The baseline file: one per rule, count-based
 
-`.codelaw/baseline/<rule-id>.toml`, written only by `codelaw baseline …` and reviewed in PRs:
+`.snipe/baseline/<rule-id>.toml`, written only by `snipe baseline …` and reviewed in PRs:
 
 ```toml
-# .codelaw/baseline/graph--no-deprecated-usage.toml
+# .snipe/baseline/graph--no-deprecated-usage.toml
 [[allow]]
 file      = "packages/web/src/orders/list.tsx"
 symbol    = "@acme/utils#formatDate"      # omitted for rules that aren't symbol-based
@@ -108,10 +108,10 @@ added_by  = "lead@example.com"            # optional; checked against git (decis
 | Use in a file with no baseline entry | the rule's own finding, unchanged: for `graph/no-deprecated-usage` an **error** ("`formatDate` is deprecated; use `formatISO` (deadline 2027-03-31)") |
 | More occurrences than the file's `count` | **every occurrence in the file at the rule's own severity**, each saying "4 in this file; the baseline allows 3": counts can't tell which one is new (ESLint's bulk suppressions do the same) |
 | Within allowance, before the warning window | **info:** "grandfathered, expires 2027-04-01 (3 left in this file)"; exit 0 |
-| Within allowance, in the warning window (from `warn_from`, else `expires` − `warn_days`) | the findings stay **info**; the entry itself gets one **warning**, `codelaw/expiring-exception`, at its `[[allow]]` line: "expires in 12 days (2027-04-01)" (decision 9) |
-| On or after `expires` | the entry covers nothing: **every finding is back at its rule's own severity**, and the entry is an **error**, `codelaw/expired-exception`, at its own line (decision 9) |
+| Within allowance, in the warning window (from `warn_from`, else `expires` − `warn_days`) | the findings stay **info**; the entry itself gets one **warning**, `snipe/expiring-exception`, at its `[[allow]]` line: "expires in 12 days (2027-04-01)" (decision 9) |
+| On or after `expires` | the entry covers nothing: **every finding is back at its rule's own severity**, and the entry is an **error**, `snipe/expired-exception`, at its own line (decision 9) |
 | Within allowance, but **the file is touched** and `on_touch = "error"` | **error for every occurrence in that file:** "you edited this file; migrate its 3 uses of `formatDate` now" |
-| Baseline allows 3, file now has 2 | **error, `codelaw/stale-baseline`,** on that file. `codelaw baseline prune` lowers it, and `codelaw fix` prunes too (always safe). An entry is judged stale only when the run saw the whole of its rule in its file: a run of other paths, or `--rule` of another rule, leaves it alone |
+| Baseline allows 3, file now has 2 | **error, `snipe/stale-baseline`,** on that file. `snipe baseline prune` lowers it, and `snipe fix` prunes too (always safe). An entry is judged stale only when the run saw the whole of its rule in its file: a run of other paths, or `--rule` of another rule, leaves it alone |
 
 - **The order** is the flowchart's: the count first, then the touch, then the dates — except that on or after `expires` the entry covers nothing, so its findings are back whether or not their file was touched.
 - **Without an as-of date** (no `git`, no `--as-of`), a grandfathered finding stays `info` and the header says deadlines were not evaluated.
@@ -120,42 +120,42 @@ added_by  = "lead@example.com"            # optional; checked against git (decis
 
 A file is touched when it's in the **change set**, and the change set always comes from an explicit source:
 
-| Where codelaw runs | Change set |
+| Where snipe runs | Change set |
 |---|---|
 | CI on a PR | `--changed-since origin/main` (diff against the merge base) |
-| Pre-commit | `--staged` (what `codelaw init --git-hooks` installs: [SR-CLI-MCP](0115_cli-and-mcp.md) decision 11) |
+| Pre-commit | `--staged` (what `snipe init --git-hooks` installs: [SR-CLI-MCP](0115_cli-and-mcp.md) decision 11) |
 | Agent hook | The file the agent just edited |
-| Plain `codelaw check` | **Empty:** nothing counts as touched |
+| Plain `snipe check` | **Empty:** nothing counts as touched |
 
 - The change sets add up: `--changed-since` and `--staged` together count both. Paths come from `git diff --name-only --relative` run in the project root, so they are project-relative.
 - **Without `git`** or outside a repository, the flag adds a warning saying so, marks nothing as touched, and the rest of the run goes on ([SR-ARCHITECTURE](0108_architecture.md) decision 14).
 - `on_touch_scope = "file"` is the default. `"function"` narrows it to occurrences inside a function whose lines changed in the diff.
-- **The change set has functions too** (W-71): for each changed JS, TS or Python file, its functions set against the same file at the base revision (`--changed-since`: the merge base's copy; `--staged` and the agent hook's file: `HEAD`'s) are **new** (no function of that qualified name there; a rename is new), **edited** (the function's token stream differs, so reformatting, comment-only edits outside it and moves do not count) or **untouched**. No base copy: every function is new. `codelaw debug changed-functions` prints it. The test rules of new code judge only new and edited functions ([SR-MODULE-GRAPH](0122_module-graph.md) decision 9), and `.codelawignore`'s `on_touch_scope=function` (decision 12) reads it; a baseline entry's `on_touch_scope = "function"` is still not built.
+- **The change set has functions too** (W-71): for each changed JS, TS or Python file, its functions set against the same file at the base revision (`--changed-since`: the merge base's copy; `--staged` and the agent hook's file: `HEAD`'s) are **new** (no function of that qualified name there; a rename is new), **edited** (the function's token stream differs, so reformatting, comment-only edits outside it and moves do not count) or **untouched**. No base copy: every function is new. `snipe debug changed-functions` prints it. The test rules of new code judge only new and edited functions ([SR-MODULE-GRAPH](0122_module-graph.md) decision 9), and `.snipeignore`'s `on_touch_scope=function` (decision 12) reads it; a baseline entry's `on_touch_scope = "function"` is still not built.
 
 #### 4. The clock is an input, never read implicitly ([L5](0007_LAW-5-no-model-in-the-engine.md))
 
 - Deadlines need "today", but reading the wall clock would let the same commit pass yesterday and fail today on two machines.
 - **The as-of date defaults to the commit date of `HEAD`.** The same commit gives the same verdict everywhere: on a laptop, in CI, or in an agent's hook.
 - **`--as-of 2027-04-01`** checks against any date. Use it to see what will break after a deadline before it arrives.
-- **The order:** `--as-of`, then `CODELAW_AS_OF`, then the commit date of `HEAD` (`git log -1 --format=%cI`, the date part, in the committer's own time zone). A malformed date is a usage error, exit 2.
-- **No `git` binary or no repository** (for example, a tarball): `--as-of` or `CODELAW_AS_OF` is required for date-based results ([SR-ARCHITECTURE](0108_architecture.md) decision 14). Without it, deadlines aren't evaluated, and the report says so in its header.
+- **The order:** `--as-of`, then `SNIPE_AS_OF`, then the commit date of `HEAD` (`git log -1 --format=%cI`, the date part, in the committer's own time zone). A malformed date is a usage error, exit 2.
+- **No `git` binary or no repository** (for example, a tarball): `--as-of` or `SNIPE_AS_OF` is required for date-based results ([SR-ARCHITECTURE](0108_architecture.md) decision 14). Without it, deadlines aren't evaluated, and the report says so in its header.
 - **The header:** whenever a baseline or the deprecations registry is in play, `text` and `agent` output open with `as-of 2026-10-18 (HEAD commit date)` (or `as-of: none (<why>); deadlines are not evaluated`), and `json` carries `as_of: { date, source }`. With neither, nothing is read and nothing is printed.
-- **The test:** `crates/codelaw-cli/tests/baseline.rs` checks the same commit with the wall clock in UTC+14 and in UTC−12, which are always on different calendar days, with a deadline between them, and requires byte-identical output.
+- **The test:** `crates/snipe-cli/tests/baseline.rs` checks the same commit with the wall clock in UTC+14 and in UTC−12, which are always on different calendar days, with a deadline between them, and requires byte-identical output.
 
 #### 5. The ratchet: counts only go down
 
-- **Lowering is automatic:** `codelaw fix` and the pre-commit hook run `baseline prune`. Fixing a use is never blocked by bookkeeping.
-- **Raising a count, adding an entry or moving an `expires` later takes one explicit command:** `codelaw baseline add --rule <id> [--file …] --reason "…"`.
-- **CI enforces it:** `codelaw baseline check --since origin/main` compares the baseline files at the merge base (read with `git show`) with the working tree, and exits 1 if any count rose, any entry was added, any deadline (`expires`) moved later or was removed, or any `on_touch` got less strict (`error` > `warn` > `keep`). Lowering a count and removing an entry always pass, and so do adding a `reason` or an `added_by` and rewriting an `until` as the `expires` the day after. Without `git` it is a usage error, exit 2.
-- **Approval** comes from a `CODEOWNERS` entry on `.codelaw/baseline/`, the platform's own review, with nothing invented. `baseline check` warns on stderr when no `CODEOWNERS` (`.github/`, the root, `docs/`, `.gitlab/`) assigns an owner to that folder.
+- **Lowering is automatic:** `snipe fix` and the pre-commit hook run `baseline prune`. Fixing a use is never blocked by bookkeeping.
+- **Raising a count, adding an entry or moving an `expires` later takes one explicit command:** `snipe baseline add --rule <id> [--file …] --reason "…"`.
+- **CI enforces it:** `snipe baseline check --since origin/main` compares the baseline files at the merge base (read with `git show`) with the working tree, and exits 1 if any count rose, any entry was added, any deadline (`expires`) moved later or was removed, or any `on_touch` got less strict (`error` > `warn` > `keep`). Lowering a count and removing an entry always pass, and so do adding a `reason` or an `added_by` and rewriting an `until` as the `expires` the day after. Without `git` it is a usage error, exit 2.
+- **Approval** comes from a `CODEOWNERS` entry on `.snipe/baseline/`, the platform's own review, with nothing invented. `baseline check` warns on stderr when no `CODEOWNERS` (`.github/`, the root, `docs/`, `.gitlab/`) assigns an owner to that folder.
 - **`baseline add`** records the rule's current counts for every file (or the `--file`s given), sets `--expires` (or `--until`, read as the day after), `--warn-from`, `--warn-days`, `--on-touch`, `--reason` and `--added-by` (by default `git config user.email`) on the entries it writes, and is the one command that raises a count. `baseline prune [paths]` and `fix` only lower.
 - **Adopting a new rule in a legacy repo:**
-  1. `codelaw baseline add --rule js/exports-at-end --expires 2027-07-01`
+  1. `snipe baseline add --rule js/exports-at-end --expires 2027-07-01`
   2. From then on, new violations fail and old ones count down.
 
 #### 6. The deprecations registry
 
-`.codelaw/deprecations.toml`:
+`.snipe/deprecations.toml`:
 
 ```toml
 [[deprecated]]
@@ -179,21 +179,21 @@ reason      = "Replaced by the new tax engine"
   - JSDoc `@deprecated` on an export;
   - Python `@deprecated(...)` (PEP 702: `warnings.deprecated` from Python 3.13, `typing_extensions` before that).
 
-  A marked symbol with no registry entry gets the `[deprecation]` defaults from `codelaw.toml` — `[deprecation] expires` (or `[deprecation] until`, read as the day after), `[deprecation] warn_from`, `[deprecation] warn_days` and `[deprecation] on_touch`, the same keys as an entry — and the marker's message becomes the finding's "Why". The registry adds deadlines and policy.
-- **When the rule runs.** It needs the whole graph, so it runs only when the project asks: a `.codelaw/deprecations.toml`, a `[deprecation]` table, or `graph/no-deprecated-usage` named in `[rules]`. It is an engine rule ([SR-RULE-PACKS](0101_rule-packs.md) decision 1): `codelaw explain` shows it, `--rule` selects it, and `[rules]` sets its severity or turns it `off`. `codelaw-ignore graph/no-deprecated-usage: <reason>` suppresses one use.
+  A marked symbol with no registry entry gets the `[deprecation]` defaults from `snipe.toml` — `[deprecation] expires` (or `[deprecation] until`, read as the day after), `[deprecation] warn_from`, `[deprecation] warn_days` and `[deprecation] on_touch`, the same keys as an entry — and the marker's message becomes the finding's "Why". The registry adds deadlines and policy.
+- **When the rule runs.** It needs the whole graph, so it runs only when the project asks: a `.snipe/deprecations.toml`, a `[deprecation]` table, or `graph/no-deprecated-usage` named in `[rules]`. It is an engine rule ([SR-RULE-PACKS](0101_rule-packs.md) decision 1): `snipe explain` shows it, `--rule` selects it, and `[rules]` sets its severity or turns it `off`. `snipe-ignore graph/no-deprecated-usage: <reason>` suppresses one use.
 - **What counts as a use:** each read of the imported binding, or the import itself when it is never read; a re-export only passes the name on, and the uses through it are counted where they are. A symbol of a package outside the project (`date-fns#format`) is found by its import specifier.
 - **Identity comes from the [project graph](0122_module-graph.md).** `import { formatDate as fd } from "@acme/utils"`, a barrel re-export, and `from acme.billing.legacy import compute_tax as ct` are all caught. A local function that happens to be named `formatDate` is not.
 - **Fix ([L4](0006_LAW-4-every-rule-has-a-fix.md)):** with a `rewrite`, the fix is `suggest` (a diff, because call semantics may differ). Without one, it's `manual`, and the steps name the replacement and quote `reason`. The `rewrite` is read and checked but not applied yet, so every finding is `manual` for now.
-- **Seeding the baseline:** `codelaw deprecate @acme/utils#formatDate --replacement … --expires …` does two things in one reviewed change:
+- **Seeding the baseline:** `snipe deprecate @acme/utils#formatDate --replacement … --expires …` does two things in one reviewed change:
   1. appends the registry entry, leaving the rest of the file as written;
   2. runs `baseline add` for every current use of that symbol, copying its `expires`, `warn_from`, `warn_days`, `on_touch` and `added_by` into the entries so the ratchet guards them.
 
-**Their exceptions (W-156, 2026-10-31; [L4](0006_LAW-4-every-rule-has-a-fix.md) decision 15).** The engine rules of this record are `manual` and name why in `engine_fix_exception`: `graph/no-deprecated-usage`, `codelaw/stale-baseline`, the four dated-exception rules and `codelaw/incomplete-ignore` are `value` (a replacement, a date, an author or a reason the code does not hold).
+**Their exceptions (W-156, 2026-10-31; [L4](0006_LAW-4-every-rule-has-a-fix.md) decision 15).** The engine rules of this record are `manual` and name why in `engine_fix_exception`: `graph/no-deprecated-usage`, `snipe/stale-baseline`, the four dated-exception rules and `snipe/incomplete-ignore` are `value` (a replacement, a date, an author or a reason the code does not hold).
 
 #### 7. Running it
 
 ```
-$ codelaw check --changed-since origin/main --format agent
+$ snipe check --changed-since origin/main --format agent
 as-of 2026-10-18 (HEAD commit date)
 packages/web/src/cart/total.ts:8:10 graph/no-deprecated-usage `formatDate` is deprecated; use `formatISO` (expires 2027-04-01) — fix: manual — …
 packages/web/src/orders/list.tsx:22:7 graph/no-deprecated-usage `formatDate` is deprecated; use `formatISO` (expires 2027-04-01); you edited this file: migrate its 3 occurrences now (on_touch = error) — fix: manual — …
@@ -203,7 +203,7 @@ packages/api/app/billing.py:31:12 graph/no-deprecated-usage `compute_tax` is dep
 4 errors, 0 warnings, 1 infos
 exit 1
 
-$ codelaw check --as-of 2027-04-01          # what breaks on the day it expires?
+$ snipe check --as-of 2027-04-01          # what breaks on the day it expires?
 … 47 errors: every remaining use of `formatDate` reached its `expires`, 2027-04-01
 ```
 
@@ -218,17 +218,17 @@ $ codelaw check --as-of 2027-04-01          # what breaks on the day it expires?
 
 *The decider's ruling, 2026-10-25 (W-40; [the compare](../work/compare/ci-profiles-and-dated-exceptions.compare.md) forks 4 and 6).*
 
-- **What an exception is:** a baseline entry, a deprecations-registry entry, an inline `codelaw-ignore` ([SR-LINTER](0106_linter.md) decision 6). The same keys on each — inline they are `key=value` words before the colon, `by=` for `added_by`, and the reason after it:
+- **What an exception is:** a baseline entry, a deprecations-registry entry, an inline `snipe-ignore` ([SR-LINTER](0106_linter.md) decision 6). The same keys on each — inline they are `key=value` words before the colon, `by=` for `added_by`, and the reason after it:
 
   ```toml
-  # codelaw.toml
+  # snipe.toml
   [exceptions]
   require_expiry = true   # default false: an exception without a date is fine
   warn_days      = 3      # default 3
   ```
 
   ```ts
-  // codelaw-ignore js/no-console expires=2026-11-15 by=arpit@example.com: needed until the logger lands
+  // snipe-ignore js/no-console expires=2026-11-15 by=arpit@example.com: needed until the logger lands
   ```
 
 - **`expires`** is `YYYY-MM-DD`, the **first day the exception no longer holds**. `until` (the last allowed day) is read for one minor release as `expires = until + 1`, then removed (SR-CONFIG's rename rule); both on one entry is a load error, exit 2 (inline: the comment is reported as unreadable and covers nothing).
@@ -240,26 +240,26 @@ $ codelaw check --as-of 2027-04-01          # what breaks on the day it expires?
   | as-of date | result |
   |---|---|
   | before `expires` − `warn_days` (or `warn_from`) | as without a date: suppressed (inline) or `info` (baseline) |
-  | from then | **warning**, `codelaw/expiring-exception`, at the exception's own line: "expires in 2 days (2026-11-15)" |
-  | on or after `expires` | **error**, `codelaw/expired-exception`, at the exception's own line, and the exception covers nothing — the rule's findings come back at their own severity |
+  | from then | **warning**, `snipe/expiring-exception`, at the exception's own line: "expires in 2 days (2026-11-15)" |
+  | on or after `expires` | **error**, `snipe/expired-exception`, at the exception's own line, and the exception covers nothing — the rule's findings come back at their own severity |
 
-  A baseline entry's line is its `[[allow]]` in its baseline file; an entry that inherits its date from the registry is reported at its own line too. Without an as-of date nothing expires, as in decision 4. A cached result of a file holding a dated `codelaw-ignore` is keyed by the as-of date.
-- **`[exceptions] require_expiry = true`:** each exception without a date is an **error**, `codelaw/exception-without-expiry`, at its line — a baseline entry counts as dated when it inherits `expires` from its deprecation. Fix `manual`: add `expires`; `baseline add --expires` rewrites an entry. `[[overrides]]` are configuration, not exceptions: the switch never applies to them.
-- **The `added_by` check**, `codelaw/exception-author` (error):
+  A baseline entry's line is its `[[allow]]` in its baseline file; an entry that inherits its date from the registry is reported at its own line too. Without an as-of date nothing expires, as in decision 4. A cached result of a file holding a dated `snipe-ignore` is keyed by the as-of date.
+- **`[exceptions] require_expiry = true`:** each exception without a date is an **error**, `snipe/exception-without-expiry`, at its line — a baseline entry counts as dated when it inherits `expires` from its deprecation. Fix `manual`: add `expires`; `baseline add --expires` rewrites an entry. `[[overrides]]` are configuration, not exceptions: the switch never applies to them.
+- **The `added_by` check**, `snipe/exception-author` (error):
   - always: a malformed email;
   - under `--staged`: each exception the index adds or changes (a line of it in `git diff --cached -U0`) whose `added_by` is not `git config user.email`, ignoring case;
   - under `--changed-since <ref>`: each exception changed since the merge base whose `added_by` is not the `author-mail` of `git blame --porcelain` on its line (its `added_by` line, else its first); a line not committed yet is the committer's own, `git config user.email`. One `git blame` per changed file that holds such an exception;
   - plain `check`, the hook and the editor: the format only. Without `git` the flag's warning says the author was checked for its format only. An absent `added_by` is never an error.
 - **The ratchet** (decision 5) compares `expires`: moving it later is extending a deadline and fails `baseline check`; adding `added_by` or a `reason` never does.
 - **`baseline add` and `deprecate`** take `--expires`, `--warn-days` and `--added-by` (default `git config user.email`), so nobody hand-writes an entry; `--until` stays as the alias.
-- **The four engine rules** carry their fix class and steps ([SR-RULE-PACKS](0101_rule-packs.md) decision 1): `codelaw/expiring-exception` (`warn`), `codelaw/expired-exception`, `codelaw/exception-without-expiry`, `codelaw/exception-author` (`error`), all `manual`.
+- **The four engine rules** carry their fix class and steps ([SR-RULE-PACKS](0101_rule-packs.md) decision 1): `snipe/expiring-exception` (`warn`), `snipe/expired-exception`, `snipe/exception-without-expiry`, `snipe/exception-author` (`error`), all `manual`.
 - **The hazard it names:** a branch with no new commit does not start failing on the day, because the as-of date is `HEAD`'s; a scheduled CI job passes `--as-of "$(date +%F)"`.
 
-#### 10. The burn-down: `codelaw baseline history`
+#### 10. The burn-down: `snipe baseline history`
 
 *The decider's ask, 2026-10-25 (W-47).*
 
-- **What it answers:** how many findings each rule's baseline allowed, commit by commit. It reads the **committed** baseline files only: `git log` for the commits that touched `.codelaw/baseline/`, then `git show` for each commit's files, summing `count` per rule. It lints nothing and reads no working-tree file, so uncommitted changes do not appear. A `--relint` that re-runs `check` per commit, for rules with no baseline, is a separate item.
+- **What it answers:** how many findings each rule's baseline allowed, commit by commit. It reads the **committed** baseline files only: `git log` for the commits that touched `.snipe/baseline/`, then `git show` for each commit's files, summing `count` per rule. It lints nothing and reads no working-tree file, so uncommitted changes do not appear. A `--relint` that re-runs `check` per commit, for rules with no baseline, is a separate item.
 - **The series:** a point per commit, oldest first; a rule absent from a commit counts 0 there. A renamed rule file is the old rule falling to 0 and the new one rising; a deleted file or folder is 0. A commit whose baseline does not parse is skipped with a warning on stderr.
 - **Flags:**
   - `--since <date|duration|ref>`: `2026-07-01`; `90d` or `12w`, counted back from the `HEAD` commit date, never the wall clock ([L5](0007_LAW-5-no-model-in-the-engine.md)); or a ref, whose own state opens the series. The state of the last commit before the window opens it too, so a window shows what changed in it. Not given: the whole history.
@@ -279,45 +279,45 @@ $ codelaw check --as-of 2027-04-01          # what breaks on the day it expires?
       steps:
         - uses: actions/checkout@v4
           with: { fetch-depth: 0 }
-        - run: codelaw baseline history --since 90d --by week --format markdown >> "$GITHUB_STEP_SUMMARY"
+        - run: snipe baseline history --since 90d --by week --format markdown >> "$GITHUB_STEP_SUMMARY"
   ```
 
   `--format csv` or `json` feeds a dashboard the same way.
-- **The test:** `crates/codelaw-cli/tests/baseline_history.rs` builds five baseline commits, with a rule added, a rule file renamed and a file deleted, and checks hand-counted totals, the windows and buckets, the four formats, byte-identical output, the shallow warning and the exit-2 cases.
+- **The test:** `crates/snipe-cli/tests/baseline_history.rs` builds five baseline commits, with a rule added, a rule file renamed and a file deleted, and checks hand-counted totals, the windows and buckets, the four formats, byte-identical output, the shallow warning and the exit-2 cases.
 
-#### 11. The exceptions report: `codelaw exceptions`
+#### 11. The exceptions report: `snipe exceptions`
 
 *The decider's ask, 2026-10-25 (W-46).*
 
-- **What it answers:** what is excepted from the rules, what expires soon and who owns it. A read-only list of every exception of decision 9 — each **baseline entry**, each **deprecation**, each **inline `codelaw-ignore`** — and it lints nothing. `[[overrides]]` are configuration, not exceptions (decision 9), so they are not listed.
-- **One row per exception, once:** a baseline entry is one row (`uses` = its `count`); a deprecation is one row whose `uses` and files are those of the baseline entries of its symbol, which are folded into it and not listed again; an inline ignore is one row per rule it names (`uses` 1), at its comment's line. A comment whose keys cannot be read covers nothing and is not listed (`codelaw/unknown-suppression` reports it). Each row carries `kind`, `rule`, `files`, `symbol`, `expires`, `days_left`, `added_by`, `reason`, `uses`, `at` and `line`; rows are sorted by `expires` (undated last), then rule and file.
+- **What it answers:** what is excepted from the rules, what expires soon and who owns it. A read-only list of every exception of decision 9 — each **baseline entry**, each **deprecation**, each **inline `snipe-ignore`** — and it lints nothing. `[[overrides]]` are configuration, not exceptions (decision 9), so they are not listed.
+- **One row per exception, once:** a baseline entry is one row (`uses` = its `count`); a deprecation is one row whose `uses` and files are those of the baseline entries of its symbol, which are folded into it and not listed again; an inline ignore is one row per rule it names (`uses` 1), at its comment's line. A comment whose keys cannot be read covers nothing and is not listed (`snipe/unknown-suppression` reports it). Each row carries `kind`, `rule`, `files`, `symbol`, `expires`, `days_left`, `added_by`, `reason`, `uses`, `at` and `line`; rows are sorted by `expires` (undated last), then rule and file.
 - **Days left** is `expires` minus the as-of date (decision 4), never the wall clock: 0 or less is expired. Without an as-of date it is blank and `--expiring` and `--expired` are a usage error, exit 2. `--as-of` changes that column and which rows a window keeps, nothing else.
 - **Filters:** `--expiring <N>d|<N>w|<N>` keeps what expires 1 to N days after the as-of date; `--expired` what has (`expires` on or before it), and the two together are the union; `--mine` what `added_by` names `git config user.email` (case-insensitive; no email is exit 2); `--rule <id>` (repeatable) and `--path <path>` (a file or folder, project-relative).
 - **`--group-by added_by|rule|file|expires-month`** (also after the filters): groups sorted by key, the group of rows without that key last (`(no added_by)`, `(project)` for a deprecation spanning files, `(no expiry)`), each with its exception and use counts.
 - **`--format text|json|csv|markdown`**, default `text`: the as-of line, then one row per exception (grouped: a header line `key  N exceptions, M uses`, rows indented). `csv` is one line per exception with the columns above (and a leading `group` when grouped), quoted per RFC 4180. `markdown` is a GitHub table per group, `|` in a cell escaped. `json` is `{ schema_version, as_of{date,line}, group_by, exceptions[], groups, total{exceptions,uses} }`.
 - **Exit codes:** 0 whatever it finds; `--fail-if-expiring <N>d` exits 1 when any *listed* exception has N days or fewer left, expired ones included, for a scheduled job; 2 for usage errors.
 - **MCP:** `list_exceptions` takes `expiring`, `expired`, `mine`, `rule`, `path`, `group_by` and `as_of` and returns the `json` object byte for byte ([SR-CLI-MCP](0115_cli-and-mcp.md) decision 5).
-- **The test:** `crates/codelaw-cli/tests/exceptions.rs` builds one of each form with hand-counted days, and checks the filters, every grouping, the formats, `--as-of`, `--mine` and the exit codes; `mcp_parity.rs` the twin.
+- **The test:** `crates/snipe-cli/tests/exceptions.rs` builds one of each form with hand-counted days, and checks the filters, every grouping, the formats, `--as-of`, `--mine` and the exit codes; `mcp_parity.rs` the twin.
 
-#### 12. `.codelawignore`: file- and function-level exemptions from any rule
+#### 12. `.snipeignore`: file- and function-level exemptions from any rule
 
 *Ruled by Arpit, 2026-10-26 (W-71, voice): "every exception, if the file is edited, it should again throw an error"; file or function as the trigger, "Both, I want it configurable"; "Forever means editing it won't also bring it back"; "If you are adding an expiry, or you are adding never expire, you need to add a reason. It's a mandatory thing"; `require_*` "configurable in the TOML file … On by default". Widened to every rule by Arpit, 2026-10-30 (W-158, voice): "There could be one file where we can list all of these down."*
 
-- **The file:** `.codelawignore` at the project root, one line per exemption, read at load. It exempts named files or functions from **any rule**; the inline `codelaw-ignore` (SR-LINTER decision 6) is its line-level twin, and both stay. `#` opens a comment only at the start of a line.
-- **A line:** `<target> <rule-id>[,<rule-id>…] [keys]: <reason>`. The target is a `.gitignore`-style glob (every finding in the matching files; a pattern without `/` matches a name at any depth, a folder covers what is under it) or `<path>#<qualified name>` for one function (`app/billing.py#Invoice.legacy_total`: the findings on the lines of that function). A rule id may be a namespace, `js/*`. The keys: `forever`, `expires=YYYY-MM-DD`, `warn_days=N`, `by=<email>`, `on_touch=error|warn|keep`, `on_touch_scope=file|function`. `expires`, `warn_days` and `by` are decision 9's: a warning (`codelaw/expiring-exception`) inside the window, `codelaw/expired-exception` on and after `expires`, when the line exempts nothing; `by` must be an email.
-- **What it exempts:** a finding of a rule the line names, in its target, is dropped from `check`, `fix`, a watch and MCP `check_snippet` after every rule has run and before the baseline, and `codelaw fix` applies no fix to it. `codelaw/*` findings are codelaw's own and are never exempted. The test rules of new code read the same lines when they choose which functions to judge ([SR-MODULE-GRAPH](0122_module-graph.md) decision 9).
+- **The file:** `.snipeignore` at the project root, one line per exemption, read at load. It exempts named files or functions from **any rule**; the inline `snipe-ignore` (SR-LINTER decision 6) is its line-level twin, and both stay. `#` opens a comment only at the start of a line.
+- **A line:** `<target> <rule-id>[,<rule-id>…] [keys]: <reason>`. The target is a `.gitignore`-style glob (every finding in the matching files; a pattern without `/` matches a name at any depth, a folder covers what is under it) or `<path>#<qualified name>` for one function (`app/billing.py#Invoice.legacy_total`: the findings on the lines of that function). A rule id may be a namespace, `js/*`. The keys: `forever`, `expires=YYYY-MM-DD`, `warn_days=N`, `by=<email>`, `on_touch=error|warn|keep`, `on_touch_scope=file|function`. `expires`, `warn_days` and `by` are decision 9's: a warning (`snipe/expiring-exception`) inside the window, `snipe/expired-exception` on and after `expires`, when the line exempts nothing; `by` must be an email.
+- **What it exempts:** a finding of a rule the line names, in its target, is dropped from `check`, `fix`, a watch and MCP `check_snippet` after every rule has run and before the baseline, and `snipe fix` applies no fix to it. `snipe/*` findings are snipe's own and are never exempted. The test rules of new code read the same lines when they choose which functions to judge ([SR-MODULE-GRAPH](0122_module-graph.md) decision 9).
 - **A function target needs a function:** `<path>#<name>` on a file that is not JavaScript, TypeScript or Python is a load error naming the line (exit 2).
 - **The old spelling:** a line that names no rule means `graph/untested-function` and `graph/function-coverage`, as before W-158, until the next minor release; the run prints one warning naming the lines and the new spelling (as `[[overrides]]` → `[scope.<name>]`, [SR-CONFIG](0110_config.md) decision 4).
 - **`on_touch`** — what an edit does: `error` (default) revokes the exemption for that run, the findings coming back at their own severity; `warn` revokes it with the findings as warnings; `keep` keeps it. **A revoked line puts everything it covers in that file under the rule again** — touch `billing.py` and `legacy_total` is judged too. With no change set nothing is touched.
 - **`on_touch_scope`** — what counts as an edit: `file` (default), the file is in the change set at all; `function`, that function is edited by tokens (decision 3). A glob has no single function to watch, so it is always `file`.
-- **`forever`** never expires and is never revoked; it is still listed by `codelaw exceptions` (as `forever`) and still stale when its target is gone.
-- **What every line must carry**, set in `codelaw.toml` (root config only, the `[codelawignore]` table, which this decision owns): `[codelawignore] require_expiry` (default `true`: every line says `expires=` or `forever`), `[codelawignore] require_on_touch` (default `true`: every line that is not `forever` says `on_touch=`), and the defaults of a line that omits them, `[codelawignore] on_touch` (`error`) and `[codelawignore] on_touch_scope` (`file`). **A reason is always required** with `expires=` or `forever`; it is not configurable. `coverage.ignore` (the `[coverage.ignore]` table), its spelling before W-158, is read with a deprecation warning until the next minor release; both at once is a config error.
-- **`codelaw/incomplete-ignore`** (`error`, `manual`): a line missing what the checks need (the reason; `expires=` or `forever`; `on_touch=`), naming a rule this project does not have, a namespace with no rule in it or a `codelaw/` rule, or contradicting itself (`forever` with `expires=`, `warn_days=`, `on_touch=` or `on_touch_scope=`; `on_touch_scope=function` on a glob; a `by=` that is not an email), at the line, its message naming every gap. **An incomplete line exempts nothing.** A key that cannot be read is `codelaw/unknown-suppression` and exempts nothing either. Decision 9's `codelaw/exception-without-expiry` does not apply here: `require_expiry` and `forever` replace it.
-- **`codelaw/stale-ignore`** (`warn`, `auto`): a line whose glob matches no file under the root, or whose file has no function of that name (deleted, renamed). `codelaw fix` removes the line and nothing else.
-- **A broad line** (`** js/*`) is an off-switch with a reason and a date. *Judged when building (W-158), not built:* no finding for a line that covers many files; the line is listed by `codelaw exceptions` like any other, and its reason and expiry are required.
-- **`codelaw exceptions`** (decision 11) lists each line once per rule it names (a namespace is one row), kind `codelawignore`, its `expires` shown as `forever` (days left `never`) when it is. MCP `list_exceptions` returns the same rows.
+- **`forever`** never expires and is never revoked; it is still listed by `snipe exceptions` (as `forever`) and still stale when its target is gone.
+- **What every line must carry**, set in `snipe.toml` (root config only, the `[snipeignore]` table, which this decision owns): `[snipeignore] require_expiry` (default `true`: every line says `expires=` or `forever`), `[snipeignore] require_on_touch` (default `true`: every line that is not `forever` says `on_touch=`), and the defaults of a line that omits them, `[snipeignore] on_touch` (`error`) and `[snipeignore] on_touch_scope` (`file`). **A reason is always required** with `expires=` or `forever`; it is not configurable. `coverage.ignore` (the `[coverage.ignore]` table), its spelling before W-158, is read with a deprecation warning until the next minor release; both at once is a config error.
+- **`snipe/incomplete-ignore`** (`error`, `manual`): a line missing what the checks need (the reason; `expires=` or `forever`; `on_touch=`), naming a rule this project does not have, a namespace with no rule in it or a `snipe/` rule, or contradicting itself (`forever` with `expires=`, `warn_days=`, `on_touch=` or `on_touch_scope=`; `on_touch_scope=function` on a glob; a `by=` that is not an email), at the line, its message naming every gap. **An incomplete line exempts nothing.** A key that cannot be read is `snipe/unknown-suppression` and exempts nothing either. Decision 9's `snipe/exception-without-expiry` does not apply here: `require_expiry` and `forever` replace it.
+- **`snipe/stale-ignore`** (`warn`, `auto`): a line whose glob matches no file under the root, or whose file has no function of that name (deleted, renamed). `snipe fix` removes the line and nothing else.
+- **A broad line** (`** js/*`) is an off-switch with a reason and a date. *Judged when building (W-158), not built:* no finding for a line that covers many files; the line is listed by `snipe exceptions` like any other, and its reason and expiry are required.
+- **`snipe exceptions`** (decision 11) lists each line once per rule it names (a namespace is one row), kind `snipeignore`, its `expires` shown as `forever` (days left `never`) when it is. MCP `list_exceptions` returns the same rows.
 - **In the editor**, an exempted finding is shown as one the baseline holds ([SR-EDITOR](0114_editor.md) decision 8): its `data` carries `ignored`.
-- **The test:** `crates/codelaw-baseline/src/ignore_file.rs` (the sample, rule ids and namespaces, the old spelling, every gap, every contradiction, the switches); `crates/codelaw-engine/src/codelawignore.rs` (the verdict, the targets); `crates/codelaw-cli/tests/codelawignore.rs` on real git repos: a lint rule exempted by glob, by function and by namespace, left unfixed by `fix`; `on_touch` by file and by function; unknown, namespace and `codelaw/` ids; stale lines and their fix; the old spelling and the old table; a function target in CSS refused; the exceptions rows; and `crates/codelaw-cli/tests/tests_for_new_code.rs` for the test rules: `forever`, `on_touch=error` revoking an untouched function in an edited file, `on_touch=warn` with `on_touch_scope=function`, an incomplete line, a stale line and its fix, an expired and an expiring line, the inline comment.
+- **The test:** `crates/snipe-baseline/src/ignore_file.rs` (the sample, rule ids and namespaces, the old spelling, every gap, every contradiction, the switches); `crates/snipe-engine/src/snipeignore.rs` (the verdict, the targets); `crates/snipe-cli/tests/snipeignore.rs` on real git repos: a lint rule exempted by glob, by function and by namespace, left unfixed by `fix`; `on_touch` by file and by function; unknown, namespace and `snipe/` ids; stale lines and their fix; the old spelling and the old table; a function target in CSS refused; the exceptions rows; and `crates/snipe-cli/tests/tests_for_new_code.rs` for the test rules: `forever`, `on_touch=error` revoking an untouched function in an edited file, `on_touch=warn` with `on_touch_scope=function`, an incomplete line, a stale line and its fix, an expired and an expiring line, the inline comment.
 
 ### Consequences
 
@@ -343,9 +343,9 @@ $ codelaw check --as-of 2027-04-01          # what breaks on the day it expires?
 
 **Reopen this decision if:** in practice, a count-based baseline lets a new use slip in by offsetting a removed one.
 
-**How to check it:** `cargo test -p codelaw-baseline veto && cargo test -p codelaw-cli --test baseline the_change_set_and_the_ratchet` — each removes one use and adds another in the same file.
+**How to check it:** `cargo test -p snipe-baseline veto && cargo test -p snipe-cli --test baseline the_change_set_and_the_ratchet` — each removes one use and adds another in the same file.
 
-**Result (W-13, 2026-10-22):** **yes, under plain `check` the swap passes:** nothing is touched, the count holds, and both occurrences stay grandfathered. **With the file in the change set it fails:** the swap edits the file, so `--changed-since`, `--staged` or the agent hook makes every occurrence an error under the default `on_touch = "error"`. The hole stays open in exactly two cases: an entry with `on_touch = "keep"` (or `"warn"`, which does not fail the run), and a CI that runs `codelaw check` without `--changed-since`. The decision stands; the reopen trigger is now a CI that gates on plain `check`, or a team that sets `keep` widely.
+**Result (W-13, 2026-10-22):** **yes, under plain `check` the swap passes:** nothing is touched, the count holds, and both occurrences stay grandfathered. **With the file in the change set it fails:** the swap edits the file, so `--changed-since`, `--staged` or the agent hook makes every occurrence an error under the default `on_touch = "error"`. The hole stays open in exactly two cases: an entry with `on_touch = "keep"` (or `"warn"`, which does not fail the run), and a CI that runs `snipe check` without `--changed-since`. The decision stands; the reopen trigger is now a CI that gates on plain `check`, or a team that sets `keep` widely.
 
 ---
 

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One idiom across a pytest suite.
 
-```codelaw
+```snipe
 match:
   kind: call
   pattern: self.assertRaises($E)

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `with` closes the resource even when an exception is raised; a plain assignment leaks it on every error path.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   not: {inside: {kind: function_definition, has: {field: name, regex: '^__(init|enter)__$'}, stopBy: end}}

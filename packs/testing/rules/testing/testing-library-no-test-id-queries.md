@@ -15,7 +15,7 @@ A test does not query by `data-testid` (`getByTestId` and its kin). Opt-in.
 
 **Why:** Users cannot see test ids; a query by role, label or text tests what they can, and fails when that breaks.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

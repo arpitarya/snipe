@@ -12,7 +12,7 @@ A `$variable` in a `@keyframes`, `@counter-style` or `@supports` prelude is inte
 
 **Why:** Without it, Sass writes the variable's name, not its value.
 
-```codelaw
+```snipe
 native: scss/dollar-variable-no-missing-interpolation
 ```
 

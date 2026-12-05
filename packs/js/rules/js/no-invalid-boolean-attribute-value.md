@@ -13,7 +13,7 @@ A boolean attribute (`disabled`, `hidden`, `checked`, `required`, …) is not se
 
 **Why:** `setAttribute("disabled", "false")` disables the element.
 
-```codelaw
+```snipe
 match:
   pattern: "$E.setAttribute($N, $V)"
 constraints:

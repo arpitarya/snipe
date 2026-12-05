@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** A misspelled type such as `"strnig"` makes the comparison always false.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: typeof $X == $S

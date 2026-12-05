@@ -13,13 +13,13 @@ Module-level imports come before other code. A docstring, `__future__` imports, 
 
 **Why:** Imports scattered through a module hide its dependencies, and code that runs before them can change what they load.
 
-```codelaw
+```snipe
 native: py/module-import-not-at-top
 ```
 
 ## How to fix
 
-1. Accept the move where it is offered: `codelaw fix --unsafe` moves the import above the first statement that isn't one.
+1. Accept the move where it is offered: `snipe fix --unsafe` moves the import above the first statement that isn't one.
 2. If it must run after the code above it, keep it and suppress the finding with a comment saying why.
 
 ## Examples

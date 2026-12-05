@@ -15,7 +15,7 @@ A `<fieldset>` has a `<legend>` child.
 
 **Why:** The legend names the group of controls; screen readers announce it with each control in the group.
 
-```codelaw
+```snipe
 native: html/fieldset-legend
 ```
 

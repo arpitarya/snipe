@@ -15,7 +15,7 @@ In a block, hooks are declared in the order Jest runs them: `beforeAll`, `before
 
 **Why:** Hooks run in that order whatever their position; declaring them out of order makes the file mislead its reader.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

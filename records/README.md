@@ -110,11 +110,11 @@ Start from `TEMPLATE.md`.
 | [0005](0005_LAW-3-languages.md) | **SR-LAW-3** | **L3** — nine languages — JS, TS, Python, JSON, YAML, TOML, Markdown, CSS (with its dialect SCSS), HTML — each alone or in any combination; a closed list of plain-text config files carries findings, never lint or format | accepted | partly |
 | [0006](0006_LAW-4-every-rule-has-a-fix.md) | **SR-LAW-4** | **L4** — every rule has a fix, automatic first — `auto`, else `suggest` (a diff an agent accepts), else `manual` only by one of four named exceptions | accepted | partly |
 | [0007](0007_LAW-5-no-model-in-the-engine.md) | **SR-LAW-5** | **L5** — no model in the engine; works the same with or without an agent | accepted | partly |
-| [0008](0008_LAW-6-python-and-node-packages.md) | **SR-LAW-6** | **L6** — one release — `codelaw` on PyPI and on npm — each a complete engine, identical output; rules as twenty-seven packs, twenty on npm (`@codelaw/rules-*`) and eighteen on PyPI (`codelaw-rules-*`); a pack's table may come from its own npm-only provider (`@codelaw/provider-*`); data as `@codelaw/data-*` / `codelaw-data-*`; npm sub-packages only as `@codelaw/*` | accepted | partly |
+| [0008](0008_LAW-6-python-and-node-packages.md) | **SR-LAW-6** | **L6** — one release — `snipe` on PyPI and on npm — each a complete engine, identical output; rules as twenty-seven packs, twenty on npm (`@snipe/rules-*`) and eighteen on PyPI (`snipe-rules-*`); a pack's table may come from its own npm-only provider (`@snipe/provider-*`); data as `@snipe/data-*` / `snipe-data-*`; npm sub-packages only as `@snipe/*` | accepted | partly |
 | [0009](0009_LAW-7-linter-and-formatter.md) | **SR-LAW-7** | **L7** — always both a linter and a formatter, for every L3 language | accepted | yes |
 | [0010](0010_LAW-8-performance-budgets.md) | **SR-LAW-8** | **L8** — performance budgets — set from measurement, never exceeded, never loosened | accepted | partly |
 | [0011](0011_LAW-9-machine-budget.md) | **SR-LAW-9** | **L9** — `work/MACHINE.md`'s budget section is always followed — 5 GB of disk per project, all agents combined; every GB past it approved first | accepted | yes |
-| [0012](0012_LAW-10-consumer-templates.md) | **SR-LAW-10** | **L10** — every file codelaw writes into a consumer's repo comes from a template in `templates/`; code only fills slots | accepted | yes |
+| [0012](0012_LAW-10-consumer-templates.md) | **SR-LAW-10** | **L10** — every file snipe writes into a consumer's repo comes from a template in `templates/`; code only fills slots | accepted | yes |
 | [0013](0013_LAW-11-dependencies.md) | **SR-LAW-11** | **L11** — dependencies: none unless the decider ratifies each one by name; the law holds the list | accepted | yes |
 | [0051](0051_WORK-open-queue.md) | **SR-WORK-OPEN-QUEUE** | How `OPEN-WORK.md` works — the queue discipline in eight groups | accepted | yes |
 | [0052](0052_WORK-backlog.md) | **SR-WORK-BACKLOG** | How `BACKLOG.md` works — the named-but-unclaimed in five classes | accepted | yes |
@@ -128,23 +128,23 @@ Start from `TEMPLATE.md`.
 | [0060](0060_WORK-registry.md) | **SR-WORK-REGISTRY** | The doc registry — rules in §2, the table in §3 | accepted | yes |
 | [0061](0061_WORK-now.md) | **SR-WORK-NOW** | `work/NOW.md` holds only what is live — a row per session; what a session leaves becomes a work item | accepted | yes |
 | [0062](0062_WORK-cleanup.md) | **SR-WORK-CLEANUP** | Worktrees, lock files and session leftovers — cleaned automatically when nothing is lost; red, blocked on the decider, when something would be | accepted | yes |
-| [0101](0101_rule-packs.md) | **SR-RULE-PACKS** | Twenty-seven first-party rule packs, twenty on npm and eighteen on PyPI, apart from the engine — the `deps` pack among them (W-128); providers, which build a pack's table from the project (W-145); team packs; project rules in `.codelaw/rules` | accepted | partly |
+| [0101](0101_rule-packs.md) | **SR-RULE-PACKS** | Twenty-seven first-party rule packs, twenty on npm and eighteen on PyPI, apart from the engine — the `deps` pack among them (W-128); providers, which build a pack's table from the project (W-145); team packs; project rules in `.snipe/rules` | accepted | partly |
 | [0102](0102_agent-surfaces.md) | **SR-AGENT-SURFACES** | Skills, steering, instructions, agent files and hooks, generated from one source | accepted | partly |
-| [0103](0103_project-graph.md) | **SR-PROJECT-GRAPH** | The overview of every graph codelaw builds — what each answers, how far it reaches, which record owns it; it decides nothing they own | accepted | partly |
+| [0103](0103_project-graph.md) | **SR-PROJECT-GRAPH** | The overview of every graph snipe builds — what each answers, how far it reaches, which record owns it; it decides nothing they own | accepted | partly |
 | [0104](0104_baseline-and-deprecations.md) | **SR-BASELINE** | Grandfather violations with a deadline and a touch policy; the deprecations registry | accepted | yes |
-| [0105](0105_formatter.md) | **SR-FORMATTER** | codelaw is a linter and a formatter — embedded engines, layout owned by the formatter | accepted | yes |
+| [0105](0105_formatter.md) | **SR-FORMATTER** | snipe is a linter and a formatter — embedded engines, layout owned by the formatter | accepted | yes |
 | [0106](0106_linter.md) | **SR-LINTER** | The linter — nine languages, file/project/adapter rules, embedded code, one diagnostic stream | accepted | partly |
-| [0107](0107_packages.md) | **SR-PACKAGES** | What goes into which package — 20 internal crates; npm `codelaw` + 8 `@codelaw/cli-*`; PyPI `codelaw`; twenty-seven rule packs, twenty on npm and eighteen on PyPI; the npm-only provider; the editor extension | accepted | partly |
+| [0107](0107_packages.md) | **SR-PACKAGES** | What goes into which package — 20 internal crates; npm `snipe` + 8 `@snipe/cli-*`; PyPI `snipe`; twenty-seven rule packs, twenty on npm and eighteen on PyPI; the npm-only provider; the editor extension | accepted | partly |
 | [0108](0108_architecture.md) | **SR-ARCHITECTURE** | The design of record — layers, pipelines, file I/O rules, contracts for fixers and adapters, warm processes, failure handling | accepted | partly |
 | [0109](0109_cache.md) | **SR-CACHE** | Content-addressed caches — safe to delete, never change output | accepted | partly |
 | [0110](0110_config.md) | **SR-CONFIG** | The configuration file — three homes, sections and owners, precedence, strict validation | accepted | partly |
-| [0111](0111_consumer-layout.md) | **SR-CONSUMER-LAYOUT** | What codelaw adds to a consumer repo — written, generated, derived, installed | accepted | yes |
-| [0112](0112_rule-format.md) | **SR-RULE-FORMAT** | The rule-file template — frontmatter schema, codelaw block, body order, examples, cases sidecar | accepted | partly |
+| [0111](0111_consumer-layout.md) | **SR-CONSUMER-LAYOUT** | What snipe adds to a consumer repo — written, generated, derived, installed | accepted | yes |
+| [0112](0112_rule-format.md) | **SR-RULE-FORMAT** | The rule-file template — frontmatter schema, snipe block, body order, examples, cases sidecar | accepted | partly |
 | [0113](0113_rule-authoring.md) | **SR-RULE-AUTHORING** | Writing rules by hand or with an agent skill; the debug tools; four test levels | accepted | partly |
 | [0114](0114_editor.md) | **SR-EDITOR** | The LSP server in the binary and the thin VS Code extension | accepted | partly |
 | [0115](0115_cli-and-mcp.md) | **SR-CLI-MCP** | The CLI and the MCP server — one engine, two doors, same answers | accepted | partly |
-| [0116](0116_spell.md) | **SR-SPELL** | Spelling as its own rule pack — a known-typo check on by default, a dictionary check opt-in, codelaw's own word data from SCOWL, VarCon and the MIT software terms | accepted | yes |
-| [0117](0117_types.md) | **SR-TYPES** | Type-aware TypeScript rules — the project's own TypeScript ≥ 7.1, asked through codelaw's Node helper a fixed vocabulary of type questions; `ts/type-error`; preview until 7.1 is GA | accepted | partly |
+| [0116](0116_spell.md) | **SR-SPELL** | Spelling as its own rule pack — a known-typo check on by default, a dictionary check opt-in, snipe's own word data from SCOWL, VarCon and the MIT software terms | accepted | yes |
+| [0117](0117_types.md) | **SR-TYPES** | Type-aware TypeScript rules — the project's own TypeScript ≥ 7.1, asked through snipe's Node helper a fixed vocabulary of type questions; `ts/type-error`; preview until 7.1 is GA | accepted | partly |
 | [0118](0118_pack-lookup.md) | **SR-PACK-LOOKUP** | Where the engine finds a rule pack — `node_modules`, then the Python environment (launcher paths, `$VIRTUAL_ENV`, then `./.venv`); each place settable in `[packs]` | accepted | yes |
 | [0119](0119_multi-file-fixes.md) | **SR-MULTI-FILE-FIXES** | A fix may edit several files — five safeguards never configurable (every file parses, nothing left dangling, all or nothing, `auto` only when certain, never in the background); `[fix] multi_file` and per rule: `auto`, `suggest` or `off` | accepted | yes |
 | [0120](0120_python-inference.md) | **SR-PY-INFERENCE** | Python rules that need more than syntax — four lazy layers over the per-file model (scope facts, a flow pass for definite assignment, an in-file class table, literal typing); no type checker; the rows that need one stay open with their question | accepted | partly |
@@ -199,65 +199,65 @@ yet is owned by an open `W-nn`.
 | `.claude/hooks/fux-index-hint.sh` | SR-WORK-DOCS | advisory only — the Fux setup's PreToolUse hint to search the committed fux index before grepping; never blocks (W-75) |
 | `.claude/hooks/disk-budget.py` | SR-LAW-9 | decision 4 |
 | `Cargo.toml` | SR-PACKAGES | decision 1: the workspace and its one version |
-| `crates/codelaw-core` | SR-ARCHITECTURE | decision 13: offsets and positions; the shared types; `process`: the one process-group kill (decisions 18 and 19) |
-| `crates/codelaw-cache` | SR-CACHE | decisions 1–6 |
-| `crates/codelaw-config` | SR-CONFIG | decisions 1–5 and 9 |
-| `crates/codelaw-lang` | SR-LINTER | decisions 1 and 3: grammars and embedded regions; `grammars/tree-sitter-css` is the CSS grammar fork SR-ARCHITECTURE decision 3 records |
-| `crates/codelaw-rules` | SR-RULE-FORMAT | decisions 1–7: the rule-file parser and its load checks |
-| `crates/codelaw-rules/src/engine_rules.rs` | SR-RULE-PACKS | decision 1: the engine's own rules, their fix classes, steps and exceptions |
-| `crates/codelaw-rules/src/search.rs` | SR-PACK-LOOKUP | decisions 1–9: the folders a pack is looked for in, their order and the one lookup every caller uses (W-155) |
-| `crates/codelaw-semantic` | SR-SEMANTIC-MODEL | decisions 1–9: the per-file model; `py_flow.rs` is carved out to SR-PY-FLOW |
-| `crates/codelaw-match` | SR-LINTER | decision 2: file-scope `match:` rules |
-| `crates/codelaw-adapters` | SR-LINTER | decision 2: the adapters' manifests, runner and output mapping |
-| `crates/codelaw-types` | SR-TYPES | decisions 2–7: the `codelaw-types` Node helper, its protocol and the project's TypeScript found (W-105) |
-| `crates/codelaw-baseline` | SR-BASELINE | decisions 1, 2, 5, 6 and 9: the baseline files, what a finding becomes under them, the ratchet, the deprecations registry and the dated-exception timeline |
-| `crates/codelaw-native` | SR-ARCHITECTURE | decision 15b |
-| `crates/codelaw-fix` | SR-ARCHITECTURE | decisions 5 and 18: the apply loop, verifier and external fixers |
-| `crates/codelaw-format` | SR-FORMATTER | decisions 2, 4, 5, 7 and 10: the embedded engines, their options and the verifier; `shims/option-ext` is SR-PACKAGES decision 1's L2 patch |
-| `crates/codelaw-engine` | SR-ARCHITECTURE | decisions 4–28: the pipelines |
-| `crates/codelaw-report` | SR-CLI-MCP | decisions 3 and 4 |
-| `crates/codelaw-test` | SR-RULE-AUTHORING | decision 4 |
-| `crates/codelaw-cli` | SR-CLI-MCP | decisions 1–3 and 11 |
+| `crates/snipe-core` | SR-ARCHITECTURE | decision 13: offsets and positions; the shared types; `process`: the one process-group kill (decisions 18 and 19) |
+| `crates/snipe-cache` | SR-CACHE | decisions 1–6 |
+| `crates/snipe-config` | SR-CONFIG | decisions 1–5 and 9 |
+| `crates/snipe-lang` | SR-LINTER | decisions 1 and 3: grammars and embedded regions; `grammars/tree-sitter-css` is the CSS grammar fork SR-ARCHITECTURE decision 3 records |
+| `crates/snipe-rules` | SR-RULE-FORMAT | decisions 1–7: the rule-file parser and its load checks |
+| `crates/snipe-rules/src/engine_rules.rs` | SR-RULE-PACKS | decision 1: the engine's own rules, their fix classes, steps and exceptions |
+| `crates/snipe-rules/src/search.rs` | SR-PACK-LOOKUP | decisions 1–9: the folders a pack is looked for in, their order and the one lookup every caller uses (W-155) |
+| `crates/snipe-semantic` | SR-SEMANTIC-MODEL | decisions 1–9: the per-file model; `py_flow.rs` is carved out to SR-PY-FLOW |
+| `crates/snipe-match` | SR-LINTER | decision 2: file-scope `match:` rules |
+| `crates/snipe-adapters` | SR-LINTER | decision 2: the adapters' manifests, runner and output mapping |
+| `crates/snipe-types` | SR-TYPES | decisions 2–7: the `snipe-types` Node helper, its protocol and the project's TypeScript found (W-105) |
+| `crates/snipe-baseline` | SR-BASELINE | decisions 1, 2, 5, 6 and 9: the baseline files, what a finding becomes under them, the ratchet, the deprecations registry and the dated-exception timeline |
+| `crates/snipe-native` | SR-ARCHITECTURE | decision 15b |
+| `crates/snipe-fix` | SR-ARCHITECTURE | decisions 5 and 18: the apply loop, verifier and external fixers |
+| `crates/snipe-format` | SR-FORMATTER | decisions 2, 4, 5, 7 and 10: the embedded engines, their options and the verifier; `shims/option-ext` is SR-PACKAGES decision 1's L2 patch |
+| `crates/snipe-engine` | SR-ARCHITECTURE | decisions 4–28: the pipelines |
+| `crates/snipe-report` | SR-CLI-MCP | decisions 3 and 4 |
+| `crates/snipe-test` | SR-RULE-AUTHORING | decision 4 |
+| `crates/snipe-cli` | SR-CLI-MCP | decisions 1–3 and 11 |
 | `.pre-commit-hooks.yaml` | SR-CLI-MCP | decision 11: the pre-commit framework's hook definitions |
-| `crates/codelaw-lsp` | SR-EDITOR | decisions 1–3: the language server |
-| `crates/codelaw-mcp` | SR-CLI-MCP | decisions 5–6: the MCP server and its parity with the CLI |
-| `crates/codelaw-graph` | SR-MODULE-GRAPH | decisions 1–6: the symbol graph, its resolver and the `graph:` queries |
-| `crates/codelaw-agents` | SR-AGENT-SURFACES | decisions 1, 2 and 6: hook mode, `sync-agents` and the compiled-in skills |
+| `crates/snipe-lsp` | SR-EDITOR | decisions 1–3: the language server |
+| `crates/snipe-mcp` | SR-CLI-MCP | decisions 5–6: the MCP server and its parity with the CLI |
+| `crates/snipe-graph` | SR-MODULE-GRAPH | decisions 1–6: the symbol graph, its resolver and the `graph:` queries |
+| `crates/snipe-agents` | SR-AGENT-SURFACES | decisions 1, 2 and 6: hook mode, `sync-agents` and the compiled-in skills |
 | `templates/agents` | SR-AGENT-SURFACES | decisions 1, 4 and 5: the skill sources, the custom agent and the trigger evals |
-| `templates` | SR-LAW-10 | every file codelaw writes into a consumer's repo, its registry and its slot-only renderer; `templates/agents` is carved out to SR-AGENT-SURFACES |
-| `crates/codelaw-core/src/template.rs` | SR-LAW-10 | decisions 4–7: the renderer and the registry test |
-| `crates/codelaw-core/src/text_config.rs` | SR-LAW-3 | decision 10: the closed list of plain-text config files a finding may sit in |
-| `crates/codelaw-cli/tests/layers.rs` | SR-PACKAGES | the veto's layer check (a different decision from the CLI's) |
-| `crates/codelaw-cli/tests/licences.rs` | SR-LAW-2 | how L2 is enforced: the Cargo packages, the npm lockfiles and the build tools |
-| `crates/codelaw-cli/tests/dependencies.rs` | SR-LAW-11 | how L11 is enforced: every manifest and lockfile against the ledger in the law's §3 |
-| `crates/codelaw-cli/tests/network_fence.rs` | SR-LAW-5 | how L5 is enforced: the network fence (a different decision from the CLI's) |
-| `crates/codelaw-cli/tests/consumer_layout.rs` | SR-CONSUMER-LAYOUT | the veto's `init` check against §1's tree (a different decision from the CLI's) |
-| `crates/codelaw-cli/tests/promotion.rs` | SR-RULE-AUTHORING | decisions 4 and 6: level 4 and the `stable` gate (a different decision from the CLI's) |
-| `crates/codelaw-cli/tests/types.rs` | SR-TYPES | decisions 6, 8, 10 and 12: the type rules on `fixtures/types` through the binary, the dedupe with oxlint, the skip note and the warm-only hook (a different decision from the CLI's) |
+| `templates` | SR-LAW-10 | every file snipe writes into a consumer's repo, its registry and its slot-only renderer; `templates/agents` is carved out to SR-AGENT-SURFACES |
+| `crates/snipe-core/src/template.rs` | SR-LAW-10 | decisions 4–7: the renderer and the registry test |
+| `crates/snipe-core/src/text_config.rs` | SR-LAW-3 | decision 10: the closed list of plain-text config files a finding may sit in |
+| `crates/snipe-cli/tests/layers.rs` | SR-PACKAGES | the veto's layer check (a different decision from the CLI's) |
+| `crates/snipe-cli/tests/licences.rs` | SR-LAW-2 | how L2 is enforced: the Cargo packages, the npm lockfiles and the build tools |
+| `crates/snipe-cli/tests/dependencies.rs` | SR-LAW-11 | how L11 is enforced: every manifest and lockfile against the ledger in the law's §3 |
+| `crates/snipe-cli/tests/network_fence.rs` | SR-LAW-5 | how L5 is enforced: the network fence (a different decision from the CLI's) |
+| `crates/snipe-cli/tests/consumer_layout.rs` | SR-CONSUMER-LAYOUT | the veto's `init` check against §1's tree (a different decision from the CLI's) |
+| `crates/snipe-cli/tests/promotion.rs` | SR-RULE-AUTHORING | decisions 4 and 6: level 4 and the `stable` gate (a different decision from the CLI's) |
+| `crates/snipe-cli/tests/types.rs` | SR-TYPES | decisions 6, 8, 10 and 12: the type rules on `fixtures/types` through the binary, the dedupe with oxlint, the skip note and the warm-only hook (a different decision from the CLI's) |
 | `fixtures/types` | SR-TYPES | the repo the type rules are checked on, and the TypeScript it pins (L11 §3 D-45) |
 | `scripts/docs-sync.py` | SR-WORK-REGISTRY | its Consequences: `README.md`'s, `USAGE.md`'s and `CHANGELOG.md`'s triggers, checked in CI (W-26) |
 | `scripts/rule-docs.py` | SR-WORK-REGISTRY | `docs/rules/`, one page per rule generated from the rule files, presets and cases, and `llms.txt`, `docs/rules/llms-full.txt` and `docs/rules/rules.json` for agents (W-98); `--check` in CI |
 | `scripts/corpus.py` | SR-RULE-AUTHORING | decision 4: fetches the pinned corpus and runs level 4 per pack (W-20) |
 | `scripts/corpus.json` | SR-RULE-AUTHORING | decision 4: the pinned corpus — repositories, commits, licences, packs |
-| `scripts/ported-rule-demand.py` | SR-RULE-AUTHORING | decision 2: counts who wants each ported rule — public `.codelaw/rules/` by `ported_from:` and the opt-in `port:` issues; maintainer-run with `gh`, never in CI (W-140) |
+| `scripts/ported-rule-demand.py` | SR-RULE-AUTHORING | decision 2: counts who wants each ported rule — public `.snipe/rules/` by `ported_from:` and the opt-in `port:` issues; maintainer-run with `gh`, never in CI (W-140) |
 | `fixtures/port-rule` | SR-RULE-AUTHORING | decision 2: the three recorded ports — ESLint, Pylint, stylelint — as project rules (W-140) |
-| `crates/codelaw-cli/tests/port_rule.rs` | SR-RULE-AUTHORING | decision 2: runs those ports under `codelaw test` and finds a rule by `ported_from:` through the CLI and MCP (a different decision from the CLI's) |
-| `crates/codelaw-cli/tests/laws.rs` | SR-LAW-3 | the fixture matrix and isolation check; it also runs the L4 and L5 checks |
+| `crates/snipe-cli/tests/port_rule.rs` | SR-RULE-AUTHORING | decision 2: runs those ports under `snipe test` and finds a rule by `ported_from:` through the CLI and MCP (a different decision from the CLI's) |
+| `crates/snipe-cli/tests/laws.rs` | SR-LAW-3 | the fixture matrix and isolation check; it also runs the L4 and L5 checks |
 | `fixtures/format` | SR-FORMATTER | decision 10: a before and an after for each Python layout row the formatter owns (W-179) |
 | `fixtures/l3` | SR-LAW-3 | the fixture matrix |
 | `fixtures/css-modules` | SR-MODULE-GRAPH | decision 8: the React app the `css-modules` rules run on |
-| `crates/codelaw-cli/tests/css_modules.rs` | SR-MODULE-GRAPH | decision 8: runs that app, `[css]` and `init` through the binary |
-| `crates/codelaw-cli/tests/tests_for_new_code.rs` | SR-MODULE-GRAPH | decision 9: the test rules of new code and `.codelawignore` on real git repos |
-| `crates/codelaw-cli/tests/codelawignore.rs` | SR-BASELINE | decision 12: `.codelawignore` for every rule on real git repos (W-158) |
+| `crates/snipe-cli/tests/css_modules.rs` | SR-MODULE-GRAPH | decision 8: runs that app, `[css]` and `init` through the binary |
+| `crates/snipe-cli/tests/tests_for_new_code.rs` | SR-MODULE-GRAPH | decision 9: the test rules of new code and `.snipeignore` on real git repos |
+| `crates/snipe-cli/tests/snipeignore.rs` | SR-BASELINE | decision 12: `.snipeignore` for every rule on real git repos (W-158) |
 | `fixtures/flags` | SR-MODULE-GRAPH | decision 11: the repo the feature-flag rules run on — every SDK preset in JS/TS and Python, a two-level wrapper, markers and a registry (W-130) |
-| `crates/codelaw-cli/tests/flags.rs` | SR-MODULE-GRAPH | decision 11: runs that repo through `check`, `fix --unsafe` and `flags accessors` (W-130) |
+| `crates/snipe-cli/tests/flags.rs` | SR-MODULE-GRAPH | decision 11: runs that repo through `check`, `fix --unsafe` and `flags accessors` (W-130) |
 | `fixtures/scss` | SR-LAW-3 | SCSS as a CSS dialect (amended 2026-10-26): the corpus the `css` and `scss` packs hold finding counts on |
-| `crates/codelaw-cli/tests/scss.rs` | SR-LAW-3 | runs that corpus, the `css/*`-quiet-on-Sass check and `format` idempotence through the binary |
-| `crates/codelaw-cli/tests/text_config.rs` | SR-LAW-3 | decision 10: a finding on `package.json` and on the `.nvmrc` line, through `check` in every format, the LSP and the hook |
+| `crates/snipe-cli/tests/scss.rs` | SR-LAW-3 | runs that corpus, the `css/*`-quiet-on-Sass check and `format` idempotence through the binary |
+| `crates/snipe-cli/tests/text_config.rs` | SR-LAW-3 | decision 10: a finding on `package.json` and on the `.nvmrc` line, through `check` in every format, the LSP and the hook |
 | `fixtures/react-no-context` | SR-RULE-PACKS | decision 8: `react/no-context`'s adoption recipe as a repo (W-41) |
 | `fixtures/skills-consumer` | SR-PACKAGES | decision 11: the consumer `smoke.sh` runs `sync-agents` in, from the npm and the PyPI skills package (W-77) |
-| `crates/codelaw-cli/tests/react_no_context.rs` | SR-RULE-PACKS | decision 8: runs that recipe through the binary (a different decision from the CLI's) |
-| `fixtures/perf` | SR-LAW-8 | decision 2: the reference workload's description (the repo itself is generated by `codelaw bench`) |
+| `crates/snipe-cli/tests/react_no_context.rs` | SR-RULE-PACKS | decision 8: runs that recipe through the binary (a different decision from the CLI's) |
+| `fixtures/perf` | SR-LAW-8 | decision 2: the reference workload's description (the repo itself is generated by `snipe bench`) |
 | `perf/budgets.toml` | SR-LAW-8 | decision 1: the budgets file the perf gate reads |
 | `perf/rivals.toml` | SR-CLI-MCP | decision 10: the side-by-side bench's tools, pins and commands (W-99) |
 | `scripts/bench-rivals.py` | SR-CLI-MCP | decision 10: the side-by-side bench, which runs a rival only when L11 ratifies it (W-99) |
@@ -265,28 +265,28 @@ yet is owned by an open `W-nn`.
 | `experiments/guidance-vs-check` | W-102 | no decision yet: the guidance-vs-check experiment — its consumer repo, 20 tasks, harness and scorer; it drives an agent, so it sits outside the engine (L5) and is no governing file (SR-WORK-GOVERNANCE) |
 | `packs` | SR-RULE-PACKS | decisions 2, 3, 7 and 8: the twenty-seven first-party packs' rules, presets and data |
 | `packs/spell` | SR-SPELL | decisions 1, 2, 5 and 6: the spell pack — its presets, rules, generated word data and notices |
-| `crates/codelaw-native/src/spell.rs` | SR-SPELL | decisions 3–5 and 8: the text read, the words and the `spell/*` native rules |
+| `crates/snipe-native/src/spell.rs` | SR-SPELL | decisions 3–5 and 8: the text read, the words and the `spell/*` native rules |
 | `scripts/data-imperatives.py` | SR-RULE-PACKS | decision 20: writes `packs/python/data/python/imperatives.json` from pydocstyle's pinned word lists (L11 §3 D-56); `--check` in CI's lint job (W-180) |
 | `scripts/ruff-moved-names.py` | SR-RULE-PACKS | decision 21: writes `packs/python/data/python/moved-names.json` from Ruff's pinned member lists (L11 §3 D-57); `--check` and `--verify` in CI's lint job (W-181) |
 | `scripts/spell-data.py` | SR-SPELL | decision 6: writes `packs/spell/data/spell/` from the pinned sources (L11 §3 D-42–D-44) |
 | `fixtures/spell` | SR-SPELL | decisions 3–5: one file per L3 language, the typos the rules must report and the words they must not |
-| `crates/codelaw-cli/tests/spell.rs` | SR-SPELL | decisions 3–5: runs that repo through `check` and `fix` (W-103 DoD 3 and 4) |
+| `crates/snipe-cli/tests/spell.rs` | SR-SPELL | decisions 3–5: runs that repo through `check` and `fix` (W-103 DoD 3 and 4) |
 | `scripts/spell-typos.txt` | SR-SPELL | decision 6: the known typos added by hand, merged by `spell-data.py` |
-| `crates/codelaw-cli/src/spell_cmd.rs` | SR-SPELL | decision 7: `codelaw spell learn` (W-112) |
+| `crates/snipe-cli/src/spell_cmd.rs` | SR-SPELL | decision 7: `snipe spell learn` (W-112) |
 | `LICENSE` | SR-PACKAGES | decision 10: the licence every package carries |
 | `packaging` | SR-PACKAGES | decisions 3 and 5: the npm launcher and API, the PyPI module and its maturin build |
 | `packaging/vscode` | SR-EDITOR | decision 4: the thin VS Code extension (SR-PACKAGES decision 6 is how it ships) |
 | `scripts/version.py` | SR-PACKAGES | decision 7: the one version, written and checked everywhere |
 | `scripts/format-parity.py` | SR-FORMATTER | the Prettier/Black parity measurement in its Consequences |
 | `scripts/tailwind-parity.py` | SR-FORMATTER | decision 9: the class sorting measured against prettier-plugin-tailwindcss (W-145) |
-| `crates/codelaw-lang/src/class_lists.rs` | SR-FORMATTER | decision 9: where class lists are written — the one finder the sorter and the `tailwind` rules share (W-145) |
-| `crates/codelaw-native/src/tailwind.rs` | SR-RULE-PACKS | decision 19: the `tailwind` pack's eight native rules (W-145) |
-| `crates/codelaw-semantic/src/py_flow.rs` | SR-PY-FLOW | decisions 1–3: the flow pass — is a name bound on every path to a read (W-174) |
-| `crates/codelaw-native/src/py_scope.rs` | SR-PY-INFERENCE | decision 2: the scope-facts rows — `nonlocal` binding, class-scope reads, f-string names, dummy variables, private members (W-174) |
-| `crates/codelaw-native/src/py_flow.rs` | SR-PY-INFERENCE | decisions 2–3: the rules that read the flow pass, and the loop and generator checks (W-174) |
-| `crates/codelaw-native/src/py_classes.rs` | SR-PY-INFERENCE | decisions 2 and 4: the in-file class table and the hierarchy rows (W-174) |
-| `crates/codelaw-native/src/py_values.rs` | SR-PY-INFERENCE | decision 2: the literal-typing rows (W-174) |
-| `crates/codelaw-native/src/py_confusables.rs` | SR-RULE-PACKS | decision 18: RUF001–RUF003, the three `py/ambiguous-unicode-character-*` rules (W-182) |
+| `crates/snipe-lang/src/class_lists.rs` | SR-FORMATTER | decision 9: where class lists are written — the one finder the sorter and the `tailwind` rules share (W-145) |
+| `crates/snipe-native/src/tailwind.rs` | SR-RULE-PACKS | decision 19: the `tailwind` pack's eight native rules (W-145) |
+| `crates/snipe-semantic/src/py_flow.rs` | SR-PY-FLOW | decisions 1–3: the flow pass — is a name bound on every path to a read (W-174) |
+| `crates/snipe-native/src/py_scope.rs` | SR-PY-INFERENCE | decision 2: the scope-facts rows — `nonlocal` binding, class-scope reads, f-string names, dummy variables, private members (W-174) |
+| `crates/snipe-native/src/py_flow.rs` | SR-PY-INFERENCE | decisions 2–3: the rules that read the flow pass, and the loop and generator checks (W-174) |
+| `crates/snipe-native/src/py_classes.rs` | SR-PY-INFERENCE | decisions 2 and 4: the in-file class table and the hierarchy rows (W-174) |
+| `crates/snipe-native/src/py_values.rs` | SR-PY-INFERENCE | decision 2: the literal-typing rows (W-174) |
+| `crates/snipe-native/src/py_confusables.rs` | SR-RULE-PACKS | decision 18: RUF001–RUF003, the three `py/ambiguous-unicode-character-*` rules (W-182) |
 | `fixtures/tailwind` | SR-RULE-PACKS | decision 19: the Tailwind CSS the provider and the `tailwind` rules are tested on (L11 §3 D-48) |
 | `scripts/format-corpus.py` | SR-FORMATTER | fetches W-141's pinned real-world corpus for the parity measurement |
 | `scripts/law-gate.py` | SR-PACKAGES | decision 11: refuses a release while the engine lacks `format`, `mcp` or `lsp` (L6 decision 3, L7) |
@@ -296,8 +296,8 @@ yet is owned by an open `W-nn`.
 | `scripts/withdraw.sh` | SR-PACKAGES | decision 12 |
 | `scripts/npm-trust.sh` | SR-PACKAGES | decision 11: the one-time npm trusted-publisher setup |
 | `scripts/crash-capture.sh` | SR-PACKAGES | decision 11: a build leg's crash — core, unstripped twin, backtrace (W-169) |
-| `action.yml` | SR-PACKAGES | decision 15: codelaw's GitHub Action (W-97) |
-| `fixtures/migrate` | SR-CLI-MCP | decision 15: the three repos `codelaw migrate` is tested on (W-94) |
+| `action.yml` | SR-PACKAGES | decision 15: snipe's GitHub Action (W-97) |
+| `fixtures/migrate` | SR-CLI-MCP | decision 15: the three repos `snipe migrate` is tested on (W-94) |
 | `fixtures/github-action` | SR-PACKAGES | decision 15: the project CI's `action` job runs the Action on (W-97) |
 | `.github/workflows` | SR-PACKAGES | decision 11: build once in CI, publish as built |
 | `RELEASING.md` | SR-PACKAGES | decision 11: how a release is cut |
@@ -315,30 +315,30 @@ A component may be narrowed to symbols: `` `path::name,name` ``.
 
 | component | describer | why |
 |---|---|---|
-| `crates/codelaw-rules` | SR-RULE-PACKS | pack layout, resolution, presets and precedence (decisions 3–5, 10–14) are the loader's |
-| `crates/codelaw-config/src/packs.rs` | SR-PACK-LOOKUP | decisions 5–7: `[packs]` parsed and checked, and a venv's site-packages folders (W-155) |
-| `crates/codelaw-cli/src/init.rs` | SR-RULE-PACKS | decision 6 is what `codelaw init` does |
-| `crates/codelaw-cli/src/init.rs` | SR-SPELL | decision 1: `init` adds the spell pack and writes and fills the words file (W-112) |
-| `templates/init/.codelaw/spell` | SR-SPELL | decision 7: the words file's template (W-112) |
-| `crates/codelaw-native/src/deps` | SR-RULE-PACKS | decision 15: the manifests, lockfiles, snapshot and version order the dependency rules read |
-| `crates/codelaw-native/src/markers.rs` | SR-CONFIG | decision 11a: the TODO-marker rules, the marker syntax and the dates they judge (W-131) |
-| `crates/codelaw-native/src/test_markers.rs` | SR-CONFIG | decision 11a: the focused- and skipped-test rules and the `SKIP` comment (W-131) |
-| `crates/codelaw-cli/tests/markers.rs` | SR-CONFIG | decision 11a: the markers through the binary (W-131) |
-| `crates/codelaw-engine/src/off_reason.rs` | SR-CONFIG | decision 11c: `codelaw/off-without-reason`, an `"off"` that does not say why (W-158) |
-| `crates/codelaw-cli/tests/config_reason.rs` | SR-CONFIG | decision 11c: `reason` and `require_reason` through the binary (W-158) |
-| `crates/codelaw-cli/src/deps_cmd.rs` | SR-RULE-PACKS | decision 15: what `codelaw deps refresh` reads, sends and writes |
-| `crates/codelaw-cli/src/deps_cmd.rs` | SR-LAW-5 | decision 3: the one command that may use the network |
-| `crates/codelaw-engine/src/suppress.rs` | SR-LINTER | decision 6: the suppression syntax and what it covers |
-| `crates/codelaw-match/src/data.rs` | SR-RULE-FORMAT | decision 3e: the data tree a `target:` rule reads |
-| `crates/codelaw-match/src/target.rs` | SR-RULE-FORMAT | decision 3e: `target:` paths and `assert:` checks |
-| `crates/codelaw-match/src/schema.rs` | SR-RULE-FORMAT | decision 3e: the `schema:` check and its departures from draft-07 |
-| `crates/codelaw-match/src/filters.rs` | SR-RULE-FORMAT | decision 3b: the template filters (map, number, escape, …) and their refusals (W-162) |
-| `crates/codelaw-fix/src/structured.rs` | SR-RULE-FORMAT | decisions 3c and 3e: a `target:` rule's fix steps and their verification |
-| `crates/codelaw-adapters` | SR-ARCHITECTURE | decision 19: the adapter contract (lookup, versions, process handling, cache key) the crate implements |
-| `crates/codelaw-engine/src/adapters.rs` | SR-LINTER | decision 2: which adapters run, the per-tool mapping and the ported-rule dedupe |
-| `crates/codelaw-engine/src/baseline.rs` | SR-BASELINE | decisions 2–6, 8 and 9: the as-of date, the change set, `graph/no-deprecated-usage`, the baseline stage and the `added_by` check |
-| `crates/codelaw-engine/src/codelawignore.rs` | SR-BASELINE | decision 12: `.codelawignore` for every rule — the load, the exemption stage, its line findings and exceptions rows |
-| `crates/codelaw-cli/src/baseline_cmd.rs` | SR-BASELINE | decisions 5 and 6: `baseline add`, `prune`, `check` and `deprecate` |
+| `crates/snipe-rules` | SR-RULE-PACKS | pack layout, resolution, presets and precedence (decisions 3–5, 10–14) are the loader's |
+| `crates/snipe-config/src/packs.rs` | SR-PACK-LOOKUP | decisions 5–7: `[packs]` parsed and checked, and a venv's site-packages folders (W-155) |
+| `crates/snipe-cli/src/init.rs` | SR-RULE-PACKS | decision 6 is what `snipe init` does |
+| `crates/snipe-cli/src/init.rs` | SR-SPELL | decision 1: `init` adds the spell pack and writes and fills the words file (W-112) |
+| `templates/init/.snipe/spell` | SR-SPELL | decision 7: the words file's template (W-112) |
+| `crates/snipe-native/src/deps` | SR-RULE-PACKS | decision 15: the manifests, lockfiles, snapshot and version order the dependency rules read |
+| `crates/snipe-native/src/markers.rs` | SR-CONFIG | decision 11a: the TODO-marker rules, the marker syntax and the dates they judge (W-131) |
+| `crates/snipe-native/src/test_markers.rs` | SR-CONFIG | decision 11a: the focused- and skipped-test rules and the `SKIP` comment (W-131) |
+| `crates/snipe-cli/tests/markers.rs` | SR-CONFIG | decision 11a: the markers through the binary (W-131) |
+| `crates/snipe-engine/src/off_reason.rs` | SR-CONFIG | decision 11c: `snipe/off-without-reason`, an `"off"` that does not say why (W-158) |
+| `crates/snipe-cli/tests/config_reason.rs` | SR-CONFIG | decision 11c: `reason` and `require_reason` through the binary (W-158) |
+| `crates/snipe-cli/src/deps_cmd.rs` | SR-RULE-PACKS | decision 15: what `snipe deps refresh` reads, sends and writes |
+| `crates/snipe-cli/src/deps_cmd.rs` | SR-LAW-5 | decision 3: the one command that may use the network |
+| `crates/snipe-engine/src/suppress.rs` | SR-LINTER | decision 6: the suppression syntax and what it covers |
+| `crates/snipe-match/src/data.rs` | SR-RULE-FORMAT | decision 3e: the data tree a `target:` rule reads |
+| `crates/snipe-match/src/target.rs` | SR-RULE-FORMAT | decision 3e: `target:` paths and `assert:` checks |
+| `crates/snipe-match/src/schema.rs` | SR-RULE-FORMAT | decision 3e: the `schema:` check and its departures from draft-07 |
+| `crates/snipe-match/src/filters.rs` | SR-RULE-FORMAT | decision 3b: the template filters (map, number, escape, …) and their refusals (W-162) |
+| `crates/snipe-fix/src/structured.rs` | SR-RULE-FORMAT | decisions 3c and 3e: a `target:` rule's fix steps and their verification |
+| `crates/snipe-adapters` | SR-ARCHITECTURE | decision 19: the adapter contract (lookup, versions, process handling, cache key) the crate implements |
+| `crates/snipe-engine/src/adapters.rs` | SR-LINTER | decision 2: which adapters run, the per-tool mapping and the ported-rule dedupe |
+| `crates/snipe-engine/src/baseline.rs` | SR-BASELINE | decisions 2–6, 8 and 9: the as-of date, the change set, `graph/no-deprecated-usage`, the baseline stage and the `added_by` check |
+| `crates/snipe-engine/src/snipeignore.rs` | SR-BASELINE | decision 12: `.snipeignore` for every rule — the load, the exemption stage, its line findings and exceptions rows |
+| `crates/snipe-cli/src/baseline_cmd.rs` | SR-BASELINE | decisions 5 and 6: `baseline add`, `prune`, `check` and `deprecate` |
 | `scripts/check-work-system.py` | SR-WORK-OWNERSHIP | decision 2: its `owns:` ↔ Ownership-table check |
 | `scripts/check-work-system.py` | SR-WORK-REGISTRY | decisions 5–8: its registry check |
 | `scripts/check-work-system.py` | SR-WORK-ARCHIVE | decision 1: its one-`archive/` check |

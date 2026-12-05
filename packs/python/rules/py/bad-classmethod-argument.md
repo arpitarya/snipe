@@ -13,7 +13,7 @@ The first parameter of a `@classmethod` is named `cls`.
 
 **Why:** The convention tells readers what the parameter holds.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $P

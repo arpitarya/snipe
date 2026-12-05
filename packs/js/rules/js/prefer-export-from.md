@@ -12,7 +12,7 @@ An imported binding exported again — `export default x`, `export { x as y }`, 
 
 **Why:** A re-export written as one statement says what it is, and the module needs no local binding for it.
 
-```codelaw
+```snipe
 native: js/prefer-export-from
 ```
 

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `read_table` is `read_csv` with a tab separator; writing `sep='\t'` says so.
 
-```codelaw
+```snipe
 match:
   pattern: pd.read_table($$$A)
   any:

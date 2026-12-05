@@ -12,7 +12,7 @@ Under the `v` flag, a `\q{…}` string of one character is written in the class 
 
 **Why:** The string literal adds nothing.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-string-literal
 ```
 

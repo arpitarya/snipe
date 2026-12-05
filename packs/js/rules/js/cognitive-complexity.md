@@ -15,7 +15,7 @@ Cognitive complexity (SonarSource's measure) adds one for each break in the line
 
 **Why:** Nesting costs a reader more than length; the measure tracks that.
 
-```codelaw
+```snipe
 native: js/cognitive-complexity
 ```
 

@@ -14,7 +14,7 @@ A `[label]: url` definition is referred to by some link or image, and no label i
 
 **Why:** A definition nothing uses is dead text that goes stale, and only the first of two definitions counts, so the second one misleads.
 
-```codelaw
+```snipe
 native: md/link-image-reference-definitions
 ```
 

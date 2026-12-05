@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** A `Map` is built for lookups by key, keeps the keys' order and has no inherited keys; an object used only like one hides that behind property syntax.
 
-```codelaw
+```snipe
 native: js/prefer-map-from-entries
 ```
 

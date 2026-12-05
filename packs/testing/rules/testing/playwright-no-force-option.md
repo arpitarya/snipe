@@ -14,7 +14,7 @@ An action is not given `force: true`. The suggested edit removes the option.
 
 **Why:** `force` skips the actionability checks — visible, enabled, not covered — so the test clicks what a user could not.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

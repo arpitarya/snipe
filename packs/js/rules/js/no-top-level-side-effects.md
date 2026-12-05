@@ -14,7 +14,7 @@ In a module with a runtime export (not `export {}` or type-only exports) and no 
 
 **Why:** Importing a module for one export should not change the program for everyone else; such changes depend on import order and break tree-shaking.
 
-```codelaw
+```snipe
 native: js/no-top-level-side-effects
 ```
 

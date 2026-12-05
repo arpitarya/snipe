@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** Python calls `__bytes__` for a builtin operation and raises `TypeError` when the value has the wrong type.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   has: {nthChild: 1, any: [{kind: integer}, {kind: float}, {kind: 'true'}, {kind: 'false'}, {kind: none}, {kind: list}, {kind: dictionary}, {kind: tuple}, {kind: string, not: {regex: '^[bB]'}}]}

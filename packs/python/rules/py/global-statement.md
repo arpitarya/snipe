@@ -14,7 +14,7 @@ A function does not rebind module variables with `global`.
 
 **Why:** Global state changed from inside functions makes the program's behaviour depend on call order.
 
-```codelaw
+```snipe
 match:
   kind: global_statement
   inside: {kind: function_definition, stopBy: end}

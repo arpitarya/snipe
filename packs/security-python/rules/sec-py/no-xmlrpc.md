@@ -15,7 +15,7 @@ An `xmlrpc` client or server is not created without `defusedxml.xmlrpc.monkey_pa
 
 **Why:** `xmlrpc` parses XML with the standard parser, so a crafted request or response carries an entity expansion bomb or reads files (CWE-776).
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

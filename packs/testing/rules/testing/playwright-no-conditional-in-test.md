@@ -15,7 +15,7 @@ A test body has no `if`, `switch` or `? :`: each test runs one path. The Playwri
 
 **Why:** A test that branches checks different things on different runs; a failure is harder to trace and a path can go untested.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -13,7 +13,7 @@ Every token of a `role` written as a string is a WAI-ARIA, DPUB-ARIA or Graphics
 
 **Why:** An unknown role is ignored, and the element is announced as whatever it was before — usually not what the author meant.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^role=["'']'

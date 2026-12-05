@@ -1,6 +1,6 @@
 ---
 type: Registry
-description: "L11's list: every third-party dependency codelaw uses, one row per ratification unit, with its status. Nothing outside this list may be used."
+description: "L11's list: every third-party dependency snipe uses, one row per ratification unit, with its status. Nothing outside this list may be used."
 governed_by: SR-LAW-11
 governed_by_path: records/0013_LAW-11-no-dependencies.md
 ---
@@ -9,15 +9,15 @@ governed_by_path: records/0013_LAW-11-no-dependencies.md
 
 # DEPENDENCIES — every dependency, and whether the decider has ratified it
 
-**Ruled 2026-10-26** (the decider, by voice, one card per unit): 29 ratified; `strsim`, `anyhow` and `postcard` were replaced by codelaw's own code and removed (W-67, 2026-10-26) — `strsim` and `anyhow` still appear in `Cargo.lock` only as part of the ratified trees of `clap` and `markup_fmt`. Each ratification accepts the unit's transitive tree as pinned in `Cargo.lock` / `package-lock.json` that day (L11 decision 4).
+**Ruled 2026-10-26** (the decider, by voice, one card per unit): 29 ratified; `strsim`, `anyhow` and `postcard` were replaced by snipe's own code and removed (W-67, 2026-10-26) — `strsim` and `anyhow` still appear in `Cargo.lock` only as part of the ratified trees of `clap` and `markup_fmt`. Each ratification accepts the unit's transitive tree as pinned in `Cargo.lock` / `package-lock.json` that day (L11 decision 4).
 
 **The rule is [L11](records/0013_LAW-11-no-dependencies.md):** no dependency unless ratified here by name. Statuses: `pending` (today's pin, awaiting the decider) · `ratified YYYY-MM-DD` (with his words) · `remove` (a work item replaces it).
 
-**Already dependency-free:** the published `codelaw` packages on npm and PyPI (zero runtime dependencies; the npm one names only its own `@codelaw/cli-*` binaries), every rule pack and dev-server plugin; the skills package's one dependency is codelaw itself (D-35); and every script in `scripts/` and `.claude/hooks/` (Python standard library only).
+**Already dependency-free:** the published `snipe` packages on npm and PyPI (zero runtime dependencies; the npm one names only its own `@snipe/cli-*` binaries), every rule pack and dev-server plugin; the skills package's one dependency is snipe itself (D-35); and every script in `scripts/` and `.claude/hooks/` (Python standard library only).
 
-## Rust — compiled into the `codelaw` binary (runtime)
+## Rust — compiled into the `snipe` binary (runtime)
 
-| id | unit | crates | what it does for codelaw | pin | crates incl. transitive | status |
+| id | unit | crates | what it does for snipe | pin | crates incl. transitive | status |
 |---|---|---|---|---|---|---|
 | D-01 | **Biome** | `biome_formatter`, `biome_languages`, `biome_js_parser`, `biome_js_formatter`, `biome_json_parser`, `biome_json_formatter`, `biome_css_parser`, `biome_css_formatter` | formats JS, TS, JSX, JSON, CSS | git `0b4c11f` (Biome 2.5.15) | 133 | ratified 2026-10-26 — *"Ratify."* |
 | D-02 | **Ruff** | `ruff_formatter`, `ruff_python_formatter`, `ruff_python_parser`, `ruff_python_ast`, `ruff_text_size` | formats Python | `=0.0.18` | 165 | ratified 2026-10-26 — *"Ratify."* |
@@ -29,7 +29,7 @@ governed_by_path: records/0013_LAW-11-no-dependencies.md
 | D-08 | **dprint Markdown** | `dprint-plugin-markdown`, `dprint-core` | formats Markdown | `=0.26.0` | 23 | ratified 2026-10-26 — *"Ratify."* |
 | D-09 | **markup_fmt** | `markup_fmt` | formats HTML | `=0.27.6` | 12 | ratified 2026-10-26 — *"Ratify."* |
 | D-10 | **serde** | `serde`, `serde_json` | reads and writes JSON and Rust data everywhere | 1.0.229 / 1.0.154 | 16 | ratified 2026-10-26 — *"Ratify."* |
-| D-11 | **toml** | `toml`, `toml_edit` | reads `codelaw.toml`; edits it keeping the user's formatting | 1.1.8 / 0.25.17 | 19 | ratified 2026-10-26 — *"Ratify."* |
+| D-11 | **toml** | `toml`, `toml_edit` | reads `snipe.toml`; edits it keeping the user's formatting | 1.1.8 / 0.25.17 | 19 | ratified 2026-10-26 — *"Ratify."* |
 | D-12 | **serde-saphyr** | `serde-saphyr` | reads YAML for the data rules | 2.0.0 | 28 | ratified 2026-10-26 — *"Ratify."* |
 | D-13 | **pulldown-cmark** | `pulldown-cmark` | reads rule files (Markdown) | 0.13.4 | 4 | ratified 2026-10-26 — *"Ratify."* |
 | D-14 | **clap** | `clap` | command-line parsing | 4.6.7 | 21 | ratified 2026-10-26 — *"Ratify."* |
@@ -53,7 +53,7 @@ governed_by_path: records/0013_LAW-11-no-dependencies.md
 
 | id | unit | scope | what it does | pin | status |
 |---|---|---|---|---|---|
-| D-27 | **vscode-languageclient** | runtime | connects VS Code to `codelaw lsp` | 9.0.1 | ratified 2026-10-26 — *"Ratify."* |
+| D-27 | **vscode-languageclient** | runtime | connects VS Code to `snipe lsp` | 9.0.1 | ratified 2026-10-26 — *"Ratify."* |
 | D-28 | **typescript, @types/node, @types/vscode** | dev | compile the extension | 5.6.3 / 20.17.6 / 1.82.0 | ratified 2026-10-26 — *"Ratify."* |
 
 ## Python packaging
@@ -66,7 +66,7 @@ governed_by_path: records/0013_LAW-11-no-dependencies.md
 
 | id | unit | package that depends on it | what it does | pin | status |
 |---|---|---|---|---|---|
-| D-35 | **codelaw** (codelaw's own engine, on npm and PyPI) | the skills package: `@codelaw/skills` (`"dependencies": { "codelaw": "<version>" }`) and `codelaw-skills` (`Requires-Dist: codelaw==<version>`) | the engine the agent files were written for; installing the skills package brings it (W-77; [SR-PACKAGES](records/0107_packages.md) decision 3b) | exactly the skills package's own version, generated by `scripts/package.py` | ratified 2026-10-27 — the decider's W-77 ruling: *"it will have a hard dependency on code law"*, at *"the exact same version"*. codelaw's own package, so it brings no third-party code; `scripts/package.py check` refuses any other dependency on any published package |
+| D-35 | **snipe** (snipe's own engine, on npm and PyPI) | the skills package: `@snipe/skills` (`"dependencies": { "snipelint": "<version>" }`) and `snipe-skills` (`Requires-Dist: snipe==<version>`) | the engine the agent files were written for; installing the skills package brings it (W-77; [SR-PACKAGES](records/0107_packages.md) decision 3b) | exactly the skills package's own version, generated by `scripts/package.py` | ratified 2026-10-27 — the decider's W-77 ruling: *"it will have a hard dependency on snipe"*, at *"the exact same version"*. snipe's own package, so it brings no third-party code; `scripts/package.py check` refuses any other dependency on any published package |
 
 ## Grammar tooling — by hand, when a vendored grammar changes
 
@@ -94,7 +94,7 @@ governed_by_path: records/0013_LAW-11-no-dependencies.md
 
 ## The ledger — what the CI check compares (W-65)
 
-`crates/codelaw-cli/tests/dependencies.rs` reads this block. Per unit: `members` are the crates, packages, actions or tools the unit covers (action names lower-case); `tree` is its transitive set as ratified, each package as `name@major` (`name@0.minor` below 1.0) — a patch or minor bump passes, a new package or a new major fails (L11 decision 4). `own` is code codelaw wrote itself, not a dependency. After the decider ratifies a unit again, regenerate with `CODELAW_DEPS_PRINT=1 cargo test -p codelaw-cli --test dependencies print_ledger -- --nocapture` and paste the output over the block. A removed unit's lines go with its row (W-67).
+`crates/snipe-cli/tests/dependencies.rs` reads this block. Per unit: `members` are the crates, packages, actions or tools the unit covers (action names lower-case); `tree` is its transitive set as ratified, each package as `name@major` (`name@0.minor` below 1.0) — a patch or minor bump passes, a new package or a new major fails (L11 decision 4). `own` is code snipe wrote itself, not a dependency. After the decider ratifies a unit again, regenerate with `SNIPE_DEPS_PRINT=1 cargo test -p snipe-cli --test dependencies print_ledger -- --nocapture` and paste the output over the block. A removed unit's lines go with its row (W-67).
 
 <!-- l11-ledger:begin -->
 ```text

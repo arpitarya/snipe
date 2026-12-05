@@ -13,7 +13,7 @@ Membership in a one-item literal, `x in (y,)` or `x in [y]`, is written `x == y`
 
 **Why:** A one-item collection is just a comparison.
 
-```codelaw
+```snipe
 match:
   kind: comparison_operator
   any:

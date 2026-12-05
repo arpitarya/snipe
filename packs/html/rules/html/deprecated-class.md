@@ -15,7 +15,7 @@ A class named in `classes` isn't used: the option maps each deprecated class to 
 
 **Why:** A design system retires classes as it changes.
 
-```codelaw
+```snipe
 native: html/deprecated-class
 ```
 

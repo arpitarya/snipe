@@ -13,7 +13,7 @@ A tag in a test's `{ tag: … }` details starts with `@`: `{ tag: "@smoke" }`. T
 
 **Why:** Playwright refuses a tag without the `@`, and `--grep @smoke` would not find it.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

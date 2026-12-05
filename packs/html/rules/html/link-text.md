@@ -15,7 +15,7 @@ A link with `href` has text that says where it goes: content, an image with `alt
 
 **Why:** Screen readers announce a link by its text; without it the user hears only "link".
 
-```codelaw
+```snipe
 native: html/link-text
 ```
 

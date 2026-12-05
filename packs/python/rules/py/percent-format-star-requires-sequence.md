@@ -14,7 +14,7 @@ A `%` format string using `*` for a width or precision is applied to a tuple.
 
 **Why:** The `*` takes its value from the next positional argument, which a mapping doesn't have.
 
-```codelaw
+```snipe
 native: py/percent-format-star-requires-sequence
 ```
 

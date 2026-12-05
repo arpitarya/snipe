@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The built-ins need no library and say the same thing.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   any:

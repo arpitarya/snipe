@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `copy.copy` of `os.environ` shares the underlying environment, so changes to the copy change the process environment.
 
-```codelaw
+```snipe
 match:
   pattern: copy.copy(os.environ)
 message: "Use `os.environ.copy()`"

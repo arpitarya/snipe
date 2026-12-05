@@ -15,7 +15,7 @@ A package's `__init__.py` defines no functions or classes.
 
 **Why:** Code in `__init__.py` runs on every import of the package and is hard to find; a submodule is clearer.
 
-```codelaw
+```snipe
 match:
   any: [{kind: function_definition}, {kind: class_definition}, {kind: decorated_definition}]
   inside: {kind: module}

@@ -13,7 +13,7 @@ A plain method (no `@staticmethod`) has at least one parameter.
 
 **Why:** Calling it on an instance passes the instance, and the call raises TypeError.
 
-```codelaw
+```snipe
 match:
   kind: parameters
   regex: '^\(\s*\)$'

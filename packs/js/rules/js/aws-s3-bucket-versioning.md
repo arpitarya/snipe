@@ -13,7 +13,7 @@ An AWS CDK `Bucket` is not created with `versioned: false`.
 
 **Why:** Without versions, an accidental or malicious overwrite is final.
 
-```codelaw
+```snipe
 match:
   kind: pair
   has:

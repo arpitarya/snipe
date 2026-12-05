@@ -2,7 +2,7 @@
 # loc	sha	decoder	[k=v ...]
 README.md	a3ecd852a3a9cd637283b8b6eaae9bea7c828b32	prose
 archive/DEPENDENCIES.md	5f61466e6adab030597fe48df0e7209792550a85	prose	archived=true
-archive/README.md	68205e001b38c3c526c7394e9c7816b513207912	prose	archived=true
+archive/README.md	6c196b660debd40513619bca0756ea14d6d1ac04	prose	archived=true
 archive/bootstrap/WORK-SYSTEM.md	596ed34d20a3476fd702bfd021200e94eb35b91e	prose	archived=true
 archive/open/W-01-rule-pack-records.md	78910b43392f62d75923d781051e226450ef67a2	prose	archived=true
 archive/open/W-02-engine-p0.md	d973a1d8002070f691a826554ca3ee503ea8e0b3	prose	archived=true
@@ -57,6 +57,7 @@ archive/open/W-139-rule-parity-build.md	a69aac94af87dfa17632e6d10d1ab6fb98c7e08b
 archive/open/W-14-adapters.md	835cc6cdc4e5f3cf10aa303958600f53f207393a	prose	archived=true
 archive/open/W-140-port-rule-on-demand.md	51f580937408cc1ecfc52c50645d29c67a62b819	prose	archived=true
 archive/open/W-141-formatter-parity.md	0f35c3f7216123788b5efa0bef7fade32c857339	prose	archived=true
+archive/open/W-143-vue-svelte-astro-graphql.md	936c98d11982d8d3909b4eb9cb9eda9c7d3e3833	prose	archived=true
 archive/open/W-144-rule-parity-round-2.md	371afca5fe5126af401dff142eca6868ecce2fbb	prose	archived=true
 archive/open/W-145-tailwind-pack-and-class-sorting.md	52475cf5e036d8ec35d7be6c451295c0d7ab81e6	prose	archived=true
 archive/open/W-146-pr-hygiene.md	484f1b554f243ed22146fc743084b2dbf7c81096	prose	archived=true
@@ -72,7 +73,7 @@ archive/open/W-154-release-0-4-3.md	515389756945a24c932f71b50775bf139404b919	pro
 archive/open/W-155-pack-lookup.md	a54aa587bf4db42505599d4c56ca01f290f791b2	prose	archived=true
 archive/open/W-156-fix-ladder.md	7618626ef9c2b96b5cccc1b979053464a60f5754	prose	archived=true
 archive/open/W-157-config-completion.md	26b81aadd2cfdea431d394b85b36dd8c47cd7e76	prose	archived=true
-archive/open/W-158-codelawignore-every-rule.md	46810cb00ddf5577e26ed2aee8f295beb62ad7b1	prose	archived=true
+archive/open/W-158-snipeignore-every-rule.md	46810cb00ddf5577e26ed2aee8f295beb62ad7b1	prose	archived=true
 archive/open/W-159-session-cleanup.md	288cfb7cb648a7063b5d6ecbb1138f0be6f24f82	prose	archived=true
 archive/open/W-16-commands-and-api.md	f99ffb98fe5336c4c808f83ab72408a9e7274331	prose	archived=true
 archive/open/W-160-session-cleanup.md	24d5e7d7f87ef6766da4f010e7569d5a6d0e6df9	prose	archived=true
@@ -83,9 +84,11 @@ archive/open/W-164-readme-opening.md	57f72c639544811717690d426951e432383594ca	pr
 archive/open/W-165-stale-branches.md	f616b0504c3afdd383d2c6369c9068eb96213913	prose	archived=true
 archive/open/W-166-save-behaviour-and-targets-build.md	59abc0523fce537894babe9994b95234e22e47d7	prose	archived=true
 archive/open/W-168-graph-scale-measurement.md	d2ed321ec181ccbaaabb4a2b1d593650efe027a5	prose	archived=true
+archive/open/W-169-rules-lint-segfault.md	46d292b684fe43eb320accbc5d7130934d5045ab	prose	archived=true
 archive/open/W-17-engine-defects.md	99f9310167332d517139592c90a8b75dbcf51258	prose	archived=true
 archive/open/W-170-lsp-config-completion-tests.md	e385758554e22ecc00da5f406106752470382c88	prose	archived=true
 archive/open/W-171-session-cleanup.md	5048a6abb6a3d04862781edc00a82917e22c876f	prose	archived=true
+archive/open/W-172-l8-budgets-over-on-main.md	cce5b6edc5bc00c6e2f1cb188366bcdee0cc44a1	prose	archived=true
 archive/open/W-173-zip-advisories.md	4a0f061c9b66d29cb25b5aed37a75ac738371788	prose	archived=true
 archive/open/W-174-python-inference.md	56873482d6fcabe2d84ebf125c598cf07b12da30	prose	archived=true
 archive/open/W-175-js-module-graph-rules.md	d7aab87e539d758781db058de0fb0995ff3cb9d0	prose	archived=true
@@ -104,6 +107,7 @@ archive/open/W-187-stdlib-deprecations.md	b8e73cecec0aefbc11bd8e92a189c1d059d6e7
 archive/open/W-19-performance-budgets.md	f7c9ab912b0c9dedb8498c110e7d0b2ea736c7fd	prose	archived=true
 archive/open/W-190-using-declarations.md	d92806724ebe7b16d995f53a2088dde076511f64	prose	archived=true
 archive/open/W-191-graph-records.md	f0d50d7b47c7152fe5b723e1b2a0542ae63739ee	prose	archived=true
+archive/open/W-192-defaults-on-and-off.md	189e65ed95bb3bf1bc0ccbed0dfc6834f5962af6	prose	archived=true
 archive/open/W-193-ruff-tail.md	fe4b7a417a6c09b945c39fd0be42dc975962a1f4	prose	archived=true
 archive/open/W-194-pylint-tail.md	1f0178c7f4cdee534d64750a299a0cae8936c7da	prose	archived=true
 archive/open/W-195-js-tail.md	32efbc19b3a0ba58829fc599d5e26c6ae27ae71c	prose	archived=true
@@ -139,7 +143,7 @@ archive/open/W-44-watch-mode.md	1cbdd8efccdea0f30719f6dc73dcd99bf4269092	prose	a
 archive/open/W-45-ci-report-formats.md	c3711ee2214510c731cc760118b71201b920a443	prose	archived=true
 archive/open/W-46-exceptions-report.md	3b9c5eaee10c8e8b1a5ea4fab30a518edee6cd88	prose	archived=true
 archive/open/W-47-baseline-burn-down.md	4516c7a23c1c0d964b6044cc60ca9c376bf60892	prose	archived=true
-archive/open/W-48-codelaw-migrate.md	7af5bc89c26ab90218b682979582f19531841dc3	prose	archived=true
+archive/open/W-48-snipe-migrate.md	7af5bc89c26ab90218b682979582f19531841dc3	prose	archived=true
 archive/open/W-49-dev-server-plugins.md	40427e6f5fd51c847fa480b4ac5bacc36cbb8cd8	prose	archived=true
 archive/open/W-50-git-hooks.md	516ada6a79bd8033dc44fa9f48f19a99b7f25cf4	prose	archived=true
 archive/open/W-51-scheduled-autofix-pr.md	b586f7e09286661eeb2eb514ee538e2cbe9117a5	prose	archived=true
@@ -155,7 +159,7 @@ archive/open/W-60-consumer-templates.md	14e1fa349fc2f760a7ef63f612d5483a041094e5
 archive/open/W-61-max-lines-html-css.md	147118a7316deb71b80e9282b45d51fad532c85f	prose	archived=true
 archive/open/W-62-scss-support.md	3756bbde8655a291e1c25d14e263e1b21688dc4c	prose	archived=true
 archive/open/W-63-css-modules.md	ee92b7b92461ce18677477db38bb55cfebfefeb1	prose	archived=true
-archive/open/W-64-codelaw-pre-commit-mirror.md	6d536b8f48f023b40b37b4518fb7cec20794e650	prose	archived=true
+archive/open/W-64-snipe-pre-commit-mirror.md	6d536b8f48f023b40b37b4518fb7cec20794e650	prose	archived=true
 archive/open/W-65-dependency-check.md	fecbdc138f66645136c7bc6988a8b3ae53786ba9	prose	archived=true
 archive/open/W-66-ratify-dependencies.md	211e8ee9821c68b7bd2fc9c0433b4c2b00c29a8a	prose	archived=true
 archive/open/W-67-replace-three-dependencies.md	a1c65ee713de6df5b46c65319a56a3014b01ba02	prose	archived=true
@@ -179,7 +183,7 @@ archive/open/W-89-pypi-day-4.md	8757ca9ddd0c9164f362a0dce00296e296082113	prose	a
 archive/open/W-90-l11-holds-the-dependency-list.md	ac5be977810a3e51ed68a08d7e03aa740bc511e6	prose	archived=true
 archive/open/W-91-fux-auto-bump.md	12d45ce71f4250265340f26471d29f45f89bc7f7	prose	archived=true
 archive/open/W-93-hook-pre-and-brief.md	359bf07d30fb067580461420317d98fd984c03bc	prose	archived=true
-archive/open/W-94-codelaw-migrate.md	5e26616b6047c3b49cf816632d492ea735ab155e	prose	archived=true
+archive/open/W-94-snipe-migrate.md	5e26616b6047c3b49cf816632d492ea735ab155e	prose	archived=true
 archive/open/W-96-agent-format-autodetect.md	19a2dd830226a00a4b98c117632520f291d0395a	prose	archived=true
 archive/open/W-97-github-action.md	72b4e2fee2b2988d7094b0ae7b1b834f42347869	prose	archived=true
 archive/open/W-98-llms-txt.md	7342916abfb13bde680ca9e3d9ab174a59207f8a	prose	archived=true
@@ -188,7 +192,7 @@ docs/DESIGN.md	81b75926db1dbb92386c6346a5a71605a78107a4	prose
 docs/GLOSSARY.md	44e6c5c42ae2ac77d4074726f22a476ddaf7c4b2	prose
 docs/brand/README.md	6a6acdd129f71c43395f10d99a029d9d528a7b64	prose
 docs/design/editor/README.md	7e1315e631a26fea85e5ef20b6140244a5ab387b	prose
-docs/rules/README.md	971523d39c2986f5a71a111b357365f42b65183f	prose
+docs/rules/README.md	aa3526286f8a20a3fc49b5ff6da47ca49ae7fc3e	prose
 docs/rules/airflow/airflow-dag-no-schedule-argument.md	554b4660352ff0610f048626b9ff94ffba65a072	prose
 docs/rules/airflow/airflow-task-branch-as-short-circuit.md	8ce8175e00abd84680512a84a11d9db0e14eeacc	prose
 docs/rules/airflow/airflow-task-implicit-multiple-outputs.md	4ddb25e6ea1da7c93e1d90f9bb14448c00b72ede	prose
@@ -357,7 +361,7 @@ docs/rules/css/value-no-vendor-prefix.md	863cf5044b493d6d82d9f48fa4ce5ec42ec407d
 docs/rules/data/codeowners-coverage.md	9b86b87a20911f83ab60240773ba98b7cbade865	prose
 docs/rules/data/flag-registry.md	9afb96e463512f855f251e452d5cd98604138b94	prose
 docs/rules/data/key-name-casing.md	b8dd034ef20d865488bd45dd0bdb20c800db1962	prose
-docs/rules/defaults.md	a64cdbed1d2bb3a56326105e03885186f8431eb9	prose
+docs/rules/defaults.md	c64dadac21bc8b801186d3669c92fa3ec1c1d91e	prose
 docs/rules/defaults/airflow.md	3a397cc1064df14ef77def777fd189dad5833faa	prose
 docs/rules/defaults/css-modules.md	98694a37014ff96c72a87a489dfdf635051b5c44	prose
 docs/rules/defaults/css.md	43a1a44b68452b171c70f92364338552bc2d5af2	prose
@@ -366,13 +370,13 @@ docs/rules/defaults/deps.md	994483f8f3a3b4c25bd05152d5cd662352883ab1	prose
 docs/rules/defaults/django.md	515433a6186d8a56d6c2474fdf3628040e7f3ebc	prose
 docs/rules/defaults/fastapi.md	8fd67a197c31edbcc9ffbc093b580a3ce16710a2	prose
 docs/rules/defaults/html.md	9b445a199c385b66afe66cea5081e1a01b4d2c16	prose
-docs/rules/defaults/js.md	cd6416796192646d738816043c9cb8808db12b0b	prose
+docs/rules/defaults/js.md	a34c27bf11b138f3432f15bc0fa3601bdae2e4ab	prose
 docs/rules/defaults/nextjs.md	c2781a3fedbfcf48ca4176ecf98a394865b0f531	prose
 docs/rules/defaults/node.md	5b79853ca74ea516ae7c45cbfd01482deb4424f3	prose
 docs/rules/defaults/numpy.md	3910e2d9ebed3fd79a098375ede4dd304466ecc3	prose
 docs/rules/defaults/pandas.md	4e523fa1f23bcaa12d0feaae8e7740f0271a16c1	prose
 docs/rules/defaults/python.md	443df0a9be76b79b8df6574a06a05e036bfac7c7	prose
-docs/rules/defaults/react.md	ad7a10d7c8170a36de539ae590aa119948070a71	prose
+docs/rules/defaults/react.md	ab84cc43381e1a568097194a9f87b0a744149155	prose
 docs/rules/defaults/redux-toolkit.md	6b6673d655066b9b380f63296a03c9167462c007	prose
 docs/rules/defaults/scss.md	097783438e27d9478d660ef1e4a0b530b3a3f505	prose
 docs/rules/defaults/security-html.md	03c58529844b190f96e4822fa9edba2b02a985a8	prose
@@ -384,7 +388,7 @@ docs/rules/defaults/stencil.md	4d5191c19949ff8e0387d4d4ff648d6942ead293	prose
 docs/rules/defaults/tailwind.md	8ed9ca0312d65ee34daf99d45770db9ee70e3cc5	prose
 docs/rules/defaults/tanstack-query.md	61909d7a14307e6595ea34ad506b88b2af109da9	prose
 docs/rules/defaults/testing.md	5f12cbb377c54273a93a8b7f00d967e68e0f6226	prose
-docs/rules/defaults/ts.md	0bdfad540e3066f5cf75c60b81870d76b8a7a3bb	prose
+docs/rules/defaults/ts.md	957612e9ddb275c2364a2d8b22c7ed87539a893a	prose
 docs/rules/deps/incomplete-scan.md	39e19c0253d07692ad24186f1d338b0a9346bb4a	prose
 docs/rules/deps/licence.md	cea60af359751452945326a2c4b3d7b85b88f7ac	prose
 docs/rules/deps/lockfile-sync.md	51dca5280b04acba7b3f2da2e36c8e43784d16e4	prose
@@ -730,7 +734,7 @@ docs/rules/js/jsdoc-valid-types.md	d368274b2baa6b1fedbb3da90d4606d410d55ed8	pros
 docs/rules/js/label-position.md	0835844bda7693741989aa04497d3500deebaa00	prose
 docs/rules/js/link-with-target-blank.md	9244e8a47329978f470cbfbc6653263407c747b9	prose
 docs/rules/js/logical-assignment-operators.md	f95f6c23fdf940dac2a232dc5b3c3d30432f4ee2	prose
-docs/rules/js/match-all-needs-global.md	de93363d25d5c55bbd230f1869d71716df61767e	prose
+docs/rules/js/match-all-needs-global.md	d2d8b96cd9eced9bf339939d24e16f3f6fe1ec1d	prose
 docs/rules/js/max-classes-per-file.md	a939800a0bc0c55fb216993270325b114c002901	prose
 docs/rules/js/max-depth.md	6b172d0f70940ed9264517dac5ed010c0ea25d23	prose
 docs/rules/js/max-lines-per-function.md	6795f9bb1314d9fd16253374adc098228807634c	prose
@@ -759,7 +763,7 @@ docs/rules/js/no-array-concat-in-loop.md	bcd529d31b1deb31106509651c7895d651ef3cb
 docs/rules/js/no-array-fill-with-reference-type.md	9dc61faf9717cf905b2109165e284aae447a31f8	prose
 docs/rules/js/no-array-from-fill.md	6b6f92b4cfb54d40531f56a404abd70d94744e8b	prose
 docs/rules/js/no-array-front-mutation.md	7720b6f4dc3cd7271100880df5abc356175fe100	prose
-docs/rules/js/no-array-method-on-arguments.md	3a7589b2ebcd8b1e9a633b779d0bf7f595b8e614	prose
+docs/rules/js/no-array-method-on-arguments.md	2a031815f565858a14b78f27e90f70d1e34bd0f5	prose
 docs/rules/js/no-array-method-this-argument.md	41e0cbf2d2aee5f182917df84a97cd2b77ec530b	prose
 docs/rules/js/no-array-reduce.md	4c046493f6b248e3ea30807773010b325464c58d	prose
 docs/rules/js/no-array-reverse.md	36cebbf8a46b90e5e7b11e47af3aaf0b611fdd99	prose
@@ -779,12 +783,12 @@ docs/rules/js/no-boolean-sort-comparator.md	7fda6d1bfc06686ef88eb33063ee63654de0
 docs/rules/js/no-break-in-nested-loop.md	8b92bd76a2c4d7d169e73f60bb6c63adcf8782c5	prose
 docs/rules/js/no-built-in-override.md	68c0a150f655d368c3114653f8a24dab52bf1ca3	prose
 docs/rules/js/no-bun-modules.md	c0be9025a96b793ca7b9efb1c12b8fd0369b8917	prose
-docs/rules/js/no-caller.md	f9ecefe4f3629e8c286fef6893394fe1731285ad	prose
+docs/rules/js/no-caller.md	5424f1c97823124203628d1397a9cd2b5761a243	prose
 docs/rules/js/no-canvas-to-image.md	a3144b7acebf411e8439fcff77baaf9319f8cb68	prose
 docs/rules/js/no-case-declarations.md	fcbd990b94c373946dbf218ea48ba4533541bae4	prose
 docs/rules/js/no-case-label-in-switch.md	335e57ba583bab1e13e7c8454f13a7b2c2b4df08	prose
 docs/rules/js/no-chained-comparison.md	8912a61b9d0c3b529b625ab62faef1d95e13f8b4	prose
-docs/rules/js/no-char-at-multichar-compare.md	3621d62007a2c0e452fd3eb3b71132d5b093b803	prose
+docs/rules/js/no-char-at-multichar-compare.md	f8465ee5197b41518456a0dc7832995a45da87e9	prose
 docs/rules/js/no-class-assign.md	6cddf78a37c64484b40ad46ae22068b3a6e674be	prose
 docs/rules/js/no-clear-text-protocols.md	2f6372c041e97379b3f62761e1f7e85d494e7e5e	prose
 docs/rules/js/no-code-after-done.md	3b564a14aaa30787efca5397f656575969b99996	prose
@@ -851,7 +855,7 @@ docs/rules/js/no-eq-null.md	c4f9313559214a395e7ed502039e5139c79b6a7b	prose
 docs/rules/js/no-equals-in-for-termination.md	99a6c3c2868968ff0b0e255541705b1cf0b9e23e	prose
 docs/rules/js/no-erasing-op.md	3330c05513580e1396309982f0b19a4d1e2a2e7d	prose
 docs/rules/js/no-error-property-assignment.md	67b11705a50b745210f419d61194b5e386f825b9	prose
-docs/rules/js/no-eval.md	c58119895b3473c31ba47046b93adde6f1c7bf0d	prose
+docs/rules/js/no-eval.md	d9a03c8a265174501e34aacc2ac11c1db5f8878e	prose
 docs/rules/js/no-ex-assign.md	157ac8a83333552aa2e5a83fd65366875043a6a2	prose
 docs/rules/js/no-exported-imports.md	35e0c79ed3cfc2c320bab19948c00d9481c465a5	prose
 docs/rules/js/no-exports-in-scripts.md	fb3a7ac231b515eb4618bad8d668696180e3f169	prose
@@ -918,7 +922,7 @@ docs/rules/js/no-invalid-well-known-symbol-methods.md	3eb2e42c1af7ccdee25261d595
 docs/rules/js/no-invariant-returns.md	79049887a5fa405ab2bef54fb61f890eb57fb746	prose
 docs/rules/js/no-inverted-boolean-check.md	f57caf3eb84d5a9458995d1f2195dff1b56e1820	prose
 docs/rules/js/no-irregular-whitespace.md	6f8471eaac9279640c32d46be8165a3f61e0aee9	prose
-docs/rules/js/no-iterator.md	4a253887d977abe41fb804749fd9f55f90f4b355	prose
+docs/rules/js/no-iterator.md	d2aaf49623700e14dae82575e50316bd95695263	prose
 docs/rules/js/no-javascript-url.md	58f61abfe0d667e1a25e649c953158e39132b776	prose
 docs/rules/js/no-keyword-prefix.md	5a12b88c24c4eb56e09b9b3a5bc6007678f6305a	prose
 docs/rules/js/no-label-var.md	629f8bbcfca8cfcaa8f1db7aa761e3ca5911bed8	prose
@@ -1038,7 +1042,7 @@ docs/rules/js/no-undefined.md	7181cd9a1643658c991f882fe9b5995174831265	prose
 docs/rules/js/no-underscore-dangle.md	193cdda04d62e78e18d895562492f77f298507a3	prose
 docs/rules/js/no-unenclosed-multiline-block.md	340fa36addebf163f466c35a601cc4e70974b7ec	prose
 docs/rules/js/no-unexpected-multiline.md	da8b892f5927a100022102b24db3935234fa1afc	prose
-docs/rules/js/no-uninvoked-array-callback.md	b98d7772f62d110a2127ca6e72a037fdee997ad5	prose
+docs/rules/js/no-uninvoked-array-callback.md	fda6315ea842ed2f455ca3571f87f4a5dc3d2ff4	prose
 docs/rules/js/no-uniq-key.md	60b80db7cdc45e590cfc0cf5bd4167dc85b59291	prose
 docs/rules/js/no-unmodified-loop-condition.md	972b64ee1087bac83156d0aea1ffe058bf25fdd9	prose
 docs/rules/js/no-unnecessary-array-flat-depth.md	f7408830f1f87beae44c0fc7a09d094662858659	prose
@@ -1112,7 +1116,7 @@ docs/rules/js/no-useless-promise-resolve-reject.md	bd612cd455facd61226d62166d3d3
 docs/rules/js/no-useless-re-export.md	33e6d2c271a7688f4cf5b2053b863a3029dc4bc3	prose
 docs/rules/js/no-useless-react-setstate.md	bfb5895642727b966074b3fc6e71813f434ee351	prose
 docs/rules/js/no-useless-recursion.md	88c618ebd7a75fb34cd2df792ef746bbdd4044f1	prose
-docs/rules/js/no-useless-rename.md	856ab601bfc5e73bfe65f3dd111c472243b1ac06	prose
+docs/rules/js/no-useless-rename.md	9a172e7d5cd7ed965a60de7aba3276d92ebb944b	prose
 docs/rules/js/no-useless-return.md	ea13a8e951187446ee1505067cfefc892568489a	prose
 docs/rules/js/no-useless-set-construction.md	93bcfc226fd8362fc8091f579eb549c81cb8cd90	prose
 docs/rules/js/no-useless-spread.md	6b46309d01689b4603a5ec1120ee770a7adb5577	prose
@@ -1133,7 +1137,7 @@ docs/rules/js/no-with.md	4526d45c228c5cbb7415108542c21f5c46093d13	prose
 docs/rules/js/no-xor-as-exponentiation.md	52d6ec92e647d0529f531ecf335c6791d0346f9e	prose
 docs/rules/js/no-zero-fractions.md	501bef9a8dbebd850948f25bdc6b0c4ebc6ad905	prose
 docs/rules/js/non-existent-operator.md	a6ef19e6cae150a8f454bca39df72e2e4260be98	prose
-docs/rules/js/number-arg-out-of-range.md	a4a9e8ebac37503775e24fb4f402ef3526d5a5fb	prose
+docs/rules/js/number-arg-out-of-range.md	e2e383b19f5f01c0699180ef843c295fbdf84676	prose
 docs/rules/js/numeric-separators-style.md	4e4b55dc96537b161fb366e00a06163a052bafec	prose
 docs/rules/js/object-alt-content.md	9b03c5449210b22c36ecbe98895dd57bfb7447a5	prose
 docs/rules/js/object-shorthand.md	59a54f4cb87f2a6b13af644064a5b2ceb3b7af9f	prose
@@ -1402,7 +1406,7 @@ docs/rules/js/regexp-unicode-escape.md	e639f4494199c178d2454bfd2252e73d2d29defc	
 docs/rules/js/regexp-unicode-property.md	95abcce3e37fb6f2b8b737b250758c90b1371458	prose
 docs/rules/js/regexp-use-ignore-case.md	d7409fe790eb677a3b291f77b2fb10d3d3fbaa7f	prose
 docs/rules/js/relative-url-style.md	a62685526a7a1d7e305e57e0785f8141fa276507	prose
-docs/rules/js/replace-all-needs-global.md	ef77e386c202766311ddfe674114907befa6cafd	prose
+docs/rules/js/replace-all-needs-global.md	795be191a85d1bdaf6c467076985a876d148bc50	prose
 docs/rules/js/require-array-join-separator.md	0bf786227b18bc006ebb51acfec430123bdccc7b	prose
 docs/rules/js/require-array-sort-compare.md	b3c890efe9d2ccb9c49af66fbbc2d39f4ff58d41	prose
 docs/rules/js/require-atomic-updates.md	364b31a1769e607ec9dd42d60987201a7c1d7724	prose
@@ -1474,7 +1478,7 @@ docs/rules/json/tsconfig-strict.md	4c03226e172f7c474cf03978e7066bc58b4c50d6	pros
 docs/rules/json/use-package-json-valid-cpu.md	e8e060398b363a65c19d22427d184aef85361e14	prose
 docs/rules/json/use-package-json-valid-engines.md	87323afb1e8c1a946efd07fb951c6dd0c3b5fe84	prose
 docs/rules/json/use-required-scripts.md	a70d2c4d9313618c1426c6403a6a15235c237f6e	prose
-docs/rules/llms-full.txt	4ad6191b7164c7c4c4bd04a624cb228fca927cf4	prose
+docs/rules/llms-full.txt	2aed7a82974c14b8da395b94d53c0c844e46f163	prose
 docs/rules/md/commands-show-output.md	1f3a15e960740970c3781ea0ab5dbba463b57ef6	prose
 docs/rules/md/descriptive-link-text.md	fe966a74a10464c11b40fa38e4b73a765eb1c632	prose
 docs/rules/md/fence-language.md	a372a8929a93197cb3b92133df4836a8698b20df	prose
@@ -2512,11 +2516,11 @@ docs/rules/react/a11y-iframe-has-title.md	7b6f87fb83f2311222af19f141c96fad627bc9
 docs/rules/react/a11y-img-redundant-alt.md	be0edb320b821b1353904a582e045545be46d160	prose
 docs/rules/react/a11y-interactive-supports-focus.md	c9ab0cc1303ea11cc716912625d86da6d00db3de	prose
 docs/rules/react/a11y-label-has-associated-control.md	1669243b0fa1e1960384180887e6ce0e662cba25	prose
-docs/rules/react/a11y-lang.md	e67414b32e255761f24f2f6ec971cf329dbcccc9	prose
+docs/rules/react/a11y-lang.md	99baeb486a20a4943c164e71f9616cf46d81c392	prose
 docs/rules/react/a11y-media-has-caption.md	c6f6aace765ac87889fcfdf4fb4a34da0ad3f97f	prose
 docs/rules/react/a11y-mouse-events-have-key-events.md	25d7dfdb7310d1aaa5f6215fe935a17f3709cd38	prose
 docs/rules/react/a11y-no-access-key.md	c53965ea7b575093f1ca51809978e39522f49161	prose
-docs/rules/react/a11y-no-aria-hidden-on-focusable.md	b7e46c80958dc5f4ebc9a6ca9324f1b8bd2fdf22	prose
+docs/rules/react/a11y-no-aria-hidden-on-focusable.md	19e5d3f8fecd050fe6f6e5f48a79f5eacf41ea48	prose
 docs/rules/react/a11y-no-autofocus.md	9fb50e3905a67203b1f7bffaadb0188bccb01891	prose
 docs/rules/react/a11y-no-distracting-elements.md	1ba2358054cb62d4cbc776b2272150679b358eb6	prose
 docs/rules/react/a11y-no-interactive-element-to-noninteractive-role.md	dc86a28a1bdc5e1cdde6f185c910a56673526ca8	prose
@@ -2525,7 +2529,7 @@ docs/rules/react/a11y-no-noninteractive-element-to-interactive-role.md	d9a920a5c
 docs/rules/react/a11y-no-noninteractive-tabindex.md	b637261eb217f63e1be57db6e5aebec43295980c	prose
 docs/rules/react/a11y-no-redundant-roles.md	73ba320ae3eb93108217cbf23972206ee96cbeea	prose
 docs/rules/react/a11y-no-static-element-interactions.md	2dc2af05bb477dc700416c0ef11a06c144bf21d8	prose
-docs/rules/react/a11y-prefer-tag-over-role.md	30646beb2cbd4fc2f522b6a1c06245a08c17ea66	prose
+docs/rules/react/a11y-prefer-tag-over-role.md	7df5edfae21b94bbff702e599493f78655f7de44	prose
 docs/rules/react/a11y-role-has-required-aria-props.md	3c9d8722536a230644aacc9d7cbe3ea1fa52809a	prose
 docs/rules/react/a11y-role-supports-aria-props.md	898430a23dc2888f2fa9973a1e138909e6b63950	prose
 docs/rules/react/a11y-scope.md	d00968c0af6ffb045fd2d8a216fa2a401d443eec	prose
@@ -2545,7 +2549,7 @@ docs/rules/react/forbid-dom-props.md	5fcc43ca98908fdd71807e385048c2c54232d7e0	pr
 docs/rules/react/forbid-elements.md	e0798ef885d3b718dcf7e6aba3beaead87fd3fda	prose
 docs/rules/react/forbid-foreign-prop-types.md	aeb60c8ffd830815f20d55cf0c74f08e9a58c841	prose
 docs/rules/react/forbid-prop-types.md	e55e43d5f7df19f4a380a27e534fb08a87b093d3	prose
-docs/rules/react/forward-ref-uses-ref.md	9271d126dc9450417ad473ad5cf6beb22f82eb55	prose
+docs/rules/react/forward-ref-uses-ref.md	34b50057c8e52be9dad1e18b4efccbdd7178f9b2	prose
 docs/rules/react/function-component-definition.md	0eaf4c7190bf3ee13de9fc1a45f08a5e166d5082	prose
 docs/rules/react/globals.md	173ca81d4c96e226bb191da14309bb2341498303	prose
 docs/rules/react/hook-prefix.md	d1a32f87104c5d99f67260773facbd751f16c69f	prose
@@ -2574,7 +2578,7 @@ docs/rules/react/jsx-no-target-blank.md	4294b8d7d5d6828eccce70835392eb160ce25625
 docs/rules/react/jsx-no-undef.md	0ec0f51f2cffac46deba73606d3fc35495a8ceac	prose
 docs/rules/react/jsx-no-useless-fragment.md	e023982b2edef9130280a8c1d65c037ddbf64937	prose
 docs/rules/react/jsx-pascal-case.md	900dc74486197a1e209f36d8d0dfcc1e61393430	prose
-docs/rules/react/jsx-props-no-spread-multi.md	567c48dda688d6c0d98bb043e76b4d024d2a501a	prose
+docs/rules/react/jsx-props-no-spread-multi.md	abc66008df4bfd7944abe56b57b36df34a29e836	prose
 docs/rules/react/jsx-props-no-spreading.md	6e5b428daefcafbcc97735896fe6743ca2ccc1ed	prose
 docs/rules/react/jsx-sort-props.md	cacc86b7b5c74b4dbbc6d2ff71fc903bd8d3cdbc	prose
 docs/rules/react/max-jsx-depth.md	d6bec295b1380da5976b2d2d0d4e2f53bf0a5d04	prose
@@ -2590,8 +2594,8 @@ docs/rules/react/no-context.md	da443e1972f90cce8674e98c7c6f0402527c16a3	prose
 docs/rules/react/no-danger-with-children.md	30a5b50c8748f2b7669da0ea21ad4845ddd2db95	prose
 docs/rules/react/no-deprecated.md	fbe99c1f504e0a4106e0683fc2a04d2f9252c882	prose
 docs/rules/react/no-deriving-state-in-effects.md	1cd73b735527cbd7a8f0a0de93eb11eb7883ac14	prose
-docs/rules/react/no-did-mount-set-state.md	d2f83b4a0e08d8cd1a5a26d4f5b985c660d82516	prose
-docs/rules/react/no-did-update-set-state.md	1306a42b4bc0758dbdaef6bfe354ec6dc1d8cc06	prose
+docs/rules/react/no-did-mount-set-state.md	8c49a450d933fe37cddb4c15b10e573f533e237f	prose
+docs/rules/react/no-did-update-set-state.md	965248d8fa632f04030006295725197fdec5bfea	prose
 docs/rules/react/no-direct-mutation-state.md	069e2036df88b54d7f490b717f39d58e79cdf16a	prose
 docs/rules/react/no-find-dom-node.md	c17c8533eb0653b61c548d78b25e3ec71addd1a0	prose
 docs/rules/react/no-inline-styles.md	38fff9041e952283c191607d8b48adce8a3b1421	prose
@@ -2618,17 +2622,17 @@ docs/rules/react/no-string-refs.md	96cba89212466938c92084c3ce829a717b28364d	pros
 docs/rules/react/no-suspicious-semicolon-in-jsx.md	c8cc52ecb733d634faff78a89ad99cf903154633	prose
 docs/rules/react/no-svg-without-title.md	477ff9f8e596840042ee29ffe21ff279f294265d	prose
 docs/rules/react/no-tailwind-raw-colors.md	2c47937efb3619746460f6fd5f3122a85bbcb600	prose
-docs/rules/react/no-this-in-sfc.md	b22f02d9a25f35f5716252625b8cca66ce77a2a5	prose
+docs/rules/react/no-this-in-sfc.md	ca05eb2ca573ab3924cc4be6519173868b64b4a4	prose
 docs/rules/react/no-typos.md	74570d519167582fa368333a8831dbf328db278e	prose
 docs/rules/react/no-unescaped-entities.md	06c760d20907251c6e5f74aa57e927284a933d7d	prose
 docs/rules/react/no-unknown-property.md	3c1ba085adf15ee3f05ec5cd18eca911d1386457	prose
 docs/rules/react/no-unnecessary-use-prefix.md	1f92979bb84a6704a849a1b0280bfb4bf09782d9	prose
 docs/rules/react/no-unsafe-iframe-sandbox.md	a5dbb6625c64177962ee1aabb1d010332df97fe6	prose
-docs/rules/react/no-unsafe.md	9a2793f9f17e1010614f78670355a6626cfab52b	prose
+docs/rules/react/no-unsafe.md	bbd617476171ca58fbd1161ac9b8c2ce03184f8c	prose
 docs/rules/react/no-unused-class-component-methods.md	43ddc94169f29e7ee776b331270cdf0713abc48c	prose
 docs/rules/react/no-unused-prop-types.md	08c8a94e7911627155142cf51f5fd08823507435	prose
 docs/rules/react/no-unused-state.md	f5484dfbd3a3d230c5bdab0f88f2dcf935c6dd2d	prose
-docs/rules/react/no-will-update-set-state.md	d3cc041b54707c92a322ba43ee35233c52a1e2e8	prose
+docs/rules/react/no-will-update-set-state.md	e915483e378176f8dd20639e14f2043998863949	prose
 docs/rules/react/only-export-components.md	4ca1c2aa4ad2fb52c779713b031c5dfb790cc36b	prose
 docs/rules/react/prefer-es6-class.md	2245d47e254b5f029a222ddd3eaefa6ca4b2e260	prose
 docs/rules/react/prefer-exact-props.md	f981cfdf31f8212152e23d8aba4803110de8e5ee	prose
@@ -2656,7 +2660,7 @@ docs/rules/react/use-memo.md	eb1a88fcd24dcd47892939d8798a37acfe5accfd	prose
 docs/rules/react/use-react-naming-convention.md	e27424eb392cfd47f6df8b43d518b3f1e7aa984f	prose
 docs/rules/react/use-tailwind-static-class-strings.md	fad8fee60a00d10ec55b60999e7c0b8f87417979	prose
 docs/rules/react/use-unique-element-ids.md	6d3b54e588a5031f0f8dbb173adac692a05824e6	prose
-docs/rules/react/void-dom-elements-no-children.md	1db4bec275fbd5946759b260f6366ae069367064	prose
+docs/rules/react/void-dom-elements-no-children.md	01ca4f2111a040099b96846f51d6ea0558607919	prose
 docs/rules/redux-toolkit/no-blind-payload-return.md	7f2ae4630a1e4d5a5264cedc6e858f39afbbdd91	prose
 docs/rules/redux-toolkit/no-immutable-js.md	1ae7cafeb0c0937ecdd88182aad8c6eddcdec88e	prose
 docs/rules/redux-toolkit/no-legacy-create-store.md	3c0dbed1236d17077d28f05d539930396b0a5003	prose
@@ -2669,7 +2673,7 @@ docs/rules/redux-toolkit/object-shorthand-mapdispatch.md	4f6aa839cc2c2867c78d81e
 docs/rules/redux-toolkit/prefer-create-slice.md	406cb6c4ccb2c29a678b1500c354ef5eb9cdd841	prose
 docs/rules/redux-toolkit/prefer-hooks-api.md	282531dea784b5ee7effe6fcb92a5bbe331ce5be	prose
 docs/rules/redux-toolkit/slice-key-names.md	5b2573bc2d711e8daed868cf911eb419f4d9fdf7	prose
-docs/rules/rules.json	056faa4eed3e6798a54f8ad51d412210102b802d	pkg:fux-decoder-json@5.1.1/json@1+limits@1
+docs/rules/rules.json	c0c4c9b1a357007d963b54a7bcea3766315cae96	pkg:fux-decoder-json@5.1.1/json@1+limits@1
 docs/rules/scss/at-extend-no-missing-placeholder.md	904bd96b8c24250194da9f75045c1447dc34c6a5	prose
 docs/rules/scss/at-function-named-arguments.md	c01d9181e5cc3b81ad2d7e918d37c427e4183faa	prose
 docs/rules/scss/at-function-pattern.md	ac94c43f73aceed555bec7602b3d082e3e9ffb40	prose
@@ -3158,7 +3162,7 @@ docs/rules/ts/no-non-null-assertion.md	ebb149e10fda552f8186d60ce93764d985021c75	
 docs/rules/ts/no-require-imports.md	85e62623fbe87efd99bffd350a7c53fe71b4c2be	prose
 docs/rules/ts/no-restricted-types.md	a4aac0551bbe3e32fa6e5f5d5bb950f0ee4d6466	prose
 docs/rules/ts/no-this-alias.md	0fb4452e85c6e87ce44eba3d0aa9ec21a746e1bc	prose
-docs/rules/ts/no-unnecessary-parameter-property-assignment.md	0ad0ddcfea63355be419e0a4162ed9782ba64d3d	prose
+docs/rules/ts/no-unnecessary-parameter-property-assignment.md	a650f75126b6dfbd24821bbcbd8c7c36f1ac360b	prose
 docs/rules/ts/no-unnecessary-type-constraint.md	81883a4a88bf470532c33ab9369c53c1cd271232	prose
 docs/rules/ts/no-unsafe-argument.md	5b53f200e813d312fc20640cd6bdb0ee1b3da458	prose
 docs/rules/ts/no-unsafe-assignment.md	e9ef3e35e0db4e8633281e5af46bf1cacf682520	prose
@@ -3169,7 +3173,7 @@ docs/rules/ts/no-unsafe-member-access.md	9c6736ba8920e437d4b9608f26c05f78c91870a
 docs/rules/ts/no-unsafe-return.md	f264a94fa67459a96a1772280e8137d8d5555cef	prose
 docs/rules/ts/no-unused-expressions.md	9ba68a01b897245c54a98296e280021482e34187	prose
 docs/rules/ts/no-unused-vars.md	370f7b6937a2d03b5737dc476d183b7faef19e57	prose
-docs/rules/ts/no-useless-empty-export.md	ee664d51507628a6bb70d1c2967cf4ded5123424	prose
+docs/rules/ts/no-useless-empty-export.md	1b569ac0b4cffc32da5fa6225315631387d04ab0	prose
 docs/rules/ts/no-wrapper-object-types.md	0fd2aeeaf26bc8abd5cefc4aea6f9b84fed3784c	prose
 docs/rules/ts/parameter-properties.md	4922cb2c064206545f1c9dbc6705a28ad9f0ef75	prose
 docs/rules/ts/prefer-as-const.md	bfd241863b9a1b9ddbecd4efb2d626091c7543f6	prose
@@ -3215,10 +3219,10 @@ records/0056_WORK-blockers.md	11353a9b6eb9e86d1172a31e47809457a9f3366b	prose
 records/0057_WORK-archive.md	1360d7d398540cdab891dab3fcb22615306a1b2e	prose
 records/0058_WORK-ownership.md	4c538d16315273de183a141282f380bc26b20799	prose
 records/0059_WORK-governance.md	ed8c50e3a722b4c4c13ec2d1e1943619255ef2f7	prose
-records/0060_WORK-registry.md	cb34b4d53f43c2b20b9aa0bba106cc03ca67b87a	prose
+records/0060_WORK-registry.md	b470d8462404bcf250e37bc6a2d94ac7945f10f4	prose
 records/0061_WORK-now.md	6a5d4bd9d653c55d232d7abf7d13d968e30ba889	prose
 records/0062_WORK-cleanup.md	d01e97992d4efc37731cc7cdb1d6c0fab81456fb	prose
-records/0101_rule-packs.md	db751783b0a5f573aa7feccaa6b309872ace0f5d	prose
+records/0101_rule-packs.md	4f23671bc5307d23e224b0cbcbd7b5651302bf02	prose
 records/0102_agent-surfaces.md	a111e861724b6d59159505fe84a6dc9452a35ec5	prose
 records/0103_project-graph.md	c74b92222f058599480427bd2f5a6bf937d5e351	prose
 records/0104_baseline-and-deprecations.md	f93c3a5422cca1bf46f37b36d5b3c13800dad91b	prose
@@ -3234,42 +3238,38 @@ records/0113_rule-authoring.md	fa21907ac054aab545724a01e62a941faa71d5a0	prose
 records/0114_editor.md	a4d361cb2ea3a25919913fe44ca50d139fd2090f	prose
 records/0115_cli-and-mcp.md	d3b566f53bdc2a606d244875def0a80f6401136e	prose
 records/0116_spell.md	11ff97b2414220c409989e2991c23070450af383	prose
-records/0117_types.md	dd726ad0bfa2c51dac7728825e78d5319ac76a86	prose
+records/0117_types.md	a2e1172ec0266153e032cc8eca00602600206079	prose
 records/0118_pack-lookup.md	168a5778c0d9a7964394f7dd94b7080f113cacde	prose
 records/0119_multi-file-fixes.md	9995f040b3263e358d02f5f3a4a587ff135f31ad	prose
 records/0120_python-inference.md	552d3ce5ea9485c408f18300ec88470a8ddface9	prose
 records/0121_code-path-graph.md	e5c1244edfc3df33b61ee78b15f7dc4b3b0e540d	prose
-records/0122_module-graph.md	784a1665452f7abfee2beecb671154e96f4d9d50	prose
+records/0122_module-graph.md	53c6e8461b2e191f7bc9e1cd86c79afb1c899f47	prose
 records/0123_semantic-model.md	904061690ec66fabd1e49f9dc8b73999d26799e5	prose
 records/0124_python-flow.md	00e70a949e3cc6b39e21dcca8128378e833ba39d	prose
 records/README.md	e704abb2d73d00236cb0a1b42a0ba47ce407106d	prose
 records/TEMPLATE.md	227d3572bfbb7da4327396f8d073d8269a2859ed	prose
-work/BACKLOG.md	b28f14479ec2286e38f9bc28f5efc5d6ea182a6a	prose
+work/BACKLOG.md	ff52b60ba3866ddbc3c42cc2ca3a8aa6d7249982	prose
 work/BLOCKED.json	3fa753c12ea628534518c18d0692a3f8b4c107f2	pkg:fux-decoder-json@5.1.1/json@1+limits@1
-work/IMPLEMENTATION.md	733bb41004f8b73cbb1cd705ea74891ffb31d746	prose
-work/INTERVIEW.md	bee8a498c0103db11e78cabe122d4439d661b9a8	prose
+work/IMPLEMENTATION.md	577589a94596615d4766809f9285ef49be9a916c	prose
+work/INTERVIEW.md	274bfa5ceeb2c87414d835b9a68bd5a6bc185713	prose
 work/LESSONS.md	78a40b8b232111bdb935d2b5b715016da8685e95	prose
 work/MACHINE.md	8f0fa715c0c1975678b3692707d4bc6d259284d9	prose
-work/NOW.md	c1fb3723d4626a4ff0bc78a7e53ab22891e9951f	prose
-work/OPEN-WORK.md	0454e9276a99a10e321e7837cfbad982ad923638	prose
+work/NOW.md	dac3dbb19b21c79e727da605c15be9ebd189f095	prose
+work/OPEN-WORK.md	797fa320364d7054d79af7b7bc1b4ecba38a59c7	prose
 work/README.md	6b31915cf9322827f31f6b28dc4fbfe6cb29e3c4	prose
-work/WORKLOG.md	0318ad33e45117a3574a1f81de1390936c40353f	prose
+work/WORKLOG.md	ca6362b7d779321dcfd0ad58220d16578ac080e3	prose
 work/compare/README.md	e87a66c3340448477cc4193ca1a558c6f8ad7c7d	prose
 work/compare/ci-profiles-and-dated-exceptions.compare.md	8e0070ca1930c2bf2151d538dd7c6dc7c53e58bf	prose
 work/compare/spell-checking.compare.md	f7886f277981294d82bdb371945c0d1e1198eeda	prose
 work/open/README.md	671c84a0497eb6fb302929fab4af30df8697a6f4	prose
 work/open/W-102-guidance-vs-check-experiment.md	d95301a0ffa4c5ab30c88546d3047e71d8ea5945	prose
-work/open/W-105-type-aware-engine.md	ea966f3c691bc278d966a35ce279f4f313817bf4	prose
-work/open/W-126-fast-pipeline.md	8b199da2c084b6c162d5ba7bbbe7f425d38c2263	prose
-work/open/W-142-framework-pack-names.md	975d23ac4984a271863373dac085ffac7a564e96	prose
-work/open/W-143-vue-svelte-astro-graphql.md	7c33e556121914f59be45a9d34969b6628375e5e	prose
+work/open/W-105-type-aware-engine.md	9510ef614e51fa24671fd96abddb825bd5978bc8	prose
+work/open/W-126-fast-pipeline.md	18332db2bdb67bc631de5529ea47184198309c9f	prose
+work/open/W-142-framework-pack-names.md	fe88ba8c5df34b94ee1a453ffc9ae46623a7eee2	prose
 work/open/W-167-graph-architecture-design.md	c9725069c9250d0a7fedce06a2801f25d55cf884	prose
-work/open/W-169-rules-lint-segfault.md	4c78f4a811d174b8b9cee0cc48aceab59a053ed7	prose
-work/open/W-172-l8-budgets-over-on-main.md	cae0c6406c3342b37167ba82a33ab3aa6f477376	prose
 work/open/W-177-python-type-checker-research.md	973262236aea26025b8eb9f88db27bf200c60e99	prose
-work/open/W-188-js-value-rows-type-aware.md	deca4ea9824302ca45ce00e72332b558e9027cf6	prose
+work/open/W-188-js-value-rows-type-aware.md	8a48074073d150e0ef2ec82017b8e32696c23176	prose
 work/open/W-189-js-code-path-graph-research.md	c0fae4dd0593e958d62db3ce8a7c11be0395f91f	prose
-work/open/W-192-defaults-on-and-off.md	300375e2eb90d584715bd0110c7651d9cba807bc	prose
 work/open/W-95-publish-vscode-extension.md	c8068e49ee3e43aa4ca5e1f1a23c092b8ed540fa	prose
 work/proposals/README.md	fd60eedd435a024cfa4c29857d3dd622aa6e8cec	prose
 work/proposals/agent-done-gate.md	f69979533ff94e75012f97932b694f1d6d578693	prose
@@ -3282,10 +3282,10 @@ work/proposals/flag-cleanup-pr.md	8aaf71a658c96982d8e5dc9547779b4e54cb0969	prose
 work/proposals/guidance-experiment-redesign.md	1722fed590336d5d12b3c41268183b690d3b6451	prose
 work/proposals/hallucinated-packages-and-api-evolution.md	fa22a64616ccf9196af39b4e41fa15d859d1f53b	prose
 work/proposals/linter-for-ai-positioning.md	350d6f7b1aab8760b5b97a7b2b2b6f0280b72b11	prose
-work/proposals/rule-parity.md	d39fed74e330c462f8d644e6967aa3ae12621e0e	prose
+work/proposals/rule-parity.md	e735b2cae4e49154bee7bf170de3cf2d9f1c74fa	prose
 work/proposals/rule-parity/method/biome-sources.json	844be5f9b300c6ebfc5795b29ef4ce5285c77413	pkg:fux-decoder-json@5.1.1/json@1+limits@1
 work/proposals/rule-parity/method/biome.json	2a31dcf8db878b6027a05fb452a1bf440eeeb217	pkg:fux-decoder-json@5.1.1/json@1+limits@1
-work/proposals/rule-parity/method/codelaw.json	630f7f0cccb98136b8992533374e55d1148c61b3	pkg:fux-decoder-json@5.1.1/json@1+limits@1
+work/proposals/rule-parity/method/snipe.json	630f7f0cccb98136b8992533374e55d1148c61b3	pkg:fux-decoder-json@5.1.1/json@1+limits@1
 work/proposals/rule-parity/method/oxlint-rules.jsonl	407ba739ca4329eb1ea5ba63839c295fe700b0c9	pkg:fux-decoder-json@5.1.1/jsonl@1+limits@1
 work/proposals/rule-parity/method/pylint.json	52e9646fca9b95c6c8433140c26cb54357280b86	pkg:fux-decoder-json@5.1.1/json@1+limits@1
 work/proposals/rule-parity/method/recommended.json	59532d7c0c3cb7ccbb5a225bf58546b285e1faf3	pkg:fux-decoder-json@5.1.1/json@1+limits@1

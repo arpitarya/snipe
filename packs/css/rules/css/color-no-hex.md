@@ -12,7 +12,7 @@ A colour is written with `rgb()`, not as a hex value.
 
 **Why:** A project that writes colours as functions reads them one way.
 
-```codelaw
+```snipe
 native: css/color-no-hex
 ```
 

@@ -14,7 +14,7 @@ A `raise` in a `try` body raises a type that one of the `try`'s own handlers cat
 
 **Why:** Raising to your own handler hides the control flow; a reader expects a `raise` to leave the block.
 
-```codelaw
+```snipe
 match:
   kind: raise_statement
   all:

@@ -13,7 +13,7 @@ A call of a local function (a declaration, or a `const` holding a function) whos
 
 **Why:** Passing the default again repeats it in every call and hides when a call really chooses a value.
 
-```codelaw
+```snipe
 native: js/no-unnecessary-default-arguments
 ```
 

@@ -14,7 +14,7 @@ A file whose first line starts with `#!` is a script run directly, so each `expo
 
 **Why:** Nothing imports a script, so its exports are dead, and a module that imports it would run it.
 
-```codelaw
+```snipe
 native: js/no-exports-in-scripts
 ```
 

@@ -13,7 +13,7 @@ A class that inherits only from `ABC` (or uses `ABCMeta`) declares at least one 
 
 **Why:** Without one, nothing stops the base class being instantiated, and readers can't tell what subclasses must provide.
 
-```codelaw
+```snipe
 native: py/abstract-base-class-without-abstract-method
 ```
 

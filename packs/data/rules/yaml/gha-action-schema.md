@@ -15,7 +15,7 @@ An `action.yml` matches SchemaStore's schema for action metadata: `name`, `descr
 
 **Why:** GitHub reads an action's metadata only when a workflow uses it, so a misspelt `steps:` or `using:` breaks every workflow that calls the action, not the action's own repository.
 
-```codelaw
+```snipe
 target: $
 assert: { schema: schemas/github-action }
 message: "$ERROR"
@@ -25,7 +25,7 @@ message: "$ERROR"
 
 1. Read the message: it names the key and what the schema expects.
 2. Add the missing key, or correct the key or the value.
-3. Run `codelaw check` on the file again until it is clean.
+3. Run `snipe check` on the file again until it is clean.
 
 ## Examples
 

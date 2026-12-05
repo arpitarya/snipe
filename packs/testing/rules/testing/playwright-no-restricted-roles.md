@@ -16,7 +16,7 @@ since: 0.5.0
 
 **Why:** Some roles say nothing to assistive technology; a project bans them so tests target what users can perceive.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

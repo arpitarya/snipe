@@ -12,7 +12,7 @@ An arrow function whose body is only `return expr;` is written with the expressi
 
 **Why:** The braces and `return` add two lines for nothing.
 
-```codelaw
+```snipe
 match:
   kind: arrow_function
   has:

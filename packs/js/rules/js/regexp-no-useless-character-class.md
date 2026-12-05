@@ -12,7 +12,7 @@ A class holding one character or escape is written without the brackets: `[a]` i
 
 **Why:** The brackets add nothing.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-character-class
 ```
 

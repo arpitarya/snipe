@@ -14,7 +14,7 @@ A parameter annotated `bool` (or `bool | None`) comes after `*`, so a caller wri
 
 **Why:** A bare `True` at a call site says nothing about what it switches on.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: typed_parameter

@@ -12,7 +12,7 @@ A file with `import` or `export` (a module) does not contain a `"use strict"` di
 
 **Why:** A module is strict by definition, so the directive is noise.
 
-```codelaw
+```snipe
 
 match:
   kind: expression_statement

@@ -14,7 +14,7 @@ A function's body has at most ten statements (ESLint's default `max: 10`). ESLin
 
 **Why:** A long function does several things; split, each part can be named and tested.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: function_declaration

@@ -14,7 +14,7 @@ An `<iframe>` carries a non-empty `title`.
 
 **Why:** The title is how a screen-reader user learns what the frame holds before entering it.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

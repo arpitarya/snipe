@@ -1,5 +1,5 @@
 
 ## Checks
 
-The repo is linted and formatted by codelaw (`codelaw.toml`; the project's own
-rules are in `.codelaw/rules/`). CI runs `codelaw check`.
+The repo is linted and formatted by snipe (`snipe.toml`; the project's own
+rules are in `.snipe/rules/`). CI runs `snipe check`.

@@ -1,4 +1,4 @@
-description = "eslint-plugin-regexp 3.3.2's recommended rules, reimplemented on codelaw's own regular-expression parser (W-139); `js/recommended` extends it"
+description = "eslint-plugin-regexp 3.3.2's recommended rules, reimplemented on snipe's own regular-expression parser (W-139); `js/recommended` extends it"
 
 [rules]
 "js/regexp-confusing-quantifier" = "warn"

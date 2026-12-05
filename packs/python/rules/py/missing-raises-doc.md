@@ -15,7 +15,7 @@ A function whose docstring has exception documentation (`:raises X:`, a `Raises:
 
 **Why:** A caller reads the docstring to learn what to catch; an exception left out is a surprise.
 
-```codelaw
+```snipe
 native: py/missing-raises-doc
 ```
 

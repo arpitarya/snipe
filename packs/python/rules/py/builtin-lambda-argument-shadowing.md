@@ -15,7 +15,7 @@ A lambda's parameter is not named after a Python builtin: `lambda id: id + 1` is
 
 **Why:** The builtin is hidden in the lambda's body.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

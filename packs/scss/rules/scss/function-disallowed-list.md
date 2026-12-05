@@ -16,7 +16,7 @@ A function named in `list` isn't called. With no option set, the rule does nothi
 
 **Why:** A project steers its authors to its own helpers.
 
-```codelaw
+```snipe
 native: scss/function-disallowed-list
 ```
 

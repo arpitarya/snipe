@@ -14,7 +14,7 @@ A namespace import (`import * as ns`) is not read with a computed key (`ns[key]`
 
 **Why:** A computed access makes the bundler keep every export of the module, defeating tree shaking.
 
-```codelaw
+```snipe
 match:
   kind: subscript_expression
   has: { field: object, kind: identifier, pattern: $NS }

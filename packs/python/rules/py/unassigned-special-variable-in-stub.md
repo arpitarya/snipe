@@ -15,7 +15,7 @@ In a stub, `__all__`, `__match_args__` and `__slots__` are assigned their value,
 
 **Why:** Type checkers read the value of these names; an annotation alone tells them nothing.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   not: {regex: '='}

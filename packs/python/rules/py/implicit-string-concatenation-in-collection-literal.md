@@ -12,7 +12,7 @@ Two adjacent string literals inside a list, tuple or set literal are wrapped in 
 
 **Why:** Unwrapped, they read like a missing comma — which they usually are.
 
-```codelaw
+```snipe
 match:
   kind: concatenated_string
   inside: {any: [{kind: list}, {kind: set}, {kind: tuple}]}

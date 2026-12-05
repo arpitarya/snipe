@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** Any local user can then change the file, which for a script, config or socket means running code as its owner (CWE-732).
 
-```codelaw
+```snipe
 match: { all: [{ pattern: 'os.chmod($P, $M)' }] }
 constraints:
   M:

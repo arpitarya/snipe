@@ -12,7 +12,7 @@ The tags of a block follow the plugin's default sequence — `@summary`, `@modul
 
 **Why:** A fixed order makes a block's `@param`s, return and notes easy to find, and keeps two authors' blocks the same shape.
 
-```codelaw
+```snipe
 native: js/jsdoc-sort-tags
 ```
 

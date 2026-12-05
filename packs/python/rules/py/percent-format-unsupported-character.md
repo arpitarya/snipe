@@ -14,7 +14,7 @@ Each `%` placeholder ends with a conversion Python knows (`s`, `r`, `a`, `d`, `f
 
 **Why:** An unknown conversion raises `ValueError: unsupported format character`.
 
-```codelaw
+```snipe
 native: py/percent-format-unsupported-character
 ```
 

@@ -14,7 +14,7 @@ A `<base href>` is a path, not a URL on another origin.
 
 **Why:** Every relative URL, form action and script on the page resolves against `<base>`, so one that points elsewhere hands them all to that site.
 
-```codelaw
+```snipe
 native: sec-html/no-external-base
 ```
 

@@ -13,7 +13,7 @@ The last element of a lookahead (or the first of a lookbehind) isn't a ranged qu
 
 **Why:** The range is checked, never used.
 
-```codelaw
+```snipe
 native: js/regexp-optimal-lookaround-quantifier
 ```
 

@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `return_value` says what the patch does, and the mock records how it was called.
 
-```codelaw
+```snipe
 match:
   kind: lambda
   pattern: $L

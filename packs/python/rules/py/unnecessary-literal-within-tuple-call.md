@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The literal builds the tuple directly.
 
-```codelaw
+```snipe
 match:
   pattern: tuple([$$$A])
   has: {field: arguments, has: {kind: list, has: {nthChild: 2}}}

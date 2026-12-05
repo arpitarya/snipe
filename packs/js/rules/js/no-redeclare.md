@@ -13,7 +13,7 @@ A name is declared once per scope: a second `var` or `function` with the same na
 
 **Why:** Redeclaring silently merges two declarations, so one of them is usually a mistake.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   any:

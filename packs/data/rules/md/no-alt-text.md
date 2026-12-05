@@ -14,7 +14,7 @@ A Markdown image has alt text: `![what it shows](…)`. HTML `<img>` elements ar
 
 **Why:** Screen readers read the alt text in place of the image, and it shows when the image fails to load.
 
-```codelaw
+```snipe
 match:
   kind: image
   not:

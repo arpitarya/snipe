@@ -14,7 +14,7 @@ A named function — a declaration or a named function expression, async ones in
 
 **Why:** Each tail call adds a stack frame, so deep input overflows the stack; the same logic as a loop does not.
 
-```codelaw
+```snipe
 native: js/no-useless-recursion
 ```
 

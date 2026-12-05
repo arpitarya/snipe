@@ -14,7 +14,7 @@ A file with `import` declarations does not also assign `module.exports` or `expo
 
 **Why:** Mixing the two systems in one file breaks under bundlers that treat it as an ES module, where `module` is not defined.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   any:

@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** It only turns a script into a module, which the other import or export already does.
 
-```codelaw
+```snipe
 match:
   kind: export_statement
   regex: '^export\s*\{\s*\};?$'

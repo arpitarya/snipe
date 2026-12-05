@@ -14,7 +14,7 @@ A logging call's message is not built with `+`.
 
 **Why:** Logging formats lazily; concatenation runs every time.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   all:

@@ -12,7 +12,7 @@ Inside an f-string, `repr(x)` and `ascii(x)` are written as the conversion flags
 
 **Why:** The flag says the same thing without a call.
 
-```codelaw
+```snipe
 match:
   kind: interpolation
   not: {has: {any: [{kind: type_conversion}, {kind: format_specifier}]}}

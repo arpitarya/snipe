@@ -14,7 +14,7 @@ The prototypes of built-in objects (`Object`, `Array`, `String`, …) are not ex
 
 **Why:** Every other script on the page sees the change, and a later standard method of the same name breaks it.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $C.prototype.$P = $V

@@ -12,7 +12,7 @@ A pytest mark with no arguments is written without empty parentheses.
 
 **Why:** One style across the test suite.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

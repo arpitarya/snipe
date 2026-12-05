@@ -1,5 +1,5 @@
 description = "sec-py/recommended and the heuristic security rules, at warn"
-extends = ["codelaw:sec-py/recommended"]
+extends = ["snipe:sec-py/recommended"]
 
 [rules]
 "sec-py/no-bind-all-interfaces" = "warn"

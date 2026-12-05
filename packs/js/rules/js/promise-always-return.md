@@ -13,7 +13,7 @@ A `.then()` callback with a block body returns a value or throws.
 
 **Why:** The next link of the chain receives what the callback returns; a callback that returns nothing passes `undefined` on, which is almost always a forgotten `return` before an inner promise.
 
-```codelaw
+```snipe
 match:
   any: [{kind: arrow_function}, {kind: function_expression}]
   nthChild: 1

@@ -15,7 +15,7 @@ since: 0.3.0
 
 **Why:** The server makes the request from inside your network, so a visitor who picks the URL reaches internal services, cloud metadata (`169.254.169.254`) and local files (CWE-918).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: fetch($U)

@@ -15,7 +15,7 @@ spread into an array or call, destructured, iterated with `for … of`, used on 
 
 **Why:** In those places `undefined` throws a TypeError, which defeats the point of `?.`.
 
-```codelaw
+```snipe
 native: js/no-unsafe-optional-chaining
 ```
 

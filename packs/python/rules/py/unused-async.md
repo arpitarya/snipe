@@ -14,7 +14,7 @@ An `async def` contains an `await`, `async for` or `async with`; otherwise it is
 
 **Why:** A coroutine that never awaits only adds the cost and ceremony of being awaited.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   regex: '^async\s'

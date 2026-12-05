@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** They are aliases of the builtin.
 
-```codelaw
+```snipe
 match:
   kind: attribute
   regex: '^(asyncio\.TimeoutError|socket\.timeout)$'

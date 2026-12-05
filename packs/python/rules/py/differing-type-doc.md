@@ -15,7 +15,7 @@ A name given a type in the docstring (`:type x: int`, `:param int x:`, `x (int):
 
 **Why:** A type line for a parameter that is not there is a misspelling, or documentation that was not updated with the code.
 
-```codelaw
+```snipe
 native: py/differing-type-doc
 ```
 

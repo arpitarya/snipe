@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-33
-description: "Arpit, 2026-10-25: the two @stencil/eslint-plugin recommended rules codelaw does not have, found by the rule-coverage comparison."
+description: "Arpit, 2026-10-25: the two @stencil/eslint-plugin recommended rules snipe does not have, found by the rule-coverage comparison."
 item: W-33
 filed: 2026-10-25
 filed_by: "Arpit (Claude, Opus 5.5)"
@@ -32,7 +32,7 @@ ball: done
 
 | DoD | what | state |
 |---|---|---|
-| 1 · ported | each of the two rules is in `packs/stencil/` with cases and `codelaw test packs/stencil` green, or is in the README's "Not ported" table with a reason | ✅ `codelaw test packs/stencil`: 18 rules, 164 checks, 0 failed |
+| 1 · ported | each of the two rules is in `packs/stencil/` with cases and `snipe test packs/stencil` green, or is in the README's "Not ported" table with a reason | ✅ `snipe test packs/stencil`: 18 rules, 164 checks, 0 failed |
 | 2 · counts | the pack README's preset row states the real numbers; `scripts/docs-sync.py --check` passes | ✅ `docs-sync.py --write` moved the README to 440 rules; `--check` passes once CHANGELOG has its *Unreleased* section |
 | 3 · corpus | `packs/stencil/corpus.toml` updated over `ionic-framework` and re-run clean | ✅ `corpus.py run --pack stencil --update`: 2,501 files, 18 rules, 1,117 checks, 0 failed; `ban-side-effects` 141, `enforce-slot-jsdoc` 50, every other count unchanged |
 
@@ -56,5 +56,5 @@ None.
 
 ## Reference
 
-- The rule-coverage comparison of 2026-10-25 (artifact "codelaw Rule Coverage"): every other rule codelaw leaves out has a recorded reason.
+- The rule-coverage comparison of 2026-10-25 (artifact "snipe Rule Coverage"): every other rule snipe leaves out has a recorded reason.
 - [`work/OPEN-WORK.md`](../OPEN-WORK.md): this item's row.

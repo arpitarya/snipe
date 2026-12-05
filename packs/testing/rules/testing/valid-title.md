@@ -13,7 +13,7 @@ A test or `describe` title is a string (or a variable holding one), not empty, w
 
 **Why:** The title is how a test is found in a report and selected with `-t`; an empty or padded one breaks both.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

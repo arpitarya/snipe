@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `fromkeys` says every key gets the same value.
 
-```codelaw
+```snipe
 match:
   kind: dictionary_comprehension
   pattern: "{$K: $V for $K in $Y}"

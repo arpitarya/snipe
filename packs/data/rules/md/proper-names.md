@@ -15,7 +15,7 @@ A name in `names` (`JavaScript`, `GitHub`) is written with its capitalisation, o
 
 **Why:** Consistent names read as care.
 
-```codelaw
+```snipe
 native: md/proper-names
 ```
 

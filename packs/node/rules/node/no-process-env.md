@@ -14,7 +14,7 @@ Code reads its settings from a config module, not from `process.env` directly. T
 
 **Why:** Environment reads scattered through the code are untyped, unvalidated and hard to find; one module that reads them all is the single list of what the program needs.
 
-```codelaw
+```snipe
 match:
   pattern: $P.env
 constraints:

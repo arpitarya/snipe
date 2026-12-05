@@ -13,7 +13,7 @@ An expression is not compared with itself.
 
 **Why:** `x === x` is true except for `NaN` — use `Number.isNaN` for that — and is otherwise a typo.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: binary_expression

@@ -13,7 +13,7 @@ An `<input>`'s `autoComplete` written as a string is `on`, `off`, or an HTML aut
 
 **Why:** Browsers and password managers ignore an invalid value, and users with motor or memory impairments lose autofill.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^autoComplete=["'']'

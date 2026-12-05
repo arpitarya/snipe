@@ -16,7 +16,7 @@ Every function called is a CSS function, a Sass built-in (global or `module.name
 
 **Why:** A browser drops a declaration whose value has an unknown function, and Sass passes the call through as plain CSS, so a typo fails silently.
 
-```codelaw
+```snipe
 native: scss/function-no-unknown
 ```
 

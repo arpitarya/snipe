@@ -14,7 +14,7 @@ A docstring has a `Returns` section only when the function has a `return` with a
 
 **Why:** A section describing a value that is never returned misleads the caller.
 
-```codelaw
+```snipe
 native: py/docstring-extraneous-returns
 ```
 

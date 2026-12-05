@@ -14,7 +14,7 @@ A class with elements doesn't cancel them out: `[^\s\S]`, `[\d&&\s]` match nothi
 
 **Why:** The pattern can never match there.
 
-```codelaw
+```snipe
 native: js/regexp-no-empty-character-class
 ```
 

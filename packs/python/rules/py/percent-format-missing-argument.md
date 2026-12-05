@@ -14,7 +14,7 @@ A dict literal formatted into a `%` string has a key for every named placeholder
 
 **Why:** A missing key raises `KeyError` when the string is formatted.
 
-```codelaw
+```snipe
 native: py/percent-format-missing-argument
 ```
 

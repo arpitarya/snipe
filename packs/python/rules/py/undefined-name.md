@@ -16,7 +16,7 @@ Every name the module reads is bound in an enclosing scope, imported, or one of 
 
 **Why:** An undefined name raises `NameError` when the line runs — usually a typo or a missing import.
 
-```codelaw
+```snipe
 native: py/undefined-name
 ```
 

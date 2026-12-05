@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The branches restate the condition.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   pattern: |

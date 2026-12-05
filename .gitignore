@@ -15,8 +15,8 @@
 /packaging/vscode/node_modules/
 /packaging/vscode/out/
 __pycache__/
-# codelaw's own cache, wherever a check was run from
-**/*/.codelaw/cache/
+# snipe's own cache, wherever a check was run from
+**/*/.snipe/cache/
 # agent-session scratch: locks and nudge flags (SR-WORK-BLOCKERS, SR-WORK-SESSION)
 .claude/.now-nudged
 work/.NOW.md.tmp

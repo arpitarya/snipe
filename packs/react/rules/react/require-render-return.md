@@ -15,7 +15,7 @@ The `render()` method of a class component returns a value on every path.
 **Why:** A `render()` that falls off its end returns `undefined`, which is almost always a forgotten
 `return`.
 
-```codelaw
+```snipe
 native: react/require-render-return
 ```
 

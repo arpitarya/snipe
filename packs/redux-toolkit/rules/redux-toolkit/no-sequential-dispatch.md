@@ -17,7 +17,7 @@ A block doesn't dispatch more than `max` (2) actions in a row, statement after s
 the last, a state no reducer meant. *Style Guide, Priority B: Avoid Dispatching Many Actions
 Sequentially; Model Actions as Events, Not Setters.*
 
-```codelaw
+```snipe
 native: redux-toolkit/no-sequential-dispatch
 ```
 

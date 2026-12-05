@@ -17,7 +17,7 @@ ball: agent
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | The decider rules on the proposed engine records | a design of record to build against | ✅ accepted 2026-10-19 |
-| 2 | Build P0: core, config, lang, rules loader, match, fix, engine, report, test, cli | `codelaw check`, `fix`, `test` on real files | ✅ 2026-10-19 |
+| 2 | Build P0: core, config, lang, rules loader, match, fix, engine, report, test, cli | `snipe check`, `fix`, `test` on real files | ✅ 2026-10-19 |
 | 3 | Add the per-file semantic model for JS/TS and Python | rules like `no-unused-vars` and `F401` become writable | ✅ 2026-10-19 |
 | 4 | Add `native:` rules and pack loading (`extends` from npm or PyPI installs) | the five packs can plug in | ✅ 2026-10-19 |
 
@@ -27,19 +27,19 @@ ball: agent
 
 ## Goal
 
-A `codelaw` binary that loads rule packs from either registry and runs file rules, semantic-model rules and native rules deterministically, with `codelaw test` able to verify every pack rule.
+A `snipe` binary that loads rule packs from either registry and runs file rules, semantic-model rules and native rules deterministically, with `snipe test` able to verify every pack rule.
 
 ## Definition of done
 
 | DoD | what | state |
 |---|---|---|
-| 1 · P0 crates | `codelaw-core`, `-cache`, `-config`, `-lang`, `-rules`, `-match`, `-fix`, `-engine`, `-report`, `-test`, `-cli` exist in the layer order of SR-PACKAGES decision 1, with the layer check (B-020) passing. | ✅ plus `-semantic` and `-native`; `crates/codelaw-cli/tests/layers.rs` |
-| 2 · languages | All nine L3 languages parse, including TOML as a custom ast-grep language, and HTML/Markdown embedded regions. | ✅ `codelaw-lang`: TOML registered by codelaw; Markdown's inline grammar runs on `inline` nodes; HTML scripts, styles and `style=""`; Markdown frontmatter and fences |
-| 3 · semantic model | Per file: scopes, bindings, references, imports and exports for JS/TS (incl. JSX/TSX) and Python. Exposed to rules as predicates (`unused`, `undeclared`, `shadowed`, `reassigned`, `imported-from`). | ✅ `codelaw-semantic`; `where:` syntax in SR-RULE-FORMAT decision 3a |
-| 4 · native rules | A rule file whose `codelaw` block is `native: <id>` runs a Rust implementation registered in the engine; the Markdown still carries docs, fix class and examples. | ✅ `codelaw-native` with `js/no-unreachable` as the first |
-| 5 · packs | `extends = ["codelaw:<namespace>/<preset>"]` resolves per [SR-RULE-PACKS](../../records/0101_rule-packs.md) decision 4 (`node_modules/@codelaw/rules-<pack>`, then the Python environment's `codelaw_rules_<pack>`); a missing pack is a clear error naming both install commands; an unmet `min_codelaw` or an unknown `native:` id is a load error. `codelaw init` installs the detected packs (decision 6). | ✅ resolution and errors tested on real folders; `init` runs the repo's package manager, tested with `--no-install` (no pack is published yet) |
-| 6 · test | `codelaw test` runs examples, `.cases.md` and invariants (SR-RULE-AUTHORING levels 1–3). | ✅ `codelaw-test` |
-| 7 · laws | L4 loader checks, L5 parity/determinism tests and the L3 single-language fixtures pass. | ✅ `crates/codelaw-cli/tests/laws.rs`, `fixtures/l3/`; parity covers CLI and library, the only surfaces built |
+| 1 · P0 crates | `snipe-core`, `-cache`, `-config`, `-lang`, `-rules`, `-match`, `-fix`, `-engine`, `-report`, `-test`, `-cli` exist in the layer order of SR-PACKAGES decision 1, with the layer check (B-020) passing. | ✅ plus `-semantic` and `-native`; `crates/snipe-cli/tests/layers.rs` |
+| 2 · languages | All nine L3 languages parse, including TOML as a custom ast-grep language, and HTML/Markdown embedded regions. | ✅ `snipe-lang`: TOML registered by snipe; Markdown's inline grammar runs on `inline` nodes; HTML scripts, styles and `style=""`; Markdown frontmatter and fences |
+| 3 · semantic model | Per file: scopes, bindings, references, imports and exports for JS/TS (incl. JSX/TSX) and Python. Exposed to rules as predicates (`unused`, `undeclared`, `shadowed`, `reassigned`, `imported-from`). | ✅ `snipe-semantic`; `where:` syntax in SR-RULE-FORMAT decision 3a |
+| 4 · native rules | A rule file whose `snipe` block is `native: <id>` runs a Rust implementation registered in the engine; the Markdown still carries docs, fix class and examples. | ✅ `snipe-native` with `js/no-unreachable` as the first |
+| 5 · packs | `extends = ["snipe:<namespace>/<preset>"]` resolves per [SR-RULE-PACKS](../../records/0101_rule-packs.md) decision 4 (`node_modules/@snipe/rules-<pack>`, then the Python environment's `snipe_rules_<pack>`); a missing pack is a clear error naming both install commands; an unmet `min_snipe` or an unknown `native:` id is a load error. `snipe init` installs the detected packs (decision 6). | ✅ resolution and errors tested on real folders; `init` runs the repo's package manager, tested with `--no-install` (no pack is published yet) |
+| 6 · test | `snipe test` runs examples, `.cases.md` and invariants (SR-RULE-AUTHORING levels 1–3). | ✅ `snipe-test` |
+| 7 · laws | L4 loader checks, L5 parity/determinism tests and the L3 single-language fixtures pass. | ✅ `crates/snipe-cli/tests/laws.rs`, `fixtures/l3/`; parity covers CLI and library, the only surfaces built |
 
 ## Blockers
 

@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** For a check that only cares whether a value is truthy, the named matcher says so.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

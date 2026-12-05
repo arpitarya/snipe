@@ -14,7 +14,7 @@ The first line of a function's docstring does not contain a call-shaped repeat o
 
 **Why:** The signature is already in the code, and tools show it beside the docstring; the first line is the place for the summary.
 
-```codelaw
+```snipe
 native: py/signature-in-docstring
 ```
 

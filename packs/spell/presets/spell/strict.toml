@@ -1,4 +1,4 @@
-extends = ["codelaw:spell/recommended"]
+extends = ["snipe:spell/recommended"]
 description = "spell/recommended plus the dictionary check: every word of prose in a word list, one spelling of each word across the project, and no accepted word that hides a typo"
 
 [rules]

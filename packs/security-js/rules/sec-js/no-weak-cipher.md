@@ -15,7 +15,7 @@ since: 0.3.0
 
 **Why:** `createCipher` derives its key with MD5 and no salt and reuses a zero IV; ECB turns equal blocks into equal ciphertext; DES and RC4 are broken (CWE-327).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: createCipher($$$A)

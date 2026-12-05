@@ -12,7 +12,7 @@ A bare `return` or `return None` as the last statement of a function is removed.
 
 **Why:** Falling off the end returns `None` already.
 
-```codelaw
+```snipe
 match:
   kind: return_statement
   regex: '^return(\s+None)?$'

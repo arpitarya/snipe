@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-191
-description: "Arpit, 2026-11-09 (voice docket): SR-PROJECT-GRAPH becomes the overview of every graph codelaw builds, and each graph gets its own record."
+description: "Arpit, 2026-11-09 (voice docket): SR-PROJECT-GRAPH becomes the overview of every graph snipe builds, and each graph gets its own record."
 item: W-191
 filed: 2026-11-09
 filed_by: "Arpit (Cowork, Opus 5.5)"

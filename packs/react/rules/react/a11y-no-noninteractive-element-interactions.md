@@ -13,7 +13,7 @@ A non-interactive element (`<li>`, `<h1>`, `<img>`, `<main>`, …) without a rol
 
 **Why:** Its handler cannot be reached by keyboard, and assistive technology does not announce it as usable.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

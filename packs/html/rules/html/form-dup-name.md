@@ -18,7 +18,7 @@ Within a form, no two controls share a `name`, except radio buttons of one group
 
 **Why:** The server receives both values under one name and usually keeps only one of them.
 
-```codelaw
+```snipe
 native: html/form-dup-name
 ```
 

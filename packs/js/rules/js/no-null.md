@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** Two empty values make every check ask which one it is; `undefined` is the one the language produces on its own.
 
-```codelaw
+```snipe
 match:
   kind: 'null'
   not:

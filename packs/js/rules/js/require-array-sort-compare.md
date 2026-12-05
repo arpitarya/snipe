@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The default order is right only for strings of code units, and is a common source of wrong numeric sorts.
 
-```codelaw
+```snipe
 match:
   pattern: "$A.$M()"
 constraints:

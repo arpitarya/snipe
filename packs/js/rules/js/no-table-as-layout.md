@@ -14,7 +14,7 @@ A JSX `<table>` is not marked `role="presentation"` or `role="none"` (a layout t
 
 **Why:** CSS grid and flexbox lay out content without telling screen readers it is tabular data.
 
-```codelaw
+```snipe
 match:
   kind: jsx_opening_element
   has:

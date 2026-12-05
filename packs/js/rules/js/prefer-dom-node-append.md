@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `append` also takes strings and several nodes.
 
-```codelaw
+```snipe
 match:
   pattern: "$P.appendChild($N)"
   inside: { kind: expression_statement }

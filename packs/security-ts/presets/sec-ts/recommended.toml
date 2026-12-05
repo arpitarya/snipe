@@ -1,5 +1,5 @@
 description = "sec-js/recommended and the high-confidence TypeScript-only security rules, at error"
-extends = ["codelaw:sec-js/recommended"]
+extends = ["snipe:sec-js/recommended"]
 
 [rules]
 "sec-ts/angular-bypass-security-trust" = "error"

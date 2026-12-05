@@ -1,0 +1,18 @@
+[package]
+name = "snipe-lsp"
+description = "The language server: a thin translation from LSP over stdio to snipe-engine (SR-EDITOR)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+snipe-core.workspace = true
+snipe-config.workspace = true
+snipe-rules.workspace = true
+snipe-engine.workspace = true
+lsp-server.workspace = true
+lsp-types.workspace = true
+serde_json.workspace = true
+# Range formatting's line diff (SR-FORMATTER decision 8); the CLI's
+# `format --diff` pins the same version. Apache-2.0.
+similar = "=2.7.0"

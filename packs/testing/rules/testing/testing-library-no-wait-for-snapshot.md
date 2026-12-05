@@ -15,7 +15,7 @@ A snapshot matcher is not called inside `waitFor` or `waitForElementToBeRemoved`
 
 **Why:** The callback runs repeatedly; a snapshot in it is written on the first run, before the state it waits for.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

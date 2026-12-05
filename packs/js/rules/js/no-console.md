@@ -18,13 +18,13 @@ methods the `allow` option names. A local variable named `console` is not the gl
 logs, and it can leak data. A team that wants it on a laptop and not in CI sets the rule to `warn`
 in `[profiles.local]` and `error` in `[profiles.ci]`.
 
-```codelaw
+```snipe
 native: js/no-console
 ```
 
 ## How to fix
 
-1. Delete the call (`codelaw fix --unsafe` does when the call is a whole statement).
+1. Delete the call (`snipe fix --unsafe` does when the call is a whole statement).
 2. If the output is wanted, report through the project's logger instead.
 3. If the method should stay everywhere, add it to the rule's `allow` option.
 

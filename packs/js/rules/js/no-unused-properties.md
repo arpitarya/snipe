@@ -13,7 +13,7 @@ A variable initialised once with an object literal and never reassigned, whose u
 
 **Why:** A property nothing reads is dead data that still looks meaningful.
 
-```codelaw
+```snipe
 native: js/no-unused-properties
 ```
 

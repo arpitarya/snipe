@@ -14,7 +14,7 @@ A docstring's first word is not `This`: write `"""Return the user."""`, not `"""
 
 **Why:** "This function" restates what the reader already knows; the summary says what it does.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

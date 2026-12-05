@@ -13,7 +13,7 @@ An element that can take focus — a native control, a link with `href`, or one 
 
 **Why:** Keyboard users can still reach it, but screen readers announce nothing when they do.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

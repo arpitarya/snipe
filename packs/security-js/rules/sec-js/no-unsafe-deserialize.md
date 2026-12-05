@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** `unserialize` runs a function stored in the data (CWE-502), and js-yaml before version 4 builds JavaScript objects and functions from tags in the document.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: unserialize($X)

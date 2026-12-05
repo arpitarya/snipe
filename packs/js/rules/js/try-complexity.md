@@ -15,7 +15,7 @@ A `try` block's cyclomatic complexity — one plus each `if`, loop, `case`, `cat
 
 **Why:** In a large `try` it is unclear which operation the `catch` is for.
 
-```codelaw
+```snipe
 native: js/try-complexity
 ```
 

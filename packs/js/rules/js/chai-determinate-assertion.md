@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A test that passes for more than one reason does not tell you which happened.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   all:

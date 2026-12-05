@@ -14,7 +14,7 @@ An array element or a `Map` entry is not written and then, in the very next stat
 
 **Why:** Two writes in a row to one place mean one of them is a slip, usually a wrong index or key.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "$A[$I] = $X;"

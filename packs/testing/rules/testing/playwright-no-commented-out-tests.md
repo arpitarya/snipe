@@ -14,7 +14,7 @@ A test, `describe` or hook is not left in a comment. The suggested edit deletes 
 
 **Why:** A commented-out test is invisible to the runner and to reports, so the gap it leaves is forgotten; `.skip` keeps it listed.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

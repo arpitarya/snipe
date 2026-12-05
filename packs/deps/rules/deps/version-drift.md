@@ -21,13 +21,13 @@ ignore = ["npm:typescript"] # never compared
 
 **Why:** One version per dependency is one set of bugs, one set of types and one upgrade.
 
-```codelaw
+```snipe
 native: deps/version-drift
 ```
 
 ## How to fix
 
-1. Run `codelaw fix --unsafe` to align the range, or edit it by hand.
+1. Run `snipe fix --unsafe` to align the range, or edit it by hand.
 2. Run the install so the lockfile follows.
 3. If a workspace needs another version on purpose, add the package to `[deps.drift] ignore`.
 

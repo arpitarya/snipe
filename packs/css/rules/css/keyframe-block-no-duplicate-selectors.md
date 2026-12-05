@@ -14,7 +14,7 @@ A `@keyframes` block names each keyframe selector once.
 
 **Why:** Two blocks for one keyframe merge silently, which is usually a copy-paste slip.
 
-```codelaw
+```snipe
 native: css/keyframe-block-no-duplicate-selectors
 ```
 

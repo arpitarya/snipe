@@ -15,7 +15,7 @@ since: 0.5.0
 
 **Why:** Deep nesting spreads one test's setup across many hooks and makes its title a paragraph.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

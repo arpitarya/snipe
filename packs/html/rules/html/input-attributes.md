@@ -13,7 +13,7 @@ An `<input>` has only attributes its `type` uses: no `accept` on a text field, n
 
 **Why:** The browser ignores them, so they mislead readers about how the field behaves.
 
-```codelaw
+```snipe
 native: html/input-attributes
 ```
 

@@ -16,7 +16,7 @@ Headings under the same parent heading have different text.
 
 **Why:** Readers and tables of contents tell sections apart by their headings, and repeated headings get anchors (`#setup`, `#setup-1`) that are easy to link to the wrong one.
 
-```codelaw
+```snipe
 native: md/no-duplicate-heading
 ```
 

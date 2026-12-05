@@ -14,7 +14,7 @@ A JSDoc `@returns` tag (other than `{void}`, `{undefined}`, `{never}` or `{Promi
 
 **Why:** A `@returns` on a function that returns nothing promises callers a value they never get.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

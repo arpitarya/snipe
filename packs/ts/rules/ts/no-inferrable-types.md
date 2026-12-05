@@ -12,7 +12,7 @@ A variable, parameter or property initialised with a literal does not also annot
 
 **Why:** `const n: number = 5` repeats what TypeScript infers.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   all:

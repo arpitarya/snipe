@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-tailwind` (npm) · `codelaw-rules-tailwind` (PyPI) |
+| **Pack** | `@snipe/rules-tailwind` (npm) · `snipe-rules-tailwind` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, HTML |
-| **Turned on by** | `codelaw:tailwind/recommended` at `warn` |
+| **Turned on by** | `snipe:tailwind/recommended` at `warn` |
 | **Severity when named without one** | `error` |
 | **Options** | none — severity only |
-| **Fix** | `auto` — `codelaw fix` applies it; it never changes what the code does |
+| **Fix** | `auto` — `snipe fix` applies it; it never changes what the code does |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
 | **Ported from** | `eslint-plugin-tailwindcss/enforces-important-modifier-suffix` |
@@ -24,26 +24,26 @@ A class marked important writes `!` at its end — `p-4!`, `md:p-4!` — as Tail
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-tailwind
-pip install codelaw-rules-tailwind
+npm install --save-dev @snipe/rules-tailwind
+pip install snipe-rules-tailwind
 ```
 
-**Then extend a preset that turns it on** — `codelaw:tailwind/recommended` sets it to `warn`:
+**Then extend a preset that turns it on** — `snipe:tailwind/recommended` sets it to `warn`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:tailwind/recommended"]
+extends = ["snipe:tailwind/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -57,7 +57,7 @@ extends = ["codelaw:tailwind/recommended"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -68,7 +68,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -82,13 +82,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "tailwind/important-modifier-suffix" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "tailwind/important-modifier-suffix": {"severity": "warn"}
     }
@@ -98,16 +98,16 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore tailwind/important-modifier-suffix: <reason>`
-- **HTML:** `<!-- codelaw-ignore tailwind/important-modifier-suffix: <reason> -->`
-- **Dated:** `// codelaw-ignore tailwind/important-modifier-suffix expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore tailwind/important-modifier-suffix: <reason>`
+- **HTML:** `<!-- snipe-ignore tailwind/important-modifier-suffix: <reason> -->`
+- **Dated:** `// snipe-ignore tailwind/important-modifier-suffix expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule tailwind/important-modifier-suffix --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule tailwind/important-modifier-suffix --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -115,9 +115,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain tailwind/important-modifier-suffix       # what it wants, why, how to fix
-codelaw check --rule tailwind/important-modifier-suffix  # only this rule
-codelaw config --print --for <file>                      # the resolved setting, and where it came from
+snipe explain tailwind/important-modifier-suffix       # what it wants, why, how to fix
+snipe check --rule tailwind/important-modifier-suffix  # only this rule
+snipe config --print --for <file>                      # the resolved setting, and where it came from
 ```
 
 ## How to fix

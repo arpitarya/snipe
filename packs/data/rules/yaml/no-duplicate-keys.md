@@ -13,7 +13,7 @@ Each key appears once in a mapping, block or flow. Quoted and plain spellings of
 
 **Why:** YAML 1.2 requires keys to be unique, but many loaders accept duplicates and keep only the last value, so the first one is silently lost.
 
-```codelaw
+```snipe
 native: yaml/no-duplicate-keys
 ```
 

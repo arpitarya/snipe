@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-deps` (npm) · `codelaw-rules-deps` (PyPI) |
+| **Pack** | `@snipe/rules-deps` (npm) · `snipe-rules-deps` (PyPI) |
 | **Languages** | JSON, TOML |
-| **Turned on by** | `codelaw:deps/recommended` at `info` |
+| **Turned on by** | `snipe:deps/recommended` at `info` |
 | **Severity when named without one** | `info` |
 | **Options** | none — severity only |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (refreshing the snapshot reads the registries, which needs the network; the engine never uses it (L5)) |
@@ -18,32 +18,32 @@
 
 ## What it checks
 
-`.codelaw/deps-snapshot.json` — the registry facts `deps/outdated` reads — was fetched no more than `[deps] max_snapshot_age` (14 days by default) before the as-of date, and can be read. The finding is on the root `package.json`, or the root `pyproject.toml` when there is no root `package.json`, so a project gets one. The age is judged on the as-of date (`--as-of`, `CODELAW_AS_OF`, else `HEAD`'s commit date), never the clock; with no as-of date, only an unreadable snapshot is reported.
+`.snipe/deps-snapshot.json` — the registry facts `deps/outdated` reads — was fetched no more than `[deps] max_snapshot_age` (14 days by default) before the as-of date, and can be read. The finding is on the root `package.json`, or the root `pyproject.toml` when there is no root `package.json`, so a project gets one. The age is judged on the as-of date (`--as-of`, `SNIPE_AS_OF`, else `HEAD`'s commit date), never the clock; with no as-of date, only an unreadable snapshot is reported.
 
 **Why:** An old snapshot hides every release since it was written, so `deps/outdated` says a dependency is current when it isn't.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-deps
-pip install codelaw-rules-deps
+npm install --save-dev @snipe/rules-deps
+pip install snipe-rules-deps
 ```
 
-**Then extend a preset that turns it on** — `codelaw:deps/recommended` sets it to `info`:
+**Then extend a preset that turns it on** — `snipe:deps/recommended` sets it to `info`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:deps/recommended"]
+extends = ["snipe:deps/recommended"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -69,7 +69,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -83,13 +83,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "deps/stale-snapshot" = { severity = "warn" }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "deps/stale-snapshot": {"severity": "warn"}
     }
@@ -99,7 +99,7 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Also configured by `[deps]`
 
-The `deps` pack's rules — `deps/vulnerable`, `deps/incomplete-scan`, `deps/outdated`, `deps/stale-snapshot`, `deps/licence`, `deps/lockfile-sync`, `deps/version-drift` and `deps/runtime-agreement` — read against `.codelaw/deps-snapshot.json`, which `codelaw deps refresh` writes from the registries and the advisory sources (SR-RULE-PACKS decision 15). Root config only.
+The `deps` pack's rules — `deps/vulnerable`, `deps/incomplete-scan`, `deps/outdated`, `deps/stale-snapshot`, `deps/licence`, `deps/lockfile-sync`, `deps/version-drift` and `deps/runtime-agreement` — read against `.snipe/deps-snapshot.json`, which `snipe deps refresh` writes from the registries and the advisory sources (SR-RULE-PACKS decision 15). Root config only.
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
@@ -118,8 +118,8 @@ The `deps` pack's rules — `deps/vulnerable`, `deps/incomplete-scan`, `deps/out
 | `prerelease` | `boolean` | `false` | Offer prereleases. `deps refresh` keeps them in the snapshot only when this is on. |
 | `ignore` | `array` | — | Packages never reported: `npm:<name>` or `pypi:<name>`, or a table with `package`, an optional `advisory` (then only that advisory, by id or alias, is ignored), an `expires` date (the first day it no longer holds), `added_by` and `reason`. |
 | `max_snapshot_age` | `integer or string` | `14` | A snapshot older than this on the as-of date is `deps/stale-snapshot`: days, or a string like "14d". |
-| `advisory_sources` | `array` | — | The advisory sources `codelaw deps refresh` reads and merges, the safer answer winning; each on or off. Unset: `registry` (the npm registry and Python index the project already uses), then `osv` at https://api.osv.dev. |
-| `[deps.agent]` | table | — | What an agent's hooks do with a vulnerable dependency, per advisory severity: `inform` tells the agent the version to move to; `block` also refuses, before it reaches disk, a write that adds one. Never changes a `codelaw check` or CI verdict. |
+| `advisory_sources` | `array` | — | The advisory sources `snipe deps refresh` reads and merges, the safer answer winning; each on or off. Unset: `registry` (the npm registry and Python index the project already uses), then `osv` at https://api.osv.dev. |
+| `[deps.agent]` | table | — | What an agent's hooks do with a vulnerable dependency, per advisory severity: `inform` tells the agent the version to move to; `block` also refuses, before it reaches disk, a write that adds one. Never changes a `snipe check` or CI verdict. |
 | `agent.critical` | `inform` · `block` | `"inform"` |  |
 | `agent.high` | `inform` · `block` | `"inform"` |  |
 | `agent.moderate` | `inform` · `block` | `"inform"` |  |
@@ -155,16 +155,16 @@ lockfile = "info"
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
 - **JSON** has no comments: switch the rule off for the file with a scope, or use the baseline.
-- **TOML:** `# codelaw-ignore deps/stale-snapshot: <reason>`
-- **Dated:** `# codelaw-ignore deps/stale-snapshot expires=2026-12-31 by=you@example.com: <reason>`
+- **TOML:** `# snipe-ignore deps/stale-snapshot: <reason>`
+- **Dated:** `# snipe-ignore deps/stale-snapshot expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule deps/stale-snapshot --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule deps/stale-snapshot --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -172,15 +172,15 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain deps/stale-snapshot       # what it wants, why, how to fix
-codelaw check --rule deps/stale-snapshot  # only this rule
-codelaw config --print --for <file>       # the resolved setting, and where it came from
+snipe explain deps/stale-snapshot       # what it wants, why, how to fix
+snipe check --rule deps/stale-snapshot  # only this rule
+snipe config --print --for <file>       # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Run `codelaw deps refresh`: it reads npm and the Python index and writes the snapshot again.
-2. Commit `.codelaw/deps-snapshot.json`, so CI and every teammate judge by the same facts.
+1. Run `snipe deps refresh`: it reads npm and the Python index and writes the snapshot again.
+2. Commit `.snipe/deps-snapshot.json`, so CI and every teammate judge by the same facts.
 
 ## Examples
 
@@ -189,7 +189,7 @@ codelaw config --print --for <file>       # the resolved setting, and where it c
 #### Don't
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 { "fetched": "2026-10-25", "packages": [ }
 // package.json
 {
@@ -200,7 +200,7 @@ codelaw config --print --for <file>       # the resolved setting, and where it c
 #### Do
 
 ```json
-// .codelaw/deps-snapshot.json
+// .snipe/deps-snapshot.json
 { "fetched": "2026-10-25", "packages": {} }
 // package.json
 {
@@ -213,7 +213,7 @@ codelaw config --print --for <file>       # the resolved setting, and where it c
 #### Don't
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 { "fetched": "2026-10-25", "packages": [ }
 # pyproject.toml
 [project]
@@ -223,7 +223,7 @@ name = "app"
 #### Do
 
 ```toml
-# .codelaw/deps-snapshot.json
+# .snipe/deps-snapshot.json
 { "fetched": "2026-10-25", "packages": {} }
 # pyproject.toml
 [project]

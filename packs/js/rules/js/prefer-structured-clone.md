@@ -13,7 +13,7 @@ A deep copy is made with `structuredClone`, not `JSON.parse(JSON.stringify(x))`.
 
 **Why:** `structuredClone` keeps dates, maps, sets and cycles, and is faster.
 
-```codelaw
+```snipe
 match:
   pattern: "JSON.parse(JSON.stringify($X))"
 message: "Use `structuredClone()`"

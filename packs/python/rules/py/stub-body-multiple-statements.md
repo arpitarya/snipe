@@ -15,7 +15,7 @@ A function in a stub has a body of one statement: `...`, or a docstring.
 
 **Why:** A stub declares; any code in it is never run, and several statements suggest it was copied from an implementation.
 
-```codelaw
+```snipe
 match:
   kind: function_definition
   has: {field: body, has: {nthChild: 2, not: {kind: comment}}}

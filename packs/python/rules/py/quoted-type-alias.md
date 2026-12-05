@@ -14,7 +14,7 @@ A string in the value of a type alias is a forward reference that is not needed,
 
 **Why:** A quoted alias is a string that every reader and every tool has to parse again, and a runtime library that reads the alias sees a string where the type was meant.
 
-```codelaw
+```snipe
 native: py/quoted-type-alias
 ```
 

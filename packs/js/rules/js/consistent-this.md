@@ -13,7 +13,7 @@ A variable that holds `this` is named `that`, ESLint's default, rather than `sel
 
 **Why:** One name for the alias lets a reader find every place that captured the outer `this`.
 
-```codelaw
+```snipe
 match:
   kind: variable_declarator
   has: { field: value, kind: this }

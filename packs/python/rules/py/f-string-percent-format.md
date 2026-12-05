@@ -14,7 +14,7 @@ An f-string is not the left operand of `%`.
 
 **Why:** The f-string is already formatted; `%` then formats the result again, usually by mistake (and fails on a literal `%`).
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   has: {field: operator, regex: '^%$'}

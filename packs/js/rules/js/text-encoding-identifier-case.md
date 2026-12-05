@@ -13,7 +13,7 @@ An encoding name passed as an argument is spelled `utf8`.
 
 **Why:** One spelling makes the encoding greppable; Node accepts them all.
 
-```codelaw
+```snipe
 
 match:
   kind: string_fragment

@@ -13,7 +13,7 @@ In an `if` or `while` condition, `x and True` is written `x`.
 
 **Why:** `and True` changes nothing about the test.
 
-```codelaw
+```snipe
 match:
   pattern: $X and True
   inside: {any: [{kind: if_statement}, {kind: elif_clause}, {kind: while_statement}]}

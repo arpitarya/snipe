@@ -14,7 +14,7 @@ pytest is imported with `import pytest`: not `import pytest as pt`, and not `fro
 
 **Why:** One spelling, `pytest.fixture`, `pytest.raises`, keeps test files consistent and greppable.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: aliased_import

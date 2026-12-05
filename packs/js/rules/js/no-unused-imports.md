@@ -13,7 +13,7 @@ Every name an `import` brings in is used in the file.
 
 **Why:** An unused import is dead code that still loads the module, and hides what the file really depends on.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: import_specifier

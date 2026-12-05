@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One call does the check and the removal.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   pattern: |

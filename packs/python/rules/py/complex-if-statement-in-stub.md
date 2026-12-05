@@ -15,7 +15,7 @@ An `if` in a stub tests a single comparison of `sys.version_info` or `sys.platfo
 
 **Why:** Type checkers evaluate only those comparisons in a stub; any other test is treated as unknown and both branches count.
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   has:

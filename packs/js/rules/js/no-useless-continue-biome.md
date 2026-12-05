@@ -12,7 +12,7 @@ A loop body does not end with a bare `continue;`.
 
 **Why:** The loop continues at the end of its body anyway; the statement is dead weight.
 
-```codelaw
+```snipe
 match:
   kind: continue_statement
   not: { has: { kind: statement_identifier } }

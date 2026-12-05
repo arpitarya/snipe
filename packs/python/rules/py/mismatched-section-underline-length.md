@@ -12,7 +12,7 @@ The dashes under a NumPy-style section name are as many as the name's letters. T
 
 **Why:** An underline of another length is a sign the name or the underline was edited alone.
 
-```codelaw
+```snipe
 native: py/mismatched-section-underline-length
 ```
 

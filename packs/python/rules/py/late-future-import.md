@@ -14,7 +14,7 @@ since: 0.1.0
 
 **Why:** Python rejects a late `__future__` import with a `SyntaxError`.
 
-```codelaw
+```snipe
 native: py/late-future-import
 ```
 

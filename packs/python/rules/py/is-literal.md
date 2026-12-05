@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** Whether two equal literals are the same object is an implementation detail; Python warns about it with `SyntaxWarning`.
 
-```codelaw
+```snipe
 native: py/is-literal
 ```
 

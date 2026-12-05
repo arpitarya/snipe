@@ -16,7 +16,7 @@ Every element is either an HTML element or a custom element whose name starts wi
 
 **Why:** An unknown element without a hyphen is a typo or an invalid custom element, and the browser treats it as an inline element with no meaning.
 
-```codelaw
+```snipe
 native: html/element-name
 ```
 

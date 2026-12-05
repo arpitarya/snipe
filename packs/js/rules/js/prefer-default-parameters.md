@@ -13,7 +13,7 @@ A function whose first statement gives its one parameter a fallback (`name = nam
 
 **Why:** The default is in the signature, where callers and readers look for it.
 
-```codelaw
+```snipe
 match:
   kind: function_declaration
   pattern: "function $N($P) { $P = $P || $D; $$$B }"

@@ -13,7 +13,7 @@ A `global` statement in a function names only variables the function assigns.
 
 **Why:** Reading a module variable needs no `global`; the statement suggests a write that never happens.
 
-```codelaw
+```snipe
 match:
   kind: global_statement
   regex: '^global\s+\w+$'

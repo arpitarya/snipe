@@ -15,7 +15,7 @@ since: 0.1.0
 
 **Why:** Abstract roles only organise the ARIA specification; browsers don't map them, so the element gets no role at all.
 
-```codelaw
+```snipe
 native: html/no-abstract-role
 ```
 

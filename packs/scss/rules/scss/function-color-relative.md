@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The legacy functions are deprecated in Dart Sass.
 
-```codelaw
+```snipe
 native: scss/function-color-relative
 ```
 

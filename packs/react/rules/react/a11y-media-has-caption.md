@@ -14,7 +14,7 @@ An `<audio>` or `<video>` that is not `muted` has a `<track kind="captions">` in
 
 **Why:** Deaf and hard-of-hearing users get nothing from media without captions.
 
-```codelaw
+```snipe
 match:
   any:
   - kind: jsx_self_closing_element

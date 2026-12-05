@@ -1,6 +1,6 @@
 ---
 type: Proposal
-description: "W-163's research (2026-11-05): which automatic fixes wait for `codelaw fix` instead of running on save or after each agent edit, and target versions as an input to fixes — both configurable per rule and per project, each rule with a default."
+description: "W-163's research (2026-11-05): which automatic fixes wait for `snipe fix` instead of running on save or after each agent edit, and target versions as an input to fixes — both configurable per rule and per project, each rule with a default."
 item: W-163
 date: 2026-11-05
 author: "Cowork (Opus 5.5)"
@@ -21,7 +21,7 @@ author: "Cowork (Opus 5.5)"
 - **What the targets unlock:** 21 rules, not 12. Ruff's pyupgrade ports
   (W-139) add nine Python rules with a version floor, two of them `auto` today.
 - **Two calls for the decider** (§3):
-  1. codelaw writes its own small browser-support table, since caniuse and MDN
+  1. snipe writes its own small browser-support table, since caniuse and MDN
      are both refused under L2.
   2. Two `auto` Python rules are safe only from 3.8 and 3.9; under the ruling,
      they become target-gated.
@@ -32,9 +32,9 @@ author: "Cowork (Opus 5.5)"
 
 | surface | applies `auto` today | with `on_edit: false` |
 |---|---|---|
-| save in the editor (LSP `source.fixAll.codelaw`) | yes | **no** |
-| the agent's per-edit hook (`codelaw hook`) | yes | **no**: the agent may add an import one edit before its use |
-| `codelaw fix`, a pre-commit run of it, CI's `fix --check` | yes | yes |
+| save in the editor (LSP `source.fixAll.snipe`) | yes | **no** |
+| the agent's per-edit hook (`snipe hook`) | yes | **no**: the agent may add an import one edit before its use |
+| `snipe fix`, a pre-commit run of it, CI's `fix --check` | yes | yes |
 | the editor's quick fix on the finding | offered | offered |
 
 `suggest` fixes are unaffected: no surface applies them unasked (L4
@@ -87,7 +87,7 @@ stubs aren't drafts.
   apply on save; unsafe ones never do ([Biome: linter](https://www.biomejs.dev/linter)).
 - **vscode-eslint:** `eslint.codeActionsOnSave.rules` chooses which rules'
   fixes run on save ([vscode-eslint #1364](https://github.com/microsoft/vscode-eslint/pull/1364/files)).
-- **codelaw's difference:** the default is per rule and written in the rule,
+- **snipe's difference:** the default is per rule and written in the rule,
   so a new user gets sane saves without configuring anything.
 
 ## 2 · Targets
@@ -128,12 +128,12 @@ Python's sources, highest first:
 
 Reading the lower bound is a small PEP 440 job: `>=3.10`, `~=3.10`, `>3.9`
 and `==3.11.*` all give one, while `<4` or `*` gives none. The parser that
-`[deps.runtime]` already uses to read `requires-python` (`codelaw-config`
+`[deps.runtime]` already uses to read `requires-python` (`snipe-config`
 `RUNTIME_SOURCES_PYTHON`) is the place to share it.
 
 `.python-version` is **not** a source. It names the interpreter a developer
 runs, not the oldest one the code supports, so for a library it overstates
-the floor. `codelaw migrate` copies Ruff's `target-version` into
+the floor. `snipe migrate` copies Ruff's `target-version` into
 `[targets] python`, which is where a Ruff user's setting goes.
 
 **Browsers:** `[targets] browsers = ["chrome >= 111", "firefox >= 113", "safari >= 16.4"]`,
@@ -160,13 +160,13 @@ behaviour (L4 decision 3), and a guessed target breaks that on an older setup.
 
 A target says *which browsers*. The CSS rules also need *since which version
 each feature is unprefixed*. That is data, and both public sources are closed
-to codelaw:
+to snipe:
 
 - caniuse is CC-BY-4.0;
 - MDN's `browser-compat-data` is CC0, which [SR-RULE-PACKS](../../records/0101_rule-packs.md)
   already refuses, because it isn't OSI-approved.
 
-The way through is a table codelaw writes itself:
+The way through is a table snipe writes itself:
 `packs/css/data/support.json`, one row per feature the nine rules rewrite, with
 the first unprefixed version per browser and each row's source cited (the
 browser's release notes or the spec). It carries the NOTICE the data-table rule
@@ -182,7 +182,7 @@ aliases.
 
 ### 3.1 · The browser-support table
 
-**Recommended: write it.** It's small, it's codelaw's own, and every row is
+**Recommended: write it.** It's small, it's snipe's own, and every row is
 cited. It lets nine CSS rules fix automatically for any project that states
 its targets.
 
@@ -205,7 +205,7 @@ Under the ruling ("no target → `suggest`") they **become target-gated**:
 `auto` when the target is at least the floor, `suggest` otherwise. That takes
 two rules off the `auto` count for projects that state no target.
 
-**Recommended: apply the ruling as it stands.** The alternative is a codelaw
+**Recommended: apply the ruling as it stands.** The alternative is a snipe
 floor of "Python ≥ 3.9 is assumed", which is what Ruff does (default 3.9 since
 v0.8, [Ruff v0.8](https://astral.sh/blog/ruff-v0.8.0)). That is a guess about
 the user's runtime, and the ruling chose not to guess.

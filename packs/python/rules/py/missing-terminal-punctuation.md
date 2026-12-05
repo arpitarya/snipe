@@ -13,7 +13,7 @@ The summary line of a docstring — its first line with text — ends with a per
 
 **Why:** The summary is a sentence; tools that join it into other text read it as one.
 
-```codelaw
+```snipe
 utils:
   docstring:
     kind: string

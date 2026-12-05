@@ -12,7 +12,7 @@ A route does not pass `response_model=` equal to its function's return annotatio
 
 **Why:** FastAPI reads the response model from the return annotation; repeating it is noise that can drift.
 
-```codelaw
+```snipe
 match:
   kind: keyword_argument
   all:

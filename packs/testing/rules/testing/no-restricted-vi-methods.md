@@ -16,7 +16,7 @@ A call to a `vi.*` method the project lists in `methods` is reported (`methods =
 
 **Why:** A project bans a method when it has a better convention; the rule keeps it out.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ A string literal passed through `.format()` has balanced braces; literal braces 
 
 **Why:** A stray brace raises `ValueError` when the string is formatted.
 
-```codelaw
+```snipe
 native: py/format-invalid
 ```
 

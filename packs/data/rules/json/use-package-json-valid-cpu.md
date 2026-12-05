@@ -15,7 +15,7 @@ since: 0.5.1
 
 **Why:** npm installs a package only on the architectures `cpu` allows; a misspelt name makes it install nowhere or everywhere without a word.
 
-```codelaw
+```snipe
 target: [cpu, "cpu[*]"]
 assert:
   any:

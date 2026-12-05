@@ -13,7 +13,7 @@ The result of `.reverse()` is not used as a value; `.toReversed()` returns a rev
 
 **Why:** `.reverse()` reverses the array in place and returns it, so code that uses the result also changes the original.
 
-```codelaw
+```snipe
 
 match:
   pattern: $A.reverse()

@@ -13,7 +13,7 @@ The body of a `for…in` loop starts with an `if` that filters the keys.
 
 **Why:** `for…in` also visits inherited enumerable properties.
 
-```codelaw
+```snipe
 match:
   kind: for_in_statement
   all:

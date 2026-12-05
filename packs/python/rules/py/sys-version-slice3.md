@@ -13,7 +13,7 @@ The Python version is read from `sys.version_info`, not by slicing `sys.version[
 
 **Why:** `sys.version[:3]` is `"3.1"` on Python 3.10 and later.
 
-```codelaw
+```snipe
 match:
   pattern: sys.version[:3]
 message: "`sys.version[:3]` breaks on 3.10; use `sys.version_info`"

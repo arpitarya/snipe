@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** A member named `../../etc/cron.d/x`, an absolute path or a symlink writes outside the target folder (CWE-22).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

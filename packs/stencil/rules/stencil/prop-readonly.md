@@ -12,7 +12,7 @@ A `@Prop()` is `readonly`, unless its options say `mutable: true`.
 
 **Why:** Props are set from outside; a component that writes one by accident fights its parent.
 
-```codelaw
+```snipe
 native: stencil/prop-readonly
 ```
 

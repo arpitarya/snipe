@@ -15,7 +15,7 @@ A module or class variable in a stub assigned a literal (a number, a string, byt
 
 **Why:** A stub's assignment says the name exists; only an annotation says what it is.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

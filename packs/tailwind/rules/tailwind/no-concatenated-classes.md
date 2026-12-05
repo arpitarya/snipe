@@ -13,7 +13,7 @@ A class list is not built with `+`. Write one template literal, or pass the part
 
 **Why:** `+` hides where the spaces go — `"p-4" + size` glues two classes into one — and neither the sorter nor the other rules can read the parts.
 
-```codelaw
+```snipe
 native: tailwind/no-concatenated-classes
 ```
 

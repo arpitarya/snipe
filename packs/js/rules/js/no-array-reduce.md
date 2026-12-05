@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** A reducer with statements hides a loop and its accumulator in a call; a `for … of` loop says the same plainly.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has:

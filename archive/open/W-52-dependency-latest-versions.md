@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-52
-description: "Arpit, 2026-10-25: an explicit, network-only `codelaw deps refresh` writes a committed snapshot of registry facts; an offline rule `data/outdated-dependency` flags each manifest line against it, with a suggest fix that bumps the range."
+description: "Arpit, 2026-10-25: an explicit, network-only `snipe deps refresh` writes a committed snapshot of registry facts; an offline rule `data/outdated-dependency` flags each manifest line against it, with a suggest fix that bumps the range."
 item: W-52
 filed: 2026-10-25
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -17,8 +17,8 @@ ball: done
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Amend L5 decision 3: one named command, `deps refresh`, may use the network; the engine and every rule stay offline. Write `[deps]` into SR-CONFIG and the rule into SR-RULE-PACKS | the decider's ruling, recorded | ✅ L5 decision 3; SR-RULE-PACKS decision 15; SR-CONFIG §1, 2, 3; SR-CLI-MCP 1; SR-ARCHITECTURE 15b |
-| 2 | `codelaw deps refresh`: read manifests, query npm and PyPI, write `.codelaw/deps-snapshot.json` | registry facts as a committed file | ✅ `crates/codelaw-cli/src/deps_cmd.rs`, through `curl` |
-| 3 | `data/outdated-dependency` in the data pack: compare each manifest line with the snapshot | the highlight, in CLI, CI, LSP, hook | ✅ `crates/codelaw-native/src/deps/`; in `data/package-json` and `data/pyproject` |
+| 2 | `snipe deps refresh`: read manifests, query npm and PyPI, write `.snipe/deps-snapshot.json` | registry facts as a committed file | ✅ `crates/snipe-cli/src/deps_cmd.rs`, through `curl` |
+| 3 | `data/outdated-dependency` in the data pack: compare each manifest line with the snapshot | the highlight, in CLI, CI, LSP, hook | ✅ `crates/snipe-native/src/deps/`; in `data/package-json` and `data/pyproject` |
 | 4 | `suggest` fix: bump the range, keep its operator | one-click update of the manifest | ✅ |
 | 5 | `data/stale-deps-snapshot` (info): the snapshot is older than `[deps] max_snapshot_age` at the as-of date | nobody trusts a stale list | ✅ |
 | 6 | Docs and the auto-fix PR's refresh step (W-51) | stays fresh by itself | 🟡 docs done (USAGE, CHANGELOG, GLOSSARY, pack README); the refresh step waits for W-51 |
@@ -62,9 +62,9 @@ max_snapshot_age = "14d"
 
 | DoD | what | state |
 |---|---|---|
-| 1 · | `deps refresh` on a fixture with npm + Python manifests writes a sorted snapshot; a second run with no registry change writes identical bytes | ✅ `cargo test -p codelaw-cli --test deps` (a registry served on 127.0.0.1) |
+| 1 · | `deps refresh` on a fixture with npm + Python manifests writes a sorted snapshot; a second run with no registry change writes identical bytes | ✅ `cargo test -p snipe-cli --test deps` (a registry served on 127.0.0.1) |
 | 2 · | `check` with the network off gives the same findings as with it on | ✅ `--test network_fence`, `l5_the_dependency_rules_need_no_network_and_refresh_is_fenced`: `check` (json, text, agent) and `fix --unsafe` identical in the OS fence; `deps refresh` fails in it |
-| 3 · | major/minor/patch/deprecated/yanked/lockfile-behind each produce the stated severity | ✅ `cargo test -p codelaw-native --lib deps::rules` and `--test deps` |
+| 3 · | major/minor/patch/deprecated/yanked/lockfile-behind each produce the stated severity | ✅ `cargo test -p snipe-native --lib deps::rules` and `--test deps` |
 | 4 · | `min_release_age` hides a release published 3 days before the snapshot's `fetched` date | ✅ `min_release_age_hides_a_young_release` |
 | 5 · | the `suggest` fix keeps `^`, `~`, `>=`, `==` operators | ✅ `the_fix_keeps_the_operator`, and `fix --unsafe` in `--test deps` |
 | 6 · | private registry via `.npmrc` works with a token in env | ✅ `--test deps`: the scope's registry and `${ACME_NPM_TOKEN}` from `.npmrc`; the token is sent, never written; without it, exit 2 and nothing written |
@@ -76,7 +76,7 @@ None.
 ## As built (2026-10-25, W-52 worktree)
 
 - **Defaults:** `patch` is `info`, as "What a finding says" states; the `[deps]` example's `patch = "off"` is a choice a project can make.
-- **Latest** is the highest stable version that is not deprecated or yanked, by semver / PEP 440 (`crates/codelaw-native/src/deps/pep440.rs`, written here: no new crate). The snapshot keeps versions from the lowest in use up, and prereleases only under `[deps] prerelease`, so `react`'s thousands of canaries never reach the committed file. Its `deprecated` / `yanked` are per-version maps, not the sketch's single field.
+- **Latest** is the highest stable version that is not deprecated or yanked, by semver / PEP 440 (`crates/snipe-native/src/deps/pep440.rs`, written here: no new crate). The snapshot keeps versions from the lowest in use up, and prereleases only under `[deps] prerelease`, so `react`'s thousands of canaries never reach the committed file. Its `deprecated` / `yanked` are per-version maps, not the sketch's single field.
 - **The network goes through `curl`** on the PATH, as the as-of date goes through `git`: no HTTP or TLS crate enters the binary (L2). Tokens go to curl on stdin.
 - **Python indexes** are read through PEP 691's JSON simple API (PyPI serves it too), so a private index and pypi.org take one path.
 - **Engine hooks** (SR-ARCHITECTURE 15b): `FileContext::as_of` (recorded, so the cache keys by date), `NativeRule::config_section` (`[deps]` arrives as options) and `NativeRule::severity_of` (a graded finding's severity).

@@ -15,7 +15,7 @@ since: 0.2.0
 
 **Why:** These send credentials and data in clear text, so anyone on the path reads and changes them (CWE-319).
 
-```codelaw
+```snipe
 match:
   any:
     - all: [{ kind: import_statement }, { has: { field: name, regex: '^(telnetlib|ftplib)$' } }]

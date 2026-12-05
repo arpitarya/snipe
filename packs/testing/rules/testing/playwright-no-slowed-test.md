@@ -14,7 +14,7 @@ A test does not call `test.slow()`; the suggested edit removes it. Opt-in.
 
 **Why:** A slowed test hides a slow page or a slow test behind a tripled timeout.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -12,7 +12,7 @@ A `$n` or `$<name>` in a replacement string names a group the regular expression
 
 **Why:** It inserts the text literally, a silent bug.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-dollar-replacements
 ```
 

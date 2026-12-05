@@ -14,7 +14,7 @@ A `key` is not the index a `map`, `forEach`, `filter`, `some`, `every`, `find`, 
 
 **Why:** An index key moves with position, so inserting or reordering items makes React reuse the wrong element and its state.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^key\s*='

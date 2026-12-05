@@ -14,7 +14,7 @@ An assignment without an annotation in a dataclass body is reported (`_`-prefixe
 
 **Why:** It becomes a class attribute, not a field: it is missing from `__init__`, `__eq__` and `__repr__`, which is rarely what was meant.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

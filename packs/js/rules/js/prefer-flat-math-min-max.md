@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The nesting adds a call and parentheses and computes the same value.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: "Math.$F(Math.$F($$$A), $B)"

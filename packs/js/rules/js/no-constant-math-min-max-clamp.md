@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The clamp is constant: its bounds are the wrong way round.
 
-```codelaw
+```snipe
 native: js/no-constant-math-min-max-clamp
 ```
 

@@ -12,7 +12,7 @@ In a string or template, a `\xHH` or `\uHHHH` escape is written `\u{…}`, and a
 
 **Why:** The code point form names the character directly, astral ones included.
 
-```codelaw
+```snipe
 native: js/prefer-unicode-code-point-escapes
 ```
 

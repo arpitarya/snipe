@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
 consistent-type-specifier-style,port,,js,js/import-consistent-type-specifier-style,auto,P2,C,auto,,,
 default,port,,js,js/import-default,manual,P1,A,none,yes,,needs the project graph (SR-PROJECT-GRAPH)
 dynamic-import-chunkname,port,,js,js/import-dynamic-import-chunkname,suggest,P2,C,suggest,,,

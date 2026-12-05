@@ -12,7 +12,7 @@ An `async` function returns a value, not `Promise.resolve(value)`.
 
 **Why:** An async function already wraps its result.
 
-```codelaw
+```snipe
 match:
   pattern: "return Promise.resolve($X);"
   inside:

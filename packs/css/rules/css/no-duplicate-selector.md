@@ -14,7 +14,7 @@ Two rules in the same at-rule context do not have the same selector list (order 
 
 **Why:** Split declarations for one selector are hard to follow and often contradict each other.
 
-```codelaw
+```snipe
 native: css/no-duplicate-selector
 ```
 

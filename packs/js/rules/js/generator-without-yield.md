@@ -14,7 +14,7 @@ A generator function with a body contains a `yield`.
 
 **Why:** A generator without `yield` returns an iterator over nothing, which is rarely meant.
 
-```codelaw
+```snipe
 
 match:
   any: [{kind: generator_function_declaration}, {kind: generator_function}, {kind: method_definition, regex: '^(static\s+)?(async\s+)?\*'}]

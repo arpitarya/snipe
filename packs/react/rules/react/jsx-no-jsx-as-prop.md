@@ -14,7 +14,7 @@ A component's prop isn't a JSX element written in place: `<Card icon={<Star />} 
 
 **Why:** It is a new element every render, so the child always re-renders.
 
-```codelaw
+```snipe
 native: react/jsx-no-jsx-as-prop
 ```
 

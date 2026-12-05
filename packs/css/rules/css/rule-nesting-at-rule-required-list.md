@@ -16,7 +16,7 @@ A nested style rule is inside one of the at-rules named in `list` (such as `@med
 
 **Why:** A project allows nesting only for conditions.
 
-```codelaw
+```snipe
 native: css/rule-nesting-at-rule-required-list
 ```
 

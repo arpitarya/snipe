@@ -14,7 +14,7 @@ A string literal is not a public IPv4 address (loopback, private ranges and the 
 
 **Why:** An address in code cannot change without a release and leaks infrastructure details.
 
-```codelaw
+```snipe
 
 match:
   kind: string_fragment

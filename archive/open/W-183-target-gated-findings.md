@@ -25,7 +25,7 @@ ball: agent
 
 ## Goal
 
-Today `fix_target:` gates a fix, not a finding (SR-RULE-FORMAT decision 2c). This adds a finding gate read from the target codelaw already takes from `requires-python`. Rows: Ruff `FA100`, `FA102`, `PERF203`, `UP036`; Pylint `using-exception-groups-in-unsupported-version` (3.11), `using-generic-type-syntax-in-unsupported-version` (3.12).
+Today `fix_target:` gates a fix, not a finding (SR-RULE-FORMAT decision 2c). This adds a finding gate read from the target snipe already takes from `requires-python`. Rows: Ruff `FA100`, `FA102`, `PERF203`, `UP036`; Pylint `using-exception-groups-in-unsupported-version` (3.11), `using-generic-type-syntax-in-unsupported-version` (3.12).
 
 ## Definition of done
 

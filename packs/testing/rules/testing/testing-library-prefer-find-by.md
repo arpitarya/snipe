@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `findBy` is exactly `waitFor` plus the query, in one call that reads as such.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

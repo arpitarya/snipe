@@ -15,7 +15,7 @@ and not into a negative lookaround.
 **Why:** A backreference that comes first, sits inside its own group or in another alternative
 always matches the empty string.
 
-```codelaw
+```snipe
 native: js/no-useless-backreference
 ```
 

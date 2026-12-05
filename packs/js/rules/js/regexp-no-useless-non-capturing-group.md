@@ -12,7 +12,7 @@ A non-capturing group is there to bound an alternation or a quantifier: `(?:ab)c
 
 **Why:** The brackets add noise.
 
-```codelaw
+```snipe
 native: js/regexp-no-useless-non-capturing-group
 ```
 

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@codelaw/rules-js` (npm) · `codelaw-rules-js` (PyPI) |
+| **Pack** | `@snipe/rules-js` (npm) · `snipe-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -22,35 +22,35 @@ The file must hold a JSDoc block for each requirement the project lists: at leas
 
 With no `contexts` or `entries` set the rule is silent: it reports nothing, not even that the option is missing, and the engine does not run it on a single node. It is in no preset; a project switches it on by setting the option under `[rules]` (or in a `[scope.<name>]` for some files).
 
-In `codelaw.toml`, under `[rules]`: `"js/jsdoc-no-missing-syntax" = { severity = "error", options = { entries = { file = { tag = "file" } } } }`.
+In `snipe.toml`, under `[rules]`: `"js/jsdoc-no-missing-syntax" = { severity = "error", options = { entries = { file = { tag = "file" } } } }`.
 
 **Why:** A project asks that some code be documented (a `@file` block, a `@module`, every exported class) and wants the file that skips it named.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @codelaw/rules-js
-pip install codelaw-rules-js
+npm install --save-dev @snipe/rules-js
+pip install snipe-rules-js
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:js/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:js/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:js/recommended"]
+extends = ["snipe:js/recommended"]
 
 [rules]
 "js/jsdoc-no-missing-syntax" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -115,7 +115,7 @@ entries = { file = { tag = "file" } }
 
 ### Options in action
 
-Each case below is one of the rule's tests (`packs/js/rules/js/jsdoc-no-missing-syntax.cases.md`): the options, the input, and what codelaw reports.
+Each case below is one of the rule's tests (`packs/js/rules/js/jsdoc-no-missing-syntax.cases.md`): the options, the input, and what snipe reports.
 
 #### a block that is missing
 
@@ -191,7 +191,7 @@ function run() {}
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:js/recommended` ships (`**/*.test.*`, `**/*.spec.*`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -209,7 +209,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -223,13 +223,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "js/jsdoc-no-missing-syntax" = { severity = "warn", options = { contexts = ["class_declaration"] } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "js/jsdoc-no-missing-syntax": {"severity": "warn", "options": {"contexts": ["class_declaration"]}}
     }
@@ -239,15 +239,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **JavaScript:** `// codelaw-ignore js/jsdoc-no-missing-syntax: <reason>`
-- **Dated:** `// codelaw-ignore js/jsdoc-no-missing-syntax expires=2026-12-31 by=you@example.com: <reason>`
+- **JavaScript:** `// snipe-ignore js/jsdoc-no-missing-syntax: <reason>`
+- **Dated:** `// snipe-ignore js/jsdoc-no-missing-syntax expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule js/jsdoc-no-missing-syntax --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule js/jsdoc-no-missing-syntax --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -255,9 +255,9 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain js/jsdoc-no-missing-syntax       # what it wants, why, how to fix
-codelaw check --rule js/jsdoc-no-missing-syntax  # only this rule
-codelaw config --print --for <file>              # the resolved setting, and where it came from
+snipe explain js/jsdoc-no-missing-syntax       # what it wants, why, how to fix
+snipe check --rule js/jsdoc-no-missing-syntax  # only this rule
+snipe config --print --for <file>              # the resolved setting, and where it came from
 ```
 
 ## How to fix

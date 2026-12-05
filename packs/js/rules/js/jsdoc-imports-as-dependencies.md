@@ -14,7 +14,7 @@ A package named in an `import('pkg')` type inside a JSDoc tag is in the nearest 
 
 **Why:** A type that points at a package the project does not depend on resolves on the author's machine and nowhere else.
 
-```codelaw
+```snipe
 native: js/jsdoc-imports-as-dependencies
 ```
 

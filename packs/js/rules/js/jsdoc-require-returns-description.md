@@ -14,7 +14,7 @@ A JSDoc `@returns` tag carries a description, unless its type is `{void}`, `{und
 
 **Why:** A type alone rarely says what the returned value means.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

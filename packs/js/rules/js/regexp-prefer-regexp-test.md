@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `test` returns a boolean and builds no match array.
 
-```codelaw
+```snipe
 native: js/regexp-prefer-regexp-test
 ```
 

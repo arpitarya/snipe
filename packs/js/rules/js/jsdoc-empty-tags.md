@@ -14,7 +14,7 @@ Tags that are flags — `@abstract`, `@async`, `@generator`, `@global`, `@hideco
 
 **Why:** Documentation tools discard text after a flag tag, so whatever the author wrote there never reaches a reader.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

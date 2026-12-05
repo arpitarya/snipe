@@ -13,7 +13,7 @@ The function passed to `new Promise` calls its first parameter `resolve` and its
 
 **Why:** Every reader expects those two names; `new Promise((ok, fail) => …)`, or the two swapped, makes each call site a puzzle and hides a resolve that should have been a reject.
 
-```codelaw
+```snipe
 utils:
   executor:
     any: [{kind: arrow_function}, {kind: function_expression}]

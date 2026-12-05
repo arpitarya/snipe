@@ -12,7 +12,7 @@ A comment has a space after `/*` and before `*/`.
 
 **Why:** The text reads apart from its delimiters.
 
-```codelaw
+```snipe
 native: css/comment-whitespace-inside
 ```
 

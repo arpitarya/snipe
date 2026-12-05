@@ -16,7 +16,7 @@ A function is called only through a value TypeScript knows the type of.
 **Why:** Calling a value typed `any` switches off every check on the call: the arguments, the
 result and whether the value is a function at all.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   has: { field: function, pattern: $F }

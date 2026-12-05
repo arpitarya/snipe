@@ -14,7 +14,7 @@ A component's destructured props have no default that is a new object, array or 
 
 **Why:** The default is a new value on every render, so a memoised child or an effect dependency sees a change each time.
 
-```codelaw
+```snipe
 utils:
   comp-fn:
     any:

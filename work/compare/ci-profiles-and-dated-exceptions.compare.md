@@ -17,7 +17,7 @@ What already existed: per-rule severity and `[[overrides]]` (SR-CONFIG, SR-LINTE
 
 | fork | options | ruling |
 |---|---|---|
-| 1 · how codelaw knows it is CI | auto from `CI` env · explicit `--profile` only | **auto**: `--profile` > `CODELAW_PROFILE` > `CI` set and not `false`/`0` → `ci` > `local` |
+| 1 · how snipe knows it is CI | auto from `CI` env · explicit `--profile` only | **auto**: `--profile` > `SNIPE_PROFILE` > `CI` set and not `false`/`0` → `ci` > `local` |
 | 2 · what an agent hook sees | `ci` · `local` | **`ci`** — an agent never leaves a `console.log` behind; the LSP (a person's editor) stays `local` |
 | 3 · "never warn" files | silent · warnings become errors · drop warnings, keep errors | **configurable** — one `remap` table per glob maps each severity to `off`, `info`, `warn` or `error` |
 | 4 · `added_by` check | format only · must match git author · allowlist | **git author** — `--staged`: `git config user.email`; `--changed-since`: the blame author of the exception's line |

@@ -14,7 +14,7 @@ may be empty.
 
 **Why:** An empty block is usually unfinished code, and an empty `catch` hides errors.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: statement_block

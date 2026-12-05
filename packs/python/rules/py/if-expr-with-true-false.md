@@ -12,7 +12,7 @@ since: 0.5.0
 
 **Why:** The conditional restates the truth value.
 
-```codelaw
+```snipe
 match:
   pattern: True if $C else False
 message: "Write `bool($C)`"

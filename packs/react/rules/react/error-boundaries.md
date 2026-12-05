@@ -15,7 +15,7 @@ around ordinary work — parsing, a computation — is fine.
 
 **Why:** Returning JSX only describes the children; React renders them later, outside the `try`, so what they throw is never caught there. `use` suspends by throwing, and only an Error Boundary (or Suspense) handles what it throws.
 
-```codelaw
+```snipe
 native: react/error-boundaries
 ```
 

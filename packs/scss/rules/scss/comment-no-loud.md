@@ -13,7 +13,7 @@ A comment in SCSS is written `//`, not `/* */` (which Sass copies into the CSS);
 
 **Why:** Notes for authors don't belong in the shipped stylesheet.
 
-```codelaw
+```snipe
 native: scss/comment-no-loud
 ```
 

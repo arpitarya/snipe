@@ -14,7 +14,7 @@ since: 0.2.0
 
 **Why:** Without `Secure` the cookie travels over plain HTTP, without `HttpOnly` a script can read it, and without `SameSite` other sites can send it along (CWE-614, CWE-1004).
 
-```codelaw
+```snipe
 match:
   any:
     - all:

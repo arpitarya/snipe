@@ -13,7 +13,7 @@ An exception is not raised with a `"...".format(...)` message written into the c
 
 **Why:** The traceback prints the `raise` line and then the message, so the text appears twice.
 
-```codelaw
+```snipe
 match:
   kind: call
   has: {field: function, kind: attribute, has: {field: object, kind: string}, regex: '\.format$'}

@@ -13,7 +13,7 @@ A `pytest.mark.parametrize` list holds each case once.
 
 **Why:** A repeated case runs the same test twice and usually hides a typo in the case meant.
 
-```codelaw
+```snipe
 match:
   pattern: $C
   follows: {stopBy: end, pattern: $C}

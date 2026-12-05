@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The builtin names the type directly.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

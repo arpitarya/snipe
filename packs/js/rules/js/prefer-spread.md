@@ -12,7 +12,7 @@ A function is called with spread arguments, `f(...args)`, instead of `f.apply(nu
 
 **Why:** Spread says the same thing more directly, and doesn't need a `this` value.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $F.apply(null, $ARGS)

@@ -12,7 +12,7 @@ A `let` whose names all get their value in the declaration and are never reassig
 
 **Why:** `const` tells the reader the binding won't change, and the engine enforces it.
 
-```codelaw
+```snipe
 native: js/prefer-const
 ```
 

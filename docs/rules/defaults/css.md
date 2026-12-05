@@ -4,7 +4,7 @@
 
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#css).
 
-- **Installed by `codelaw init` when:** a CSS or SCSS file.
+- **Installed by `snipe init` when:** a CSS or SCSS file.
 - **Rules:** 153 — 31 on, 10 on with `preview = true`, 34 off in an opt-in preset, 78 in no preset.
 
 ## Presets

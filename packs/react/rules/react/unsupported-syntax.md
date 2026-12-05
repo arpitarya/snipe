@@ -14,7 +14,7 @@ Components and hooks do not use `eval`, `new Function` or a `with` statement.
 
 **Why:** Code built at run time can read and change any variable, so neither a reader nor the React Compiler can tell what a render depends on.
 
-```codelaw
+```snipe
 utils:
   comp-or-hook:
     any:

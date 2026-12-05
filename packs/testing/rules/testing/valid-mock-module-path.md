@@ -16,7 +16,7 @@ since: 0.5.0
 
 **Why:** Jest does not fail on a mock of a module that is not there: the mock is registered and never used, so the test runs against the real module, or against nothing, and passes for the wrong reason. A rename or a move leaves the old path behind.
 
-```codelaw
+```snipe
 native: testing/valid-mock-module-path
 ```
 

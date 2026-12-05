@@ -10,13 +10,13 @@ updated_by: "Claude Code (Opus 5.5), 2026-10-25: closed on the decider's fix_one
 ball: done
 ---
 
-# W-19 — Build `codelaw bench`, measure, and propose the L8 budgets
+# W-19 — Build `snipe bench`, measure, and propose the L8 budgets
 
 ## At a glance
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Build `codelaw bench` and the reference workload | a repeatable measurement | ✅ 2026-10-22 |
+| 1 | Build `snipe bench` and the reference workload | a repeatable measurement | ✅ 2026-10-22 |
 | 2 | Measure the SR-LINTER and SR-ARCHITECTURE targets (warm/cold 10k files, one-file hook, fix, LSP edit, startup, peak memory) | numbers to set budgets from | ✅ 2026-10-25 on `ubuntu-24.04`, CI's three `perf` runs |
 | 3 | Propose `perf/budgets.toml` values | the decider sets the budgets | ✅ 2026-10-25: seven of eight set by the ruled method; `fix_one_file` held back by its guard, and the decider, 2026-10-25: leave it unset |
 | 4 | Add the CI perf gate | a budget is never exceeded | ✅ 2026-10-22 |
@@ -33,14 +33,14 @@ ball: done
 
 | DoD | what | state |
 |---|---|---|
-| 1 · bench | `codelaw bench` runs the reference workload and prints each budgeted operation. | ✅ 2026-10-22 — [SR-CLI-MCP](../../records/0115_cli-and-mcp.md) decision 10; `crates/codelaw-cli/src/bench/`, `tests/bench.rs` |
+| 1 · bench | `snipe bench` runs the reference workload and prints each budgeted operation. | ✅ 2026-10-22 — [SR-CLI-MCP](../../records/0115_cli-and-mcp.md) decision 10; `crates/snipe-cli/src/bench/`, `tests/bench.rs` |
 | 2 · measure | Every target in SR-ARCHITECTURE decision 29 and SR-LINTER decision 8 is measured on named hardware. | ✅ 2026-10-25 on the reference machine, GitHub's `ubuntu-24.04` runner: the `perf` job's three runs on `main` ([SR-LAW-8](../../records/0010_LAW-8-performance-budgets.md) §Measurements; the loaded-Mac numbers of 2026-10-22 are superseded) |
 | 3 · propose | A budget proposal goes to the decider (inbox row). | ✅ 2026-10-25: the method applied (§Budgets below) — seven `budget`s written with `set_by`, `set_on`, `measured_p95`; `fix_one_file` is `unset`, the guard sent it to the inbox; **Arpit, 2026-10-25:** *"Leave it unset"* |
 | 4 · gate | CI compares each run against `perf/budgets.toml` ([L8](../../records/0010_LAW-8-performance-budgets.md) decision 7). | ✅ 2026-10-22 — `ci.yml` `perf`; fails only on a set budget (`budget = <number>`), reports `unset` ones |
 
 ## Blockers
 
-The budgets are the decider's to set (L8 decision 4), from the CI runner's numbers. **Arpit, 2026-10-24 (docket):** *"Both as recommended"* — the reference machine is GitHub's hosted `ubuntu-24.04` runner; the three pinned real repos are `djangoproject.com`, `full-stack-fastapi-template` and `html5-boilerplate`, at the commits in `scripts/corpus.json`. Left for an agent: pin the `perf` job to `ubuntu-24.04` and add the three repos to `codelaw bench`. **Both done:** the pin in `483b2a1` (2026-10-24); `codelaw bench --repo <dir>` (repeatable, `check_cold_repo` / `check_warm_repo` context rows on a copy with the workload's config and packs) and the `perf` job fetching the three with `scripts/corpus.py fetch --repo` on 2026-10-25 — SR-CLI-MCP decision 10 and SR-LAW-8 §as built say so. Checked locally on the three pinned commits (debug binary, loaded Mac: numbers not comparable). CI's `perf` ran three times on `main` (40124005285, 40124756694, 40124878075). **Arpit, 2026-10-25 (docket):** *"A: formula + guard"* — each budget is min(design target, 1.5 × the worst p95 across the `perf` job's three `ubuntu-24.04` runs on `main` (40124005285, 40124756694, 40124878075)), rounded up; where the design target is below 1.5 × that p95, the budget is not set and comes back to the inbox. **Left for an agent on the Mac** (the logs need a signed-in `gh`): `gh run view <id> --log --job <perf job>` for each run, the worst p95 per operation, the budget by the rule, and a new inbox row for any operation the guard holds back. **Done 2026-10-25** (§Budgets): seven set; the guard held back `fix_one_file`, which is now the inbox row *"`fix_one_file`'s budget"* — the decider rules it (for example: set 100 ms, the design target, at 1.31 × the worst p95; or leave it unset until the hook path is faster). Nothing else in W-19 is open.
+The budgets are the decider's to set (L8 decision 4), from the CI runner's numbers. **Arpit, 2026-10-24 (docket):** *"Both as recommended"* — the reference machine is GitHub's hosted `ubuntu-24.04` runner; the three pinned real repos are `djangoproject.com`, `full-stack-fastapi-template` and `html5-boilerplate`, at the commits in `scripts/corpus.json`. Left for an agent: pin the `perf` job to `ubuntu-24.04` and add the three repos to `snipe bench`. **Both done:** the pin in `483b2a1` (2026-10-24); `snipe bench --repo <dir>` (repeatable, `check_cold_repo` / `check_warm_repo` context rows on a copy with the workload's config and packs) and the `perf` job fetching the three with `scripts/corpus.py fetch --repo` on 2026-10-25 — SR-CLI-MCP decision 10 and SR-LAW-8 §as built say so. Checked locally on the three pinned commits (debug binary, loaded Mac: numbers not comparable). CI's `perf` ran three times on `main` (40124005285, 40124756694, 40124878075). **Arpit, 2026-10-25 (docket):** *"A: formula + guard"* — each budget is min(design target, 1.5 × the worst p95 across the `perf` job's three `ubuntu-24.04` runs on `main` (40124005285, 40124756694, 40124878075)), rounded up; where the design target is below 1.5 × that p95, the budget is not set and comes back to the inbox. **Left for an agent on the Mac** (the logs need a signed-in `gh`): `gh run view <id> --log --job <perf job>` for each run, the worst p95 per operation, the budget by the rule, and a new inbox row for any operation the guard holds back. **Done 2026-10-25** (§Budgets): seven set; the guard held back `fix_one_file`, which is now the inbox row *"`fix_one_file`'s budget"* — the decider rules it (for example: set 100 ms, the design target, at 1.31 × the worst p95; or leave it unset until the hook path is faster). Nothing else in W-19 is open.
 
 ## Budgets
 
@@ -58,7 +58,7 @@ Applied 2026-10-25 by Claude Code (Opus 5.5) on the Mac. Source: `gh run view <r
 | `peak_memory_10k` | 47.6 / 48.0 / 46.6 MiB | 48.0 | 72.0 | 1024 | **72** |
 
 - No budget is loosened: none was set before (L8 decision 5). The 2026-10-22 Mac proposals were proposals only.
-- Checked: `cargo test -p codelaw-cli --bin codelaw budgets` (4 passed, including `the_repo_file_parses_and_names_every_operation`), `cargo test -p codelaw-cli --test bench` (3 passed); a debug `codelaw bench --budgets perf/budgets.toml` on the Mac exits `1` (`OVER BUDGET` on a debug binary, not the reference machine), so the file parses and the gate is armed.
+- Checked: `cargo test -p snipe-cli --bin snipe budgets` (4 passed, including `the_repo_file_parses_and_names_every_operation`), `cargo test -p snipe-cli --test bench` (3 passed); a debug `snipe bench --budgets perf/budgets.toml` on the Mac exits `1` (`OVER BUDGET` on a debug binary, not the reference machine), so the file parses and the gate is armed.
 
 ## Record affected
 
@@ -67,7 +67,7 @@ Applied 2026-10-25 by Claude Code (Opus 5.5) on the Mac. Source: `gh run view <r
 ## Hazards
 
 - **A loaded machine produces a clean, localised anomaly** (LESSONS). The 2026-10-22 numbers were taken with three other agents compiling (load average 10–18 on 10 cores); `check_cold_10k`'s p95 varied 3.4–4.4 s across sessions.
-- **The shared cargo target** (`target-agents`) lets one worktree's build overwrite another's `codelaw` binary and crate artifacts. Measure a copy of the binary, never the target's own.
+- **The shared cargo target** (`target-agents`) lets one worktree's build overwrite another's `snipe` binary and crate artifacts. Measure a copy of the binary, never the target's own.
 
 ## Reference
 

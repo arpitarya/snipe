@@ -17,7 +17,7 @@ Every script named in the `scripts` option is a key of `scripts` in `package.jso
 
 **Why:** A project that tells contributors to run `npm test` and `npm run build` needs every package to answer to them, and CI to be able to call them without checking.
 
-```codelaw
+```snipe
 native: json/use-required-scripts
 ```
 

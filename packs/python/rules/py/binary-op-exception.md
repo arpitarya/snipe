@@ -13,7 +13,7 @@ Several exception types are caught with a tuple, not with `or` or `and`.
 
 **Why:** `A or B` evaluates to `A`, so `B` is never caught.
 
-```codelaw
+```snipe
 match:
   kind: boolean_operator
   pattern: $A or $B

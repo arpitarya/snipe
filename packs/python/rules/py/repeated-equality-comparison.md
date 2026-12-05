@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One membership test lists the accepted values.
 
-```codelaw
+```snipe
 match:
   pattern: $X == $A or $X == $B or $X == $C
 constraints:

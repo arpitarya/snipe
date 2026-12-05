@@ -14,7 +14,7 @@ A `for` loop's iterable is not appended to, removed from or cleared inside the l
 
 **Why:** Changing a list while iterating skips or repeats items.
 
-```codelaw
+```snipe
 match:
   kind: call
   has:

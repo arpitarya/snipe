@@ -14,7 +14,7 @@ The function given to `page.evaluate()` or `page.addInitScript()` (and the same 
 
 **Why:** The function is serialised and run in the browser, where the test's variables do not exist: the reference throws there, or reads another variable. Values reach the browser as the function's argument.
 
-```codelaw
+```snipe
 native: testing/playwright-no-unsafe-references
 ```
 

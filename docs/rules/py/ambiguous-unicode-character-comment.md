@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Pack** | `codelaw-rules-python` (PyPI) |
+| **Pack** | `snipe-rules-python` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
 | **Options** | `allowed_confusables` |
-| **Fix** | `suggest` — `codelaw fix --unsafe` applies it; review the diff, it can change behaviour (the ASCII character the table names is offered as the replacement; whether a comment meant the other character (a name in another language, a typographic quote written on purpose) is the author's to say) |
+| **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (the ASCII character the table names is offered as the replacement; whether a comment meant the other character (a name in another language, a typographic quote written on purpose) is the author's to say) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.2 |
 | **Ported from** | `ruff/RUF003` |
@@ -22,34 +22,34 @@ A comment holds no character that looks like an ASCII one but is not.
 
 A character is reported when Unicode lists it as easy to mistake for one ASCII character. A letter or digit is judged with the word it is in: it is reported when the word has an ASCII character in it, or when every character of the word is confusable; a word with a non-ASCII character that is not confusable is a word of another script and is left alone. A character that is not a letter or digit (`’`, `×`, a no-break space) is always reported. An f-string is judged outside its replacement fields.
 
-**The table** is the data package `@codelaw/data-confusables` / `codelaw-data-confusables` (generated from Unicode's `confusables.txt`, Unicode License v3; L6 decision 15), read only when a file has a non-ASCII character in a comment. Without the package the rule reports nothing. Upstream's table is its own hand-kept list; this one is Unicode's, so it also reports characters such as `×` and the dotless `ı`, and it leaves out a character whose Unicode prototype is several characters (`“` and `”` are two apostrophes, `…` three full stops, `œ` and `½` a ligature and a fraction), which is not one character mistaken for another. Unicode also lists the box-drawing verticals `│` and `┃` as `l` and the en dash `–` as `-`: a project that draws tables or writes dashes on purpose lists them in `allowed_confusables`.
+**The table** is the data package `@snipe/data-confusables` / `snipe-data-confusables` (generated from Unicode's `confusables.txt`, Unicode License v3; L6 decision 15), read only when a file has a non-ASCII character in a comment. Without the package the rule reports nothing. Upstream's table is its own hand-kept list; this one is Unicode's, so it also reports characters such as `×` and the dotless `ı`, and it leaves out a character whose Unicode prototype is several characters (`“` and `”` are two apostrophes, `…` three full stops, `œ` and `½` a ligature and a fraction), which is not one character mistaken for another. Unicode also lists the box-drawing verticals `│` and `┃` as `l` and the en dash `–` as `-`: a project that draws tables or writes dashes on purpose lists them in `allowed_confusables`.
 
 **Why:** A comment that names a variable with a lookalike letter is not found by a search for the name, and a curly quote or a no-break space in a commented-out line breaks it the day it is uncommented.
 
 ## Configuration
 
-Everything below goes in `codelaw.toml` at the repo root. The same keys work as `[tool.codelaw]` in `pyproject.toml` or `"codelaw"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
+Everything below goes in `snipe.toml` at the repo root. The same keys work as `[tool.snipe]` in `pyproject.toml` or `"snipe"` in `package.json` ([SR-CONFIG](../../../records/0110_config.md)).
 
 ### Turn it on
 
-**Install the pack** (`codelaw init` does it for the languages it finds):
+**Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install codelaw-rules-python
+pip install snipe-rules-python
 ```
 
-**No preset turns it on.** Load its pack through any preset (`codelaw:py/recommended` here), then name the rule in `[rules]`:
+**No preset turns it on.** Load its pack through any preset (`snipe:py/recommended` here), then name the rule in `[rules]`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["codelaw:py/recommended"]
+extends = ["snipe:py/recommended"]
 
 [rules]
 "py/ambiguous-unicode-character-comment" = "error"
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
-- **Without `preview = true`** the rule is skipped and codelaw warns that it is preview.
+- **Without `preview = true`** the rule is skipped and snipe warns that it is preview.
 
 ### Severity
 
@@ -101,7 +101,7 @@ allowed_confusables = ["<name>"]
 
 ### For a group of files
 
-A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `codelaw:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
+A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
 
 ```toml
 [scope.tests]
@@ -119,7 +119,7 @@ A scope's `remap` changes whole severities in its files, after everything else: 
 
 ### Warn locally, fail in CI
 
-The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `CODELAW_PROFILE` picks one.
+The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or `SNIPE_PROFILE` picks one.
 
 ```toml
 [profile.local.rules]
@@ -133,13 +133,13 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ```toml
 # pyproject.toml
-[tool.codelaw.rules]
+[tool.snipe.rules]
 "py/ambiguous-unicode-character-comment" = { severity = "warn", options = { allowed_confusables = ["<name>"] } }
 ```
 
 ```json
 {
-  "codelaw": {
+  "snipe": {
     "rules": {
       "py/ambiguous-unicode-character-comment": {"severity": "warn", "options": {"allowed_confusables": ["<name>"]}}
     }
@@ -149,15 +149,15 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 
 ### Silence one finding
 
-An inline `codelaw-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
+An inline `snipe-ignore` always needs a reason; `expires=`, `warn_days=` and `by=` date it ([SR-LINTER](../../../records/0106_linter.md) decision 6).
 
-- **Python:** `# codelaw-ignore py/ambiguous-unicode-character-comment: <reason>`
-- **Dated:** `# codelaw-ignore py/ambiguous-unicode-character-comment expires=2026-12-31 by=you@example.com: <reason>`
+- **Python:** `# snipe-ignore py/ambiguous-unicode-character-comment: <reason>`
+- **Dated:** `# snipe-ignore py/ambiguous-unicode-character-comment expires=2026-12-31 by=you@example.com: <reason>`
 
 ### Keep today's findings, fail on new ones
 
 ```bash
-codelaw baseline add --rule py/ambiguous-unicode-character-comment --expires 2026-12-31 --reason "<why>"
+snipe baseline add --rule py/ambiguous-unicode-character-comment --expires 2026-12-31 --reason "<why>"
 ```
 
 See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
@@ -165,14 +165,14 @@ See [SR-BASELINE](../../../records/0104_baseline-and-deprecations.md).
 ### See what applies
 
 ```bash
-codelaw explain py/ambiguous-unicode-character-comment       # what it wants, why, how to fix
-codelaw check --rule py/ambiguous-unicode-character-comment  # only this rule
-codelaw config --print --for <file>                          # the resolved setting, and where it came from
+snipe explain py/ambiguous-unicode-character-comment       # what it wants, why, how to fix
+snipe check --rule py/ambiguous-unicode-character-comment  # only this rule
+snipe config --print --for <file>                          # the resolved setting, and where it came from
 ```
 
 ## How to fix
 
-1. Accept the suggestion where the ASCII character was meant: `codelaw fix --unsafe` writes it.
+1. Accept the suggestion where the ASCII character was meant: `snipe fix --unsafe` writes it.
 2. Where the other character is meant (a word in another language, a typographic quote), list it in `allowed_confusables`, or leave it.
 
 ## Examples

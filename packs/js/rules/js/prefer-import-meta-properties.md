@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The properties exist in Node 20.11 and later and need no import.
 
-```codelaw
+```snipe
 match:
   pattern: "fileURLToPath(import.meta.url)"
 message: "Use `import.meta.filename`"

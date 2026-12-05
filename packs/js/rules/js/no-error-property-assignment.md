@@ -14,7 +14,7 @@ A built-in error's `name`, `stack`, `cause` and (on `AggregateError`) `errors` a
 
 **Why:** Code that reads `error.name` or `error.stack` trusts the constructor's values.
 
-```codelaw
+```snipe
 utils:
   builtin_error:
     kind: new_expression

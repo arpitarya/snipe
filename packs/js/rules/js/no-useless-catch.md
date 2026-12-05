@@ -13,7 +13,7 @@ A `catch` clause does more than rethrow the error it caught.
 
 **Why:** `catch (e) { throw e; }` does nothing but add noise and a level of nesting.
 
-```codelaw
+```snipe
 match:
   kind: catch_clause
   inside:

@@ -14,7 +14,7 @@ No two elements in the document have the same `id`. Ids inside a `<template>` on
 
 **Why:** `getElementById`, `label for`, `aria-labelledby` and fragment links all find the first element with the id and miss the others.
 
-```codelaw
+```snipe
 native: html/no-duplicate-id
 ```
 

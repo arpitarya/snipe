@@ -13,7 +13,7 @@ since: 0.1.0
 
 **Why:** `NotImplemented` is a value for binary operators; raising it is a `TypeError`.
 
-```codelaw
+```snipe
 native: py/raise-not-implemented
 ```
 

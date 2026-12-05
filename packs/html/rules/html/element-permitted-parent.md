@@ -14,7 +14,7 @@ Elements that need a particular parent have it: `<li>` in `<ul>`, `<ol>` or `<me
 
 **Why:** Elsewhere they lose their meaning: an `<li>` outside a list is not a list item to assistive technology.
 
-```codelaw
+```snipe
 native: html/element-permitted-parent
 ```
 

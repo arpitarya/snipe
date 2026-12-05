@@ -17,7 +17,7 @@ A reference link or image — `[text][label]`, `[label][]`, `![alt][label]` — 
 
 **Why:** A reference to an undefined label isn't a link at all: it renders as the literal brackets.
 
-```codelaw
+```snipe
 native: md/reference-links-images
 ```
 

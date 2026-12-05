@@ -14,7 +14,7 @@ An unpacking assignment with a starred target has fewer than 256 targets before 
 
 **Why:** Past those limits the assignment is a `SyntaxError`.
 
-```codelaw
+```snipe
 native: py/too-many-expressions-in-star-assignment
 ```
 

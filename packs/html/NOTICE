@@ -1,4 +1,4 @@
-@codelaw/rules-html / codelaw-rules-html
+@snipe/rules-html / snipe-rules-html
 
 data/html/elements.json is derived from the html5 element metadata of
 html-validate, version 11.16.4, https://html-validate.org — Copyright (c) 2017
@@ -17,7 +17,7 @@ html-validate, not from the Standard.
 data/html/input-attributes.json is derived from the table of html-validate
 11.16.4's `input-attributes` rule (MIT License, as above).
 
-The rules are reimplementations written for codelaw. Their `ported_from:`
+The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the html-validate rules (https://html-validate.org, MIT License)
 and HTMLHint rules (https://htmlhint.com, MIT License) whose documented
 behaviour they reproduce; no html-validate or HTMLHint code or documentation

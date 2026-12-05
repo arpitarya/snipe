@@ -1,0 +1,55 @@
+[package]
+name = "snipe-cli"
+description = "The `snipe` binary: a thin translation from the command line to snipe-engine (SR-CLI-MCP)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "snipe"
+path = "src/main.rs"
+
+[dependencies]
+snipe-core.workspace = true
+snipe-cache.workspace = true
+snipe-config.workspace = true
+snipe-lang.workspace = true
+snipe-rules.workspace = true
+snipe-match.workspace = true
+snipe-fix.workspace = true
+snipe-engine.workspace = true
+snipe-baseline.workspace = true
+snipe-graph.workspace = true
+snipe-report.workspace = true
+snipe-test.workspace = true
+snipe-lsp.workspace = true
+snipe-mcp.workspace = true
+snipe-agents.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tree-sitter.workspace = true
+ignore.workspace = true
+# `snipe format --diff` (SR-FORMATTER decision 1).
+similar = "=2.7.0"
+# `snipe bench` (SR-LAW-8): the workload's digest, and the peak memory of a child (`wait4`).
+blake3.workspace = true
+libc.workspace = true
+# `snipe format --import-config` writes `[format]` into the config, keeping
+# the rest of the file as written (SR-FORMATTER decision 5). MIT OR Apache-2.0.
+toml_edit = "0.25"
+snipe-format.workspace = true
+# `snipe migrate` reads `.eslintrc.yaml` and `.stylelintrc.yaml` (SR-CLI-MCP decision 14).
+serde-saphyr.workspace = true
+# `snipe deps refresh` (SR-RULE-PACKS decision 15): the manifest, lockfile
+# and version code the dependency rules use, so both read the same.
+snipe-native.workspace = true
+semver.workspace = true
+
+[dev-dependencies]
+toml.workspace = true
+# The panic fixture of SR-ARCHITECTURE decision 25 (test builds only).
+snipe-native = { workspace = true, features = ["fault-injection"] }
+boon.workspace = true
+# The type helper's protocol version and the fixture TypeScript's version (tests/types.rs).
+snipe-types.workspace = true

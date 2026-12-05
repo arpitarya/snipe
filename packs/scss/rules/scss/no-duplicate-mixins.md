@@ -14,7 +14,7 @@ A mixin is defined once per scope.
 
 **Why:** The later definition replaces the earlier one; every `@include` before it silently gets the other body.
 
-```codelaw
+```snipe
 native: scss/no-duplicate-mixins
 ```
 

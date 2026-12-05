@@ -12,7 +12,7 @@ A set literal lists each literal value once.
 
 **Why:** A repeated item is dropped silently and is often a typo for another value.
 
-```codelaw
+```snipe
 native: py/duplicate-set-value
 ```
 

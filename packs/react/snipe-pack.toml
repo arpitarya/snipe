@@ -1,0 +1,6 @@
+name = "@snipe/rules-react"
+version = "0.5.1"
+min_snipe = "0.1.0"
+languages = ["javascript", "jsx", "typescript", "tsx"]
+presets = ["react/recommended", "react/a11y", "react/conventions", "react/size"]
+description = "snipe's React rules, from eslint-plugin-react and eslint-plugin-react-hooks (SR-RULE-PACKS)"

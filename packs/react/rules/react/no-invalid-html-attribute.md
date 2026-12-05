@@ -14,7 +14,7 @@ The `rel` of `<a>`, `<area>`, `<link>` and `<form>` holds only link types the HT
 
 **Why:** A browser ignores a `rel` token it doesn't know, so a misspelled `noopener` silently does nothing.
 
-```codelaw
+```snipe
 match:
   kind: jsx_attribute
   regex: '^rel\s*=\s*["'']'

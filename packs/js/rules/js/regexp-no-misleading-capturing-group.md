@@ -13,7 +13,7 @@ A capturing group whose first element is optional isn't right after a greedy qua
 
 **Why:** The group looks like it captures digits; it never does.
 
-```codelaw
+```snipe
 native: js/regexp-no-misleading-capturing-group
 ```
 

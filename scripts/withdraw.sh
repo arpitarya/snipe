@@ -15,7 +15,7 @@ cd "$(git rev-parse --show-toplevel)"
 pv="$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import package; print(package.pep440(sys.argv[1]))' "$v")"
 found=0
 failed=0  # a deprecate that fails must fail the script, not read as done (W-18)
-echo "## codelaw $v — what reached a registry"
+echo "## snipe $v — what reached a registry"
 echo
 while read -r reg name <&3; do  # fd 3: npm keeps stdin for its OTP prompt
   case "$reg" in

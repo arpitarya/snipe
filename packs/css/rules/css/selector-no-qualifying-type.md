@@ -13,7 +13,7 @@ A class, id or attribute selector isn't joined to a type selector: `a.link` is `
 
 **Why:** The type adds specificity and ties the style to one element.
 
-```codelaw
+```snipe
 native: css/selector-no-qualifying-type
 ```
 

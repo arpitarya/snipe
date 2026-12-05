@@ -12,7 +12,7 @@ Each `import` statement imports one module; `import os, sys` is split into one l
 
 **Why:** One import per line keeps diffs and merges clean and lets import sorting work line by line.
 
-```codelaw
+```snipe
 native: py/multiple-imports-on-one-line
 ```
 

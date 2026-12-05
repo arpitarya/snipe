@@ -13,7 +13,7 @@ A dataclass field does not default to the result of a call (other than `field()`
 
 **Why:** Every instance shares the one value the call returned, which surprises when it is mutable or time-dependent.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   has: {field: type, kind: type}

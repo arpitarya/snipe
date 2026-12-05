@@ -12,7 +12,7 @@ A class does not list `object` as its only base.
 
 **Why:** Every Python 3 class inherits from `object`.
 
-```codelaw
+```snipe
 match:
   kind: argument_list
   regex: '^\(\s*object\s*\)$'

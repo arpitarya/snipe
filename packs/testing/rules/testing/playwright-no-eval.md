@@ -15,7 +15,7 @@ A test does not call `page.$eval` or `page.$$eval`; it uses a locator (`locator.
 
 **Why:** `$eval` runs once against whatever matches at that instant, without waiting; a locator waits and retries.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ A name appears once on the left of an unpacking assignment.
 
 **Why:** The second binding overwrites the first; one value is lost.
 
-```codelaw
+```snipe
 match:
   kind: identifier
   pattern: $N

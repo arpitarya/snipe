@@ -17,7 +17,7 @@ ported_from: [eslint-plugin-css-modules/no-undef-class]
 
 What the module defines counts `:export` keys and `@value` names, and the names `[css] modules_convention` makes reachable (`.btn-primary` is `styles.btnPrimary` under `camelCase`). A module whose class names the rule cannot work out (Sass interpolation, `&-suffix` on a selector list) is left alone, and so is a computed access such as `styles[name]`.
 
-```codelaw
+```snipe
 graph:
   module:
     classes: undefined
@@ -28,7 +28,7 @@ fix:
 
 ## How to fix
 
-1. Accept the fix where it is offered: `codelaw fix --unsafe` corrects the name to the module's nearest class.
+1. Accept the fix where it is offered: `snipe fix --unsafe` corrects the name to the module's nearest class.
 2. Otherwise correct the name, or add the class to the module.
 3. If the bundler maps names (`localsConvention`), set `[css] modules_convention` so the mapped names count.
 

@@ -13,7 +13,7 @@ A variable given an array, object, `Set` or `Map` literal and changed by the nex
 
 **Why:** Building the value in one expression shows its whole content where it is created.
 
-```codelaw
+```snipe
 native: js/no-immediate-mutation
 ```
 

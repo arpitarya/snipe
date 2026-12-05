@@ -12,7 +12,7 @@ An `except` clause catching one exception names it directly, not as a one-elemen
 
 **Why:** `except (ValueError,):` means the same as `except ValueError:`, with extra noise.
 
-```codelaw
+```snipe
 native: py/redundant-tuple-in-exception-handler
 ```
 

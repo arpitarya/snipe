@@ -26,7 +26,7 @@ ball: agent
 
 ## Goal
 
-Ruff `D201`, `D202`, `D203` or `D211` (they contradict: one is chosen), `D204` and `EXE004` are done by `codelaw format`, not by a lint rule. `D210` the formatter already does. Pylint's `inconsistent-quotes` and `implicit-str-concat`, classed formatter-owned on the recommendation the same day, are checked the same way.
+Ruff `D201`, `D202`, `D203` or `D211` (they contradict: one is chosen), `D204` and `EXE004` are done by `snipe format`, not by a lint rule. `D210` the formatter already does. Pylint's `inconsistent-quotes` and `implicit-str-concat`, classed formatter-owned on the recommendation the same day, are checked the same way.
 
 ## Definition of done
 
@@ -38,7 +38,7 @@ Ruff `D201`, `D202`, `D203` or `D211` (they contradict: one is chosen), `D204` a
 
 ## Closed 2026-11-17
 
-Checked row by row with a fixture each (`fixtures/format/python/<row>.py.before` and `.py.after`, run by `crates/codelaw-format/src/tests.rs`): Ruff's formatter already writes `D201` (but not after a comment), `D204`, `D210`, `EXE004`, the `D211` side of `D203`/`D211`, Pylint's `inconsistent-quotes` and `implicit-str-concat`. Missing, and added in `crates/codelaw-format/src/python_layout.rs`: `D202` (a blank line after a function docstring goes; one stays before a nested `def` or `class`) and the blank lines between a comment and a docstring (`D201`, `D211`). `D211` chosen over `D203`: Black 24 and Ruff's formatter both write it. Every row is `layout` in `ruff.csv` and `pylint.csv`; the rule is [SR-FORMATTER](../../records/0105_formatter.md) decision 10, with the measured departure from Black on `D202` (118 of 577 CPython 3.9 stdlib files change, 318 blank lines removed).
+Checked row by row with a fixture each (`fixtures/format/python/<row>.py.before` and `.py.after`, run by `crates/snipe-format/src/tests.rs`): Ruff's formatter already writes `D201` (but not after a comment), `D204`, `D210`, `EXE004`, the `D211` side of `D203`/`D211`, Pylint's `inconsistent-quotes` and `implicit-str-concat`. Missing, and added in `crates/snipe-format/src/python_layout.rs`: `D202` (a blank line after a function docstring goes; one stays before a nested `def` or `class`) and the blank lines between a comment and a docstring (`D201`, `D211`). `D211` chosen over `D203`: Black 24 and Ruff's formatter both write it. Every row is `layout` in `ruff.csv` and `pylint.csv`; the rule is [SR-FORMATTER](../../records/0105_formatter.md) decision 10, with the measured departure from Black on `D202` (118 of 577 CPython 3.9 stdlib files change, 318 blank lines removed).
 
 ## Blockers
 

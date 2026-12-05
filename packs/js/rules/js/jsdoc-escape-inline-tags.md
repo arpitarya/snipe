@@ -13,7 +13,7 @@ In a JSDoc description line, an `@` word after a space (`see @types/node`) is wr
 
 **Why:** TypeScript reads an `@` after whitespace as the start of a new tag, so the rest of the sentence is cut from the description and filed under a tag that does not exist.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

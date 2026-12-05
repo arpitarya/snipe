@@ -14,7 +14,7 @@ Buttons are written as `<button>`, not `<input type="button">`, `submit`, `reset
 
 **Why:** `<button>` can hold markup and is styled and labelled more consistently.
 
-```codelaw
+```snipe
 native: html/prefer-button
 ```
 

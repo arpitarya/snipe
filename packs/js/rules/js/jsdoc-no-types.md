@@ -13,7 +13,7 @@ In TypeScript, `@param` and `@returns` carry no `{type}`: the signature already 
 
 **Why:** A type in the comment duplicates the signature, and when one changes the other is left saying something false.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

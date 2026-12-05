@@ -13,7 +13,7 @@ A declared value is compared with `undefined` directly rather than through `type
 
 **Why:** The direct comparison is shorter and a typo in it is caught; a typo in the string is not.
 
-```codelaw
+```snipe
 match:
   pattern: "typeof $X === \"undefined\""
 constraints:

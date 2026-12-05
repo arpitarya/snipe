@@ -4,7 +4,7 @@ title: "No empty static blocks"
 languages: [javascript, jsx, typescript, tsx]
 fix: auto
 on_edit: false
-fix_reason: "Deletes a placeholder still being filled in, so save and the agent hook leave it for codelaw fix."
+fix_reason: "Deletes a placeholder still being filled in, so save and the agent hook leave it for snipe fix."
 stability: preview
 ported_from: [eslint/no-empty-static-block]
 since: 0.1.0
@@ -14,7 +14,7 @@ A class has no empty `static { }` block.
 
 **Why:** An empty static block does nothing; it is leftover or unfinished code.
 
-```codelaw
+```snipe
 match:
   kind: class_static_block
   regex: ^static\s*\{\s*\}$

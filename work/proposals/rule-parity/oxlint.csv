@@ -1,4 +1,4 @@
-upstream_id,class,codelaw,proposed_pack,proposed_id,proposed_fix,oxlint_category,oxlint_default,oxlint_fix,type_aware,note
+upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,oxlint_category,oxlint_default,oxlint_fix,type_aware,note
 eslint/accessor-pairs,same-as,js/accessor-pairs,js,js/accessor-pairs,manual,pedantic,False,none,False,counted in eslint.csv as port
 eslint/array-callback-return,same-as,js/array-callback-return,js,js/array-callback-return,suggest,pedantic,False,pending,False,counted in eslint.csv as port
 eslint/arrow-body-style,same-as,js/arrow-body-style,js,js/arrow-body-style,auto,style,False,fixable_fix,False,counted in eslint.csv as port

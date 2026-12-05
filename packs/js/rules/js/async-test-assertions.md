@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The test passes whatever the promise does.
 
-```codelaw
+```snipe
 utils:
   async_assertion:
     kind: expression_statement

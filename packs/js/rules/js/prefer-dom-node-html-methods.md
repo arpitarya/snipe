@@ -12,7 +12,7 @@ An element's markup is read with `element.getHTML()`, not `element.innerHTML`. W
 
 **Why:** `getHTML()` is the method form, and takes options (`serializableShadowRoots`) the property cannot.
 
-```codelaw
+```snipe
 match:
   kind: member_expression
   pattern: "$E.innerHTML"

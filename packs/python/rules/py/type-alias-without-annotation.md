@@ -14,7 +14,7 @@ In a stub, a module or class variable assigned a type — a subscript (`list[int
 
 **Why:** Without the annotation a type checker reads the name as a variable that holds a type, not as an alias it may use in annotations.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

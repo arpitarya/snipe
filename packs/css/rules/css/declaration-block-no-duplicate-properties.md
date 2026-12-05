@@ -16,7 +16,7 @@ A declaration block declares each property once. Back-to-back declarations whose
 
 **Why:** The later declaration overrides the earlier one, so the earlier one is dead code or a mistake.
 
-```codelaw
+```snipe
 native: css/declaration-block-no-duplicate-properties
 ```
 

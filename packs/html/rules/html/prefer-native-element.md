@@ -15,7 +15,7 @@ An element doesn't take a role a native element provides, such as `role="button"
 
 **Why:** Native elements bring keyboard handling, focus and semantics for free; a role brings only the announcement.
 
-```codelaw
+```snipe
 native: html/prefer-native-element
 ```
 

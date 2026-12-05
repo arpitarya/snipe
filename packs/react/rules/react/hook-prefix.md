@@ -14,13 +14,13 @@ A function that isn't a component (PascalCase) and calls a hook is a custom hook
 **Why:** React and its tools recognise hooks by the `use` prefix; without it the Rules of Hooks
 can't be checked for the function's callers.
 
-```codelaw
+```snipe
 native: react/hook-prefix
 ```
 
 ## How to fix
 
-1. `codelaw fix` renames the function `use…` with every call to it; for an exported one, check the diff and accept it with `codelaw fix --unsafe`.
+1. `snipe fix` renames the function `use…` with every call to it; for an exported one, check the diff and accept it with `snipe fix --unsafe`.
 2. A name taken already, or an importer that reaches it through a namespace, `require` or a re-export, offers no rename: rename it by hand.
 
 ## Examples

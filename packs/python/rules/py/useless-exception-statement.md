@@ -13,7 +13,7 @@ A statement that only constructs a built-in exception (`ValueError("...")`) rais
 
 **Why:** Building an exception does nothing; `raise` was left out.
 
-```codelaw
+```snipe
 match:
   kind: expression_statement
   has: {kind: call, has: {field: function, regex: '^(BaseException|Exception|ArithmeticError|AssertionError|AttributeError|BufferError|EOFError|ImportError|ModuleNotFoundError|LookupError|IndexError|KeyError|MemoryError|NameError|NotImplementedError|OSError|OverflowError|RecursionError|ReferenceError|RuntimeError|StopIteration|SyntaxError|SystemError|TypeError|ValueError|UnicodeError|ZeroDivisionError|FileNotFoundError|FileExistsError|PermissionError|TimeoutError|ConnectionError)$'}}

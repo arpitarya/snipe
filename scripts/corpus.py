@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The pinned corpus: level 4 of `codelaw test` over real repositories
+"""The pinned corpus: level 4 of `snipe test` over real repositories
 (SR-RULE-AUTHORING decision 4; W-20).
 
     corpus.py --self-test                    the manifest is well-formed (no network)
     corpus.py fetch [--dir D] [--pack P] [--repo NAME ...]
                                              check out each pinned repo, verify its licence
     corpus.py run --binary B [--dir D] [--pack P] [--update]
-                                             per pack: codelaw test packs/P --corpus D/packs/P
+                                             per pack: snipe test packs/P --corpus D/packs/P
                                              --snapshot packs/P/corpus.toml [--update-snapshot]
     corpus.py promote [--dir D] [--pack P] [--rules] [--write --run R]
                                              which preview rules the promotion criterion
@@ -208,13 +208,13 @@ def run(repos, base, binary, pack, update):
 
 
 # The L3 names a rule's `languages:` uses, and the extensions the engine reads
-# as each (codelaw-core's Language::from_path).
+# as each (snipe-core's Language::from_path).
 EXTENSIONS = {
     "javascript": ("js", "mjs", "cjs"), "jsx": ("jsx",), "typescript": ("ts", "mts", "cts"), "tsx": ("tsx",),
     "python": ("py", "pyi"), "json": ("json", "jsonc"), "yaml": ("yml", "yaml"), "toml": ("toml",),
     "markdown": ("md", "mdx"), "css": ("css",), "scss": ("scss",), "html": ("html", "htm"),
 }
-SKIP_DIRS = {".git", "node_modules", ".venv", ".codelaw"}
+SKIP_DIRS = {".git", "node_modules", ".venv", ".snipe"}
 CRITERION_KEYS = {"min_repos": int, "min_files": int, "zero_findings_is_evidence": bool, "min_releases_in_preview": int}
 
 
@@ -417,7 +417,7 @@ def main():
         return 0
     if a.action == "run":
         if not a.binary or not a.binary.is_file():
-            fail("run needs --binary <the codelaw binary>")
+            fail("run needs --binary <the snipe binary>")
         return run(repos, base, a.binary.resolve(), a.pack, a.update)
     if a.action == "promote":
         return promote(repos, base, a.pack, a.rules, a.write, a.run)

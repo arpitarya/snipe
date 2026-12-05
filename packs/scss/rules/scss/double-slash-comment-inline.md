@@ -12,7 +12,7 @@ A `//` comment isn't written after code on the same line; it goes on the line ab
 
 **Why:** A trailing comment is easily lost when the line changes.
 
-```codelaw
+```snipe
 native: scss/double-slash-comment-inline
 ```
 

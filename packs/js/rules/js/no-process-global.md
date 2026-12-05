@@ -13,7 +13,7 @@ since: 0.5.1
 
 **Why:** The global ties a module to Node.js; the import says so, works the same where `process` is not a global (Deno, Bun, edge runtimes) and keeps the dependency visible.
 
-```codelaw
+```snipe
 native: js/no-process-global
 ```
 

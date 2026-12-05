@@ -15,7 +15,7 @@ Code doesn't call `findDOMNode`.
 **Why:** `findDOMNode` breaks component abstraction, doesn't work with function components, and is
 removed in React 19.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: findDOMNode($$$A)

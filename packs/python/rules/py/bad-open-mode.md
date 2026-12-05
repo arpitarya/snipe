@@ -14,7 +14,7 @@ The mode given to `open()` is a valid one: one of `r`, `w`, `x`, `a`, optionally
 
 **Why:** An invalid mode raises ValueError when the line runs.
 
-```codelaw
+```snipe
 match:
   kind: string
   has: {kind: string_content, not: {regex: '^(?:[rwxa]\+?[bt]?|[rwxa][bt]\+|[bt][rwxa]\+?|[rwxa]\+[bt]|U|rU|Ur|rbU|rUb|Ubr|Urb)$'}}

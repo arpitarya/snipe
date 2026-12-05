@@ -16,7 +16,7 @@ A locator method the project lists in `locators` is reported: `locators = ["getB
 
 **Why:** A project restricts a locator when it has chosen a more user-facing one.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

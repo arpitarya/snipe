@@ -14,7 +14,7 @@ An operator argument does not pull an XCom through a `{{ ti.xcom_pull(...) }}` t
 
 **Why:** `upstream.output` passes the value and records the dependency between the tasks; the template does neither visibly.
 
-```codelaw
+```snipe
 match:
   kind: string
   regex: '\{\{\s*(ti|task_instance)\.xcom_pull\('

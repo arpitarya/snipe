@@ -13,7 +13,7 @@ A listener added with `{ passive: true }` does not call `preventDefault()`: the 
 
 **Why:** Passive means the listener promises not to cancel the event, so the cancel silently does nothing.
 
-```codelaw
+```snipe
 match:
   pattern: "$E.addEventListener($T, $F, $O)"
   has:

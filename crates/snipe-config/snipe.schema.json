@@ -1,0 +1,940 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/arpitarya/snipe/snipe.schema.json",
+  "title": "snipe configuration",
+  "description": "snipe.toml, [tool.snipe] in pyproject.toml, or \"snipe\" in package.json (SR-CONFIG). Every key names the one record that defines it in x-snipe-record.",
+  "type": "object",
+  "additionalProperties": false,
+  "definitions": {
+    "remap": {
+      "description": "Each severity of a finding in these files mapped to another, or to off; applied last, after the baseline. Never remaps snipe/* diagnostics.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "error": { "$ref": "#/definitions/severity" },
+        "warn": { "$ref": "#/definitions/severity" },
+        "info": { "$ref": "#/definitions/severity" }
+      }
+    },
+    "targets": {
+      "description": "The oldest versions the code supports (SR-CONFIG decision 11f): a target-gated fix is `auto` only where the target meets the rule's `fix_target`, else `suggest`.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "python": {
+          "description": "The oldest Python, `\"3.10\"`. Unset, the lower bound of `project.requires-python` in the nearest `pyproject.toml`.",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+        },
+        "browsers": {
+          "description": "Each browser's oldest version, `\"<browser> >= <version>\"`, the browser one of chrome, edge, firefox, safari, ios_saf, samsung. Unset, a `browserslist` whose every query has that form.",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^\\s*(chrome|edge|firefox|safari|ios_saf|samsung)\\s*>=\\s*[0-9]+(\\.[0-9]+)*\\s*$" }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "files": { "$ref": "#/definitions/globs" },
+        "exclude": { "$ref": "#/definitions/globs" },
+        "rules": { "$ref": "#/definitions/rules" },
+        "remap": { "$ref": "#/definitions/remap" },
+        "targets": { "$ref": "#/definitions/targets" }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rules": { "$ref": "#/definitions/rules" },
+        "scope": { "$ref": "#/properties/scope" },
+        "overrides": { "$ref": "#/properties/overrides" }
+      }
+    },
+    "globs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Globs relative to the folder of the config that declares them."
+    },
+    "size": {
+      "description": "Bytes, or a string such as \"1 MiB\" or \"512MB\".",
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "string", "pattern": "^\\s*[0-9]+\\s*(([KkMmGg][Ii]?)?[Bb])?\\s*$" }
+      ]
+    },
+    "duration": {
+      "description": "Seconds, or a string such as \"5s\" or \"500ms\".",
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "string", "pattern": "^\\s*[0-9]+\\s*(ms|s)\\s*$" }
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["error", "warn", "info", "off"]
+    },
+    "ruleSetting": {
+      "description": "A severity, or a severity, options, a lowered fix and the reason a rule is off.",
+      "oneOf": [
+        { "$ref": "#/definitions/severity" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "severity": { "$ref": "#/definitions/severity" },
+            "options": { "type": "object" },
+            "fix": {
+              "description": "Lower the rule's fix (SR-LAW-4 decision 16): `suggest` stops `snipe fix`, save and the agent hook applying it; `manual` stops every surface applying it. At or below the rule's own rung; raising is a config error.",
+              "type": "string",
+              "enum": ["auto", "suggest", "manual"]
+            },
+            "reason": {
+              "description": "Why the rule is turned off (SR-CONFIG decision 11c): only with `severity = \"off\"`. Mandatory when `[rules] require_reason` is true.",
+              "type": "string"
+            },
+            "on_edit": {
+              "description": "Whether the rule's `auto` fix runs on save and from the agent hook (SR-CONFIG decision 11e); `false` leaves it for `snipe fix`, pre-commit and CI. Either direction; over `[fix] on_edit` and the rule's own default.",
+              "type": "boolean"
+            },
+            "targets": { "$ref": "#/definitions/targets", "description": "This rule's targets, over a scope's and `[targets]` (SR-CONFIG decision 11f)." },
+            "multi_file": {
+              "x-snipe-record": "SR-MULTI-FILE-FIXES",
+              "description": "Whether this rule's fix may edit several files (SR-CONFIG decision 11g), over `[fix] multi_file`: `auto`, `suggest` keeps each a diff, `off` offers none.",
+              "type": "string",
+              "enum": ["auto", "suggest", "off"]
+            }
+          }
+        }
+      ]
+    },
+    "rules": {
+      "type": "object",
+      "description": "Severity and options per rule id (`<namespace>/<name>`).",
+      "additionalProperties": { "$ref": "#/definitions/ruleSetting" }
+    },
+    "rootRules": {
+      "type": "object",
+      "description": "The top-level `[rules]`: severity and options per rule id (`<namespace>/<name>`), and `require_reason`.",
+      "properties": {
+        "require_reason": {
+          "description": "Every rule entry in the project's config that sets `severity = \"off\"` must carry a `reason`; one that does not is a `snipe/off-without-reason` finding (SR-CONFIG decision 11c). Root config only.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": { "$ref": "#/definitions/ruleSetting" }
+    }
+  },
+  "properties": {
+    "extends": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Presets: `snipe:<namespace>/<preset>`, or team packs as `npm:`, `pypi:` or `path:`. Root config only.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^(snipe|npm|pypi|path):" }
+    },
+    "languages": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "The languages checked; all of them when absent. The innermost config that sets it wins.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["javascript", "jsx", "typescript", "tsx", "python", "json", "yaml", "toml", "markdown", "css", "scss", "html"]
+      }
+    },
+    "include": { "x-snipe-record": "SR-CONFIG", "$ref": "#/definitions/globs" },
+    "exclude": { "x-snipe-record": "SR-CONFIG", "$ref": "#/definitions/globs" },
+    "rules_dir": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "The local rules folder; `.snipe/rules` by default. Root config only.",
+      "type": "string"
+    },
+    "rules": { "x-snipe-record": "SR-CONFIG", "$ref": "#/definitions/rootRules" },
+    "scope": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Named groups of files with their own rule settings, applied in file order after [rules]; a preset may ship one (`tests`), and the project's of the same name extends it. A name is lowercase letters, digits, `_` and `-`; `default` is reserved.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9_-]+$", "not": { "const": "default" } },
+      "additionalProperties": { "$ref": "#/definitions/scope" }
+    },
+    "overrides": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Deprecated: write [scope.<name>]. Each entry loads as scope `override-<n>` with a warning; goes in the next minor release.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["files"],
+        "properties": {
+          "files": { "$ref": "#/definitions/globs" },
+          "exclude": { "$ref": "#/definitions/globs" },
+          "rules": { "$ref": "#/definitions/rules" },
+          "remap": { "$ref": "#/definitions/remap" }
+        }
+      }
+    },
+    "profile": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Named sets of rules and scopes, applied after the configs' own: `ci` when CI is set, `local` otherwise, or --profile / SNIPE_PROFILE. Root config only.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/profile" }
+    },
+    "profiles": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Deprecated: write [profile.<name>]. Loads with a warning; goes in the next minor release.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/profile" }
+    },
+    "root": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Make this folder a separate project with its own graph and baseline.",
+      "type": "boolean"
+    },
+    "requires": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "A version range, e.g. \">=0.4\"; an older snipe refuses to run.",
+      "type": "string"
+    },
+    "preview": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Run preview rules (SR-RULE-PACKS decision 9). Root config only.",
+      "type": "boolean"
+    },
+    "allow_pack_fixers": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Packs whose external fixers may run (SR-RULE-PACKS decision 12). Root config only.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "files": {
+      "x-snipe-record": "SR-ARCHITECTURE",
+      "description": "Discovery, encoding and size (SR-ARCHITECTURE decisions 7 and 10). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "follow_symlinks": { "type": "boolean", "description": "Follow symlinks during discovery; off by default." },
+        "generated_markers": { "type": "array", "items": { "type": "string" }, "description": "Markers besides `@generated` that mark a file generated." },
+        "lint_generated": { "type": "boolean", "description": "Check generated files too; off by default." },
+        "max_file_size": { "$ref": "#/definitions/size", "description": "Larger files are skipped; 1 MiB by default." }
+      }
+    },
+    "cache": {
+      "x-snipe-record": "SR-CACHE",
+      "description": "The result cache (SR-CACHE decisions 3, 6 and 9). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "description": "On by default; `--no-cache` turns it off for one run." },
+        "dir": { "type": "string", "description": "`.snipe/cache` by default; `SNIPE_CACHE_DIR` overrides it." },
+        "max_size": { "$ref": "#/definitions/size", "description": "512 MB by default." }
+      }
+    },
+    "fix": {
+      "x-snipe-record": "SR-ARCHITECTURE",
+      "description": "The fix pipeline (SR-ARCHITECTURE decision 18). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "external_timeout": { "$ref": "#/definitions/duration", "description": "Per file, for an external fixer; 5 s by default." },
+        "on_edit": {
+          "description": "Whether every rule's `auto` fix runs on save and from the agent hook (SR-CONFIG decision 11e), below the per-rule entries. Unset, each rule keeps its own default (SR-RULE-FORMAT decision 2b).",
+          "type": "boolean"
+        },
+        "multi_file": {
+          "x-snipe-record": "SR-MULTI-FILE-FIXES",
+          "description": "Whether a fix may edit several files (SR-MULTI-FILE-FIXES decision 3): `auto` (the default), `suggest` keeps each a diff, `off` offers none.",
+          "type": "string",
+          "enum": ["auto", "suggest", "off"],
+          "default": "auto"
+        }
+      }
+    },
+    "lint": {
+      "x-snipe-record": "SR-LINTER",
+      "description": "The linter (SR-LINTER decision 3). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tagged_templates": { "type": "boolean", "description": "Lint css`…` and html`…` tagged templates as CSS and HTML; off by default." },
+        "jsdoc_examples": { "type": "boolean", "description": "Lint the code of `@example` tags in JavaScript and TypeScript doc comments as code of its own; off by default." },
+        "ignore_aliases": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["eslint", "ruff", "biome"] },
+          "uniqueItems": true,
+          "description": "Read these tools' line suppressions (eslint-disable-next-line / eslint-disable-line, # noqa, biome-ignore) as snipe-ignore, through each rule's ported_from; none by default. `snipe migrate` turns its tool's on."
+        }
+      }
+    },
+    "markdown": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Markdown (L3 decision 8). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lint_code_blocks": { "x-snipe-record": "SR-LAW-3", "type": "boolean", "description": "Lint fenced code blocks with their own language's rules; off by default." }
+      }
+    },
+    "format": {
+      "x-snipe-record": "SR-FORMATTER",
+      "x-snipe-validated": false,
+      "description": "The formatter (SR-FORMATTER). Its keys are validated once the formatter is built.",
+      "type": "object"
+    },
+    "graph": {
+      "x-snipe-record": "SR-MODULE-GRAPH",
+      "x-snipe-validated": false,
+      "description": "The project graph (SR-MODULE-GRAPH). Its keys are validated once the graph is built.",
+      "type": "object"
+    },
+    "baseline": {
+      "x-snipe-record": "SR-BASELINE",
+      "x-snipe-validated": false,
+      "description": "The baseline (SR-BASELINE). Its keys are validated once the baseline is built.",
+      "type": "object"
+    },
+    "deprecation": {
+      "x-snipe-record": "SR-BASELINE",
+      "description": "The policy of a symbol marked deprecated in code (JSDoc `@deprecated`, PEP 702) that `.snipe/deprecations.toml` does not list (SR-BASELINE decision 6). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "until": {
+          "description": "Deprecated alias of `expires`, for one minor release: the last allowed day, read as `expires` the day after (SR-BASELINE decision 9).",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "expires": {
+          "description": "The first day, YYYY-MM-DD, a grandfathered use is no longer allowed (SR-BASELINE decision 9).",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "warn_from": {
+          "description": "From this date, YYYY-MM-DD, the grandfathering warns that it expires; it wins over `warn_days`.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "warn_days": {
+          "description": "Days of warning before `expires`; `[exceptions] warn_days` when unset.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "on_touch": {
+          "description": "What a grandfathered use becomes when its file is touched.",
+          "enum": ["error", "warn", "keep"]
+        }
+      }
+    },
+    "exceptions": {
+      "x-snipe-record": "SR-BASELINE",
+      "description": "Dated exceptions: baseline entries, deprecations-registry entries and inline `snipe-ignore` comments (SR-BASELINE decision 9). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_expiry": {
+          "description": "Every exception must carry `expires`; one without is an error, `snipe/exception-without-expiry`.",
+          "type": "boolean",
+          "default": false
+        },
+        "warn_days": {
+          "description": "How many days before its `expires` an exception becomes a warning, `snipe/expiring-exception`.",
+          "type": "integer",
+          "minimum": 0,
+          "default": 3
+        }
+      }
+    },
+    "coverage": {
+      "x-snipe-record": "SR-MODULE-GRAPH",
+      "description": "The test rules of new code, `graph/untested-function` and `graph/function-coverage` (SR-MODULE-GRAPH decision 9). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "report": {
+          "description": "The lcov report `graph/function-coverage` reads, relative to the config file; `--coverage` wins.",
+          "type": "string"
+        },
+        "scope": {
+          "description": "`all`: every new or edited function; `public`: only exported ones (JS/TS), or ones with no leading `_` or in `__all__` (Python).",
+          "enum": ["all", "public"],
+          "default": "all"
+        },
+        "min": {
+          "description": "The least line coverage, in percent, of each new or edited function.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 60
+        },
+        "mode": {
+          "description": "`function`: one finding per function under `min`; `patch`: one finding when all new and edited functions' lines together are under `min`.",
+          "enum": ["function", "patch"],
+          "default": "function"
+        },
+        "require_report": {
+          "description": "No coverage report is an error, not a skip.",
+          "type": "boolean",
+          "default": false
+        },
+        "on_no_change_set": {
+          "description": "`skip`: with no change set nothing is judged; `all`: every function is judged (a baseline roll-out).",
+          "enum": ["skip", "all"],
+          "default": "skip"
+        },
+        "ignore_names": {
+          "description": "A regular expression: functions whose name matches it are never judged.",
+          "type": "string"
+        },
+        "ignore": {
+          "x-snipe-record": "SR-BASELINE",
+          "description": "Deprecated: the old spelling of `[snipeignore]`, read until the next minor release (SR-BASELINE decision 12).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "require_expiry": {
+              "description": "Every line says `expires=…` or `forever`; one without is `snipe/incomplete-ignore`.",
+              "type": "boolean",
+              "default": true
+            },
+            "require_on_touch": {
+              "description": "Every line that is not `forever` says `on_touch=…`; one without is `snipe/incomplete-ignore`.",
+              "type": "boolean",
+              "default": true
+            },
+            "on_touch": {
+              "description": "What an edit does to a line that does not say: `error` revokes it, `warn` revokes it as warnings, `keep` keeps it.",
+              "enum": ["error", "warn", "keep"],
+              "default": "error"
+            },
+            "on_touch_scope": {
+              "description": "What counts as an edit for a line that does not say: `file`, any change to the file; `function`, the function's tokens changed.",
+              "enum": ["file", "function"],
+              "default": "file"
+            }
+          }
+        }
+      }
+    },
+    "snipeignore": {
+      "x-snipe-record": "SR-BASELINE",
+      "description": "What every `.snipeignore` line must carry, and the defaults of a line; the file exempts named files or functions from any rule (SR-BASELINE decision 12). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_expiry": {
+          "description": "Every line says `expires=…` or `forever`; one without is `snipe/incomplete-ignore`.",
+          "type": "boolean",
+          "default": true
+        },
+        "require_on_touch": {
+          "description": "Every line that is not `forever` says `on_touch=…`; one without is `snipe/incomplete-ignore`.",
+          "type": "boolean",
+          "default": true
+        },
+        "on_touch": {
+          "description": "What an edit does to a line that does not say: `error` revokes it, `warn` revokes it as warnings, `keep` keeps it.",
+          "enum": ["error", "warn", "keep"],
+          "default": "error"
+        },
+        "on_touch_scope": {
+          "description": "What counts as an edit for a line that does not say: `file`, any change to the file; `function`, the function's tokens changed.",
+          "enum": ["file", "function"],
+          "default": "file"
+        }
+      }
+    },
+    "css": {
+      "x-snipe-record": "SR-MODULE-GRAPH",
+      "description": "CSS Modules: which stylesheets are modules, and how the bundler turns a class name into `styles.x`. Read by the `css-modules/*` rules and the project graph. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modules": {
+          "description": "Globs of CSS Module stylesheets besides `*.module.css` and `*.module.scss`, from the project root.",
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "modules_convention": {
+          "description": "css-loader's `localsConvention`: how a class such as `.btn-primary` is reached from JavaScript. `asIs`: `styles[\"btn-primary\"]`; `camelCase`: that and `styles.btnPrimary`; `camelCaseOnly`: only `styles.btnPrimary`; `dashes` and `dashesOnly`: dashes become camel case, other characters stay.",
+          "enum": ["asIs", "camelCase", "camelCaseOnly", "dashes", "dashesOnly"],
+          "default": "asIs"
+        }
+      }
+    },
+    "codeowners": {
+      "x-snipe-record": "SR-RULE-PACKS",
+      "description": "CODEOWNERS coverage (SR-RULE-PACKS decision 16): where the file is and what it may leave out. Read by `data/codeowners-coverage`. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "The CODEOWNERS file, from the project root. By default the first of `.github/CODEOWNERS`, `CODEOWNERS`, `docs/CODEOWNERS` and `.gitlab/CODEOWNERS` that exists; a path set here that cannot be read is a finding.",
+          "type": "string"
+        },
+        "allow_unowned": {
+          "description": "A pattern that names no owner is meant (it takes a path out of ownership on purpose), so `data/codeowners-coverage` does not report it.",
+          "type": "boolean",
+          "default": false
+        },
+        "ignore": {
+          "description": "Gitignore-style patterns of paths that need no owner, such as `*.lock`; `data/codeowners-coverage` does not list them as unowned.",
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    "spell": {
+      "x-snipe-record": "SR-SPELL",
+      "description": "The spell pack's options (SR-SPELL decision 7): the locale whose spellings are right, and the words the project accepts, inline and in a words file. Read by the `spell/*` rules. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "locale": {
+          "description": "`en-US` or `en-GB`: `spell/locale-variant` reports the other locale's spellings (`colour` under `en-US`). Unset, both are accepted and `spell/locale-variant` reports nothing.",
+          "enum": ["en-US", "en-GB"]
+        },
+        "words": {
+          "description": "Words the project accepts, compared case-insensitively: never reported by `spell/known-typo`, `spell/known-typo-identifier`, `spell/known-typo-key`, `spell/unknown-word` or `spell/locale-variant`. `spell/suspicious-word` reports an entry that is a known typo.",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^\\S+$" },
+          "default": []
+        },
+        "words_file": {
+          "description": "A file of more accepted words, relative to the config's folder: one word per line, blank lines and lines starting with `#` skipped, merged with `words` and compared the same way. `snipe spell learn` adds to it and `snipe init` writes it. Missing at the default path is no error; missing at a path set here is a config error naming it.",
+          "type": "string",
+          "default": ".snipe/spell/words.txt"
+        }
+      }
+    },
+    "targets": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "The oldest versions the code supports (SR-CONFIG decision 11f): `python` and `browsers`, an input to target-gated fixes; a scope's and a rule entry's `targets` are over it. The nearest config naming a key wins.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "python": { "$ref": "#/definitions/targets/properties/python" },
+        "browsers": { "$ref": "#/definitions/targets/properties/browsers" }
+      }
+    },
+    "todo": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "What a TODO-style comment must carry (SR-CONFIG decision 11a): read by the `*/todo-marker` rules. A written date is enforced whether or not it is required. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tags": {
+          "description": "The words that open a marker, at the start of a comment line.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^\\w+$" },
+          "default": ["TODO", "FIXME", "HACK"]
+        },
+        "require_ticket": { "description": "A ticket matching `ticket_pattern` is required.", "type": "boolean", "default": true },
+        "require_date": { "description": "A `YYYY-MM-DD` date is required.", "type": "boolean", "default": false },
+        "ticket_pattern": { "description": "A regular expression a whole ticket must match.", "type": "string", "default": "[A-Z][A-Z0-9]+-\\d+" },
+        "warn_days": { "description": "A marker is warned about this many days before its date.", "type": "integer", "minimum": 0, "default": 14 }
+      }
+    },
+    "commits": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "What a commit message must look like (SR-CONFIG decision 11b): read by `git/commit-message` under `--changed-since`, in the `commit-msg` hook and in the agent hook. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": { "description": "The convention: `conventional` (`<type>(<scope>)!: <subject>`), `angular`, `gitmoji`, `custom` (the subject line must match `pattern`) or `off`.", "enum": ["conventional", "angular", "gitmoji", "custom", "off"], "default": "conventional" },
+        "types": { "description": "The commit types allowed; Angular's eight under `angular`.", "type": "array", "items": { "type": "string", "pattern": "^[^\\s():!]+$" }, "default": ["feat", "fix", "docs", "refactor", "test", "chore", "perf", "ci", "build"] },
+        "scopes": { "description": "The scopes allowed; empty is any.", "type": "array", "items": { "type": "string" }, "default": [] },
+        "require_scope": { "description": "A scope is required.", "type": "boolean", "default": false },
+        "subject_max": { "description": "The longest subject line, in characters; 0 is no limit.", "type": "integer", "minimum": 0, "default": 72 },
+        "subject_case": { "description": "The first letter of the subject: `lower`, `sentence` or `any`.", "enum": ["lower", "sentence", "any"], "default": "lower" },
+        "require_body": { "description": "A body after the subject line is required.", "type": "boolean", "default": false },
+        "breaking": { "description": "The breaking-change markers accepted: `!` after the type, a `BREAKING CHANGE:` footer.", "type": "array", "items": { "type": "string" }, "default": ["!", "BREAKING CHANGE:"] },
+        "pattern": { "description": "A regular expression the subject line must match; only with `preset = \"custom\"`, which requires it.", "type": "string", "default": "" },
+        "ticket": {
+          "description": "A ticket in the message.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "required": { "description": "A ticket matching `pattern` is required.", "type": "boolean", "default": false },
+            "pattern": { "description": "A regular expression a ticket matches.", "type": "string", "default": "[A-Z]+-[0-9]+" },
+            "place": { "description": "Where the ticket goes: `footer` (any line after the subject), `subject` or `either`.", "enum": ["subject", "footer", "either"], "default": "footer" }
+          }
+        },
+        "skip": {
+          "description": "The commits not judged.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "merges": { "description": "Merge commits.", "type": "boolean", "default": true },
+            "reverts": { "description": "`Revert \"…\"` commits.", "type": "boolean", "default": true },
+            "fixups": { "description": "`fixup!`, `squash!` and `amend!` commits.", "type": "boolean", "default": true },
+            "authors": { "description": "Authors, by name or email, whose commits are not judged.", "type": "array", "items": { "type": "string" }, "default": ["dependabot[bot]", "renovate[bot]"] }
+          }
+        }
+      }
+    },
+    "branches": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "What a branch name must look like (SR-CONFIG decision 11b): read by `git/branch-name` under `--changed-since`. Unchecked until `pattern` is set or a ticket is required. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pattern": { "description": "A regular expression the whole branch name must match; empty leaves names unchecked.", "type": "string", "default": "" },
+        "max_length": { "description": "The longest branch name, in characters; 0 is no limit.", "type": "integer", "minimum": 0, "default": 60 },
+        "protected": { "description": "Globs of the branches never checked.", "type": "array", "items": { "type": "string" }, "default": ["main", "develop", "release/*"] },
+        "skip_authors": { "description": "Authors of `HEAD`, by name or email, whose branches are not checked.", "type": "array", "items": { "type": "string" }, "default": ["dependabot[bot]", "renovate[bot]"] },
+        "ticket": {
+          "description": "A ticket in the branch name.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "required": { "description": "A ticket matching `pattern` is required.", "type": "boolean", "default": false },
+            "pattern": { "description": "A regular expression a ticket matches.", "type": "string", "default": "[A-Z]+-[0-9]+" },
+            "match_commits": { "description": "Every judged commit of the range names the branch's ticket.", "type": "boolean", "default": false }
+          }
+        }
+      }
+    },
+    "pr": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "A pull request's size and description (SR-CONFIG decision 11b): read by `git/pr-size` and `git/pr-description` under `--changed-since`. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_lines": { "description": "Warn above this many changed lines (added plus deleted); 0 is off.", "type": "integer", "minimum": 0, "default": 400 },
+        "exclude": { "description": "Globs of files not counted: lockfiles and generated files.", "type": "array", "items": { "type": "string" }, "default": ["**/*.lock", "**/package-lock.json", "**/pnpm-lock.yaml", "**/generated/**"] },
+        "title_pattern": { "description": "A regular expression the title must match; empty is any.", "type": "string", "default": "" },
+        "require_ticket": { "description": "The title or description names a ticket matching `[commits.ticket]`'s pattern.", "type": "boolean", "default": false },
+        "template_sections": { "description": "Markdown headings the description must hold, each filled in.", "type": "array", "items": { "type": "string" }, "default": [] }
+      }
+    },
+    "tests": {
+      "x-snipe-record": "SR-CONFIG",
+      "description": "Tables about tests (SR-CONFIG decision 11a). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skip": {
+          "description": "What a skipped test must carry: read by the `*/skipped-test` rules.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "require_reason": { "description": "A reason is required: the framework's own argument, or the text of a `SKIP(…): reason` comment above.", "type": "boolean", "default": true },
+            "require_expiry": { "description": "A `YYYY-MM-DD` expiry in a `SKIP(…)` comment is required.", "type": "boolean", "default": true },
+            "require_ticket": { "description": "A ticket matching `ticket_pattern` is required.", "type": "boolean", "default": false },
+            "ticket_pattern": { "description": "A regular expression a whole ticket must match.", "type": "string", "default": "[A-Z][A-Z0-9]+-\\d+" },
+            "warn_days": { "description": "A skip is warned about this many days before its expiry.", "type": "integer", "minimum": 0, "default": 14 }
+          }
+        }
+      }
+    },
+    "flags": {
+      "x-snipe-record": "SR-MODULE-GRAPH",
+      "description": "Feature-flag expiry (SR-MODULE-GRAPH decision 11): which calls read a flag, and how its expiry is declared. A `[flags]` table turns on `js/flag-expiry`, `js/flag-marker`, `py/flag-expiry`, `py/flag-marker` and `data/flag-registry`; their flags are registered in `.snipe/flags.toml` or by inline `snipe-flag` markers. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presets": {
+          "description": "The flag SDKs whose reads snipe knows: each preset is the SDK's documented read of one flag by its key, for JS/TS and Python.",
+          "type": "array",
+          "items": { "enum": ["launchdarkly", "unleash", "split", "openfeature", "growthbook", "flagsmith"] },
+          "default": []
+        },
+        "accessors": {
+          "description": "More calls that read a flag: a pattern with one `$NAME` slot — positional (`isFeatureOn($NAME)`), among others (`flags.get($NAME, $$$)`, `$_` for one argument, `$$$` for the rest), an object key (`useFeature({ key: $NAME })`) or a Python keyword (`flag(key=$NAME)`); `$_.` before the callee matches any receiver. A function whose parameter flows unchanged into an accessor is one too, found through the project graph (`snipe flags accessors`).",
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "inline": {
+          "description": "`allow`: an inline `snipe-flag <name> expires <date> owner <owner>` marker registers a flag, and the registry wins when both do. `registry-only`: every marker is an error.",
+          "enum": ["allow", "registry-only"],
+          "default": "allow"
+        },
+        "warn_days": {
+          "description": "How many days before its `expires` a flag's reads warn: an integer or a string such as `\"14d\"` or `\"2w\"`.",
+          "type": ["integer", "string"],
+          "default": 14
+        }
+      }
+    },
+    "packs": {
+      "x-snipe-record": "SR-PACK-LOOKUP",
+      "description": "Where the engine finds a rule pack (SR-PACK-LOOKUP decisions 6-7). Every key is optional; a key that is set replaces its default and is never added in front of it. Folders are relative to the root config's folder; absolute paths are allowed and no `~` or variable is expanded. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "description": "The registries searched for each pack, in this order; a registry left out is not searched.",
+          "type": "array",
+          "items": { "enum": ["npm", "pypi"] },
+          "minItems": 1,
+          "uniqueItems": true,
+          "default": ["npm", "pypi"]
+        },
+        "node_modules": {
+          "description": "The folders that hold npm packages, searched in this order with no walk-up. Unset: `node_modules/` in the config's folder and in every parent folder. A folder set here that does not exist is a config error.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "venv": {
+          "description": "One virtual environment whose site-packages are the only Python place; `SNIPE_SITE_PACKAGES` and `$VIRTUAL_ENV` are then ignored. Unset: the launcher's paths, then `$VIRTUAL_ENV`, then `.venv/` in the config's folder. A folder that does not exist, or has no site-packages folder, is a config error.",
+          "type": "string"
+        }
+      }
+    },
+    "providers": {
+      "x-snipe-record": "SR-RULE-PACKS",
+      "description": "Providers: packages that build a pack's data table from a package installed in the project (SR-RULE-PACKS decision 19). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "on_missing": { "description": "`skip` (default): the rules and the class sorting that need a provider's table are left out, with one note naming the package to install. `error`: the run stops with exit 2, as for a missing pack.", "enum": ["skip", "error"], "default": "skip" },
+        "tailwind": {
+          "description": "`@snipe/provider-tailwind`, the tailwind pack's provider.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on_missing": { "description": "Overrides `[providers] on_missing` for this provider.", "enum": ["skip", "error"], "default": "skip" },
+            "stylesheet": { "description": "The project's Tailwind CSS stylesheet, relative to the root config's folder. Unset: the first `.css` file under the root that imports \"tailwindcss\", else Tailwind's own theme.css.", "type": "string" }
+          }
+        }
+      }
+    },
+    "deps": {
+      "x-snipe-record": "SR-RULE-PACKS",
+      "description": "The `deps` pack's rules — `deps/vulnerable`, `deps/incomplete-scan`, `deps/outdated`, `deps/stale-snapshot`, `deps/licence`, `deps/lockfile-sync`, `deps/version-drift` and `deps/runtime-agreement` — read against `.snipe/deps-snapshot.json`, which `snipe deps refresh` writes from the registries and the advisory sources (SR-RULE-PACKS decision 15). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "severity": {
+          "description": "The severity of each kind of finding, or `off`: a major, minor or patch version behind, a deprecated (npm) or yanked (PyPI) version in use, a lockfile behind a range that allows the latest; and a vulnerable dependency by its advisory's severity.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "major": { "enum": ["error", "warn", "info", "off"], "default": "warn" },
+            "minor": { "enum": ["error", "warn", "info", "off"], "default": "info" },
+            "patch": { "enum": ["error", "warn", "info", "off"], "default": "info" },
+            "deprecated": { "enum": ["error", "warn", "info", "off"], "default": "error" },
+            "yanked": { "enum": ["error", "warn", "info", "off"], "default": "error" },
+            "lockfile": { "enum": ["error", "warn", "info", "off"], "default": "info" },
+            "critical": { "enum": ["error", "warn", "info", "off"], "default": "error" },
+            "high": { "enum": ["error", "warn", "info", "off"], "default": "error" },
+            "moderate": { "enum": ["error", "warn", "info", "off"], "default": "warn" },
+            "low": { "enum": ["error", "warn", "info", "off"], "default": "info" }
+          }
+        },
+        "min_release_age": {
+          "description": "Releases younger than this on the snapshot's `fetched` date are not offered: days, or a string like \"7d\" or \"2w\".",
+          "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "string", "pattern": "^\\s*[0-9]+\\s*[dw]$" }],
+          "default": 0
+        },
+        "prerelease": {
+          "description": "Offer prereleases. `deps refresh` keeps them in the snapshot only when this is on.",
+          "type": "boolean",
+          "default": false
+        },
+        "ignore": {
+          "description": "Packages never reported: `npm:<name>` or `pypi:<name>`, or a table with `package`, an optional `advisory` (then only that advisory, by id or alias, is ignored), an `expires` date (the first day it no longer holds), `added_by` and `reason`.",
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string", "pattern": "^(npm|pypi):.+" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["package"],
+                "properties": {
+                  "package": { "type": "string", "pattern": "^(npm|pypi):.+" },
+                  "advisory": { "type": "string" },
+                  "expires": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+                  "added_by": { "type": "string" },
+                  "reason": { "type": "string" }
+                }
+              }
+            ]
+          }
+        },
+        "max_snapshot_age": {
+          "description": "A snapshot older than this on the as-of date is `deps/stale-snapshot`: days, or a string like \"14d\".",
+          "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "string", "pattern": "^\\s*[0-9]+\\s*[dw]$" }],
+          "default": 14
+        },
+        "advisory_sources": {
+          "description": "The advisory sources `snipe deps refresh` reads and merges, the safer answer winning; each on or off. Unset: `registry` (the npm registry and Python index the project already uses), then `osv` at https://api.osv.dev.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "kind"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "kind": { "enum": ["registry", "osv"] },
+              "url": { "type": "string", "description": "`osv`: the API's base URL." },
+              "npm_url": { "type": "string", "description": "`registry`: the npm registry to ask instead of the one `.npmrc` names." },
+              "pypi_url": { "type": "string", "description": "`registry`: the Python index to ask instead of the one the project resolves." },
+              "enabled": { "type": "boolean", "default": true }
+            }
+          }
+        },
+        "agent": {
+          "description": "What an agent's hooks do with a vulnerable dependency, per advisory severity: `inform` tells the agent the version to move to; `block` also refuses, before it reaches disk, a write that adds one. Never changes a `snipe check` or CI verdict.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "critical": { "enum": ["inform", "block"], "default": "inform" },
+            "high": { "enum": ["inform", "block"], "default": "inform" },
+            "moderate": { "enum": ["inform", "block"], "default": "inform" },
+            "low": { "enum": ["inform", "block"], "default": "inform" }
+          }
+        },
+        "licence": {
+          "description": "`deps/licence`: which licences a dependency may have. `allow` and `deny` are globs over SPDX ids (`*` any run; `GPL-2.0-only WITH Classpath-exception-2.0` matches a `WITH` id), checked before the defaults, so a configured `allow` lifts a default denial. Defaults: permissive allowed (MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, Unlicense, CC0-1.0, PSF-2.0, Python-2.0, BlueOak-1.0.0), copyleft and source-available denied (GPL-*, AGPL-*, LGPL-*, SSPL-*, BUSL-*, EUPL-*), anything else unknown.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow": { "type": "array", "items": { "type": "string" } },
+            "deny": { "type": "array", "items": { "type": "string" } },
+            "unknown": { "enum": ["error", "warn", "info", "off"], "default": "warn", "description": "The severity of a licence neither allowed nor denied, free text, or none." },
+            "ignore": {
+              "description": "Packages whose licence is not judged: `npm:<name>` / `pypi:<name>`, or a table with `package`, an `expires` date, `added_by` and `reason`.",
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  { "type": "string", "pattern": "^(npm|pypi):.+" },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["package"],
+                    "properties": {
+                      "package": { "type": "string", "pattern": "^(npm|pypi):.+" },
+                      "advisory": { "type": "string" },
+                      "expires": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+                      "added_by": { "type": "string" },
+                      "reason": { "type": "string" }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "drift": {
+          "description": "`deps/version-drift`: the range a monorepo's workspaces align one dependency to.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "policy": { "enum": ["highest", "root"], "default": "highest", "description": "`highest`: the range whose floor is highest; `root`: the root manifest's, else the highest." },
+            "ignore": { "type": "array", "items": { "type": "string", "pattern": "^(npm|pypi):.+" }, "description": "Packages never compared." }
+          }
+        },
+        "runtime": {
+          "description": "`deps/runtime-agreement`: the place that names the true Node and Python version.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "node": { "enum": ["engines.node", "volta.node", ".nvmrc", ".node-version", ".tool-versions", "mise.toml"], "default": "engines.node" },
+                "python": { "enum": ["requires-python", ".python-version", ".tool-versions", "mise.toml"], "default": "requires-python" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "adapters": {
+      "x-snipe-record": "SR-LINTER",
+      "description": "Optional external linters run by `check` and `fix` (SR-LINTER decision 2). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "array",
+          "items": { "enum": ["html-validate", "oxlint", "ruff", "stylelint"] },
+          "uniqueItems": true,
+          "description": "The adapters to run when installed; oxlint and Ruff when unset, none when empty."
+        },
+        "timeout": { "$ref": "#/definitions/duration", "description": "Per run of an adapter; 60 s by default." }
+      }
+    },
+    "agents": {
+      "x-snipe-record": "SR-AGENT-SURFACES",
+      "description": "Agent surfaces (SR-AGENT-SURFACES decision 6): the agents `snipe sync-agents` writes files for.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "type": "array",
+          "items": { "enum": ["claude", "cowork", "copilot", "codex", "kiro"] },
+          "uniqueItems": true,
+          "description": "The agents whose files `snipe sync-agents` writes; none by default, and then no agent file exists."
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How hooks and MCP registrations start snipe; detected from the repo when unset (`npx --no-install snipe`, `uv run snipe` or `snipe`)."
+        }
+      }
+    },
+    "reviews": {
+      "x-snipe-record": "SR-AGENT-SURFACES",
+      "description": "The settings of the snipe-rules-from-reviews skill (SR-AGENT-SURFACES decision 10): which review platform to read and when a repeated review comment becomes a candidate rule. The skill reads them; the engine only validates them and never fetches. Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "dependencies": { "url": ["platform"] },
+      "properties": {
+        "platform": {
+          "description": "The review platform, when the git remote does not say: `github`, `gitlab`, `bitbucket` (Cloud), `bitbucket-datacenter` or `azure` (Azure DevOps). Unset, the skill detects it from the remote's host.",
+          "enum": ["github", "gitlab", "bitbucket", "bitbucket-datacenter", "azure"]
+        },
+        "url": {
+          "description": "The base URL of a self-hosted instance (GitHub Enterprise Server, GitLab self-managed, Bitbucket Data Center, Azure DevOps Server); needs `platform`. Never a token.",
+          "type": "string",
+          "pattern": "^https?://\\S+$"
+        },
+        "min_repeats": {
+          "description": "How many merged pull requests must carry the same review point before it is proposed as a rule; 3 by default.",
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "min_reviewers": {
+          "description": "How many different reviewers must have made the point; 1 by default, so one reviewer's repeated point counts.",
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "window": {
+          "description": "How far back merged pull requests are read: a whole number and `d`, `w`, `m` (months) or `y`; \"6m\" by default.",
+          "type": "string",
+          "pattern": "^[1-9][0-9]*[dwmy]$",
+          "default": "6m"
+        }
+      }
+    },
+    "daemon": {
+      "x-snipe-record": "SR-ARCHITECTURE",
+      "description": "The opt-in warm daemon (SR-ARCHITECTURE decision 22). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idle_timeout": { "$ref": "#/definitions/duration", "description": "The daemon exits after this long without a request; 30 minutes (1800 s) by default." }
+      }
+    },
+    "lsp": {
+      "x-snipe-record": "SR-ARCHITECTURE",
+      "description": "Warm processes' memory bound (SR-ARCHITECTURE decision 24). Root config only.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tree_cache": { "type": "integer", "minimum": 0, "description": "How many closed files' syntax trees a warm process keeps, most recently touched first; open files always keep theirs. 256 by default; 0 keeps none." }
+      }
+    }
+  }
+}

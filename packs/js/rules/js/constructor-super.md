@@ -16,7 +16,7 @@ that extends nothing must not call `super()` at all.
 **Why:** Without `super()` the instance is never initialised and the constructor throws; in a base
 class `super()` is a syntax error.
 
-```codelaw
+```snipe
 native: js/constructor-super
 ```
 

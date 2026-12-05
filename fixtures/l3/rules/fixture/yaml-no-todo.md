@@ -12,7 +12,7 @@ A fixture rule for the L3 language matrix (SR-LAW-3); it checks nothing real.
 
 **Why:** every language must be checkable alone and together.
 
-```codelaw
+```snipe
 match:
   kind: block_mapping_pair
   has: { field: key, regex: ^todo$ }

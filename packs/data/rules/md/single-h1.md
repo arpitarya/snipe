@@ -16,7 +16,7 @@ A document has one top-level heading, its title. Every later level-1 heading is 
 
 **Why:** The level-1 heading names the document; a second one splits the outline in two and gives the page two titles.
 
-```codelaw
+```snipe
 native: md/single-h1
 ```
 

@@ -14,7 +14,7 @@ A module uses `import` and `export`, not `require()` at its top level, `module.e
 
 **Why:** ES modules are statically analysable, and one module system per project avoids interop surprises.
 
-```codelaw
+```snipe
 match:
   any:
     - kind: expression_statement

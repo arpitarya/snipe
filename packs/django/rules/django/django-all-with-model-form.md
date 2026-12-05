@@ -14,7 +14,7 @@ A `ModelForm`'s `Meta` does not set `fields = "__all__"`.
 
 **Why:** Every model field, including ones added later, becomes user-editable without anyone deciding so.
 
-```codelaw
+```snipe
 match:
   kind: assignment
   all:

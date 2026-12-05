@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** A 1024-bit RSA key can be factored with the resources of a large organisation; curves below 224 bits are within reach of a determined attacker (CWE-326).
 
-```codelaw
+```snipe
 match:
   any:
     - pattern:

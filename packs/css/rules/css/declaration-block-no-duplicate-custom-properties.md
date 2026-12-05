@@ -14,7 +14,7 @@ A declaration block declares each custom property once.
 
 **Why:** Only the last declaration counts, so the earlier one is dead code or a mistake.
 
-```codelaw
+```snipe
 native: css/declaration-block-no-duplicate-custom-properties
 ```
 

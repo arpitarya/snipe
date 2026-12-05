@@ -16,7 +16,7 @@ A comment holds no word named in `list`. With no option set, the rule does nothi
 
 **Why:** A project keeps markers like `FIXME` out of shipped stylesheets.
 
-```codelaw
+```snipe
 native: css/comment-word-disallowed-list
 ```
 

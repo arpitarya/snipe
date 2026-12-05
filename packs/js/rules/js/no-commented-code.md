@@ -13,7 +13,7 @@ A block comment, or a run of `//` comments on adjacent lines, whose text is Java
 
 **Why:** Code left in comments goes stale unseen, gets read as if it mattered, and is kept by version control anyway.
 
-```codelaw
+```snipe
 native: js/no-commented-code
 ```
 

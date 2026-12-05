@@ -15,7 +15,7 @@ An assignment of `false` to a property named `escapeMarkup` (`Handlebars.escapeM
 
 **Why:** With escaping off, every value a template prints is inserted as markup, so any untrusted byte in it is cross-site scripting (CWE-79).
 
-```codelaw
+```snipe
 match:
   pattern: $OBJ.escapeMarkup = false
 message: "HTML escaping is turned off here: every value this template prints is inserted as markup"

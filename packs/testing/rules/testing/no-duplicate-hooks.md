@@ -15,7 +15,7 @@ A `describe` block (or the file) has at most one `beforeAll`, `beforeEach`, `aft
 
 **Why:** Two hooks of one kind run in declaration order, which is easy to miss; one hook keeps the setup in one place.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -13,7 +13,7 @@ A `sort` or `toSorted` comparator that compares two values and returns `1` or `-
 
 **Why:** The subtraction is the standard comparator; the three-way form makes the reader trace which way it sorts.
 
-```codelaw
+```snipe
 match:
   kind: call_expression
   pattern: "$ARR.$SORT($CMP)"

@@ -18,7 +18,7 @@ members, `null`, `undefined`) has a `case` for every member, or a `default`.
 fall through to whatever comes after; with every member handled, TypeScript points at each `switch`
 that needs the new case.
 
-```codelaw
+```snipe
 match:
   kind: switch_statement
 type:

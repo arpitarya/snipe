@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** One `AbortSignal.any()` says "aborted when any of these is" without an extra controller, forwarding listeners that are never removed, or the risk that the reason is lost on the way.
 
-```codelaw
+```snipe
 native: js/prefer-abort-signal-any
 ```
 

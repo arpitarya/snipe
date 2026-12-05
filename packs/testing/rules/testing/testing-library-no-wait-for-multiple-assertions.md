@@ -15,7 +15,7 @@ A `waitFor` callback holds one `expect`; the others follow the `waitFor`.
 
 **Why:** `waitFor` retries the whole callback until it passes, so one slow assertion delays the rest, and a failure reports only the last.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

@@ -14,7 +14,7 @@ A loop body does not end, at its top level, with an unconditional `return`, `thr
 
 **Why:** A loop that runs at most once is a disguised `if`, and usually a bug.
 
-```codelaw
+```snipe
 
 match:
   any: [{kind: for_statement}, {kind: for_in_statement}, {kind: while_statement}]

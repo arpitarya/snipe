@@ -14,7 +14,7 @@ A value from the request is not passed to `__import__`, `importlib.import_module
 
 **Why:** The client then picks which module is loaded or which attribute is read or called, including ones that run commands (CWE-470). This rule uses `from_source:`, which is not taint analysis: it sees a request value only in the function that reads it, never through a call or a parameter.
 
-```codelaw
+```snipe
 match:
   any:
     - { pattern: '__import__($X)' }

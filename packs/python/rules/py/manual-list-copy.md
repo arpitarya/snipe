@@ -13,7 +13,7 @@ A `for` loop whose body is only `result.append(x)`, `x` being the loop variable,
 
 **Why:** `extend` (or `list(items)`) copies in one call and says so.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   all:

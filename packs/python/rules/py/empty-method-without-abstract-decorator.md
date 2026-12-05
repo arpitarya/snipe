@@ -14,7 +14,7 @@ In a class that inherits from `ABC`, a method whose body is empty is marked `@ab
 
 **Why:** An empty, unmarked method lets subclasses forget to implement it.
 
-```codelaw
+```snipe
 native: py/empty-method-without-abstract-decorator
 ```
 

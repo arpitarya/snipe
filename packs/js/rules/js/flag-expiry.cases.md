@@ -39,7 +39,7 @@ export enum Flag { Beta = "beta" }
 // src/app.ts
 import { Flag } from "./names";
 export const on = isFeatureOn(Flag.Beta);
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2030-01-01"
@@ -64,7 +64,7 @@ src/a.js:1:26 js/flag-expiry
 ### case: a registered flag with no as-of date and no decision is quiet
 
 ```js options={"accessors":["isFeatureOn($NAME)"]}
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 owner = "@web"
@@ -80,7 +80,7 @@ export const on = isFeatureOn("beta");
 ### case: a decided flag read inside a larger condition is reported without a fix
 
 ```js options={"accessors":["isFeatureOn($NAME)"]}
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -99,7 +99,7 @@ src/a.js:1:14 js/flag-expiry
 ### case: a branch that declares a name is not unwrapped
 
 ```js options={"accessors":["isFeatureOn($NAME)"]}
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -119,7 +119,7 @@ src/a.js:1:5 js/flag-expiry
 ### case: `keep = "off"` with no else removes the statement
 
 ```js options={"accessors":["isFeatureOn($NAME)"]}
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -137,7 +137,7 @@ src/a.js:2:5 js/flag-expiry
 ```
 
 ```fixed
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "beta"
 expires = "2027-01-01"
@@ -150,7 +150,7 @@ end();
 ### case: a kill switch that never expires, with a reason, is quiet
 
 ```js options={"accessors":["isFeatureOn($NAME)"]}
-// .codelaw/flags.toml
+// .snipe/flags.toml
 [[flag]]
 name = "kill"
 expires = "never"

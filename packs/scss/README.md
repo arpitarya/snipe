@@ -1,18 +1,18 @@
-# @codelaw/rules-scss · codelaw-rules-scss
+# @snipe/rules-scss · snipe-rules-scss
 
-codelaw's rules for SCSS (Sass's `.scss` syntax) — one of the first-party rule
+snipe's rules for SCSS (Sass's `.scss` syntax) — one of the first-party rule
 packs ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on
-npm as `@codelaw/rules-scss` and on PyPI as `codelaw-rules-scss`.
+npm as `@snipe/rules-scss` and on PyPI as `snipe-rules-scss`.
 
 SCSS is a CSS dialect under [L3](../../records/0005_LAW-3-languages.md) (amended
-2026-10-26): `codelaw format` and `codelaw check` read `.scss` files with their
-own grammar, and **the `css/*` rules of `@codelaw/rules-css` also run on SCSS**
+2026-10-26): `snipe format` and `snipe check` read `.scss` files with their
+own grammar, and **the `css/*` rules of `@snipe/rules-css` also run on SCSS**
 where they declare `scss` — install both packs in an SCSS project. The indented
 `.sass` syntax and Less are out of scope.
 
 ```toml
-# codelaw.toml
-extends = ["codelaw:css/recommended", "codelaw:scss/recommended"]
+# snipe.toml
+extends = ["snipe:css/recommended", "snipe:scss/recommended"]
 preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
@@ -30,7 +30,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ## The fix ladder
 
-Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `codelaw rules --fix-stats` prints the same table.
+Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.md)): `manual` rules by their named exception. `snipe rules --fix-stats` prints the same table.
 
 <!-- rule-docs:fix-ladder -->
 
@@ -67,4 +67,4 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 
 <!-- /docs-sync:rules -->
 
-`$a+$b` is not a rule here: spacing around an operator is layout, and layout is the formatter's ([SR-FORMATTER](../../records/0105_formatter.md) decision 3) — `codelaw format` spaces it.
+`$a+$b` is not a rule here: spacing around an operator is layout, and layout is the formatter's ([SR-FORMATTER](../../records/0105_formatter.md) decision 3) — `snipe format` spaces it.

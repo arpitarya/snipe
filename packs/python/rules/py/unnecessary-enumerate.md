@@ -14,7 +14,7 @@ since: 0.5.0
 
 **Why:** `enumerate` makes a pair the loop throws half of away.
 
-```codelaw
+```snipe
 match:
   kind: for_statement
   any:

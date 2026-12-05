@@ -20,8 +20,8 @@ ball: done
 | 2 | Loader and schema: names `[a-z0-9_-]+`; `default` reserved; same-named scope from a preset merges (project values win, `files` inherited when omitted) | named, mergeable scopes | ✅ |
 | 3 | Aliases for one minor release: `[[overrides]]` (becomes `scope.override-<n>`) and `[profiles.*]` load with a warning naming the new spelling | no break on upgrade | ✅ |
 | 4 | Presets ship scopes: `js/recommended` → `tests` (`**/*.test.*`, `**/*.spec.*`), `stories` (`**/*.stories.*`), `config` (`*.config.*`); `py/recommended` → `tests` (`tests/**`, `test_*.py`, `*_test.py`) | common groups for free | ✅ |
-| 5 | `config --print` names the scope (`max = 50 (scope "utils", codelaw.toml:7)`); new `codelaw config --scopes` lists every scope with its files and source | traceable | ✅ |
-| 6 | Update every doc, preset, fixture, `codelaw migrate`'s mapping (W-48), W-58's examples; USAGE gains the `*.utils.*` example | one spelling everywhere | ✅ |
+| 5 | `config --print` names the scope (`max = 50 (scope "utils", snipe.toml:7)`); new `snipe config --scopes` lists every scope with its files and source | traceable | ✅ |
+| 6 | Update every doc, preset, fixture, `snipe migrate`'s mapping (W-48), W-58's examples; USAGE gains the `*.utils.*` example | one spelling everywhere | ✅ |
 
 **Arpit, 2026-10-26:** *"I don't like the idea of overrides … overrides is not the right terminology."* → *"Then we will go with scope."* — singular in the TOML file, and `profile` likewise, as discussed the same day.
 

@@ -10,7 +10,7 @@ updated_by: "Arpit (Cowork, Opus 5.5)"
 ball: cowork
 ---
 
-# W-177 — Should codelaw ask the project's own Python type checker?
+# W-177 — Should snipe ask the project's own Python type checker?
 
 ## At a glance
 
@@ -26,7 +26,7 @@ ball: cowork
 
 ## Goal
 
-A proposal the decider can rule in one sitting. The question is whether the Python rows W-174 could not answer inside one file should be answered by the project's own type checker, found and asked the way codelaw asks the project's TypeScript (SR-TYPES), with codelaw installing nothing (L11 decision 2).
+A proposal the decider can rule in one sitting. The question is whether the Python rows W-174 could not answer inside one file should be answered by the project's own type checker, found and asked the way snipe asks the project's TypeScript (SR-TYPES), with snipe installing nothing (L11 decision 2).
 
 ## Definition of done
 

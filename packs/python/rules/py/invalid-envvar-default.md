@@ -13,7 +13,7 @@ The default given to `os.getenv` or `os.environ.get` is a string or `None`, not 
 
 **Why:** Environment values are strings; a non-string default makes the result's type depend on the environment.
 
-```codelaw
+```snipe
 match:
   kind: call
   all:

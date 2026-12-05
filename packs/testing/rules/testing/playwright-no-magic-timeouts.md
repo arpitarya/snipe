@@ -15,7 +15,7 @@ A `timeout` option, `test.setTimeout(…)` or `page.waitForTimeout(…)` is give
 
 **Why:** A bare number says nothing about why that wait is right, and the same value repeated drifts.
 
-```codelaw
+```snipe
 utils:
   expect-call:
     kind: call_expression

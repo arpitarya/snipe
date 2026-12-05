@@ -14,7 +14,7 @@ Two round trips are reported at the argument: `ctx.drawImage(img, …)` where `i
 
 **Why:** Encoding a canvas to a data URL and decoding it again, or reading pixels only to write them back, costs time and memory for what `drawImage(canvas, …)` does directly.
 
-```codelaw
+```snipe
 native: js/no-canvas-to-image
 ```
 

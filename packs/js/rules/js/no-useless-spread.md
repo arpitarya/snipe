@@ -12,7 +12,7 @@ An array literal is not spread into another array literal. Upstream also covers 
 
 **Why:** The spread builds an array only to copy it.
 
-```codelaw
+```snipe
 
 match:
   kind: spread_element

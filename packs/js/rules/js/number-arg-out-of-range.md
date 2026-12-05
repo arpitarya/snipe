@@ -14,7 +14,7 @@ A literal passed to `toString()` is a radix from 2 to 36; to `toFixed()` and `to
 
 **Why:** An argument outside the range throws a RangeError when the line runs.
 
-```codelaw
+```snipe
 match:
   any:
     - pattern: $X.toString($R)

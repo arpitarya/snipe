@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** `has` says what is asked; a key stored with the value `undefined` is present.
 
-```codelaw
+```snipe
 match:
   pattern: "$M.get($K) !== undefined"
 message: "Use `.has()`"

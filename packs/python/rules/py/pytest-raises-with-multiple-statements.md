@@ -14,7 +14,7 @@ The body of `with pytest.raises(...):` is one simple statement — not several, 
 
 **Why:** An earlier statement that raises the same exception makes the test pass without reaching the line it is about.
 
-```codelaw
+```snipe
 match:
   kind: with_statement
   all:

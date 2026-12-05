@@ -13,7 +13,7 @@ An `@include` passes its arguments by name: `@include pad($size: 2px)`.
 
 **Why:** A named argument says what it is.
 
-```codelaw
+```snipe
 native: scss/at-mixin-named-arguments
 ```
 

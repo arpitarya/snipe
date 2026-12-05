@@ -13,7 +13,7 @@ A regex test of a plain literal prefix (`/^abc/.test(s)`) is written `s.startsWi
 
 **Why:** `startsWith` needs no regex and says what is checked.
 
-```codelaw
+```snipe
 
 match:
   pattern: $R.test($S)

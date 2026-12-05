@@ -14,7 +14,7 @@ since: 0.3.0
 
 **Why:** `Math.random()` is not random enough to guess-proof anything: its next value can be worked out from a few earlier ones (CWE-338); `pseudoRandomBytes` may return predictable bytes.
 
-```codelaw
+```snipe
 match:
   any:
     - all:

@@ -15,7 +15,7 @@ A type named in the `types` option isn't used. With no option set, the rule does
 
 **Why:** A project bans types it has replaced, such as `Object` or a legacy alias.
 
-```codelaw
+```snipe
 native: ts/no-restricted-types
 ```
 

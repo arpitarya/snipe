@@ -14,7 +14,7 @@ A `url()` names its scheme: not `//cdn.example.com/a.png`.
 
 **Why:** A scheme-relative address loads over HTTP from an HTTP page.
 
-```codelaw
+```snipe
 native: css/function-url-no-scheme-relative
 ```
 

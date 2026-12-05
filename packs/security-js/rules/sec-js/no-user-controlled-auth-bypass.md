@@ -14,7 +14,7 @@ An `if` that guards a privileged action does not test a cookie, a query value, a
 
 **Why:** The client writes every one of those; whoever sets the flag gets the branch (CWE-807).
 
-```codelaw
+```snipe
 match:
   kind: if_statement
   has:

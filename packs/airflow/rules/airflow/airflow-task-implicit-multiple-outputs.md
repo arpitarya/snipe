@@ -13,7 +13,7 @@ A function decorated with `@task` or one of its variants (`@task.python`, `.virt
 
 **Why:** Airflow decides whether to split the returned dictionary into one XCom per key from the return annotation, and that inference has changed between versions. Written down, the behaviour is the same on every version.
 
-```codelaw
+```snipe
 native: airflow/airflow-task-implicit-multiple-outputs
 ```
 

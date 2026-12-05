@@ -17,7 +17,7 @@ hooks, of `Boolean`, `String` and `Number`, of a method (`JSON.parse(…)`), and
 
 **Why:** The argument is evaluated on every render even though React ignores it after the first, so an expensive call runs for nothing each time.
 
-```codelaw
+```snipe
 native: react/prefer-lazy-state-init
 ```
 
@@ -106,4 +106,4 @@ function Editor() {
 ## Differences from the source
 
 - This is the lazy-initialisation part of @eslint-react's `use-state`; its other two checks — that the call is destructured, and that the setter is named `set` + the value's name — are naming conventions, not ported here.
-- Upstream reports each call in the argument; codelaw reports the argument once, naming the first call, and offers one fix for it.
+- Upstream reports each call in the argument; snipe reports the argument once, naming the first call, and offers one fix for it.

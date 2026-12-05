@@ -14,7 +14,7 @@ The top-level value of a JSON file is an object or an array, not a string, a num
 
 **Why:** RFC 4627 allowed only an object or an array at the top; a parser written for it, and many tools that read config files, reject anything else.
 
-```codelaw
+```snipe
 target: $
 assert: { type: [object, array] }
 message: "The top-level value should be an object or an array, not `$VALUE`"

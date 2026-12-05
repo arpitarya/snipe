@@ -18,7 +18,7 @@ Every `<img>` has an `alt` attribute: a description, or `alt=""` for a purely de
 
 **Why:** Screen readers read the file name of an image without `alt`; `alt` is also shown when the image fails to load.
 
-```codelaw
+```snipe
 native: html/img-alt
 ```
 

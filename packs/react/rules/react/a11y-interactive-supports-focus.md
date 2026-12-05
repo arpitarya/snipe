@@ -13,7 +13,7 @@ A non-interactive DOM element given an interactive role and a handler also has a
 
 **Why:** A `div` with `role="button"` and an `onClick` cannot be reached with the Tab key unless it is focusable.
 
-```codelaw
+```snipe
 match:
   all:
   - any:

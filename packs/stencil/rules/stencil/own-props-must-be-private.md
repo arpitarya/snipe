@@ -13,7 +13,7 @@ A class field of a component without a Stencil decorator is `private`.
 **Why:** Only `@Prop()` fields reach users of the element; a public plain field suggests an API that
 isn't there.
 
-```codelaw
+```snipe
 native: stencil/own-props-must-be-private
 ```
 

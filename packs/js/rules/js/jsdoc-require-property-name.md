@@ -14,7 +14,7 @@ A JSDoc `@property` tag names the property it documents.
 
 **Why:** A `@property` with only a type adds no property to the type, so tools ignore it.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

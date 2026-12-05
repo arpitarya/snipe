@@ -14,7 +14,7 @@ A function assigns a plain local (a name with no leading underscore, not `unused
 
 **Why:** The name looks dead, but `locals()` may expose it, so removing it needs a check of what consumes the dictionary.
 
-```codelaw
+```snipe
 native: py/possibly-unused-variable
 ```
 

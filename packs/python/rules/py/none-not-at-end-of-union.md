@@ -13,7 +13,7 @@ In a `|` union, `None` is the last member: `int | str | None`.
 
 **Why:** One place for `None` makes optional types read the same everywhere.
 
-```codelaw
+```snipe
 match:
   kind: binary_operator
   has: {field: operator, regex: '^\|$'}

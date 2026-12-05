@@ -12,7 +12,7 @@ In a JSDoc block that spans lines, nothing follows `/**` on the first line and n
 
 **Why:** Text on the delimiter lines is easy to miss and is parsed inconsistently by documentation tools.
 
-```codelaw
+```snipe
 match:
   kind: comment
   all:

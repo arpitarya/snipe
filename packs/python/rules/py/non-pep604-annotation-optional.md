@@ -13,7 +13,7 @@ since: 0.5.0
 
 **Why:** The operator is shorter and needs no import.
 
-```codelaw
+```snipe
 match:
   kind: generic_type
   regex: '^(typing\.)?Optional\['

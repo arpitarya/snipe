@@ -13,7 +13,7 @@ A heading is at most one level deeper than the heading before it: `#` can be fol
 
 **Why:** Headings are the document's outline; a skipped level leaves a section with no parent, which confuses screen readers and tables of contents.
 
-```codelaw
+```snipe
 native: md/heading-increment
 ```
 

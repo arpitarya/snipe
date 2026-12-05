@@ -15,7 +15,7 @@ A paragraph that is a single line of bold or italic text, standing alone, is a h
 
 **Why:** Emphasis only looks like a heading: it doesn't appear in the outline, gets no anchor and isn't announced as a heading by screen readers.
 
-```codelaw
+```snipe
 native: md/no-emphasis-as-heading
 ```
 
