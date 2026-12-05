@@ -401,7 +401,7 @@ fn the_install_scanner_reads_what_the_build_writes() {
     assert_eq!(names(r#"pip install -q "maturin${{ contains(m, 'zig') && '[zig]' || '' }}==$V""#), ["pypi:maturin[zig]"]);
     assert_eq!(names("npm i -g npm@latest --no-audit && npm --version"), ["npm:npm"]);
     assert_eq!(names("npx -y npm@12 trust github \"$name\""), ["npm:npm"]);
-    assert_eq!(names("npm i --no-save \\\n  \"$dist\"/npm/snipe-[0-9]*.tgz @scope/tool@1"), ["npm:@scope/tool"]);
+    assert_eq!(names("npm i --no-save \\\n  \"$dist\"/npm/snipelint-[0-9]*.tgz @scope/tool@1"), ["npm:@scope/tool"]);
     assert_eq!(names("\"$work/venv/bin/pip\" install -q --no-index \"$dist\"/pypi/snipe-*.whl"), Vec::<String>::new());
     assert_eq!(names("python3 -m pip install Foo_Bar>=2 snipe-rules-js"), ["pypi:foo-bar"]);
     assert_eq!(names("\"$tbin/python\" -m pip install -q --disable-pip-version-check \"uv==$UV_VERSION\""), ["pypi:uv"]);

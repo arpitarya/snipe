@@ -86,7 +86,7 @@ index_pid=$!
 for _ in $(seq 1 100); do [ -s "$work/index.url" ] && break; kill -0 "$index_pid" 2>/dev/null || break; sleep 0.1; done
 [ -s "$work/index.url" ] || { echo "✗ the staging index did not start" >&2; cat "$work/index.log" >&2; exit 1; }
 url="$(cat "$work/index.url")"
-tgz="$(basename "$(ls "$dist"/npm/snipe-[0-9]*.tgz)")"; version="${tgz#snipe-}"; version="${version%.tgz}"
+tgz="$(basename "$(ls "$dist"/npm/snipelint-[0-9]*.tgz)")"; version="${tgz#snipelint-}"; version="${version%.tgz}"
 pre=""; case "$version" in *-*) pre=1 ;; esac # a pre-release: npm's `next`, pip --pre, uv --prerelease
 # npm reads only this config: the staging registry for every scope, a cache of its own
 cat >"$work/npmrc" <<EOF
