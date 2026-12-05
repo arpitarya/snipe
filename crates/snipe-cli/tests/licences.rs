@@ -298,7 +298,7 @@ fn expand_expressions(line: &str) -> String {
 }
 
 fn ours(name: &str) -> bool {
-    name == "snipe" || name == "snipe-skills" || name.starts_with("@snipe/") || name.starts_with("snipe-rules-") || name.starts_with("snipe_rules_")
+    name == "snipe" || name == "snipelint" || name == "snipe-skills" || name.starts_with("@snipe/") || name.starts_with("snipe-rules-") || name.starts_with("snipe_rules_")
 }
 
 type Install = (String, String, Vec<String>);
@@ -405,7 +405,7 @@ fn the_install_scanner_reads_what_the_build_writes() {
     assert_eq!(names("\"$work/venv/bin/pip\" install -q --no-index \"$dist\"/pypi/snipe-*.whl"), Vec::<String>::new());
     assert_eq!(names("python3 -m pip install Foo_Bar>=2 snipe-rules-js"), ["pypi:foo-bar"]);
     assert_eq!(names("\"$tbin/python\" -m pip install -q --disable-pip-version-check \"uv==$UV_VERSION\""), ["pypi:uv"]);
-    assert_eq!(names("npm_config_cache=\"$c\" npx --yes --loglevel=error snipe --version"), Vec::<String>::new());
+    assert_eq!(names("npm_config_cache=\"$c\" npx --yes --loglevel=error snipelint --version"), Vec::<String>::new());
     // What the scan once misread in scripts/smoke.sh: prose, a redirection, a nested `$(…)`.
     assert_eq!(names(r#"[ "$k" = "$h" ] || { echo "✗ cannot run here: npm and pip install for the host" >&2; exit 1; }"#), Vec::<String>::new());
     assert_eq!(names("  # pip install from-a-comment\npip install -q tool >/dev/null"), ["pypi:tool"]);

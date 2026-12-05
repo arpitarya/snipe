@@ -66,7 +66,7 @@ python3 scripts/fux-index.py names > /tmp/fx
 while read -r r n <&3; do [ "$r" = npm ] && npx -y npm@12 trust github "$n" --file publish.yml --repo arpitarya/snipe --env npm --allow-publish -y; done 3< /tmp/fx
 ```
 
-`@snipe/skills` depends on `snipelint` at exactly `<v>` (D-35), so `snipe@<v>` should be on npm first — publish it with the rest of the release, or by hand before the skills package (W-77).
+`@snipe/skills` depends on `snipelint` at exactly `<v>` (D-35), so `snipelint@<v>` should be on npm first — publish it with the rest of the release, or by hand before the skills package (W-77).
 
 ## The whole set (every name accounted for)
 

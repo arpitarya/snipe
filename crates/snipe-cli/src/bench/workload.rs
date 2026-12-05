@@ -18,7 +18,7 @@ pub const SEED: u64 = 20_261_018;
 /// The file count of the `*_10k` operations.
 pub const FILES: usize = 10_000;
 /// The digest of `generate(SEED, FILES)`: the bytes L8's budgets bind.
-pub const REFERENCE_DIGEST: &str = "bf9c5bea0d8b31ee";
+pub const REFERENCE_DIGEST: &str = "d6e4beaeda0de1a8";
 /// Files per folder.
 const PER_DIR: usize = 25;
 
@@ -266,7 +266,7 @@ const GRAPH_ROOT_PACKAGE: &str = "{\n  \"name\": \"bench-root\",\n  \"private\":
 const GRAPH_TSCONFIG: &str = "{\n  \"compilerOptions\": {\n    \"baseUrl\": \".\",\n    \"paths\": { \"@ts/*\": [\"packages/ts/*\"] }\n  }\n}\n";
 
 /// The pinned digest of `generate_graph(SEED, FILES)`.
-pub const GRAPH_DIGEST_10K: &str = "fdccaee5e97504da";
+pub const GRAPH_DIGEST_10K: &str = "5cb78c3a4c654540";
 
 /// The graph workload (W-168): [`generate`]'s files, then the shape that
 /// makes the project graph work — every TypeScript and JavaScript folder a
@@ -875,6 +875,6 @@ mod tests {
         let set = types_files(SEED, FILES);
         assert_eq!(set.len(), 2200);
         assert!(set.iter().all(|f| f.path.starts_with("packages/ts/") && f.path.ends_with(".ts")));
-        assert_eq!(digest_with(&[TYPES_CONFIG, TSCONFIG], &set), "5341cd61a21e66c7", "the type workload changed: check_types_* must be re-measured on it");
+        assert_eq!(digest_with(&[TYPES_CONFIG, TSCONFIG], &set), "e35272ec7b6cc8a4", "the type workload changed: check_types_* must be re-measured on it");
     }
 }

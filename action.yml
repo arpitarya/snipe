@@ -26,7 +26,7 @@ inputs:
     description: Where to install snipe from — `npm` (needs Node, on every hosted runner) or `pypi` (into a venv of its own).
     default: npm
   package:
-    description: A local wheel or npm tarball (or any npm/pip spec) to install instead of snipe@version — for testing a build.
+    description: A local wheel or npm tarball (or any npm/pip spec) to install instead of snipelint@version (npm) or snipe==version (PyPI) — for testing a build.
     default: ''
   working-directory:
     description: The project folder, where its snipe.toml is. Paths in the annotations and the SARIF are rewritten to the repository root.
@@ -69,7 +69,7 @@ runs:
         set -euo pipefail
         case "$REGISTRY" in
           npm)
-            npm install --global --no-audit --no-fund "${PACKAGE:-snipe@$VERSION}"
+            npm install --global --no-audit --no-fund "${PACKAGE:-snipelint@$VERSION}"
             ;;
           pypi)
             py="$(command -v python3 || command -v python)"

@@ -16,7 +16,7 @@ ball: arpit
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Packaging (B-038): npm `snipe` launcher + API + types, 8 `@snipe/cli-*`, PyPI wheels via maturin, 5 packs on both | every package SR-PACKAGES §1 names | ✅ 2026-10-20 |
+| 1 | Packaging (B-038): npm `snipelint` launcher + API + types, 8 `@snipe/cli-*`, PyPI wheels via maturin, 5 packs on both | every package SR-PACKAGES §1 names | ✅ 2026-10-20 |
 | 2 | `ci.yml`: tests, clippy, the SR-guard replay, 8 parallel platform builds, assemble + check + install smoke | a checked `dist` on every push | ✅ 2026-10-20 |
 | 3 | `publish.yml`: gate on CI, upload that run's `dist` to npm and PyPI by OIDC | a release with no token and no rebuild | ✅ written; ⏳ first live run |
 | 4 | Time it on real runners and cut it to ~2 min | the target Arpit set | ✅ 63 s for a non-code push, 2 m 45 s for a code push (§Measured) |

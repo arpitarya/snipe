@@ -34,7 +34,7 @@ fn github_weekly_writes_one_job_and_is_actionlint_clean() {
     let f = d.join(".github/workflows/snipe-autofix.yml");
     let text = fs::read_to_string(&f).unwrap();
     assert!(text.contains(r#"cron: "17 4 * * 1""#));
-    assert!(text.contains(&format!("snipe@{}", env!("CARGO_PKG_VERSION"))));
+    assert!(text.contains(&format!("snipelint@{}", env!("CARGO_PKG_VERSION"))));
     assert!(text.contains("contents: write") && text.contains("pull-requests: write"));
     assert!(text.contains(r#"--as-of "$day""#));
     assert!(text.contains("snipe/autofix") && !text.contains("autofix-suggest"));

@@ -259,12 +259,12 @@ src/orders.ts#helper      expires=2027-01-31: no on_touch\n",
     assert_eq!(
         found(&v),
         [
-            "snipe/incomplete-ignore error .snipeignore line 6",
-            "snipe/stale-ignore warn .snipeignore line 5",
             // `legacy` is untouched, but its file was edited: file scope revokes it.
             "graph/untested-function error src/orders.ts legacy",
             // `old` was edited: function scope, `on_touch=warn`.
             "graph/untested-function warn src/orders.ts old",
+            "snipe/incomplete-ignore error .snipeignore line 6",
+            "snipe/stale-ignore warn .snipeignore line 5",
         ],
         "{v:#}"
     );

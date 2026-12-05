@@ -21,7 +21,7 @@ ball: agent
 | 3 | npm: every name at 0.3.0 — the new spell pack's first version by hand first ([W-115](W-115-spell-pack-first-publish.md)), or the job skips it the same way | npm complete — every name is already on npm at 0.2.0, the spell pack included; nothing by hand | ✅ |
 | 4 | Bump to 0.3.0 (`scripts/version.py`), CHANGELOG's 0.3.0 section; `ci.yml` green on `main` | the release commit | ✅ 2026-10-29 — 0.3.0 from `457764c`, `ci.yml` green |
 | 5 | Arpit: `gh release create v0.3.0 …` (an inbox row with the exact command when step 4 is green) | CI publishes | ✅ 2026-10-29 01:28 IST — v0.3.0 released |
-| 6 | Check: npm shows every `@snipe/*` at 0.3.0; PyPI shows `snipe` (created through its pending publisher) and the six packs at 0.3.0 | the release, verified | ✅ 2026-10-29 10:05 — npm `snipe` 0.3.0 (every name); PyPI `snipe` 0.3.0 (created through its pending publisher) and the six packs 0.3.0 |
+| 6 | Check: npm shows every `@snipe/*` at 0.3.0; PyPI shows `snipe` (created through its pending publisher) and the six packs at 0.3.0 | the release, verified | ✅ 2026-10-29 10:05 — npm `snipelint` 0.3.0 (every name); PyPI `snipe` 0.3.0 (created through its pending publisher) and the six packs 0.3.0 |
 
 **Arpit, 2026-10-29 (voice docket):** offered the v0.2.0 Release (W-86): *"Let's do this. Let's publish version 0.3.0 for all the packages through CI/CD pipeline."* Told CI can publish only what exists and trusts `publish.yml`: *"We can skip the one pending for pipe here. The ones for NPM, it is being built and it should be ready. In few minutes."* ("pipe here" is PyPI) — then *"Next."* to filing it.
 

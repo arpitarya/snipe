@@ -440,7 +440,7 @@ fn init_agents_writes_the_layout_and_sync_keeps_it() {
     let d = temp("no-agents");
     fs::write(d.join("a.md"), "# A\n").unwrap();
     assert_eq!(snipe(&d, &["init", "--no-install"]).0, 0);
-    assert_eq!(tree(&d), [".snipe/rules/README.md", ".snipe/spell/words.txt", ".gitignore", "a.md", "snipe.toml"]);
+    assert_eq!(tree(&d), [".gitignore", ".snipe/rules/README.md", ".snipe/spell/words.txt", "a.md", "snipe.toml"]);
     let (code, out, _) = snipe(&d, &["sync-agents", "--check"]);
     assert_eq!(code, 0, "{out}");
     let _ = fs::remove_dir_all(&d);

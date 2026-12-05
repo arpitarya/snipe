@@ -40,7 +40,7 @@ The records describe five separately published rule packs plus a rule-free engin
 
 | DoD | what | state |
 |---|---|---|
-| 1 · L6 | SR-LAW-6 law text and decision 10 name the packs: npm `snipe` + `@snipe/cli-*` + `@snipe/rules-{js,html,css,python,data}`; PyPI `snipe` + `snipe-rules-{js,html,css,python,data}`. Decision 3 ("complete alone") narrows to the engine: every language, formatter, MCP, LSP; rules come from packs. The ruling is named. | ✅ 2026-10-19 |
+| 1 · L6 | SR-LAW-6 law text and decision 10 name the packs: npm `snipelint` + `@snipe/cli-*` + `@snipe/rules-{js,html,css,python,data}`; PyPI `snipe` + `snipe-rules-{js,html,css,python,data}`. Decision 3 ("complete alone") narrows to the engine: every language, formatter, MCP, LSP; rules come from packs. The ruling is named. | ✅ 2026-10-19 |
 | 2 · versions | One version for the engine and all five packs, released together (L6 decision 9 extended); a pack declares `min_snipe`. | ✅ 2026-10-19 |
 | 3 · SR-RULE-PACKS | Rewritten: the five packs, their languages and presets (table below), resolution of `extends = ["snipe:js/recommended"]` from either registry, third-party packs unchanged. The old "embedded in the binary" choice moves to *Alternatives considered* with the ruling as the reason. | ✅ 2026-10-19 |
 | 4 · SR-PACKAGES | Distribution table gains the 10 pack packages; crate `snipe-rules-builtin` is removed; packs live in `packs/<name>/` in the source repo. | ✅ 2026-10-19 |

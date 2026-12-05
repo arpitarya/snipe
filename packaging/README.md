@@ -8,7 +8,7 @@ A linter and formatter whose rules are Markdown files — for JavaScript,
 TypeScript, Python, JSON, YAML, TOML, Markdown, CSS and HTML, alone or mixed.
 
 **One engine, two registries, identical output.** The same native binary ships
-as `snipe` on npm and on PyPI; neither needs the other.
+as `snipelint` on npm and `snipe` on PyPI; neither needs the other.
 
 ## Install
 

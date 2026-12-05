@@ -18,12 +18,12 @@ pub use scope::check_scope_name;
 pub use trace::{TraceEnv, Traced};
 
 /// `snipe.schema.json`: every key a config may set, each naming the one
-/// record that defines it (decision 6). Shipped in npm `snipe` and printed
+/// record that defines it (decision 6). Shipped in npm `snipelint` and printed
 /// by `snipe config --schema`; `tests/schema.rs` holds it to the records
 /// and to what the loader accepts.
 pub const SCHEMA: &str = include_str!("../snipe.schema.json");
 
-/// Where npm `snipe` puts the schema, from the folder of a `snipe.toml`
+/// Where npm `snipelint` puts the schema, from the folder of a `snipe.toml`
 /// beside `node_modules`: `init`'s `#:schema` line (W-157).
 pub const NPM_SCHEMA_PATH: &str = "./node_modules/snipelint/snipe.schema.json";
 

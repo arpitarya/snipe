@@ -130,7 +130,7 @@ mod tests {
                 for u in [false, true] {
                     let (_, t) = workflow(p, s, u, "1.2.3").unwrap();
                     assert!(!t.contains("{{") || t.contains("${{"), "{p:?}");
-                    assert!(t.contains("snipe@1.2.3"));
+                    assert!(t.contains("snipelint@1.2.3"));
                     assert_eq!(t.contains("autofix-suggest"), u);
                 }
             }

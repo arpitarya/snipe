@@ -153,7 +153,7 @@ wait "$pypi_pid"
 # ── one-shot runs: npx and uvx, side by side, fetch snipe from the staging index into caches of their own ──
 mkdir -p "$work/once"
 v_npm="$(cd "$work/npm" && node "$(native "$work/npm/node_modules/snipelint/bin/snipe.js")" --version)"
-(cd "$work/once" && npm_config_cache="$(native "$work/npx-cache")" npx --yes --loglevel=error snipe --version >"$work/v_npx") &
+(cd "$work/once" && npm_config_cache="$(native "$work/npx-cache")" npx --yes --loglevel=error snipelint --version >"$work/v_npx") &
 npx_pid=$!
 (cd "$work/once" && UV_NO_CONFIG=1 UV_PYTHON_DOWNLOADS=never "$tbin/uvx" -q --isolated --cache-dir "$(native "$work/uv-cache")" \
   --python "$(native "$tbin/python")" --default-index "$url/simple/" ${pre:+--prerelease=allow} snipe --version >"$work/v_uvx") &

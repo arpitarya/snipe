@@ -177,10 +177,10 @@ fn init_adds_the_spell_pack_and_fills_the_words_file() {
     assert!(config.contains("\"snipe:spell/recommended\""), "{config}");
     assert!(out.contains("npm install -D @snipe/rules-data @snipe/rules-deps @snipe/rules-spell"), "{out}");
     let words = fs::read_to_string(a.join(".snipe/spell/words.txt")).unwrap();
-    // `snipe` is from the rules folder's README, which init wrote.
-    assert_eq!(words, format!("{TEMPLATE}snipe\nfrobnicator\nkubectl\n"), "the template, then the learned words, sorted");
+    // The rules folder's README that init wrote names `snipe`, a dictionary word, so it is not learned.
+    assert_eq!(words, format!("{TEMPLATE}frobnicator\nkubectl\n"), "the template, then the learned words, sorted");
     assert!(out.contains("1 likely typos were not added") && out.contains("  servise: one edit from the common word `service`"), "{out}");
-    assert!(out.contains("added 3 words to .snipe/spell/words.txt:\n  snipe\n  frobnicator\n  kubectl\n"), "{out}");
+    assert!(out.contains("added 2 words to .snipe/spell/words.txt:\n  frobnicator\n  kubectl\n"), "{out}");
     // The learned words excuse the dictionary check.
     fs::write(a.join("snipe.toml"), config.replace("snipe:spell/recommended", "snipe:spell/strict") + "preview = true\n").unwrap();
     let (_, out) = snipe(&a, &["check", "--rule", "spell/unknown-word", "--no-cache"]);

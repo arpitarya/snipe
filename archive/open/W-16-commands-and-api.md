@@ -33,7 +33,7 @@ Every command and flag SR-CLI-MCP lists exists, except those owned by other item
 
 | DoD | what | state |
 |---|---|---|
-| 1 · config | `config --print` shows each value's source; `snipe.schema.json` ships in npm `snipe` and via `config --schema`. | ✅ `tests/debug.rs` `config_print_…`; `scripts/package.py` ships and checks the schema |
+| 1 · config | `config --print` shows each value's source; `snipe.schema.json` ships in npm `snipelint` and via `config --schema`. | ✅ `tests/debug.rs` `config_print_…`; `scripts/package.py` ships and checks the schema |
 | 2 · debug | `match --explain`, `fix --trace`, `--timings`. | ✅ `fix --trace` traces the engine's own loop (one run, `fix_loop_with`); MCP `trace_rule` carries `for.match` |
 | 3 · SARIF | `--format sarif` validates against the SARIF 2.1.0 schema. | ✅ `tests/debug.rs` `sarif_is_valid_sarif_2_1_0` (`boon`) |
 | 4 · API | `rulesFor`/`rules_for` and `format` (after W-07) in both APIs, same JSON. | ✅ `format --format json`; `tests/api.rs` runs node and python3 |

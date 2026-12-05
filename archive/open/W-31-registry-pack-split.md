@@ -84,7 +84,7 @@ L6 decisions 9–11 and its law line (CLAUDE.md, SR-LAWS, the register); SR-RULE
 
 ## Hazards
 
-- **`snipe@0.1.0` on npm still points `init` at `@snipe/rules-python`.** After step 5, `init` in a 0.1.0 install with Python files asks npm for a package that is gone. Nobody is known to use 0.1.0; 0.2.0 fixes it.
+- **`snipelint@0.1.0` on npm still points `init` at `@snipe/rules-python`.** After step 5, `init` in a 0.1.0 install with Python files asks npm for a package that is gone. Nobody is known to use 0.1.0; 0.2.0 fixes it.
 - **`ts/recommended` no longer turns on `js/no-var`, `js/prefer-const`, `js/prefer-rest-params` or `js/prefer-spread`** — a preset may only name its own pack's rules. They are `snipe:js/typescript` now, and `init` writes it for a TypeScript repo. A config written by hand with only `ts/recommended` loses those four (CHANGELOG).
 - **`js/conventions` split** into `js/`, `ts/`, `react/` and `stencil/conventions`, for the same reason.
 - **The reference workload's digest moved** (`8a5682d3ee6bf132` → `bf9c5bea0d8b31ee`) because its config gained `snipe:js/typescript`; the same rules run. No L8 budget is set, so nothing is invalidated, but the `perf` numbers before this commit are on the old digest (W-19).

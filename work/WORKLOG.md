@@ -1045,7 +1045,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — snipe-playground on the published 0.4.3  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"Update the sibling repo so I can get a full feel of how snipe is working. With the extension and everything … Set it up for Snipe playground."*
-- **Done:** `~/my_programs/snipe-playground` 7616ab8 (its own repo; nothing here changed): npm `snipe@0.4.3` + 14 `@snipe/rules-*` packs, the two Python packs from PyPI in `.venv` (Python 3.12 via uv), samples in all nine languages plus markers and vulnerable manifests, `deps refresh` snapshot, `.vscode` recommending `snipe.snipe-vscode`. `check`: 50 errors, 30 warnings, 3 infos across every file.
+- **Done:** `~/my_programs/snipe-playground` 7616ab8 (its own repo; nothing here changed): npm `snipelint@0.4.3` + 14 `@snipe/rules-*` packs, the two Python packs from PyPI in `.venv` (Python 3.12 via uv), samples in all nine languages plus markers and vulnerable manifests, `deps refresh` snapshot, `.vscode` recommending `snipe.snipe-vscode`. `check`: 50 errors, 30 warnings, 3 infos across every file.
 - **Decided / left open:** observed, not filed — (1) every rule but 42 CSS ones is `preview` in 0.4.3, so a fresh `init` reports little beyond formatting; (2) `deps/vulnerable` on `pyproject.toml` with no lockfile says ``then run `your install` ``; (3) `package-lock.json` as npm writes it is `format/unformatted`; (4) `:global(…)` in a `*.module.css` is `format/failed` (biome_css_parser).
 - **Mistakes:** none.
 - **Next:** Arpit tries the extension on the playground; the four observations become backlog rows if he wants them.
@@ -2407,7 +2407,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *"checkout fux and sheetpane for how the cicd pipeline are built how pypi and npm packages are published — build a cicd pipeline for snipe to publish packages it should take around 2 mins even faster."*
 - **Done:**
   - Read both pipelines: release-triggered `publish.yml`, CI-green gate, OIDC trusted publishing, one artifact for every registry job (fux), the npm trust preflight (sheetpane).
-  - Packaging (B-038 → W-04): npm `snipe` launcher + `check`/`fix` API + types, eight `@snipe/cli-*`, PyPI wheels by maturin `bin` bindings, five packs on both; every manifest generated from `Cargo.toml`'s version (`scripts/version.py`).
+  - Packaging (B-038 → W-04): npm `snipelint` launcher + `check`/`fix` API + types, eight `@snipe/cli-*`, PyPI wheels by maturin `bin` bindings, five packs on both; every manifest generated from `Cargo.toml`'s version (`scripts/version.py`).
   - `ci.yml`: test, clippy, the SR-guard replay (SR-WORK-OWNERSHIP decision 7, new `SR_GUARD_COMMIT` mode), eight parallel platform builds, `scripts/package.py assemble` + `check`, `scripts/smoke.sh`. `publish.yml`: gate, npm and PyPI in parallel, no rebuild; `scripts/withdraw.sh` for a half-published release.
   - Records: SR-PACKAGES decisions 10–13 and its owns; SR-LAW-6's Consequences and veto check, and SR-ARCHITECTURE's veto check (facts only); SR-WORK-OWNERSHIP decision 7. Branch `ci/w-04-release-pipeline`, green on all eight platforms; nothing published.
 - **Decided / left open:** Arpit ruled the licence (`MIT OR Apache-2.0`), building in CI and publishing what CI built, and pinning Rust 1.99.1. Open, his: the one-time registry setup and the ruling to publish 0.1.0 (inbox). The npm/Python APIs lack `rulesFor` and `format` (B-042).
