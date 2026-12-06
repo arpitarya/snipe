@@ -340,10 +340,10 @@ impl<'g> Scopes<'g> {
                 }
             }
         }
-        for x in 0..n {
-            if sets[x].is_none() {
+        for (x, set) in sets.iter_mut().enumerate() {
+            if set.is_none() {
                 let walked = Rc::new(self.roots_by_walk(x));
-                sets[x] = Some(interned.entry(walked.clone()).or_insert(walked).clone());
+                *set = Some(interned.entry(walked.clone()).or_insert(walked).clone());
             }
         }
         self.roots = Some(sets);

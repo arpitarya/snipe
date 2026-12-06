@@ -249,7 +249,7 @@ fn percent(n: Node<'_>, ctx: &NativeContext<'_>, out: &mut Vec<NativeFinding>, w
     let Some(fmt) = string_value(left, src) else { return };
     // The string raises ValueError today: the `%` escaped as `%%` (it was
     // text), or the placeholder completed. Neither is the default.
-    let fault = content_start(left, src).and_then(|at| percent_fault(&fmt).map(|f| (at, f)));
+    let fault = content_start(left, src).zip(percent_fault(&fmt));
     let placeholders = match parse_percent(&fmt) {
         Ok(p) => p,
         Err(PercentError::Invalid(why)) => {
