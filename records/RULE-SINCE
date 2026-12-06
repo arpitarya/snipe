@@ -154,4 +154,10 @@
 #   SR-RULE-FORMAT, SR-MODULE-GRAPH), or `no SR affected`. 301d3183 (W-196, merge main) is the
 #   first commit on main's first-parent line that holds all thirteen; every commit after it
 #   passes the replay (checked locally over 2fbece8..HEAD, 2026-11-24).
-301d318338f3921ce3d6e750689a4853282effff
+# - 2026-12-06, CI run 47516689530's `lint` (the rename to snipe; moved on the decider's ruling
+#   of 2026-12-06, by voice: "Let's move it."): 301d318 -> e2fdb15. One commit fails the
+#   replay: e2fdb15e (the rename), which changed .claude/hooks/worktree-cleanup.py's name
+#   strings without SR-WORK-CLEANUP or a `no SR affected` line; the record names neither name,
+#   so it was unaffected. Every commit after e2fdb15e passes the replay (checked locally over
+#   301d318..HEAD, 2026-12-05).
+e2fdb15e0810779186b7790df51ee8a115f86cad
