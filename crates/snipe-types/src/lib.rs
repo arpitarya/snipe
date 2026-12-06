@@ -86,10 +86,13 @@ pub fn has_api(version: &str) -> bool {
     semver::Version::parse(version).is_ok_and(|v| (v.major, v.minor) >= (7, 1))
 }
 
-/// Whether a version is inside [`TESTED`].
+/// Whether a version is inside [`TESTED`], by version order: a 7.1
+/// pre-release such as `7.1.1-rc` is inside it, though a semver requirement
+/// would only admit pre-releases of `7.1.0`.
 pub fn tested(version: &str) -> bool {
-    let req = semver::VersionReq::parse(TESTED).expect("TESTED parses");
-    semver::Version::parse(version).is_ok_and(|v| req.matches(&v))
+    let lo = semver::Version::parse("7.1.0-beta").expect("lower bound parses");
+    let hi = semver::Version::parse("7.2.0-0").expect("upper bound parses");
+    semver::Version::parse(version).is_ok_and(|v| v >= lo && v < hi)
 }
 
 /// One question about the node at `start..end` (UTF-8 byte offsets).
@@ -249,6 +252,8 @@ mod tests {
         assert!(tested("7.1.0-beta"));
         assert!(tested("7.1.0"));
         assert!(tested("7.1.4"));
+        assert!(tested("7.1.1-rc"), "a 7.1 pre-release past 7.1.0 is inside");
+        assert!(!tested("7.2.0-beta"));
         assert!(!tested("7.2.0"));
         assert!(!tested("7.0.2"));
     }
