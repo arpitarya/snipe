@@ -18,7 +18,7 @@ content_sha: ""
 
 ## §1 — For humans
 
-**The decision in one line.** A consumer writes **two things**: the config ([SR-CONFIG](0110_config.md)) and `.snipe/` content (rules, fixers, baselines, deprecations). Everything agent-facing is **generated** by `snipe sync-agents` and never edited by hand. The engine, the rule packs and — with agents — the skills package (`@snipelint/skills` / `snipe-skills`, the source of every generated agent file since W-77, 2026-10-27; [SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 8) are **installed** by npm or pip. The only thing gitignored is `.snipe/cache/`.
+**The decision in one line.** A consumer writes **two things**: the config ([SR-CONFIG](0110_config.md)) and `.snipe/` content (rules, fixers, baselines, deprecations). Everything agent-facing is **generated** by `snipe sync-agents` and never edited by hand. The engine, the rule packs and — with agents — the skills package (`@snipelint/skills` / `snipelint-skills`, the source of every generated agent file since W-77, 2026-10-27; [SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 8) are **installed** by npm or pip. The only thing gitignored is `.snipe/cache/`.
 
 ```text
 my-app/
@@ -38,7 +38,7 @@ my-app/
 ├─ .mcp.json · .vscode/mcp.json      generated    MCP registration, snipe's key only (SR-AGENT-SURFACES)
 ├─ .vscode/extensions.json           generated    recommends the snipe extension (SR-EDITOR)
 ├─ node_modules/snipelint  or  .venv/  installed    the engine (SR-PACKAGES)
-├─ node_modules/@snipelint/rules-*  or  .venv/…/snipe_rules_*
+├─ node_modules/@snipelint/rules-*  or  .venv/…/snipelint_rules_*
 │                                    installed    the rule packs init added (SR-RULE-PACKS)
 └─ src/ …                            your code    linted and formatted
 ```
@@ -86,7 +86,7 @@ The decider asked for a record of what the consumer directory looks like. It was
 
 - **A repo gains one folder (`.snipe/`) and one config;** agent files only on request.
 - **Baselines and deprecations add reviewable files;** that's deliberate ([SR-BASELINE](0104_baseline-and-deprecations.md)).
-- **Checked by `crates/snipe-cli/tests/consumer_layout.rs`:** it reads §1's tree from this file, runs `snipe init --no-install` and then `snipe check` in a committed fixture repo (an npm repo with a Python file: its packs are `js`, `ts`, `data` and `spell`, and `init` notes that `snipe-rules-python` is on PyPI only), and compares `git status --ignored` with the tree — every new path listed, nothing ignored but `.snipe/cache/` (beside the team's own `node_modules/`), `.gitignore` changed by that one line, no generated path without `--agents`. `init --agents` writes only §1's paths, or, while it is refused (W-10), nothing.
+- **Checked by `crates/snipe-cli/tests/consumer_layout.rs`:** it reads §1's tree from this file, runs `snipe init --no-install` and then `snipe check` in a committed fixture repo (an npm repo with a Python file: its packs are `js`, `ts`, `data` and `spell`, and `init` notes that `snipelint-rules-python` is on PyPI only), and compares `git status --ignored` with the tree — every new path listed, nothing ignored but `.snipe/cache/` (beside the team's own `node_modules/`), `.gitignore` changed by that one line, no generated path without `--agents`. `init --agents` writes only §1's paths, or, while it is refused (W-10), nothing.
 
 ### Alternatives considered
 

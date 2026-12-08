@@ -16,7 +16,7 @@ ball: arpit
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | `twine upload` **`snipe` itself** (its eight 0.2.0 platform wheels, from the v0.2.0 tag's CI `dist`) and three 0.2.0 Fux index wheels | `snipe`, `snipe-rules-{react,scss,python}-fux-index` exist; `security-js`'s index moves to day 4 | ✅ 2026-10-29 — uploaded by Arpit |
+| 1 | `twine upload` **`snipe` itself** (its eight 0.2.0 platform wheels, from the v0.2.0 tag's CI `dist`) and three 0.2.0 Fux index wheels | `snipe`, `snipelint-rules-{react,scss,python}-fux-index` exist; `security-js`'s index moves to day 4 | ✅ 2026-10-29 — uploaded by Arpit |
 | 2 | A trusted publisher on each | CI can upload them once W-34 teaches `publish.yml` | ✅ 2026-10-29 — all four trusted |
 
 **Arpit, 2026-10-27 (voice docket; written 2026-10-28):** *"Yes."* — on running days 1–4 as filed, with Claude adding the trusted publishers through Chrome.
@@ -34,7 +34,7 @@ ball: arpit
 gh run download 40194930874 -R arpitarya/snipe -n dist -D /tmp/v020-dist   # the v0.2.0 tag's CI build (08b7158, green); kept until 2026-11-24
 (cd /tmp/v020-dist && shasum -a 256 -c SHA256SUMS) && python3 scripts/law-gate.py /tmp/v020-dist
 twine upload --skip-existing /tmp/v020-dist/pypi/snipe-0.2.0-*.whl \
-  dist/fux-index/pypi/snipe_rules_{react,scss,python}_fux_index-0.2.0-py3-none-any.whl
+  dist/fux-index/pypi/snipelint_rules_{react,scss,python}_fux_index-0.2.0-py3-none-any.whl
 ```
 
 **Merged 2026-10-29:** this day carries W-34's `react`, `scss`, `python` Fux index uploads (W-34 closed 2026-10-29).
@@ -47,11 +47,11 @@ twine upload --skip-existing /tmp/v020-dist/pypi/snipe-0.2.0-*.whl \
 
 | day / item | PyPI projects created | version |
 |---|---|---|
-| live before 2026-10-27 | `snipe-rules-css`, `-data`; `snipe-rules-{css,data,html,js}-fux-index` | 0.2.0 |
-| W-86 · Wed 10-28 | `snipe-rules-{html,js,python,react}` | 0.2.0 (v0.2.0 tag) |
-| W-87 · Thu 10-29 | `snipe-rules-{react,scss,python,security-js}-fux-index` | 0.2.0 |
-| W-88 · Fri 10-30 | `snipe-rules-security-{html,python}-fux-index`; `snipe-skills`, `snipe-rules-scss` | 0.2.0; W-85's version |
-| W-89 · Sat 10-31 | `snipe-rules-security-{js,html,python}` | W-85's version |
+| live before 2026-10-27 | `snipelint-rules-css`, `-data`; `snipelint-rules-{css,data,html,js}-fux-index` | 0.2.0 |
+| W-86 · Wed 10-28 | `snipelint-rules-{html,js,python,react}` | 0.2.0 (v0.2.0 tag) |
+| W-87 · Thu 10-29 | `snipelint-rules-{react,scss,python,security-js}-fux-index` | 0.2.0 |
+| W-88 · Fri 10-30 | `snipelint-rules-security-{html,python}-fux-index`; `snipelint-skills`, `snipelint-rules-scss` | 0.2.0; W-85's version |
+| W-89 · Sat 10-31 | `snipelint-rules-security-{js,html,python}` | W-85's version |
 | CI, through its pending publisher | `snipe` | at the Release (W-86 step 3) |
 
 npm: the nine still missing are W-85; the 15 Fux index packages are live and get their trust in W-85 too. Nothing else in `package.py names` or `fux-index.py names` is unpublished.

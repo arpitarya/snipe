@@ -1,11 +1,11 @@
 //! snipe's polyfill table, the data package `@snipelint/data-polyfills` /
-//! `snipe-data-polyfills` (L6 decision 15; L11 D-53; W-175): per core-js
+//! `snipelint-data-polyfills` (L6 decision 15; L11 D-53; W-175): per core-js
 //! feature, the first version of each engine that has it built in, and which
 //! core-js entry stands for which features. Optional: without it
 //! `js/no-unnecessary-polyfills` reports nothing.
 //!
 //! Found where packs are found (SR-PACK-LOOKUP): `node_modules/@snipelint/
-//! data-polyfills/`, or `<site-packages>/snipe_data_polyfills/`, holding
+//! data-polyfills/`, or `<site-packages>/snipelint_data_polyfills/`, holding
 //! `data/polyfills.json`; in a checkout of this repository also
 //! `data-packages/polyfills/` (under the project root, or `EngineOptions::
 //! data_packages`, which the rule tester sets). Read from disk only (L5), once per run, and
@@ -22,7 +22,7 @@ use std::sync::Arc;
 pub const TABLE_FILE: &str = "data/polyfills.json";
 /// The npm package and the PyPI distribution.
 pub const NPM_NAME: &str = "@snipelint/data-polyfills";
-pub const PYPI_NAME: &str = "snipe-data-polyfills";
+pub const PYPI_NAME: &str = "snipelint-data-polyfills";
 /// The table schemas this engine reads.
 pub const SCHEMAS: &[u64] = &[1];
 

@@ -20,7 +20,7 @@ body:
       label: How you installed it
       options:
         - npm (`npx snipelint` / `npm i snipelint`)
-        - PyPI (`uvx snipe` / `pip install snipe`)
+        - PyPI (`uvx --from snipelint snipe` / `pip install snipelint`)
         - Built from source
         - The VS Code extension
     validations:

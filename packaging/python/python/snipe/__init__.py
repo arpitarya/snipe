@@ -58,7 +58,7 @@ def binary_path() -> str:
 
 def environment() -> dict[str, str]:
     """The binary's environment: this interpreter's site-packages, so it finds the
-    snipe-rules-* packs installed beside this package (SR-RULE-PACKS decision 4)."""
+    snipelint-rules-* packs installed beside this package (SR-RULE-PACKS decision 4)."""
     paths = list(site.getsitepackages())
     user = site.getusersitepackages()
     if isinstance(user, str) and os.path.isdir(user):

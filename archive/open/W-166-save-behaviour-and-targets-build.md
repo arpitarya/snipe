@@ -20,7 +20,7 @@ ball: done
 | 1 | The `on_edit` rule key, its config (`[rules]`, scopes, profiles, `[fix] on_edit`), save and the agent hook honouring it, and the 14 rules' `false` defaults | a save or an agent edit never deletes work in progress | ✅ 2026-11-05 |
 | 2 | `[targets]`: Python from `requires-python`'s lower bound, explicit browser minimums, per scope and per rule; `config --print` and `rules --why` show them | fixes know which versions the project supports | ✅ 2026-11-05 |
 | 3 | The `fix_target` key on the twelve Python rules, `py/lru-cache-with-maxsize-none` and `py/lru-cache-without-parameters` among them | `auto` only where the target allows it | ✅ the two lru_cache rules; the other ten are `suggest` and take `fix_target:` as W-156 moves them |
-| 4 | snipe's own browser-support table as its own data package, `@snipelint/data-browsers` / `snipe-data-browsers` (L6 decision 15), starting with what the corpus finds; the nine CSS rules read it | CSS prefix fixes go `auto` for a project that states its browsers | ✅ 2026-11-05: `data-packages/browsers/`, 7 cited rows; eight CSS rules gated (`media-feature-name-no-vendor-prefix` stays `manual`); more rows and the publish step: B-080 |
+| 4 | snipe's own browser-support table as its own data package, `@snipelint/data-browsers` / `snipelint-data-browsers` (L6 decision 15), starting with what the corpus finds; the nine CSS rules read it | CSS prefix fixes go `auto` for a project that states its browsers | ✅ 2026-11-05: `data-packages/browsers/`, 7 cited rows; eight CSS rules gated (`media-feature-name-no-vendor-prefix` stays `manual`); more rows and the publish step: B-080 |
 | 5 | A weekly CI workflow: check the browsers' releases, open a pull request naming the rows to review | the table stays current; the engine never goes online | ✅ `.github/workflows/data-browsers.yml`, `scripts/data-browsers-check.py` |
 
 **Ruled 2026-11-05 (Arpit, Claude Code, multiple choice)** on W-163's proposal, accepted as presented: *"Own table (Recommended)"* · *"Target-gated (Recommended)"*. The design: [`save-behaviour-and-targets.md`](../../work/proposals/save-behaviour-and-targets.md) §1–3, §5. W-163's file carries the full ruling: [W-163](W-163-save-behaviour-and-targets.md).
@@ -57,7 +57,7 @@ None.
 
 ## Hazards
 
-- **Publishing needs the names:** `@snipelint/data-browsers` and `snipe-data-browsers` are reserved before the release that first carries them ([W-142](../../work/open/W-142-framework-pack-names.md), the decider's hands).
+- **Publishing needs the names:** `@snipelint/data-browsers` and `snipelint-data-browsers` are reserved before the release that first carries them ([W-142](../../work/open/W-142-framework-pack-names.md), the decider's hands).
 - W-156 and W-162 move rules to `auto` in the same packs: a move in an `on_edit` kind sets `on_edit: false` in the same change (SR-RULE-FORMAT decision 2b).
 - W-158 is changing `crates/snipe-config` now: claim after it lands, or claim per file.
 

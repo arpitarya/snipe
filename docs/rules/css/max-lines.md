@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-css` (npm) · `snipe-rules-css` (PyPI) |
+| **Pack** | `@snipelint/rules-css` (npm) · `snipelint-rules-css` (PyPI) |
 | **Languages** | CSS, SCSS |
 | **Turned on by** | `snipe:css/size` at `error` |
 | **Severity when named without one** | `error` |
@@ -41,7 +41,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-css
-pip install snipe-rules-css
+pip install snipelint-rules-css
 ```
 
 **Then extend a preset that turns it on** — `snipe:css/size` sets it to `error`:

@@ -179,7 +179,7 @@ impl Project {
                     return Err(format!("fix-target: this fix needs the browsers that support `{feature}` unprefixed, and the target is {}; `[targets] browsers = [\"chrome >= …\", …]` in snipe.toml makes it `auto`", got.source));
                 };
                 let Some(table) = self.browser_table() else {
-                    return Err("fix-target: the browser-support table is not installed; `npm install -D @snipelint/data-browsers` or `pip install snipe-data-browsers` lets this fix be `auto`".into());
+                    return Err("fix-target: the browser-support table is not installed; `npm install -D @snipelint/data-browsers` or `pip install snipelint-data-browsers` lets this fix be `auto`".into());
                 };
                 let Some(row) = table.feature(feature) else {
                     return Err(format!("fix-target: the browser-support table has no row for `{feature}` yet, so this fix stays `suggest`"));

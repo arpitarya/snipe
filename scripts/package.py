@@ -52,9 +52,9 @@ PACK_TABLE = ROOT / "crates" / "snipe-rules" / "src" / "pack.rs"
 SKILLS_SRC = ROOT / "templates" / "agents"
 SKILLS_README = ROOT / "packaging" / "npm" / "skills" / "README.md"
 SKILLS_NPM = "@snipelint/skills"
-SKILLS_PYPI = "snipe-skills"
-SKILLS_MODULE = "snipe_skills"
-SKILLS_MANIFEST = "snipe-skills.json"  # read by crates/snipe-agents/src/package.rs
+SKILLS_PYPI = "snipelint-skills"
+SKILLS_MODULE = "snipelint_skills"
+SKILLS_MANIFEST = "snipelint-skills.json"  # read by crates/snipe-agents/src/package.rs
 SKILLS_DESC = "snipe's agent files — skills, steering, instructions, hooks, MCP registration — for the snipe of the same version"
 
 # The npm-only dev-server plugins (W-49, SR-PACKAGES decision 3a). Each is one folder
@@ -285,17 +285,17 @@ def data_tarball(manifest: dict, src: pathlib.Path, out: pathlib.Path) -> pathli
 
 def pack_module(name: str) -> str:
     """The Python package a pack's wheel installs, and its wheel's file-name
-    distribution: `security-js` is `snipe_rules_security_js` (the engine's
+    distribution: `security-js` is `snipelint_rules_security_js` (the engine's
     FirstPartyPack::module; PEP 427 escapes `-` in a wheel name)."""
-    return "snipe_rules_" + name.replace("-", "_")
+    return "snipelint_rules_" + name.replace("-", "_")
 
 
 def wheel_for_pack(name: str, v: str, src: pathlib.Path, dest: pathlib.Path, suffix: str = "", description: str = "") -> pathlib.Path:
-    """One pure py3-none-any wheel: package `snipe_rules_<name>` holds the pack folder.
-    With `suffix="-fux-index"` it is `snipe_rules_<name>_fux_index` holding a Fux
+    """One pure py3-none-any wheel: package `snipelint_rules_<name>` holds the pack folder.
+    With `suffix="-fux-index"` it is `snipelint_rules_<name>_fux_index` holding a Fux
     index segment (L6 decision 12)."""
     dist = pack_module(name) + suffix.replace("-", "_")
-    return data_wheel(dist, f"snipe-rules-{name}{suffix}", pep440(v), description or pack_meta(name)["description"], src, dest)
+    return data_wheel(dist, f"snipelint-rules-{name}{suffix}", pep440(v), description or pack_meta(name)["description"], src, dest)
 
 
 def data_wheel(dist: str, name: str, pv: str, summary: str, src: pathlib.Path, dest: pathlib.Path, requires: tuple[str, ...] = ()) -> pathlib.Path:
@@ -344,7 +344,7 @@ def data_wheel(dist: str, name: str, pv: str, summary: str, src: pathlib.Path, d
 def stage_skills(stage: pathlib.Path) -> pathlib.Path:
     """The skills package's folder: `templates/agents/` byte for byte, the licence,
     the README and the manifest the engine reads its version from (W-77). The same
-    files go to npm (plus package.json) and to PyPI (as `snipe_skills/`)."""
+    files go to npm (plus package.json) and to PyPI (as `snipelint_skills/`)."""
     v = versionmod.read_version()
     d = stage / "skills"
     shutil.copytree(SKILLS_SRC, d, ignore=shutil.ignore_patterns(".*"))
@@ -472,12 +472,12 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
     # the skills package: the same folder on both, snipe at exactly v (W-77)
     sd = stage_skills(stage)
     data_tarball(skills_npm_manifest(v), sd, npm_out / f"snipelint-skills-{v}.tgz")
-    data_wheel(SKILLS_MODULE, SKILLS_PYPI, pep440(v), SKILLS_DESC, sd, pypi_out, requires=(f"snipe=={pep440(v)}",))
+    data_wheel(SKILLS_MODULE, SKILLS_PYPI, pep440(v), SKILLS_DESC, sd, pypi_out, requires=(f"snipelint=={pep440(v)}",))
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda d: npm_pack(d, npm_out), to_pack))
 
-    # PyPI snipe ×8: maturin's wheels, as built (decision 5)
-    engine = sorted(wheels.glob("snipe-*.whl")) if wheels.is_dir() else []
+    # PyPI snipelint ×8: maturin's wheels, as built (decision 5)
+    engine = sorted(wheels.glob("snipelint-*.whl")) if wheels.is_dir() else []
     for w in engine:
         shutil.copyfile(w, pypi_out / w.name)
 
@@ -550,12 +550,12 @@ def check(out: pathlib.Path) -> None:
         if opt != {f"@snipelint/cli-{k}": v for k in TARGETS}:
             bad.append(f"snipe optionalDependencies are not exactly the eight binaries at {v}: {opt}")
 
-    # PyPI: snipe ×8 platform wheels and a pure snipe-rules-* wheel per PyPI pack, nothing else, no sdist
+    # PyPI: snipe ×8 platform wheels and a pure snipelint-rules-* wheel per PyPI pack, nothing else, no sdist
     seen_tags: dict[str, str] = {}
     pypi_packs: dict[str, dict[str, bytes]] = {}
     pypi_skills: dict[str, bytes] | None = None
     for w in sorted((out / "pypi").iterdir()):
-        m = re.match(r"^(snipe(?:_rules_[a-z_]+|_skills)?)-([^-]+)-([^-]+)-([^-]+)-([^-]+)\.whl$", w.name)
+        m = re.match(r"^(snipelint(?:_rules_[a-z_]+|_skills)?)-([^-]+)-([^-]+)-([^-]+)-([^-]+)\.whl$", w.name)
         if not m:
             bad.append(f"pypi: {w.name} is not a wheel snipe publishes")
             continue
@@ -567,8 +567,8 @@ def check(out: pathlib.Path) -> None:
             names = z.namelist()
             requires = re.findall(r"(?m)^Requires-Dist: *(.*)$", meta)
             if dist == SKILLS_MODULE:
-                if requires != [f"snipe=={pv}"]:
-                    bad.append(f"{w.name}: Requires-Dist {requires} != ['snipe=={pv}'] — snipe at exactly its version (SR-PACKAGES decision 3b)")
+                if requires != [f"snipelint=={pv}"]:
+                    bad.append(f"{w.name}: Requires-Dist {requires} != ['snipelint=={pv}'] — snipe at exactly its version (SR-PACKAGES decision 3b)")
             elif requires:
                 bad.append(f"{w.name}: has Requires-Dist — zero runtime dependencies")
             if f"License-Expression: {LICENCE}" not in meta:
@@ -576,7 +576,7 @@ def check(out: pathlib.Path) -> None:
             for f in LICENCE_FILES:
                 if not any(n.endswith(f"/licenses/{f}") for n in names):
                     bad.append(f"{w.name}: has no dist-info/licenses/{f}")
-            if dist == "snipe":
+            if dist == "snipelint":
                 key = next((k for k, t in TARGETS.items() if re.fullmatch(t[4], plat)), None)
                 if key is None:
                     bad.append(f"{w.name}: platform {plat} is not one of the eight")
@@ -599,7 +599,7 @@ def check(out: pathlib.Path) -> None:
             else:
                 if (py, abi, plat) != ("py3", "none", "any"):
                     bad.append(f"{w.name}: a pack wheel is py3-none-any")
-                short = next((p for p in PYPI_PACKS if pack_module(p) == dist), dist[len("snipe_rules_"):])
+                short = next((p for p in PYPI_PACKS if pack_module(p) == dist), dist[len("snipelint_rules_"):])
                 prefix = f"{dist}/"
                 pypi_packs[short] = {n[len(prefix):]: z.read(n) for n in names if n.startswith(prefix) and not n.endswith("/")}
     if sorted(seen_tags) != sorted(TARGETS):
@@ -712,7 +712,7 @@ def main() -> None:
     else:
         for n in ["snipelint", *[f"@snipelint/cli-{k}" for k in TARGETS], *[f"@snipelint/rules-{x}" for x in NPM_PACKS], *[n for n, _ in DEV_PLUGINS.values()], SKILLS_NPM]:
             print(f"npm {n}")
-        for n in ["snipe", *[f"snipe-rules-{x}" for x in PYPI_PACKS], SKILLS_PYPI]:
+        for n in ["snipelint", *[f"snipelint-rules-{x}" for x in PYPI_PACKS], SKILLS_PYPI]:
             print(f"pypi {n}")
 
 

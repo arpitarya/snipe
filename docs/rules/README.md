@@ -39,33 +39,33 @@ remap = { error = "warn" }
 
 | Pack | npm | PyPI | Rules | With options |
 |---|---|---|---|---|
-| [js](#js) | `@snipelint/rules-js` | `snipe-rules-js` | 970 | 64 |
+| [js](#js) | `@snipelint/rules-js` | `snipelint-rules-js` | 970 | 64 |
 | [ts](#ts) | `@snipelint/rules-ts` | — | 67 | 2 |
-| [react](#react) | `@snipelint/rules-react` | `snipe-rules-react` | 163 | 10 |
+| [react](#react) | `@snipelint/rules-react` | `snipelint-rules-react` | 163 | 10 |
 | [node](#node) | `@snipelint/rules-node` | — | 41 | 4 |
 | [stencil](#stencil) | `@snipelint/rules-stencil` | — | 18 | 3 |
-| [html](#html) | `@snipelint/rules-html` | `snipe-rules-html` | 85 | 24 |
-| [css](#css) | `@snipelint/rules-css` | `snipe-rules-css` | 153 | 83 |
-| [scss](#scss) | `@snipelint/rules-scss` | `snipe-rules-scss` | 51 | 10 |
+| [html](#html) | `@snipelint/rules-html` | `snipelint-rules-html` | 85 | 24 |
+| [css](#css) | `@snipelint/rules-css` | `snipelint-rules-css` | 153 | 83 |
+| [scss](#scss) | `@snipelint/rules-scss` | `snipelint-rules-scss` | 51 | 10 |
 | [css-modules](#css-modules) | `@snipelint/rules-css-modules` | — | 5 | 1 |
-| [data](#data) | `@snipelint/rules-data` | `snipe-rules-data` | 58 | 20 |
+| [data](#data) | `@snipelint/rules-data` | `snipelint-rules-data` | 58 | 20 |
 | [tanstack-query](#tanstack-query) | `@snipelint/rules-tanstack-query` | — | 14 | 1 |
 | [redux-toolkit](#redux-toolkit) | `@snipelint/rules-redux-toolkit` | — | 12 | 1 |
-| [security-js](#security-js) | `@snipelint/rules-security-js` | `snipe-rules-security-js` | 68 | 4 |
+| [security-js](#security-js) | `@snipelint/rules-security-js` | `snipelint-rules-security-js` | 68 | 4 |
 | [security-ts](#security-ts) | `@snipelint/rules-security-ts` | — | 16 | 3 |
-| [security-html](#security-html) | `@snipelint/rules-security-html` | `snipe-rules-security-html` | 19 | 1 |
-| [spell](#spell) | `@snipelint/rules-spell` | `snipe-rules-spell` | 7 | 1 |
-| [deps](#deps) | `@snipelint/rules-deps` | `snipe-rules-deps` | 8 | 0 |
+| [security-html](#security-html) | `@snipelint/rules-security-html` | `snipelint-rules-security-html` | 19 | 1 |
+| [spell](#spell) | `@snipelint/rules-spell` | `snipelint-rules-spell` | 7 | 1 |
+| [deps](#deps) | `@snipelint/rules-deps` | `snipelint-rules-deps` | 8 | 0 |
 | [nextjs](#nextjs) | `@snipelint/rules-nextjs` | — | 22 | 0 |
 | [testing](#testing) | `@snipelint/rules-testing` | — | 174 | 10 |
-| [tailwind](#tailwind) | `@snipelint/rules-tailwind` | `snipe-rules-tailwind` | 8 | 2 |
-| [python](#python) | — | `snipe-rules-python` | 915 | 51 |
-| [security-python](#security-python) | — | `snipe-rules-security-python` | 66 | 0 |
-| [django](#django) | — | `snipe-rules-django` | 7 | 0 |
-| [fastapi](#fastapi) | — | `snipe-rules-fastapi` | 3 | 0 |
-| [airflow](#airflow) | — | `snipe-rules-airflow` | 8 | 0 |
-| [numpy](#numpy) | — | `snipe-rules-numpy` | 4 | 0 |
-| [pandas](#pandas) | — | `snipe-rules-pandas` | 12 | 0 |
+| [tailwind](#tailwind) | `@snipelint/rules-tailwind` | `snipelint-rules-tailwind` | 8 | 2 |
+| [python](#python) | — | `snipelint-rules-python` | 915 | 51 |
+| [security-python](#security-python) | — | `snipelint-rules-security-python` | 66 | 0 |
+| [django](#django) | — | `snipelint-rules-django` | 7 | 0 |
+| [fastapi](#fastapi) | — | `snipelint-rules-fastapi` | 3 | 0 |
+| [airflow](#airflow) | — | `snipelint-rules-airflow` | 8 | 0 |
+| [numpy](#numpy) | — | `snipelint-rules-numpy` | 4 | 0 |
+| [pandas](#pandas) | — | `snipelint-rules-pandas` | 12 | 0 |
 | [engine](engine.md) | in `snipe` | in `snipe` | 28 | 0 |
 
 ## js

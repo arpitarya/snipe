@@ -1,8 +1,8 @@
-# @snipelint/rules-react · snipe-rules-react
+# @snipelint/rules-react · snipelint-rules-react
 
 snipe's React rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The
-same files ship on npm as `@snipelint/rules-react` and on PyPI as `snipe-rules-react`.
+same files ship on npm as `@snipelint/rules-react` and on PyPI as `snipelint-rules-react`.
 
 ```toml
 # snipe.toml

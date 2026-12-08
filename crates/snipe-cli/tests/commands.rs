@@ -86,7 +86,7 @@ fn init_writes_config_rules_folder_and_gitignore() {
     // W-157: the schema line, npm's path when snipe comes from npm.
     assert!(config.starts_with("#:schema ./node_modules/snipelint/snipe.schema.json\n"), "{config}");
     assert!(out.contains("pnpm add -D @snipelint/rules-data @snipelint/rules-deps @snipelint/rules-js @snipelint/rules-react @snipelint/rules-spell @snipelint/rules-ts"), "{out}");
-    assert!(out.contains("uv add --dev snipe-rules-python"), "{out}");
+    assert!(out.contains("uv add --dev snipelint-rules-python"), "{out}");
     assert_eq!(fs::read_to_string(d.join(".gitignore")).unwrap(), "dist/\n.snipe/cache/\n");
     assert!(d.join(".snipe/rules/README.md").is_file());
     // A second init refuses.
@@ -97,7 +97,7 @@ fn init_writes_config_rules_folder_and_gitignore() {
     // the npm-only TypeScript pack, saying so (L6 decision 11).
     fs::remove_file(d.join("snipe.toml")).unwrap();
     let (_, out, _) = snipe(&d, &["init", "--no-install", "--registry", "pypi"]);
-    assert!(out.contains("uv add --dev snipe-rules-data snipe-rules-deps snipe-rules-js snipe-rules-python snipe-rules-react snipe-rules-spell"), "{out}");
+    assert!(out.contains("uv add --dev snipelint-rules-data snipelint-rules-deps snipelint-rules-js snipelint-rules-python snipelint-rules-react snipelint-rules-spell"), "{out}");
     assert!(out.contains("note: @snipelint/rules-ts is published on npm only"), "{out}");
     let config = fs::read_to_string(d.join("snipe.toml")).unwrap();
     assert!(!config.contains("snipe:ts/"), "{config}");
@@ -109,8 +109,8 @@ fn init_writes_config_rules_folder_and_gitignore() {
     fs::remove_file(d.join("uv.lock")).unwrap();
     let (code, out, err) = snipe(&d, &["init", "--no-install"]);
     assert_eq!(code, 0, "{out}{err}");
-    assert!(out.contains("note: snipe-rules-python is published on PyPI only"), "{out}");
-    assert!(!out.contains("snipe-rules-python snipe") && !out.contains("uv add"), "{out}");
+    assert!(out.contains("note: snipelint-rules-python is published on PyPI only"), "{out}");
+    assert!(!out.contains("snipelint-rules-python snipe") && !out.contains("uv add"), "{out}");
     assert!(!fs::read_to_string(d.join("snipe.toml")).unwrap().contains("snipe:py/"));
     let _ = fs::remove_dir_all(&d);
 }
@@ -157,9 +157,9 @@ fn copy_dir(from: &Path, to: &Path) {
 fn skills_package(at: &Path, version: &str) {
     let repo = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().to_path_buf();
     copy_dir(&repo.join("templates/agents"), at);
-    fs::write(at.join("snipe-skills.json"), format!("{{\"name\": \"snipe-skills\", \"version\": \"{version}\"}}\n")).unwrap();
+    fs::write(at.join("snipelint-skills.json"), format!("{{\"name\": \"snipelint-skills\", \"version\": \"{version}\"}}\n")).unwrap();
     fs::copy(repo.join("LICENSE"), at.join("LICENSE")).unwrap();
-    fs::write(at.join("README.md"), "# snipe-skills\n").unwrap();
+    fs::write(at.join("README.md"), "# snipelint-skills\n").unwrap();
 }
 
 /// A JS project whose `[agents]` names every target, with the packs installed.
@@ -197,8 +197,8 @@ fn the_skills_package_is_found_or_refused() {
     let before = tree(&d);
     let (code, _, err) = snipe(&d, &["sync-agents"]);
     assert_eq!(code, 2, "{err}");
-    assert!(err.contains(&format!("npm i -D @snipelint/skills@{v}")) && err.contains("pip install snipe-skills=="), "{err}");
-    assert!(err.contains("node_modules/@snipelint/skills") && err.contains("snipe_skills/ in the site-packages"), "it says where it looked: {err}");
+    assert!(err.contains(&format!("npm i -D @snipelint/skills@{v}")) && err.contains("pip install snipelint-skills=="), "{err}");
+    assert!(err.contains("node_modules/@snipelint/skills") && err.contains("snipelint_skills/ in the site-packages"), "it says where it looked: {err}");
     assert_eq!(snipe(&d, &["sync-agents", "--check"]).0, 2);
     assert_eq!(tree(&d), before, "a refusal writes nothing");
     fs::remove_file(d.join("snipe.toml")).unwrap();
@@ -209,7 +209,7 @@ fn the_skills_package_is_found_or_refused() {
     let _ = fs::remove_dir_all(&d);
 
     // Another version, on either registry: refused, naming both versions.
-    for at in ["node_modules/@snipelint/skills", ".venv/lib/python3.12/site-packages/snipe_skills"] {
+    for at in ["node_modules/@snipelint/skills", ".venv/lib/python3.12/site-packages/snipelint_skills"] {
         let d = agents_project("skills-old");
         skills_package(&d.join(at), "0.0.1");
         let before = tree(&d);
@@ -222,14 +222,14 @@ fn the_skills_package_is_found_or_refused() {
 
     // The npm install and the PyPI install write the same files.
     let mut outputs = Vec::new();
-    for at in ["node_modules/@snipelint/skills", ".venv/lib/python3.12/site-packages/snipe_skills"] {
+    for at in ["node_modules/@snipelint/skills", ".venv/lib/python3.12/site-packages/snipelint_skills"] {
         let d = agents_project("skills-ok");
         skills_package(&d.join(at), v);
         let (code, out, err) = snipe(&d, &["sync-agents"]);
         assert_eq!(code, 0, "{at}: {out}{err}");
         assert_eq!(snipe(&d, &["sync-agents", "--check"]).0, 0, "{at}");
         let files = generated(&d);
-        assert!(files.iter().all(|(f, _)| f != "LICENSE" && f != "snipe-skills.json" && !f.ends_with("/snipe-skills.json")), "{at}: the package's own files are not agent files");
+        assert!(files.iter().all(|(f, _)| f != "LICENSE" && f != "snipelint-skills.json" && !f.ends_with("/snipe-skills.json")), "{at}: the package's own files are not agent files");
         assert!(files.iter().any(|(f, _)| f == ".claude/skills/snipe-fix/SKILL.md"), "{at}");
         outputs.push(files);
         let _ = fs::remove_dir_all(&d);
@@ -253,7 +253,7 @@ fn the_skills_package_is_found_or_refused() {
 fn strict_keyword_fixes_are_suggestions() {
     let d = temp("strict");
     let packs = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/python");
-    copy_dir(&packs, &d.join(".venv/lib/python3.12/site-packages/snipe_rules_python")); // PyPI only (L6 decision 11)
+    copy_dir(&packs, &d.join(".venv/lib/python3.12/site-packages/snipelint_rules_python")); // PyPI only (L6 decision 11)
     fs::write(d.join("snipe.toml"), "extends = [\"snipe:py/recommended\"]\npreview = true\n").unwrap();
     let src = "def f(g, a, b):\n    return list(zip(a, b)), list(map(g, a, b))\n";
     fs::write(d.join("a.py"), src).unwrap();

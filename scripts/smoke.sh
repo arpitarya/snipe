@@ -7,7 +7,7 @@
 #   - publish: `npm publish` each tarball; `uv publish` each wheel (the legacy upload API)
 #   - npm: snipe and @snipelint/rules-data, by name (npm picks @snipelint/cli-<KEY> itself),
 #     run with no Python on PATH; snipe --version through npx, from an empty folder
-#   - PyPI: snipe and snipe-rules-data, by name, into a fresh venv with the staging index
+#   - PyPI: snipe and snipelint-rules-data, by name, into a fresh venv with the staging index
 #     as its only index, run with no Node on PATH; snipe --version through uvx
 #   - the same project checked by both: the JSON reports must be byte-equal,
 #     and must contain diagnostics, so two empty runs can't pass
@@ -136,7 +136,7 @@ fi
 pypi_side() {
 project "$work/pypi"
 "$py" -m venv "$work/venv"
-"$vbin/python" -m pip install -q --isolated --no-cache-dir --disable-pip-version-check --index-url "$url/simple/" ${pre:+--pre} snipe snipe-rules-data snipe-skills
+"$vbin/python" -m pip install -q --isolated --no-cache-dir --disable-pip-version-check --index-url "$url/simple/" ${pre:+--pre} snipelint snipelint-rules-data snipelint-skills
 (cd "$work/pypi" && fenced "$(bare_path pypi)" VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" check --format json --no-cache >"$work/pypi.json") || [ $? = 1 ]
 # the Python API, through the same binary
 (cd "$work/pypi" && "$vbin/python" -c 'import snipe, json, sys; sys.stdout.write(json.dumps(snipe.check(no_cache=True)["summary"], separators=(",", ":")))' >"$work/api-pypi.json")
@@ -156,7 +156,7 @@ v_npm="$(cd "$work/npm" && node "$(native "$work/npm/node_modules/snipelint/bin/
 (cd "$work/once" && npm_config_cache="$(native "$work/npx-cache")" npx --yes --loglevel=error snipelint --version >"$work/v_npx") &
 npx_pid=$!
 (cd "$work/once" && UV_NO_CONFIG=1 UV_PYTHON_DOWNLOADS=never "$tbin/uvx" -q --isolated --cache-dir "$(native "$work/uv-cache")" \
-  --python "$(native "$tbin/python")" --default-index "$url/simple/" ${pre:+--prerelease=allow} snipe --version >"$work/v_uvx") &
+  --python "$(native "$tbin/python")" --default-index "$url/simple/" ${pre:+--prerelease=allow} --from snipelint snipe --version >"$work/v_uvx") &
 uvx_pid=$!
 wait "$npx_pid"
 wait "$uvx_pid"
@@ -183,12 +183,12 @@ done
   { echo "✗ npm: sync-agents did not write the agent files from @snipelint/skills" >&2; exit 1; }
 (cd "$work/pypi/agents" && VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" sync-agents >/dev/null &&
   VIRTUAL_ENV="$(native "$work/venv")" "$vbin/snipe" sync-agents --check >/dev/null) ||
-  { echo "✗ PyPI: sync-agents did not write the agent files from snipe-skills" >&2; exit 1; }
+  { echo "✗ PyPI: sync-agents did not write the agent files from snipelint-skills" >&2; exit 1; }
 [ -f "$work/npm/agents/.claude/skills/snipe-fix/SKILL.md" ] || { echo "✗ the skills package wrote no skill" >&2; exit 1; }
 # BusyBox diff (the Alpine legs) has no -x: drop the two .git folders, which
 # only `sync-agents --check` needed, and compare the rest
 rm -rf "$work/npm/agents/.git" "$work/pypi/agents/.git"
-diff -r "$work/npm/agents" "$work/pypi/agents" >&2 || { echo "✗ @snipelint/skills and snipe-skills wrote different agent files" >&2; exit 1; }
+diff -r "$work/npm/agents" "$work/pypi/agents" >&2 || { echo "✗ @snipelint/skills and snipelint-skills wrote different agent files" >&2; exit 1; }
 agent_files="$(cd "$work/npm/agents" && find . -type f -not -path './.git/*' | wc -l | tr -d ' ')"
 
 # ── compare ──
@@ -230,4 +230,4 @@ if [ "$win" = 1 ]; then
   cmp -s "$work/warm.json" "$work/now.json" || { echo "✗ win32: \`check --prefer-warm\` differs from \`check\`" >&2; diff "$work/now.json" "$work/warm.json" | head -20 >&2; exit 1; }
   oneshot="; one-shot: \`snipe daemon\` refuses (exit 2) and \`--prefer-warm\` runs in-process, byte-identical"
 fi
-echo "✔ $key, installed from the staging index: npm (no Python on PATH) and PyPI (no Node on PATH) agree byte for byte: $n diagnostics; the JS and Python APIs agree; snipe --version is snipe $version through uvx and through npx; the index served $served_npm tarballs and $served_pypi wheels; check --watch re-checked a save; @snipelint/skills and snipe-skills wrote the same $agent_files files$oneshot"
+echo "✔ $key, installed from the staging index: npm (no Python on PATH) and PyPI (no Node on PATH) agree byte for byte: $n diagnostics; the JS and Python APIs agree; snipe --version is snipe $version through uvx and through npx; the index served $served_npm tarballs and $served_pypi wheels; check --watch re-checked a save; @snipelint/skills and snipelint-skills wrote the same $agent_files files$oneshot"

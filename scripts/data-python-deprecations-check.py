@@ -154,7 +154,7 @@ def check() -> int:
 
 
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "snipe-data-python-deprecations"})
+    req = urllib.request.Request(url, headers={"User-Agent": "snipelint-data-python-deprecations"})
     with urllib.request.urlopen(req, timeout=120) as r:  # noqa: S310 — GitHub, CI only (L5)
         return r.read()
 

@@ -1,4 +1,4 @@
-snipe-data-browsers / @snipelint/data-browsers — snipe's own browser-support table.
+snipelint-data-browsers / @snipelint/data-browsers — snipe's own browser-support table.
 
 Every row is written by snipe's maintainers from a browser vendor's own
 release notes, feature-status entry or bug tracker, or from the

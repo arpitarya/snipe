@@ -1,4 +1,4 @@
-name = "snipe-rules-numpy"
+name = "snipelint-rules-numpy"
 version = "0.6.0"
 min_snipe = "0.4.0"
 languages = ["python"]

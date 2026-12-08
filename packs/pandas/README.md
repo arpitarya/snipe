@@ -1,8 +1,8 @@
-# snipe-rules-pandas
+# snipelint-rules-pandas
 
 snipe's pandas rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as
-`snipe-rules-pandas` (pandas is a Python framework). Its rules use the namespace
+`snipelint-rules-pandas` (pandas is a Python framework). Its rules use the namespace
 `pandas`.
 
 ```toml

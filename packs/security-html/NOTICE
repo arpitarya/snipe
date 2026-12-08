@@ -1,4 +1,4 @@
-@snipelint/rules-security-html · snipe-rules-security-html
+@snipelint/rules-security-html · snipelint-rules-security-html
 
 Every rule in this pack is written for snipe. The catalogue was read against
 the OWASP HTML5 Security, Content Security Policy and Cross-Site Request

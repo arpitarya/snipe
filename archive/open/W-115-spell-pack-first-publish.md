@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-115
-description: "The spell pack has no registry name yet: @snipelint/rules-spell on npm and snipe-rules-spell on PyPI need their first version by hand and their trusted publishers at the next release (RELEASING.md)."
+description: "The spell pack has no registry name yet: @snipelint/rules-spell on npm and snipelint-rules-spell on PyPI need their first version by hand and their trusted publishers at the next release (RELEASING.md)."
 item: W-115
 filed: 2026-10-29
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -16,11 +16,11 @@ ball: agent
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | At the next release, take `@snipelint/rules-spell`'s tarball and `snipe-rules-spell`'s wheel from that release's `dist` | the exact files CI built | ⏳ the next release |
+| 1 | At the next release, take `@snipelint/rules-spell`'s tarball and `snipelint-rules-spell`'s wheel from that release's `dist` | the exact files CI built | ⏳ the next release |
 | 2 | Put the commands to Arpit as an inbox row: `npm publish` by hand, then `scripts/npm-trust.sh`; `twine upload` by hand (inside PyPI's four-new-projects-a-day limit), then the trusted publisher | both names exist and CI can publish them | ⏳ |
 | 3 | `publish.yml` publishes later versions; `npm view` and PyPI's JSON show the version | the pack is installable | ⏳ |
 
-**npm done, 2026-10-29:** `@snipelint/rules-spell@0.2.0` is on npm and trusts `arpitarya/snipe` · `publish.yml` · `npm` (checked 01:10 IST with every other npm name — 44 of 44 trusted). Left: PyPI `snipe-rules-spell`, and `@snipelint/rules-spell-fux-index` (absent on npm).
+**npm done, 2026-10-29:** `@snipelint/rules-spell@0.2.0` is on npm and trusts `arpitarya/snipe` · `publish.yml` · `npm` (checked 01:10 IST with every other npm name — 44 of 44 trusted). Left: PyPI `snipelint-rules-spell`, and `@snipelint/rules-spell-fux-index` (absent on npm).
 
 Found 2026-10-29 (Cowork, reconciling the queue): `npm view @snipelint/rules-spell` → not found; `pypi.org/pypi/snipe-rules-spell/json` → not found. W-103 built the pack and RELEASING.md names its first publish, but no queue item held it, and PyPI days 1–4 (W-86–W-89) do not include it.
 
@@ -30,7 +30,7 @@ Found 2026-10-29 (Cowork, reconciling the queue): `npm view @snipelint/rules-spe
 
 ## Definition of done
 
-- `@snipelint/rules-spell` on npm and `snipe-rules-spell` on PyPI at the release's version, each trusting `arpitarya/snipe` · `publish.yml` · its environment.
+- `@snipelint/rules-spell` on npm and `snipelint-rules-spell` on PyPI at the release's version, each trusting `arpitarya/snipe` · `publish.yml` · its environment.
 
 ## Record affected
 

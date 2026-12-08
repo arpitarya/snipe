@@ -1,4 +1,4 @@
-@snipelint/rules-react / snipe-rules-react
+@snipelint/rules-react / snipelint-rules-react
 
 data/react/dom-property-aliases.json was written for this pack: HTML attribute
 names and the React DOM prop names that replace them (`class` -> `className`),

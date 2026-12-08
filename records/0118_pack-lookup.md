@@ -109,7 +109,7 @@ places to be settable in the TOML file.
    three, not just the first one that is set.**
 5. **A venv's site-packages folders** are every `lib/python*/site-packages`
    that exists, sorted by name, then `Lib/site-packages` (Windows). A PyPI pack
-   is `<site-packages>/snipe_rules_<name>/`: the distribution name,
+   is `<site-packages>/snipelint_rules_<name>/`: the distribution name,
    lower-cased, with `-` and `.` turned into `_`.
 6. **`[packs]`: a root-only section of three optional keys.** A key that is
    set **replaces** its default; it is never added in front of it (the

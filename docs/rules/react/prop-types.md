@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-react` (npm) · `snipe-rules-react` (PyPI) |
+| **Pack** | `@snipelint/rules-react` (npm) · `snipelint-rules-react` (PyPI) |
 | **Languages** | JavaScript, JSX, TSX |
 | **Turned on by** | `snipe:react/recommended` at `error` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-react
-pip install snipe-rules-react
+pip install snipelint-rules-react
 ```
 
 **Then extend a preset that turns it on** — `snipe:react/recommended` sets it to `error`:

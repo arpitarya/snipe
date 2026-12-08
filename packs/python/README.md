@@ -1,8 +1,8 @@
-# snipe-rules-python
+# snipelint-rules-python
 
 snipe's rules for Python — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on
-PyPI only, as `snipe-rules-python`; npm has no copy (L6 decision 11).
+PyPI only, as `snipelint-rules-python`; npm has no copy (L6 decision 11).
 
 ```toml
 # snipe.toml

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `snipe-rules-django` (PyPI) |
+| **Pack** | `snipelint-rules-django` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | `snipe:django/recommended` at `warn` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install snipe-rules-django
+pip install snipelint-rules-django
 ```
 
 **Then extend a preset that turns it on** — `snipe:django/recommended` sets it to `warn`:

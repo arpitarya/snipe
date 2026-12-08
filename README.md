@@ -210,7 +210,7 @@ def greet(names=None):
 
 ## Rule packs
 
-Twenty-seven first-party packs: twenty on npm as `@snipelint/rules-<pack>`, eighteen on PyPI as `snipe-rules-<pack>`. A pack on both registries holds the same files on both.
+Twenty-seven first-party packs: twenty on npm as `@snipelint/rules-<pack>`, eighteen on PyPI as `snipelint-rules-<pack>`. A pack on both registries holds the same files on both.
 
 <!-- docs-sync:packs -->
 
@@ -335,7 +335,7 @@ $ snipe test acme/no-console-log
 - **Install.** snipe 0.5.1 and its packs are on npm and PyPI, the VS Code extension on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=snipe.snipe-vscode); the [usage guide](USAGE.md#install) has the exact commands.
 - **`snipe init`** detects your languages and writes `snipe.toml` with the matching presets.
 - **`snipe check`** reports every finding with its fix; **`snipe fix`** applies the safe ones and formats.
-- **With an AI agent:** `snipe init --agents claude,codex,copilot,kiro,cowork` installs the skills package — `@snipelint/skills` (npm) or `snipe-skills` (PyPI), at snipe's exact version — and writes the hooks and instruction files from it ([usage guide](USAGE.md#with-ai-agents)).
+- **With an AI agent:** `snipe init --agents claude,codex,copilot,kiro,cowork` installs the skills package — `@snipelint/skills` (npm) or `snipelint-skills` (PyPI), at snipe's exact version — and writes the hooks and instruction files from it ([usage guide](USAGE.md#with-ai-agents)).
 
 **→ [The usage guide](USAGE.md)**: install, configure, write rules, wire up agents, editors, pre-commit and CI, and every command.
 
@@ -373,7 +373,7 @@ $ snipe test acme/no-console-log
 | ✅ | `--format agent`, `--format json` and `--format sarif`; `--timings` | [SR-CLI-MCP](records/0115_cli-and-mcp.md) | built |
 | ✅ | Watch mode: `check --watch` and `fix --watch` re-check on every save | [SR-CLI-MCP](records/0115_cli-and-mcp.md) | built |
 | ✅ | npm package (`npx snipelint`) | [SR-PACKAGES](records/0107_packages.md) | 0.5.1 published from CI with provenance, seventeen packs |
-| ✅ | PyPI package (`uvx snipe`) | [SR-PACKAGES](records/0107_packages.md) | 0.5.1: `snipe` and twelve packs live, trusted (checked from a fresh venv and `uvx` at 0.4.3, W-38) |
+| ✅ | PyPI package (`uvx --from snipelint snipe`) | [SR-PACKAGES](records/0107_packages.md) | 0.5.1: `snipe` and twelve packs live, trusted (checked from a fresh venv and `uvx` at 0.4.3, W-38) |
 | ✅ | Formatter (`snipe format`, and the last step of `fix`): Prettier-style JS/TS/JSON, Black-style Python | [SR-FORMATTER](records/0105_formatter.md) | built |
 | ✅ | MCP server (`snipe mcp`) | [SR-CLI-MCP](records/0115_cli-and-mcp.md) | built |
 | ✅ | Language server (`snipe lsp`): diagnostics, quick fixes, formatting | [SR-EDITOR](records/0114_editor.md) | built; the VS Code extension is [on the Marketplace](https://marketplace.visualstudio.com/items?itemName=snipe.snipe-vscode) for all eight platforms (0.5.1); Open VSX waits on W-117 |

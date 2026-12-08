@@ -50,7 +50,7 @@ fn run(cwd: &Path, args: &[&str]) -> Output {
 fn project(name: &str, config: &str, requires_python: Option<&str>) -> PathBuf {
     let d = temp(name);
     let pack = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/python");
-    copy_dir(&pack, &d.join(".venv/lib/python3.12/site-packages/snipe_rules_python"));
+    copy_dir(&pack, &d.join(".venv/lib/python3.12/site-packages/snipelint_rules_python"));
     fs::write(d.join("snipe.toml"), format!("extends = [\"snipe:py/recommended\"]\npreview = true\n\n[rules]\n\"{RULE}\" = \"warn\"\n{config}")).unwrap();
     if let Some(r) = requires_python {
         fs::write(d.join("pyproject.toml"), format!("[project]\nname = \"x\"\nrequires-python = \"{r}\"\n")).unwrap();
@@ -203,7 +203,7 @@ const LOOP: &str = "for raw in values:\n    try:\n        total += int(raw)\n   
 fn gated_project(name: &str, config: &str, requires_python: Option<&str>) -> PathBuf {
     let d = temp(name);
     let pack = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/python");
-    copy_dir(&pack, &d.join(".venv/lib/python3.12/site-packages/snipe_rules_python"));
+    copy_dir(&pack, &d.join(".venv/lib/python3.12/site-packages/snipelint_rules_python"));
     fs::write(d.join("snipe.toml"), format!("extends = [\"snipe:py/recommended\"]\npreview = true\n\n[rules]\n\"{GATED}\" = \"warn\"\n{config}")).unwrap();
     if let Some(r) = requires_python {
         fs::write(d.join("pyproject.toml"), format!("[project]\nname = \"x\"\nrequires-python = \"{r}\"\n")).unwrap();

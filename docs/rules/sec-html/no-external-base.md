@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-security-html` (npm) · `snipe-rules-security-html` (PyPI) |
+| **Pack** | `@snipelint/rules-security-html` (npm) · `snipelint-rules-security-html` (PyPI) |
 | **Languages** | HTML |
 | **Turned on by** | `snipe:sec-html/strict` at `warn` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-security-html
-pip install snipe-rules-security-html
+pip install snipelint-rules-security-html
 ```
 
 **Then extend a preset that turns it on** — `snipe:sec-html/strict` sets it to `warn`:

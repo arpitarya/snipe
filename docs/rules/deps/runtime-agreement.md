@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-deps` (npm) · `snipe-rules-deps` (PyPI) |
+| **Pack** | `@snipelint/rules-deps` (npm) · `snipelint-rules-deps` (PyPI) |
 | **Languages** | JSON, TOML, YAML |
 | **Turned on by** | `snipe:deps/recommended` at `warn` |
 | **Severity when named without one** | `error` |
@@ -50,7 +50,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-deps
-pip install snipe-rules-deps
+pip install snipelint-rules-deps
 ```
 
 **Then extend a preset that turns it on** — `snipe:deps/recommended` sets it to `warn`:

@@ -33,9 +33,9 @@ for new rules.**
 
 ### 2.1 The pack
 
-- **Name:** `deps` — `@snipelint/rules-deps` (npm), `snipe-rules-deps` (PyPI), both
+- **Name:** `deps` — `@snipelint/rules-deps` (npm), `snipelint-rules-deps` (PyPI), both
   registries; Fux-index companions `@snipelint/rules-deps-fux-index`,
-  `snipe-rules-deps-fux-index`. *"I like the first one, that is deps."* ·
+  `snipelint-rules-deps-fux-index`. *"I like the first one, that is deps."* ·
   *"The cost part, I agree to the cost part. Let's have it as a separate package."*
 - **L6 amended:** nineteen packs, seventeen on npm, twelve on PyPI.
 - **Rules:**

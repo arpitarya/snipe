@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-tailwind` (npm) · `snipe-rules-tailwind` (PyPI) |
+| **Pack** | `@snipelint/rules-tailwind` (npm) · `snipelint-rules-tailwind` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, HTML |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-tailwind
-pip install snipe-rules-tailwind
+pip install snipelint-rules-tailwind
 ```
 
 **No preset turns it on.** Load its pack through any preset (`snipe:tailwind/recommended` here), then name the rule in `[rules]`:

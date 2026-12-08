@@ -1,4 +1,4 @@
-@snipelint/rules-js / snipe-rules-js
+@snipelint/rules-js / snipelint-rules-js
 
 data/globals/*.json are derived from the `globals` package, version 17.13.0,
 https://github.com/sindresorhus/globals — Copyright (c) Sindre Sorhus

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `snipe-rules-security-python` (PyPI) |
+| **Pack** | `snipelint-rules-security-python` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | `snipe:sec-py/strict` at `warn` |
 | **Severity when named without one** | `warn` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install snipe-rules-security-python
+pip install snipelint-rules-security-python
 ```
 
 **Then extend a preset that turns it on** — `snipe:sec-py/strict` sets it to `warn`:

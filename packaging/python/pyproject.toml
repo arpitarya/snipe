@@ -1,4 +1,4 @@
-# PyPI `snipe`: eight platform wheels, built by maturin's `bin` bindings
+# PyPI `snipelint`: eight platform wheels, built by maturin's `bin` bindings
 # (SR-PACKAGES decision 5). The binary installs as the `snipe` command; the
 # `snipe` module beside it is the Python API. No sdist (L6 decision 7).
 # The version is Cargo.toml's, read by maturin (L6 decision 9) — never written here.
@@ -7,7 +7,7 @@ requires = ["maturin>=1.15,<2"]
 build-backend = "maturin"
 
 [project]
-name = "snipe"
+name = "snipelint"
 dynamic = ["version"]
 description = "A linter and formatter whose rules are Markdown files"
 readme = "README.md"
@@ -30,4 +30,5 @@ Repository = "https://github.com/arpitarya/snipe"
 bindings = "bin"
 manifest-path = "../../crates/snipe-cli/Cargo.toml"
 python-source = "python"
+module-name = "snipe"
 strip = true

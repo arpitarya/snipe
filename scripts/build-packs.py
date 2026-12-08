@@ -3,8 +3,8 @@
 
 SR-PACKAGES decision 9 and SR-RULE-PACKS decision 3: each `packs/<name>/` is
 built into `@snipelint/rules-<name>` (an npm tarball whose `package/` is the
-folder) when it is on npm, and `snipe-rules-<name>` (one pure
-`py3-none-any` wheel whose `snipe_rules_<name>/` is the folder) when it is
+folder) when it is on npm, and `snipelint-rules-<name>` (one pure
+`py3-none-any` wheel whose `snipelint_rules_<name>/` is the folder) when it is
 on PyPI — which pack is on which registry is FIRST_PARTY_PACKS in
 `crates/snipe-rules/src/pack.rs` (L6 decision 11). Every artefact holds the
 pack's files, byte for byte; only the registry's own metadata
@@ -80,7 +80,7 @@ def read_pack(name, version, release):
     pack_dir = ROOT / "packs" / name
     manifest = (pack_dir / "snipe-pack.toml").read_text(encoding="utf-8")
     npm_name = "@snipelint/rules-" + name if name in package.NPM_PACKS else None
-    pypi_name = "snipe-rules-" + name if name in package.PYPI_PACKS else None
+    pypi_name = "snipelint-rules-" + name if name in package.PYPI_PACKS else None
     want = npm_name or pypi_name
     if manifest_field(manifest, "name") != want:
         fail("{}: `name` must be {!r}".format(pack_dir / "snipe-pack.toml", want))

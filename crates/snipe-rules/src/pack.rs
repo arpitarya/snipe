@@ -67,33 +67,33 @@ const fn pypi_only(short: &'static str, pypi: &'static str) -> FirstPartyPack {
 /// `scripts/package.py` reads this table, so it is the one list of what is
 /// published where.
 pub const FIRST_PARTY_PACKS: &[FirstPartyPack] = &[
-    both("js", "@snipelint/rules-js", "snipe-rules-js"),
+    both("js", "@snipelint/rules-js", "snipelint-rules-js"),
     npm_only("ts", "@snipelint/rules-ts"),
-    both("react", "@snipelint/rules-react", "snipe-rules-react"),
+    both("react", "@snipelint/rules-react", "snipelint-rules-react"),
     npm_only("node", "@snipelint/rules-node"),
     npm_only("stencil", "@snipelint/rules-stencil"),
-    both("html", "@snipelint/rules-html", "snipe-rules-html"),
-    both("css", "@snipelint/rules-css", "snipe-rules-css"),
-    both("scss", "@snipelint/rules-scss", "snipe-rules-scss"),
+    both("html", "@snipelint/rules-html", "snipelint-rules-html"),
+    both("css", "@snipelint/rules-css", "snipelint-rules-css"),
+    both("scss", "@snipelint/rules-scss", "snipelint-rules-scss"),
     npm_only("css-modules", "@snipelint/rules-css-modules"),
-    pypi_only("python", "snipe-rules-python"),
-    both("data", "@snipelint/rules-data", "snipe-rules-data"),
+    pypi_only("python", "snipelint-rules-python"),
+    both("data", "@snipelint/rules-data", "snipelint-rules-data"),
     npm_only("tanstack-query", "@snipelint/rules-tanstack-query"),
     npm_only("redux-toolkit", "@snipelint/rules-redux-toolkit"),
-    both("security-js", "@snipelint/rules-security-js", "snipe-rules-security-js"),
+    both("security-js", "@snipelint/rules-security-js", "snipelint-rules-security-js"),
     npm_only("security-ts", "@snipelint/rules-security-ts"),
-    both("security-html", "@snipelint/rules-security-html", "snipe-rules-security-html"),
-    pypi_only("security-python", "snipe-rules-security-python"),
-    both("spell", "@snipelint/rules-spell", "snipe-rules-spell"),
-    both("deps", "@snipelint/rules-deps", "snipe-rules-deps"),
+    both("security-html", "@snipelint/rules-security-html", "snipelint-rules-security-html"),
+    pypi_only("security-python", "snipelint-rules-security-python"),
+    both("spell", "@snipelint/rules-spell", "snipelint-rules-spell"),
+    both("deps", "@snipelint/rules-deps", "snipelint-rules-deps"),
     npm_only("nextjs", "@snipelint/rules-nextjs"),
-    pypi_only("django", "snipe-rules-django"),
-    pypi_only("fastapi", "snipe-rules-fastapi"),
-    pypi_only("airflow", "snipe-rules-airflow"),
-    pypi_only("numpy", "snipe-rules-numpy"),
-    pypi_only("pandas", "snipe-rules-pandas"),
+    pypi_only("django", "snipelint-rules-django"),
+    pypi_only("fastapi", "snipelint-rules-fastapi"),
+    pypi_only("airflow", "snipelint-rules-airflow"),
+    pypi_only("numpy", "snipelint-rules-numpy"),
+    pypi_only("pandas", "snipelint-rules-pandas"),
     npm_only("testing", "@snipelint/rules-testing"),
-    both("tailwind", "@snipelint/rules-tailwind", "snipe-rules-tailwind"),
+    both("tailwind", "@snipelint/rules-tailwind", "snipelint-rules-tailwind"),
 ];
 
 /// The first-party providers (SR-RULE-PACKS decision 19): npm only, each
@@ -628,9 +628,9 @@ mod tests {
     #[test]
     fn missing_pack_names_both_installs() {
         let m = PackSearch::missing_first_party("snipe:js/recommended", "js");
-        assert!(m.contains("npm i -D @snipelint/rules-js") && m.contains("pip install snipe-rules-js"), "{m}");
+        assert!(m.contains("npm i -D @snipelint/rules-js") && m.contains("pip install snipelint-rules-js"), "{m}");
         let m = PackSearch::missing_first_party("snipe:spell/recommended", "spell");
-        assert!(m.contains("npm i -D @snipelint/rules-spell") && m.contains("pip install snipe-rules-spell"), "{m}");
+        assert!(m.contains("npm i -D @snipelint/rules-spell") && m.contains("pip install snipelint-rules-spell"), "{m}");
         assert_eq!(ExtendsSpec::parse("snipe:spell/recommended"), Ok(ExtendsSpec::FirstParty { pack: "spell", preset: "spell/recommended".into() }));
     }
 
@@ -639,7 +639,7 @@ mod tests {
         let m = PackSearch::missing_first_party("snipe:ts/recommended", "ts");
         assert!(m.contains("npm only") && m.contains("npm i -D @snipelint/rules-ts") && !m.contains("pip"), "{m}");
         let m = PackSearch::missing_first_party("snipe:py/recommended", "python");
-        assert!(m.contains("PyPI only") && m.contains("pip install snipe-rules-python") && !m.contains("npm"), "{m}");
+        assert!(m.contains("PyPI only") && m.contains("pip install snipelint-rules-python") && !m.contains("npm"), "{m}");
     }
 
     #[test]
@@ -663,7 +663,7 @@ mod tests {
                 assert_eq!(n, format!("@snipelint/rules-{}", p.short));
             }
             if let Some(d) = p.pypi {
-                assert_eq!(d, format!("snipe-rules-{}", p.short));
+                assert_eq!(d, format!("snipelint-rules-{}", p.short));
             }
         }
         // Every namespace a first-party pack owns maps to a pack in the table.

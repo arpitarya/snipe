@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `snipe-rules-fastapi` (PyPI) |
+| **Pack** | `snipelint-rules-fastapi` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | `snipe:fastapi/recommended` at `warn` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install snipe-rules-fastapi
+pip install snipelint-rules-fastapi
 ```
 
 **Then extend a preset that turns it on** — `snipe:fastapi/recommended` sets it to `warn`:

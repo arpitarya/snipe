@@ -8,21 +8,21 @@ A linter and formatter whose rules are Markdown files — for JavaScript,
 TypeScript, Python, JSON, YAML, TOML, Markdown, CSS and HTML, alone or mixed.
 
 **One engine, two registries, identical output.** The same native binary ships
-as `snipelint` on npm and `snipe` on PyPI; neither needs the other.
+as `snipelint` on npm and on PyPI; neither needs the other.
 
 ## Install
 
 | your repo | engine | rules for its languages |
 |---|---|---|
 | Node | `npm i -D snipelint` | `npx snipelint init` adds the `@snipelint/rules-*` packs |
-| Python | `uv add --dev snipe` or `pip install snipe` | `snipe init` adds the `snipe-rules-*` packs |
+| Python | `uv add --dev snipelint` or `pip install snipelint` | `snipe init` adds the `snipelint-rules-*` packs |
 
 `snipe` installed alone lints nothing until a rule pack is installed — it
 says so (`snipe/no-rules`).
 
 **Agent files** — skills, steering, instructions, hooks and MCP registration for
 Claude Code, Cowork, Copilot, Codex and Kiro — are a package of their own, at
-snipe's exact version: `npm i -D @snipelint/skills` or `pip install snipe-skills`.
+snipe's exact version: `npm i -D @snipelint/skills` or `pip install snipelint-skills`.
 `snipe init --agents` installs it; `snipe sync-agents` needs it.
 
 **Rule packs** — each registry carries the packs its users install:
@@ -32,7 +32,7 @@ snipe's exact version: `npm i -D @snipelint/skills` or `pip install snipe-skills
 | registry | named | packs |
 |---|---|---|
 | npm | `@snipelint/rules-<name>` | `js` · `ts` · `react` · `node` · `stencil` · `html` · `css` · `scss` · `css-modules` · `data` · `tanstack-query` · `redux-toolkit` · `security-js` · `security-ts` · `security-html` · `spell` · `deps` · `nextjs` · `testing` · `tailwind` |
-| PyPI | `snipe-rules-<name>` | `js` · `react` · `html` · `css` · `scss` · `python` · `data` · `security-js` · `security-html` · `security-python` · `spell` · `deps` · `django` · `fastapi` · `airflow` · `numpy` · `pandas` · `tailwind` |
+| PyPI | `snipelint-rules-<name>` | `js` · `react` · `html` · `css` · `scss` · `python` · `data` · `security-js` · `security-html` · `security-python` · `spell` · `deps` · `django` · `fastapi` · `airflow` · `numpy` · `pandas` · `tailwind` |
 
 <!-- /docs-sync:registries -->
 

@@ -1,4 +1,4 @@
-# @snipelint/data-python-deprecations · snipe-data-python-deprecations
+# @snipelint/data-python-deprecations · snipelint-data-python-deprecations
 
 snipe's table of deprecated Python standard-library names: modules, classes, functions and methods, attributes, decorators and single arguments, each with the Python version that deprecates it and, where the documentation says, the version that removes it. `py/deprecated-module`, `py/deprecated-class`, `py/deprecated-method`, `py/deprecated-attribute` and `py/deprecated-argument` read it.
 
@@ -9,4 +9,4 @@ snipe's table of deprecated Python standard-library names: modules, classes, fun
 - **Its own version line:** the date of the data's last change, `YYYY.M.D` (`version` in the JSON). The engine puts it in the rules' cache question, so a refreshed table re-judges the files.
 - **Kept current** by `.github/workflows/data-python-deprecations.yml`, a weekly job that opens one pull request with the regenerated table.
 
-Install: `npm install -D @snipelint/data-python-deprecations` or `pip install snipe-data-python-deprecations`.
+Install: `npm install -D @snipelint/data-python-deprecations` or `pip install snipelint-data-python-deprecations`.

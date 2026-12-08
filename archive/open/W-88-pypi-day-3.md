@@ -16,8 +16,8 @@ ball: arpit
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | `twine upload` two 0.2.0 Fux index wheels from `dist/fux-index/pypi/` | `snipe-rules-security-{html,python}-fux-index` exist | 🔴 Arpit |
-| 2 | `twine upload` `snipe-skills` and `snipe-rules-scss` at 0.2.0 — the version npm got (W-85, 2026-10-27) | both names exist | 🔴 Arpit |
+| 1 | `twine upload` two 0.2.0 Fux index wheels from `dist/fux-index/pypi/` | `snipelint-rules-security-{html,python}-fux-index` exist | 🔴 Arpit |
+| 2 | `twine upload` `snipelint-skills` and `snipelint-rules-scss` at 0.2.0 — the version npm got (W-85, 2026-10-27) | both names exist | 🔴 Arpit |
 | 3 | A trusted publisher on each of the four | CI can upload them | 🔴 Claude in Chrome, once Arpit is logged in to PyPI (ruled 2026-10-27) |
 
 **Arpit, 2026-10-27 (voice docket; written 2026-10-28):** *"Yes."* — on running days 1–4 as filed, with Claude adding the trusted publishers through Chrome.
@@ -29,12 +29,12 @@ ball: arpit
 ## The command (repo root, on the Mac, not before Fri 2026-10-30)
 
 ```bash
-twine upload --skip-existing dist/fux-index/pypi/snipe_rules_security_{html,python}_fux_index-0.2.0-py3-none-any.whl
+twine upload --skip-existing dist/fux-index/pypi/snipelint_rules_security_{html,python}_fux_index-0.2.0-py3-none-any.whl
 # the 0.2.0 wheels of the build npm was published from (2026-10-27), copied into dist/pypi/ first
-twine upload --skip-existing dist/pypi/snipe_skills-0.2.0-py3-none-any.whl dist/pypi/snipe_rules_scss-0.2.0-py3-none-any.whl
+twine upload --skip-existing dist/pypi/snipelint_skills-0.2.0-py3-none-any.whl dist/pypi/snipelint_rules_scss-0.2.0-py3-none-any.whl
 ```
 
-**Merged 2026-10-29:** this day carries W-34's `security-html`, `security-python` Fux index uploads and W-77's `snipe-skills` (both closed 2026-10-29).
+**Merged 2026-10-29:** this day carries W-34's `security-html`, `security-python` Fux index uploads and W-77's `snipelint-skills` (both closed 2026-10-29).
 
 **Closed 2026-10-29 — merged into [W-119](../../work/open/W-119-pypi-through-pending-publishers.md) (Arpit, voice):** *"That's all right. Let's go by that approach. Uh, let's create a work item remove all the existing publishing work items and we'll go with this approach."* Its PyPI projects are created through CI, one pending publisher at a time, instead of by `twine` within the four-a-day limit.
 
@@ -46,11 +46,11 @@ twine upload --skip-existing dist/pypi/snipe_skills-0.2.0-py3-none-any.whl dist/
 
 | day / item | PyPI projects created | version |
 |---|---|---|
-| live before 2026-10-27 | `snipe-rules-css`, `-data`; `snipe-rules-{css,data,html,js}-fux-index` | 0.2.0 |
-| W-86 · Wed 10-28 | `snipe-rules-{html,js,python,react}` | 0.2.0 (v0.2.0 tag) |
-| W-87 · Thu 10-29 | `snipe-rules-{react,scss,python,security-js}-fux-index` | 0.2.0 |
-| W-88 · Fri 10-30 | `snipe-rules-security-{html,python}-fux-index`; `snipe-skills`, `snipe-rules-scss` | 0.2.0; W-85's version |
-| W-89 · Sat 10-31 | `snipe-rules-security-{js,html,python}` | W-85's version |
+| live before 2026-10-27 | `snipelint-rules-css`, `-data`; `snipelint-rules-{css,data,html,js}-fux-index` | 0.2.0 |
+| W-86 · Wed 10-28 | `snipelint-rules-{html,js,python,react}` | 0.2.0 (v0.2.0 tag) |
+| W-87 · Thu 10-29 | `snipelint-rules-{react,scss,python,security-js}-fux-index` | 0.2.0 |
+| W-88 · Fri 10-30 | `snipelint-rules-security-{html,python}-fux-index`; `snipelint-skills`, `snipelint-rules-scss` | 0.2.0; W-85's version |
+| W-89 · Sat 10-31 | `snipelint-rules-security-{js,html,python}` | W-85's version |
 | CI, through its pending publisher | `snipe` | at the Release (W-86 step 3) |
 
 npm: the nine still missing are W-85; the 15 Fux index packages are live and get their trust in W-85 too. Nothing else in `package.py names` or `fux-index.py names` is unpublished.
@@ -67,4 +67,4 @@ No SR affected.
 
 - PyPI answers **429** past four new projects in a day — wait a day; `--skip-existing` makes the retry safe.
 - A project with no trusted publisher refuses CI's token before "already exists" is checked, so the publisher goes on the same day as the upload.
-- `snipe-skills` requires `snipe==<v>`: until `snipe` is on PyPI at `<v>`, installing the skills package fails (expected; W-77).
+- `snipelint-skills` requires `snipe==<v>`: until `snipe` is on PyPI at `<v>`, installing the skills package fails (expected; W-77).

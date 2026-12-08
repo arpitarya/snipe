@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-css` (npm) · `snipe-rules-css` (PyPI) |
+| **Pack** | `@snipelint/rules-css` (npm) · `snipelint-rules-css` (PyPI) |
 | **Languages** | CSS |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-css
-pip install snipe-rules-css
+pip install snipelint-rules-css
 ```
 
 **No preset turns it on.** Load its pack through any preset (`snipe:css/recommended` here), then name the rule in `[rules]`:

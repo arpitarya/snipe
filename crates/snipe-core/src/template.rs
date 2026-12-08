@@ -3,7 +3,7 @@
 //! this repo's root. Code computes values and fills the template's named
 //! slots; it holds no consumer text. Every template is embedded here at build
 //! time **except `templates/agents/`**, which ships as the skills package
-//! (`@snipelint/skills`, `snipe-skills`; W-77, SR-LAW-10 decision 6) and is
+//! (`@snipelint/skills`, `snipelint-skills`; W-77, SR-LAW-10 decision 6) and is
 //! read from it by `snipe-agents`, through [`render_text`].
 //!
 //! A template is text and `{{name}}` slots, nothing else: no conditions, no

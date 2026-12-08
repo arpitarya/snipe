@@ -29,12 +29,12 @@ ball: agent
 
 ## What 0.3.0 reaches
 
-- **PyPI, through CI:** `snipe` (its pending publisher, registered 2026-10-25) and `snipe-rules-{css,data,html,js,python,react}` (trusted). **Skipped:** `snipe-rules-{scss,security-js,security-html,security-python,spell}`, `snipe-skills`, the Fux index projects not yet created — they come by hand (W-87–W-89, W-115), then CI from the next release.
+- **PyPI, through CI:** `snipe` (its pending publisher, registered 2026-10-25) and `snipelint-rules-{css,data,html,js,python,react}` (trusted). **Skipped:** `snipelint-rules-{scss,security-js,security-html,security-python,spell}`, `snipelint-skills`, the Fux index projects not yet created — they come by hand (W-87–W-89, W-115), then CI from the next release.
 - **npm:** every name already published and trusted; `@snipelint/rules-spell` is new (W-115).
 
 **Changed 2026-10-29 01:17:** `snipe` 0.2.0 now goes to PyPI by hand on day 2 (W-87, W-86), with a normal trusted publisher after; v0.3.0's CI uploads it as an existing project, not through the pending publisher.
 
-**2026-10-29 09:59:** `snipe` is now on PyPI and trusted (W-86/W-87), and PyPI holds **no pending publisher** — the one slot for `arpitarya/snipe` · `publish.yml` · `pypi` is free again, so one new project (e.g. `snipe-rules-spell`) could be created by CI through it, if `publish.yml`'s skip rule allows a pending name.
+**2026-10-29 09:59:** `snipe` is now on PyPI and trusted (W-86/W-87), and PyPI holds **no pending publisher** — the one slot for `arpitarya/snipe` · `publish.yml` · `pypi` is free again, so one new project (e.g. `snipelint-rules-spell`) could be created by CI through it, if `publish.yml`'s skip rule allows a pending name.
 
 **Closed 2026-10-29 (Cowork, reconciling):** v0.3.0's `publish.yml` run 40759085164 — gate, trust, npm, pypi, attach green (IMPLEMENTATION, 2026-10-29). Its `vscode` job reached the Marketplace through trusted publishing but the upload was refused (HTTP 400, content type) — fixed on `main`; the extension goes on with [W-95](../../work/open/W-95-publish-vscode-extension.md). The DoD is met.
 

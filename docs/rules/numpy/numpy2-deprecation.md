@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `snipe-rules-numpy` (PyPI) |
+| **Pack** | `snipelint-rules-numpy` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | `snipe:numpy/recommended` at `warn` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install snipe-rules-numpy
+pip install snipelint-rules-numpy
 ```
 
 **Then extend a preset that turns it on** — `snipe:numpy/recommended` sets it to `warn`:

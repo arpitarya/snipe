@@ -1,5 +1,5 @@
 """``python -m snipe``: run the binary with this interpreter's site-packages,
-so it finds the snipe-rules-* packs installed beside it."""
+so it finds the snipelint-rules-* packs installed beside it."""
 
 import os
 import subprocess

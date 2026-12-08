@@ -80,7 +80,7 @@ fn cat() -> Catalogue {
     c.rules.insert("js/no-var".into(), rule(FixClass::Auto));
     c.rules.insert("js/todo".into(), rule(FixClass::Manual));
     c.presets.push(PresetInfo { spec: "snipe:js/recommended".into(), pack: "@snipelint/rules-js@1.0.0".into(), description: Some("the defaults".into()), scopes: vec!["tests".into()] });
-    c.missing.push(("py".into(), "install it with `pip install snipe-rules-python`".into()));
+    c.missing.push(("py".into(), "install it with `pip install snipelint-rules-python`".into()));
     c.scopes.push(("tests".into(), "snipe:js/recommended".into()));
     c
 }
@@ -218,7 +218,7 @@ fn the_loader_s_errors_show_as_typed_and_the_catalogue_is_the_pack_search_s() {
     // A pack that is not installed, on its `extends` entry.
     let typed = "extends = [\"snipe:js/recommended\", \"snipe:py/recommended\"]\n";
     let problems = config_problems(&file, typed);
-    assert!(problems.iter().any(|p| &typed[p.start..p.end] == "snipe:py/recommended" && p.message.contains("snipe-rules-python")), "{problems:?}");
+    assert!(problems.iter().any(|p| &typed[p.start..p.end] == "snipe:py/recommended" && p.message.contains("snipelint-rules-python")), "{problems:?}");
     // A key the schema does not have.
     let typed = "extends = [\"snipe:js/recommended\"]\npreveiw = true\n";
     let problems = config_problems(&file, typed);

@@ -846,7 +846,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-11-05 — Inbox emptied: spell budget 2,500 ms; SR-MULTI-FILE-FIXES; L6 data packages  ·  Cowork (Opus 5.5)
 
 - **Asked:** the three blockers, one by one (voice), then *"file it."*
-- **Done:** `perf/budgets.toml` sets `spell` at 2,500 ms (L8 and SR-SPELL 9 follow); W-103 is 🟢. A Claude Code session had already filed W-162 and W-163 from the multiple-choice picks (`ba9add4b`). This change adds the voice refinements. New record **SR-MULTI-FILE-FIXES (0119)**: L4 decision 10 now points to it, and its "Amended" sub-list moved there; SR-CONFIG 11g adds `multi_file`. **L6 decision 15** adds data packages, and SR-RULE-FORMAT 2c and W-166 now ship the browser table as `@snipelint/data-browsers` / `snipe-data-browsers` with a weekly CI check (W-166 step 5). W-142 gains its names. **`CLAUDE.md` changed** (SR-WORK-DOCS 7a): the L6 line names data packages, on the decider's ruling. L4 decision 6 is rewritten in present tense, because the record template keeps no history.
+- **Done:** `perf/budgets.toml` sets `spell` at 2,500 ms (L8 and SR-SPELL 9 follow); W-103 is 🟢. A Claude Code session had already filed W-162 and W-163 from the multiple-choice picks (`ba9add4b`). This change adds the voice refinements. New record **SR-MULTI-FILE-FIXES (0119)**: L4 decision 10 now points to it, and its "Amended" sub-list moved there; SR-CONFIG 11g adds `multi_file`. **L6 decision 15** adds data packages, and SR-RULE-FORMAT 2c and W-166 now ship the browser table as `@snipelint/data-browsers` / `snipelint-data-browsers` with a weekly CI check (W-166 step 5). W-142 gains its names. **`CLAUDE.md` changed** (SR-WORK-DOCS 7a): the L6 line names data packages, on the decider's ruling. L4 decision 6 is rewritten in present tense, because the record template keeps no history.
 - **Decided / left open:** ruled by Arpit: 2,500 ms, over the method's 2,152; multi-file fixes in their own SR, configurable (`auto` / `suggest` / `off`, per project and per rule), with fixed safeguards; the table as a data package on npm and PyPI with CI upkeep. Not ruled separately, but taken from the voice pitch he accepted: the data package's own version line between releases (L6 15).
 - **Mistakes:** none new; this session's first write found the other session's filing and was re-cut to add only what was missing.
 - **Next:** agents: W-139 2a, W-162 step 0, W-166 step 1, W-103's packaging.
@@ -1085,7 +1085,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — every built package wired into `publish.yml`; v0.4.1 ruled; W-149 green  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *close out item 149, item 126, item 95, item 97. Make sure the pipeline is green completely. And publish the packages that haven't been upgraded to .4.0 version.*
-- **Done:** W-150 steps 2–3, B-063 and W-134 steps 1–2b in one change: `publish.yml` uploads the dev-server plugins and the Fux index set and creates `snipe-rules-deps` through its pending publisher; `ci.yml` attests the index set; `package.py check` refuses an untiered tarball (tested both ways on v0.4.0's real `dist`). W-151 filed. W-149's fix (`30b716a5`, session 85d8c064) is on `main`; CI run 41005346138 on `7604e4a6`.
+- **Done:** W-150 steps 2–3, B-063 and W-134 steps 1–2b in one change: `publish.yml` uploads the dev-server plugins and the Fux index set and creates `snipelint-rules-deps` through its pending publisher; `ci.yml` attests the index set; `package.py check` refuses an untiered tarball (tested both ways on v0.4.0's real `dist`). W-151 filed. W-149's fix (`30b716a5`, session 85d8c064) is on `main`; CI run 41005346138 on `7604e4a6`.
 - **Decided / left open:** Arpit ruled *"Release v0.4.1 from CI"* for the lagging packages (19 npm, 11 PyPI); the 19 npm ones he then published by hand from v0.4.0's artifacts, so 0.4.1 carries PyPI's eleven and `deps`. W-97's throwaway repo: `gh repo create --public` refused twice by the permission check. Found: two BACKLOG rows share `B-063` (the second, W-102's experiment, should be renumbered — rule 11); the paid one is deleted here.
 - **Mistakes:** one scripted edit failed on a wrong anchor after three of its writes had landed; re-run from the failed one.
 - **Then:** W-149 closed (`main` green, `ci` 41005346138); W-126 measured the first green Rust/pack run (10m33, `perf` the tail); 0.4.1 bumped and CHANGELOG written (W-151 step 2).
@@ -1114,7 +1114,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-30 — Every package checked; npm catch-up published; PyPI deps pending publisher  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"What are the packages that aren't published? Check on all of them."*, then the PyPI trusted publishers in the browser and npm commands to run locally.
-- **Done:** 72 names checked on npm, PyPI, the VS Code Marketplace and Open VSX. PyPI: pending publisher for `snipe-rules-deps` saved (the Fux index refused: one pending per config); every existing PyPI project already had a trusted publisher. Arpit published from v0.4.0's CI artifacts: the three dev-server plugins and 15 of 16 npm Fux indexes at 0.4.0 (verified on the registry; `rules-stencil-fux-index` missing despite npm's `+`). Filed W-150; W-134 ruled (CI creates the PyPI project; a one-package `only=pypi` trigger asked).
+- **Done:** 72 names checked on npm, PyPI, the VS Code Marketplace and Open VSX. PyPI: pending publisher for `snipelint-rules-deps` saved (the Fux index refused: one pending per config); every existing PyPI project already had a trusted publisher. Arpit published from v0.4.0's CI artifacts: the three dev-server plugins and 15 of 16 npm Fux indexes at 0.4.0 (verified on the registry; `rules-stencil-fux-index` missing despite npm's `+`). Filed W-150; W-134 ruled (CI creates the PyPI project; a one-package `only=pypi` trigger asked).
 - **Decided / left open:** `deps` waits on the next release (its rules post-date v0.4.0). Arpit pasted an Open VSX token in the chat — told to revoke it after use.
 - **Mistakes:** gave a placeholder command (`v<next-version>`) Arpit ran literally, then an example tag (`v0.5.0`) that does not exist; my voice glob for the `.vsix` names had the version before the platform.
 - **Next:** W-149, then W-134 and W-150, before 0.5.0.
@@ -1444,7 +1444,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Done:** landed Cowork's W-119 filing first (582e56d; docs-sync wanted a CHANGELOG line for W-88/W-89/W-115, added; lockmaster missed staged deletions, worked around by unstaging). Then `publish.yml`'s `only=pypi-new` (`release`, `project` inputs): the gate on the tag's commit with the tag's scripts, `trust`/`npm` skipped, one wheel uploaded through its pending publisher, `-fux-index` names from the `fux-index` artifact. Records (L6 decision 9, SR-PACKAGES decision 11), RELEASING.md, W-119's loop. `pypi` environment: branch rule `main` added.
 - **Decided / left open:** Arpit ruled *"Admit main in pypi"*. Open: the `fux-index` artifact is not attested, so those four wheels rest on the verified run id and their `SHA256SUMS`; B-063 (releases do not upload `dist/fux-index/`) stands, so after W-119 the four index projects stay at 0.3.0 until it is built.
 - **Mistakes:** none. Meanwhile Arpit published `@snipelint/rules-spell-fux-index@0.3.0` (step 3; Cowork's note folded into this change, on npm at 10:22).
-- **Next:** Arpit registers `snipe-rules-scss`'s pending publisher and runs the command in the inbox; the first run tests the mode.
+- **Next:** Arpit registers `snipelint-rules-scss`'s pending publisher and runs the command in the inbox; the first run tests the mode.
 
 ## 2026-10-29 — W-119 filed: PyPI through pending publishers; W-88, W-89, W-115 closed into it  ·  Cowork (Opus 5.5)
 
@@ -1457,7 +1457,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-29 — W-38 executed and closed: PyPI checked as a user  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"execute W38 and test it out in a sibling repo. And then close it."*
-- **Done:** fresh venv: `snipe` 0.2.0 and 0.3.0 install and report their version; `uvx snipe --version` 0.3.0; `snipe-rules-python`, `-css` install by name; `snipe check` on `snipe-playground` ran (17 errors, 7 warnings, no files changed). README, RELEASING.md, IMPLEMENTATION written; W-38 archived; W-64 unblocked.
+- **Done:** fresh venv: `snipe` 0.2.0 and 0.3.0 install and report their version; `uvx snipe --version` 0.3.0; `snipelint-rules-python`, `-css` install by name; `snipe check` on `snipe-playground` ran (17 errors, 7 warnings, no files changed). README, RELEASING.md, IMPLEMENTATION written; W-38 archived; W-64 unblocked.
 - **Decided / left open:** the eight-platform install from the registries is a CI job and was not run here.
 - **Mistakes:** none.
 - **Next:** the inbox (W-88/W-89 uploads, W-95 "run it", W-97 tick, W-117, W-118 rulings).
@@ -1483,7 +1483,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-29 — W-34 and W-77 closed into the PyPI days; B-063 filed  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"W34 can be archived and it can be merged with PyPy day 2, day 3, day 4 items. W77, the npm package is published, the PyPy package merge it with PyPy day 2, day 3, day 4 or create a new one day 5."*
-- **Done:** W-34 and W-77 archived (IMPLEMENTATION rows, archive README successors); their PyPI uploads named in W-87, W-88, W-89; the inbox's blocks sub-rows cleaned. `publish.yml` uploading the Fux index packages — W-34's only remaining agent step — moved to BACKLOG B-063 rather than lost. `snipe-skills` checked: not on PyPI (404), already in day 3, so no day 5.
+- **Done:** W-34 and W-77 archived (IMPLEMENTATION rows, archive README successors); their PyPI uploads named in W-87, W-88, W-89; the inbox's blocks sub-rows cleaned. `publish.yml` uploading the Fux index packages — W-34's only remaining agent step — moved to BACKLOG B-063 rather than lost. `snipelint-skills` checked: not on PyPI (404), already in day 3, so no day 5.
 - **Decided / left open:** his ruling, applied. Not committed.
 - **Mistakes:** none.
 - **Next:** day 2's upload.
@@ -1657,14 +1657,14 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** a voice walk through the blockers, one by one; then *"file whatever we talked about."*
 - **Done:** W-85 (npm first publish of the nine missing names + trust, incl. the 15 Fux index packages), W-86–W-89 (PyPI, four new projects a day, Wed 10-28 to Sat 10-31, each inbox row carrying its command); W-38 → 🟡 on W-86, W-34 → 🟡 on W-85/W-87/W-88, W-77 → 🟡 on W-85/W-88. `DEPENDENCIES.md`: D-34 ratified unversioned, D-36 `tree-sitter-cli` 0.25.10 ratified; `BLOCKED.json` → `PROCEED`, W-62 → 🟢. W-90 (L11 renamed "dependencies", holds the list, `DEPENDENCIES.md` archived) and W-91 (fux auto-bump by PR) filed. W-45 closed and archived; W-51 archived as parked, B-053. IMPLEMENTATION rows for both and for the PyPI trusted publishers. Not committed — main checkout; lockmaster is not reachable from this session.
-- **Decided / left open:** Arpit's rulings, quoted in each item. Left for him: the version W-85 first-publishes at (none of the nine, nor `snipe-skills`, `snipe-rules-scss`, the security packs, is in v0.2.0; recommended the next release's). PR #3 and its branch still to close.
+- **Decided / left open:** Arpit's rulings, quoted in each item. Left for him: the version W-85 first-publishes at (none of the nine, nor `snipelint-skills`, `snipelint-rules-scss`, the security packs, is in v0.2.0; recommended the next release's). PR #3 and its branch still to close.
 - **Mistakes:** the voice call said the v0.2.0 Release waits for day 4 and that seven of the nine npm names are rule packs; the Release needs only day 1 (v0.2.0's `dist` holds six PyPI packs), and five are rule packs, three plugins, one skills package. Corrected in the items.
 - **Next:** land these edits through lockmaster; W-86 on Wed 2026-10-28.
 
 ## 2026-10-27 — OPEN-WORK brought up to date; trusted publishers on PyPI; W-84 filed  ·  Cowork (Opus 5.5)
 
 - **Asked:** *trusted-publisher list updated for PyPI and npm for all published packages*; then *is OPEN-WORK up to date?*; then *update it to the latest*.
-- **Done:** PyPI trusted publishers (`arpitarya/snipe` · `publish.yml` · `pypi`) added on `snipe-rules-css`, `-data`, and the `-fux-index` projects for `css`, `data`, `html`, `js`; `snipe`'s pending publisher confirmed. npm: all 19 release packages already trust `publish.yml`; the 15 `-fux-index` packages trust nothing (adding needs Arpit's security key per package). OPEN-WORK: W-38 and W-34 inbox rows and item files reflect the registries; W-62 and W-45 get inbox rows (W-45's ball → `arpit`); W-44 and W-70 rows and files carry the CI runs; W-84 filed (CI red on `main` since 2026-10-26 11:33 UTC, untracked). Not committed — edited in the main checkout; lockmaster is not reachable from this session.
+- **Done:** PyPI trusted publishers (`arpitarya/snipe` · `publish.yml` · `pypi`) added on `snipelint-rules-css`, `-data`, and the `-fux-index` projects for `css`, `data`, `html`, `js`; `snipe`'s pending publisher confirmed. npm: all 19 release packages already trust `publish.yml`; the 15 `-fux-index` packages trust nothing (adding needs Arpit's security key per package). OPEN-WORK: W-38 and W-34 inbox rows and item files reflect the registries; W-62 and W-45 get inbox rows (W-45's ball → `arpit`); W-44 and W-70 rows and files carry the CI runs; W-84 filed (CI red on `main` since 2026-10-26 11:33 UTC, untracked). Not committed — edited in the main checkout; lockmaster is not reachable from this session.
 - **Decided / left open:** `rules-tanstack-query` and `rules-redux-toolkit` on npm show *Pending validation* and only `npm publish` permission; W-51 is marked `agent` but needs a throwaway repo and a token.
 - **Mistakes:** said W-38's inbox and file `filed` dates disagree — they do not; the file absorbed the inbox row of 2026-10-20.
 - **Next:** land these edits through lockmaster; then W-84.
@@ -1689,7 +1689,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** Arpit: *"I want a separate package to be created just for skills, and it will have a hard dependency on snipe. Skills being agent facing scripts or files."* Then: *"write it again. I believe it got cleared out."*
 - **Done:** read `templates/agents/`, `crates/snipe-agents/src/skills.rs` (agent files compiled into the binary), SR-AGENT-SURFACES ("ship inside both packages") and SR-PACKAGES (zero runtime dependencies). Asked four questions; filed W-77 with the rulings and its 🟢 `build` row. The file and this entry were lost from the working tree once (the row survived) and were rewritten.
-- **Decided / left open:** ruled by Arpit — the whole agent-facing set; npm `@snipelint/skills` and PyPI `snipe-skills`; snipe keeps nothing agent-facing (exit 2 without the package); exact same version. Open to the builder: discovery order on PyPI, the `snipe.toml` override. Records are amended in the building change.
+- **Decided / left open:** ruled by Arpit — the whole agent-facing set; npm `@snipelint/skills` and PyPI `snipelint-skills`; snipe keeps nothing agent-facing (exit 2 without the package); exact same version. Open to the builder: discovery order on PyPI, the `snipe.toml` override. Records are amended in the building change.
 - **Mistakes:** left uncommitted in a main checkout another session was cleaning; the untracked file and the WORKLOG edit were discarded. It needs landing through lockmaster promptly.
 - **Next:** land W-77's three files; then a Claude Code lane builds it (Opus), records first.
 
@@ -1792,7 +1792,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — Cross-lane cleanup after thirteen landings  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** fix what the thirteen parallel lanes left: a duplicate `D-33`, a red docs-sync, the MCP tool list, clippy, the build-tool declaration.
-- **Done:** `fux-engine` renumbered D-33 to D-34 in `DEPENDENCIES.md` and `work/open/W-34-fux-index-packages.md` (status still `pending`; no other file cited its id); `CHANGELOG.md` names W-60, W-65, W-66, so `docs-sync --check` is green and is now a lockmaster check; the MCP tool-list test expects `list_exceptions`; `fux-engine` and its three pinned dependencies are declared in `licences.rs` `BUILD_TOOLS` (a licence declaration, MIT, not a ratification); `scripts/package.py check`'s wheel regex takes `snipe_rules_security_js`; four clippy errors (css_syntax.rs, scss_rules.rs, dependencies.rs).
+- **Done:** `fux-engine` renumbered D-33 to D-34 in `DEPENDENCIES.md` and `work/open/W-34-fux-index-packages.md` (status still `pending`; no other file cited its id); `CHANGELOG.md` names W-60, W-65, W-66, so `docs-sync --check` is green and is now a lockmaster check; the MCP tool-list test expects `list_exceptions`; `fux-engine` and its three pinned dependencies are declared in `licences.rs` `BUILD_TOOLS` (a licence declaration, MIT, not a ratification); `scripts/package.py check`'s wheel regex takes `snipelint_rules_security_js`; four clippy errors (css_syntax.rs, scss_rules.rs, dependencies.rs).
 - **Decided / left open:** ratifying D-34 stays the decider's. `scripts/package.py check dist` needs CI's built wheels and was not run end to end.
 - **Mistakes:** none.
 - **Next:** the decider rules D-34.
@@ -1850,7 +1850,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** W-44's remaining agent work, then W-49 (lane brief).
 - **Done:** W-44: nothing an agent can still do — its Windows paths are already `cfg`-guarded (inode, Ctrl-C) and the rest is CI-only; no change. W-49: `packaging/npm/{dev-core,vite-plugin,webpack-plugin,next}`, `scripts/package.py` (stage, check, names, `sync-dev-core`), SR-PACKAGES decision 3a, `plugins.test.js` and `crates/snipe-cli/tests/dev_plugins.rs`, USAGE, CHANGELOG.
 - **Decided / left open:** three packages, not four (Rspack runs the webpack plugin); no shared package because a package may have no dependency, so one source is copied and checked. Left: an example app on each real host and the first publish.
-- **Mistakes:** none that landed; `package.py check`'s wheel regex rejects `snipe_rules_security_js` (an underscore) — found, not mine to change here.
+- **Mistakes:** none that landed; `package.py check`'s wheel regex rejects `snipelint_rules_security_js` (an underscore) — found, not mine to change here.
 - **Next:** the decider ratifies the hosts for an examples job, or publishes the three packages.
 
 ## 2026-10-26 — W-51: scheduled auto-fix PR (`init --ci … --autofix`)  ·  Claude Code (Sonnet 5.5)
@@ -2001,7 +2001,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-26 — SCSS and CSS Modules become their own packs (W-62, W-63 amended)  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
 - **Asked:** *"Create separate packages for SCSS and CSS modules."*
-- **Done:** W-62 gains a `scss` pack (`@snipelint/rules-scss`, `snipe-rules-scss`); W-63 a `css-modules` pack (`@snipelint/rules-css-modules`, npm only); both amend L6 (fifteen → seventeen packs) in the change that builds them. Queue rows updated. Nothing committed.
+- **Done:** W-62 gains a `scss` pack (`@snipelint/rules-scss`, `snipelint-rules-scss`); W-63 a `css-modules` pack (`@snipelint/rules-css-modules`, npm only); both amend L6 (fifteen → seventeen packs) in the change that builds them. Queue rows updated. Nothing committed.
 - **Decided / left open:** agent's call: `scss` on both registries (Python web apps use SCSS), `css-modules` npm only (a JS-bundler feature); the dialect support and the graph join stay in the engine and the `css` pack.
 - **Mistakes:** none.
 - **Next:** the decider's B-047 answer; then W-62.
@@ -2113,7 +2113,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — W-19, W-35 (step 2) landed; 0.2.0 pushed and its dist verified; PyPI held by 429  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"implement all the green items and then implement the yellow items as and when they get unblocked … close them out … in parallel."*
-- **Done:** rulings asked and applied — `fix_one_file` left unset (W-19 closed), `v0.2.0` from the latest `main` (W-33's rules `since: 0.2.0`), README's Before says what ships (W-35 step 2, agent in a worktree). The cloud session's W-05/W-34/W-35 filing committed as its own commit. Pushed `main` to `f33b772`; CI run 40189751330 all green with the budgets gating; its `dist` passes `package.py check`, `law-gate`, `SHA256SUMS`; the hand-built pack wheels are byte-identical to CI's. PyPI: `snipe-rules-css`, `-data` live; `html`, `js`, `python`, `react` refused (429) for over an hour — a 30-minute retry runs on.
+- **Done:** rulings asked and applied — `fix_one_file` left unset (W-19 closed), `v0.2.0` from the latest `main` (W-33's rules `since: 0.2.0`), README's Before says what ships (W-35 step 2, agent in a worktree). The cloud session's W-05/W-34/W-35 filing committed as its own commit. Pushed `main` to `f33b772`; CI run 40189751330 all green with the budgets gating; its `dist` passes `package.py check`, `law-gate`, `SHA256SUMS`; the hand-built pack wheels are byte-identical to CI's. PyPI: `snipelint-rules-css`, `-data` live; `html`, `js`, `python`, `react` refused (429) for over an hour — a 30-minute retry runs on.
 - **Decided / left open:** Arpit's hand: `npm login` + the two new npm names + `npm-trust.sh`; six PyPI trusted publishers (pypi.org UI); `gh release create v0.2.0`. W-34 waits on Fux item 298; W-05 and W-36 are research.
 - **Mistakes:** a `git add -A` swept a concurrent session's uncommitted USAGE.md, W-36 and docs-sync changes into my commit; caught before push, reset, and recommitted with only my hunks (CLAUDE.md's "re-derive `git status` right before staging" — I had, one command earlier, and the other session wrote in between).
 - **Next:** the four PyPI uploads land; Arpit's steps above; then the release, W-29's 8-platform install check, and W-04/W-03/W-30/W-31/W-32 close.
@@ -2137,7 +2137,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — 0.2.0 committed, PyPI packs uploading; W-24, W-33 closed, W-19's budgets set  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"commit everything generate a build and then use the terminal to publish PyPy packages"*; then *"implement everything green in open work file. In parallel"*.
-- **Done:** `f40b2e6 release: 0.2.0` and the docket commit (SR-PACKAGES gained the by-hand PyPI sentence the guard asked for). `build-packs.py --release` → six `snipe_rules_*` wheels, `twine check` passed; `snipe-rules-css` and `-data` uploaded, then PyPI's new-project 429 — the other four retried every 5 min. W-24 closed on CI run 40185344678 (22/22 green). W-19 (agent, worktree): seven budgets by the ruled method, `fix_one_file` capped → inbox; p95s spot-checked against the raw CI log. W-33 (agent, worktree): both Stencil rules ported, closed. W-05 not picked (research, rule 37a).
+- **Done:** `f40b2e6 release: 0.2.0` and the docket commit (SR-PACKAGES gained the by-hand PyPI sentence the guard asked for). `build-packs.py --release` → six `snipelint_rules_*` wheels, `twine check` passed; `snipelint-rules-css` and `-data` uploaded, then PyPI's new-project 429 — the other four retried every 5 min. W-24 closed on CI run 40185344678 (22/22 green). W-19 (agent, worktree): seven budgets by the ruled method, `fix_one_file` capped → inbox; p95s spot-checked against the raw CI log. W-33 (agent, worktree): both Stencil rules ported, closed. W-05 not picked (research, rule 37a).
 - **Decided / left open:** `fix_one_file`'s budget (inbox). Trusted publishers on the six PyPI projects, the push, npm's two new names and the release stay Arpit's.
 - **Mistakes:** my W-30 row in IMPLEMENTATION would have turned `lint` red (docs-sync: CHANGELOG did not name W-30); caught by running docs-sync after the W-33 merge, fixed in 0.2.0's section.
 - **Next:** the four PyPI uploads finish; Arpit pushes. W-33's rules carry `since: 0.3.0`: if `v0.2.0` is cut from a commit after `3cb762e`, they ship in 0.2.0 and `since` is wrong.
@@ -2145,7 +2145,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 ## 2026-10-25 — Docket: L8 by method, PyPI step 4 rethought, 0.2.0 prepared, W-33 filed  ·  Claude, cloud linked to the Mac (Opus 5.5)
 
 - **Asked:** *"What are the blockers? Let's go through them one by one … provide a recommendation."*
-- **Done:** Arpit pushed `76f1ad6` (CI run 40185344678 in progress; W-24 waits on it). L8 ruled by method (min(design target, 1.5 × worst CI p95), a capped one back to the decider) in SR-LAW-8 decision 4, `perf/budgets.toml`, W-19 (🟢: an agent with `gh` on the Mac applies it). PyPI step 4 in Arpit's Chrome: `snipe`'s pending publisher registered; `snipe-rules-js` refused (one pending publisher per repo · workflow · environment) → ruled: the six packs by hand, then trusted publishers; `RELEASING.md` step 4, W-30, W-31, W-04 rewritten. `version.py --set 0.2.0` applied in the tree (uncommitted) and the release command list put in W-31; on npm, `rules-ts`, `-react`, `-node`, `-stencil` already exist at 0.1.0, so only the two W-32 packs need a hand publish. W-29 DoD 4 found done; its 8-platform check moved to 0.2.0. W-33 filed (the two Stencil rules from the 2026-10-25 coverage comparison).
+- **Done:** Arpit pushed `76f1ad6` (CI run 40185344678 in progress; W-24 waits on it). L8 ruled by method (min(design target, 1.5 × worst CI p95), a capped one back to the decider) in SR-LAW-8 decision 4, `perf/budgets.toml`, W-19 (🟢: an agent with `gh` on the Mac applies it). PyPI step 4 in Arpit's Chrome: `snipe`'s pending publisher registered; `snipelint-rules-js` refused (one pending publisher per repo · workflow · environment) → ruled: the six packs by hand, then trusted publishers; `RELEASING.md` step 4, W-30, W-31, W-04 rewritten. `version.py --set 0.2.0` applied in the tree (uncommitted) and the release command list put in W-31; on npm, `rules-ts`, `-react`, `-node`, `-stencil` already exist at 0.1.0, so only the two W-32 packs need a hand publish. W-29 DoD 4 found done; its 8-platform check moved to 0.2.0. W-33 filed (the two Stencil rules from the 2026-10-25 coverage comparison).
 - **Decided / left open:** the rulings are verbatim in W-19, W-29, W-30, W-31, W-33.
 - **Mistakes:** none.
 - **Next:** CI green on `76f1ad6`; then Arpit commits the 0.2.0 bump and runs W-31's list.
@@ -2383,7 +2383,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 - **Asked:** *"implement w-03"*.
 - **Done:**
   - Triage: one 🔴 inbox row (W-04's `.github/` templates, 0 d); W-03 was the only 🟢 item.
-  - `scripts/build-packs.py` (stdlib, Python 3.9): the five packs → `@snipelint/rules-<name>` tarballs and `snipe-rules-<name>` `py3-none-any` wheels in `dist/packs/`, version from `Cargo.toml`. Byte-reproducible; byte parity with `packs/<name>/` checked per artefact; `--verify` installs both layouts over `fixtures/l3` (10 `recommended` presets, 20 diagnostics, identical JSON); `--release` refuses without a `LICENSE`.
+  - `scripts/build-packs.py` (stdlib, Python 3.9): the five packs → `@snipelint/rules-<name>` tarballs and `snipelint-rules-<name>` `py3-none-any` wheels in `dist/packs/`, version from `Cargo.toml`. Byte-reproducible; byte parity with `packs/<name>/` checked per artefact; `--verify` installs both layouts over `fixtures/l3` (10 `recommended` presets, 20 diagnostics, identical JSON); `--release` refuses without a `LICENSE`.
   - Checked by hand with real `npm i` (Node 24) and `pip install` / `pip uninstall` (Python 3.14 venv); the engine resolves the packs from `node_modules/` and through `VIRTUAL_ENV`.
   - SR-PACKAGES decision 9 names the script and owns it (register row); B-038 and B-012 narrowed; `/dist/` ignored; CONTRIBUTING gains the build command.
 - **Decided / left open:** filed to the decider: the project licence (one SPDX id) and the go to publish; `BLOCKED.json` set to `ASK`. The engine's packages (B-038: launcher, eight binaries, engine wheels, release job) are not built: they are not W-03's own scope and want their own `W-nn`.
@@ -2398,7 +2398,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
   - `README.md`: pitch, plain-words section, real `check`/`fix` output, quickstart from source (packs linked into `node_modules/` until published), the five packs with counts and fix classes, a local rule with `snipe test`, config, a Claude Code `PostToolUse` hook recipe, commands, who it is for, roadmap matching B-028–B-041, FAQ.
   - `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`. The new docs pass `md/recommended` and `data/recommended` (dogfooded).
   - Registry rows for the five docs (SR-WORK-REGISTRY §3); W-04 filed.
-- **Decided / left open:** `.github/` is protected from remote writes, so the five issue and PR templates were sent to the decider to place (W-04, 🔴). The licence is still open (W-03 step 6); the README says it will be chosen before the first release. `snipe`, `@snipelint/rules-js` and `snipe-rules-js` returned 404 on npm and PyPI today, so the names look free.
+- **Decided / left open:** `.github/` is protected from remote writes, so the five issue and PR templates were sent to the decider to place (W-04, 🔴). The licence is still open (W-03 step 6); the README says it will be chosen before the first release. `snipe`, `@snipelint/rules-js` and `snipelint-rules-js` returned 404 on npm and PyPI today, so the names look free.
 - **Mistakes:** a probe file `.github/x` was written while testing whether `.github/` is writable; removed with the decider's delete permission.
 - **Found while testing** (not fixed, engine untouched): `snipe rules … | head` panics on a broken pipe; `init` writes a `snipe.toml` comment pointing at `snipe config --print`, which is not built (B-037); `fix` leaves a blank first line after removing a file's only import; with `preview` off, `check` says "no rule pack is configured" when packs are configured but all-preview.
 - **Next:** the decider places the `.github/` templates; then W-03 step 6.
@@ -2476,7 +2476,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"go with the recommendations for all of them"*: run W-01, then accept SR-RULE-PACKS.
 - **Done:**
-  - **SR-RULE-PACKS** rewritten: five first-party packs (`js`, `html`, `css`, `python`, `data`) on npm `@snipelint/rules-*` and PyPI `snipe-rules-*`, with layout, resolution, `init` install, ported-rule policy and data tables. The embedded-in-binary choice is moved to Alternatives. Accepted.
+  - **SR-RULE-PACKS** rewritten: five first-party packs (`js`, `html`, `css`, `python`, `data`) on npm `@snipelint/rules-*` and PyPI `snipelint-rules-*`, with layout, resolution, `init` install, ported-rule policy and data tables. The embedded-in-binary choice is moved to Alternatives. Accepted.
   - **SR-LAW-6:** law text and decisions 3, 4, 9 and 10 amended; decision 11 added.
   - **SR-PACKAGES:** 20 crates (`snipe-rules-builtin` out; `snipe-semantic` and `snipe-native` in); decision 9 covers the packs.
   - **SR-ARCHITECTURE:** decisions 15a–15c (semantic model, native rules, pack data).
@@ -2508,7 +2508,7 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 - **Asked:** *"research the rules preset in ruff, eslint, tslint, prettier, and other and create as separate packages, like 1 for js/ts/node/jsx/tsx, 1 for html, 1 for css, 1 for python and engine will be separate create work item"*
 - **Done:** researched ESLint (`@eslint/js` recommended, 64 rules), typescript-eslint configs, TSLint (deprecated 2019), React hooks, Node, Stencil, oxlint and Biome; Ruff (old default 59 rules, v0.16.0 default 413); stylelint (recommended 41, standard); html-validate presets, HTMLHint, markuplint; markdownlint, SchemaStore, yamllint, taplo; Prettier option defaults. Filed **W-01** (record update, 🟢), **W-02** (engine, 🔴), **W-03** (the five packs + the research, 🔴); the nine-record and SR-LINTER inbox rows now block W-02 and W-03. Glossary: semantic model, native rule. Nothing committed.
-- **Decided / left open:** the decider ruled: **separately published**; mirror every pack on both registries (`@snipelint/rules-*` / `snipe-rules-*`); a fifth pack `rules-data` for JSON/YAML/TOML/Markdown; `snipe init` installs detected packs and the engine ships no rules. This session's calls inside the items: one version for engine and packs; reimplement, never vendor; drop layout rules (L7) and type-aware rules (L3); Pylint and yamllint contribute ideas only (GPL). Found a gap no record covered: porting real presets needs a per-file semantic model and `native:` rules — now W-02 DoD 3–4.
+- **Decided / left open:** the decider ruled: **separately published**; mirror every pack on both registries (`@snipelint/rules-*` / `snipelint-rules-*`); a fifth pack `rules-data` for JSON/YAML/TOML/Markdown; `snipe init` installs detected packs and the engine ships no rules. This session's calls inside the items: one version for engine and packs; reimplement, never vendor; drop layout rules (L7) and type-aware rules (L3); Pylint and yamllint contribute ideas only (GPL). Found a gap no record covered: porting real presets needs a per-file semantic model and `native:` rules — now W-02 DoD 3–4.
 - **Mistakes:** none.
 - **Next:** W-01.
 

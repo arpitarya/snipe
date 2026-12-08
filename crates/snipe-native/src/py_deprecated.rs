@@ -1,6 +1,6 @@
 //! W-187: Pylint's five `deprecated-*` rows (W4901 module, W4902 method,
 //! W4903 argument, W4904 class, W4906 attribute), built on the data package
-//! `@snipelint/data-python-deprecations` / `snipe-data-python-deprecations`
+//! `@snipelint/data-python-deprecations` / `snipelint-data-python-deprecations`
 //! (L6 decision 15; L11 D-54), generated from CPython's library reference:
 //! per standard-library name, the Python version that deprecates it and the
 //! one that removes it. The table comes through `FileContext::data_table`,

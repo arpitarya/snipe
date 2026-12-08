@@ -11,7 +11,7 @@ what consumers receive, edit the template here — the diff is the change.
 - **Embedded at build time** (`crates/snipe-core/src/template.rs`), so both packages are
   complete and identical and nothing is read from disk at run time — **except `agents/`**,
   which is never embedded: it ships byte for byte as the skills package, `@snipelint/skills`
-  and `snipe-skills`, and `init --agents` and `sync-agents` read it from the installed
+  and `snipelint-skills`, and `init --agents` and `sync-agents` read it from the installed
   package (W-77; SR-LAW-10 decision 6, SR-AGENT-SURFACES decision 8). An `agents/` template
   is two edits: the file and its row; the test refuses one in `TEMPLATES`.
 - **Adding any other template** is three edits: the file, one `t!("<path>")` line in `TEMPLATES`, one

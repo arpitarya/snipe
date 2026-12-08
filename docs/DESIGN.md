@@ -31,12 +31,12 @@ The hard requirements are stated as **laws** in [`records/`](../records/README.m
 | [L3](../records/0005_LAW-3-languages.md) | JS, TS, Python, JSON, YAML, TOML, Markdown, CSS and HTML, each alone or in any combination |
 | [L4](../records/0006_LAW-4-every-rule-has-a-fix.md) | Every rule has a fix: `auto` wherever safe, otherwise `suggest` (diff) or `manual` (written steps, carried by a skill) |
 | [L5](../records/0007_LAW-5-no-model-in-the-engine.md) | No model in the engine; works the same with or without an agent |
-| [L6](../records/0008_LAW-6-python-and-node-packages.md) | One release: `snipe` on PyPI and npm, each a complete engine, identical output; rules as nineteen packs, seventeen on npm and twelve on PyPI; npm sub-packages only as `@snipelint/*` |
+| [L6](../records/0008_LAW-6-python-and-node-packages.md) | One release: `snipelint` on PyPI and npm, each a complete engine, identical output; rules as nineteen packs, seventeen on npm and twelve on PyPI; npm sub-packages only as `@snipelint/*` |
 | [L7](../records/0009_LAW-7-linter-and-formatter.md) | Always both a linter and a formatter, for every L3 language |
 | [L8](../records/0010_LAW-8-performance-budgets.md) | Performance budgets: set from measurement, never exceeded, never loosened |
 
 Feature decisions:
-- [SR-RULE-PACKS](../records/0101_rule-packs.md): nineteen first-party rule packs (seventeen `@snipelint/rules-*` on npm, twelve `snipe-rules-*` on PyPI), team packs and local rules.
+- [SR-RULE-PACKS](../records/0101_rule-packs.md): nineteen first-party rule packs (seventeen `@snipelint/rules-*` on npm, twelve `snipelint-rules-*` on PyPI), team packs and local rules.
 - [SR-AGENT-SURFACES](../records/0102_agent-surfaces.md): skills, steering, instructions, hooks.
 - [SR-PROJECT-GRAPH](../records/0103_project-graph.md): the overview of every graph snipe builds and which record owns each.
 - [SR-MODULE-GRAPH](../records/0122_module-graph.md): cross-file rules over a whole-repo symbol graph.
@@ -118,7 +118,7 @@ Feature decisions:
   │ npm:  snipe  (+ @snipelint/<platform> binaries via optionalDependencies)
   │ PyPI: snipe  (platform wheels built with maturin, binary only)
   │ npm:  @snipelint/rules-{js,html,css,python,data}   rule packs (SR-RULE-PACKS)
-  │ PyPI: snipe-rules-{js,html,css,python,data}
+  │ PyPI: snipelint-rules-{js,html,css,python,data}
   └───────────────────────────┘
 ```
 
@@ -357,7 +357,7 @@ Exit codes: `0` clean · `1` violations · `2` config or rule error.
 | **P0 — Engine spike (1–2 wks)** | Rust core on `ast-grep-core`. Markdown rule loader. `check`, `fix`, `test`. JS, JSX, TS, TSX and Python, each runnable alone. The no-AI CLI path ships first. Primitives: `replace`, `remove`, `strip-export-keyword`, `collect-into-block`. 3 rules incl. `ts/exports-at-end`. | All Do/Don't examples pass. Fix is idempotent on a real repo. |
 | **P1 — Agent layer** | `snipe mcp`, `hook` mode, `init --agents`, `sync-agents`. Claude Code skill. | Claude Code writes a function in a fresh file and the export lands at the end, with or without a hook-triggered fix. |
 | **P2 — Configs + adapters** | JSON, YAML and TOML CST + path assertions. Adapters for oxlint, Ruff, taplo, markdownlint. SARIF output. | One `snipe check` covers a mixed repo. |
-| **P3 — Distribution + IDE** | npm (optionalDependencies per platform) + PyPI (maturin wheels). `snipe lsp`. Caching. Shareable rule packs. | `npx snipelint` and `uvx snipe` give byte-identical output. |
+| **P3 — Distribution + IDE** | npm (optionalDependencies per platform) + PyPI (maturin wheels). `snipe lsp`. Caching. Shareable rule packs. | `npx snipelint` and `uvx --from snipelint snipe` give byte-identical output. |
 | **P4 — Plugins** | External fixer protocol hardening. Optional ESLint-compatible JS rule API (oxlint-style). | Your team ships a rule pack without touching Rust. |
 
 ---

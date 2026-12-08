@@ -2,7 +2,7 @@
 
 snipe's spell checker — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)), on npm and PyPI
-(`snipe-rules-spell`). It reads the prose of every L3 language from the tree
+(`snipelint-rules-spell`). It reads the prose of every L3 language from the tree
 the engine parsed: comments and docstrings, prose strings, Markdown and HTML
 text, the string values of JSON, YAML and TOML, and the names a file
 declares — identifiers, keys, classes and ids. It is snipe's own
@@ -19,7 +19,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ```sh
 npm i -D @snipelint/rules-spell      # or
-pip install snipe-rules-spell
+pip install snipelint-rules-spell
 ```
 
 ## Presets

@@ -1,4 +1,4 @@
-snipe-rules-fastapi
+snipelint-rules-fastapi
 
 The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the Ruff rule codes (https://docs.astral.sh/ruff, MIT License)

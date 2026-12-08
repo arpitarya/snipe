@@ -4,7 +4,7 @@
 L6 decision 12 and SR-PACKAGES decision 14: every rule pack has a companion
 that holds a Fux index of the pack's `rules/` and nothing else —
 `@snipelint/rules-<name>-fux-index` on npm for each npm pack and
-`snipe-rules-<name>-fux-index` on PyPI for each PyPI pack, at the pack's
+`snipelint-rules-<name>-fux-index` on PyPI for each PyPI pack, at the pack's
 version. Pure data, zero runtime dependencies; Fux reads it, snipe's engine
 never does (L5: snipe is complete with no Fux).
 
@@ -62,7 +62,7 @@ def fail(msg: str) -> None:
 
 
 def description(name: str) -> str:
-    return f"A Fux index of snipe's {name} rules, for fux_search. Optional; install beside snipe-rules-{name}."
+    return f"A Fux index of snipe's {name} rules, for fux_search. Optional; install beside snipelint-rules-{name}."
 
 
 def segment_digest(directory: pathlib.Path) -> str:
@@ -97,7 +97,7 @@ def build_segment(fux: str, name: str, v: str, dest: pathlib.Path) -> dict:
     `file:rules/<path>`, a path inside the installed pack (SR-PKG-INDEX decision 11)."""
     on_npm, on_pypi = name in package.NPM_PACKS, name in package.PYPI_PACKS
     npm_name = f"@snipelint/rules-{name}"
-    pypi_name = f"snipe-rules-{name}"
+    pypi_name = f"snipelint-rules-{name}"
     with tempfile.TemporaryDirectory(prefix="fux-index-") as tmp:
         work = pathlib.Path(tmp)
         shutil.copytree(ROOT / "packs" / name / "rules", work / "rules")
@@ -123,7 +123,7 @@ def tree(d: pathlib.Path) -> dict:
 
 def readme(name: str, v: str) -> str:
     npm = f"@snipelint/rules-{name}"
-    pypi = f"snipe-rules-{name}"
+    pypi = f"snipelint-rules-{name}"
     on = [r for r, ok in (("npm", name in package.NPM_PACKS), ("PyPI", name in package.PYPI_PACKS)) if ok]
     lines = [
         f"# {npm}{SUFFIX}" if "npm" in on else f"# {pypi}{SUFFIX}",
@@ -208,7 +208,7 @@ def check(out: pathlib.Path) -> None:
             if man.get(field):
                 bad.append(f"{t.name}: has {field} — an index package is pure data with zero dependencies (L6 decision 12)")
     for w in sorted((top / "pypi").glob("*.whl")):
-        m = re.match(r"^(snipe_rules_[a-z_]+_fux_index)-([^-]+)-py3-none-any\.whl$", w.name)
+        m = re.match(r"^(snipelint_rules_[a-z_]+_fux_index)-([^-]+)-py3-none-any\.whl$", w.name)
         if not m:
             bad.append(f"pypi: {w.name} is not an index wheel snipe publishes")
             continue
@@ -263,7 +263,7 @@ def check(out: pathlib.Path) -> None:
             if name in package.NPM_PACKS:
                 want["npm"] = f"@snipelint/rules-{name}"
             if name in package.PYPI_PACKS:
-                want["pypi"] = f"snipe-rules-{name}"
+                want["pypi"] = f"snipelint-rules-{name}"
             if c != want:
                 bad.append(f"{name} ({reg}): manifest content {c} is not the pack it indexes {want}")
             if man.get("docs") != rule_count(name):
@@ -376,7 +376,7 @@ def main() -> None:
         for n in indexed(package.NPM_PACKS):
             print(f"npm @snipelint/rules-{n}{SUFFIX}")
         for n in indexed(package.PYPI_PACKS):
-            print(f"pypi snipe-rules-{n}{SUFFIX}")
+            print(f"pypi snipelint-rules-{n}{SUFFIX}")
 
 
 if __name__ == "__main__":

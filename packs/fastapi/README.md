@@ -1,8 +1,8 @@
-# snipe-rules-fastapi
+# snipelint-rules-fastapi
 
 snipe's FastAPI rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as
-`snipe-rules-fastapi` (FastAPI is a Python framework). Its rules use the namespace
+`snipelint-rules-fastapi` (FastAPI is a Python framework). Its rules use the namespace
 `fastapi`.
 
 ```toml

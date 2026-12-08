@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `snipe-rules-python` (PyPI) |
+| **Pack** | `snipelint-rules-python` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -22,7 +22,7 @@ A string literal holds no character that looks like an ASCII one but is not: a C
 
 A character is reported when Unicode lists it as easy to mistake for one ASCII character. A letter or digit is judged with the word it is in: it is reported when the word has an ASCII character in it, or when every character of the word is confusable; a word with a non-ASCII character that is not confusable is a word of another script and is left alone. A character that is not a letter or digit (`’`, `×`, a no-break space) is always reported. An f-string is judged outside its replacement fields.
 
-**The table** is the data package `@snipelint/data-confusables` / `snipe-data-confusables` (generated from Unicode's `confusables.txt`, Unicode License v3; L6 decision 15), read only when a file has a non-ASCII character in a string that is not a docstring. Without the package the rule reports nothing. Upstream's table is its own hand-kept list; this one is Unicode's, so it also reports characters such as `×` and the dotless `ı`, and it leaves out a character whose Unicode prototype is several characters (`“` and `”` are two apostrophes, `…` three full stops, `œ` and `½` a ligature and a fraction), which is not one character mistaken for another. Unicode also lists the box-drawing verticals `│` and `┃` as `l` and the en dash `–` as `-`: a project that draws tables or writes dashes on purpose lists them in `allowed_confusables`.
+**The table** is the data package `@snipelint/data-confusables` / `snipelint-data-confusables` (generated from Unicode's `confusables.txt`, Unicode License v3; L6 decision 15), read only when a file has a non-ASCII character in a string that is not a docstring. Without the package the rule reports nothing. Upstream's table is its own hand-kept list; this one is Unicode's, so it also reports characters such as `×` and the dotless `ı`, and it leaves out a character whose Unicode prototype is several characters (`“` and `”` are two apostrophes, `…` three full stops, `œ` and `½` a ligature and a fraction), which is not one character mistaken for another. Unicode also lists the box-drawing verticals `│` and `┃` as `l` and the en dash `–` as `-`: a project that draws tables or writes dashes on purpose lists them in `allowed_confusables`.
 
 **Why:** The text looks right and compares wrong: a lookalike letter makes a name, a key or a command that no search, `==` or grep finds, and a pasted `’` or `×` breaks the code the string is copied into.
 
@@ -35,7 +35,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install snipe-rules-python
+pip install snipelint-rules-python
 ```
 
 **No preset turns it on.** Load its pack through any preset (`snipe:py/recommended` here), then name the rule in `[rules]`:

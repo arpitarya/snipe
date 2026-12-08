@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `snipe-rules-pandas` (PyPI) |
+| **Pack** | `snipelint-rules-pandas` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | `snipe:pandas/recommended` at `warn` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install snipe-rules-pandas
+pip install snipelint-rules-pandas
 ```
 
 **Then extend a preset that turns it on** — `snipe:pandas/recommended` sets it to `warn`:

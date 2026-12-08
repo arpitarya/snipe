@@ -22,7 +22,7 @@ fixed or consciously adopted, not when the version number changed.
 ## 2. Upgrade everything at once
 
 With the repo's package manager, set `snipe` and every `@snipelint/rules-*`
-(npm) or `snipe-rules-*` (PyPI) dependency to the **same** new version, and
+(npm) or `snipelint-rules-*` (PyPI) dependency to the **same** new version, and
 install. A third-party pack keeps its own version but check its
 `min_snipe`.
 

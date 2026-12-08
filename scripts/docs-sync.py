@@ -362,7 +362,7 @@ def sync_packaging_readme():
             return " · ".join("`{}`".format(n) for n in names)
         doc.put_table(span, rows[:2] + [
             ["npm", "`@snipelint/rules-<name>`", line(package.NPM_PACKS)],
-            ["PyPI", "`snipe-rules-<name>`", line(package.PYPI_PACKS)],
+            ["PyPI", "`snipelint-rules-<name>`", line(package.PYPI_PACKS)],
         ])
     for name in api_names():
         if not re.search(r"\b{}\b".format(re.escape(name)), doc.text):

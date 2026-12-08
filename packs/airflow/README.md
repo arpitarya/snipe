@@ -1,8 +1,8 @@
-# snipe-rules-airflow
+# snipelint-rules-airflow
 
 snipe's Apache Airflow rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as
-`snipe-rules-airflow` (Apache Airflow is a Python framework). Its rules use the namespace
+`snipelint-rules-airflow` (Apache Airflow is a Python framework). Its rules use the namespace
 `airflow`.
 
 ```toml

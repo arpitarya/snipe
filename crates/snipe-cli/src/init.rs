@@ -587,12 +587,12 @@ mod tests {
         std::fs::create_dir_all(&root).unwrap();
         let mut by_registry: std::collections::BTreeMap<Registry, Vec<&str>> = Default::default();
         by_registry.entry(Registry::Npm).or_default().extend(["@snipelint/rules-js", "@snipelint/rules-ts"]);
-        by_registry.entry(Registry::Pypi).or_default().push("snipe-rules-python");
+        by_registry.entry(Registry::Pypi).or_default().push("snipelint-rules-python");
         assert!(fux_index_note(&root, &by_registry).is_empty(), "no .fux/, no note");
         std::fs::create_dir_all(root.join(".fux")).unwrap();
         let lines = fux_index_note(&root, &by_registry);
         assert!(lines.contains(&"  npm install -D @snipelint/rules-js-fux-index @snipelint/rules-ts-fux-index".to_string()), "{lines:?}");
-        assert!(lines.contains(&"  pip install snipe-rules-python-fux-index".to_string()), "{lines:?}");
+        assert!(lines.contains(&"  pip install snipelint-rules-python-fux-index".to_string()), "{lines:?}");
         assert!(fux_index_note(&root, &Default::default()).is_empty(), "no pack chosen, no note");
         let _ = std::fs::remove_dir_all(&root);
     }

@@ -1,8 +1,8 @@
-# @snipelint/rules-scss · snipe-rules-scss
+# @snipelint/rules-scss · snipelint-rules-scss
 
 snipe's rules for SCSS (Sass's `.scss` syntax) — one of the first-party rule
 packs ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on
-npm as `@snipelint/rules-scss` and on PyPI as `snipe-rules-scss`.
+npm as `@snipelint/rules-scss` and on PyPI as `snipelint-rules-scss`.
 
 SCSS is a CSS dialect under [L3](../../records/0005_LAW-3-languages.md) (amended
 2026-10-26): `snipe format` and `snipe check` read `.scss` files with their

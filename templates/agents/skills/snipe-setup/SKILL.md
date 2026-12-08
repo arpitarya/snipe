@@ -26,8 +26,8 @@ with the right flags, finish what it prints, and verify the result.
 - npm repo: add `snipe` as a dev dependency with the repo's own manager
   (`pnpm add -D snipelint`, `npm i -D snipelint`, `yarn add -D snipelint`,
   `bun add -d snipelint`).
-- Python repo: `uv add --dev snipe` (or `poetry add --group dev snipe`,
-  or `pip install snipe` into the project's virtualenv).
+- Python repo: `uv add --dev snipelint` (or `poetry add --group dev snipelint`,
+  or `pip install snipelint` into the project's virtualenv).
 
 Both packages are the same engine with identical output.
 
@@ -36,7 +36,7 @@ Both packages are the same engine with identical output.
 `snipe init` — detects the languages, writes `snipe.toml` with `extends`
 set to the matching presets, creates `.snipe/rules/` with a README, adds
 `.snipe/cache/` to `.gitignore`, and installs the rule packs
-(`@snipelint/rules-*` on npm, `snipe-rules-*` on PyPI) with the repo's
+(`@snipelint/rules-*` on npm, `snipelint-rules-*` on PyPI) with the repo's
 package manager. Not every pack is on both registries: `python` is on PyPI
 only, and `ts`, `node` and `stencil` are on npm only. When init prints a
 `note:` that it left a pack out, tell the user which registry has it.

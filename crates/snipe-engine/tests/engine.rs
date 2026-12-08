@@ -173,7 +173,7 @@ fn first_party_pack_from_node_modules() {
 #[test]
 fn first_party_pack_from_the_python_environment() {
     let r = Repo::new("pypi");
-    pack(&r, ".venv/lib/python3.12/site-packages/snipe_rules_js", "@snipelint/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"error\"\n")]);
+    pack(&r, ".venv/lib/python3.12/site-packages/snipelint_rules_js", "@snipelint/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"error\"\n")]);
     r.file("pyproject.toml", "[tool.snipe]\nextends = [\"snipe:js/recommended\"]\n").file("a.js", "a == b;\n");
     assert_eq!(summary(&r.check()), ["a.js:1:1 js/eqeqeq auto"]);
 }
@@ -183,7 +183,7 @@ fn pack_errors_stop_the_run() {
     let r = Repo::new("packerr");
     r.file("snipe.toml", "extends = [\"snipe:js/recommended\"]\n");
     let e = r.project().err().unwrap().to_string();
-    assert!(e.contains("npm i -D @snipelint/rules-js") && e.contains("pip install snipe-rules-js"), "{e}");
+    assert!(e.contains("npm i -D @snipelint/rules-js") && e.contains("pip install snipelint-rules-js"), "{e}");
 
     pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "99.0.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "")]);
     let e = r.project().err().unwrap().to_string();

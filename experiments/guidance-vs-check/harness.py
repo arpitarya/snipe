@@ -179,7 +179,7 @@ def install_packs(out, root):
     tree `--packs` names (the packs at the commit the pinned snipe was built
     from: a pack newer than its engine refuses to load)."""
     js = out / "node_modules/@snipelint/rules-js"
-    py = out / "site/snipe_rules_python"
+    py = out / "site/snipelint_rules_python"
     for src, dst in ((root / "packs/js", js), (root / "packs/python", py)):
         if dst.is_dir():
             shutil.rmtree(dst)

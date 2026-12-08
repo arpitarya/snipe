@@ -29,7 +29,7 @@ on:
         options: [npm, vscode, pypi]
         default: npm
       package:
-        description: 'only=pypi: the one PyPI project to upload, e.g. snipe-rules-deps'
+        description: 'only=pypi: the one PyPI project to upload, e.g. snipelint-rules-deps'
         required: false
         default: ''
 permissions:
@@ -299,7 +299,7 @@ jobs:
       actions: read
     environment:
       name: pypi # tag rule v* only
-      url: https://pypi.org/project/snipe/
+      url: https://pypi.org/project/snipelint/
     steps:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
@@ -331,10 +331,10 @@ jobs:
           PACKAGE: ${{ inputs.package }}
         # PENDING: the projects CI may create, each through the pending publisher
         # the decider added on pypi.org (L6 decision 9; snipe since W-30;
-        # snipe-rules-deps (W-134) and snipe-rules-deps-fux-index (W-151) were
+        # snipelint-rules-deps (W-134) and snipelint-rules-deps-fux-index (W-151) were
         # here until v0.4.2 and v0.4.3 created them). Every other missing project is skipped.
         run: |
-          PENDING=" snipe "
+          PENDING=" snipelint "
           mkdir -p upload
           {
             echo "### PyPI"

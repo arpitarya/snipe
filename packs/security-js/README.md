@@ -1,9 +1,9 @@
-# `@snipelint/rules-security-js` · `snipe-rules-security-js`
+# `@snipelint/rules-security-js` · `snipelint-rules-security-js`
 
 snipe's JavaScript (Node, the browser, Express) security rules: 66 of them, each mapped to a CWE and an OWASP Top 10:2025 category, each with
 a fix class and examples in all four languages. One of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm as `@snipelint/rules-security-js` and on PyPI as
-`snipe-rules-security-js`: a Python repository with JavaScript in it gets them too.
+`snipelint-rules-security-js`: a Python repository with JavaScript in it gets them too.
 
 ```toml
 # snipe.toml

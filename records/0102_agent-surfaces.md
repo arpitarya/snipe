@@ -3,7 +3,7 @@ type: Standing Record
 kind: component
 name: SR-AGENT-SURFACES
 title: "SR-AGENT-SURFACES (0102) — skills, steering, instructions, agent files and hooks, generated from one source"
-description: "snipe ships a catalogue of Agent Skills plus always-on and path-scoped instructions, custom agents, hooks and MCP registration for Claude Code, Cowork, Copilot, Codex and Kiro, all generated from one source by snipe sync-agents; every one of those files ships in the skills package (@snipelint/skills, snipe-skills), never in the engine."
+description: "snipe ships a catalogue of Agent Skills plus always-on and path-scoped instructions, custom agents, hooks and MCP registration for Claude Code, Cowork, Copilot, Codex and Kiro, all generated from one source by snipe sync-agents; every one of those files ships in the skills package (@snipelint/skills, snipelint-skills), never in the engine."
 status: accepted
 date: 2026-10-18
 feature: "the agent-facing files and skills"
@@ -22,7 +22,7 @@ content_sha: ""
 
 **Scope.** This record covers the **whole agent-facing set**: skills, steering, rules and instruction files, AGENTS.md / CLAUDE.md, custom agents, agent hooks and MCP registration.
 
-**The decision in one line.** snipe ships **14 skills** written once in the open **Agent Skills** format (`SKILL.md`). `snipe sync-agents` copies them into each agent's skills folder and generates every other agent file from the rules. Nothing agent-facing is ever hand-edited in a consumer repo. **Since 2026-10-27 (W-77) every one of those files ships in its own package, `@snipelint/skills` on npm and `snipe-skills` on PyPI, at the engine's exact version; the snipe binary carries none of them (decision 8).**
+**The decision in one line.** snipe ships **14 skills** written once in the open **Agent Skills** format (`SKILL.md`). `snipe sync-agents` copies them into each agent's skills folder and generates every other agent file from the rules. Nothing agent-facing is ever hand-edited in a consumer repo. **Since 2026-10-27 (W-77) every one of those files ships in its own package, `@snipelint/skills` on npm and `snipelint-skills` on PyPI, at the engine's exact version; the snipe binary carries none of them (decision 8).**
 
 **Four kinds of surface, four jobs** (the fourth, *Gate*, since 2026-10-27, W-93):
 
@@ -170,11 +170,11 @@ Each agent reads a different set of files from a different place. Maintaining th
 
 **Ruled by Arpit, 2026-10-27 (W-77):** *"I want a separate package to be created just for skills, and it will have a hard dependency on snipe. Skills being agent facing scripts or files."* — the whole set, on npm and PyPI, nothing agent-facing left in the engine, and the exact same version. Written by an agent on that ruling, in the change that built it.
 
-- **What ships where.** Every file of `templates/agents/` — the skills, the always-on and path-scoped texts, the steering and instruction templates, the custom agent, the Claude, Cowork, Copilot, Kiro and Codex hook and MCP templates, the trigger evals — ships as `@snipelint/skills` (npm) and `snipe-skills` (PyPI), with `snipe-skills.json` naming its version ([SR-PACKAGES](0107_packages.md) decision 3b). The `snipe` packages carry none of it; the commands — `init --agents`, `sync-agents`, `hook`, `mcp` — and the code that fills the slots stay in the engine.
-- **Found on disk, never fetched** ([L5](0007_LAW-5-no-model-in-the-engine.md)), in this order: `SNIPE_SKILLS` (a folder); `node_modules/@snipelint/skills` from the project root upwards; `snipe_skills/` in the site-packages of the rule packs' default Python places (`SNIPE_SITE_PACKAGES`, then `$VIRTUAL_ENV`, then `.venv/`, all searched: [SR-PACK-LOOKUP](0118_pack-lookup.md) decision 4; W-155, 2026-10-31); the binary's own environment (a `pipx` or `uvx` snipe), and `node_modules` above it. `crates/snipe-agents/src/package.rs`.
-- **Only this binary's version is used.** A copy whose `snipe-skills.json` names another version is passed over; when none matches, the command stops.
+- **What ships where.** Every file of `templates/agents/` — the skills, the always-on and path-scoped texts, the steering and instruction templates, the custom agent, the Claude, Cowork, Copilot, Kiro and Codex hook and MCP templates, the trigger evals — ships as `@snipelint/skills` (npm) and `snipelint-skills` (PyPI), with `snipelint-skills.json` naming its version ([SR-PACKAGES](0107_packages.md) decision 3b). The `snipe` packages carry none of it; the commands — `init --agents`, `sync-agents`, `hook`, `mcp` — and the code that fills the slots stay in the engine.
+- **Found on disk, never fetched** ([L5](0007_LAW-5-no-model-in-the-engine.md)), in this order: `SNIPE_SKILLS` (a folder); `node_modules/@snipelint/skills` from the project root upwards; `snipelint_skills/` in the site-packages of the rule packs' default Python places (`SNIPE_SITE_PACKAGES`, then `$VIRTUAL_ENV`, then `.venv/`, all searched: [SR-PACK-LOOKUP](0118_pack-lookup.md) decision 4; W-155, 2026-10-31); the binary's own environment (a `pipx` or `uvx` snipe), and `node_modules` above it. `crates/snipe-agents/src/package.rs`.
+- **Only this binary's version is used.** A copy whose `snipelint-skills.json` names another version is passed over; when none matches, the command stops.
 - **Refusals, exit 2, nothing written:**
-  - none installed → the error names `npm i -D @snipelint/skills@<version>` and `pip install snipe-skills==<version>`, and every place it looked;
+  - none installed → the error names `npm i -D @snipelint/skills@<version>` and `pip install snipelint-skills==<version>`, and every place it looked;
   - another version → the error names the folder, its version and this snipe's, and the same two install lines;
   - `init --agents --no-install` refuses before writing any file; `init --agents` with the install adds the skills package, at the binary's version, to the install command of the registry the repo uses.
 - **The output is unchanged** for the same version: the files are the templates the binary embedded before, so `sync-agents` writes byte-for-byte what it wrote before the split, from either registry's copy (`crates/snipe-cli/tests/commands.rs`, `scripts/smoke.sh`).

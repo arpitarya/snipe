@@ -4,8 +4,8 @@
 decision 9). What ships is [SR-PACKAGES](records/0107_packages.md) §1: npm
 `snipe` + eight `@snipelint/cli-*` + nineteen `@snipelint/rules-*` (`js`, `ts`,
 `react`, `node`, `stencil`, `html`, `css`, `scss`, `css-modules`, `data`, `tanstack-query`,
-`redux-toolkit`, `security-js`, `security-ts`, `security-html`, `spell`, `deps`, `nextjs`, `testing`), PyPI `snipe`
-(eight wheels) + seventeen `snipe-rules-*` (`js`, `react`, `html`, `css`, `scss`,
+`redux-toolkit`, `security-js`, `security-ts`, `security-html`, `spell`, `deps`, `nextjs`, `testing`), PyPI `snipelint`
+(eight wheels) + seventeen `snipelint-rules-*` (`js`, `react`, `html`, `css`, `scss`,
 `python`, `data`, `security-js`, `security-html`, `security-python`, `spell`, `deps`,
 `django`, `fastapi`, `airflow`, `numpy`, `pandas`). Which pack goes where is `FIRST_PARTY_PACKS` in
 `crates/snipe-rules/src/pack.rs`; `python3 scripts/package.py names` prints
@@ -67,7 +67,7 @@ newest snipe (a tag push runs no workflow). The pre-commit mirror,
 [`snipe-pre-commit`](https://github.com/arpitarya/snipe-pre-commit),
 follows by itself: its `bump.yml` runs daily (and by hand, `gh workflow run
 bump.yml -R arpitarya/snipe-pre-commit`), reads snipe's latest version
-from PyPI, rewrites the `snipe==<x>` pin, commits and pushes tag `v<x>`. The
+from PyPI, rewrites the `snipelint==<x>` pin, commits and pushes tag `v<x>`. The
 Action's proof is `arpitarya/snipe-action-test` (`uses: …@v0` on one known
 finding); re-run it after moving `v0`: `gh workflow run snipe.yml -R
 arpitarya/snipe-action-test`.
@@ -105,16 +105,16 @@ trusted; `--fux-index` adds the Fux index packages); `publish.yml` then skips th
    repository · workflow · environment, so:
    - `snipe`: a pending publisher at <https://pypi.org/manage/account/publishing/>
      (done 2026-10-25); the first release's `publish.yml` creates the project.
-   - `snipe-rules-{js,react,html,css,python,data}`, and with W-53
-     `snipe-rules-{security-js,security-html,security-python}` (wheels
-     `snipe_rules_security_*.whl`), and with W-103 `snipe-rules-spell`: the first version by hand,
-     `twine upload dist/pypi/snipe_rules_*.whl` from the release's `dist`
+   - `snipelint-rules-{js,react,html,css,python,data}`, and with W-53
+     `snipelint-rules-{security-js,security-html,security-python}` (wheels
+     `snipelint_rules_security_*.whl`), and with W-103 `snipelint-rules-spell`: the first version by hand,
+     `twine upload dist/pypi/snipelint_rules_*.whl` from the release's `dist`
      with your account token, then a trusted publisher on each project's
      *Settings → Publishing*; `publish.yml` skips versions already uploaded.
      ([W-38](archive/open/W-38-pypi-0-2-0-by-hand.md); the decider, 2026-10-25.)
-   - `snipe-skills` (W-77, `snipe_skills-<v>-py3-none-any.whl`): the same
+   - `snipelint-skills` (W-77, `snipelint_skills-<v>-py3-none-any.whl`): the same
      way — the first version by hand with `twine upload`, then a trusted
-     publisher. Its `Requires-Dist: snipe==<v>` means pip installs it only
+     publisher. Its `Requires-Dist: snipelint==<v>` means pip installs it only
      once that `snipe` is on PyPI too.
    - **2026-10-29: the ten projects still missing were created by CI** through
      pending publishers, one at a time (W-119, `only=pypi-new`); that path was
@@ -135,7 +135,7 @@ After this, no release needs a token, a code or your machine.
 
 **An npm name that does not exist yet is skipped, not failed (W-142, 2026-11-10).** `publish.yml`'s `NPM_NOT_YET` lists the npm packages whose first publish by hand has not been done — `@snipelint/rules-testing`, `-nextjs`, `-tailwind`, their `-fux-index` companions and `@snipelint/provider-tailwind` at 0.5.1. The `trust` and `npm` jobs skip a listed name only while `npm view <name>` answers 404, and name it in the job summary; after the first publish and `scripts/npm-trust.sh`, delete the name from the list. Until then `snipe init` can name a pack that npm does not have.
 
-**A PyPI project that does not exist yet is skipped, not failed (W-116).** The `pypi` job uploads a wheel only if its project is on PyPI or holds a pending publisher the decider added — `PENDING` in its `exists` step: `snipe` (`snipe-rules-deps` and its Fux index until v0.4.2 and v0.4.3 created them; drop a name once its project exists) (W-134, ruled 2026-10-30: CI creates it, never a local upload); every skipped project is named in the job summary. For a new project: add its pending publisher on pypi.org (step 4's form), add it to `PENDING`, and the Release creates it — or, after the Release, `gh workflow run publish.yml -R arpitarya/snipe --ref v<x> -f only=pypi -f package=<project>` uploads that one wheel from the tag's `dist`.
+**A PyPI project that does not exist yet is skipped, not failed (W-116).** The `pypi` job uploads a wheel only if its project is on PyPI or holds a pending publisher the decider added — `PENDING` in its `exists` step: `snipe` (`snipelint-rules-deps` and its Fux index until v0.4.2 and v0.4.3 created them; drop a name once its project exists) (W-134, ruled 2026-10-30: CI creates it, never a local upload); every skipped project is named in the job summary. For a new project: add its pending publisher on pypi.org (step 4's form), add it to `PENDING`, and the Release creates it — or, after the Release, `gh workflow run publish.yml -R arpitarya/snipe --ref v<x> -f only=pypi -f package=<project>` uploads that one wheel from the tag's `dist`.
 
 **`perf` (L8) is split and only partly waited on (W-126, the decider 2026-10-30):** `ci.yml` runs it as `perf-plan`, eight `perf <group>` jobs on `build linux-x64-gnu`'s binary, and `perf`, the merged report; nothing `needs` them. A group with no budget the decider set is `continue-on-error`, so it never holds the run or this gate. A group holding a set budget fails the run on a breach — L8 decision 7 limits the ruling to unset budgets — and so this gate refuses that commit.
 
@@ -143,7 +143,7 @@ After this, no release needs a token, a code or your machine.
 
 ## The optional Fux index packages (W-34) — published by `publish.yml` since B-063
 
-L6 decision 12: each pack that holds rules has a companion `@snipelint/rules-<name>-fux-index` (npm, fifteen today) and `snipe-rules-<name>-fux-index` (PyPI, ten), which `snipe init` never installs. `ci.yml`'s `fux-index` job builds them, beside `package`, with a pinned fux (`FUX_VERSION` in `scripts/fux-index.py`; `python3 scripts/fux-index.py assemble --out dist`, then `check dist`; `names` prints the twenty-five) into **`dist/fux-index/`** and uploads that folder as the artifact `fux-index`. **They are not in `dist/npm` or `dist/pypi`; `publish.yml` uploads them as a set of their own (B-063, 2026-10-30):** the job attests them on `main`, the gate downloads `fux-index` beside `dist`, runs `fux-index.py check` and verifies each file's attestation; `trust` checks their npm names with the rest; `npm` uploads them as its last tier; `pypi` uploads the wheels whose project exists. A new pack's index name is reserved by hand first (below), or the release stops at `trust`.
+L6 decision 12: each pack that holds rules has a companion `@snipelint/rules-<name>-fux-index` (npm, fifteen today) and `snipelint-rules-<name>-fux-index` (PyPI, ten), which `snipe init` never installs. `ci.yml`'s `fux-index` job builds them, beside `package`, with a pinned fux (`FUX_VERSION` in `scripts/fux-index.py`; `python3 scripts/fux-index.py assemble --out dist`, then `check dist`; `names` prints the twenty-five) into **`dist/fux-index/`** and uploads that folder as the artifact `fux-index`. **They are not in `dist/npm` or `dist/pypi`; `publish.yml` uploads them as a set of their own (B-063, 2026-10-30):** the job attests them on `main`, the gate downloads `fux-index` beside `dist`, runs `fux-index.py check` and verifies each file's attestation; `trust` checks their npm names with the rest; `npm` uploads them as its last tier; `pypi` uploads the wheels whose project exists. A new pack's index name is reserved by hand first (below), or the release stops at `trust`.
 
 **The pin moves by pull request, never by hand-edit on main (W-91; D-34).** `.github/workflows/fux-bump.yml` runs daily and on `gh workflow run fux-bump.yml` (`-f version=<v>` pins an exact release instead: a rollback, or a test of the job). `python3 scripts/fux-index.py latest` compares PyPI's fux-engine with `FUX_VERSION`; on a newer one the job runs `bump <v>`, `assemble` and `check` with that fux, commits on `deps/fux-<v>` and opens one PR, or updates the open one (and closes an older `deps/fux-*` PR as superseded). It uses `GITHUB_TOKEN` only, so it dispatches `ci.yml` on the branch itself: the PR's CI is a `workflow_dispatch` run on its head commit. Merge it when green. **It needs the repository setting *Allow GitHub Actions to create and approve pull requests* (Settings → Actions → General)**; while that is off the job pushes the branch and fails naming it.
 
@@ -171,7 +171,7 @@ SR-PACKAGES decision 6: `snipe.snipe-vscode` ships as eight platform `.vsix` fil
    ([W-85](archive/open/W-85-npm-first-publish.md).)
 1. **Bump:** `python3 scripts/version.py --set 0.2.0` — Cargo.toml, Cargo.lock
    and the nineteen pack manifests; every npm and PyPI manifest is generated from
-   it — the skills package's and its `snipe-skills.json` too (W-77). Commit and push to `main`.
+   it — the skills package's and its `snipelint-skills.json` too (W-77). Commit and push to `main`.
 2. **Wait for `ci.yml` to go green on that commit, on `main`.** `publish.yml`
    refuses anything else.
 3. **Publish:** `gh release create v0.2.0 --title "v0.2.0 — <what it is>"

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-scss` (npm) · `snipe-rules-scss` (PyPI) |
+| **Pack** | `@snipelint/rules-scss` (npm) · `snipelint-rules-scss` (PyPI) |
 | **Languages** | SCSS |
 | **Turned on by** | `snipe:scss/strict` at `error` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-scss
-pip install snipe-rules-scss
+pip install snipelint-rules-scss
 ```
 
 **Then extend a preset that turns it on** — `snipe:scss/strict` sets it to `error`:

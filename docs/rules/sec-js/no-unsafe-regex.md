@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-security-js` (npm) · `snipe-rules-security-js` (PyPI) |
+| **Pack** | `@snipelint/rules-security-js` (npm) · `snipelint-rules-security-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | `snipe:sec-js/strict` at `warn` · `snipe:sec-ts/strict` at `warn` |
 | **Severity when named without one** | `error` |
@@ -33,7 +33,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-security-js
-pip install snipe-rules-security-js
+pip install snipelint-rules-security-js
 ```
 
 **Then extend a preset that turns it on** — `snipe:sec-js/strict` sets it to `warn`:

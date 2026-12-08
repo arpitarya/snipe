@@ -67,7 +67,7 @@ An agent learns snipe's rules **at three moments**, and the first two are new:
 
 | # | piece | where | why |
 |---|---|---|---|
-| F1 | a **package source**: a committed line naming the package, its registry, version, digest and subfolder, written as a purl, e.g. `pkg:npm/%40snipe/rules-js@0.1.0#rules` or `pkg:pypi/snipe-rules-python@0.1.0#snipe_rules_python/rules` | Fux, new SR | a path into `node_modules/` or `.venv/lib/python3.x/site-packages/` differs by OS, Python version and venv name, and pins nothing, so two machines would build different indexes (Fux L4) |
+| F1 | a **package source**: a committed line naming the package, its registry, version, digest and subfolder, written as a purl, e.g. `pkg:npm/%40snipe/rules-js@0.1.0#rules` or `pkg:pypi/snipe-rules-python@0.1.0#snipelint_rules_python/rules` | Fux, new SR | a path into `node_modules/` or `.venv/lib/python3.x/site-packages/` differs by OS, Python version and venv name, and pins nothing, so two machines would build different indexes (Fux L4) |
 | F2 | resolve by each ecosystem's own rule: Node module resolution (walking `node_modules` up to the root, as Fux's `.fux/fux` shim already does) and Python's `find_spec`. The resolved path goes in gitignored `.fux/runtime/`; the committed index stores only the purl | Fux, both readers | the committed index stays machine-free; the Node reader reading a PyPI package looks the path up instead of resolving Python |
 | F3 | `fux setup --pin` re-pins a package source after an upgrade; a drifted install is a loud error naming the install line | Fux | upgrades are explicit, never silent |
 | F4 | `snipe init` **prints** the purl lines for the packs `snipe.toml` enables; it never edits Fux's files | snipe | nobody hand-writes purls |

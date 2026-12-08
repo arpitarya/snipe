@@ -39,7 +39,7 @@ fn repo(name: &str) -> PathBuf {
         #[cfg(unix)]
         std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join(format!("node_modules/@snipelint/rules-{pack}"))).unwrap();
     }
-    copy_dir(&root.join("packs/python"), &dir.join(".venv/lib/python3.12/site-packages/snipe_rules_python"));
+    copy_dir(&root.join("packs/python"), &dir.join(".venv/lib/python3.12/site-packages/snipelint_rules_python"));
     dir
 }
 

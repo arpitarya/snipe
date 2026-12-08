@@ -2,7 +2,7 @@
 
 snipe's Tailwind CSS rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm as
-`@snipelint/rules-tailwind` and on PyPI as `snipe-rules-tailwind`, the same
+`@snipelint/rules-tailwind` and on PyPI as `snipelint-rules-tailwind`, the same
 files on both. Its rules use the namespace `tailwind`.
 
 ```toml

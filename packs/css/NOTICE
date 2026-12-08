@@ -1,4 +1,4 @@
-@snipelint/rules-css / snipe-rules-css
+@snipelint/rules-css / snipelint-rules-css
 
 The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the stylelint rules (https://stylelint.io, MIT License) whose

@@ -1,8 +1,8 @@
-# @snipelint/rules-js · snipe-rules-js
+# @snipelint/rules-js · snipelint-rules-js
 
 snipe's core JavaScript rules, which also run on TypeScript, JSX and TSX — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The
-same files ship on npm as `@snipelint/rules-js` and on PyPI as `snipe-rules-js`.
+same files ship on npm as `@snipelint/rules-js` and on PyPI as `snipelint-rules-js`.
 
 ```toml
 # snipe.toml

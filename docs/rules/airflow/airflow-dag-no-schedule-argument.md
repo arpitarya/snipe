@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `snipe-rules-airflow` (PyPI) |
+| **Pack** | `snipelint-rules-airflow` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | `snipe:airflow/recommended` at `warn` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install snipe-rules-airflow
+pip install snipelint-rules-airflow
 ```
 
 **Then extend a preset that turns it on** — `snipe:airflow/recommended` sets it to `warn`:

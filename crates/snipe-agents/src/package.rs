@@ -1,13 +1,13 @@
 //! The skills package (W-77; SR-AGENT-SURFACES decision 8): every agent file
 //! snipe writes — skills, steering, instructions, the custom agent, hook and
 //! MCP registration, trigger evals — ships as its own package,
-//! `@snipelint/skills` on npm and `snipe-skills` on PyPI, released with the
+//! `@snipelint/skills` on npm and `snipelint-skills` on PyPI, released with the
 //! engine at the same version. The binary embeds none of it; `sync-agents` and
 //! `init --agents` read the installed package from disk.
 //!
 //! Finding it is a filesystem lookup only (L5: no network), in this order:
 //! `SNIPE_SKILLS`; `node_modules/@snipelint/skills` from the project root
-//! upwards; `snipe_skills/` in the site-packages of the rule packs' default
+//! upwards; `snipelint_skills/` in the site-packages of the rule packs' default
 //! Python places (`SNIPE_SITE_PACKAGES`, then `$VIRTUAL_ENV`, then `.venv/`:
 //! SR-PACK-LOOKUP decision 4, searched through); then the
 //! environment the binary itself is installed in (a `pipx` or `uvx` snipe).
@@ -19,10 +19,10 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 /// The manifest at the package's root, the same bytes on both registries.
-pub const MANIFEST: &str = "snipe-skills.json";
+pub const MANIFEST: &str = "snipelint-skills.json";
 pub const NPM_NAME: &str = "@snipelint/skills";
-pub const PYPI_NAME: &str = "snipe-skills";
-pub const PY_MODULE: &str = "snipe_skills";
+pub const PYPI_NAME: &str = "snipelint-skills";
+pub const PY_MODULE: &str = "snipelint_skills";
 /// A folder holding the package, ahead of every other place.
 pub const ENV: &str = "SNIPE_SKILLS";
 
@@ -192,7 +192,7 @@ mod tests {
     use super::*;
 
     fn temp(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("snipe-skills-pkg-{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("snipelint-skills-pkg-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
@@ -200,7 +200,7 @@ mod tests {
 
     fn package(dir: &Path, version: &str) {
         std::fs::create_dir_all(dir.join("skills/snipe-fix")).unwrap();
-        std::fs::write(dir.join(MANIFEST), format!("{{\"name\": \"snipe-skills\", \"version\": \"{version}\"}}\n")).unwrap();
+        std::fs::write(dir.join(MANIFEST), format!("{{\"name\": \"snipelint-skills\", \"version\": \"{version}\"}}\n")).unwrap();
         std::fs::write(dir.join("skills/snipe-fix/SKILL.md"), "fix").unwrap();
         std::fs::write(dir.join("LICENSE"), "MIT").unwrap();
     }
@@ -220,11 +220,11 @@ mod tests {
         std::fs::create_dir_all(&project).unwrap();
         let none = |_: &str| None;
         let err = find(&project, &none, None, "9.9.9").unwrap_err();
-        assert!(err.contains("npm i -D @snipelint/skills@") && err.contains("pip install snipe-skills=="), "{err}");
+        assert!(err.contains("npm i -D @snipelint/skills@") && err.contains("pip install snipelint-skills=="), "{err}");
         assert!(err.contains(&format!("in {} and every folder above it", project.display())), "it says where it looked: {err}");
 
         // A Python project: .venv's site-packages.
-        let venv = project.join(".venv/lib/python3.12/site-packages/snipe_skills");
+        let venv = project.join(".venv/lib/python3.12/site-packages/snipelint_skills");
         package(&venv, "9.9.9");
         let found = find(&project, &none, None, "9.9.9").unwrap();
         assert_eq!(found.root, venv);
@@ -252,9 +252,9 @@ mod tests {
 
         // A pipx snipe: the binary's own environment.
         let pipx = root.join("pipx/venvs/snipe");
-        package(&pipx.join("lib/python3.13/site-packages/snipe_skills"), "9.9.9");
+        package(&pipx.join("lib/python3.13/site-packages/snipelint_skills"), "9.9.9");
         let exe = pipx.join("bin/snipe");
-        assert_eq!(find(&project, &none, Some(&exe), "9.9.9").unwrap().root, pipx.join("lib/python3.13/site-packages/snipe_skills"));
+        assert_eq!(find(&project, &none, Some(&exe), "9.9.9").unwrap().root, pipx.join("lib/python3.13/site-packages/snipelint_skills"));
         let _ = std::fs::remove_dir_all(&root);
     }
 }

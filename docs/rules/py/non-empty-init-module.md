@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `snipe-rules-python` (PyPI) |
+| **Pack** | `snipelint-rules-python` (PyPI) |
 | **Languages** | Python |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-pip install snipe-rules-python
+pip install snipelint-rules-python
 ```
 
 **No preset turns it on.** Load its pack through any preset (`snipe:py/recommended` here), then name the rule in `[rules]`:

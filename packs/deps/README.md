@@ -2,7 +2,7 @@
 
 snipe's dependency rules — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md) decision 15), on npm and
-PyPI (`snipe-rules-deps`). It tells you, and your coding agent, which npm
+PyPI (`snipelint-rules-deps`). It tells you, and your coding agent, which npm
 and Python dependencies are vulnerable and the exact version to move to, and
 which are behind their latest release.
 
@@ -16,7 +16,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 
 ```sh
 npm i -D @snipelint/rules-deps      # or
-pip install snipe-rules-deps
+pip install snipelint-rules-deps
 snipe deps refresh              # the one command that reads the network
 ```
 

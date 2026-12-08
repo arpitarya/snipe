@@ -679,7 +679,7 @@ def npm_name(pack):
 
 
 def pypi_name(pack):
-    return "snipe-rules-" + pack if pack in package.PYPI_PACKS else None
+    return "snipelint-rules-" + pack if pack in package.PYPI_PACKS else None
 
 
 def turned_on_by(ctx, rid):
@@ -1389,7 +1389,7 @@ def render_llms_full(ctx, engine):
         '"js/max-params" = { severity = "error", options = { max = 4 } }   # severity and options',
     ])))
     w("")
-    w("- **A rule exists only once its pack is loaded** through `extends` (install `@snipelint/rules-<pack>` or `snipe-rules-<pack>`).")
+    w("- **A rule exists only once its pack is loaded** through `extends` (install `@snipelint/rules-<pack>` or `snipelint-rules-<pack>`).")
     w("- **Fix kinds:** `auto` — `snipe fix` applies it; `suggest` — `snipe fix --unsafe` applies it; `manual` — follow *How to fix*.")
     w("- **Suppress a finding:** a `snipe-ignore <rule>: <reason>` comment in the language's comment form, e.g. `// snipe-ignore js/no-console: <reason>`; a reason is required.")
     w("")

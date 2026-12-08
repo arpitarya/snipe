@@ -1,4 +1,4 @@
-name = "snipe-rules-fastapi"
+name = "snipelint-rules-fastapi"
 version = "0.6.0"
 min_snipe = "0.4.0"
 languages = ["python"]

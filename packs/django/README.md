@@ -1,8 +1,8 @@
-# snipe-rules-django
+# snipelint-rules-django
 
 snipe's Django rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as
-`snipe-rules-django` (Django is a Python framework). Its rules use the namespace
+`snipelint-rules-django` (Django is a Python framework). Its rules use the namespace
 `django`.
 
 ```toml

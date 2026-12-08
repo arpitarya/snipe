@@ -72,11 +72,11 @@ while read -r r n <&3; do [ "$r" = npm ] && npx -y npm@12 trust github "$n" --fi
 
 | day / item | PyPI projects created | version |
 |---|---|---|
-| live before 2026-10-27 | `snipe-rules-css`, `-data`; `snipe-rules-{css,data,html,js}-fux-index` | 0.2.0 |
-| W-86 · Wed 10-28 | `snipe-rules-{html,js,python,react}` | 0.2.0 (v0.2.0 tag) |
-| W-87 · Thu 10-29 | `snipe-rules-{react,scss,python,security-js}-fux-index` | 0.2.0 |
-| W-88 · Fri 10-30 | `snipe-rules-security-{html,python}-fux-index`; `snipe-skills`, `snipe-rules-scss` | 0.2.0; W-85's version |
-| W-89 · Sat 10-31 | `snipe-rules-security-{js,html,python}` | W-85's version |
+| live before 2026-10-27 | `snipelint-rules-css`, `-data`; `snipelint-rules-{css,data,html,js}-fux-index` | 0.2.0 |
+| W-86 · Wed 10-28 | `snipelint-rules-{html,js,python,react}` | 0.2.0 (v0.2.0 tag) |
+| W-87 · Thu 10-29 | `snipelint-rules-{react,scss,python,security-js}-fux-index` | 0.2.0 |
+| W-88 · Fri 10-30 | `snipelint-rules-security-{html,python}-fux-index`; `snipelint-skills`, `snipelint-rules-scss` | 0.2.0; W-85's version |
+| W-89 · Sat 10-31 | `snipelint-rules-security-{js,html,python}` | W-85's version |
 | CI, through its pending publisher | `snipe` | at the Release (W-86 step 3) |
 
 npm: the nine still missing are W-85; the 15 Fux index packages are live and get their trust in W-85 too. Nothing else in `package.py names` or `fux-index.py names` is unpublished.

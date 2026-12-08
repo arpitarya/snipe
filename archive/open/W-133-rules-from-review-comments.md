@@ -36,7 +36,7 @@ ball: agent
 | 1 · adapters | `gh`, `glab`, Bitbucket Cloud and Data Center REST (`curl`), `az repos`; detected from the remote, self-hosted via `[reviews] platform, url`; one comment shape | ✅ (2026-10-30) — the skill's §2–3 |
 | 2 · thresholds | `[reviews] min_repeats = 3, min_reviewers = 1, window = "6m"` | ✅ (2026-10-30) — in `snipe.toml`, validated at load (schema, `raw.rs`, `resolve.rs`), shown by `config --print`; root config only |
 | 3 · the skill | collect → cluster → propose (evidence, rule vs guidance) → author via the rule-authoring flow → `snipe test` → `preview` + baseline; approval at each step; `snipe: rule` fast-track | ✅ (2026-10-30) — `templates/agents/skills/snipe-rules-from-reviews/SKILL.md`, trigger evals |
-| 4 · package | in the skills package (whole agent-facing set, W-77); SR-AGENT-SURFACES | ✅ (2026-10-30) — `templates/agents/` ships as `@snipelint/skills` / `snipe-skills`; catalogue `NAMES` and `KNOWN_SKILLS`; SR-AGENT-SURFACES decision 10, SR-RULE-AUTHORING decision 2, SR-CONFIG |
+| 4 · package | in the skills package (whole agent-facing set, W-77); SR-AGENT-SURFACES | ✅ (2026-10-30) — `templates/agents/` ships as `@snipelint/skills` / `snipelint-skills`; catalogue `NAMES` and `KNOWN_SKILLS`; SR-AGENT-SURFACES decision 10, SR-RULE-AUTHORING decision 2, SR-CONFIG |
 
 ## Closed 2026-10-30
 

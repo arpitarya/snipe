@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-html` (npm) · `snipe-rules-html` (PyPI) |
+| **Pack** | `@snipelint/rules-html` (npm) · `snipelint-rules-html` (PyPI) |
 | **Languages** | HTML |
 | **Turned on by** | `snipe:html/size` at `error` |
 | **Severity when named without one** | `error` |
@@ -40,7 +40,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-html
-pip install snipe-rules-html
+pip install snipelint-rules-html
 ```
 
 **Then extend a preset that turns it on** — `snipe:html/size` sets it to `error`:

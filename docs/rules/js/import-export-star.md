@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-js` (npm) · `snipe-rules-js` (PyPI) |
+| **Pack** | `@snipelint/rules-js` (npm) · `snipelint-rules-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -33,7 +33,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-js
-pip install snipe-rules-js
+pip install snipelint-rules-js
 ```
 
 **No preset turns it on.** Load its pack through any preset (`snipe:js/recommended` here), then name the rule in `[rules]`:

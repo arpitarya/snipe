@@ -34,11 +34,11 @@ ball: arpit
 
 | pack | PyPI | its Fux index (L6 decision 12) |
 |---|---|---|
-| Django | `snipe-rules-django` | `snipe-rules-django-fux-index` |
-| FastAPI | `snipe-rules-fastapi` | `snipe-rules-fastapi-fux-index` |
-| Airflow | `snipe-rules-airflow` | `snipe-rules-airflow-fux-index` |
-| NumPy | `snipe-rules-numpy` | `snipe-rules-numpy-fux-index` |
-| pandas | `snipe-rules-pandas` | `snipe-rules-pandas-fux-index` |
+| Django | `snipelint-rules-django` | `snipelint-rules-django-fux-index` |
+| FastAPI | `snipelint-rules-fastapi` | `snipelint-rules-fastapi-fux-index` |
+| Airflow | `snipelint-rules-airflow` | `snipelint-rules-airflow-fux-index` |
+| NumPy | `snipelint-rules-numpy` | `snipelint-rules-numpy-fux-index` |
+| pandas | `snipelint-rules-pandas` | `snipelint-rules-pandas-fux-index` |
 
 Form values for each: owner `arpitarya` · repository `snipe` · workflow `publish.yml` · environment `pypi`.
 
@@ -46,7 +46,7 @@ Form values for each: owner `arpitarya` · repository `snipe` · workflow `publi
 
 | package | registry | its Fux index |
 |---|---|---|
-| `snipe-rules-tailwind` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | `snipe-rules-tailwind-fux-index` |
+| `snipelint-rules-tailwind` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | `snipelint-rules-tailwind-fux-index` |
 | `@snipelint/rules-tailwind` | npm (first publish by hand, as `nextjs`'s in § W-147) | `@snipelint/rules-tailwind-fux-index` |
 | `@snipelint/provider-tailwind` | npm (first publish by hand; `publish.yml` uploads it in the binaries' tier, before the packs) | — (holds no rules) |
 
@@ -54,16 +54,16 @@ Form values for each: owner `arpitarya` · repository `snipe` · workflow `publi
 
 | package | registry | its Fux index |
 |---|---|---|
-| `snipe-data-browsers` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
+| `snipelint-data-browsers` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
 | `@snipelint/data-browsers` | npm (first publish by hand) | — (holds no rules) |
 
 **Added 2026-11-08 by W-175:** the polyfill data package (L6 decision 15; ruled by Arpit the same day) needs its names before the release that first carries it —
 
 | package | registry | its Fux index |
 |---|---|---|
-| `snipe-data-polyfills` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
+| `snipelint-data-polyfills` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
 | `@snipelint/data-polyfills` | npm (first publish by hand) | — (holds no rules) |
-| `snipe-data-confusables` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
+| `snipelint-data-confusables` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
 | `@snipelint/data-confusables` | npm (first publish by hand) | — (holds no rules) |
 
 *Added 2026-11-17 by W-182:* the confusables table (Unicode's `confusables.txt`; L6 decision 15, L11 D-54) is the third data package, built and checked in `data-packages/confusables`; its two names are above.

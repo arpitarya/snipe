@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-spell` (npm) · `snipe-rules-spell` (PyPI) |
+| **Pack** | `@snipelint/rules-spell` (npm) · `snipelint-rules-spell` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, Python |
 | **Turned on by** | `snipe:spell/recommended` at `warn` · `snipe:spell/strict` at `warn` |
 | **Severity when named without one** | `error` |
@@ -33,7 +33,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-spell
-pip install snipe-rules-spell
+pip install snipelint-rules-spell
 ```
 
 **Then extend a preset that turns it on** — `snipe:spell/recommended` sets it to `warn`:

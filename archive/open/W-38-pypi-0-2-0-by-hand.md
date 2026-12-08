@@ -19,7 +19,7 @@ ball: none
 | 1 | Upload the six rule-pack wheels by hand from the 0.2.0 `dist` — PyPI creates at most four new projects a day | the six projects exist, owned by Arpit | ✅ 6 of 6 live at 0.2.0 — `css`, `data` (10-25), `html`, `js`, `python`, `react` (W-86, 2026-10-28) |
 | 2 | Add a trusted publisher to each of the six projects | later releases come from CI, with no token | ✅ 6 of 6 trust `arpitarya/snipe` · `publish.yml` · `pypi` (checked 2026-10-29) |
 | 3 | Publish the GitHub Release `v0.2.0` — on the tag W-37 created | CI creates `snipe` on PyPI through its pending publisher, skips the six packs and everything npm already has, and attaches the checksums | ✅ 2026-10-29 — `snipe` 0.2.0 on PyPI (by hand, W-86/W-87), trusted; the failed v0.2.0 Release published nothing |
-| 4 | Check it as a user: a fresh venv, `pip install snipe && snipe --version`, `uvx snipe --version`, and the install smoke from the registry on the eight platforms | PyPI works for real | ✅ 2026-10-29 — fresh venv: `snipe` 0.2.0 and 0.3.0 install and run; `uvx snipe --version` → 0.3.0; `snipe-rules-python` and `-css` install by name; `snipe check` ran in a sibling repo (`snipe-playground`: 17 errors, 7 warnings). The eight-platform install is CI's job, not done here |
+| 4 | Check it as a user: a fresh venv, `pip install snipe && snipe --version`, `uvx snipe --version`, and the install smoke from the registry on the eight platforms | PyPI works for real | ✅ 2026-10-29 — fresh venv: `snipe` 0.2.0 and 0.3.0 install and run; `uvx snipe --version` → 0.3.0; `snipelint-rules-python` and `-css` install by name; `snipe check` ran in a sibling repo (`snipe-playground`: 17 errors, 7 warnings). The eight-platform install is CI's job, not done here |
 | 5 | Write it down: an `IMPLEMENTATION.md` row, `RELEASING.md` §One time step 4 marked done, the README's preview note | the docs say PyPI is live | ✅ 2026-10-29 — README, RELEASING.md, IMPLEMENTATION |
 
 **Arpit, 2026-10-25:** *"All snipe npm packages are published. The PyPI
@@ -48,7 +48,7 @@ steps 4–5.
 ```bash
 # 1 · the four packs still to create — four new projects a day at most
 #     (the 0.2.0 wheels, built by `build-packs.py --release`, byte-identical to CI's)
-twine upload --skip-existing dist/pypi/snipe_rules_{html,js,python,react}-0.2.0-py3-none-any.whl
+twine upload --skip-existing dist/pypi/snipelint_rules_{html,js,python,react}-0.2.0-py3-none-any.whl
 
 # 2 · each of the six projects: Settings → Publishing → add a trusted publisher
 #     owner arpitarya · repository snipe · workflow publish.yml · environment pypi

@@ -29,16 +29,16 @@ ball: arpit
 
 | project | in the v0.3.0 `dist` | was | created |
 |---|---|---|---|
-| `snipe-rules-scss` | `dist/pypi/` (0.3.0) | day 3 (W-88) | ⏳ |
-| `snipe-skills` | `dist/pypi/` (0.3.0; needs `snipe==0.3.0`, on PyPI) | day 3 (W-88) | ⏳ |
-| `snipe-rules-security-js` | `dist/pypi/` (0.3.0) | day 4 (W-89) | ⏳ |
-| `snipe-rules-security-html` | `dist/pypi/` (0.3.0) | day 4 (W-89) | ⏳ |
-| `snipe-rules-security-python` | `dist/pypi/` (0.3.0) | day 4 (W-89) | ⏳ |
-| `snipe-rules-spell` | `dist/pypi/` (0.3.0) | W-115 | ⏳ |
-| `snipe-rules-security-html-fux-index` | the `fux-index` artifact, not `dist` | day 3 (W-88) | ⏳ |
-| `snipe-rules-security-python-fux-index` | the `fux-index` artifact | day 3 (W-88) | ⏳ |
-| `snipe-rules-security-js-fux-index` | the `fux-index` artifact | day 4 (W-89) | ⏳ |
-| `snipe-rules-spell-fux-index` | the `fux-index` artifact | W-115 | ⏳ |
+| `snipelint-rules-scss` | `dist/pypi/` (0.3.0) | day 3 (W-88) | ⏳ |
+| `snipelint-skills` | `dist/pypi/` (0.3.0; needs `snipe==0.3.0`, on PyPI) | day 3 (W-88) | ⏳ |
+| `snipelint-rules-security-js` | `dist/pypi/` (0.3.0) | day 4 (W-89) | ⏳ |
+| `snipelint-rules-security-html` | `dist/pypi/` (0.3.0) | day 4 (W-89) | ⏳ |
+| `snipelint-rules-security-python` | `dist/pypi/` (0.3.0) | day 4 (W-89) | ⏳ |
+| `snipelint-rules-spell` | `dist/pypi/` (0.3.0) | W-115 | ⏳ |
+| `snipelint-rules-security-html-fux-index` | the `fux-index` artifact, not `dist` | day 3 (W-88) | ⏳ |
+| `snipelint-rules-security-python-fux-index` | the `fux-index` artifact | day 3 (W-88) | ⏳ |
+| `snipelint-rules-security-js-fux-index` | the `fux-index` artifact | day 4 (W-89) | ⏳ |
+| `snipelint-rules-spell-fux-index` | the `fux-index` artifact | W-115 | ⏳ |
 
 ## The loop — one project at a time
 
@@ -62,7 +62,7 @@ Order: the table above, top to bottom. For each name:
 - **The skip rule.** Today's `exists` step uploads a wheel only if its project exists or is `snipe`; the run by hand uploads exactly the named project, and refuses a name with no pending publisher.
 - **One at a time.** PyPI keeps one pending publisher per repository · workflow · environment; the next is registered only after the last run created its project.
 
-**Done 2026-10-29 (Arpit and Cowork):** in order — `snipe-rules-scss`, `snipe-skills`, `snipe-rules-security-js`, `-security-html`, `-spell`, `-security-python`, then the Fux index projects `security-js`, `security-html`, `security-python`, `spell` — each a pending publisher registered, `gh workflow run publish.yml --ref main -f only=pypi-new -f release=v0.3.0 -f project=<name>` run by Arpit, and the project checked (version, trusted publisher, pending slot free) before the next. The rate limit never answered: CI-created projects through a personal pending publisher are not counted. Closed.
+**Done 2026-10-29 (Arpit and Cowork):** in order — `snipelint-rules-scss`, `snipelint-skills`, `snipelint-rules-security-js`, `-security-html`, `-spell`, `-security-python`, then the Fux index projects `security-js`, `security-html`, `security-python`, `spell` — each a pending publisher registered, `gh workflow run publish.yml --ref main -f only=pypi-new -f release=v0.3.0 -f project=<name>` run by Arpit, and the project checked (version, trusted publisher, pending slot free) before the next. The rate limit never answered: CI-created projects through a personal pending publisher are not counted. Closed.
 
 ## Definition of done
 

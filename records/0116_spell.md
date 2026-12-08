@@ -3,7 +3,7 @@ type: Standing Record
 kind: component
 name: SR-SPELL
 title: "SR-SPELL (0116) — spelling as its own rule pack: a known-typo check on by default, a dictionary check opt-in, snipe's own word data"
-description: "The spell pack (@snipelint/rules-spell, snipe-rules-spell): what text it reads, its rules and their fix classes, where its word data comes from and lives, its config and its budget. Built (W-103, closed 2026-11-05): the pack, its three generated tables (known typos, the dictionary, the locale pairs), the [spell] section and all seven rules, spell/inconsistent-term a project rule on the graph stage; the spell budget 2,500 ms; the npm tarball and the PyPI wheel hold the same bytes. W-112: the words file, snipe init adding the pack, snipe spell learn."
+description: "The spell pack (@snipelint/rules-spell, snipelint-rules-spell): what text it reads, its rules and their fix classes, where its word data comes from and lives, its config and its budget. Built (W-103, closed 2026-11-05): the pack, its three generated tables (known typos, the dictionary, the locale pairs), the [spell] section and all seven rules, spell/inconsistent-term a project rule on the graph stage; the spell budget 2,500 ms; the npm tarball and the PyPI wheel hold the same bytes. W-112: the words file, snipe init adding the pack, snipe spell learn."
 status: accepted
 date: 2026-10-27
 feature: "spell checking — the spell pack"
@@ -83,7 +83,7 @@ question its maintainers left open. The forks and the rulings are in
 ### Decision
 
 1. **A first-party pack, `spell`,** namespace `spell`, published on both
-   registries: `@snipelint/rules-spell` on npm and `snipe-rules-spell` on PyPI
+   registries: `@snipelint/rules-spell` on npm and `snipelint-rules-spell` on PyPI
    (the decider: *"want it as a separate package"*). Its matchers are `native:`
    rules in the engine ([SR-ARCHITECTURE](0108_architecture.md) decision 15b);
    its word data is in the pack (decision 6). (`init`'s choice of the `tailwind` pack and its provider, W-145, leaves what it does for spell unchanged.) **`snipe init` adds it**

@@ -69,7 +69,7 @@ def fetch() -> bytes:
     path = cache_dir() / FILE
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(URL, headers={"User-Agent": "snipe-data-imperatives"})
+        req = urllib.request.Request(URL, headers={"User-Agent": "snipelint-data-imperatives"})
         with urllib.request.urlopen(req, timeout=60) as r:
             data = r.read()
         if hashlib.sha256(data).hexdigest() != SHA256:

@@ -32,7 +32,7 @@ ball: agent
 
 ## Found
 
-- npm: all three at **0.2.0** (2026-10-27, by hand, W-49); every release since built them into `dist/npm/` (`scripts/package.py`, `DEV_PLUGINS`) and listed them in `package.py names`, so `npm-trust.sh` and the trust check cover them — but the tiers upload only `snipe-cli-*`, `snipe-rules-*`, `snipe-[0-9]*` and `snipe-skills-*`.
+- npm: all three at **0.2.0** (2026-10-27, by hand, W-49); every release since built them into `dist/npm/` (`scripts/package.py`, `DEV_PLUGINS`) and listed them in `package.py names`, so `npm-trust.sh` and the trust check cover them — but the tiers upload only `snipe-cli-*`, `snipelint-rules-*`, `snipe-[0-9]*` and `snipelint-skills-*`.
 
 ## Definition of done
 
@@ -55,7 +55,7 @@ Arpit's `npm publish` printed `+ …@0.4.0`, but the registry shows only `0.0.0-
 
 ## Hazards
 
-- They run `snipe`; upload them after the `snipe` tier, as `snipe-skills` is.
+- They run `snipe`; upload them after the `snipe` tier, as `snipelint-skills` is.
 
 ## Reference
 

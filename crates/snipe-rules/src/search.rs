@@ -114,7 +114,7 @@ impl PackSearch {
     }
 
     /// The PyPI distribution `distribution`, as
-    /// `<site-packages>/snipe_rules_<name>/` (decision 5), if `pypi` is in
+    /// `<site-packages>/snipelint_rules_<name>/` (decision 5), if `pypi` is in
     /// `order`.
     pub fn find_pypi(&self, distribution: &str) -> Option<PathBuf> {
         self.find(Registry::Pypi, &distribution.replace(['-', '.'], "_").to_ascii_lowercase())
@@ -190,7 +190,7 @@ mod tests {
 
     /// A PyPI copy of `rules-python` in `venv`.
     fn pypi_pack(venv: &Path) -> PathBuf {
-        let d = venv.join("lib/python3.12/site-packages/snipe_rules_python");
+        let d = venv.join("lib/python3.12/site-packages/snipelint_rules_python");
         fs::create_dir_all(&d).unwrap();
         fs::write(d.join("snipe-pack.toml"), "").unwrap();
         d
@@ -212,12 +212,12 @@ mod tests {
         let want = pypi_pack(&project.join(".venv"));
         let env = PackEnv { site_packages: None, virtual_env: Some(foreign.to_string_lossy().into_owned()) };
         let s = PackSearch::new(&config(&project, ""), &env);
-        assert_eq!(s.find_pypi("snipe-rules-python"), Some(want));
+        assert_eq!(s.find_pypi("snipelint-rules-python"), Some(want));
         let sources: Vec<&str> = s.pypi.iter().map(|p| p.source).collect();
         assert_eq!(sources, ["VIRTUAL_ENV", ".venv"]);
         // A pack in both still loads from `$VIRTUAL_ENV`.
         let theirs = pypi_pack(&foreign);
-        assert_eq!(PackSearch::new(&config(&project, ""), &env).find_pypi("snipe-rules-python"), Some(theirs));
+        assert_eq!(PackSearch::new(&config(&project, ""), &env).find_pypi("snipelint-rules-python"), Some(theirs));
         let _ = fs::remove_dir_all(&d);
     }
 
@@ -244,7 +244,7 @@ mod tests {
         // `venv` set: a `VIRTUAL_ENV` holding the pack is ignored.
         fs::create_dir_all(d.join("pinned/lib/python3.12/site-packages")).unwrap();
         let s = PackSearch::new(&config(&d, "[packs]\nvenv = \"pinned\"\n"), &env);
-        assert_eq!(s.find_pypi("snipe-rules-python"), None);
+        assert_eq!(s.find_pypi("snipelint-rules-python"), None);
         assert!(s.pypi.iter().all(|p| p.source == "[packs] venv"));
         // `node_modules` set: no walk-up.
         let up = d.join("node_modules/@snipelint/rules-js");

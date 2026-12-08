@@ -4,4 +4,4 @@ version = "0.0.0"
 requires-python = ">=3.11"
 
 [dependency-groups]
-dev = ["snipe", "snipe-rules-data", "snipe-skills"]
+dev = ["snipe", "snipelint-rules-data", "snipelint-skills"]

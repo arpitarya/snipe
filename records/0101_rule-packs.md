@@ -3,7 +3,7 @@ type: Standing Record
 kind: component
 name: SR-RULE-PACKS
 title: "SR-RULE-PACKS (0101) — twenty-seven first-party rule packs published apart from the engine, twenty on npm and eighteen on PyPI; team packs and local rules on the same footing"
-description: "snipe's own rules ship as twenty-seven separately published packs — js, ts, react, node, stencil, html, css, scss, css-modules, python, data, tanstack-query, redux-toolkit, security-js, security-ts, security-html, security-python, spell, deps, nextjs, testing, django, fastapi, airflow, numpy, pandas, tailwind — twenty on npm (@snipelint/rules-*) and eighteen on PyPI (snipe-rules-*), released with the engine at one version; a pack's data table may come from a provider, an npm package that builds it from a package installed in the project (@snipelint/provider-tailwind); the engine carries no rules of its own beyond meta diagnostics; teams publish packs the same way, and project rules live in .snipe/rules."
+description: "snipe's own rules ship as twenty-seven separately published packs — js, ts, react, node, stencil, html, css, scss, css-modules, python, data, tanstack-query, redux-toolkit, security-js, security-ts, security-html, security-python, spell, deps, nextjs, testing, django, fastapi, airflow, numpy, pandas, tailwind — twenty on npm (@snipelint/rules-*) and eighteen on PyPI (snipelint-rules-*), released with the engine at one version; a pack's data table may come from a provider, an npm package that builds it from a package installed in the project (@snipelint/provider-tailwind); the engine carries no rules of its own beyond meta diagnostics; teams publish packs the same way, and project rules live in .snipe/rules."
 status: accepted
 date: 2026-10-18
 feature: "predefined rules and rule packs"
@@ -27,7 +27,7 @@ content_sha: ""
 
 ## §1 — For humans
 
-**The decision in one line.** The engine package, `snipe`, carries **no rules**. snipe's own rules ship as **twenty-seven rule packs**. A pack is published on **npm as `@snipelint/rules-<name>`**, on **PyPI as `snipe-rules-<name>`**, or on both, as §1's table says, in the same release and at the same version as the engine. `snipe init` installs the packs for the languages it finds. Teams publish their own packs the same way, and project rules stay in `.snipe/rules/`.
+**The decision in one line.** The engine package, `snipe`, carries **no rules**. snipe's own rules ship as **twenty-seven rule packs**. A pack is published on **npm as `@snipelint/rules-<name>`**, on **PyPI as `snipelint-rules-<name>`**, or on both, as §1's table says, in the same release and at the same version as the engine. `snipe init` installs the packs for the languages it finds. Teams publish their own packs the same way, and project rules stay in `.snipe/rules/`.
 
 **Ruled by Arpit, 2026-10-19:**
 - the packs are separately published, not just separate in the source tree;
@@ -76,44 +76,44 @@ This record was rewritten to that ruling and then accepted ("go with the recomme
 | Pack | npm | PyPI | Languages | Presets |
 |---|---|---|---|---|
 | engine | `snipe` | `snipe` | none: this is the engine. It ships only the `snipe/*` meta diagnostics, the formatter's `format/unformatted` and `format/failed`, and `graph/no-deprecated-usage` | — |
-| `js` | `@snipelint/rules-js` | `snipe-rules-js` | JS, JSX; its core rules also run on TS and TSX | `js/recommended`, `js/typescript`, `js/conventions`, `js/project`, `js/size`, `js/markers`, `js/jsdoc`, `js/strict`, `js/taste`, `js/sonarjs`, `js/regexp` (decision 18, W-139; `js/recommended` extends it) |
+| `js` | `@snipelint/rules-js` | `snipelint-rules-js` | JS, JSX; its core rules also run on TS and TSX | `js/recommended`, `js/typescript`, `js/conventions`, `js/project`, `js/size`, `js/markers`, `js/jsdoc`, `js/strict`, `js/taste`, `js/sonarjs`, `js/regexp` (decision 18, W-139; `js/recommended` extends it) |
 | `ts` | `@snipelint/rules-ts` | — | TS, TSX | `ts/recommended`, `ts/conventions`, `ts/type-checked` (the type-aware rules — nine `preview` rules and `ts/type-error` as of W-105, 2026-10-30 — [SR-TYPES](0117_types.md)) |
-| `react` | `@snipelint/rules-react` | `snipe-rules-react` | JSX, TSX, and React in JS and TS | `react/recommended`, `react/a11y` (decision 18, W-139), `react/conventions`, `react/size` (decision 15, W-132) |
+| `react` | `@snipelint/rules-react` | `snipelint-rules-react` | JSX, TSX, and React in JS and TS | `react/recommended`, `react/a11y` (decision 18, W-139), `react/conventions`, `react/size` (decision 15, W-132) |
 | `node` | `@snipelint/rules-node` | — | JS, JSX, TS, TSX run on Node.js | `node/recommended` |
 | `stencil` | `@snipelint/rules-stencil` | — | TS, TSX Stencil components | `stencil/recommended`, `stencil/conventions` |
-| `html` | `@snipelint/rules-html` | `snipe-rules-html` | HTML, incl. HTML embedded in Markdown and templates | `html/recommended`, `html/a11y`, `html/document`, `html/conventions`, `html/security`, `html/size`, `html/markers` |
-| `css` | `@snipelint/rules-css` | `snipe-rules-css` | CSS, and SCSS for the rules that declare it | `css/recommended`, `css/standard`, `css/conventions`, `css/project`, `css/size`, `css/markers` |
-| `scss` | `@snipelint/rules-scss` | `snipe-rules-scss` | SCSS | `scss/recommended`, `scss/strict` (extends `scss/recommended`), `scss/markers` |
+| `html` | `@snipelint/rules-html` | `snipelint-rules-html` | HTML, incl. HTML embedded in Markdown and templates | `html/recommended`, `html/a11y`, `html/document`, `html/conventions`, `html/security`, `html/size`, `html/markers` |
+| `css` | `@snipelint/rules-css` | `snipelint-rules-css` | CSS, and SCSS for the rules that declare it | `css/recommended`, `css/standard`, `css/conventions`, `css/project`, `css/size`, `css/markers` |
+| `scss` | `@snipelint/rules-scss` | `snipelint-rules-scss` | SCSS | `scss/recommended`, `scss/strict` (extends `scss/recommended`), `scss/markers` |
 | `css-modules` | `@snipelint/rules-css-modules` | — | `*.module.css`, `*.module.scss` and the JS and TS that import them | `css-modules/recommended`, `css-modules/strict` (extends `css-modules/recommended`) |
-| `python` | — | `snipe-rules-python` | Python | `py/recommended`, `py/conventions`, `py/project`, `py/size`, `py/markers`, `py/strict`, `py/pylint`, `py/pydocstyle` (W-192) |
-| `data` | `@snipelint/rules-data` | `snipe-rules-data` | JSON, YAML, TOML, Markdown | `data/recommended`, `md/recommended`, `data/package-json`, `data/tsconfig`, `data/pyproject`, `data/github-actions`, `data/conventions`, `data/markers`, `data/codeowners` (decision 16) |
+| `python` | — | `snipelint-rules-python` | Python | `py/recommended`, `py/conventions`, `py/project`, `py/size`, `py/markers`, `py/strict`, `py/pylint`, `py/pydocstyle` (W-192) |
+| `data` | `@snipelint/rules-data` | `snipelint-rules-data` | JSON, YAML, TOML, Markdown | `data/recommended`, `md/recommended`, `data/package-json`, `data/tsconfig`, `data/pyproject`, `data/github-actions`, `data/conventions`, `data/markers`, `data/codeowners` (decision 16) |
 | `tanstack-query` | `@snipelint/rules-tanstack-query` | — | JS, JSX, TS, TSX using TanStack Query | `tanstack-query/recommended` |
 | `redux-toolkit` | `@snipelint/rules-redux-toolkit` | — | JS, JSX, TS, TSX using Redux | `redux-toolkit/recommended` |
-| `security-js` | `@snipelint/rules-security-js` | `snipe-rules-security-js` | JS, JSX, and the TS and TSX that run them | `sec-js/recommended`, `sec-js/strict` |
+| `security-js` | `@snipelint/rules-security-js` | `snipelint-rules-security-js` | JS, JSX, and the TS and TSX that run them | `sec-js/recommended`, `sec-js/strict` |
 | `security-ts` | `@snipelint/rules-security-ts` | — | TS, TSX (TypeScript-only security rules) | `sec-ts/recommended`, `sec-ts/strict` (extend `sec-js/*`) |
-| `security-html` | `@snipelint/rules-security-html` | `snipe-rules-security-html` | HTML | `sec-html/recommended` (14 rules at `error`), `sec-html/strict` (5 more at `warn`); both extend `html/security`; 19 native rules, each with `security:` (W-56, 2026-10-26) |
-| `security-python` | — | `snipe-rules-security-python` | Python (61 rules, W-57) | `sec-py/recommended`, `sec-py/strict` |
-| `spell` | `@snipelint/rules-spell` | `snipe-rules-spell` | all nine L3 languages: their comments, docs, prose strings, Markdown and HTML text (W-103) | `spell/recommended`, `spell/strict` (extends `spell/recommended`) |
-| `deps` | `@snipelint/rules-deps` | `snipe-rules-deps` | the dependencies of `package.json` and `pyproject.toml` and what their lockfiles install (decision 15, W-128) | `deps/recommended` |
+| `security-html` | `@snipelint/rules-security-html` | `snipelint-rules-security-html` | HTML | `sec-html/recommended` (14 rules at `error`), `sec-html/strict` (5 more at `warn`); both extend `html/security`; 19 native rules, each with `security:` (W-56, 2026-10-26) |
+| `security-python` | — | `snipelint-rules-security-python` | Python (61 rules, W-57) | `sec-py/recommended`, `sec-py/strict` |
+| `spell` | `@snipelint/rules-spell` | `snipelint-rules-spell` | all nine L3 languages: their comments, docs, prose strings, Markdown and HTML text (W-103) | `spell/recommended`, `spell/strict` (extends `spell/recommended`) |
+| `deps` | `@snipelint/rules-deps` | `snipelint-rules-deps` | the dependencies of `package.json` and `pyproject.toml` and what their lockfiles install (decision 15, W-128) | `deps/recommended` |
 | `nextjs` | `@snipelint/rules-nextjs` | — | Next.js apps in JS, JSX, TS and TSX (namespace `next`; decision 18, W-139) | `next/recommended` |
 | `testing` | `@snipelint/rules-testing` | — | test files in JS, JSX, TS and TSX: Jest, Vitest, Testing Library, Playwright (namespace `testing`; decision 18, W-139) | `testing/jest`, `testing/vitest`, `testing/testing-library`, `testing/playwright` |
-| `django` | — | `snipe-rules-django` | Python using Django (decision 18, W-139) | `django/recommended` |
-| `fastapi` | — | `snipe-rules-fastapi` | Python using FastAPI | `fastapi/recommended` |
-| `airflow` | — | `snipe-rules-airflow` | Python Airflow DAGs | `airflow/recommended` |
-| `numpy` | — | `snipe-rules-numpy` | Python using NumPy | `numpy/recommended` |
-| `pandas` | — | `snipe-rules-pandas` | Python using pandas | `pandas/recommended` |
-| `tailwind` | `@snipelint/rules-tailwind` | `snipe-rules-tailwind` | the class lists of JS, JSX, TS, TSX and HTML in a project that uses Tailwind CSS; three of its eight rules read a provider's class table (decision 19, W-145) | `tailwind/recommended` |
+| `django` | — | `snipelint-rules-django` | Python using Django (decision 18, W-139) | `django/recommended` |
+| `fastapi` | — | `snipelint-rules-fastapi` | Python using FastAPI | `fastapi/recommended` |
+| `airflow` | — | `snipelint-rules-airflow` | Python Airflow DAGs | `airflow/recommended` |
+| `numpy` | — | `snipelint-rules-numpy` | Python using NumPy | `numpy/recommended` |
+| `pandas` | — | `snipelint-rules-pandas` | Python using pandas | `pandas/recommended` |
+| `tailwind` | `@snipelint/rules-tailwind` | `snipelint-rules-tailwind` | the class lists of JS, JSX, TS, TSX and HTML in a project that uses Tailwind CSS; three of its eight rules read a provider's class table (decision 19, W-145) | `tailwind/recommended` |
 
 `FIRST_PARTY_PACKS` in `crates/snipe-rules/src/pack.rs` is this table in code, and `scripts/package.py` reads it, so the engine and the release name the same packs on the same registries.
 
 Every preset in the table is in its pack's `snipe-pack.toml` and `presets/`. **The 23 Oxlint `correctness` ports with no corpus finding are in their pack's `recommended`** (W-192, the decider 2026-11-24, *"Go with the recommendation"*): ten in `js/recommended`, eleven in `react/recommended`, two in `ts/recommended`, each at `error` and each `preview`, so none is on by default until decision 9 promotes it. **The python pack's three opt-in presets** (W-192, 2026-11-17; B-048 and W-144's ruling R7): `py/strict` extends `py/recommended` with the rest of Ruff's stable rules at `warn` — every Ruff-ported rule no other `py/*` preset holds, apart from the `D` rules, the copyright-notice rule (a team's policy) and the options-only `py/missing-required-import`; Ruff's preview rules stay out; `py/pylint` is Pylint's own checkers, what it enables with no plugin loaded, at its categories (`E` error, `W` warn, `R` and `C` info) — its optional extensions are left out, as `js/jsdoc` and `js/sonarjs` hold only their source's recommended set; `py/pydocstyle` is the `D` rules as Ruff runs them with no convention set, at `warn`, without `D203` and `D213`, which contradict `D211` and `D212` (Ruff drops them when both are on). None is in `recommended` and `init` writes none. Each `<namespace>/project` preset is opt-in and turns on only that pack's `graph/*` rule, the one that reads the whole repository (W-26, 2026-10-24); `init` does not write it.
 
-**What you install depends on your repo.** A Python-only repo installs `snipe` and `snipe-rules-python`, plus `snipe-rules-data` if it wants `pyproject.toml`, YAML and Markdown checked, all from PyPI, and never touches npm. A React and TypeScript repo installs `snipe`, `@snipelint/rules-js`, `@snipelint/rules-ts`, `@snipelint/rules-react` and, likely, `@snipelint/rules-data` from npm. **What each registry leaves out:** a repo that installs only from npm gets no Python rules (`py/*`, `sec-py/*`), and one that installs only from PyPI gets no `ts/*`, `node/*`, `stencil/*`, `tanstack-query/*`, `redux-toolkit/*` or `sec-ts/*` rules (its TypeScript still gets the `js` rules that declare it, and `js/typescript`).
+**What you install depends on your repo.** A Python-only repo installs `snipe` and `snipelint-rules-python`, plus `snipelint-rules-data` if it wants `pyproject.toml`, YAML and Markdown checked, all from PyPI, and never touches npm. A React and TypeScript repo installs `snipe`, `@snipelint/rules-js`, `@snipelint/rules-ts`, `@snipelint/rules-react` and, likely, `@snipelint/rules-data` from npm. **What each registry leaves out:** a repo that installs only from npm gets no Python rules (`py/*`, `sec-py/*`), and one that installs only from PyPI gets no `ts/*`, `node/*`, `stencil/*`, `tanstack-query/*`, `redux-toolkit/*` or `sec-ts/*` rules (its TypeScript still gets the `js` rules that declare it, and `js/typescript`).
 
 ```mermaid
 flowchart LR
     E["engine: snipe<br/>(no rules)"] --> M["merged rule set"]
-    P1["first-party packs<br/>@snipelint/rules-* · snipe-rules-*"] --> M
+    P1["first-party packs<br/>@snipelint/rules-* · snipelint-rules-*"] --> M
     P2["team / third-party packs<br/>npm · PyPI · path"] --> M
     L[".snipe/rules/ (local)"] --> M
 ```
@@ -170,7 +170,7 @@ The research ([W-03](../archive/open/W-03-rule-packs.md)) found that porting the
    ```
 
    - **On npm,** the package *is* this folder.
-   - **On PyPI,** it is one pure `py3-none-any` wheel whose `snipe_rules_<name>` package holds this folder as package data.
+   - **On PyPI,** it is one pure `py3-none-any` wheel whose `snipelint_rules_<name>` package holds this folder as package data.
    - **Every published form holds the folder's files, byte for byte**, so a pack on both registries is the same on both. A pack has no code to execute and no dependencies.
    - **A preset** is `presets/<namespace>/<name>.toml`: an optional `description`, an optional `extends`, and a `[rules]` table, a severity or `{ severity, options }` per rule. Every rule its `[rules]` names is in the pack: the four core rules typescript-eslint switches on for TypeScript are `js/typescript` in `js`, not part of `ts/recommended` (2026-10-24), and each pack's starter conventions are its own `<namespace>/conventions`.
    - **A preset may ship scopes** (W-59, 2026-10-26): `[scope.<name>]` tables with `files`, `exclude`, `rules` and `remap`, the shapes of [SR-CONFIG](0110_config.md) decision 3a, each naming rules of its own pack and always with `files`. They are laid in front of the project's scopes in `extends` order, and a project scope of the same name extends them. `js/recommended` ships `tests` (`**/*.test.*`, `**/*.spec.*`), `stories` (`**/*.stories.*`) and `config` (`**/*.config.*`); `py/recommended` ships `tests` (`**/tests/**`, `**/test_*.py`, `**/*_test.py`). A scope sets no rule by itself: it is a name for the files, which a project fills in.
@@ -183,7 +183,7 @@ The research ([W-03](../archive/open/W-03-rule-packs.md)) found that porting the
      - **Component size** (W-132, ruled 2026-10-29): `react/size`, a new opt-in preset of the `react` pack, holds `react/component-max-lines` (200 lines; a component is a capitalised function that holds JSX, also inside `memo` and `forwardRef`, or a class extending `Component`), `react/max-props` (8; the keys the first parameter destructures or the members of its declared type in the same file, whichever is more) and `react/max-jsx-depth` (6; nesting counts through `{…}` and a callback does not reset it). Measures of the same `Size` native rule; `fix: manual`; `ignore_names` exempts a component.
    - **A data table** is `data/**/*.json`, named by its path under `data/` without `.json` (`data/globals/browser.json` is `globals/browser`).
 4. **Resolution.** First-party presets are named `snipe:<namespace>/<preset>` in `extends`, for example `snipe:js/recommended`.
-   - **A pack is first-party** when its manifest `name` is one of §1's: the npm name when the pack is on npm, else its PyPI name (`snipe-rules-python`).
+   - **A pack is first-party** when its manifest `name` is one of §1's: the npm name when the pack is on npm, else its PyPI name (`snipelint-rules-python`).
    - **Namespace to pack** is a fixed map in the engine:
      - `js` → `rules-js`; `ts` → `rules-ts`; `react` → `rules-react`; `node` → `rules-node`; `stencil` → `rules-stencil`;
      - `html` → `rules-html`;
@@ -196,7 +196,7 @@ The research ([W-03](../archive/open/W-03-rule-packs.md)) found that porting the
      - `next` → `rules-nextjs`; `django`, `fastapi`, `airflow`, `numpy`, `pandas`, `testing` → `rules-<the same name>` (W-139).
      - `tailwind` → `rules-tailwind` (W-145).
    - **Where the pack is found** — the folders, their order, the project `.venv` fallback and the `[packs]` keys that replace them — is [SR-PACK-LOOKUP](0118_pack-lookup.md), built in `crates/snipe-rules/src/search.rs` (W-155). The first folder holding the pack wins; both copies of one version are identical (decision 3). The language server completes a `snipe.toml`'s rule ids, presets and options from the packs that same search finds, and names each first-party pack it does not find with its install command, never guessing its ids (W-157, [SR-EDITOR](0114_editor.md) decision 9).
-   - **A missing pack stops the run:** exit 2, with an error naming every install command the pack has and every folder searched (SR-PACK-LOOKUP decision 8), for example `npm i -D @snipelint/rules-js` and `pip install snipe-rules-js`; a pack on one registry is named as that registry's only (`@snipelint/rules-ts, which is published on npm only`).
+   - **A missing pack stops the run:** exit 2, with an error naming every install command the pack has and every folder searched (SR-PACK-LOOKUP decision 8), for example `npm i -D @snipelint/rules-js` and `pip install snipelint-rules-js`; a pack on one registry is named as that registry's only (`@snipelint/rules-ts, which is published on npm only`).
 5. **One version, released together.** The engine, the twenty-seven packs and their providers (decision 19) carry one version and are published by one release job ([L6](0008_LAW-6-python-and-node-packages.md) decision 9).
    - Each pack's manifest declares `min_snipe`. An engine older than that refuses the pack, with an error naming the upgrade.
    - `snipe rules --why <id>` and the JSON output name the pack and version each rule came from.
@@ -205,12 +205,12 @@ The research ([W-03](../archive/open/W-03-rule-packs.md)) found that porting the
    - **Tailwind CSS** (W-145): `tailwind` when `package.json` depends on `tailwindcss`, `@tailwindcss/vite`, `@tailwindcss/postcss` or `@tailwindcss/cli`, or the repo holds a `tailwind.config.*` or a `.css` file that imports "tailwindcss"; from npm it installs `@snipelint/provider-tailwind` beside it (decision 19), and from PyPI it prints a `note:` that the provider is npm only.
    - **The schema line:** `snipe.toml` opens with `#:schema`, pointing at npm `snipelint`'s schema or at the PyPI release's ([SR-CONFIG](0110_config.md) decisions 6 and 8; W-157).
    - **How it installs:** it adds those packs as dev dependencies with the package manager the repo already uses: npm, pnpm, yarn or bun for a `package.json` repo; uv, pip or poetry for a `pyproject.toml` repo. A repo with both uses both — `rules-python` from PyPI, the other packs from npm — unless `--registry npm|pypi` picks one.
-   - **A pack the chosen registry does not publish** (§1) comes from the other registry when the repo uses that one too, or uses neither; otherwise — and always under `--registry` — it is left out, its presets are not written, and `init` prints a `note:` naming the registry it is on. An npm repo with a few Python files gets no `snipe:py/recommended` until `snipe-rules-python` is installed from PyPI.
+   - **A pack the chosen registry does not publish** (§1) comes from the other registry when the repo uses that one too, or uses neither; otherwise — and always under `--registry` — it is left out, its presets are not written, and `init` prints a `note:` naming the registry it is on. An npm repo with a few Python files gets no `snipe:py/recommended` until `snipelint-rules-python` is installed from PyPI.
    - **What it writes** (its text is `templates/init/`, [L10](0012_LAW-10-consumer-templates.md)): `extends` with each installed pack's `recommended` presets, and `js/typescript` when the repo has TypeScript ([SR-CONFIG](0110_config.md) decision 8). **What a fresh install turns on is a generated page**, [`docs/rules/defaults.md`](../docs/rules/defaults.md) and one `docs/rules/defaults/<pack>.md` per pack: every preset and every rule, on or off. *On* is a stable rule in a preset `init` writes, read from `crates/snipe-cli/src/init.rs`; a `preview` rule in one runs only with `preview = true` (decision 9). `scripts/rule-docs.py --check` holds it in CI.
    - **The optional Fux index package is never installed (W-34; [L6](0008_LAW-6-python-and-node-packages.md) decision 12).** Each pack has a companion, `<pack's name>-fux-index` on the pack's registry, holding a Fux index of its rules. `init` installs none, with or without a flag. **When the repo has a `.fux/` folder** it prints, after the install step and under every flag, the install command for the index package of each pack it chose and the `fux setup --index` line that pins it; **with no `.fux/` it prints nothing about Fux.** `init` only prints it, never runs it, and writes nothing about Fux to `snipe.toml` (`crates/snipe-cli/tests/fux_index.rs`).
    - **`--no-install`** prints the install commands instead of running them.
    - **`--agents`** writes the agent files after the packs are installed, so the per-language instructions list the packs' rules; under `--no-install` they wait for `snipe sync-agents` ([SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 7).
-   - **`--agents` also installs the skills package** (W-77, 2026-10-27): `@snipelint/skills` or `snipe-skills` at the binary's exact version, from the registry the repo uses, beside the packs; the agent files come from it ([SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 8). Under `--no-install` it must already be installed, or `init` refuses (exit 2) before writing anything.
+   - **`--agents` also installs the skills package** (W-77, 2026-10-27): `@snipelint/skills` or `snipelint-skills` at the binary's exact version, from the registry the repo uses, beside the packs; the agent files come from it ([SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 8). Under `--no-install` it must already be installed, or `init` refuses (exit 2) before writing anything.
    - **`--git-hooks`** installs the git hooks after everything above, and alone in a repo that already has a `snipe.toml`; it picks and installs no pack ([SR-CLI-MCP](0115_cli-and-mcp.md) decision 11).
    - **`--ci github`** (the check workflow, snipe's GitHub Action) and **`--ci github|gitlab --autofix …`** (the scheduled auto-fix PR) write their workflow the same way: after everything above, or alone in a configured repo, with no pack picked ([SR-CLI-MCP](0115_cli-and-mcp.md) decisions 12 and 12a).
    - **With no pack and no local rule,** `snipe check` reports one `snipe/no-rules` info diagnostic naming `snipe init`. The formatter works regardless ([L7](0009_LAW-7-linter-and-formatter.md)).
@@ -238,7 +238,7 @@ The research ([W-03](../archive/open/W-03-rule-packs.md)) found that porting the
 11. **Team and third-party packs** use the same layout and manifest (decision 3) and are resolved through `extends`:
     ```toml
     extends = [
-      "snipe:js/recommended",       # first-party, from @snipelint/rules-js or snipe-rules-js
+      "snipe:js/recommended",       # first-party, from @snipelint/rules-js or snipelint-rules-js
       "npm:@acme/snipe-rules",      # from node_modules
       "pypi:acme-snipe-rules",      # from the active Python environment
       "path:../shared/snipe-rules"  # monorepo or vendored
@@ -351,7 +351,7 @@ That's 34 rules: 9 auto, 11 suggest and 14 manual. **33 ship today** (all but `m
 - **Two `auto` Python rules are target-gated** (W-166, 2026-11-05): `py/lru-cache-with-maxsize-none` (`fix_target: { python: "3.9" }`) and `py/lru-cache-without-parameters` (`"3.8"`) are `auto` only where the file's Python target meets it, `suggest` elsewhere ([SR-RULE-FORMAT](0112_rule-format.md) decision 2c).
 - **Fourteen `auto` rules wait for `snipe fix`** (W-166, 2026-11-05): `js/no-unused-labels`, `js/regexp-no-unused-capturing-group`, `js/no-debugger`, `js/no-empty-static-block`, `py/unused-annotation`, `py/format-unused-named-argument`, `py/format-unused-positional-argument`, `py/percent-format-unused-named-argument`, `py/empty-type-checking-block`, `py/f-string-missing-placeholders`, `py/empty-comment`, `css/no-empty-block`, `css/comment-no-empty` and `scss/double-slash-comment-empty` carry `on_edit: false` ([SR-RULE-FORMAT](0112_rule-format.md) decision 2b), each with its `fix_reason:`.
 - **`snipe` installed alone lints nothing.** It formats every language and reports `snipe/no-rules`. `snipe init` is the documented path, and `snipe-setup` follows it ([SR-AGENT-SURFACES](0102_agent-surfaces.md)).
-- **Each release publishes forty-nine packages:** on npm, `snipe`, the eight `@snipelint/cli-*` binary packages, twenty packs and the provider (thirty); on PyPI, `snipe` and eighteen packs (nineteen). That is 56 files — 30 npm tarballs and 26 wheels — because PyPI's `snipe` is eight platform wheels. One failed publish fails the release ([L6](0008_LAW-6-python-and-node-packages.md) decision 9).
+- **Each release publishes forty-nine packages:** on npm, `snipe`, the eight `@snipelint/cli-*` binary packages, twenty packs and the provider (thirty); on PyPI, `snipelint` and eighteen packs (nineteen). That is 56 files — 30 npm tarballs and 26 wheels — because PyPI's `snipe` is eight platform wheels. One failed publish fails the release ([L6](0008_LAW-6-python-and-node-packages.md) decision 9).
 - **`@snipelint/rules-python@0.1.0` and `@snipelint/rules-js@0.1.0` predate the split** (the first npm publish, 2026-10-24, W-29): `rules-python` is unpublished from npm by hand, and 0.2.0 is the first release in this layout ([W-31](../archive/open/W-31-registry-pack-split.md)).
 - **A repo carries only its ecosystems' rules and data tables.** A Python-only repo stays on PyPI ([L3](0005_LAW-3-languages.md) decision 2).
 - **Rules still update with engine releases** (one version). Engine and rules can't drift, which was the reason for embedding them in the first version: `min_snipe` and the native-id check keep that guarantee.

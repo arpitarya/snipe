@@ -28,7 +28,7 @@ for p in js ts react node stencil html css scss css-modules data tanstack-query 
   ln -s "$OLDPWD/snipe/packs/$p" "node_modules/@snipelint/rules-$p"
 done
 for p in python security-python django fastapi airflow numpy pandas; do
-  ln -s "$OLDPWD/snipe/packs/$p" ".snipe-packs/snipe_rules_${p//-/_}"
+  ln -s "$OLDPWD/snipe/packs/$p" ".snipe-packs/snipelint_rules_${p//-/_}"
 done
 export SNIPE_SITE_PACKAGES="$PWD/.snipe-packs"
 
@@ -47,7 +47,7 @@ Planned for the first release, and not published yet:
 
 ```bash
 npx snipelint init      # Node projects: installs @snipelint/rules-* as dev dependencies
-uvx snipe init      # Python projects: installs snipe-rules-* with your package manager
+uvx --from snipelint snipe init      # Python projects: installs snipelint-rules-* with your package manager
 ```
 
 The npm and PyPI packages will be the same engine and give byte-identical output.
@@ -132,7 +132,7 @@ extends = [
   "snipe:js/recommended",
   "snipe:js/typescript",      # the core rules typescript-eslint switches on
   "snipe:ts/recommended",     # @snipelint/rules-ts, on npm
-  "snipe:py/recommended",     # snipe-rules-python, on PyPI
+  "snipe:py/recommended",     # snipelint-rules-python, on PyPI
   "snipe:js/conventions",     # opt-in house style
 ]
 preview = true                  # every rule is preview in 0.3.0
@@ -250,7 +250,7 @@ files = ["legacy/**"]
 targets = { python = "3.8" }                         # a scope's is over [targets]; a rule entry's `targets` over both
 ```
 
-Browsers are `chrome`, `edge`, `firefox`, `safari`, `ios_saf` and `samsung`. A `browserslist` in `package.json` or `.browserslistrc` counts only when every query is `<browser> >= <version>`. CSS prefix and colour-notation fixes also need snipe's browser-support table, an optional package: `npm install -D @snipelint/data-browsers` or `pip install snipe-data-browsers`; a feature it has no row for stays a suggestion. `snipe config --print` shows `targets.python` and `targets.browsers` with their source; `snipe migrate ruff` copies Ruff's `target-version` ([SR-CONFIG](records/0110_config.md) decision 11f).
+Browsers are `chrome`, `edge`, `firefox`, `safari`, `ios_saf` and `samsung`. A `browserslist` in `package.json` or `.browserslistrc` counts only when every query is `<browser> >= <version>`. CSS prefix and colour-notation fixes also need snipe's browser-support table, an optional package: `npm install -D @snipelint/data-browsers` or `pip install snipelint-data-browsers`; a feature it has no row for stays a suggestion. `snipe config --print` shows `targets.python` and `targets.browsers` with their source; `snipe migrate ruff` copies Ruff's `target-version` ([SR-CONFIG](records/0110_config.md) decision 11f).
 
 ### Saying why a rule is off
 
@@ -377,7 +377,7 @@ modules_convention = "camelCase"     # css-loader's localsConvention: .btn-prima
 
 ### Spelling
 
-`snipe init` adds the spell pack (`@snipelint/rules-spell`, `snipe-rules-spell`) and `snipe:spell/recommended`, which fixes known typos in comments, docs, prose strings, names and keys; `--no-spell` leaves it out. Its rules are `preview`, so they run once `preview = true` is set. `snipe:spell/strict` adds the dictionary check, `spell/unknown-word`. The words a project accepts are in two places, merged and compared case-insensitively:
+`snipe init` adds the spell pack (`@snipelint/rules-spell`, `snipelint-rules-spell`) and `snipe:spell/recommended`, which fixes known typos in comments, docs, prose strings, names and keys; `--no-spell` leaves it out. Its rules are `preview`, so they run once `preview = true` is set. `snipe:spell/strict` adds the dictionary check, `spell/unknown-word`. The words a project accepts are in two places, merged and compared case-insensitively:
 
 ```toml
 [spell]
@@ -500,7 +500,7 @@ The rule file itself is shown in the [README](README.md#a-rule-is-one-markdown-f
 - **`snipe mcp`** is an MCP server over stdio. An agent calls `rules_for_path` before writing, `check_snippet` on a draft, `explain_rule` on a finding, and `format_snippet` for the exact bytes `fix` would write.
 - **The same answer from the CLI:** `snipe rules --for src/math.ts`.
 - **Only what is specific to this repo:** `brief_for_task` (MCP) or `snipe brief --for src/math.ts [--format json]` lists this repo's own rules, the pack rules your config sets options for, the rules with baseline entries or other exceptions under those paths, and the security rules whose fix is `manual` — then one line counting the standard rules left, which the agent already knows from ESLint or Ruff ([SR-CLI-MCP](records/0115_cli-and-mcp.md) decision 14).
-- **The agent files come from the skills package**, installed beside snipe at the same version: `npm i -D @snipelint/skills` or `pip install snipe-skills` (`uv add --dev snipe-skills`). It depends on that exact `snipe`, and snipe itself carries no agent file; without it, or at another version, `init --agents` and `sync-agents` stop with exit 2 and the install line. `SNIPE_SKILLS=<folder>` points at a copy elsewhere.
+- **The agent files come from the skills package**, installed beside snipe at the same version: `npm i -D @snipelint/skills` or `pip install snipelint-skills` (`uv add --dev snipelint-skills`). It depends on that exact `snipe`, and snipe itself carries no agent file; without it, or at another version, `init --agents` and `sync-agents` stop with exit 2 and the install line. `SNIPE_SKILLS=<folder>` points at a copy elsewhere.
 - **`snipe init --agents claude,codex,copilot,kiro,cowork`** installs it with the packs and writes each agent's instruction files, skills, MCP registration and hook from it and your rules; `snipe sync-agents` rewrites them when the rules change, and `--check` reports drift ([SR-AGENT-SURFACES](records/0102_agent-surfaces.md)).
 
 ### While: the edit is checked before it reaches disk

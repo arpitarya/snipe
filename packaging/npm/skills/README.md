@@ -8,7 +8,7 @@ snipe at the same version.
 | registry | install |
 |---|---|
 | npm | `npm i -D @snipelint/skills` |
-| PyPI | `pip install snipe-skills` or `uv add --dev snipe-skills` |
+| PyPI | `pip install snipelint-skills` or `uv add --dev snipelint-skills` |
 
 It depends on `snipelint` at exactly its own version, so one install brings the
 engine the skills were written for. The snipe binary carries none of these
@@ -22,9 +22,9 @@ snipe sync-agents                         # rewrite the agent files from this pa
 ```
 
 snipe looks for it in `node_modules/@snipelint/skills` from the project upwards,
-then `snipe_skills/` in the project's Python environment (`$VIRTUAL_ENV`, else
+then `snipelint_skills/` in the project's Python environment (`$VIRTUAL_ENV`, else
 `.venv/`), then beside the snipe binary itself (a `pipx` or `uvx` install).
 `SNIPE_SKILLS=<folder>` names another place.
 
 The files are `templates/agents/` of the snipe repository, byte for byte, plus
-`snipe-skills.json`, which names the version. MIT licensed.
+`snipelint-skills.json`, which names the version. MIT licensed.

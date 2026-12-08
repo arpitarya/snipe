@@ -33,7 +33,7 @@ ball: arpit
 | 4 | L6, SR-RULE-PACKS, SR-PACKAGES and the records that describe the touched files amended | the records say what the tree does | ✅ 2026-10-24 |
 | 5 | Arpit unpublishes `@snipelint/rules-python` from npm **before 2026-10-27 03:18 IST** (the 72-hour window) | npm carries no Python pack | ✅ 2026-10-24 13:43 IST: deleted on npmjs.com after Arpit's 2FA; the registry answers 404 |
 | 6 | Arpit commits and pushes; CI goes green on `main` (W-24) | a `dist` in the new layout | ⏳ Arpit |
-| 7 | 0.2.0: `version.py --set 0.2.0`, CI green, then the first hand publish of `@snipelint/rules-ts`, `-react`, `-node`, `-stencil` from that `dist`, `npm-trust.sh`, and the PyPI pending publishers incl. `snipe-rules-react` (W-30) | the first release in this layout, on both registries | 🟡 2026-10-25: bumped (`f40b2e6`), pushed; CI run 40189751330 on `f33b772`, every job green (perf with the seven budgets); its `dist` passes `package.py check` (19 npm, 14 wheels at 0.2.0), `law-gate.py` and `SHA256SUMS`. npm: the two new names published by hand and all 19 npm names bound to `publish.yml` (`npm trust list`, 2026-10-25; `rules-ts`, `-react`, `-node`, `-stencil` had never been bound). Left, Arpit's: PyPI (W-30), then `gh release create v0.2.0` from `main` (ruled 2026-10-25) |
+| 7 | 0.2.0: `version.py --set 0.2.0`, CI green, then the first hand publish of `@snipelint/rules-ts`, `-react`, `-node`, `-stencil` from that `dist`, `npm-trust.sh`, and the PyPI pending publishers incl. `snipelint-rules-react` (W-30) | the first release in this layout, on both registries | 🟡 2026-10-25: bumped (`f40b2e6`), pushed; CI run 40189751330 on `f33b772`, every job green (perf with the seven budgets); its `dist` passes `package.py check` (19 npm, 14 wheels at 0.2.0), `law-gate.py` and `SHA256SUMS`. npm: the two new names published by hand and all 19 npm names bound to `publish.yml` (`npm trust list`, 2026-10-25; `rules-ts`, `-react`, `-node`, `-stencil` had never been bound). Left, Arpit's: PyPI (W-30), then `gh release create v0.2.0` from `main` (ruled 2026-10-25) |
 
 **Arpit, 2026-10-24:** *"All the packages aren't needed to be published in npm or PyPI repo. The ones that are going to be used in npm and the ones that are going to be used in PyPI should only be published."* Then: *"in js have js, node, stencil as separate packs; in pypi have js, react as separate packs and remove ts, node and stencil from pypi"*, html kept on npm, and *"implement everything"*.
 
@@ -56,7 +56,7 @@ python3 scripts/package.py check dist && python3 scripts/law-gate.py dist
 # 3 · first hand publish of the two names npm has never seen (npm binds trust only to an existing package)
 cd dist/npm && for t in snipelint-rules-tanstack-query-0.2.0.tgz snipelint-rules-redux-toolkit-0.2.0.tgz; do npm publish "$t" --access public; done && cd ../..
 bash scripts/npm-trust.sh
-# 4 · PyPI first (RELEASING.md step 4, W-30): twine upload dist/pypi/snipe_rules_*.whl, then a trusted publisher on each; then the release publishes the rest
+# 4 · PyPI first (RELEASING.md step 4, W-30): twine upload dist/pypi/snipelint_rules_*.whl, then a trusted publisher on each; then the release publishes the rest
 gh release create v0.2.0 --title "v0.2.0 — packs per registry" --notes "<what changed>"
 ```
 

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-data` (npm) · `snipe-rules-data` (PyPI) |
+| **Pack** | `@snipelint/rules-data` (npm) · `snipelint-rules-data` (PyPI) |
 | **Languages** | JSON |
 | **Turned on by** | `snipe:data/recommended` at `error` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-data
-pip install snipe-rules-data
+pip install snipelint-rules-data
 ```
 
 **Then extend a preset that turns it on** — `snipe:data/recommended` sets it to `error`:

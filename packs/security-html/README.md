@@ -1,12 +1,12 @@
-# `@snipelint/rules-security-html` · `snipe-rules-security-html`
+# `@snipelint/rules-security-html` · `snipelint-rules-security-html`
 
 snipe's HTML security rules (CSP, mixed content, iframes, forms, template sinks) — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm as `@snipelint/rules-security-html` and on PyPI as
-`snipe-rules-security-html`. Its presets **extend** `snipe:html/security`,
+`snipelint-rules-security-html`. Its presets **extend** `snipe:html/security`,
 so the html pack's five security rules (`html/require-sri`,
 `html/target-blank-rel`, `html/no-inline-script`, `html/autocomplete-password`,
 `html/meta-refresh`) run without being copied here; it needs the html pack
-(`@snipelint/rules-html` or `snipe-rules-html`) installed beside it.
+(`@snipelint/rules-html` or `snipelint-rules-html`) installed beside it.
 
 ```toml
 # snipe.toml

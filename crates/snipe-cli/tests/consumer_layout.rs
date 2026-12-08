@@ -103,9 +103,9 @@ fn snipe(cwd: &Path, args: &[&str]) -> (i32, String) {
 /// it adds no path to its tree: `templates/agents/` and its manifest.
 fn skills_package() -> PathBuf {
     let d = std::env::temp_dir().join(format!("snipe-layout-skills-{}", std::process::id()));
-    if !d.join("snipe-skills.json").is_file() {
+    if !d.join("snipelint-skills.json").is_file() {
         copy_dir(&repo_root().join("templates/agents"), &d);
-        fs::write(d.join("snipe-skills.json"), format!("{{\"name\": \"snipe-skills\", \"version\": \"{}\"}}\n", env!("CARGO_PKG_VERSION"))).unwrap();
+        fs::write(d.join("snipelint-skills.json"), format!("{{\"name\": \"snipelint-skills\", \"version\": \"{}\"}}\n", env!("CARGO_PKG_VERSION"))).unwrap();
     }
     d
 }
@@ -162,7 +162,7 @@ fn the_tree_reads_from_the_record() {
     assert_eq!(class(".mcp.json"), Some("generated"));
     assert_eq!(class(".claude/skills/snipe/SKILL.md"), Some("generated"));
     assert_eq!(class("node_modules/@snipelint/rules-js/snipe-pack.toml"), Some("installed"));
-    assert_eq!(class(".venv/lib/python3.12/site-packages/snipe_rules_js/x"), Some("installed"));
+    assert_eq!(class(".venv/lib/python3.12/site-packages/snipelint_rules_js/x"), Some("installed"));
     assert_eq!(class("src/app.ts"), Some("your code"));
     assert_eq!(class("Makefile"), None);
     assert_eq!(class(".snipe/secrets.txt"), None);
@@ -176,7 +176,7 @@ fn init_writes_only_the_paths_the_consumer_layout_lists() {
     assert_eq!(code, 0, "{out}");
     // What `npm install -D @snipelint/rules-…` would put in place: the
     // Python pack is PyPI-only, so this npm repo's init leaves it out.
-    assert!(out.contains("note: snipe-rules-python is published on PyPI only"), "{out}");
+    assert!(out.contains("note: snipelint-rules-python is published on PyPI only"), "{out}");
     for pack in ["data", "deps", "js", "spell", "ts"] {
         copy_dir(&repo_root().join("packs").join(pack), &d.join("node_modules/@snipelint").join(format!("rules-{pack}")));
     }

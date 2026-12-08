@@ -76,7 +76,7 @@ def check() -> int:
 
 
 def fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "snipe-data-browsers-check"})
+    req = urllib.request.Request(url, headers={"User-Agent": "snipelint-data-browsers-check"})
     with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 - fixed vendor URLs
         return r.read().decode("utf-8", "replace")
 

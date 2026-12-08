@@ -1,12 +1,12 @@
 //! snipe's confusables table, the data package `@snipelint/data-confusables` /
-//! `snipe-data-confusables` (L6 decision 15; L11 D-54; W-182): the non-ASCII
+//! `snipelint-data-confusables` (L6 decision 15; L11 D-54; W-182): the non-ASCII
 //! characters Unicode's `confusables.txt` lists as easy to mistake for one
 //! ASCII character, with that character and the two names. Optional: without
 //! it `py/ambiguous-unicode-character-{string,docstring,comment}` report
 //! nothing.
 //!
 //! Found where packs are found (SR-PACK-LOOKUP): `node_modules/@snipelint/
-//! data-confusables/`, or `<site-packages>/snipe_data_confusables/`, holding
+//! data-confusables/`, or `<site-packages>/snipelint_data_confusables/`, holding
 //! `data/confusables.json`; in a checkout of this repository also
 //! `data-packages/confusables/` (under the project root, or `EngineOptions::
 //! data_packages`, which the rule tester sets). Read from disk only (L5), once per run, and
@@ -23,7 +23,7 @@ use std::sync::Arc;
 pub const TABLE_FILE: &str = "data/confusables.json";
 /// The npm package and the PyPI distribution.
 pub const NPM_NAME: &str = "@snipelint/data-confusables";
-pub const PYPI_NAME: &str = "snipe-data-confusables";
+pub const PYPI_NAME: &str = "snipelint-data-confusables";
 /// The table schemas this engine reads.
 pub const SCHEMAS: &[u64] = &[1];
 

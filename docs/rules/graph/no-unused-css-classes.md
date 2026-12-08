@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipelint/rules-css` (npm) · `snipe-rules-css` (PyPI) |
+| **Pack** | `@snipelint/rules-css` (npm) · `snipelint-rules-css` (PyPI) |
 | **Languages** | CSS |
 | **Turned on by** | `snipe:css/project` at `warn` |
 | **Severity when named without one** | `warn` |
@@ -33,7 +33,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 
 ```bash
 npm install --save-dev @snipelint/rules-css
-pip install snipe-rules-css
+pip install snipelint-rules-css
 ```
 
 **Then extend a preset that turns it on** — `snipe:css/project` sets it to `warn`:

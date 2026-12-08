@@ -81,7 +81,7 @@ pub fn learn(start: &Path) -> Result<Learned, String> {
     root.raw.rules.insert(RULE.into(), RuleSetting::Severity("warn".into()));
     let file = config.spell_words_file();
     let options = EngineOptions { rules: Some(vec![RULE.into()]), no_cache: true, ..EngineOptions::from_env() };
-    let mut project = Project::from_config(config, options).map_err(|e| format!("{e}\n`spell learn` needs the spell pack: install @snipelint/rules-spell or snipe-rules-spell"))?;
+    let mut project = Project::from_config(config, options).map_err(|e| format!("{e}\n`spell learn` needs the spell pack: install @snipelint/rules-spell or snipelint-rules-spell"))?;
     let report = project.check(&[]).map_err(|e| e.to_string())?;
     let data = project.rules.get(RULE).map(|r| r.data.clone()).unwrap_or_default();
 

@@ -1,7 +1,7 @@
-# `snipe-rules-security-python`
+# `snipelint-rules-security-python`
 
 snipe's Python security rules (Bandit's set, Django, Flask, FastAPI, ML loaders) — one of snipe's first-party rule packs
-([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as `snipe-rules-security-python` (L6 decision 11).
+([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on PyPI only, as `snipelint-rules-security-python` (L6 decision 11).
 
 ```toml
 # snipe.toml
