@@ -55,10 +55,10 @@ try {
   // the binary: out of the linux-x64-gnu CLI tarball of the same run (L6 decision 2)
   const unpack = join(work, "bin");
   sh("mkdir", ["-p", unpack]);
-  sh("tar", ["-xzf", tgz("snipe-cli-linux-x64-gnu"), "-C", unpack]);
+  sh("tar", ["-xzf", tgz("snipelint-cli-linux-x64-gnu"), "-C", unpack]);
   const binary = join(unpack, "package", "snipe");
   if (!existsSync(binary)) throw new Error(`no binary at ${binary}`);
-  sh("npm", ["install", "--no-audit", "--no-fund", "--no-package-lock", tgz(`snipe-${host.plugin}`), tgz("snipe-rules-js")], { cwd: app });
+  sh("npm", ["install", "--no-audit", "--no-fund", "--no-package-lock", tgz(`snipelint-${host.plugin}`), tgz("snipelint-rules-js")], { cwd: app });
   const env = { ...process.env, SNIPE_BINARY: binary, SNIPE_CACHE_DIR: join(work, "cache"), NEXT_TELEMETRY_DISABLED: "1", FORCE_COLOR: "0", CI: "1" };
 
   let out = "";
