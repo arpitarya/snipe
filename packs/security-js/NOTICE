@@ -1,4 +1,4 @@
-@snipe/rules-security-js · snipe-rules-security-js
+@snipelint/rules-security-js · snipe-rules-security-js
 
 Every rule in this pack is written for snipe. Rules whose `ported_from:` names a
 source reimplement the documented behaviour of that rule; no source code, pattern or

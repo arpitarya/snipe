@@ -25,7 +25,7 @@ ball: arpit
 
 **Arpit, 2026-10-20:** *"It shouldn't be like that, okay, after I have written the code, then you go ahead and fix it. Well, that should be there, but even while writing the code, if it can tell AI agents that this is how you should write it, that's even better. … can we use Fux for it since it is already doing most of it"*
 
-**Arpit, 2026-10-25 (voice), on the Fux layer:** the package author builds the index — *"rather than Fux trying to re-ingest it, it can search through multiple indexes … one Fux index present at the root of a project … another index present inside node modules package"* — and snipe ships it as *"a separate package for Fux index. It shouldn't be added as a default one"*, `@snipe/rules-js-fux-index`, on *"NPM as well as PyPI"*. So: **neither A nor B below** — the Fux half is Fux's item 298 and snipe's W-34; the before/while/after story is W-35.
+**Arpit, 2026-10-25 (voice), on the Fux layer:** the package author builds the index — *"rather than Fux trying to re-ingest it, it can search through multiple indexes … one Fux index present at the root of a project … another index present inside node modules package"* — and snipe ships it as *"a separate package for Fux index. It shouldn't be added as a default one"*, `@snipelint/rules-js-fux-index`, on *"NPM as well as PyPI"*. So: **neither A nor B below** — the Fux half is Fux's item 298 and snipe's W-34; the before/while/after story is W-35.
 
 **Model:** Cowork — research; step 2's prototype may hand to Claude Code once step 1 is done.
 
@@ -79,7 +79,7 @@ An agent learns snipe's rules **at three moments**, and the first two are new:
 - **A — committed**, like every other Fux source: the consumer repo carries index statistics for the pack (never its text, Fux L3), and they change on every pack upgrade.
 - **B — local only** (proposed): package sources are indexed into gitignored `.fux/runtime/` after install, and a query merges that local segment with the committed index. The consumer repo carries **zero** pack-derived bytes, only the purl line. Costs a new Fux design: a merged two-segment query whose document statistics stay deterministic for a given pinned install.
 
-**F1–F3 are a Fux feature — now Fux item 298** (2026-10-25); F4 moves to W-34. They need a Fux SR and the decider's sign-off in Fux's own queue, and they are generic (any package that ships docs), not snipe-specific. **Until they land**, a repo can list `node_modules/@snipe/rules-js/rules` as a plain dir. That works for npm but pins nothing.
+**F1–F3 are a Fux feature — now Fux item 298** (2026-10-25); F4 moves to W-34. They need a Fux SR and the decider's sign-off in Fux's own queue, and they are generic (any package that ships docs), not snipe-specific. **Until they land**, a repo can list `node_modules/@snipelint/rules-js/rules` as a plain dir. That works for npm but pins nothing.
 
 ## Why not build this inside Fux
 

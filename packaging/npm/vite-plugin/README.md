@@ -1,4 +1,4 @@
-# @snipe/vite-plugin
+# @snipelint/vite-plugin
 
 snipe's findings while `vite` runs. It never lints itself: it runs the
 `snipe` binary (`snipe check --watch --format json`), so a finding is the
@@ -6,7 +6,7 @@ same one `snipe check` prints.
 
 ```js
 // vite.config.js
-import snipe from "@snipe/vite-plugin";
+import snipe from "@snipelint/vite-plugin";
 export default { plugins: [snipe()] };
 ```
 

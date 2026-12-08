@@ -21,7 +21,7 @@ branding:
 inputs:
   version:
     description: The snipe version to install, exact. The default is the version of this Action's tag.
-    default: '0.5.1' # scripts/version.py writes this line
+    default: '0.6.0' # scripts/version.py writes this line
   registry:
     description: Where to install snipe from — `npm` (needs Node, on every hosted runner) or `pypi` (into a venv of its own).
     default: npm

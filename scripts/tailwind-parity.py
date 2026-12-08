@@ -79,11 +79,11 @@ def files_of(corpus: pathlib.Path) -> list[pathlib.Path]:
 
 def link_tools(work: pathlib.Path, tools: pathlib.Path) -> None:
     nm = work / "node_modules"
-    (nm / "@snipe").mkdir(parents=True)
+    (nm / "@snipelint").mkdir(parents=True)
     for name in ("prettier", "prettier-plugin-tailwindcss", "tailwindcss"):
         (nm / name).symlink_to(tools / "node_modules" / name)
-    (nm / "@snipe" / "provider-tailwind").symlink_to(ROOT / "packaging" / "npm" / "provider-tailwind")
-    (nm / "@snipe" / "rules-tailwind").symlink_to(ROOT / "packs" / "tailwind")
+    (nm / "@snipelint" / "provider-tailwind").symlink_to(ROOT / "packaging" / "npm" / "provider-tailwind")
+    (nm / "@snipelint" / "rules-tailwind").symlink_to(ROOT / "packs" / "tailwind")
 
 
 def main() -> int:

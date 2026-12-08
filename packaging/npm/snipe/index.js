@@ -1,6 +1,6 @@
 // snipe on npm: find the platform binary and run it (SR-PACKAGES decision 3).
 // No dependencies; the binary is one of the eight optionalDependencies
-// `@snipe/cli-<os>-<arch>`, of which npm installs exactly one.
+// `@snipelint/cli-<os>-<arch>`, of which npm installs exactly one.
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 
@@ -39,10 +39,10 @@ export function binaryPath() {
   }
   const exe = process.platform === "win32" ? "snipe.exe" : "snipe";
   try {
-    return require.resolve(`@snipe/cli-${key}/${exe}`);
+    return require.resolve(`@snipelint/cli-${key}/${exe}`);
   } catch {
     throw new Error(
-      `snipe: @snipe/cli-${key} is not installed. It is an optional dependency of snipe — ` +
+      `snipe: @snipelint/cli-${key} is not installed. It is an optional dependency of snipe — ` +
         `reinstall without --no-optional / --omit=optional.`,
     );
   }

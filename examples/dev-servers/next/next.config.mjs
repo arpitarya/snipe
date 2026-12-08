@@ -1,3 +1,3 @@
-import { withSnipe } from "@snipe/next";
+import { withSnipe } from "@snipelint/next";
 
 export default withSnipe({});

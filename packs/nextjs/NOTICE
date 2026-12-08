@@ -1,4 +1,4 @@
-@snipe/rules-nextjs
+@snipelint/rules-nextjs
 
 The rules are reimplementations written for snipe. Their `ported_from:` fields
 name the @next/eslint-plugin-next 16.4.3 rules (https://github.com/vercel/next.js,

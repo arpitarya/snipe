@@ -12,7 +12,7 @@ A class is written in the form the project's Tailwind CSS calls canonical: `p-4`
 
 **Why:** The canonical form names the theme value, and two spellings of one class make the same style look different.
 
-It reads the class table `@snipe/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
+It reads the class table `@snipelint/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
 
 ```snipe
 native: tailwind/enforces-canonical-classname

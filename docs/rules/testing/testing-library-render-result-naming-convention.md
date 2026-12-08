@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-testing` (npm) |
+| **Pack** | `@snipelint/rules-testing` (npm) |
 | **Languages** | JavaScript, JSX, TSX |
 | **Turned on by** | `snipe:testing/testing-library` at `warn` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-testing
+npm install --save-dev @snipelint/rules-testing
 ```
 
 **Then extend a preset that turns it on** — `snipe:testing/testing-library` sets it to `warn`:

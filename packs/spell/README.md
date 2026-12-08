@@ -1,4 +1,4 @@
-# @snipe/rules-spell
+# @snipelint/rules-spell
 
 snipe's spell checker — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)), on npm and PyPI
@@ -18,7 +18,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
 ```sh
-npm i -D @snipe/rules-spell      # or
+npm i -D @snipelint/rules-spell      # or
 pip install snipe-rules-spell
 ```
 

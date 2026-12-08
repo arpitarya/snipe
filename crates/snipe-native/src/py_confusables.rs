@@ -5,7 +5,7 @@
 //! A non-ASCII character Unicode lists as easy to mistake for one ASCII
 //! character (Cyrillic `а` for `a`, `’` for `'`) is reported in a string, in
 //! a docstring or in a comment, with the ASCII character as the suggestion.
-//! The table is the data package `@snipe/data-confusables` (L6 decision 15;
+//! The table is the data package `@snipelint/data-confusables` (L6 decision 15;
 //! L11 D-54), asked for through `FileContext::data_table`: a file with only
 //! ASCII text never asks, and without the package the rules report nothing.
 //!

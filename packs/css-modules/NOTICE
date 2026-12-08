@@ -1,4 +1,4 @@
-@snipe/rules-css-modules
+@snipelint/rules-css-modules
 
 The rules are reimplementations written for snipe. Their `ported_from:` fields
 name the eslint-plugin-css-modules rules (https://github.com/atfzl/eslint-plugin-css-modules,

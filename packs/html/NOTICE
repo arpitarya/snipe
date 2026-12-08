@@ -1,4 +1,4 @@
-@snipe/rules-html / snipe-rules-html
+@snipelint/rules-html / snipe-rules-html
 
 data/html/elements.json is derived from the html5 element metadata of
 html-validate, version 11.16.4, https://html-validate.org — Copyright (c) 2017

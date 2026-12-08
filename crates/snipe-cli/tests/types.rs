@@ -55,7 +55,7 @@ fn project(name: &str, ts: Option<&Path>) -> PathBuf {
     let d = std::env::temp_dir().join(format!("snipe-types-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&d);
     copy_dir(&repo().join("fixtures/types"), &d);
-    copy_dir(&repo().join("packs/ts"), &d.join("node_modules/@snipe/rules-ts"));
+    copy_dir(&repo().join("packs/ts"), &d.join("node_modules/@snipelint/rules-ts"));
     if let Some(ts) = ts {
         std::os::unix::fs::symlink(ts, d.join("node_modules/typescript")).unwrap();
     }

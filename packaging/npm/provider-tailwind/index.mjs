@@ -1,4 +1,4 @@
-// @snipe/provider-tailwind — builds the `tailwind` pack's class table from
+// @snipelint/provider-tailwind — builds the `tailwind` pack's class table from
 // the Tailwind CSS installed in the project (SR-RULE-PACKS decision 19,
 // SR-ARCHITECTURE decision 28a). snipe's engine runs this file with Node:
 // one JSON request on stdin, one JSON answer on stdout, then it exits.
@@ -22,7 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const PROTOCOL = 1;
-const NAME = "@snipe/provider-tailwind";
+const NAME = "@snipelint/provider-tailwind";
 const SELF_DIR = path.dirname(new URL(import.meta.url).pathname);
 
 function readStdin() {

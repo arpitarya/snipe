@@ -1,5 +1,5 @@
-// @snipe/next — `withSnipe(nextConfig)` (W-49).
-// Under webpack the config gets @snipe/webpack-plugin's behaviour on the
+// @snipelint/next — `withSnipe(nextConfig)` (W-49).
+// Under webpack the config gets @snipelint/webpack-plugin's behaviour on the
 // client compile. Turbopack has no webpack-plugin API, so there the watcher runs
 // beside `next dev` and prints to the terminal, and `next build` runs one
 // `check --profile ci` before it starts.

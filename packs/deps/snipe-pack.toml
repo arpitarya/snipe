@@ -1,5 +1,5 @@
-name = "@snipe/rules-deps"
-version = "0.5.1"
+name = "@snipelint/rules-deps"
+version = "0.6.0"
 min_snipe = "0.4.0"
 languages = ["json", "yaml", "toml"]
 presets = ["deps/recommended"]

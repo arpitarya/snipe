@@ -1,8 +1,8 @@
-# @snipe/rules-tailwind
+# @snipelint/rules-tailwind
 
 snipe's Tailwind CSS rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm as
-`@snipe/rules-tailwind` and on PyPI as `snipe-rules-tailwind`, the same
+`@snipelint/rules-tailwind` and on PyPI as `snipe-rules-tailwind`, the same
 files on both. Its rules use the namespace `tailwind`.
 
 ```toml
@@ -20,7 +20,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 Three rules — `no-unknown-classes`, `no-conflicting-classes` and
 `enforces-canonical-classname` — and the formatter's class sorting read a class
 table. The pack holds no copy of Tailwind's classes or order: the table is built
-from **the project's own `tailwindcss`** by `@snipe/provider-tailwind`, an npm
+from **the project's own `tailwindcss`** by `@snipelint/provider-tailwind`, an npm
 package this pack depends on (pinned to the same version) and names in its
 manifest (`providers`). snipe runs it with Node and keeps the table in its
 cache until Tailwind, its stylesheet or the provider changes.

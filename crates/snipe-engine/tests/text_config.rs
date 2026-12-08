@@ -44,8 +44,8 @@ fn repo(name: &str, native: &str) -> Repo {
     let rule = format!(
         "---\nid: {id}\ntitle: test rule\nlanguages: [json]\nfix: manual\nfix_reason: test\nfix_exception: value\nstability: stable\n---\n\nSummary.\n\n**Why:** test.\n\n```snipe\nnative: test/{native}\n```\n\n## How to fix\n\n1. Make them agree.\n\n## Examples\n\n### JSON\n\n#### Don't\n\n```json\n{{}}\n```\n\n#### Do\n\n```json\n{{}}\n```\n"
     );
-    let dir = "node_modules/@snipe/rules-data";
-    r.file(&format!("{dir}/snipe-pack.toml"), "name = \"@snipe/rules-data\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"json\"]\npresets = [\"data/recommended\"]\n");
+    let dir = "node_modules/@snipelint/rules-data";
+    r.file(&format!("{dir}/snipe-pack.toml"), "name = \"@snipelint/rules-data\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"json\"]\npresets = [\"data/recommended\"]\n");
     r.file(&format!("{dir}/rules/{id}.md"), &rule);
     r.file(&format!("{dir}/presets/data/recommended.toml"), &format!("[rules]\n\"{id}\" = \"warn\"\n"));
     r.file("snipe.toml", "extends = [\"snipe:data/recommended\"]\n");

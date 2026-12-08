@@ -34,10 +34,10 @@ fn css_rules_stay_quiet_on_sass_syntax() {
     let root = repo_root();
     let dir = std::env::temp_dir().join(format!("snipe-scss-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
-    fs::create_dir_all(dir.join("node_modules/@snipe")).unwrap();
+    fs::create_dir_all(dir.join("node_modules/@snipelint")).unwrap();
     for pack in ["css", "scss"] {
         #[cfg(unix)]
-        std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join(format!("node_modules/@snipe/rules-{pack}"))).unwrap();
+        std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join(format!("node_modules/@snipelint/rules-{pack}"))).unwrap();
     }
     fs::write(
         dir.join("snipe.toml"),

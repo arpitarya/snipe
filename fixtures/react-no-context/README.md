@@ -3,7 +3,7 @@
 A repo that uses React context in two files: `src/theme.js` (`createContext` and `useContext`)
 and `src/Header.jsx` (`React.useContext`). `snipe.toml` turns `react/no-context` on as an
 error. `crates/snipe-cli/tests/react_no_context.rs` copies it, with `packs/react` as
-`node_modules/@snipe/rules-react`, into a temporary folder and runs the adoption recipe on the
+`node_modules/@snipelint/rules-react`, into a temporary folder and runs the adoption recipe on the
 rule's page (W-41):
 
 | step | command | exit |

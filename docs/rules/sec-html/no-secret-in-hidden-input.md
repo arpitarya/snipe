@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-security-html` (npm) · `snipe-rules-security-html` (PyPI) |
+| **Pack** | `@snipelint/rules-security-html` (npm) · `snipe-rules-security-html` (PyPI) |
 | **Languages** | HTML |
 | **Turned on by** | `snipe:sec-html/recommended` at `error` · `snipe:sec-html/strict` at `error` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-security-html
+npm install --save-dev @snipelint/rules-security-html
 pip install snipe-rules-security-html
 ```
 

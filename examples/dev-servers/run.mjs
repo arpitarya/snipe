@@ -3,7 +3,7 @@
 //   node examples/dev-servers/run.mjs <vite|webpack|rspack|next|next-turbopack> --dist dist
 // It copies examples/dev-servers/<host> into a temp directory, installs the host
 // THERE (L11: no host is in any manifest or lockfile of this repo — the example
-// folders carry no package.json), installs the plugin and `@snipe/rules-js`
+// folders carry no package.json), installs the plugin and `@snipelint/rules-js`
 // from the release tarballs in <dist>/npm, starts the dev server, saves a file
 // holding a `debugger`, and times the save to the finding. Node >= 22, no deps.
 // Pins: the HOSTS table below; SNIPE_EXAMPLE_<HOST>=<range> overrides one.

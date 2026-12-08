@@ -188,7 +188,7 @@ fn install_path(pack: &snipe_rules::FirstPartyPack) -> std::path::PathBuf {
 const MARKER: &str = ".snipe-bench";
 
 /// Write the workload into `dir` with the packs from `packs`: the files,
-/// `snipe.toml`, `node_modules/@snipe/rules-*` and the PyPI-only pack in `.venv`. A folder whose
+/// `snipe.toml`, `node_modules/@snipelint/rules-*` and the PyPI-only pack in `.venv`. A folder whose
 /// marker names this digest is reused as it is. Returns the digest.
 pub fn write(dir: &Path, packs: &Path, seed: u64, files: usize) -> Result<String, String> {
     let set = generate(seed, files);

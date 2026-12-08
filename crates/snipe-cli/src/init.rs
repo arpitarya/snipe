@@ -418,7 +418,7 @@ pub fn init(args: InitArgs) -> ExitCode {
                         }
                     }
                 } else if snipe_rules::FIRST_PARTY_PROVIDERS.iter().any(|(_, s)| *s == *p) {
-                    skipped.push(format!("{} reads a class table that @snipe/provider-tailwind builds from node_modules/tailwindcss; it is npm only, so install it with npm where Tailwind is installed, or its rules and the class sorting are skipped (`[providers] on_missing`)", pack.on(r.key()).unwrap_or(p)));
+                    skipped.push(format!("{} reads a class table that @snipelint/provider-tailwind builds from node_modules/tailwindcss; it is npm only, so install it with npm where Tailwind is installed, or its rules and the class sorting are skipped (`[providers] on_missing`)", pack.on(r.key()).unwrap_or(p)));
                 }
                 packs.insert(p);
             }
@@ -586,12 +586,12 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).unwrap();
         let mut by_registry: std::collections::BTreeMap<Registry, Vec<&str>> = Default::default();
-        by_registry.entry(Registry::Npm).or_default().extend(["@snipe/rules-js", "@snipe/rules-ts"]);
+        by_registry.entry(Registry::Npm).or_default().extend(["@snipelint/rules-js", "@snipelint/rules-ts"]);
         by_registry.entry(Registry::Pypi).or_default().push("snipe-rules-python");
         assert!(fux_index_note(&root, &by_registry).is_empty(), "no .fux/, no note");
         std::fs::create_dir_all(root.join(".fux")).unwrap();
         let lines = fux_index_note(&root, &by_registry);
-        assert!(lines.contains(&"  npm install -D @snipe/rules-js-fux-index @snipe/rules-ts-fux-index".to_string()), "{lines:?}");
+        assert!(lines.contains(&"  npm install -D @snipelint/rules-js-fux-index @snipelint/rules-ts-fux-index".to_string()), "{lines:?}");
         assert!(lines.contains(&"  pip install snipe-rules-python-fux-index".to_string()), "{lines:?}");
         assert!(fux_index_note(&root, &Default::default()).is_empty(), "no pack chosen, no note");
         let _ = std::fs::remove_dir_all(&root);

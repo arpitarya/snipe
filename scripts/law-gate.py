@@ -40,9 +40,9 @@ def host_key() -> str:
 
 def binary_from_dist(dist: pathlib.Path, into: pathlib.Path) -> pathlib.Path:
     key = host_key()
-    tgz = sorted((dist / "npm").glob(f"snipe-cli-{key}-*.tgz"))
+    tgz = sorted((dist / "npm").glob(f"snipelint-cli-{key}-*.tgz"))
     if len(tgz) != 1:
-        sys.exit(f"law-gate: expected one {dist}/npm/snipe-cli-{key}-*.tgz, found {len(tgz)}")
+        sys.exit(f"law-gate: expected one {dist}/npm/snipelint-cli-{key}-*.tgz, found {len(tgz)}")
     name = "package/snipe.exe" if key.startswith("win32") else "package/snipe"
     with tarfile.open(tgz[0], "r:gz") as tf:
         data = tf.extractfile(tf.getmember(name)).read()

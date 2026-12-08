@@ -162,18 +162,18 @@ fn js_eqeq() -> String {
 #[test]
 fn first_party_pack_from_node_modules() {
     let r = Repo::new("npm");
-    pack(&r, "node_modules/@snipe/rules-js", "@snipe/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"warn\"\n")]);
+    pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"warn\"\n")]);
     r.file("snipe.toml", "extends = [\"snipe:js/recommended\"]\n").file("a.js", "a == b;\n");
     let d = r.check();
     assert_eq!(summary(&d), ["a.js:1:1 js/eqeqeq auto"]);
     assert_eq!(d[0].severity, snipe_core::Severity::Warn);
-    assert_eq!(d[0].source, "@snipe/rules-js@0.1.0");
+    assert_eq!(d[0].source, "@snipelint/rules-js@0.1.0");
 }
 
 #[test]
 fn first_party_pack_from_the_python_environment() {
     let r = Repo::new("pypi");
-    pack(&r, ".venv/lib/python3.12/site-packages/snipe_rules_js", "@snipe/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"error\"\n")]);
+    pack(&r, ".venv/lib/python3.12/site-packages/snipe_rules_js", "@snipelint/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"error\"\n")]);
     r.file("pyproject.toml", "[tool.snipe]\nextends = [\"snipe:js/recommended\"]\n").file("a.js", "a == b;\n");
     assert_eq!(summary(&r.check()), ["a.js:1:1 js/eqeqeq auto"]);
 }
@@ -183,14 +183,14 @@ fn pack_errors_stop_the_run() {
     let r = Repo::new("packerr");
     r.file("snipe.toml", "extends = [\"snipe:js/recommended\"]\n");
     let e = r.project().err().unwrap().to_string();
-    assert!(e.contains("npm i -D @snipe/rules-js") && e.contains("pip install snipe-rules-js"), "{e}");
+    assert!(e.contains("npm i -D @snipelint/rules-js") && e.contains("pip install snipe-rules-js"), "{e}");
 
-    pack(&r, "node_modules/@snipe/rules-js", "@snipe/rules-js", "99.0.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "")]);
+    pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "99.0.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "")]);
     let e = r.project().err().unwrap().to_string();
     assert!(e.contains("needs snipe 99.0.0 or newer") && e.contains("upgrade snipe"), "{e}");
 
     let native = rule("js/future", &[Language::Javascript], "manual", "native: js/not-yet-built", &[(Language::Javascript, "x", "y")]);
-    pack(&r, "node_modules/@snipe/rules-js", "@snipe/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq()), ("js/future", native)], &[("js/recommended", "")]);
+    pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq()), ("js/future", native)], &[("js/recommended", "")]);
     let e = r.project().err().unwrap().to_string();
     assert!(e.contains("`native: js/not-yet-built` is not an engine rule") && e.contains("needs snipe 0.1.0 or newer"), "{e}");
 }
@@ -205,7 +205,7 @@ fn native_rule_from_a_first_party_pack() {
         "native: js/no-unreachable",
         &[(Language::Javascript, "function f() { return 1; g(); }", "function f() { return 1; }")],
     );
-    pack(&r, "node_modules/@snipe/rules-js", "@snipe/rules-js", "0.1.0", &[("js/no-unreachable", text)], &[("js/recommended", "[rules]\n\"js/no-unreachable\" = \"error\"\n")]);
+    pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/no-unreachable", text)], &[("js/recommended", "[rules]\n\"js/no-unreachable\" = \"error\"\n")]);
     r.file("snipe.toml", "extends = [\"snipe:js/recommended\"]\n").file("a.js", "function f() {\n  return 1;\n  g();\n}\n");
     let d = r.check();
     assert_eq!(summary(&d), ["a.js:3:3 js/no-unreachable suggest"]);
@@ -297,13 +297,13 @@ fn local_rules_cannot_take_reserved_namespaces() {
 #[test]
 fn ejected_rule_shadows_the_pack_rule() {
     let r = Repo::new("eject");
-    pack(&r, "node_modules/@snipe/rules-js", "@snipe/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"warn\"\n")]);
+    pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"warn\"\n")]);
     r.file(".snipe/rules/js/eqeqeq.md", &js_eqeq().replace("Use === instead of ==", "Local: use ==="));
     r.file("snipe.toml", "extends = [\"snipe:js/recommended\"]\n").file("a.js", "a == b;\n");
     let p = r.project().unwrap();
     let loaded = p.rules.get("js/eqeqeq").unwrap();
     assert_eq!(loaded.source.label(), "local");
-    assert_eq!(loaded.shadows, ["@snipe/rules-js@0.1.0"]);
+    assert_eq!(loaded.shadows, ["@snipelint/rules-js@0.1.0"]);
     assert_eq!(r.check()[0].message, "Local: use ===");
 }
 
@@ -480,7 +480,7 @@ fn check_source_matches_check() {
 fn panic_pack(r: &Repo, severity: &str) {
     let text = rule("js/test-panic", &[Language::Javascript], "manual", "native: test/panic", &[(Language::Javascript, "x", "y")]);
     let preset = format!("[rules]\n\"js/test-panic\" = \"{severity}\"\n\"js/eqeqeq\" = \"warn\"\n");
-    pack(r, "node_modules/@snipe/rules-js", "@snipe/rules-js", "0.1.0", &[("js/test-panic", text), ("js/eqeqeq", js_eqeq())], &[("js/recommended", &preset)]);
+    pack(r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/test-panic", text), ("js/eqeqeq", js_eqeq())], &[("js/recommended", &preset)]);
     r.file("snipe.toml", "extends = [\"snipe:js/recommended\"]\n");
 }
 
@@ -554,14 +554,14 @@ fn a_pack_that_copies_a_first_party_name_is_still_third_party() {
     let native = || {
         rule("js/no-unreachable", &[Language::Javascript], "suggest", "native: js/no-unreachable", &[(Language::Javascript, "function f() { return 1; g(); }", "function f() { return 1; }")])
     };
-    pack(&r, "vendor/js", "@snipe/rules-js", "0.1.0", &[("js/no-unreachable", native())], &[("js/recommended", "")]);
+    pack(&r, "vendor/js", "@snipelint/rules-js", "0.1.0", &[("js/no-unreachable", native())], &[("js/recommended", "")]);
     r.file("snipe.toml", "extends = [\"path:vendor/js\"]\n");
     let e = r.project().err().unwrap().to_string();
     assert!(e.contains("`native:` is accepted only in first-party packs"), "{e}");
     // The same pack where a first-party install lives is first-party.
     let r2 = Repo::new("realfirstparty");
-    pack(&r2, "node_modules/@snipe/rules-js", "@snipe/rules-js", "0.1.0", &[("js/no-unreachable", native())], &[("js/recommended", "")]);
-    r2.file("snipe.toml", "extends = [\"npm:@snipe/rules-js\"]\n");
+    pack(&r2, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/no-unreachable", native())], &[("js/recommended", "")]);
+    r2.file("snipe.toml", "extends = [\"npm:@snipelint/rules-js\"]\n");
     assert!(r2.project().is_ok());
 }
 
@@ -569,9 +569,9 @@ fn a_pack_that_copies_a_first_party_name_is_still_third_party() {
 #[test]
 fn a_symlink_cycle_in_pack_data_ends() {
     let r = Repo::new("datacycle");
-    pack(&r, "node_modules/@snipe/rules-js", "@snipe/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"warn\"\n")]);
-    r.file("node_modules/@snipe/rules-js/data/globals/x.json", "{\"a\": 1}");
-    std::os::unix::fs::symlink(r.0.join("node_modules/@snipe/rules-js/data"), r.0.join("node_modules/@snipe/rules-js/data/globals/loop")).unwrap();
+    pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq())], &[("js/recommended", "[rules]\n\"js/eqeqeq\" = \"warn\"\n")]);
+    r.file("node_modules/@snipelint/rules-js/data/globals/x.json", "{\"a\": 1}");
+    std::os::unix::fs::symlink(r.0.join("node_modules/@snipelint/rules-js/data"), r.0.join("node_modules/@snipelint/rules-js/data/globals/loop")).unwrap();
     r.file("snipe.toml", "extends = [\"snipe:js/recommended\"]\n").file("a.js", "a == b;\n");
     assert_eq!(summary(&r.check()), ["a.js:1:1 js/eqeqeq auto"]);
 }
@@ -765,7 +765,7 @@ fn a_size_rule_reports_its_measured_value() {
         .replace("stability: stable\n", "stability: stable\noptions:\n  max: { type: \"integer\", default: 300 }\n");
     let build = |name: &str, options: &str| {
         let r = Repo::new(name);
-        pack(&r, "node_modules/@snipe/rules-js", "@snipe/rules-js", "0.1.0", &[("js/max-lines", text.clone())], &[("js/size", "[rules]\n\"js/max-lines\" = \"warn\"\n")]);
+        pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/max-lines", text.clone())], &[("js/size", "[rules]\n\"js/max-lines\" = \"warn\"\n")]);
         r.file("snipe.toml", &format!("extends = [\"snipe:js/size\"]\n[rules]\n\"js/max-lines\" = {{ severity = \"warn\", options = {{ {options} }} }}\n")).file("a.js", "a();\nb();\nc();\nd();\n");
         r
     };

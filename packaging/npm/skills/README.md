@@ -7,7 +7,7 @@ snipe at the same version.
 
 | registry | install |
 |---|---|
-| npm | `npm i -D @snipe/skills` |
+| npm | `npm i -D @snipelint/skills` |
 | PyPI | `pip install snipe-skills` or `uv add --dev snipe-skills` |
 
 It depends on `snipelint` at exactly its own version, so one install brings the
@@ -21,7 +21,7 @@ snipe init --agents claude,copilot,kiro   # or add [agents] targets to snipe.tom
 snipe sync-agents                         # rewrite the agent files from this package and your rules
 ```
 
-snipe looks for it in `node_modules/@snipe/skills` from the project upwards,
+snipe looks for it in `node_modules/@snipelint/skills` from the project upwards,
 then `snipe_skills/` in the project's Python environment (`$VIRTUAL_ENV`, else
 `.venv/`), then beside the snipe binary itself (a `pipx` or `uvx` install).
 `SNIPE_SKILLS=<folder>` names another place.

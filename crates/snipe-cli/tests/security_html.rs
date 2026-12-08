@@ -47,7 +47,7 @@ const PAGE: &str = "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Sign in<
 fn project(name: &str, preset: &str) -> PathBuf {
     let d = temp(name);
     for p in ["html", "security-html"] {
-        copy_dir(&repo().join("packs").join(p), &d.join("node_modules/@snipe").join(format!("rules-{p}")));
+        copy_dir(&repo().join("packs").join(p), &d.join("node_modules/@snipelint").join(format!("rules-{p}")));
     }
     fs::write(d.join("snipe.toml"), format!("extends = [\"snipe:{preset}\"]\npreview = true\n")).unwrap();
     fs::write(d.join("page.html"), PAGE).unwrap();

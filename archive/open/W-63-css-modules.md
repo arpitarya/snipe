@@ -20,7 +20,7 @@ ball: done
 | 2 | Parser/rules: accept `:global(…)`, `:local(…)`, `composes:`, `:export {}`, `@value` — no `css/*` false positives | existing rules stay quiet | ✅ |
 | 3 | Project graph: an import of a module stylesheet binds its class names as exports; `styles.foo`, `styles["foo"]` and destructuring are uses | the join the rules need | ✅ |
 | 4 | Rules below, with cases across CSS and TS files | the checks | ✅ |
-| 5 | **A separate pack `css-modules`** — `@snipe/rules-css-modules`, npm only (CSS Modules are a JS-bundler feature) — holding the `css-modules/*` rules; presets `css-modules/recommended` and `css-modules/strict`; amend L6 with W-62 | only projects using CSS Modules install it | ✅ |
+| 5 | **A separate pack `css-modules`** — `@snipelint/rules-css-modules`, npm only (CSS Modules are a JS-bundler feature) — holding the `css-modules/*` rules; presets `css-modules/recommended` and `css-modules/strict`; amend L6 with W-62 | only projects using CSS Modules install it | ✅ |
 | 6 | `snipe init` adds the pack when it finds `*.module.*` files | adoption | ✅ |
 
 **Arpit, 2026-10-26:** *"I want max lines rule for HTML CSS files as well. Research and create a work item for it. The CSS pack should work with SCSS, and CSS modules as well."*

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-tailwind` (npm) · `snipe-rules-tailwind` (PyPI) |
+| **Pack** | `@snipelint/rules-tailwind` (npm) · `snipe-rules-tailwind` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, HTML |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -22,7 +22,7 @@ A class is written in the form the project's Tailwind CSS calls canonical: `p-4`
 
 **Why:** The canonical form names the theme value, and two spellings of one class make the same style look different.
 
-It reads the class table `@snipe/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
+It reads the class table `@snipelint/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
 
 ## Configuration
 
@@ -33,7 +33,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-tailwind
+npm install --save-dev @snipelint/rules-tailwind
 pip install snipe-rules-tailwind
 ```
 

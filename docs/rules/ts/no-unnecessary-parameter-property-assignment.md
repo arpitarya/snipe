@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-ts` (npm) |
+| **Pack** | `@snipelint/rules-ts` (npm) |
 | **Languages** | TypeScript, TSX |
 | **Turned on by** | `snipe:ts/recommended` at `error` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-ts
+npm install --save-dev @snipelint/rules-ts
 ```
 
 **Then extend a preset that turns it on** — `snipe:ts/recommended` sets it to `error`:

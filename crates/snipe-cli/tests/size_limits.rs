@@ -45,7 +45,7 @@ fn copy_dir(from: &Path, to: &Path) {
 /// A project with the js pack, `snipe:js/size` and the given `[rules]`.
 fn project(name: &str, rules: &str) -> PathBuf {
     let d = temp(name);
-    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipelint/rules-js"));
     fs::write(d.join("snipe.toml"), format!("extends = [\"snipe:js/size\"]\npreview = true\n[rules]\n{rules}")).unwrap();
     fs::write(d.join("long.js"), "a();\nb();\nc();\nd();\n").unwrap();
     fs::write(d.join("many.js"), "function f(a, b, c, d) {\n  return a;\n}\n").unwrap();
@@ -115,8 +115,8 @@ fn a_baseline_freezes_the_long_files_and_a_new_one_fails() {
 #[test]
 fn css_and_html_size_data_and_a_partials_scope() {
     let d = temp("cssdata");
-    copy_dir(&repo().join("packs/css"), &d.join("node_modules/@snipe/rules-css"));
-    copy_dir(&repo().join("packs/html"), &d.join("node_modules/@snipe/rules-html"));
+    copy_dir(&repo().join("packs/css"), &d.join("node_modules/@snipelint/rules-css"));
+    copy_dir(&repo().join("packs/html"), &d.join("node_modules/@snipelint/rules-html"));
     fs::write(
         d.join("snipe.toml"),
         "extends = [\"snipe:css/size\", \"snipe:html/size\"]\npreview = true\n[rules]\n\"css/max-lines\" = { severity = \"warn\", options = { max = 3 } }\n\"html/max-lines\" = { severity = \"warn\", options = { max = 3 } }\n\n[scope.partials]\nfiles = [\"**/_*.scss\"]\nrules = { \"css/max-lines\" = { options = { max = 6 } } }\n",

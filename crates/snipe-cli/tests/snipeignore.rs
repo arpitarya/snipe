@@ -86,7 +86,7 @@ fn repo(name: &str) -> PathBuf {
     let d = temp(name);
     git(&d, &["init", "-q", "-b", "main"]);
     let pack = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/js");
-    copy_dir(&pack, &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&pack, &d.join("node_modules/@snipelint/rules-js"));
     fs::write(d.join(".gitignore"), "node_modules/\n").unwrap();
     fs::write(d.join("snipe.toml"), CONFIG).unwrap();
     fs::create_dir_all(d.join("src")).unwrap();

@@ -1,5 +1,5 @@
-name = "@snipe/rules-security-js"
-version = "0.5.1"
+name = "@snipelint/rules-security-js"
+version = "0.6.0"
 min_snipe = "0.2.0"
 languages = ["javascript", "jsx", "typescript", "tsx"]
 presets = ["sec-js/recommended", "sec-js/strict"]

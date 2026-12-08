@@ -20,7 +20,7 @@ snipe bench --only spell --repo <dir> ...                          # the spell p
   folder, each importing a sibling; about one file in nine has a finding.
 - **The config** extends every first-party pack's `recommended` presets with
   `preview = true`, and the repo's `packs/` are installed into it as
-  `node_modules/@snipe/rules-*`.
+  `node_modules/@snipelint/rules-*`.
 - **The type workload** (`check_types_cold`, `check_types_warm`; W-105) is
   written beside it: the workload's 2,200 `.ts` files under one strict
   `tsconfig.json`, a config extending only `snipe:ts/type-checked`, and

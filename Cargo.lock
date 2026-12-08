@@ -2973,7 +2973,7 @@ checksum = "e8e2fb0f499abb4d162f2bedad68f5ef91a1682b5a03596ddb67efd37768d100"
 
 [[package]]
 name = "snipe-adapters"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "semver",
  "serde",
@@ -2985,7 +2985,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-agents"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "clap",
  "serde_json",
@@ -2998,7 +2998,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-baseline"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "globset",
  "snipe-core",
@@ -3007,7 +3007,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-cache"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "blake3",
  "serde",
@@ -3017,7 +3017,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-cli"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "blake3",
  "boon",
@@ -3053,7 +3053,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-config"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "boon",
  "globset",
@@ -3068,7 +3068,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-core"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "libc",
  "serde",
@@ -3077,7 +3077,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-engine"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "globset",
  "ignore",
@@ -3103,7 +3103,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-fix"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "regex",
  "serde",
@@ -3119,7 +3119,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-format"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "biome_formatter",
  "biome_js_formatter",
@@ -3149,7 +3149,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-graph"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "globset",
  "serde",
@@ -3163,7 +3163,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-lang"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "ast-grep-core",
  "ast-grep-language",
@@ -3177,7 +3177,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-lsp"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "lsp-server",
  "lsp-types",
@@ -3191,7 +3191,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-match"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "ast-grep-config",
  "ast-grep-core",
@@ -3208,7 +3208,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-mcp"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "serde_json",
  "snipe-core",
@@ -3220,7 +3220,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-native"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "ast-grep-core",
  "globset",
@@ -3238,7 +3238,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-report"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "blake3",
  "serde",
@@ -3255,7 +3255,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-rules"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "pulldown-cmark",
  "semver",
@@ -3270,7 +3270,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-semantic"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "snipe-core",
  "snipe-lang",
@@ -3279,7 +3279,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-test"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "ignore",
  "serde_json",
@@ -3296,7 +3296,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-types"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "semver",
  "serde",

@@ -176,8 +176,8 @@ pub trait FileContext: Sync {
     fn class_table(&self, _short: &str) -> Option<std::sync::Arc<dyn snipe_core::class_table::ClassTable>> {
         None
     }
-    /// The table of the data package `short` (`polyfills`: `@snipe/data-polyfills`;
-    /// `python-deprecations`: `@snipe/data-python-deprecations`,
+    /// The table of the data package `short` (`polyfills`: `@snipelint/data-polyfills`;
+    /// `python-deprecations`: `@snipelint/data-python-deprecations`,
     /// L6 decision 15), parsed once per run and read only when a rule asks.
     /// `None` when it is not installed. The engine records its version as
     /// the answer, so a refreshed table re-judges the files.

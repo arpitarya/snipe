@@ -1,4 +1,4 @@
-# @snipe/webpack-plugin
+# @snipelint/webpack-plugin
 
 snipe's findings as webpack errors and warnings, for `webpack`, `webpack serve`
 and **Rspack** (the same plugin, unchanged). It runs the `snipe` binary and
@@ -6,7 +6,7 @@ never lints itself, so a finding is the one `snipe check` prints.
 
 ```js
 // webpack.config.js  (rspack.config.js is the same)
-import SnipePlugin from "@snipe/webpack-plugin";
+import SnipePlugin from "@snipelint/webpack-plugin";
 export default { plugins: [new SnipePlugin()] };
 ```
 

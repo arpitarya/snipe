@@ -274,7 +274,7 @@ fn package_jsons(root: &Path) -> Vec<PathBuf> {
 }
 
 fn npm_is_own(name: &str) -> bool {
-    name == "snipe" || name == "snipelint" || name.starts_with("@snipe/")
+    name == "snipe" || name == "snipelint" || name.starts_with("@snipelint/")
 }
 
 fn npm_direct(root: &Path) -> BTreeMap<String, String> {

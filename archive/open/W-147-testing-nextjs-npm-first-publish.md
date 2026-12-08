@@ -28,10 +28,10 @@ ball: arpit
 
 | pack | npm | its Fux index (L6 decision 12) |
 |---|---|---|
-| testing (Jest, Vitest, Testing Library, Playwright) | `@snipe/rules-testing` | `@snipe/rules-testing-fux-index` |
-| Next.js | `@snipe/rules-nextjs` | `@snipe/rules-nextjs-fux-index` |
+| testing (Jest, Vitest, Testing Library, Playwright) | `@snipelint/rules-testing` | `@snipelint/rules-testing-fux-index` |
+| Next.js | `@snipelint/rules-nextjs` | `@snipelint/rules-nextjs-fux-index` |
 
-**npm only:** Python's test rules live in `python`; Next.js is JavaScript. Under the `@snipe` scope, so no outside name can take them.
+**npm only:** Python's test rules live in `python`; Next.js is JavaScript. Under the `@snipelint` scope, so no outside name can take them.
 
 ## Definition of done
 

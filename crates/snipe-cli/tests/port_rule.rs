@@ -43,7 +43,7 @@ fn project(tag: &str) -> PathBuf {
     let d = std::env::temp_dir().join(format!("snipe-port-rule-{tag}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&d);
     copy_dir(&repo().join("fixtures/port-rule"), &d);
-    copy_dir(&repo().join("packs/css"), &d.join("node_modules/@snipe/rules-css"));
+    copy_dir(&repo().join("packs/css"), &d.join("node_modules/@snipelint/rules-css"));
     fs::canonicalize(&d).unwrap()
 }
 

@@ -1,12 +1,12 @@
 //! snipe's table of deprecated Python standard-library names, the data
-//! package `@snipe/data-python-deprecations` /
+//! package `@snipelint/data-python-deprecations` /
 //! `snipe-data-python-deprecations` (L6 decision 15; L11 D-54; W-187): per
 //! module, class, function or method, attribute, decorator and argument, the
 //! Python version that deprecates it and the one that removes it. Optional:
 //! without it `py/deprecated-module`, `-class`, `-method`, `-attribute` and
 //! `-argument` report nothing.
 //!
-//! Found where packs are found (SR-PACK-LOOKUP): `node_modules/@snipe/
+//! Found where packs are found (SR-PACK-LOOKUP): `node_modules/@snipelint/
 //! data-python-deprecations/`, or `<site-packages>/snipe_data_python_
 //! deprecations/`, holding `data/python-deprecations.json`; in a checkout of
 //! this repository also `data-packages/python-deprecations/` (under the
@@ -24,7 +24,7 @@ use std::sync::Arc;
 /// The table's file inside the package.
 pub const TABLE_FILE: &str = "data/python-deprecations.json";
 /// The npm package and the PyPI distribution.
-pub const NPM_NAME: &str = "@snipe/data-python-deprecations";
+pub const NPM_NAME: &str = "@snipelint/data-python-deprecations";
 pub const PYPI_NAME: &str = "snipe-data-python-deprecations";
 /// The folder name in a checkout's `data-packages/`.
 pub const SHORT: &str = "python-deprecations";

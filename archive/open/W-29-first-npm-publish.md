@@ -16,13 +16,13 @@ ball: arpit
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | The `@snipe` npm org exists, Arpit (`aarya11`) its owner, 2FA on | the scope the 13 sub-packages publish under | ✅ 2026-10-24, checked in the browser: org `snipe`, 1 member, 0 packages; `snipe` (unscoped) is not taken |
+| 1 | The `@snipelint` npm org exists, Arpit (`aarya11`) its owner, 2FA on | the scope the 13 sub-packages publish under | ✅ 2026-10-24, checked in the browser: org `snipe`, 1 member, 0 packages; `snipe` (unscoped) is not taken |
 | 2 | W-24 step 1 lands (the Windows build compiles) and `main` is pushed | CI builds all 8 binaries and uploads the `dist` artifact | ✅ 2026-10-24: run 40026216188 on `5e489f4` built all 8 and uploaded `dist`, but the run **failed** elsewhere (W-24), so it was not green |
 | 3 | Download `dist` from that green run; `package.py check` and `law-gate.py` pass on it | exactly what CI built and checked, nothing rebuilt locally | ✅ 2026-10-24, from run 40026216188: both passed, and all 14 dry runs were clean |
-| 4 | Publish in order — 8 `@snipe/cli-*`, then 5 `@snipe/rules-*`, then `snipe` last; dry run first | no moment where `snipe` exists and its platform binary does not | ✅ 2026-10-24 03:18 IST: all 14 live at 0.1.0 (`latest`), checked on the registry |
+| 4 | Publish in order — 8 `@snipelint/cli-*`, then 5 `@snipelint/rules-*`, then `snipe` last; dry run first | no moment where `snipe` exists and its platform binary does not | ✅ 2026-10-24 03:18 IST: all 14 live at 0.1.0 (`latest`), checked on the registry |
 | 5 | Bind trusted publishing: `scripts/npm-trust.sh` (every package trusts `arpitarya/snipe` · `publish.yml` · environment `npm`) | every later release comes from CI, no token | ✅ 2026-10-24: "Trust configuration created successfully" for all 14 (permissions: publish, stage publish) |
 
-> **2026-10-24, the same day:** W-31 splits the packs by registry. `@snipe/rules-python@0.1.0` is to be unpublished from npm, and `@snipe/rules-ts`, `-react`, `-node`, `-stencil` get their first hand publish at 0.2.0 ([W-31](W-31-registry-pack-split.md) step 7).
+> **2026-10-24, the same day:** W-31 splits the packs by registry. `@snipelint/rules-python@0.1.0` is to be unpublished from npm, and `@snipelint/rules-ts`, `-react`, `-node`, `-stencil` get their first hand publish at 0.2.0 ([W-31](W-31-registry-pack-split.md) step 7).
 
 **Arpit, 2026-10-24:** *"Create a work item to publish npm packages … Give me the command … so I can do the first publish from local. I have already configured token for my whole system."*
 
@@ -39,10 +39,10 @@ python3 scripts/package.py check dist && python3 scripts/law-gate.py dist
 # 4 · publish — dry run first, then the same loop without --dry-run
 npm whoami                                   # aarya11
 cd dist/npm
-for t in snipe-cli-*.tgz snipe-rules-*.tgz snipe-0.1.0.tgz; do
+for t in snipelint-cli-*.tgz snipelint-rules-*.tgz snipelint-0.1.0.tgz; do
   npm publish "$t" --access public --dry-run || break
 done
-for t in snipe-cli-*.tgz snipe-rules-*.tgz snipe-0.1.0.tgz; do
+for t in snipelint-cli-*.tgz snipelint-rules-*.tgz snipelint-0.1.0.tgz; do
   npm publish "$t" --access public || { echo "STOPPED at $t"; break; }
 done
 cd ../..
@@ -69,7 +69,7 @@ All 14 npm packages exist at the release version, published from CI's checked `d
 
 ## Blockers
 
-W-24 step 1 (the Windows build) and the push of `main` — without all eight binaries there is no `dist`, and publishing `snipe` without its eight `@snipe/cli-*` breaks every platform but the one it was built on.
+W-24 step 1 (the Windows build) and the push of `main` — without all eight binaries there is no `dist`, and publishing `snipe` without its eight `@snipelint/cli-*` breaks every platform but the one it was built on.
 
 ## Record affected
 
@@ -78,7 +78,7 @@ W-24 step 1 (the Windows build) and the push of `main` — without all eight bin
 ## Hazards
 
 - **A published version is permanent.** npm never lets `0.1.0` be reused, even after an unpublish; a mistake means `0.1.1`. Publish from the checked `dist` only, never a local rebuild.
-- **Order matters:** `snipe` declares the eight `@snipe/cli-*` as optional dependencies; published first, it installs with no binary. The loop above puts it last.
+- **Order matters:** `snipe` declares the eight `@snipelint/cli-*` as optional dependencies; published first, it installs with no binary. The loop above puts it last.
 - **One release, both registries (L6 decision 9):** publish W-30's wheels from the **same** `dist`, the same day.
 - **npm's token policy:** npm shows "tokens that bypass 2FA are being restricted — account changes (Aug 2026) and direct publishing (Jan 2027)". A by-hand publish after January 2027 may need an interactive 2FA approval; step 5 removes the need for later releases.
 - **A partial run:** the loop stops at the first failure; re-run it — `npm publish` refuses a version that already exists, so skip the names `npm view` already shows.

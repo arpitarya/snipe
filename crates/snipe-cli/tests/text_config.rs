@@ -17,8 +17,8 @@ fn repo(name: &str) -> PathBuf {
         fs::create_dir_all(p.parent().unwrap()).unwrap();
         fs::write(p, text).unwrap();
     };
-    let pack = "node_modules/@snipe/rules-data";
-    write(&format!("{pack}/snipe-pack.toml"), "name = \"@snipe/rules-data\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"json\"]\npresets = [\"data/recommended\"]\n");
+    let pack = "node_modules/@snipelint/rules-data";
+    write(&format!("{pack}/snipe-pack.toml"), "name = \"@snipelint/rules-data\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"json\"]\npresets = [\"data/recommended\"]\n");
     write(
         &format!("{pack}/rules/data/test-node-version.md"),
         "---\nid: data/test-node-version\ntitle: node versions agree\nlanguages: [json]\nfix: manual\nfix_reason: test\nfix_exception: value\nstability: stable\n---\n\nSummary.\n\n**Why:** test.\n\n```snipe\nnative: test/node-version\n```\n\n## How to fix\n\n1. Make them agree.\n\n## Examples\n\n### JSON\n\n#### Don't\n\n```json\n{}\n```\n\n#### Do\n\n```json\n{}\n```\n",

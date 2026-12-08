@@ -3,7 +3,7 @@
 
 L6 decision 12 and SR-PACKAGES decision 14: every rule pack has a companion
 that holds a Fux index of the pack's `rules/` and nothing else —
-`@snipe/rules-<name>-fux-index` on npm for each npm pack and
+`@snipelint/rules-<name>-fux-index` on npm for each npm pack and
 `snipe-rules-<name>-fux-index` on PyPI for each PyPI pack, at the pack's
 version. Pure data, zero runtime dependencies; Fux reads it, snipe's engine
 never does (L5: snipe is complete with no Fux).
@@ -96,7 +96,7 @@ def build_segment(fux: str, name: str, v: str, dest: pathlib.Path) -> dict:
     The scratch repository is the pack folder in miniature, so a rule's id is
     `file:rules/<path>`, a path inside the installed pack (SR-PKG-INDEX decision 11)."""
     on_npm, on_pypi = name in package.NPM_PACKS, name in package.PYPI_PACKS
-    npm_name = f"@snipe/rules-{name}"
+    npm_name = f"@snipelint/rules-{name}"
     pypi_name = f"snipe-rules-{name}"
     with tempfile.TemporaryDirectory(prefix="fux-index-") as tmp:
         work = pathlib.Path(tmp)
@@ -122,7 +122,7 @@ def tree(d: pathlib.Path) -> dict:
 
 
 def readme(name: str, v: str) -> str:
-    npm = f"@snipe/rules-{name}"
+    npm = f"@snipelint/rules-{name}"
     pypi = f"snipe-rules-{name}"
     on = [r for r, ok in (("npm", name in package.NPM_PACKS), ("PyPI", name in package.PYPI_PACKS)) if ok]
     lines = [
@@ -228,7 +228,7 @@ def check(out: pathlib.Path) -> None:
             prefix = dist + "/"
             short = next((p for p in package.PYPI_PACKS if package.pack_module(p) + "_fux_index" == dist), dist)
             pypi[short] = {n[len(prefix):]: z.read(n) for n in names if n.startswith(prefix) and not n.endswith("/")}
-    want_npm = {f"@snipe/rules-{n}{SUFFIX}" for n in indexed(package.NPM_PACKS)}
+    want_npm = {f"@snipelint/rules-{n}{SUFFIX}" for n in indexed(package.NPM_PACKS)}
     if set(npm) != want_npm:
         bad.append(f"npm names: missing {sorted(want_npm - set(npm))}, not allowed {sorted(set(npm) - want_npm)}")
     want_pypi = set(indexed(package.PYPI_PACKS))
@@ -240,7 +240,7 @@ def check(out: pathlib.Path) -> None:
     for name in indexed(package.PACKS):
         copies = {}
         if name in package.NPM_PACKS:
-            copies["npm"] = {k: x for k, x in npm.get(f"@snipe/rules-{name}{SUFFIX}", {}).items() if k != "package.json"}
+            copies["npm"] = {k: x for k, x in npm.get(f"@snipelint/rules-{name}{SUFFIX}", {}).items() if k != "package.json"}
         if name in package.PYPI_PACKS:
             copies["PyPI"] = pypi.get(name, {})
         for reg, files in copies.items():
@@ -261,7 +261,7 @@ def check(out: pathlib.Path) -> None:
             c = man.get("content", {})
             want = {"version": v}
             if name in package.NPM_PACKS:
-                want["npm"] = f"@snipe/rules-{name}"
+                want["npm"] = f"@snipelint/rules-{name}"
             if name in package.PYPI_PACKS:
                 want["pypi"] = f"snipe-rules-{name}"
             if c != want:
@@ -374,7 +374,7 @@ def main() -> None:
         bump(args.version)
     else:
         for n in indexed(package.NPM_PACKS):
-            print(f"npm @snipe/rules-{n}{SUFFIX}")
+            print(f"npm @snipelint/rules-{n}{SUFFIX}")
         for n in indexed(package.PYPI_PACKS):
             print(f"pypi snipe-rules-{n}{SUFFIX}")
 

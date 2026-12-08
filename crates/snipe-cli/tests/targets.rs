@@ -155,9 +155,9 @@ fn a_browserslist_counts_only_when_every_query_is_a_minimum() {
 fn css_project(name: &str, config: &str, table: bool) -> PathBuf {
     let d = temp(name);
     let repo = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().to_path_buf();
-    copy_dir(&repo.join("packs/css"), &d.join("node_modules/@snipe/rules-css"));
+    copy_dir(&repo.join("packs/css"), &d.join("node_modules/@snipelint/rules-css"));
     if table {
-        copy_dir(&repo.join("data-packages/browsers"), &d.join("node_modules/@snipe/data-browsers"));
+        copy_dir(&repo.join("data-packages/browsers"), &d.join("node_modules/@snipelint/data-browsers"));
     }
     fs::write(d.join("snipe.toml"), format!("extends = [\"snipe:css/recommended\"]\npreview = true\n\n[rules]\n\"css/property-no-vendor-prefix\" = \"warn\"\n{config}")).unwrap();
     fs::write(d.join("a.css"), "a {\n  -webkit-mask-image: none;\n}\n").unwrap();
@@ -189,7 +189,7 @@ fn a_prefix_fix_is_auto_where_the_table_says_every_target_browser_supports_it() 
     let d = css_project("css-none", targets, false);
     let (fix, note) = css_finding(&d);
     assert_eq!(fix, "suggest");
-    assert!(note.contains("@snipe/data-browsers"), "{note}");
+    assert!(note.contains("@snipelint/data-browsers"), "{note}");
     let v: Value = serde_json::from_slice(&run(&d, &["--version", "--json"]).stdout).unwrap();
     assert_eq!(v["data"]["browsers"], Value::Null);
     let _ = fs::remove_dir_all(&d);

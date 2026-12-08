@@ -1,5 +1,5 @@
-name = "@snipe/rules-html"
-version = "0.5.1"
+name = "@snipelint/rules-html"
+version = "0.6.0"
 min_snipe = "0.1.0"
 languages = ["html"]
 presets = ["html/recommended", "html/a11y", "html/document", "html/conventions", "html/security", "html/size", "html/markers"]

@@ -511,7 +511,7 @@ pub enum OnMissing {
 pub struct RawProviders {
     /// Every provider's; default `skip`.
     pub on_missing: Option<OnMissing>,
-    /// `[providers.tailwind]`: `@snipe/provider-tailwind`.
+    /// `[providers.tailwind]`: `@snipelint/provider-tailwind`.
     pub tailwind: Option<RawProviderTailwind>,
 }
 

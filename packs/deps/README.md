@@ -1,4 +1,4 @@
-# @snipe/rules-deps
+# @snipelint/rules-deps
 
 snipe's dependency rules — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md) decision 15), on npm and
@@ -15,7 +15,7 @@ preview = true   # every rule is `preview` until a corpus run promotes it
 ```
 
 ```sh
-npm i -D @snipe/rules-deps      # or
+npm i -D @snipelint/rules-deps      # or
 pip install snipe-rules-deps
 snipe deps refresh              # the one command that reads the network
 ```

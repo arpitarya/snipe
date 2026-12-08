@@ -1,4 +1,4 @@
-//! Native rules for TOML in `@snipe/rules-data`: keys and tables defined
+//! Native rules for TOML in `@snipelint/rules-data`: keys and tables defined
 //! twice, and the `pyproject.toml` starter rules.
 
 use crate::util::{line_of, named_children, text};

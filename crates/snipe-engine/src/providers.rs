@@ -1,6 +1,6 @@
 //! Providers (SR-RULE-PACKS decision 19, SR-ARCHITECTURE decision 28a): an
 //! npm package that builds a pack's data table from a package installed in
-//! the project — `@snipe/provider-tailwind` asks the project's own
+//! the project — `@snipelint/provider-tailwind` asks the project's own
 //! `tailwindcss`. The engine finds the provider in the project's
 //! `node_modules`, runs it with Node (one JSON request on stdin, one answer
 //! on stdout), and keeps the table in the cache folder, keyed by what the

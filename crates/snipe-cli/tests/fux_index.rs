@@ -60,7 +60,7 @@ fn init_installs_no_fux_index_package_even_where_fux_is_in_use() {
     for fux in [false, true] {
         let d = repo(&format!("install-{fux}"), fux);
         let (out, ran) = init(&d, &[]);
-        assert!(ran.iter().any(|l| l.contains("@snipe/rules-js")), "init installed no pack: {ran:?}\n{out}");
+        assert!(ran.iter().any(|l| l.contains("@snipelint/rules-js")), "init installed no pack: {ran:?}\n{out}");
         assert!(ran.iter().all(|l| !l.contains("fux-index")), "init installed an index package (fux={fux}): {ran:?}");
         let config = fs::read_to_string(d.join("snipe.toml")).unwrap();
         assert!(!config.contains("fux"), "snipe.toml names Fux: {config}");
@@ -79,8 +79,8 @@ fn init_prints_the_index_package_lines_only_where_fux_is_in_use() {
     let (out, ran) = init(&with, &["--no-install"]);
     assert!(ran.is_empty(), "--no-install ran npm: {ran:?}");
     // the packs it chose are listed first, and each has its index package after
-    let packs = out.find("npm install -D @snipe/rules-data @snipe/rules-deps @snipe/rules-js @snipe/rules-spell\n").expect(&out);
-    let index = out.find("npm install -D @snipe/rules-data-fux-index @snipe/rules-deps-fux-index @snipe/rules-js-fux-index @snipe/rules-spell-fux-index\n").expect(&out);
+    let packs = out.find("npm install -D @snipelint/rules-data @snipelint/rules-deps @snipelint/rules-js @snipelint/rules-spell\n").expect(&out);
+    let index = out.find("npm install -D @snipelint/rules-data-fux-index @snipelint/rules-deps-fux-index @snipelint/rules-js-fux-index @snipelint/rules-spell-fux-index\n").expect(&out);
     assert!(packs < index, "{out}");
     assert!(out.contains("fux setup --index"), "{out}");
     let _ = fs::remove_dir_all(&with);

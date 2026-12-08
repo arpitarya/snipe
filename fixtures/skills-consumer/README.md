@@ -1,7 +1,7 @@
 # skills-consumer
 
 A consumer that installs snipe **and the skills package** (W-77): npm's
-`@snipe/skills` or PyPI's `snipe-skills`, at snipe's exact version. Its
+`@snipelint/skills` or PyPI's `snipe-skills`, at snipe's exact version. Its
 `snipe.toml` names every agent and a fixed launcher, so the agent files are
 the same whichever registry they came from.
 

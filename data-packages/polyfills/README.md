@@ -1,4 +1,4 @@
-# @snipe/data-polyfills · snipe-data-polyfills
+# @snipelint/data-polyfills · snipe-data-polyfills
 
 snipe's polyfill table: for each core-js feature, the first version of each engine that has it built in, and which core-js entry (`core-js/es/array/flat`, `core-js/actual/…`) stands for which features. `js/no-unnecessary-polyfills` reads it to tell an import of a polyfill the project's targets no longer need.
 
@@ -8,4 +8,4 @@ snipe's polyfill table: for each core-js feature, the first version of each engi
 - **Its own version line:** the date of the data's last change, `YYYY.M.D` (`version` in the JSON). The engine puts it in the rule's cache question, so a refreshed table re-judges the files.
 - **Kept current** by `.github/workflows/data-polyfills.yml`, a weekly job that opens one pull request with the regenerated table.
 
-Install: `npm install -D @snipe/data-polyfills` or `pip install snipe-data-polyfills`.
+Install: `npm install -D @snipelint/data-polyfills` or `pip install snipe-data-polyfills`.

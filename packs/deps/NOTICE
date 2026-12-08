@@ -1,4 +1,4 @@
-@snipe/rules-deps / snipe-rules-deps
+@snipelint/rules-deps / snipe-rules-deps
 
 The rules and their documentation were written for snipe. The pack holds no
 advisory data: `snipe deps refresh` writes the consumer's own

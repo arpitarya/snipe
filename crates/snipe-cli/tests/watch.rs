@@ -36,7 +36,7 @@ fn project(name: &str) -> PathBuf {
     let _ = fs::remove_dir_all(&d);
     fs::create_dir_all(d.join("src")).unwrap();
     let d = fs::canonicalize(d).unwrap();
-    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipelint/rules-js"));
     fs::write(d.join("snipe.toml"), CONFIG).unwrap();
     fs::write(d.join("package.json"), "{ \"name\": \"w\", \"main\": \"src/main.js\" }\n").unwrap();
     fs::write(d.join("src/main.js"), "import { a, c } from \"./a.js\";\n\nconsole.log(a, c);\n").unwrap();

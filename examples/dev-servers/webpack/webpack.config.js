@@ -1,4 +1,4 @@
-import { SnipePlugin } from "@snipe/webpack-plugin";
+import { SnipePlugin } from "@snipelint/webpack-plugin";
 
 export default {
   mode: "development",

@@ -161,7 +161,7 @@ fn the_tree_reads_from_the_record() {
     assert_eq!(class(".snipe/cache/v1/index.bin"), Some("derived"));
     assert_eq!(class(".mcp.json"), Some("generated"));
     assert_eq!(class(".claude/skills/snipe/SKILL.md"), Some("generated"));
-    assert_eq!(class("node_modules/@snipe/rules-js/snipe-pack.toml"), Some("installed"));
+    assert_eq!(class("node_modules/@snipelint/rules-js/snipe-pack.toml"), Some("installed"));
     assert_eq!(class(".venv/lib/python3.12/site-packages/snipe_rules_js/x"), Some("installed"));
     assert_eq!(class("src/app.ts"), Some("your code"));
     assert_eq!(class("Makefile"), None);
@@ -174,11 +174,11 @@ fn init_writes_only_the_paths_the_consumer_layout_lists() {
     let d = consumer("init");
     let (code, out) = snipe(&d, &["init", "--no-install"]);
     assert_eq!(code, 0, "{out}");
-    // What `npm install -D @snipe/rules-…` would put in place: the
+    // What `npm install -D @snipelint/rules-…` would put in place: the
     // Python pack is PyPI-only, so this npm repo's init leaves it out.
     assert!(out.contains("note: snipe-rules-python is published on PyPI only"), "{out}");
     for pack in ["data", "deps", "js", "spell", "ts"] {
-        copy_dir(&repo_root().join("packs").join(pack), &d.join("node_modules/@snipe").join(format!("rules-{pack}")));
+        copy_dir(&repo_root().join("packs").join(pack), &d.join("node_modules/@snipelint").join(format!("rules-{pack}")));
     }
     let (code, out) = snipe(&d, &["check"]);
     assert!(code == 0 || code == 1, "check after init: {out}");

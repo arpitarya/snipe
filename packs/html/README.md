@@ -1,8 +1,8 @@
-# @snipe/rules-html · snipe-rules-html
+# @snipelint/rules-html · snipe-rules-html
 
 snipe's rules for HTML — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm
-as `@snipe/rules-html` and on PyPI as `snipe-rules-html`.
+as `@snipelint/rules-html` and on PyPI as `snipe-rules-html`.
 
 ```toml
 # snipe.toml

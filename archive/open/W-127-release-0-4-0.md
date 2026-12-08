@@ -20,7 +20,7 @@ ball: agent
 | 2 | Push `main` to `origin` (it also carries the 17 commits before it — W-95, W-119, W-126, …) | CI runs on the release commit | ✅ 2026-10-29 — pushed `6553a6d..7accdae` |
 | 3 | `ci.yml` green on that commit, on `main` (the first run of W-126's pipeline) | `publish.yml`'s gate passes | ✅ 2026-10-30 — `lint` red on the guard replay (RULE-SINCE moved), then green: 40929506937 (832d696), 40932052080 (d2a87c8) |
 | 4 | Arpit: notes from CHANGELOG, then `gh release create v0.4.0 --title "v0.4.0 — snipe complete on PyPI, and the editor extension under its own name" --notes-file notes.md` on the green commit (RELEASING.md §Every release step 3) | CI publishes npm, PyPI and the extension | ✅ 2026-10-30 — by Claude Code on Arpit's go; the first cut (832d696) failed at the gate, nothing published; re-cut on d2a87c8 on Arpit's ruling |
-| 5 | Check: npm every `@snipe/*` at 0.4.0, PyPI every project at 0.4.0, the Marketplace `snipe.snipe-vscode` 0.4.0; W-126 step 4 takes the release's times | the release, verified | ✅ 2026-10-30 — `publish.yml` 40932853880 green (3m50): npm 26 names at 0.4.0, PyPI 13 projects uploaded, the Marketplace accepted all eight `.vsix`; Open VSX skipped (no `OVSX_PAT`, W-117) |
+| 5 | Check: npm every `@snipelint/*` at 0.4.0, PyPI every project at 0.4.0, the Marketplace `snipe.snipe-vscode` 0.4.0; W-126 step 4 takes the release's times | the release, verified | ✅ 2026-10-30 — `publish.yml` 40932853880 green (3m50): npm 26 names at 0.4.0, PyPI 13 projects uploaded, the Marketplace accepted all eight `.vsix`; Open VSX skipped (no `OVSX_PAT`, W-117) |
 
 **Arpit, 2026-10-29:** *"upgrade 0.4.0"*.
 

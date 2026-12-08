@@ -4,7 +4,7 @@
 //! `es6-promise`, `polyfill-array-includes`) — is reported when every engine
 //! the project supports already has the feature built in.
 //!
-//! The tables are the data package `@snipe/data-polyfills` (L6 decision 15;
+//! The tables are the data package `@snipelint/data-polyfills` (L6 decision 15;
 //! L11 D-53), asked for through `FileContext::data_table`: nothing is read
 //! unless this rule is on and a file imports a package. The project's
 //! targets are the rule's `targets` option, else the nearest `browserslist`

@@ -1,4 +1,4 @@
-@snipe/rules-security-ts
+@snipelint/rules-security-ts
 
 Every rule in this pack is written for snipe, in its own words, from the documentation of the
 frameworks it covers (Angular, NestJS, Next.js, tRPC, Prisma, TypeORM, Drizzle, Kysely, MikroORM)

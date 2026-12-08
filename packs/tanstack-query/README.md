@@ -1,8 +1,8 @@
-# @snipe/rules-tanstack-query
+# @snipelint/rules-tanstack-query
 
 snipe's TanStack Query rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@snipe/rules-tanstack-query`: TanStack Query is a JavaScript library.
+`@snipelint/rules-tanstack-query`: TanStack Query is a JavaScript library.
 
 ```toml
 # snipe.toml

@@ -64,7 +64,7 @@ Before it: **2026-11-24 (Claude Code), later: the queue has nothing an agent can
 
 **Built and closed 2026-10-30 (Claude Code): W-129** — `deps/licence`, `deps/lockfile-sync`, `deps/version-drift`, `deps/runtime-agreement` (SR-RULE-PACKS decision 15). Found on the way: the engine keeps one finding per rule and span, so `deps/vulnerable`'s transitive findings (all on the manifest's first line) collapse to the first — `deps/licence` reports its transitive ones as one listing finding; `deps/vulnerable` is unchanged and needs the same treatment.
 
-**Ruled 2026-10-30 (voice): W-145 — providers.** No copy of Tailwind's class order in snipe: `@snipe/provider-tailwind` (npm only, the release's version, peer dependency `tailwindcss`) builds the table from the project's installed Tailwind; the engine runs it with Node and caches it by Tailwind version and config hash. The `tailwind` pack depends on its provider (exact pin) and names it in `snipe-pack.toml`; L6 is amended when it is built. `[providers] on_missing` is `skip` (default) or `error`. Then all three L11 asks ratified (D-48 `tailwindcss` in fixtures only, D-49 the Prettier-plugin parity instrument, leave for Claude Code to run them) — W-145 is 🟢 `agent`: records and the provider first, the pack's registration after W-139.
+**Ruled 2026-10-30 (voice): W-145 — providers.** No copy of Tailwind's class order in snipe: `@snipelint/provider-tailwind` (npm only, the release's version, peer dependency `tailwindcss`) builds the table from the project's installed Tailwind; the engine runs it with Node and caches it by Tailwind version and config hash. The `tailwind` pack depends on its provider (exact pin) and names it in `snipe-pack.toml`; L6 is amended when it is built. `[providers] on_missing` is `skip` (default) or `error`. Then all three L11 asks ratified (D-48 `tailwindcss` in fixtures only, D-49 the Prettier-plugin parity instrument, leave for Claude Code to run them) — W-145 is 🟢 `agent`: records and the provider first, the pack's registration after W-139.
 
 **Merged 2026-10-30 (Cowork): the queue is 14 items, from 22.** W-151 is the whole 0.4.1 release (was also W-150, W-134, W-135); W-142 all new-pack names (W-147); W-95 both editor stores (W-117); W-97 the Action and pre-commit (W-64); W-105 types and the version watch (W-106); W-141 the formatter with Oxc's (W-148).
 
@@ -132,7 +132,7 @@ cannot be downloaded there): clippy clean, `cargo test --workspace` green,
 every pack 0 failed. **0.1.0 is on npm** (2026-10-24, W-29: the five-pack
 layout, 14 names, trusted publishing bound), published by hand from a
 failed CI run's `dist`; **PyPI has nothing** and starts at 0.2.0 (W-30).
-**W-31 is committed** (`da9b207`) and `@snipe/rules-python` is off npm;
+**W-31 is committed** (`da9b207`) and `@snipelint/rules-python` is off npm;
 0.2.0 first-publishes `rules-ts`, `-react`, `-node`, `-stencil` by hand.
 **The review's fixes are merged, not pushed** (2026-10-24): W-24's seven CI
 fixes, W-27's hygiene (MSRV is **1.97**, the pinned `ruff_*` crates' floor),
@@ -257,7 +257,7 @@ and their tag rule set 2026-10-24; CI's first run proves the rest. **W-19** (�
   permissive — no paid, no copyleft, dev tooling included), L3 (nine
   languages, alone or combined), L4 (every rule has a fix), L5 (no model in the
   engine), L6 (`snipe` on PyPI + npm, identical; rules as five packs on both;
-  npm sub-packages only `@snipe/*`), L7 (linter and formatter, always both),
+  npm sub-packages only `@snipelint/*`), L7 (linter and formatter, always both),
   L8 (performance budgets: never exceeded, never loosened). See
   `records/0001_LAWS.md`.
 - Adapters must pass L2 too: yamllint (GPL-3.0) is out.

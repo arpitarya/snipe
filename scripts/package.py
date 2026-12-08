@@ -51,7 +51,7 @@ PACK_TABLE = ROOT / "crates" / "snipe-rules" / "src" / "pack.rs"
 # dependency is snipe at the exact same version (L11's list, D-35).
 SKILLS_SRC = ROOT / "templates" / "agents"
 SKILLS_README = ROOT / "packaging" / "npm" / "skills" / "README.md"
-SKILLS_NPM = "@snipe/skills"
+SKILLS_NPM = "@snipelint/skills"
 SKILLS_PYPI = "snipe-skills"
 SKILLS_MODULE = "snipe_skills"
 SKILLS_MANIFEST = "snipe-skills.json"  # read by crates/snipe-agents/src/package.rs
@@ -62,9 +62,9 @@ SKILLS_DESC = "snipe's agent files — skills, steering, instructions, hooks, MC
 # `dev-core/core.js` (and, for Next, the webpack plugin) is copied in by
 # `sync-dev-core`, so each package has no dependency (L6 decision 4).
 DEV_PLUGINS = {
-    "vite-plugin": ("@snipe/vite-plugin", "snipe's findings in Vite's overlay and terminal; fails vite build on an error"),
-    "webpack-plugin": ("@snipe/webpack-plugin", "snipe's findings as webpack and Rspack errors and warnings; fails the build on an error"),
-    "next": ("@snipe/next", "withSnipe(nextConfig): snipe's findings in next dev, and next build fails on an error"),
+    "vite-plugin": ("@snipelint/vite-plugin", "snipe's findings in Vite's overlay and terminal; fails vite build on an error"),
+    "webpack-plugin": ("@snipelint/webpack-plugin", "snipe's findings as webpack and Rspack errors and warnings; fails the build on an error"),
+    "next": ("@snipelint/next", "withSnipe(nextConfig): snipe's findings in next dev, and next build fails on an error"),
 }
 DEV_SHARED = {  # destination (relative to packaging/npm) -> source
     "vite-plugin/core.js": "dev-core/core.js",
@@ -80,7 +80,7 @@ NPM_DIR = ROOT / "packaging" / "npm"
 # in the project (L11's list); the pack that names it in `providers` depends on it
 # at exactly the release's version. pack.rs's FIRST_PARTY_PROVIDERS is the list.
 PROVIDERS = {
-    "provider-tailwind": ("@snipe/provider-tailwind", "tailwind", {"tailwindcss": ">=4.0.0"},
+    "provider-tailwind": ("@snipelint/provider-tailwind", "tailwind", {"tailwindcss": ">=4.0.0"},
                           "Builds the tailwind pack's class table from the project's own tailwindcss, for snipe"),
 }
 
@@ -90,7 +90,7 @@ def read_providers() -> dict[str, str]:
     text = PACK_TABLE.read_text(encoding="utf-8")
     body = text[text.index("pub const FIRST_PARTY_PROVIDERS"):]
     body = body[:body.index("];")]
-    got = dict(re.findall(r'\("(@snipe/provider-[a-z-]+)", "([a-z-]+)"\)', body))
+    got = dict(re.findall(r'\("(@snipelint/provider-[a-z-]+)", "([a-z-]+)"\)', body))
     want = {name: pack for name, pack, _, _ in PROVIDERS.values()}
     if got != want:
         sys.exit(f"✗ FIRST_PARTY_PROVIDERS in {PACK_TABLE.relative_to(ROOT)} names {got}, scripts/package.py {want}")
@@ -204,7 +204,7 @@ def base_manifest(name: str, v: str, description: str) -> dict:
 def pack_manifest(name: str, v: str, suffix: str = "", description: str = "") -> dict:
     """A rule pack's package.json (decision 9). `suffix` is `-fux-index` for the
     optional index package beside a pack (L6 decision 12, `scripts/fux-index.py`)."""
-    m = base_manifest(f"@snipe/rules-{name}{suffix}", v, description or pack_meta(name)["description"])
+    m = base_manifest(f"@snipelint/rules-{name}{suffix}", v, description or pack_meta(name)["description"])
     m["keywords"] = ["snipe", "snipe-pack", "lint-rules"] + (["fux", "fux-index"] if suffix else [])
     # A pack depends on its own provider, at exactly this version, and on
     # nothing else (L6 decision 4); its index package depends on nothing.
@@ -259,11 +259,11 @@ def stage_pack(name: str, stage: pathlib.Path) -> pathlib.Path:
 
 
 def pack_tarball(name: str, v: str, src: pathlib.Path, dest: pathlib.Path, suffix: str = "", description: str = "") -> pathlib.Path:
-    """`@snipe/rules-<name>` as an npm tarball: `package/` is the staged folder plus
+    """`@snipelint/rules-<name>` as an npm tarball: `package/` is the staged folder plus
     its package.json. Written here, not by `npm pack`, so it is byte-for-byte the
     same wherever it is built: fixed mtimes and modes, sorted entries, gzip mtime 0."""
     # npm names a scoped package's tarball without the `@` and with `-` for `/`.
-    return data_tarball(pack_manifest(name, v, suffix, description), src, dest / f"snipe-rules-{name}{suffix}-{v}.tgz")
+    return data_tarball(pack_manifest(name, v, suffix, description), src, dest / f"snipelint-rules-{name}{suffix}-{v}.tgz")
 
 
 def data_tarball(manifest: dict, src: pathlib.Path, out: pathlib.Path) -> pathlib.Path:
@@ -379,7 +379,7 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
         d.mkdir(parents=True)
     to_pack: list[pathlib.Path] = []
 
-    # @snipe/cli-<key> ×8: the binary and nothing else (decision 4)
+    # @snipelint/cli-<key> ×8: the binary and nothing else (decision 4)
     got = sorted(p.name for p in bins.iterdir() if p.is_dir()) if bins.is_dir() else []
     if got != sorted(TARGETS):
         fail(f"--bins must hold exactly the eight platform folders; missing {sorted(set(TARGETS) - set(got))}, extra {sorted(set(got) - set(TARGETS))}")
@@ -392,8 +392,8 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
         shutil.copyfile(b, d / exe(key))
         (d / exe(key)).chmod(0o755)
         copy_licences(d)
-        (d / "README.md").write_text(f"# @snipe/cli-{key}\n\nThe snipe binary for `{triple}`. Install `snipelint`, not this package — npm picks this one for you.\n", encoding="utf-8")
-        m = base_manifest(f"@snipe/cli-{key}", v, f"The snipe binary for {key}")
+        (d / "README.md").write_text(f"# @snipelint/cli-{key}\n\nThe snipe binary for `{triple}`. Install `snipelint`, not this package — npm picks this one for you.\n", encoding="utf-8")
+        m = base_manifest(f"@snipelint/cli-{key}", v, f"The snipe binary for {key}")
         m.update({"os": [os_], "cpu": [cpu], "files": [exe(key), *LICENCE_FILES], "preferUnplugged": True})
         if libc:
             m["libc"] = [libc]
@@ -416,7 +416,7 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
         "files": ["bin/", "index.js", "index.d.ts", "snipe.schema.json", *LICENCE_FILES],
         "engines": {"node": ">=22"},
         "keywords": ["linter", "formatter", "eslint", "ruff", "prettier"],
-        "optionalDependencies": {f"@snipe/cli-{k}": v for k in TARGETS},
+        "optionalDependencies": {f"@snipelint/cli-{k}": v for k in TARGETS},
     })
     write_json(d / "package.json", m)
     to_pack.append(d)
@@ -471,7 +471,7 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
             pack_tarball(name, v, pd, npm_out)
     # the skills package: the same folder on both, snipe at exactly v (W-77)
     sd = stage_skills(stage)
-    data_tarball(skills_npm_manifest(v), sd, npm_out / f"snipe-skills-{v}.tgz")
+    data_tarball(skills_npm_manifest(v), sd, npm_out / f"snipelint-skills-{v}.tgz")
     data_wheel(SKILLS_MODULE, SKILLS_PYPI, pep440(v), SKILLS_DESC, sd, pypi_out, requires=(f"snipe=={pep440(v)}",))
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda d: npm_pack(d, npm_out), to_pack))
@@ -524,8 +524,8 @@ def check(out: pathlib.Path) -> None:
             if man["name"] == SKILLS_NPM and field == "dependencies":
                 if man.get(field) != {"snipelint": v}:
                     bad.append(f"{t.name}: dependencies {man.get(field)} != {{'snipelint': '{v}'}} — the skills package's one dependency is snipelint at exactly its version (SR-PACKAGES decision 3b)")
-            elif field == "dependencies" and man["name"].startswith("@snipe/rules-") and not man["name"].endswith("-fux-index"):
-                short = man["name"][len("@snipe/rules-"):]
+            elif field == "dependencies" and man["name"].startswith("@snipelint/rules-") and not man["name"].endswith("-fux-index"):
+                short = man["name"][len("@snipelint/rules-"):]
                 want = {p: v for p in pack_providers(short)} if short in NPM_PACKS else {}
                 if man.get(field, {}) != want:
                     bad.append(f"{t.name}: dependencies {man.get(field)} != {want} — a pack depends only on its own provider, at exactly the release's version (L6 decision 4)")
@@ -539,7 +539,7 @@ def check(out: pathlib.Path) -> None:
             bad.append(f"{t.name}: only snipe may have optionalDependencies")
         if "scripts" in man:
             bad.append(f"{t.name}: has lifecycle scripts")
-    want_npm = {"snipelint"} | {f"@snipe/cli-{k}" for k in TARGETS} | {f"@snipe/rules-{n}" for n in NPM_PACKS} | {n for n, _ in DEV_PLUGINS.values()} | {SKILLS_NPM} | {n for n, _, _, _ in PROVIDERS.values()}
+    want_npm = {"snipelint"} | {f"@snipelint/cli-{k}" for k in TARGETS} | {f"@snipelint/rules-{n}" for n in NPM_PACKS} | {n for n, _ in DEV_PLUGINS.values()} | {SKILLS_NPM} | {n for n, _, _, _ in PROVIDERS.values()}
     bad.extend(sync_dev_core(check=True))
     if set(npm) != want_npm:
         bad.append(f"npm names: missing {sorted(want_npm - set(npm))}, not allowed {sorted(set(npm) - want_npm)}")
@@ -547,7 +547,7 @@ def check(out: pathlib.Path) -> None:
         bad.append(f"snipe: snipe.schema.json is missing or differs from {SCHEMA.relative_to(ROOT)} (SR-CONFIG decision 6)")
     if "snipelint" in npm:
         opt = json.loads(npm["snipelint"]["package.json"]).get("optionalDependencies", {})
-        if opt != {f"@snipe/cli-{k}": v for k in TARGETS}:
+        if opt != {f"@snipelint/cli-{k}": v for k in TARGETS}:
             bad.append(f"snipe optionalDependencies are not exactly the eight binaries at {v}: {opt}")
 
     # PyPI: snipe ×8 platform wheels and a pure snipe-rules-* wheel per PyPI pack, nothing else, no sdist
@@ -585,9 +585,9 @@ def check(out: pathlib.Path) -> None:
                     bad.append(f"{w.name}: a second wheel for {key}")
                 seen_tags[key] = w.name
                 _, data = wheel_binary(w)
-                cli = npm.get(f"@snipe/cli-{key}", {}).get(exe(key))
+                cli = npm.get(f"@snipelint/cli-{key}", {}).get(exe(key))
                 if cli is not None and cli != data:
-                    bad.append(f"{w.name}: its binary differs from @snipe/cli-{key}'s — one binary per platform (L6 decision 2)")
+                    bad.append(f"{w.name}: its binary differs from @snipelint/cli-{key}'s — one binary per platform (L6 decision 2)")
                 for f in ("snipe/__init__.py", "snipe/__main__.py", "snipe/py.typed"):
                     if f not in names:
                         bad.append(f"{w.name}: has no {f}")
@@ -615,7 +615,7 @@ def check(out: pathlib.Path) -> None:
         tree = {p.relative_to(src).as_posix() for p in src.rglob("*") if p.is_file()}
         copies = {}
         if name in NPM_PACKS:
-            copies["npm"] = {k: x for k, x in npm.get(f"@snipe/rules-{name}", {}).items() if k != "package.json"}
+            copies["npm"] = {k: x for k, x in npm.get(f"@snipelint/rules-{name}", {}).items() if k != "package.json"}
         if name in PYPI_PACKS:
             copies["PyPI"] = pypi_packs.get(name, {})
         for reg, files in copies.items():
@@ -710,9 +710,9 @@ def main() -> None:
         d = stage_skills(args.outdir)
         print(f"✔ the skills package at {versionmod.read_version()} in {d} (SNIPE_SKILLS={d} points snipe at it)")
     else:
-        for n in ["snipelint", *[f"@snipe/cli-{k}" for k in TARGETS], *[f"@snipe/rules-{x}" for x in NPM_PACKS], *[n for n, _ in DEV_PLUGINS.values()], SKILLS_NPM]:
+        for n in ["snipelint", *[f"@snipelint/cli-{k}" for k in TARGETS], *[f"@snipelint/rules-{x}" for x in NPM_PACKS], *[n for n, _ in DEV_PLUGINS.values()], SKILLS_NPM]:
             print(f"npm {n}")
-        for n in ["snipelint", *[f"snipe-rules-{x}" for x in PYPI_PACKS], SKILLS_PYPI]:
+        for n in ["snipe", *[f"snipe-rules-{x}" for x in PYPI_PACKS], SKILLS_PYPI]:
             print(f"pypi {n}")
 
 

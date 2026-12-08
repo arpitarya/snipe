@@ -1,4 +1,4 @@
-@snipe/rules-scss / snipe-rules-scss
+@snipelint/rules-scss / snipe-rules-scss
 
 The rules are reimplementations written for snipe. Their `ported_from:`
 fields name the stylelint-scss rules (https://github.com/stylelint-scss/stylelint-scss,

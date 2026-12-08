@@ -46,7 +46,7 @@ const SOURCE: &str = "export function load() {\n  debugger;\n  return 1;\n}\n";
 fn project(name: &str, config: &str) -> PathBuf {
     let d = temp(name);
     let pack = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/js");
-    copy_dir(&pack, &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&pack, &d.join("node_modules/@snipelint/rules-js"));
     fs::write(d.join("snipe.toml"), format!("extends = [\"snipe:js/recommended\"]\npreview = true\n{config}")).unwrap();
     fs::write(d.join("a.js"), SOURCE).unwrap();
     d

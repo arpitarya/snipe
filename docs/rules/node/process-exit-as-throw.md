@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-node` (npm) |
+| **Pack** | `@snipelint/rules-node` (npm) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | `snipe:node/recommended` at `error` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-node
+npm install --save-dev @snipelint/rules-node
 ```
 
 **Then extend a preset that turns it on** — `snipe:node/recommended` sets it to `error`:

@@ -1,8 +1,8 @@
-# @snipe/rules-stencil
+# @snipelint/rules-stencil
 
 snipe's Stencil rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on
-npm only, as `@snipe/rules-stencil`; PyPI has no copy (L6 decision 11).
+npm only, as `@snipelint/rules-stencil`; PyPI has no copy (L6 decision 11).
 
 ```toml
 # snipe.toml

@@ -16,11 +16,11 @@ ball: done
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Decide the package names and L6's fit (npm-only packages under `@snipe/*`) | the record is the spec | ✅ 2026-10-26 — three packages, not four: Rspack runs the webpack plugin. SR-PACKAGES decision 3a; they fit L6 as `@snipe/*` (no ruling needed beyond Arpit's 2026-10-25 request) |
+| 1 | Decide the package names and L6's fit (npm-only packages under `@snipelint/*`) | the record is the spec | ✅ 2026-10-26 — three packages, not four: Rspack runs the webpack plugin. SR-PACKAGES decision 3a; they fit L6 as `@snipelint/*` (no ruling needed beyond Arpit's 2026-10-25 request) |
 | 2 | A shared core: spawn `snipe check --watch --format json --profile local` (W-44), read NDJSON, de-duplicate | one engine, many hosts | ✅ `packaging/npm/dev-core/core.js`, copied into each package by `package.py sync-dev-core`, because a package may have no dependency |
-| 3 | `@snipe/vite-plugin`: errors to Vite's overlay, warnings to the terminal | Vite | ✅ `packaging/npm/vite-plugin` |
-| 4 | `@snipe/webpack-plugin`: findings into `compilation.errors`/`warnings`; the same plugin runs in **Rspack** (webpack-compatible plugin API) | Webpack and Rspack | ✅ `packaging/npm/webpack-plugin` (a fake compiler with the hooks Rspack shares; no real Rspack run) |
-| 5 | `@snipe/next`: `withSnipe(nextConfig)`; under webpack it adds the plugin, under Turbopack it runs the watcher beside the dev server and prints to the terminal | Next.js | ✅ `packaging/npm/next` |
+| 3 | `@snipelint/vite-plugin`: errors to Vite's overlay, warnings to the terminal | Vite | ✅ `packaging/npm/vite-plugin` |
+| 4 | `@snipelint/webpack-plugin`: findings into `compilation.errors`/`warnings`; the same plugin runs in **Rspack** (webpack-compatible plugin API) | Webpack and Rspack | ✅ `packaging/npm/webpack-plugin` (a fake compiler with the hooks Rspack shares; no real Rspack run) |
+| 5 | `@snipelint/next`: `withSnipe(nextConfig)`; under webpack it adds the plugin, under Turbopack it runs the watcher beside the dev server and prints to the terminal | Next.js | ✅ `packaging/npm/next` |
 | 6 | Builds: `vite build` / `next build` run one `check --profile ci` and fail on errors (option `failOnError`, default on) | CI-grade builds | ✅ `failOnError` (default on) in all three |
 
 **Arpit, 2026-10-25:** *"Watch mode, let's build it. Then CI report formats, let's build it. Exception report, that is snipe exceptions, expiring 30 days, group added by … build it. Baseline burn down over commits, build it. Snipe migrate from ESLint, flat config, Ruff, style lint, as well as biome … Remove OXLint. Dev server plugin for RSpack, Vite, Webpack, Next.js. Pre-commit hook, post-commit hook, create work items for all these."*
@@ -47,11 +47,11 @@ None. W-44 (watch mode) has landed.
 
 ## Closed 2026-10-26
 
-Everything W-49 set out to build is landed. Its DoD 1 and 4 (a real-host example app each, and Rspack running the webpack plugin) moved to **W-70**, as Arpit ruled on 2026-10-26. The first publish of the three `@snipe` plugin packages (`vite-plugin`, `webpack-plugin`, `next`) and `scripts/npm-trust.sh` for them is the decider's hand, with the other new names ([RELEASING.md](../../RELEASING.md)); no agent publishes.
+Everything W-49 set out to build is landed. Its DoD 1 and 4 (a real-host example app each, and Rspack running the webpack plugin) moved to **W-70**, as Arpit ruled on 2026-10-26. The first publish of the three `@snipelint` plugin packages (`vite-plugin`, `webpack-plugin`, `next`) and `scripts/npm-trust.sh` for them is the decider's hand, with the other new names ([RELEASING.md](../../RELEASING.md)); no agent publishes.
 
 ## Record affected
 
-SR-PACKAGES (four npm-only packages) · L6 decision on `@snipe/*` sub-packages — check whether an npm-only package needs the decider's ruling.
+SR-PACKAGES (four npm-only packages) · L6 decision on `@snipelint/*` sub-packages — check whether an npm-only package needs the decider's ruling.
 
 ## Hazards
 

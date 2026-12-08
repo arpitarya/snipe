@@ -36,7 +36,7 @@ Both packages are the same engine with identical output.
 `snipe init` — detects the languages, writes `snipe.toml` with `extends`
 set to the matching presets, creates `.snipe/rules/` with a README, adds
 `.snipe/cache/` to `.gitignore`, and installs the rule packs
-(`@snipe/rules-*` on npm, `snipe-rules-*` on PyPI) with the repo's
+(`@snipelint/rules-*` on npm, `snipe-rules-*` on PyPI) with the repo's
 package manager. Not every pack is on both registries: `python` is on PyPI
 only, and `ts`, `node` and `stencil` are on npm only. When init prints a
 `note:` that it left a pack out, tell the user which registry has it.

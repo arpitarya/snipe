@@ -71,7 +71,7 @@ fn rule(fix: FixClass) -> RuleInfo {
         "skip_blank_lines": { "type": "boolean", "default": true }
     }))
     .unwrap();
-    RuleInfo { title: "A title".into(), fix, severity: "warn".into(), pack: "@snipe/rules-js@1.0.0".into(), page: Some("https://example.com/r".into()), summary: "Says why.".into(), options }
+    RuleInfo { title: "A title".into(), fix, severity: "warn".into(), pack: "@snipelint/rules-js@1.0.0".into(), page: Some("https://example.com/r".into()), summary: "Says why.".into(), options }
 }
 
 fn cat() -> Catalogue {
@@ -79,7 +79,7 @@ fn cat() -> Catalogue {
     c.rules.insert("js/max-lines".into(), rule(FixClass::Suggest));
     c.rules.insert("js/no-var".into(), rule(FixClass::Auto));
     c.rules.insert("js/todo".into(), rule(FixClass::Manual));
-    c.presets.push(PresetInfo { spec: "snipe:js/recommended".into(), pack: "@snipe/rules-js@1.0.0".into(), description: Some("the defaults".into()), scopes: vec!["tests".into()] });
+    c.presets.push(PresetInfo { spec: "snipe:js/recommended".into(), pack: "@snipelint/rules-js@1.0.0".into(), description: Some("the defaults".into()), scopes: vec!["tests".into()] });
     c.missing.push(("py".into(), "install it with `pip install snipe-rules-python`".into()));
     c.scopes.push(("tests".into(), "snipe:js/recommended".into()));
     c
@@ -155,7 +155,7 @@ fn hover_names_a_rule_a_preset_or_a_key() {
     let c = cat();
     let text = "extends = [\"snipe:js/recommended\"]\n[rules]\n\"js/max-lines\" = \"warn\"\n[deps]\nmin_release_age = 7\n";
     let (rule, _) = hover(text, text.find("max-lines").unwrap(), Home::SnipeToml, &c).unwrap();
-    assert!(rule.contains("A title") && rule.contains("fix `suggest`") && rule.contains("@snipe/rules-js@1.0.0") && rule.contains("(https://example.com/r)"), "{rule}");
+    assert!(rule.contains("A title") && rule.contains("fix `suggest`") && rule.contains("@snipelint/rules-js@1.0.0") && rule.contains("(https://example.com/r)"), "{rule}");
     let (preset, _) = hover(text, text.find("recommended").unwrap(), Home::SnipeToml, &c).unwrap();
     assert!(preset.contains("the defaults"), "{preset}");
     let (key, (s, e)) = hover(text, text.find("release").unwrap(), Home::SnipeToml, &c).unwrap();
@@ -170,7 +170,7 @@ fn a_loader_error_lands_on_what_it_names() {
     assert_eq!(&text[p.start..p.end], "js/max-line");
     assert_eq!(fix(text, &p), Some((p.start, p.end, "js/max-lines".into())));
     // A preset: `snipe:` is kept once.
-    let p = problem(text, "@snipe/rules-js@1.0.0 has no preset `js/recomended`; did you mean `snipe:js/recommended`?", None, true);
+    let p = problem(text, "@snipelint/rules-js@1.0.0 has no preset `js/recomended`; did you mean `snipe:js/recommended`?", None, true);
     let (s, e, near) = fix(text, &p).unwrap();
     assert_eq!((&text[s..e], near.as_str()), ("snipe:js/recomended", "snipe:js/recommended"));
     // A `line:column:` the TOML parser gives.
@@ -183,9 +183,9 @@ fn a_loader_error_lands_on_what_it_names() {
 fn repo(name: &str) -> PathBuf {
     let root = std::env::temp_dir().join(format!("snipe-lsp-config-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&root);
-    fs::create_dir_all(root.join("node_modules/@snipe")).unwrap();
+    fs::create_dir_all(root.join("node_modules/@snipelint")).unwrap();
     let packs = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/js");
-    copy(&packs, &root.join("node_modules/@snipe/rules-js"));
+    copy(&packs, &root.join("node_modules/@snipelint/rules-js"));
     canonical(&root)
 }
 
@@ -231,7 +231,7 @@ fn the_loader_s_errors_show_as_typed_and_the_catalogue_is_the_pack_search_s() {
     let config = snipe_config::find_config(&root).unwrap();
     let search = snipe_engine::pack_search(&config, &EngineOptions::default());
     let cat = config::catalogue(&config, &search, None);
-    assert!(cat.rules.contains_key("js/max-lines") && cat.rules["js/max-lines"].pack.starts_with("@snipe/rules-js@"));
+    assert!(cat.rules.contains_key("js/max-lines") && cat.rules["js/max-lines"].pack.starts_with("@snipelint/rules-js@"));
     assert!(cat.rules.contains_key("snipe/unused-suppression"), "the engine's own rules");
     assert!(cat.presets.iter().any(|p| p.spec == "snipe:js/recommended"));
     assert!(cat.missing.iter().any(|(ns, _)| ns == "py") && !cat.missing.iter().any(|(ns, _)| ns == "js"));
@@ -274,7 +274,7 @@ fn the_server_publishes_completes_and_fixes_a_config_as_typed() {
     let p: CompletionParams = serde_json::from_value(json!({ "textDocument": { "uri": u }, "position": { "line": 3, "character": 4 } })).unwrap();
     let Some(CompletionResponse::List(list)) = server.completion(p) else { panic!("a list") };
     let item = list.items.iter().find(|i| i.label == "js/max-lines").expect("js/max-lines");
-    assert!(item.detail.as_deref().unwrap().contains("@snipe/rules-js@"), "{item:?}");
+    assert!(item.detail.as_deref().unwrap().contains("@snipelint/rules-js@"), "{item:?}");
     // Hover on a rule id.
     let p: HoverParams = serde_json::from_value(json!({ "textDocument": { "uri": u }, "position": { "line": 0, "character": 2 } })).unwrap();
     let h = serde_json::to_value(server.config_hover(p)).unwrap();

@@ -85,7 +85,7 @@ fn init_writes_config_rules_folder_and_gitignore() {
     );
     // W-157: the schema line, npm's path when snipe comes from npm.
     assert!(config.starts_with("#:schema ./node_modules/snipelint/snipe.schema.json\n"), "{config}");
-    assert!(out.contains("pnpm add -D @snipe/rules-data @snipe/rules-deps @snipe/rules-js @snipe/rules-react @snipe/rules-spell @snipe/rules-ts"), "{out}");
+    assert!(out.contains("pnpm add -D @snipelint/rules-data @snipelint/rules-deps @snipelint/rules-js @snipelint/rules-react @snipelint/rules-spell @snipelint/rules-ts"), "{out}");
     assert!(out.contains("uv add --dev snipe-rules-python"), "{out}");
     assert_eq!(fs::read_to_string(d.join(".gitignore")).unwrap(), "dist/\n.snipe/cache/\n");
     assert!(d.join(".snipe/rules/README.md").is_file());
@@ -98,7 +98,7 @@ fn init_writes_config_rules_folder_and_gitignore() {
     fs::remove_file(d.join("snipe.toml")).unwrap();
     let (_, out, _) = snipe(&d, &["init", "--no-install", "--registry", "pypi"]);
     assert!(out.contains("uv add --dev snipe-rules-data snipe-rules-deps snipe-rules-js snipe-rules-python snipe-rules-react snipe-rules-spell"), "{out}");
-    assert!(out.contains("note: @snipe/rules-ts is published on npm only"), "{out}");
+    assert!(out.contains("note: @snipelint/rules-ts is published on npm only"), "{out}");
     let config = fs::read_to_string(d.join("snipe.toml")).unwrap();
     assert!(!config.contains("snipe:ts/"), "{config}");
     // From PyPI, the schema of this version's tag (its install path holds the Python version).
@@ -170,7 +170,7 @@ fn agents_project(name: &str) -> PathBuf {
     fs::write(d.join("src/a.ts"), "export const a = 1;\n").unwrap();
     fs::write(d.join("snipe.toml"), "extends = [\"snipe:js/recommended\"]\n\n[agents]\ntargets = [\"claude\", \"copilot\", \"codex\", \"kiro\", \"cowork\"]\ncommand = \"snipe\"\n").unwrap();
     let packs = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs");
-    copy_dir(&packs.join("js"), &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&packs.join("js"), &d.join("node_modules/@snipelint/rules-js"));
     d
 }
 
@@ -197,32 +197,32 @@ fn the_skills_package_is_found_or_refused() {
     let before = tree(&d);
     let (code, _, err) = snipe(&d, &["sync-agents"]);
     assert_eq!(code, 2, "{err}");
-    assert!(err.contains(&format!("npm i -D @snipe/skills@{v}")) && err.contains("pip install snipe-skills=="), "{err}");
-    assert!(err.contains("node_modules/@snipe/skills") && err.contains("snipe_skills/ in the site-packages"), "it says where it looked: {err}");
+    assert!(err.contains(&format!("npm i -D @snipelint/skills@{v}")) && err.contains("pip install snipe-skills=="), "{err}");
+    assert!(err.contains("node_modules/@snipelint/skills") && err.contains("snipe_skills/ in the site-packages"), "it says where it looked: {err}");
     assert_eq!(snipe(&d, &["sync-agents", "--check"]).0, 2);
     assert_eq!(tree(&d), before, "a refusal writes nothing");
     fs::remove_file(d.join("snipe.toml")).unwrap();
     let (code, out, err) = snipe(&d, &["init", "--no-install", "--agents", "claude"]);
     assert_eq!(code, 2, "{out}{err}");
-    assert!(err.contains(&format!("npm i -D @snipe/skills@{v}")) && err.contains("nothing was written"), "{err}");
+    assert!(err.contains(&format!("npm i -D @snipelint/skills@{v}")) && err.contains("nothing was written"), "{err}");
     assert_eq!(tree(&d).len() + 1, before.len(), "init --agents refused before writing a file");
     let _ = fs::remove_dir_all(&d);
 
     // Another version, on either registry: refused, naming both versions.
-    for at in ["node_modules/@snipe/skills", ".venv/lib/python3.12/site-packages/snipe_skills"] {
+    for at in ["node_modules/@snipelint/skills", ".venv/lib/python3.12/site-packages/snipe_skills"] {
         let d = agents_project("skills-old");
         skills_package(&d.join(at), "0.0.1");
         let before = tree(&d);
         let (code, _, err) = snipe(&d, &["sync-agents"]);
         assert_eq!(code, 2, "{at}: {err}");
-        assert!(err.contains(&format!("is version 0.0.1, and this snipe is {v}")) && err.contains(&format!("npm i -D @snipe/skills@{v}")), "{at}: {err}");
+        assert!(err.contains(&format!("is version 0.0.1, and this snipe is {v}")) && err.contains(&format!("npm i -D @snipelint/skills@{v}")), "{at}: {err}");
         assert_eq!(tree(&d), before, "{at}: a refusal writes nothing");
         let _ = fs::remove_dir_all(&d);
     }
 
     // The npm install and the PyPI install write the same files.
     let mut outputs = Vec::new();
-    for at in ["node_modules/@snipe/skills", ".venv/lib/python3.12/site-packages/snipe_skills"] {
+    for at in ["node_modules/@snipelint/skills", ".venv/lib/python3.12/site-packages/snipe_skills"] {
         let d = agents_project("skills-ok");
         skills_package(&d.join(at), v);
         let (code, out, err) = snipe(&d, &["sync-agents"]);
@@ -272,10 +272,10 @@ fn strict_keyword_fixes_are_suggestions() {
 #[test]
 fn a_rule_panic_exits_2() {
     let d = temp("panic");
-    let pack = d.join("node_modules/@snipe/rules-js");
+    let pack = d.join("node_modules/@snipelint/rules-js");
     fs::create_dir_all(pack.join("rules/js")).unwrap();
     fs::create_dir_all(pack.join("presets/js")).unwrap();
-    fs::write(pack.join("snipe-pack.toml"), "name = \"@snipe/rules-js\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"javascript\"]\npresets = [\"js/recommended\"]\n").unwrap();
+    fs::write(pack.join("snipe-pack.toml"), "name = \"@snipelint/rules-js\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"javascript\"]\npresets = [\"js/recommended\"]\n").unwrap();
     fs::write(
         pack.join("rules/js/test-panic.md"),
         "---\nid: js/test-panic\ntitle: panics\nlanguages: [javascript]\nfix: manual\nfix_reason: test\nfix_exception: value\nstability: stable\n---\n\nSummary.\n\n**Why:** test.\n\n```snipe\nnative: test/panic\n```\n\n## How to fix\n\n1. Nothing.\n\n## Examples\n\n### JavaScript\n\n#### Don't\n\n```js\nx\n```\n\n#### Do\n\n```js\ny\n```\n",
@@ -357,13 +357,13 @@ fn init_agents_writes_the_layout_and_sync_keeps_it() {
     fs::write(d.join("CLAUDE.md"), "# Team\n\nOur notes.\n").unwrap();
     // The packs `npm install` would add (`--no-install` here).
     let packs = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs");
-    copy_dir(&packs.join("js"), &d.join("node_modules/@snipe/rules-js"));
-    copy_dir(&packs.join("ts"), &d.join("node_modules/@snipe/rules-ts"));
-    copy_dir(&packs.join("data"), &d.join("node_modules/@snipe/rules-data"));
-    copy_dir(&packs.join("spell"), &d.join("node_modules/@snipe/rules-spell"));
-    copy_dir(&packs.join("deps"), &d.join("node_modules/@snipe/rules-deps"));
+    copy_dir(&packs.join("js"), &d.join("node_modules/@snipelint/rules-js"));
+    copy_dir(&packs.join("ts"), &d.join("node_modules/@snipelint/rules-ts"));
+    copy_dir(&packs.join("data"), &d.join("node_modules/@snipelint/rules-data"));
+    copy_dir(&packs.join("spell"), &d.join("node_modules/@snipelint/rules-spell"));
+    copy_dir(&packs.join("deps"), &d.join("node_modules/@snipelint/rules-deps"));
     // And the skills package beside them (W-77): the agent files are in it.
-    skills_package(&d.join("node_modules/@snipe/skills"), env!("CARGO_PKG_VERSION"));
+    skills_package(&d.join("node_modules/@snipelint/skills"), env!("CARGO_PKG_VERSION"));
     let before = tree(&d);
     let (code, out, err) = snipe(&d, &["init", "--no-install", "--agents", "kiro,claude,cowork,copilot,codex"]);
     assert_eq!(code, 0, "{out}{err}");
@@ -453,7 +453,7 @@ fn hook_fixes_the_edited_file_and_returns_what_is_left() {
     use std::io::Write;
     let d = temp("hook");
     let pack = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/js");
-    copy_dir(&pack, &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&pack, &d.join("node_modules/@snipelint/rules-js"));
     fs::write(d.join("snipe.toml"), "extends = [\"snipe:js/recommended\"]\npreview = true\n").unwrap();
     fs::write(d.join("a.js"), "let a   = 1\nfor (let i = 0; i < 10; i--) { a++; }\n").unwrap();
     fs::write(d.join("b.js"), "export const b = 1;\n").unwrap();

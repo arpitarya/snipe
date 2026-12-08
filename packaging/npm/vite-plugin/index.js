@@ -1,4 +1,4 @@
-// @snipe/vite-plugin — snipe's findings in Vite's overlay and terminal (W-49).
+// @snipelint/vite-plugin — snipe's findings in Vite's overlay and terminal (W-49).
 // Dev: `check --watch --profile local`; errors go to the overlay, warnings to
 // the terminal. Build: one `check --profile ci`, failing on errors.
 import { buildError, formatReport, partition, runCheck, startWatch } from "./core.js";

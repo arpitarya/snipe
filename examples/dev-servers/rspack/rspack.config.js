@@ -1,5 +1,5 @@
 // The same package, the same options as ../webpack: Rspack runs the webpack plugin unchanged (W-70 DoD 2).
-import { SnipePlugin } from "@snipe/webpack-plugin";
+import { SnipePlugin } from "@snipelint/webpack-plugin";
 
 export default {
   mode: "development",

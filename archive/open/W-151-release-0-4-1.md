@@ -18,7 +18,7 @@ ball: none
 |---|---|---|---|
 | 1 | `publish.yml` uploads every package a release builds: the dev-server plugins (W-150), the Fux index set (B-063), `snipe-rules-deps` through its pending publisher (W-134) | nothing is left behind again | ✅ 2026-10-30 (W-150's change) |
 | 2 | Agent: `python3 scripts/version.py --set 0.4.1`; CHANGELOG's *Unreleased* becomes *0.4.1*; `ci.yml` green on that commit on `main` | a releasable commit | ✅ 2026-10-30 — `c4d519c7` (bump + *0.4.1 — 2026-10-30*), `ci` **41007205048 green** (05:13–05:32 UTC); its `dist` and `fux-index` artifacts are 0.4.1 and attested |
-| 3 | **Arpit:** `scripts/npm-trust.sh --fux-index` (W-85's *Pending validation* configurations lapse after ~2 days, and no CI publish ever validated the index names); then **W-135** — `npm publish` `@snipe/rules-deps` and `@snipe/rules-deps-fux-index` at 0.4.1 by hand from step 2's run, and `scripts/npm-trust.sh` for both | npm trusts every name, or `trust` stops the release before anything is written | 🔴 Arpit |
+| 3 | **Arpit:** `scripts/npm-trust.sh --fux-index` (W-85's *Pending validation* configurations lapse after ~2 days, and no CI publish ever validated the index names); then **W-135** — `npm publish` `@snipelint/rules-deps` and `@snipelint/rules-deps-fux-index` at 0.4.1 by hand from step 2's run, and `scripts/npm-trust.sh` for both | npm trusts every name, or `trust` stops the release before anything is written | 🔴 Arpit |
 | 4 | **Arpit:** `gh release create v0.4.1` with CHANGELOG's section as notes (RELEASING.md step 3) | every package at 0.4.1 on both registries | 🔴 Arpit |
 | 5 | Agent: every name checked at 0.4.1 on npm and PyPI; `v0` moved to `v0.4.1` (W-97); the run timed for W-126; W-134 step 3 | proof | ⏳ |
 | W-150 | `publish.yml` uploads the dev-server plugins and the Fux index packages — merged in; its steps under [§ W-150](#merged-in-w-150) | one item, not two | ⏳ — see § |
@@ -31,7 +31,7 @@ ball: none
 
 **Model:** Sonnet (Claude Code) for steps 2 and 5; steps 3–4 are the decider's hand.
 
-**Arpit, 2026-10-30 14:2x IST (Claude Code), with the two `deps` names on npm at 0.4.1 by hand:** *"upgrade all the packages to version 0.4.2 and publish them."* — so the release is **v0.4.2**, every package from CI; 0.4.1 is never released (CHANGELOG says so). It also answers the hazard above: CI's 0.4.2 upload of `@snipe/rules-deps` and its index is the OIDC publish that validates their *Pending validation* trusted publishers before 2026-11-01 08:45 UTC.
+**Arpit, 2026-10-30 14:2x IST (Claude Code), with the two `deps` names on npm at 0.4.1 by hand:** *"upgrade all the packages to version 0.4.2 and publish them."* — so the release is **v0.4.2**, every package from CI; 0.4.1 is never released (CHANGELOG says so). It also answers the hazard above: CI's 0.4.2 upload of `@snipelint/rules-deps` and its index is the OIDC publish that validates their *Pending validation* trusted publishers before 2026-11-01 08:45 UTC.
 
 | step | 0.4.2 | state |
 |---|---|---|
@@ -43,22 +43,22 @@ ball: none
 ## Released 2026-10-30 — v0.4.2 (Claude Code)
 
 - **`publish` 41031729649**, Release created 09:12 UTC on `64dd72ff`. Attempt 1: gate 0m30, `trust` 0m26, `vscode` 0m26 (8 × ✓), **`npm` 5m17** — every tier through, with Sigstore's transparency log answering `TLOG_CREATE_ENTRY_ERROR (409)` on several provenance signatures; the job's own retry (`↻`) published each (`+ …@0.4.2`) — **`pypi` failed**: Rekor (rekor.sigstore.dev) answered **HTTP 502** while signing PyPI attestations, before any upload (`snipe` was still 0.4.0 on PyPI), so `half-published` reported. Attempt 2 (failed jobs only, RELEASING: *re-run, not re-released*): **`pypi` 3m51 ✅**, `attach` ✅ (SHA256SUMS on the Release).
-- **Checked 09:25–09:26 UTC:** npm — all 47 names (`package.py names` + `fux-index.py names`) have 0.4.2, the two `deps` names among them (so their trusted publishers are validated by this OIDC publish, before the 2026-11-01 lapse); the five that npm showed late (`@snipe/skills`, four indexes) were npm's processing delay, each `+ …@0.4.2` in the log. PyPI — 25 of 26: every wheel uploaded, `snipe-rules-deps` **created by its pending publisher** (W-134 ✅); `snipe`, `rules-js`, `rules-python` lagged in PyPI's CDN ~2 min. **Not on PyPI:** `snipe-rules-deps-fux-index` — no project, no pending publisher; skipped and named, as designed. Visual Studio Marketplace — `snipe.snipe-vscode` 0.4.2 on all eight platforms.
+- **Checked 09:25–09:26 UTC:** npm — all 47 names (`package.py names` + `fux-index.py names`) have 0.4.2, the two `deps` names among them (so their trusted publishers are validated by this OIDC publish, before the 2026-11-01 lapse); the five that npm showed late (`@snipelint/skills`, four indexes) were npm's processing delay, each `+ …@0.4.2` in the log. PyPI — 25 of 26: every wheel uploaded, `snipe-rules-deps` **created by its pending publisher** (W-134 ✅); `snipe`, `rules-js`, `rules-python` lagged in PyPI's CDN ~2 min. **Not on PyPI:** `snipe-rules-deps-fux-index` — no project, no pending publisher; skipped and named, as designed. Visual Studio Marketplace — `snipe.snipe-vscode` 0.4.2 on all eight platforms.
 - **Left:** (1) ✅ `v0` → `v0.4.2` (`64dd72ff`), pushed by Claude Code on Arpit's *"you go ahead and execute it"* (2026-10-30). (2) ✅ the pending publisher for `snipe-rules-deps-fux-index` saved (14:58 IST) and the name in `PENDING`; the next release creates it.
 
 ## Behind 0.4.0 (checked 2026-10-30 on both registries)
 
 | registry | packages | at | since |
 |---|---|---|---|
-| npm | `@snipe/vite-plugin`, `@snipe/webpack-plugin`, `@snipe/next` | 0.2.0 | ✅ 0.4.0 — Arpit, by hand, 10-30 10:30 IST (W-150 step 1) |
-| npm | `@snipe/rules-<name>-fux-index` × 16 | 0.2.0; `spell`'s 0.3.0 | ✅ 0.4.0 — Arpit, by hand, 10-30 (all 16 on the registry, rechecked 10:40) |
+| npm | `@snipelint/vite-plugin`, `@snipelint/webpack-plugin`, `@snipelint/next` | 0.2.0 | ✅ 0.4.0 — Arpit, by hand, 10-30 10:30 IST (W-150 step 1) |
+| npm | `@snipelint/rules-<name>-fux-index` × 16 | 0.2.0; `spell`'s 0.3.0 | ✅ 0.4.0 — Arpit, by hand, 10-30 (all 16 on the registry, rechecked 10:40) |
 | PyPI | `snipe-rules-<name>-fux-index` × 11 | 0.2.0; the security three and `spell`'s 0.3.0 | ⏳ this release |
 
 Every other name is at 0.4.0. v0.4.0's CI run (40932052080) holds the PyPI wheels at 0.4.0 until 2026-11-28, but no workflow may upload them at that version. **So this release now carries:** PyPI's eleven index wheels, the `deps` pack and its index (new), and everything else at 0.4.1.
 
 ## Checked 2026-10-30 14:20 IST (Cowork, npmjs.com in Chrome) — the two `deps` npm names
 
-- **`@snipe/rules-deps` and `@snipe/rules-deps-fux-index` are on npm at 0.4.1**, published by hand ~14:15 IST (maintainer `aarya11`).
+- **`@snipelint/rules-deps` and `@snipelint/rules-deps-fux-index` are on npm at 0.4.1**, published by hand ~14:15 IST (maintainer `aarya11`).
 - **Each has its trusted publisher:** `arpitarya/snipe` · `publish.yml` · environment `npm`, permissions *npm publish* and *npm stage publish* — **status *Pending validation***: npm validates it on the first OIDC publish **before 2026-11-01 08:45 UTC** (rules-deps; 08:46 the index).
 - **Hazard:** the 0.4.1 Release skips both (0.4.1 already exists), so this release will not validate them. If no CI publish of these names happens before that time, the configuration lapses — re-run `scripts/npm-trust.sh` (and `--fux-index`) before the next release (RELEASING.md §Every release, step 0).
 
@@ -107,7 +107,7 @@ None beyond W-150's change (SR-PACKAGES decisions 3a, 11, 14; L6 decision 9; REL
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Arpit publishes the three at 0.4.0 by hand from v0.4.0's `dist` (`ci` run 40932052080) | they catch up now | ✅ 2026-10-30 10:30 IST — Arpit, `npm publish` from v0.4.0's `dist` (`ci` 40932052080, checksums verified); all three at 0.4.0 on the registry |
-| 2 | `publish.yml`'s npm job: a tier for `snipe-vite-plugin-*.tgz`, `snipe-webpack-plugin-*.tgz`, `snipe-next-*.tgz` (after `snipe`, since they spawn it) | every release ships them | ✅ 2026-10-30 — in `@snipe/skills`' tier, after `snipe`; the Fux index packages (B-063) a last tier |
+| 2 | `publish.yml`'s npm job: a tier for `snipelint-vite-plugin-*.tgz`, `snipelint-webpack-plugin-*.tgz`, `snipelint-next-*.tgz` (after `snipe`, since they spawn it) | every release ships them | ✅ 2026-10-30 — in `@snipelint/skills`' tier, after `snipe`; the Fux index packages (B-063) a last tier |
 | 3 | `scripts/package.py check` (or the gate) fails when `dist/npm` holds a tarball no tier uploads | this cannot happen again | ✅ 2026-10-30 — `package.py check` reads `publish.yml`'s `tier` globs (`publish_tiers()`); on v0.4.0's real `dist/npm` the old tiers leave exactly the three untiered, the new ones none |
 | 4 | B-063: the Fux index packages from `dist/fux-index/` — npm (after their pack's tier) and PyPI (the pypi job; all eleven projects already have a trusted publisher, checked 2026-10-30) | every release ships them at its version | ✅ 2026-10-30 — attested by `ci.yml`'s `fux-index` job, checked and verified in the gate, trust-checked, npm's last tier (after every pack), PyPI with the rest; a missing PyPI project skipped and named |
 | 5 | Arpit: `scripts/npm-trust.sh --fux-index` (one security-key tap per name) before the release that first uploads them — the trust check stops a release otherwise | CI may publish them | 🔴 Arpit, before that release |
@@ -139,7 +139,7 @@ None for step 2.
 
 [SR-PACKAGES](../../records/0107_packages.md) decision 3a · RELEASING.md.
 
-### Found 2026-10-30 — `@snipe/rules-stencil-fux-index` 0.4.0 is *staged*
+### Found 2026-10-30 — `@snipelint/rules-stencil-fux-index` 0.4.0 is *staged*
 
 Arpit's `npm publish` printed `+ …@0.4.0`, but the registry shows only `0.0.0-stage` and `0.2.0`; a re-run answered *E409 "Cannot publish over previously staged version 0.4.0"*. A staged version is in the registry but not public until `npm stage approve` ([npm stage](https://docs.npmjs.com/cli/v11/commands/npm-stage)). Left as is by the ruling above: the next release's CI upload is a new version. The odd `0.0.0-stage` hints an earlier staging run — find what stages, and that CI's upload never does.
 
@@ -236,7 +236,7 @@ None — W-128 closed 2026-10-30. Do it just before the next release.
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Wait until W-128 is ready to release | the names are bound when they are needed | ✅ W-128 built and closed 2026-10-30; the next release (after 0.4.0) carries `deps` |
-| 2 | Arpit publishes `@snipe/rules-deps` and `@snipe/rules-deps-fux-index` once by hand, as RELEASING.md does for a new pack | the names exist on npm | 🔴 Arpit |
+| 2 | Arpit publishes `@snipelint/rules-deps` and `@snipelint/rules-deps-fux-index` once by hand, as RELEASING.md does for a new pack | the names exist on npm | 🔴 Arpit |
 | 3 | Add `arpitarya/snipe` · `publish.yml` · `npm` as each package's trusted publisher | every later release publishes them from CI | 🔴 Arpit |
 
 **Arpit, 2026-10-30 (voice):** *"just before the deps release."* · *"I'm just talking about PyPI publishing and NPM publishing. Have those as two separate work items."*

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-data` (npm) · `snipe-rules-data` (PyPI) |
+| **Pack** | `@snipelint/rules-data` (npm) · `snipe-rules-data` (PyPI) |
 | **Languages** | Markdown |
 | **Turned on by** | `snipe:data/markers` at `error` |
 | **Severity when named without one** | `error` |
@@ -45,7 +45,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-data
+npm install --save-dev @snipelint/rules-data
 pip install snipe-rules-data
 ```
 

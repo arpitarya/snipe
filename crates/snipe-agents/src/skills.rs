@@ -1,5 +1,5 @@
 //! The skill catalogue. The texts are not in the binary: they ship in the
-//! skills package (`@snipe/skills`, `snipe-skills`; W-77), whose files
+//! skills package (`@snipelint/skills`, `snipe-skills`; W-77), whose files
 //! are `templates/agents/` of the same release (SR-LAW-10), and are read
 //! from it through [`AgentFiles`].
 

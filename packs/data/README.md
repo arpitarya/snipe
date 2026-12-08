@@ -1,8 +1,8 @@
-# @snipe/rules-data · snipe-rules-data
+# @snipelint/rules-data · snipe-rules-data
 
 snipe's rules for JSON, YAML, TOML and Markdown — one of the
 first-party rule packs ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The
-same files ship on npm as `@snipe/rules-data` and on PyPI as
+same files ship on npm as `@snipelint/rules-data` and on PyPI as
 `snipe-rules-data`.
 
 ```toml

@@ -86,7 +86,7 @@ Real repos mix a JS/TS front end, Python services, config files and docs. A lint
 7. **Distribution.** How snipe reaches Python and Node users, and the guarantee that both packages behave identically, is [L6](0008_LAW-6-python-and-node-packages.md)'s, and isn't restated here.
 8. **Markdown is linted as Markdown.** Headings, links, code fences and frontmatter are in scope. Fenced code blocks inside Markdown are linted with their own language's rules only when `markdown.lint_code_blocks = true`; it's off by default, because examples in docs are often deliberately wrong (snipe's own `Don't` blocks, for instance).
 9. **Type-aware TypeScript.** TypeScript and TSX files get type-aware checks when the project has **TypeScript ≥ 7.1** installed: snipe asks **the project's own copy**, through its API, a fixed set of type questions, and reports TypeScript's own errors; the design is [SR-TYPES](0117_types.md).
-   - **The rules live in the `ts` pack** (`@snipe/rules-ts`); TypeScript's own errors are `ts/type-error`.
+   - **The rules live in the `ts` pack** (`@snipelint/rules-ts`); TypeScript's own errors are `ts/type-error`.
    - **A project without TypeScript ≥ 7.1, or without Node, loses only the type rules:** they are skipped with a note, and every other capability runs. A Python-only or JS-only repo is unaffected (decision 2).
    - **Isolation (decision 5) holds:** a type check reads the file's TypeScript program — its `tsconfig.json` and the files that program includes — and nothing else, so other languages in the repo change nothing.
 

@@ -1,4 +1,4 @@
-// @snipe/webpack-plugin — snipe's findings in webpack's (and Rspack's) errors
+// @snipelint/webpack-plugin — snipe's findings in webpack's (and Rspack's) errors
 // and warnings (W-49). Rspack runs this plugin unchanged: it uses only the
 // hooks and `compilation.errors` / `compilation.warnings` that both have.
 // Watch: `check --watch --profile local`; build: one `check --profile ci`.

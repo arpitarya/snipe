@@ -247,18 +247,18 @@ mod tests {
         assert_eq!(s.find_pypi("snipe-rules-python"), None);
         assert!(s.pypi.iter().all(|p| p.source == "[packs] venv"));
         // `node_modules` set: no walk-up.
-        let up = d.join("node_modules/@snipe/rules-js");
+        let up = d.join("node_modules/@snipelint/rules-js");
         fs::create_dir_all(&up).unwrap();
         fs::write(up.join("snipe-pack.toml"), "").unwrap();
         let project = d.join("app");
         fs::create_dir_all(project.join("vendor")).unwrap();
-        assert_eq!(PackSearch::new(&config(&project, ""), &env).find_npm("@snipe/rules-js"), Some(up.clone()));
+        assert_eq!(PackSearch::new(&config(&project, ""), &env).find_npm("@snipelint/rules-js"), Some(up.clone()));
         let s = PackSearch::new(&config(&project, "root = true\n[packs]\nnode_modules = [\"vendor\"]\n"), &env);
-        assert_eq!(s.find_npm("@snipe/rules-js"), None);
+        assert_eq!(s.find_npm("@snipelint/rules-js"), None);
         assert_eq!(s.npm.len(), 1);
         // `order = ["pypi"]` never reads node_modules.
         let s = PackSearch::new(&config(&project, "root = true\n[packs]\norder = [\"pypi\"]\n"), &env);
-        assert_eq!(s.find_npm("@snipe/rules-js"), None);
+        assert_eq!(s.find_npm("@snipelint/rules-js"), None);
         assert_eq!(s.find_first_party("js"), None);
         assert!(s.places().iter().all(|p| p.registry == Registry::Pypi));
         let m = s.missing_first_party_in("snipe:js/recommended", "js");
@@ -271,7 +271,7 @@ mod tests {
         let d = temp("missing");
         let s = PackSearch::new(&config(&d, ""), &PackEnv::default());
         let m = s.missing_first_party_in("snipe:js/recommended", "js");
-        assert!(m.starts_with("`snipe:js/recommended` needs the rule pack @snipe/rules-js"), "{m}");
+        assert!(m.starts_with("`snipe:js/recommended` needs the rule pack @snipelint/rules-js"), "{m}");
         assert!(m.contains(&format!("{} (walk-up)", snipe_core::normalize_path(&d.join("node_modules")))), "{m}");
     }
 }

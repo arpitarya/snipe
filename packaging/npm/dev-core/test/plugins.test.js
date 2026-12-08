@@ -22,7 +22,7 @@ import { withSnipe } from "../../next/index.js";
 function project(code = "debugger;\n") {
   const d = mkdtempSync(join(tmpdir(), "snipe-dev-"));
   mkdirSync(join(d, "src"));
-  cpSync(join(repo, "packs/js"), join(d, "node_modules/@snipe/rules-js"), { recursive: true });
+  cpSync(join(repo, "packs/js"), join(d, "node_modules/@snipelint/rules-js"), { recursive: true });
   writeFileSync(join(d, "snipe.toml"), 'extends = ["snipe:js/recommended"]\npreview = true\n');
   writeFileSync(join(d, "package.json"), '{ "name": "p", "main": "src/main.js" }\n');
   writeFileSync(join(d, "src/main.js"), code);

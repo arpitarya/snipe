@@ -260,8 +260,8 @@ Tranches: **A** recommended upstream · **B** unicorn · **C** stable, not recom
 
 ### Round 2, for the decider
 
-- **R5 — a `testing` pack** (npm only: `@snipe/rules-testing`): Jest, Vitest, Testing Library and Playwright, 182 rules, a preset per framework (`testing/jest`, `testing/vitest`, `testing/playwright`, `testing/testing-library`). Python's test rules stay in `python` (Ruff's `PT`). Alternative: four packs. L6 amended either way.
-- **R6 — a `nextjs` pack** (npm only: `@snipe/rules-nextjs`), 22 rules, `nextjs/recommended` on when installed.
+- **R5 — a `testing` pack** (npm only: `@snipelint/rules-testing`): Jest, Vitest, Testing Library and Playwright, 182 rules, a preset per framework (`testing/jest`, `testing/vitest`, `testing/playwright`, `testing/testing-library`). Python's test rules stay in `python` (Ruff's `PT`). Alternative: four packs. L6 amended either way.
+- **R6 — a `nextjs` pack** (npm only: `@snipelint/rules-nextjs`), 22 rules, `nextjs/recommended` on when installed.
 - **R7 — where round 2 goes by default.** Recommended: each source becomes an **opt-in preset** mirroring its own recommended set (`js/sonarjs`, `js/jsdoc`, `js/regexp`, `js/promise`, `py/pylint`) — SonarJS alone recommends 230 rules, too many to switch on for everyone; `nextjs` and `tailwind` presets on when their pack is installed; nothing joins `js/recommended` or `py/recommended` without a corpus run.
 - **R8 — TSLint's 6.** Recommended: build them (4 in their packs, 2 in the taste preset).
 
@@ -269,8 +269,8 @@ The ports join W-139's build (ruled 2026-10-30: *"built along with everything el
 
 **Round 2 ruled 2026-10-30 (Arpit, voice; written on *"file it."*):**
 
-- **R5 — a `testing` pack** (*"The testing pack."* → *"Let's create it."*): one npm pack, `@snipe/rules-testing`, 182 rules for Jest, Vitest, Testing Library and Playwright, with a preset per framework (`testing/jest`, `testing/vitest`, `testing/testing-library`, `testing/playwright`) so a project switches on only the frameworks it uses. Python's test rules stay in `python` (Ruff's `PT`). L6 amended.
-- **R6 — a `nextjs` pack** (*"The next JS pack. Let's create it."*): npm only, `@snipe/rules-nextjs`, 22 rules; `nextjs/recommended` on when the pack is installed. L6 amended.
+- **R5 — a `testing` pack** (*"The testing pack."* → *"Let's create it."*): one npm pack, `@snipelint/rules-testing`, 182 rules for Jest, Vitest, Testing Library and Playwright, with a preset per framework (`testing/jest`, `testing/vitest`, `testing/testing-library`, `testing/playwright`) so a project switches on only the frameworks it uses. Python's test rules stay in `python` (Ruff's `PT`). L6 amended.
+- **R6 — a `nextjs` pack** (*"The next JS pack. Let's create it."*): npm only, `@snipelint/rules-nextjs`, 22 rules; `nextjs/recommended` on when the pack is installed. L6 amended.
 - **R7 — what is on by default:** SonarJS and Pylint **off** (*"Off by default. For Sonar.js or Pylint."*), as opt-in presets inside their packs, not new packs (told so → *"Perfect."*): `js/sonarjs` (201) and `py/pylint` (298). jsdoc off too, `js/jsdoc` (71), as recommended. regexp and promise **on** (*"Yes."*): their 70 upstream-recommended rules (regexp 60, promise 10) join `js/recommended`; their other 27 land `preview`, as R2. Each opt-in preset mirrors its source's recommended set; the testing presets likewise; `nextjs` and `tailwind` on when their pack is installed.
 - **R8 — TSLint's 6, built** (no new package; *"Let's file all this."*): `js/file-header`, `js/no-default-import`, `js/no-unnecessary-callback-wrapper` (suggest only) in `js`; `ts/no-mergeable-namespace` in `ts`; `js/comment-type` and `js/switch-final-break` in the taste preset.
 - **Where it is built:** W-139, with round 1 — every `port` row in the CSVs except the `tailwind` pack's 8, which W-145 builds with the pack, plus `tslint-recheck.csv`'s 6: **2,572 rules**. The two npm names are [W-147](../open/W-142-framework-pack-names.md). W-144 closed.

@@ -14,7 +14,7 @@ An import or `require()` of a polyfill — a core-js entry (`core-js/es/array/fl
 
 **The targets** are the rule's `targets` option, else the nearest `browserslist` (`package.json` or `.browserslistrc`), else `engines` of the nearest `package.json`. Only queries that spell versions out are read (`chrome >= 100`, `node 18`, `safari >= 15.4`); a query that needs a browser-usage database (`defaults`, `last 2 versions`, `> 0.5%`) leaves the targets unknown, and the rule reports nothing rather than guess. An engine the table does not know counts as one that lacks every feature.
 
-**The table** is the data package `@snipe/data-polyfills` / `snipe-data-polyfills` (generated from core-js-compat's data, MIT; L6 decision 15), read only when this rule is on and a file imports a package. Without the package the rule reports nothing. Upstream's resolution of browserslist queries, and its `targets` option as a query string or array, are not built: the option is the targets object.
+**The table** is the data package `@snipelint/data-polyfills` / `snipe-data-polyfills` (generated from core-js-compat's data, MIT; L6 decision 15), read only when this rule is on and a file imports a package. Without the package the rule reports nothing. Upstream's resolution of browserslist queries, and its `targets` option as a query string or array, are not built: the option is the targets object.
 
 **Why:** a polyfill for a feature the supported engines have is code every user downloads and runs for nothing, and a reason to keep an old build setting.
 

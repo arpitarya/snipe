@@ -42,7 +42,7 @@ env:
   # npm names that do not exist yet (W-142: the decider first-publishes each by hand, then deletes it from
   # this list). A name here is skipped ONLY while npm answers 404 for it — one that exists is published
   # and trust-checked like every other, so this never hides a real failure. PyPI does the same with `PENDING`.
-  NPM_NOT_YET: ' @snipe/provider-tailwind @snipe/rules-testing @snipe/rules-nextjs @snipe/rules-tailwind @snipe/rules-testing-fux-index @snipe/rules-nextjs-fux-index @snipe/rules-tailwind-fux-index '
+  NPM_NOT_YET: ' @snipelint/provider-tailwind @snipelint/rules-testing @snipelint/rules-nextjs @snipelint/rules-tailwind @snipelint/rules-testing-fux-index @snipelint/rules-nextjs-fux-index @snipelint/rules-tailwind-fux-index '
 jobs:
   gate:
     name: the release commit is green on main
@@ -233,10 +233,10 @@ jobs:
           echo "$FUXSUMS  dist/fux-index/SHA256SUMS" | sha256sum --strict --quiet -c
           (cd dist/fux-index && sha256sum --strict --quiet -c SHA256SUMS)
           [ "$(find dist/fux-index/npm dist/fux-index/pypi -type f | wc -l)" = "$(wc -l < dist/fux-index/SHA256SUMS)" ] || { echo "::error::dist/fux-index holds a file its SHA256SUMS does not list"; exit 1; }
-      - name: publish — the eight binaries, the npm packs, snipe, then @snipe/skills and the dev-server plugins, then the Fux index packages
+      - name: publish — the eight binaries, the npm packs, snipe, then @snipelint/skills and the dev-server plugins, then the Fux index packages
         # snipe names the binaries as optionalDependencies, so it goes after them: a
         # failure before it leaves the previous snipe as `latest`, intact.
-        # @snipe/skills depends on snipe at its exact version (W-77), and the
+        # @snipelint/skills depends on snipe at its exact version (W-77), and the
         # dev-server plugins spawn it (W-150), so they go after snipe, never
         # before the engine they need. The Fux index packages last: optional data
         # nothing depends on (B-063). The providers go with the binaries, before
@@ -280,10 +280,10 @@ jobs:
           export -f one
           export v tag
           tier() { printf '%s\n' "$@" | xargs -P 8 -I{} bash -eo pipefail -c 'one "$1"' _ {}; }
-          tier ./dist/npm/snipe-cli-*.tgz ./dist/npm/snipe-provider-*.tgz
-          tier ./dist/npm/snipe-rules-*.tgz
+          tier ./dist/npm/snipelint-cli-*.tgz ./dist/npm/snipelint-provider-*.tgz
+          tier ./dist/npm/snipelint-rules-*.tgz
           tier ./dist/npm/snipelint-[0-9]*.tgz
-          tier ./dist/npm/snipe-skills-*.tgz ./dist/npm/snipe-vite-plugin-*.tgz ./dist/npm/snipe-webpack-plugin-*.tgz ./dist/npm/snipe-next-*.tgz
+          tier ./dist/npm/snipelint-skills-*.tgz ./dist/npm/snipelint-vite-plugin-*.tgz ./dist/npm/snipelint-webpack-plugin-*.tgz ./dist/npm/snipelint-next-*.tgz
           tier ./dist/fux-index/npm/*.tgz
 
   pypi:

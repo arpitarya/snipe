@@ -31,9 +31,9 @@ ball: arpit
 | 2 | `FIRST_PARTY_PACKS` (pack.rs) names each pack's npm and PyPI name; resolution, the missing-pack error and `snipe init` follow it | the engine finds a pack only where it is published | ✅ 2026-10-24 |
 | 3 | `package.py` reads that table; `assemble`, `check`, `names`, `build-packs.py`, the bench workload and the docs follow | 17 npm tarballs + 14 wheels, one list | ✅ 2026-10-24 |
 | 4 | L6, SR-RULE-PACKS, SR-PACKAGES and the records that describe the touched files amended | the records say what the tree does | ✅ 2026-10-24 |
-| 5 | Arpit unpublishes `@snipe/rules-python` from npm **before 2026-10-27 03:18 IST** (the 72-hour window) | npm carries no Python pack | ✅ 2026-10-24 13:43 IST: deleted on npmjs.com after Arpit's 2FA; the registry answers 404 |
+| 5 | Arpit unpublishes `@snipelint/rules-python` from npm **before 2026-10-27 03:18 IST** (the 72-hour window) | npm carries no Python pack | ✅ 2026-10-24 13:43 IST: deleted on npmjs.com after Arpit's 2FA; the registry answers 404 |
 | 6 | Arpit commits and pushes; CI goes green on `main` (W-24) | a `dist` in the new layout | ⏳ Arpit |
-| 7 | 0.2.0: `version.py --set 0.2.0`, CI green, then the first hand publish of `@snipe/rules-ts`, `-react`, `-node`, `-stencil` from that `dist`, `npm-trust.sh`, and the PyPI pending publishers incl. `snipe-rules-react` (W-30) | the first release in this layout, on both registries | 🟡 2026-10-25: bumped (`f40b2e6`), pushed; CI run 40189751330 on `f33b772`, every job green (perf with the seven budgets); its `dist` passes `package.py check` (19 npm, 14 wheels at 0.2.0), `law-gate.py` and `SHA256SUMS`. npm: the two new names published by hand and all 19 npm names bound to `publish.yml` (`npm trust list`, 2026-10-25; `rules-ts`, `-react`, `-node`, `-stencil` had never been bound). Left, Arpit's: PyPI (W-30), then `gh release create v0.2.0` from `main` (ruled 2026-10-25) |
+| 7 | 0.2.0: `version.py --set 0.2.0`, CI green, then the first hand publish of `@snipelint/rules-ts`, `-react`, `-node`, `-stencil` from that `dist`, `npm-trust.sh`, and the PyPI pending publishers incl. `snipe-rules-react` (W-30) | the first release in this layout, on both registries | 🟡 2026-10-25: bumped (`f40b2e6`), pushed; CI run 40189751330 on `f33b772`, every job green (perf with the seven budgets); its `dist` passes `package.py check` (19 npm, 14 wheels at 0.2.0), `law-gate.py` and `SHA256SUMS`. npm: the two new names published by hand and all 19 npm names bound to `publish.yml` (`npm trust list`, 2026-10-25; `rules-ts`, `-react`, `-node`, `-stencil` had never been bound). Left, Arpit's: PyPI (W-30), then `gh release create v0.2.0` from `main` (ruled 2026-10-25) |
 
 **Arpit, 2026-10-24:** *"All the packages aren't needed to be published in npm or PyPI repo. The ones that are going to be used in npm and the ones that are going to be used in PyPI should only be published."* Then: *"in js have js, node, stencil as separate packs; in pypi have js, react as separate packs and remove ts, node and stencil from pypi"*, html kept on npm, and *"implement everything"*.
 
@@ -43,7 +43,7 @@ ball: arpit
 
 **Arpit, 2026-10-25 (docket):** *"Yes, both"* — an agent prepares 0.2.0 (the bump and the command list); W-29's 8-platform registry install is checked on 0.2.0, not 0.1.0.
 
-Checked on the registries 2026-10-25: `@snipe/rules-ts`, `-react`, `-node` and `-stencil` already exist on npm at 0.1.0, and `@snipe/rules-python` is gone; `@snipe/rules-tanstack-query` and `@snipe/rules-redux-toolkit` (W-32) do not exist yet; nothing is on PyPI. `python3 scripts/version.py --set 0.2.0` is applied in the tree (Cargo.toml, Cargo.lock, 11 pack manifests, the editor extension) and `--check` passes; **not committed**.
+Checked on the registries 2026-10-25: `@snipelint/rules-ts`, `-react`, `-node` and `-stencil` already exist on npm at 0.1.0, and `@snipelint/rules-python` is gone; `@snipelint/rules-tanstack-query` and `@snipelint/rules-redux-toolkit` (W-32) do not exist yet; nothing is on PyPI. `python3 scripts/version.py --set 0.2.0` is applied in the tree (Cargo.toml, Cargo.lock, 11 pack manifests, the editor extension) and `--check` passes; **not committed**.
 
 ```bash
 # 1 · the release commit — only the version files, plus CHANGELOG's Unreleased renamed "## 0.2.0 — <date>"
@@ -54,7 +54,7 @@ gh run list -R arpitarya/snipe -w ci.yml -b main -L 3
 rm -rf dist && gh run download <RUN_ID> -R arpitarya/snipe -n dist -D dist
 python3 scripts/package.py check dist && python3 scripts/law-gate.py dist
 # 3 · first hand publish of the two names npm has never seen (npm binds trust only to an existing package)
-cd dist/npm && for t in snipe-rules-tanstack-query-0.2.0.tgz snipe-rules-redux-toolkit-0.2.0.tgz; do npm publish "$t" --access public; done && cd ../..
+cd dist/npm && for t in snipelint-rules-tanstack-query-0.2.0.tgz snipelint-rules-redux-toolkit-0.2.0.tgz; do npm publish "$t" --access public; done && cd ../..
 bash scripts/npm-trust.sh
 # 4 · PyPI first (RELEASING.md step 4, W-30): twine upload dist/pypi/snipe_rules_*.whl, then a trusted publisher on each; then the release publishes the rest
 gh release create v0.2.0 --title "v0.2.0 — packs per registry" --notes "<what changed>"
@@ -71,7 +71,7 @@ Each registry carries only the packs its users install: npm the eight JS-ecosyst
 | 1 · tree | `packs/` holds nine folders; `cargo test -p snipe-rules` loads each as its first-party pack and pins the 8 / 6 split | ✅ 2026-10-24 |
 | 2 · packages | `package.py names` lists 17 npm and 7 PyPI names; `build-packs.py --release --verify` builds 14 pack artefacts, equal output from the packs on both, each layout loading all its own | ✅ 2026-10-24 (`build-packs.py`; `package.py check` runs in CI on the next push) |
 | 3 · init | `snipe init` installs only packs the chosen registry publishes, writes only their presets, and notes the rest (`commands.rs`, `consumer_layout.rs`) | ✅ 2026-10-24 |
-| 4 · npm | `npm view @snipe/rules-python` is a 404 | ✅ 2026-10-24 |
+| 4 · npm | `npm view @snipelint/rules-python` is a 404 | ✅ 2026-10-24 |
 | 5 · released | 0.2.0 on npm (17 names) and PyPI (7 projects), trusted publishing bound for every name | ⏳ step 7 |
 
 ## Blockers
@@ -84,12 +84,12 @@ L6 decisions 9–11 and its law line (CLAUDE.md, SR-LAWS, the register); SR-RULE
 
 ## Hazards
 
-- **`snipelint@0.1.0` on npm still points `init` at `@snipe/rules-python`.** After step 5, `init` in a 0.1.0 install with Python files asks npm for a package that is gone. Nobody is known to use 0.1.0; 0.2.0 fixes it.
+- **`snipelint@0.1.0` on npm still points `init` at `@snipelint/rules-python`.** After step 5, `init` in a 0.1.0 install with Python files asks npm for a package that is gone. Nobody is known to use 0.1.0; 0.2.0 fixes it.
 - **`ts/recommended` no longer turns on `js/no-var`, `js/prefer-const`, `js/prefer-rest-params` or `js/prefer-spread`** — a preset may only name its own pack's rules. They are `snipe:js/typescript` now, and `init` writes it for a TypeScript repo. A config written by hand with only `ts/recommended` loses those four (CHANGELOG).
 - **`js/conventions` split** into `js/`, `ts/`, `react/` and `stencil/conventions`, for the same reason.
 - **The reference workload's digest moved** (`8a5682d3ee6bf132` → `bf9c5bea0d8b31ee`) because its config gained `snipe:js/typescript`; the same rules run. No L8 budget is set, so nothing is invalidated, but the `perf` numbers before this commit are on the old digest (W-19).
 - **What each registry leaves out:** an npm-only repo gets no Python rules; a PyPI-only repo gets no `ts/*`, `node/*` or `stencil/*` rules. The decider's accepted cost (L6 decision 11).
-- **A published version is permanent:** the 0.1.0 `@snipe/rules-js` on npm keeps its ts, react, node and stencil rules.
+- **A published version is permanent:** the 0.1.0 `@snipelint/rules-js` on npm keeps its ts, react, node and stencil rules.
 
 ## Reference
 

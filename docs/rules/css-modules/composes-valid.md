@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-css-modules` (npm) |
+| **Pack** | `@snipelint/rules-css-modules` (npm) |
 | **Languages** | CSS, SCSS |
 | **Turned on by** | `snipe:css-modules/recommended` at `error` · `snipe:css-modules/strict` at `error` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-css-modules
+npm install --save-dev @snipelint/rules-css-modules
 ```
 
 **Then extend a preset that turns it on** — `snipe:css-modules/recommended` sets it to `error`:

@@ -34,7 +34,7 @@ fn copy_dir(from: &Path, to: &Path) {
 /// error, `js/no-console` a warning.
 fn project(name: &str) -> PathBuf {
     let d = temp(name);
-    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipelint/rules-js"));
     fs::write(d.join("snipe.toml"), "extends = [\"snipe:js/recommended\"]\npreview = true\n").unwrap();
     fs::create_dir_all(d.join("src")).unwrap();
     fs::write(d.join("src/app.ts"), "export function load(): number {\n  return 1;\n}\n").unwrap();
@@ -154,7 +154,7 @@ fn snipes_own_failure_allows_the_write() {
 #[test]
 fn the_brief_lists_only_what_is_specific_to_the_repo() {
     let d = project("brief");
-    copy_dir(&repo().join("packs/security-js"), &d.join("node_modules/@snipe/rules-security-js"));
+    copy_dir(&repo().join("packs/security-js"), &d.join("node_modules/@snipelint/rules-security-js"));
     fs::write(d.join("snipe.toml"), "extends = [\"snipe:js/recommended\", \"snipe:sec-js/recommended\"]\npreview = true\n\n[rules.\"js/no-console\"]\nseverity = \"warn\"\noptions = { allow = [\"warn\"] }\n").unwrap();
     let rule = fs::read_to_string(repo().join("fixtures/l3/rules/fixture/ts-no-var.md")).unwrap();
     fs::create_dir_all(d.join(".snipe/rules/team")).unwrap();

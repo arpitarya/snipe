@@ -291,7 +291,7 @@ pub enum FixTarget {
     /// The oldest Python the fix is safe on, `[3, 9]`.
     Python(Vec<u64>),
     /// A feature id of snipe's browser-support table
-    /// (`@snipe/data-browsers`): safe where every target browser
+    /// (`@snipelint/data-browsers`): safe where every target browser
     /// supports it unprefixed.
     Browsers(String),
 }

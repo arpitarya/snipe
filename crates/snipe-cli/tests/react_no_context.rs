@@ -51,7 +51,7 @@ fn old_context_warns_new_context_fails() {
     let d = std::env::temp_dir().join(format!("snipe-react-no-context-{}", std::process::id()));
     let _ = fs::remove_dir_all(&d);
     copy_dir(&repo().join("fixtures/react-no-context"), &d);
-    copy_dir(&repo().join("packs/react"), &d.join("node_modules/@snipe/rules-react"));
+    copy_dir(&repo().join("packs/react"), &d.join("node_modules/@snipelint/rules-react"));
     let d = fs::canonicalize(&d).unwrap();
 
     // Before the baseline: every use is an error.

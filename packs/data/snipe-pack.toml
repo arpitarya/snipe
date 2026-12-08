@@ -1,5 +1,5 @@
-name = "@snipe/rules-data"
-version = "0.5.1"
+name = "@snipelint/rules-data"
+version = "0.6.0"
 min_snipe = "0.1.0"
 languages = ["json", "yaml", "toml", "markdown"]
 presets = ["data/recommended", "md/recommended", "data/package-json", "data/tsconfig", "data/pyproject", "data/github-actions", "data/conventions", "data/markers", "data/codeowners"]

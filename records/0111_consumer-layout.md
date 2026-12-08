@@ -18,7 +18,7 @@ content_sha: ""
 
 ## §1 — For humans
 
-**The decision in one line.** A consumer writes **two things**: the config ([SR-CONFIG](0110_config.md)) and `.snipe/` content (rules, fixers, baselines, deprecations). Everything agent-facing is **generated** by `snipe sync-agents` and never edited by hand. The engine, the rule packs and — with agents — the skills package (`@snipe/skills` / `snipe-skills`, the source of every generated agent file since W-77, 2026-10-27; [SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 8) are **installed** by npm or pip. The only thing gitignored is `.snipe/cache/`.
+**The decision in one line.** A consumer writes **two things**: the config ([SR-CONFIG](0110_config.md)) and `.snipe/` content (rules, fixers, baselines, deprecations). Everything agent-facing is **generated** by `snipe sync-agents` and never edited by hand. The engine, the rule packs and — with agents — the skills package (`@snipelint/skills` / `snipe-skills`, the source of every generated agent file since W-77, 2026-10-27; [SR-AGENT-SURFACES](0102_agent-surfaces.md) decision 8) are **installed** by npm or pip. The only thing gitignored is `.snipe/cache/`.
 
 ```text
 my-app/
@@ -38,7 +38,7 @@ my-app/
 ├─ .mcp.json · .vscode/mcp.json      generated    MCP registration, snipe's key only (SR-AGENT-SURFACES)
 ├─ .vscode/extensions.json           generated    recommends the snipe extension (SR-EDITOR)
 ├─ node_modules/snipelint  or  .venv/  installed    the engine (SR-PACKAGES)
-├─ node_modules/@snipe/rules-*  or  .venv/…/snipe_rules_*
+├─ node_modules/@snipelint/rules-*  or  .venv/…/snipe_rules_*
 │                                    installed    the rule packs init added (SR-RULE-PACKS)
 └─ src/ …                            your code    linted and formatted
 ```

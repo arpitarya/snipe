@@ -1,5 +1,5 @@
-name = "@snipe/rules-testing"
-version = "0.5.1"
+name = "@snipelint/rules-testing"
+version = "0.6.0"
 min_snipe = "0.4.0"
 languages = ["javascript", "jsx", "typescript", "tsx"]
 presets = ["testing/jest", "testing/vitest", "testing/testing-library", "testing/playwright"]

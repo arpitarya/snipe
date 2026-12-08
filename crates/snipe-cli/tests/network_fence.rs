@@ -70,11 +70,11 @@ fn files(root: &Path, base: &Path, out: &mut Vec<(String, Vec<u8>)>) {
 fn deps_repo(name: &str, port: u16) -> PathBuf {
     let d = std::env::temp_dir().join(format!("snipe-fence-deps-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&d);
-    let pack = d.join("node_modules/@snipe/rules-data");
+    let pack = d.join("node_modules/@snipelint/rules-data");
     fs::create_dir_all(&pack).unwrap();
     copy_dir(&repo_root().join("packs/data"), &pack);
-    fs::create_dir_all(d.join("node_modules/@snipe/rules-deps")).unwrap();
-    copy_dir(&repo_root().join("packs/deps"), &d.join("node_modules/@snipe/rules-deps"));
+    fs::create_dir_all(d.join("node_modules/@snipelint/rules-deps")).unwrap();
+    copy_dir(&repo_root().join("packs/deps"), &d.join("node_modules/@snipelint/rules-deps"));
     fs::create_dir_all(d.join(".snipe")).unwrap();
     fs::write(d.join("snipe.toml"), "extends = [\"snipe:data/package-json\", \"snipe:data/pyproject\", \"snipe:deps/recommended\"]\npreview = true\n").unwrap();
     fs::write(d.join("package.json"), "{\n  \"name\": \"app\",\n  \"dependencies\": {\n    \"react\": \"^18.3.1\",\n    \"left-pad\": \"1.3.0\",\n    \"lodash\": \"^4.17.20\"\n  }\n}\n").unwrap();

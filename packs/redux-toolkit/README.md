@@ -1,8 +1,8 @@
-# @snipe/rules-redux-toolkit
+# @snipelint/rules-redux-toolkit
 
 snipe's Redux Toolkit rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@snipe/rules-redux-toolkit`: Redux is a JavaScript library.
+`@snipelint/rules-redux-toolkit`: Redux is a JavaScript library.
 
 ```toml
 # snipe.toml

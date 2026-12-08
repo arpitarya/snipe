@@ -3,7 +3,7 @@
   "private": true,
   "devDependencies": {
     "snipelint": "*",
-    "@snipe/rules-data": "*",
-    "@snipe/skills": "*"
+    "@snipelint/rules-data": "*",
+    "@snipelint/skills": "*"
   }
 }

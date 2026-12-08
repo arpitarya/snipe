@@ -1,4 +1,4 @@
-@snipe/rules-redux-toolkit
+@snipelint/rules-redux-toolkit
 
 The rules are snipe's own, written for this pack from the Redux Style
 Guide (redux.js.org/style-guide), Priority A ("Essential") and Priority B

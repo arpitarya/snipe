@@ -32,7 +32,7 @@
 #   smoke ×8  the L6 install matrix and runtime fence on every platform: `dist` is
 #             published to a throwaway staging index on localhost and installed
 #             from it; npm and PyPI give byte-equal output on the L3 fixtures + a pack,
-#             and @snipe/skills and snipe-skills write the same agent files (W-77)
+#             and @snipelint/skills and snipe-skills write the same agent files (W-77)
 #
 # Every `run:` is `bash -eo pipefail` (the defaults below), so a failure inside
 # a pipe — `cargo clippy … | tee` — fails its step (W-18). Every action is

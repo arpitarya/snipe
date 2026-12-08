@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-tanstack-query` (npm) |
+| **Pack** | `@snipelint/rules-tanstack-query` (npm) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | `snipe:tanstack-query/recommended` at `warn` |
 | **Severity when named without one** | `error` |
@@ -33,7 +33,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-tanstack-query
+npm install --save-dev @snipelint/rules-tanstack-query
 ```
 
 **Then extend a preset that turns it on** — `snipe:tanstack-query/recommended` sets it to `warn`:

@@ -33,7 +33,7 @@ fn copy_dir(from: &Path, to: &Path) {
 fn fixture(name: &str, copy: &str) -> PathBuf {
     let d = temp(copy);
     copy_dir(&repo().join("fixtures/migrate").join(name), &d);
-    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipelint/rules-js"));
     copy_dir(&repo().join("packs/python"), &d.join(".venv/lib/python3.12/site-packages/snipe_rules_python"));
     d
 }

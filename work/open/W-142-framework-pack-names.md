@@ -47,29 +47,29 @@ Form values for each: owner `arpitarya` · repository `snipe` · workflow `publi
 | package | registry | its Fux index |
 |---|---|---|
 | `snipe-rules-tailwind` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | `snipe-rules-tailwind-fux-index` |
-| `@snipe/rules-tailwind` | npm (first publish by hand, as `nextjs`'s in § W-147) | `@snipe/rules-tailwind-fux-index` |
-| `@snipe/provider-tailwind` | npm (first publish by hand; `publish.yml` uploads it in the binaries' tier, before the packs) | — (holds no rules) |
+| `@snipelint/rules-tailwind` | npm (first publish by hand, as `nextjs`'s in § W-147) | `@snipelint/rules-tailwind-fux-index` |
+| `@snipelint/provider-tailwind` | npm (first publish by hand; `publish.yml` uploads it in the binaries' tier, before the packs) | — (holds no rules) |
 
 **Added 2026-11-05 by W-166:** the browser-support data package (L6 decision 15) needs its names before the release that first carries it —
 
 | package | registry | its Fux index |
 |---|---|---|
 | `snipe-data-browsers` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
-| `@snipe/data-browsers` | npm (first publish by hand) | — (holds no rules) |
+| `@snipelint/data-browsers` | npm (first publish by hand) | — (holds no rules) |
 
 **Added 2026-11-08 by W-175:** the polyfill data package (L6 decision 15; ruled by Arpit the same day) needs its names before the release that first carries it —
 
 | package | registry | its Fux index |
 |---|---|---|
 | `snipe-data-polyfills` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
-| `@snipe/data-polyfills` | npm (first publish by hand) | — (holds no rules) |
+| `@snipelint/data-polyfills` | npm (first publish by hand) | — (holds no rules) |
 | `snipe-data-confusables` | PyPI (pending publisher, as above; add it to `publish.yml`'s `PENDING`) | — (holds no rules) |
-| `@snipe/data-confusables` | npm (first publish by hand) | — (holds no rules) |
+| `@snipelint/data-confusables` | npm (first publish by hand) | — (holds no rules) |
 
 *Added 2026-11-17 by W-182:* the confusables table (Unicode's `confusables.txt`; L6 decision 15, L11 D-54) is the third data package, built and checked in `data-packages/confusables`; its two names are above.
 
 
-**PyPI only:** L6 ships `python` and `security-python` on PyPI alone (*"each registry carries only the packs its users install"*); these five follow them. Said by voice as also on npm (`@snipe/rules-django` …) — not filed; say so if npm is wanted, and L6's table changes with it.
+**PyPI only:** L6 ships `python` and `security-python` on PyPI alone (*"each registry carries only the packs its users install"*); these five follow them. Said by voice as also on npm (`@snipelint/rules-django` …) — not filed; say so if npm is wanted, and L6's table changes with it.
 
 ## Definition of done
 
@@ -117,10 +117,10 @@ None from other items: W-182 and W-187 (the two data packages) closed 2026-11-19
 
 | pack | npm | its Fux index (L6 decision 12) |
 |---|---|---|
-| testing (Jest, Vitest, Testing Library, Playwright) | `@snipe/rules-testing` | `@snipe/rules-testing-fux-index` |
-| Next.js | `@snipe/rules-nextjs` | `@snipe/rules-nextjs-fux-index` |
+| testing (Jest, Vitest, Testing Library, Playwright) | `@snipelint/rules-testing` | `@snipelint/rules-testing-fux-index` |
+| Next.js | `@snipelint/rules-nextjs` | `@snipelint/rules-nextjs-fux-index` |
 
-**npm only:** Python's test rules live in `python`; Next.js is JavaScript. Under the `@snipe` scope, so no outside name can take them.
+**npm only:** Python's test rules live in `python`; Next.js is JavaScript. Under the `@snipelint` scope, so no outside name can take them.
 
 ### Definition of done
 

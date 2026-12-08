@@ -13,7 +13,7 @@ Two classes in one list do not set exactly the same CSS properties under the sam
 
 **Why:** The class written last looks like the winner and often is not.
 
-It reads the class table `@snipe/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
+It reads the class table `@snipelint/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
 
 ```snipe
 native: tailwind/no-conflicting-classes

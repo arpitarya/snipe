@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-redux-toolkit` (npm) |
+| **Pack** | `@snipelint/rules-redux-toolkit` (npm) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | `snipe:redux-toolkit/recommended` at `error` |
 | **Severity when named without one** | `error` |
@@ -34,7 +34,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-redux-toolkit
+npm install --save-dev @snipelint/rules-redux-toolkit
 ```
 
 **Then extend a preset that turns it on** — `snipe:redux-toolkit/recommended` sets it to `error`:

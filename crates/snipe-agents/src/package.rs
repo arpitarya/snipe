@@ -1,12 +1,12 @@
 //! The skills package (W-77; SR-AGENT-SURFACES decision 8): every agent file
 //! snipe writes — skills, steering, instructions, the custom agent, hook and
 //! MCP registration, trigger evals — ships as its own package,
-//! `@snipe/skills` on npm and `snipe-skills` on PyPI, released with the
+//! `@snipelint/skills` on npm and `snipe-skills` on PyPI, released with the
 //! engine at the same version. The binary embeds none of it; `sync-agents` and
 //! `init --agents` read the installed package from disk.
 //!
 //! Finding it is a filesystem lookup only (L5: no network), in this order:
-//! `SNIPE_SKILLS`; `node_modules/@snipe/skills` from the project root
+//! `SNIPE_SKILLS`; `node_modules/@snipelint/skills` from the project root
 //! upwards; `snipe_skills/` in the site-packages of the rule packs' default
 //! Python places (`SNIPE_SITE_PACKAGES`, then `$VIRTUAL_ENV`, then `.venv/`:
 //! SR-PACK-LOOKUP decision 4, searched through); then the
@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 
 /// The manifest at the package's root, the same bytes on both registries.
 pub const MANIFEST: &str = "snipe-skills.json";
-pub const NPM_NAME: &str = "@snipe/skills";
+pub const NPM_NAME: &str = "@snipelint/skills";
 pub const PYPI_NAME: &str = "snipe-skills";
 pub const PY_MODULE: &str = "snipe_skills";
 /// A folder holding the package, ahead of every other place.
@@ -117,18 +117,18 @@ pub fn candidates(project_root: &Path, var: &dyn Fn(&str) -> Option<String>, exe
         out.push(PathBuf::from(dir));
     }
     for d in project_root.ancestors() {
-        out.push(d.join("node_modules").join("@snipe").join("skills"));
+        out.push(d.join("node_modules").join("@snipelint").join("skills"));
     }
     out.extend(python_places(project_root, &PackEnv::from_vars(var)).iter().map(|p| p.dir.join(PY_MODULE)));
     // The binary's own environment: `<prefix>/bin/snipe` (`Scripts\` on
     // Windows) beside `<prefix>/lib/python3.*/site-packages`, and an npm
-    // install's `node_modules/@snipe/cli-<key>/snipe`.
+    // install's `node_modules/@snipelint/cli-<key>/snipe`.
     if let Some(exe) = exe {
         if let Some(prefix) = exe.parent().and_then(Path::parent) {
             out.extend(snipe_config::venv_site_packages(prefix).iter().map(|sp| sp.join(PY_MODULE)));
         }
         for d in exe.ancestors().skip(1) {
-            out.push(d.join("node_modules").join("@snipe").join("skills"));
+            out.push(d.join("node_modules").join("@snipelint").join("skills"));
         }
     }
     let mut seen = Vec::new();
@@ -169,7 +169,7 @@ pub fn find(project_root: &Path, var: &dyn Fn(&str) -> Option<String>, exe: Opti
             dir.display()
         ));
     }
-    let npm = Path::new("node_modules").join("@snipe").join("skills");
+    let npm = Path::new("node_modules").join("@snipelint").join("skills");
     let mut looked = vec![format!(
         "  {} in {} and every folder above it{}",
         npm.display(),
@@ -220,7 +220,7 @@ mod tests {
         std::fs::create_dir_all(&project).unwrap();
         let none = |_: &str| None;
         let err = find(&project, &none, None, "9.9.9").unwrap_err();
-        assert!(err.contains("npm i -D @snipe/skills@") && err.contains("pip install snipe-skills=="), "{err}");
+        assert!(err.contains("npm i -D @snipelint/skills@") && err.contains("pip install snipe-skills=="), "{err}");
         assert!(err.contains(&format!("in {} and every folder above it", project.display())), "it says where it looked: {err}");
 
         // A Python project: .venv's site-packages.
@@ -232,7 +232,7 @@ mod tests {
         assert!(found.paths().all(|p| p != "LICENSE" && p != MANIFEST), "the package's own files are not agent files");
 
         // npm wins over the venv, as for the rule packs.
-        let npm = root.join("node_modules/@snipe/skills");
+        let npm = root.join("node_modules/@snipelint/skills");
         package(&npm, "9.9.9");
         assert_eq!(find(&project, &none, None, "9.9.9").unwrap().root, npm);
 

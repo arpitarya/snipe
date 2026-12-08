@@ -25,7 +25,7 @@ find: `css/declaration-block-no-duplicate-properties`, whose card carries
 port.
 
 `crates/snipe-cli/tests/port_rule.rs` copies this folder, with `packs/css` as
-`node_modules/@snipe/rules-css`, into a temporary folder and runs:
+`node_modules/@snipelint/rules-css`, into a temporary folder and runs:
 
 | command | expect |
 |---|---|

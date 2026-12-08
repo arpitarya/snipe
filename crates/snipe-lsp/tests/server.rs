@@ -405,8 +405,8 @@ fn a_multi_file_fix_is_one_workspace_edit_over_every_file() {
         fs::create_dir_all(p.parent().unwrap()).unwrap();
         fs::write(p, text).unwrap();
     };
-    let pack = "node_modules/@snipe/rules-css";
-    write(&format!("{pack}/snipe-pack.toml"), "name = \"@snipe/rules-css\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"css\"]\npresets = [\"css/test\"]\n");
+    let pack = "node_modules/@snipelint/rules-css";
+    write(&format!("{pack}/snipe-pack.toml"), "name = \"@snipelint/rules-css\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"css\"]\npresets = [\"css/test\"]\n");
     write(
         &format!("{pack}/rules/css/test-class-name.md"),
         "---\nid: css/test-class-name\ntitle: classes are kebab-case\nlanguages: [css]\nfix: suggest\nfix_reason: test\nstability: stable\n---\n\nKebab-case.\n\n**Why:** test.\n\n```snipe\nnative: css/selector-class-pattern\n```\n\n## How to fix\n\n1. Rename it.\n\n## Examples\n\n### CSS\n\n#### Don't\n\n```css\n.aB {}\n```\n\n#### Do\n\n```css\n.a-b {}\n```\n",

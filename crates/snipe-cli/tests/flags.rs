@@ -34,10 +34,10 @@ fn repo(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("snipe-flags-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     copy_dir(&root.join("fixtures/flags"), &dir);
-    fs::create_dir_all(dir.join("node_modules/@snipe")).unwrap();
+    fs::create_dir_all(dir.join("node_modules/@snipelint")).unwrap();
     for pack in ["js", "data"] {
         #[cfg(unix)]
-        std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join(format!("node_modules/@snipe/rules-{pack}"))).unwrap();
+        std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join(format!("node_modules/@snipelint/rules-{pack}"))).unwrap();
     }
     copy_dir(&root.join("packs/python"), &dir.join(".venv/lib/python3.12/site-packages/snipe_rules_python"));
     dir

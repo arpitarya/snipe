@@ -1,4 +1,4 @@
-@snipe/rules-node
+@snipelint/rules-node
 
 data/node/deprecated-api.json was written for this pack: the Node.js APIs that
 the Node.js documentation deprecates (https://nodejs.org/api/deprecations.html),

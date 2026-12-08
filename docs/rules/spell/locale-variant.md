@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-spell` (npm) · `snipe-rules-spell` (PyPI) |
+| **Pack** | `@snipelint/rules-spell` (npm) · `snipe-rules-spell` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, Python, JSON, YAML, TOML, Markdown, CSS, SCSS, HTML |
 | **Turned on by** | no preset — name it in `[rules]` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-spell
+npm install --save-dev @snipelint/rules-spell
 pip install snipe-rules-spell
 ```
 

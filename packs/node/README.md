@@ -1,8 +1,8 @@
-# @snipe/rules-node
+# @snipelint/rules-node
 
 snipe's Node.js rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on
-npm only, as `@snipe/rules-node`; PyPI has no copy (L6 decision 11).
+npm only, as `@snipelint/rules-node`; PyPI has no copy (L6 decision 11).
 
 ```toml
 # snipe.toml

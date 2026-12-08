@@ -3,7 +3,7 @@
 //! a write before it lands (the Gate), `snipe brief`, what is specific to
 //! the repo for the files an agent is about to write, and `snipe sync-agents`, which
 //! writes every agent's files from one source — the installed skills
-//! package (`@snipe/skills`, `snipe-skills`: `templates/agents/` of the
+//! package (`@snipelint/skills`, `snipe-skills`: `templates/agents/` of the
 //! same release, W-77) and the project's rules. Like every surface it only translates; the
 //! verdicts come from `snipe-engine` (SR-ARCHITECTURE decision 2).
 

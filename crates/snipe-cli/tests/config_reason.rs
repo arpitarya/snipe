@@ -44,7 +44,7 @@ fn run(cwd: &Path, args: &[&str]) -> Output {
 fn project(name: &str, config: &str) -> PathBuf {
     let d = temp(name);
     let pack = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/js");
-    copy_dir(&pack, &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&pack, &d.join("node_modules/@snipelint/rules-js"));
     fs::write(d.join("snipe.toml"), config).unwrap();
     fs::create_dir_all(d.join("src")).unwrap();
     fs::write(d.join("src/app.js"), "console.log(1);\n").unwrap();

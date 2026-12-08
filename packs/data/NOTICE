@@ -1,4 +1,4 @@
-@snipe/rules-data / snipe-rules-data
+@snipelint/rules-data / snipe-rules-data
 
 data/schemas/*.json are derived from the JSON schemas of SchemaStore
 (https://github.com/SchemaStore/schemastore, served at https://json.schemastore.org),

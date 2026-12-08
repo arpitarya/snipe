@@ -1,10 +1,10 @@
-# `@snipe/rules-security-ts`
+# `@snipelint/rules-security-ts`
 
 snipe's TypeScript-only security rules: 16 of them for Angular, NestJS, Next.js server actions, tRPC, Prisma, TypeORM, Drizzle, Kysely, MikroORM and the type assertions that
 hide unchecked input. One of snipe's first-party rule packs ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@snipe/rules-security-ts` (L6 decision 11). The `sec-js/*` rules already run on TypeScript, so this pack is thin on purpose: it holds only what a
+`@snipelint/rules-security-ts` (L6 decision 11). The `sec-js/*` rules already run on TypeScript, so this pack is thin on purpose: it holds only what a
 TypeScript code base adds. Its presets **extend** `security-js`'s, so one preset gives a TypeScript file both sets, and it needs
-`@snipe/rules-security-js` installed beside it.
+`@snipelint/rules-security-js` installed beside it.
 
 ```toml
 # snipe.toml

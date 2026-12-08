@@ -16,7 +16,7 @@ ball: arpit
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Packaging (B-038): npm `snipelint` launcher + API + types, 8 `@snipe/cli-*`, PyPI wheels via maturin, 5 packs on both | every package SR-PACKAGES §1 names | ✅ 2026-10-20 |
+| 1 | Packaging (B-038): npm `snipelint` launcher + API + types, 8 `@snipelint/cli-*`, PyPI wheels via maturin, 5 packs on both | every package SR-PACKAGES §1 names | ✅ 2026-10-20 |
 | 2 | `ci.yml`: tests, clippy, the SR-guard replay, 8 parallel platform builds, assemble + check + install smoke | a checked `dist` on every push | ✅ 2026-10-20 |
 | 3 | `publish.yml`: gate on CI, upload that run's `dist` to npm and PyPI by OIDC | a release with no token and no rebuild | ✅ written; ⏳ first live run |
 | 4 | Time it on real runners and cut it to ~2 min | the target Arpit set | ✅ 63 s for a non-code push, 2 m 45 s for a code push (§Measured) |
@@ -69,7 +69,7 @@ Wall time is first job start to last job end.
 
 - ~~Step 5 waits on W-07, W-08 and W-09~~ — landed 2026-10-21; `scripts/law-gate.py` still refuses a release without them (struck by W-25, 2026-10-24).
 - **2026-10-24:** npm steps 1–3 done (W-29) and step 5, the `npm`/`pypi` environments with tag rule `v*`, done; left: step 4 — `snipe`'s pending publisher registered 2026-10-25; the six packs by hand, then trusted publishers (ruled 2026-10-25, W-30).
-- **Step 5 is the decider's:** the `@snipe` npm org, the first hand publish of the 14 npm packages, `scripts/npm-trust.sh`, six PyPI pending publishers and the `npm` / `pypi` GitHub environments ([`RELEASING.md`](../../RELEASING.md) §One time) — then his ruling to publish, which is W-03 step 6.
+- **Step 5 is the decider's:** the `@snipelint` npm org, the first hand publish of the 14 npm packages, `scripts/npm-trust.sh`, six PyPI pending publishers and the `npm` / `pypi` GitHub environments ([`RELEASING.md`](../../RELEASING.md) §One time) — then his ruling to publish, which is W-03 step 6.
 
 ## Not done here (backlog)
 

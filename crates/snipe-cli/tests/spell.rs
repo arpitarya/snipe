@@ -38,10 +38,10 @@ fn repo(name: &str) -> PathBuf {
     let root = repo_root();
     let dir = std::env::temp_dir().join(format!("snipe-spell-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
-    fs::create_dir_all(dir.join("node_modules/@snipe")).unwrap();
+    fs::create_dir_all(dir.join("node_modules/@snipelint")).unwrap();
     copy_dir(&root.join("fixtures/spell/repo"), &dir);
     #[cfg(unix)]
-    std::os::unix::fs::symlink(root.join("packs/spell"), dir.join("node_modules/@snipe/rules-spell")).unwrap();
+    std::os::unix::fs::symlink(root.join("packs/spell"), dir.join("node_modules/@snipelint/rules-spell")).unwrap();
     dir
 }
 
@@ -155,13 +155,13 @@ fn fresh(name: &str) -> PathBuf {
     let root = repo_root();
     let dir = std::env::temp_dir().join(format!("snipe-spell-init-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
-    fs::create_dir_all(dir.join("node_modules/@snipe")).unwrap();
+    fs::create_dir_all(dir.join("node_modules/@snipelint")).unwrap();
     fs::create_dir_all(dir.join("docs")).unwrap();
     fs::write(dir.join("package.json"), "{\"name\": \"x\"}\n").unwrap();
     fs::write(dir.join("docs/notes.md"), "# Notes\n\nWe deploy the service with kubectl and the frobnicator each morning before lunch.\nThe servise answers every request from the client before noon.\n").unwrap();
     #[cfg(unix)]
     for pack in ["data", "deps", "spell"] {
-        std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join("node_modules/@snipe").join(format!("rules-{pack}"))).unwrap();
+        std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join("node_modules/@snipelint").join(format!("rules-{pack}"))).unwrap();
     }
     dir
 }
@@ -175,7 +175,7 @@ fn init_adds_the_spell_pack_and_fills_the_words_file() {
     assert_eq!(code, 0, "{out}");
     let config = fs::read_to_string(a.join("snipe.toml")).unwrap();
     assert!(config.contains("\"snipe:spell/recommended\""), "{config}");
-    assert!(out.contains("npm install -D @snipe/rules-data @snipe/rules-deps @snipe/rules-spell"), "{out}");
+    assert!(out.contains("npm install -D @snipelint/rules-data @snipelint/rules-deps @snipelint/rules-spell"), "{out}");
     let words = fs::read_to_string(a.join(".snipe/spell/words.txt")).unwrap();
     // The rules folder's README that init wrote names `snipe`, a dictionary word, so it is not learned.
     assert_eq!(words, format!("{TEMPLATE}frobnicator\nkubectl\n"), "the template, then the learned words, sorted");

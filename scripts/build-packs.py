@@ -2,7 +2,7 @@
 """build-packs — the rule packs as npm tarballs and PyPI wheels.
 
 SR-PACKAGES decision 9 and SR-RULE-PACKS decision 3: each `packs/<name>/` is
-built into `@snipe/rules-<name>` (an npm tarball whose `package/` is the
+built into `@snipelint/rules-<name>` (an npm tarball whose `package/` is the
 folder) when it is on npm, and `snipe-rules-<name>` (one pure
 `py3-none-any` wheel whose `snipe_rules_<name>/` is the folder) when it is
 on PyPI — which pack is on which registry is FIRST_PARTY_PACKS in
@@ -79,7 +79,7 @@ def pack_files(pack_dir):
 def read_pack(name, version, release):
     pack_dir = ROOT / "packs" / name
     manifest = (pack_dir / "snipe-pack.toml").read_text(encoding="utf-8")
-    npm_name = "@snipe/rules-" + name if name in package.NPM_PACKS else None
+    npm_name = "@snipelint/rules-" + name if name in package.NPM_PACKS else None
     pypi_name = "snipe-rules-" + name if name in package.PYPI_PACKS else None
     want = npm_name or pypi_name
     if manifest_field(manifest, "name") != want:
@@ -159,7 +159,7 @@ def verify(snipe, built, version):
             (project / "snipe.toml").write_text(config, encoding="utf-8")
             for pack, npm_path, wheel_path in built:
                 if layout == "npm" and npm_path:
-                    dest = project / "node_modules" / "@snipe" / ("rules-" + pack["name"])
+                    dest = project / "node_modules" / "@snipelint" / ("rules-" + pack["name"])
                     for rel, data in npm_contents(npm_path).items():
                         (dest / rel).parent.mkdir(parents=True, exist_ok=True)
                         (dest / rel).write_bytes(data)

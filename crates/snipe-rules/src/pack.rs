@@ -67,39 +67,39 @@ const fn pypi_only(short: &'static str, pypi: &'static str) -> FirstPartyPack {
 /// `scripts/package.py` reads this table, so it is the one list of what is
 /// published where.
 pub const FIRST_PARTY_PACKS: &[FirstPartyPack] = &[
-    both("js", "@snipe/rules-js", "snipe-rules-js"),
-    npm_only("ts", "@snipe/rules-ts"),
-    both("react", "@snipe/rules-react", "snipe-rules-react"),
-    npm_only("node", "@snipe/rules-node"),
-    npm_only("stencil", "@snipe/rules-stencil"),
-    both("html", "@snipe/rules-html", "snipe-rules-html"),
-    both("css", "@snipe/rules-css", "snipe-rules-css"),
-    both("scss", "@snipe/rules-scss", "snipe-rules-scss"),
-    npm_only("css-modules", "@snipe/rules-css-modules"),
+    both("js", "@snipelint/rules-js", "snipe-rules-js"),
+    npm_only("ts", "@snipelint/rules-ts"),
+    both("react", "@snipelint/rules-react", "snipe-rules-react"),
+    npm_only("node", "@snipelint/rules-node"),
+    npm_only("stencil", "@snipelint/rules-stencil"),
+    both("html", "@snipelint/rules-html", "snipe-rules-html"),
+    both("css", "@snipelint/rules-css", "snipe-rules-css"),
+    both("scss", "@snipelint/rules-scss", "snipe-rules-scss"),
+    npm_only("css-modules", "@snipelint/rules-css-modules"),
     pypi_only("python", "snipe-rules-python"),
-    both("data", "@snipe/rules-data", "snipe-rules-data"),
-    npm_only("tanstack-query", "@snipe/rules-tanstack-query"),
-    npm_only("redux-toolkit", "@snipe/rules-redux-toolkit"),
-    both("security-js", "@snipe/rules-security-js", "snipe-rules-security-js"),
-    npm_only("security-ts", "@snipe/rules-security-ts"),
-    both("security-html", "@snipe/rules-security-html", "snipe-rules-security-html"),
+    both("data", "@snipelint/rules-data", "snipe-rules-data"),
+    npm_only("tanstack-query", "@snipelint/rules-tanstack-query"),
+    npm_only("redux-toolkit", "@snipelint/rules-redux-toolkit"),
+    both("security-js", "@snipelint/rules-security-js", "snipe-rules-security-js"),
+    npm_only("security-ts", "@snipelint/rules-security-ts"),
+    both("security-html", "@snipelint/rules-security-html", "snipe-rules-security-html"),
     pypi_only("security-python", "snipe-rules-security-python"),
-    both("spell", "@snipe/rules-spell", "snipe-rules-spell"),
-    both("deps", "@snipe/rules-deps", "snipe-rules-deps"),
-    npm_only("nextjs", "@snipe/rules-nextjs"),
+    both("spell", "@snipelint/rules-spell", "snipe-rules-spell"),
+    both("deps", "@snipelint/rules-deps", "snipe-rules-deps"),
+    npm_only("nextjs", "@snipelint/rules-nextjs"),
     pypi_only("django", "snipe-rules-django"),
     pypi_only("fastapi", "snipe-rules-fastapi"),
     pypi_only("airflow", "snipe-rules-airflow"),
     pypi_only("numpy", "snipe-rules-numpy"),
     pypi_only("pandas", "snipe-rules-pandas"),
-    npm_only("testing", "@snipe/rules-testing"),
-    both("tailwind", "@snipe/rules-tailwind", "snipe-rules-tailwind"),
+    npm_only("testing", "@snipelint/rules-testing"),
+    both("tailwind", "@snipelint/rules-tailwind", "snipe-rules-tailwind"),
 ];
 
 /// The first-party providers (SR-RULE-PACKS decision 19): npm only, each
 /// the provider of one pack, whose manifest names it in `providers`.
 /// `scripts/package.py` reads this table.
-pub const FIRST_PARTY_PROVIDERS: &[(&str, &str)] = &[("@snipe/provider-tailwind", "tailwind")];
+pub const FIRST_PARTY_PROVIDERS: &[(&str, &str)] = &[("@snipelint/provider-tailwind", "tailwind")];
 
 /// A pack's manifest, read from its folder.
 pub fn read_manifest(dir: &Path) -> Option<PackManifest> {
@@ -628,16 +628,16 @@ mod tests {
     #[test]
     fn missing_pack_names_both_installs() {
         let m = PackSearch::missing_first_party("snipe:js/recommended", "js");
-        assert!(m.contains("npm i -D @snipe/rules-js") && m.contains("pip install snipe-rules-js"), "{m}");
+        assert!(m.contains("npm i -D @snipelint/rules-js") && m.contains("pip install snipe-rules-js"), "{m}");
         let m = PackSearch::missing_first_party("snipe:spell/recommended", "spell");
-        assert!(m.contains("npm i -D @snipe/rules-spell") && m.contains("pip install snipe-rules-spell"), "{m}");
+        assert!(m.contains("npm i -D @snipelint/rules-spell") && m.contains("pip install snipe-rules-spell"), "{m}");
         assert_eq!(ExtendsSpec::parse("snipe:spell/recommended"), Ok(ExtendsSpec::FirstParty { pack: "spell", preset: "spell/recommended".into() }));
     }
 
     #[test]
     fn a_one_registry_pack_names_only_that_registry() {
         let m = PackSearch::missing_first_party("snipe:ts/recommended", "ts");
-        assert!(m.contains("npm only") && m.contains("npm i -D @snipe/rules-ts") && !m.contains("pip"), "{m}");
+        assert!(m.contains("npm only") && m.contains("npm i -D @snipelint/rules-ts") && !m.contains("pip"), "{m}");
         let m = PackSearch::missing_first_party("snipe:py/recommended", "python");
         assert!(m.contains("PyPI only") && m.contains("pip install snipe-rules-python") && !m.contains("npm"), "{m}");
     }
@@ -660,7 +660,7 @@ mod tests {
         for p in FIRST_PARTY_PACKS {
             assert_eq!(Some(p.manifest), p.npm.or(p.pypi), "{}", p.short);
             if let Some(n) = p.npm {
-                assert_eq!(n, format!("@snipe/rules-{}", p.short));
+                assert_eq!(n, format!("@snipelint/rules-{}", p.short));
             }
             if let Some(d) = p.pypi {
                 assert_eq!(d, format!("snipe-rules-{}", p.short));

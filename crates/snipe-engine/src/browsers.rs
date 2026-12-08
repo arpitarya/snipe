@@ -1,10 +1,10 @@
 //! snipe's own browser-support table, the data package
-//! `@snipe/data-browsers` / `snipe-data-browsers` (L6 decision 15;
+//! `@snipelint/data-browsers` / `snipe-data-browsers` (L6 decision 15;
 //! SR-RULE-FORMAT decision 2c; W-166): per feature id, the first version of
 //! each browser that supports it unprefixed. Optional: without it, a
 //! browser-gated fix keeps its `suggest` rung.
 //!
-//! Found where packs are found (SR-PACK-LOOKUP): `node_modules/@snipe/
+//! Found where packs are found (SR-PACK-LOOKUP): `node_modules/@snipelint/
 //! data-browsers/`, or `<site-packages>/snipe_data_browsers/`, holding
 //! `data/browsers.json`. Read once per run, from disk only (L5).
 
@@ -17,7 +17,7 @@ use std::path::{Path, PathBuf};
 /// The table's file inside the package.
 pub const TABLE_FILE: &str = "data/browsers.json";
 /// The npm package and the PyPI distribution.
-pub const NPM_NAME: &str = "@snipe/data-browsers";
+pub const NPM_NAME: &str = "@snipelint/data-browsers";
 pub const PYPI_NAME: &str = "snipe-data-browsers";
 /// The table schemas this engine reads.
 pub const SCHEMAS: &[u64] = &[1];

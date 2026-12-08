@@ -277,7 +277,7 @@ def sync_readme(packs, subcommands, checks):
     doc.anchor(r"!\[rules: (\d+)\]\(https://img\.shields\.io/badge/rules-(\d+)-informational\)", [total, total])
     doc.anchor(r"\*\*Standard rules included\*\* \| (\d+) rules reimplemented", [total])
     doc.anchor(r"all ([\w-]+) rule packs work today", [word(len(packs))])
-    doc.anchor(r"([\w-]+) first-party packs: ([\w-]+) on npm as `@snipe/rules-<pack>`, (\w+) on PyPI",
+    doc.anchor(r"([\w-]+) first-party packs: ([\w-]+) on npm as `@snipelint/rules-<pack>`, (\w+) on PyPI",
                [word(len(packs), True), word(len(npm)), word(len(pypi))])
     doc.anchor(r"### Fix classes across all (\d+) rules", [total])
     doc.anchor(r"\| ([\w-]+) rule packs: (\d+) rules \|", [word(len(packs), True), total])
@@ -361,7 +361,7 @@ def sync_packaging_readme():
         def line(names):
             return " · ".join("`{}`".format(n) for n in names)
         doc.put_table(span, rows[:2] + [
-            ["npm", "`@snipe/rules-<name>`", line(package.NPM_PACKS)],
+            ["npm", "`@snipelint/rules-<name>`", line(package.NPM_PACKS)],
             ["PyPI", "`snipe-rules-<name>`", line(package.PYPI_PACKS)],
         ])
     for name in api_names():

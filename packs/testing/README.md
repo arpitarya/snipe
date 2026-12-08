@@ -1,9 +1,9 @@
-# @snipe/rules-testing
+# @snipelint/rules-testing
 
 snipe's rules for test code — Jest, Vitest, Testing Library and Playwright —
 one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@snipe/rules-testing`: these are Node test frameworks. Its rules use the
+`@snipelint/rules-testing`: these are Node test frameworks. Its rules use the
 namespace `testing`.
 
 ```toml

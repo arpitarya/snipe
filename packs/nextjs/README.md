@@ -1,8 +1,8 @@
-# @snipe/rules-nextjs
+# @snipelint/rules-nextjs
 
 snipe's Next.js rules — one of snipe's first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). It ships on npm only, as
-`@snipe/rules-nextjs`: Next.js is a Node framework. Its rules use the
+`@snipelint/rules-nextjs`: Next.js is a Node framework. Its rules use the
 namespace `next`.
 
 ```toml

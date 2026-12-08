@@ -17,7 +17,7 @@ ball: arpit
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Wait until W-128 is ready to release | the names are bound when they are needed | ✅ W-128 built and closed 2026-10-30; the next release (after 0.4.0) carries `deps` |
-| 2 | Arpit publishes `@snipe/rules-deps` and `@snipe/rules-deps-fux-index` once by hand, as RELEASING.md does for a new pack | the names exist on npm | 🔴 Arpit |
+| 2 | Arpit publishes `@snipelint/rules-deps` and `@snipelint/rules-deps-fux-index` once by hand, as RELEASING.md does for a new pack | the names exist on npm | 🔴 Arpit |
 | 3 | Add `arpitarya/snipe` · `publish.yml` · `npm` as each package's trusted publisher | every later release publishes them from CI | 🔴 Arpit |
 
 **Arpit, 2026-10-30 (voice):** *"just before the deps release."* · *"I'm just talking about PyPI publishing and NPM publishing. Have those as two separate work items."*

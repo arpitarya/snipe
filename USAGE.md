@@ -23,9 +23,9 @@ snipe init --no-install
 
 # 3. Until the packs are published, link them from the clone:
 #    the npm packs into node_modules/, the PyPI-only ones where a Python install would put them
-mkdir -p node_modules/@snipe .snipe-packs
+mkdir -p node_modules/@snipelint .snipe-packs
 for p in js ts react node stencil html css scss css-modules data tanstack-query redux-toolkit security-js security-ts security-html spell deps nextjs testing tailwind; do
-  ln -s "$OLDPWD/snipe/packs/$p" "node_modules/@snipe/rules-$p"
+  ln -s "$OLDPWD/snipe/packs/$p" "node_modules/@snipelint/rules-$p"
 done
 for p in python security-python django fastapi airflow numpy pandas; do
   ln -s "$OLDPWD/snipe/packs/$p" ".snipe-packs/snipe_rules_${p//-/_}"
@@ -46,7 +46,7 @@ snipe check
 Planned for the first release, and not published yet:
 
 ```bash
-npx snipelint init      # Node projects: installs @snipe/rules-* as dev dependencies
+npx snipelint init      # Node projects: installs @snipelint/rules-* as dev dependencies
 uvx snipe init      # Python projects: installs snipe-rules-* with your package manager
 ```
 
@@ -131,7 +131,7 @@ Run the old tool and `snipe check` side by side before removing it; the `snipe-m
 extends = [
   "snipe:js/recommended",
   "snipe:js/typescript",      # the core rules typescript-eslint switches on
-  "snipe:ts/recommended",     # @snipe/rules-ts, on npm
+  "snipe:ts/recommended",     # @snipelint/rules-ts, on npm
   "snipe:py/recommended",     # snipe-rules-python, on PyPI
   "snipe:js/conventions",     # opt-in house style
 ]
@@ -250,7 +250,7 @@ files = ["legacy/**"]
 targets = { python = "3.8" }                         # a scope's is over [targets]; a rule entry's `targets` over both
 ```
 
-Browsers are `chrome`, `edge`, `firefox`, `safari`, `ios_saf` and `samsung`. A `browserslist` in `package.json` or `.browserslistrc` counts only when every query is `<browser> >= <version>`. CSS prefix and colour-notation fixes also need snipe's browser-support table, an optional package: `npm install -D @snipe/data-browsers` or `pip install snipe-data-browsers`; a feature it has no row for stays a suggestion. `snipe config --print` shows `targets.python` and `targets.browsers` with their source; `snipe migrate ruff` copies Ruff's `target-version` ([SR-CONFIG](records/0110_config.md) decision 11f).
+Browsers are `chrome`, `edge`, `firefox`, `safari`, `ios_saf` and `samsung`. A `browserslist` in `package.json` or `.browserslistrc` counts only when every query is `<browser> >= <version>`. CSS prefix and colour-notation fixes also need snipe's browser-support table, an optional package: `npm install -D @snipelint/data-browsers` or `pip install snipe-data-browsers`; a feature it has no row for stays a suggestion. `snipe config --print` shows `targets.python` and `targets.browsers` with their source; `snipe migrate ruff` copies Ruff's `target-version` ([SR-CONFIG](records/0110_config.md) decision 11f).
 
 ### Saying why a rule is off
 
@@ -361,9 +361,9 @@ Neither follows a value through a variable: `const c = clean(x)` and then `c` at
 
 ### SCSS and CSS Modules
 
-`.scss` is a CSS dialect: `snipe check` and `snipe format` read it, and the `css/*` rules run on it. Install `@snipe/rules-css` and `@snipe/rules-scss` (`snipe init` does, for `.scss` files or `sass` in `package.json`) and extend `snipe:css/recommended` and `snipe:scss/recommended`; `snipe:scss/strict` adds Dart Sass's module migrations (`@import` to `@use`, `map-get()` to `map.get()`, `/` to `math.div()`), naming patterns and a nesting limit. The indented `.sass` syntax and Less are not read.
+`.scss` is a CSS dialect: `snipe check` and `snipe format` read it, and the `css/*` rules run on it. Install `@snipelint/rules-css` and `@snipelint/rules-scss` (`snipe init` does, for `.scss` files or `sass` in `package.json`) and extend `snipe:css/recommended` and `snipe:scss/recommended`; `snipe:scss/strict` adds Dart Sass's module migrations (`@import` to `@use`, `map-get()` to `map.get()`, `/` to `math.div()`), naming patterns and a nesting limit. The indented `.sass` syntax and Less are not read.
 
-A stylesheet named `*.module.css` or `*.module.scss` is a CSS Module, and so is one matching `[css] modules`. `@snipe/rules-css-modules` (npm only) joins its classes with the JavaScript and TypeScript that read them:
+A stylesheet named `*.module.css` or `*.module.scss` is a CSS Module, and so is one matching `[css] modules`. `@snipelint/rules-css-modules` (npm only) joins its classes with the JavaScript and TypeScript that read them:
 
 ```toml
 extends = ["snipe:css/recommended", "snipe:css-modules/recommended"]
@@ -377,7 +377,7 @@ modules_convention = "camelCase"     # css-loader's localsConvention: .btn-prima
 
 ### Spelling
 
-`snipe init` adds the spell pack (`@snipe/rules-spell`, `snipe-rules-spell`) and `snipe:spell/recommended`, which fixes known typos in comments, docs, prose strings, names and keys; `--no-spell` leaves it out. Its rules are `preview`, so they run once `preview = true` is set. `snipe:spell/strict` adds the dictionary check, `spell/unknown-word`. The words a project accepts are in two places, merged and compared case-insensitively:
+`snipe init` adds the spell pack (`@snipelint/rules-spell`, `snipe-rules-spell`) and `snipe:spell/recommended`, which fixes known typos in comments, docs, prose strings, names and keys; `--no-spell` leaves it out. Its rules are `preview`, so they run once `preview = true` is set. `snipe:spell/strict` adds the dictionary check, `spell/unknown-word`. The words a project accepts are in two places, merged and compared case-insensitively:
 
 ```toml
 [spell]
@@ -500,7 +500,7 @@ The rule file itself is shown in the [README](README.md#a-rule-is-one-markdown-f
 - **`snipe mcp`** is an MCP server over stdio. An agent calls `rules_for_path` before writing, `check_snippet` on a draft, `explain_rule` on a finding, and `format_snippet` for the exact bytes `fix` would write.
 - **The same answer from the CLI:** `snipe rules --for src/math.ts`.
 - **Only what is specific to this repo:** `brief_for_task` (MCP) or `snipe brief --for src/math.ts [--format json]` lists this repo's own rules, the pack rules your config sets options for, the rules with baseline entries or other exceptions under those paths, and the security rules whose fix is `manual` — then one line counting the standard rules left, which the agent already knows from ESLint or Ruff ([SR-CLI-MCP](records/0115_cli-and-mcp.md) decision 14).
-- **The agent files come from the skills package**, installed beside snipe at the same version: `npm i -D @snipe/skills` or `pip install snipe-skills` (`uv add --dev snipe-skills`). It depends on that exact `snipe`, and snipe itself carries no agent file; without it, or at another version, `init --agents` and `sync-agents` stop with exit 2 and the install line. `SNIPE_SKILLS=<folder>` points at a copy elsewhere.
+- **The agent files come from the skills package**, installed beside snipe at the same version: `npm i -D @snipelint/skills` or `pip install snipe-skills` (`uv add --dev snipe-skills`). It depends on that exact `snipe`, and snipe itself carries no agent file; without it, or at another version, `init --agents` and `sync-agents` stop with exit 2 and the install line. `SNIPE_SKILLS=<folder>` points at a copy elsewhere.
 - **`snipe init --agents claude,codex,copilot,kiro,cowork`** installs it with the packs and writes each agent's instruction files, skills, MCP registration and hook from it and your rules; `snipe sync-agents` rewrites them when the rules change, and `--check` reports drift ([SR-AGENT-SURFACES](records/0102_agent-surfaces.md)).
 
 ### While: the edit is checked before it reaches disk
@@ -598,7 +598,7 @@ flowchart LR
           run: snipe check --staged -- {staged_files}
           stage_fixed: true
     ```
-- **In your dev server:** `@snipe/vite-plugin` (`plugins: [snipe()]`), `@snipe/webpack-plugin` (`new SnipePlugin()`, also in Rspack) and `@snipe/next` (`export default withSnipe(nextConfig)`) show snipe's findings where you already look — errors in the overlay, warnings in the terminal — and make `vite build`, `webpack` and `next build` fail on an error. Each runs the `snipe` binary your project already has; options `profile`, `buildProfile`, `failOnError`, `paths`, `binary` ([SR-PACKAGES](records/0107_packages.md) decision 3a).
+- **In your dev server:** `@snipelint/vite-plugin` (`plugins: [snipe()]`), `@snipelint/webpack-plugin` (`new SnipePlugin()`, also in Rspack) and `@snipelint/next` (`export default withSnipe(nextConfig)`) show snipe's findings where you already look — errors in the overlay, warnings in the terminal — and make `vite build`, `webpack` and `next build` fail on an error. Each runs the `snipe` binary your project already has; options `profile`, `buildProfile`, `failOnError`, `paths`, `binary` ([SR-PACKAGES](records/0107_packages.md) decision 3a).
 - **While you work:** `snipe check --watch` checks once, then again every time a file is saved — the saved file, and through the project rules every file that depends on it — until Ctrl-C. Editing `snipe.toml`, a rule or the baseline takes effect on the next run, with no restart. It runs the `local` profile unless `--profile` says otherwise. `--format json` prints one JSON object per run, one per line, for tools that read it; `snipe fix --watch` fixes each file as you save it, which can fight an editor that also fixes or formats on save ([SR-CLI-MCP](records/0115_cli-and-mcp.md) decision 2).
 - **CI:** `snipe check --max-warnings 0` fails the job on any finding; `--changed-since origin/main` checks only what a branch touched; `--format sarif` feeds GitHub code scanning. A CI job runs the `ci` profile when `CI` is set, as GitHub Actions, GitLab CI and most runners do; where it is not, pass `--profile ci` ([Configure](#warn-on-a-laptop-fail-in-ci)). To show findings inline without one, pick the format your CI reads (every one keeps the exit code):
   - **GitHub Actions:** `snipe check --format github` — annotations on the PR diff. Or snipe's own Action, which installs snipe at its tag's version and runs exactly that (`snipe init --ci github` writes `.github/workflows/snipe.yml` with it):

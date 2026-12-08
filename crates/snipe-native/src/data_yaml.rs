@@ -1,4 +1,4 @@
-//! Native rules for YAML in `@snipe/rules-data`: duplicate keys, aliases
+//! Native rules for YAML in `@snipelint/rules-data`: duplicate keys, aliases
 //! without an anchor, the explicit `---` start, and the plain scalars that
 //! YAML 1.1 and YAML 1.2 read differently. The ideas come from the YAML 1.2
 //! specification; no yamllint code or text is used (it is GPL-3.0).

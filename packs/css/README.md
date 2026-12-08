@@ -1,8 +1,8 @@
-# @snipe/rules-css · snipe-rules-css
+# @snipelint/rules-css · snipe-rules-css
 
 snipe's rules for CSS — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)). The same files ship on npm
-as `@snipe/rules-css` and on PyPI as `snipe-rules-css`. The rules also run
+as `@snipelint/rules-css` and on PyPI as `snipe-rules-css`. The rules also run
 on the CSS inside HTML: `<style>` elements and `style=""` attributes.
 
 ```toml

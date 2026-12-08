@@ -1,4 +1,4 @@
-# @snipe/rules-css-modules
+# @snipelint/rules-css-modules
 
 snipe's rules for CSS Modules — one of the first-party rule packs
 ([SR-RULE-PACKS](../../records/0101_rule-packs.md)), **on npm only**: CSS Modules are

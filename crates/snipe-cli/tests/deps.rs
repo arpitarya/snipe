@@ -133,8 +133,8 @@ fn project(name: &str, port: u16) -> PathBuf {
     let _ = fs::remove_dir_all(&d);
     fs::create_dir_all(&d).unwrap();
     let d = fs::canonicalize(d).unwrap();
-    copy_dir(&repo_root().join("packs/data"), &d.join("node_modules/@snipe/rules-data"));
-    copy_dir(&repo_root().join("packs/deps"), &d.join("node_modules/@snipe/rules-deps"));
+    copy_dir(&repo_root().join("packs/data"), &d.join("node_modules/@snipelint/rules-data"));
+    copy_dir(&repo_root().join("packs/deps"), &d.join("node_modules/@snipelint/rules-deps"));
     // One advisory source, on this test's registry: the tests never reach the network.
     fs::write(
         d.join("snipe.toml"),
@@ -322,7 +322,7 @@ fn advisories_from_every_enabled_source_are_merged() {
     let _ = fs::remove_dir_all(&d);
     fs::create_dir_all(&d).unwrap();
     let d = fs::canonicalize(d).unwrap();
-    copy_dir(&repo_root().join("packs/deps"), &d.join("node_modules/@snipe/rules-deps"));
+    copy_dir(&repo_root().join("packs/deps"), &d.join("node_modules/@snipelint/rules-deps"));
     let sources = format!(
         "advisory_sources = [\n  {{ name = \"registry\", kind = \"registry\" }},\n  {{ name = \"osv\", kind = \"osv\", url = \"http://127.0.0.1:{port}/osv\" }},\n  {{ name = \"blocked\", kind = \"osv\", url = \"http://127.0.0.1:{port}/blocked\" }},\n  {{ name = \"off\", kind = \"osv\", url = \"http://127.0.0.1:{port}/never\", enabled = false }},\n]\n"
     );

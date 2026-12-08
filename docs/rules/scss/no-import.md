@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-scss` (npm) · `snipe-rules-scss` (PyPI) |
+| **Pack** | `@snipelint/rules-scss` (npm) · `snipe-rules-scss` (PyPI) |
 | **Languages** | SCSS |
 | **Turned on by** | `snipe:scss/strict` at `error` |
 | **Severity when named without one** | `error` |
@@ -30,7 +30,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-scss
+npm install --save-dev @snipelint/rules-scss
 pip install snipe-rules-scss
 ```
 

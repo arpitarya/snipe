@@ -23,7 +23,7 @@ fn copy_dir(from: &Path, to: &Path) {
 /// A project that has the first-party js pack installed.
 fn with_js_pack(d: &Path) {
     let pack = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/js");
-    copy_dir(&pack, &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&pack, &d.join("node_modules/@snipelint/rules-js"));
 }
 
 fn snipe(cwd: &Path, args: &[&str]) -> (i32, String, String) {

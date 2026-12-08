@@ -1,4 +1,4 @@
-//! Native rules for JSON in `@snipe/rules-data`: duplicate keys, and the
+//! Native rules for JSON in `@snipelint/rules-data`: duplicate keys, and the
 //! `package.json` and `tsconfig.json` starter rules, which read one key path
 //! of the top-level object and offer edits a pattern can't build.
 

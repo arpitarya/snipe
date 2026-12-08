@@ -39,7 +39,7 @@ The workspace's stated floors and manifests are true, duplicated code has one ho
 | 2 · kill | `grep -rn "libc::kill" crates/` has one hit, in `snipe-core` | ✅ |
 | 3 · windows | SR-ARCHITECTURE names the Windows behaviour; the `smoke` job's `win32-*` legs assert it | ✅ record; CI run 40124005285 on `main` (`483b2a1`, 2026-10-24), all jobs green: `smoke win32-x64` and `win32-arm64` print "one-shot: `snipe daemon` refuses (exit 2) and `--prefer-warm` runs in-process, byte-identical" |
 | 4 · version | `scripts/version.py --check` fails when `packaging/vscode/package.json`'s version drifts, or the record says it may | ✅ (failed on 0.0.0, passes after `--set 0.1.0`) |
-| 5 · packs | `cmp dist/npm/snipe-rules-js.tgz <build-packs.py's tarball>` is a CI step, or one builder remains | ✅ one builder; all 14 artefacts `cmp`-equal between `assemble` and `build-packs.py` locally |
+| 5 · packs | `cmp dist/npm/snipelint-rules-js.tgz <build-packs.py's tarball>` is a CI step, or one builder remains | ✅ one builder; all 14 artefacts `cmp`-equal between `assemble` and `build-packs.py` locally |
 | 6 · ignore | `git check-ignore out/x foo.vsix` names both | ✅ |
 
 ## Blockers

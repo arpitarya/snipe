@@ -13,7 +13,7 @@ since: 0.5.0
 
 An `import` or `from … import` of a standard-library module that CPython's documentation deprecates (`asyncore`, `distutils`, `imp`, `cgi`, `telnetlib` and the other PEP 594 modules), reported when the project's target is at or past the version that deprecates it. A submodule is read as its module: `from distutils.core import setup` is `distutils`'s.
 
-**The table** is the data package `@snipe/data-python-deprecations` / `snipe-data-python-deprecations` (generated from CPython's library reference, the Python Software Foundation License; L6 decision 15), read only when this rule is on. Without the package the rule reports nothing. It lists only names the documentation deprecates as a whole, by the Python version that deprecates them (and the one that removes them): a deprecation of one way of calling a function is not in it.
+**The table** is the data package `@snipelint/data-python-deprecations` / `snipe-data-python-deprecations` (generated from CPython's library reference, the Python Software Foundation License; L6 decision 15), read only when this rule is on. Without the package the rule reports nothing. It lists only names the documentation deprecates as a whole, by the Python version that deprecates them (and the one that removes them): a deprecation of one way of calling a function is not in it.
 
 **The target** is the project's oldest supported Python (`[targets] python`, else `requires-python`; SR-CONFIG decision 11f). A name is reported once the target has reached the version that deprecates it, as Pylint's `py-version` does; with no target the rule does nothing.
 

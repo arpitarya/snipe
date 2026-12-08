@@ -29,8 +29,8 @@ ball: none
 
 **Ruled 2026-10-30 (Arpit, voice; written on *"file it."*):**
 
-- **R5 — a `testing` pack** (*"Let's create it."*): npm only, `@snipe/rules-testing`, 182 rules, a preset per framework.
-- **R6 — a `nextjs` pack** (*"The next JS pack. Let's create it."*): npm only, `@snipe/rules-nextjs`, 22 rules, on when installed.
+- **R5 — a `testing` pack** (*"Let's create it."*): npm only, `@snipelint/rules-testing`, 182 rules, a preset per framework.
+- **R6 — a `nextjs` pack** (*"The next JS pack. Let's create it."*): npm only, `@snipelint/rules-nextjs`, 22 rules, on when installed.
 - **R7 — defaults:** SonarJS and Pylint off (*"Off by default. For Sonar.js or Pylint."*), opt-in presets `js/sonarjs` and `py/pylint` inside their packs (*"Perfect."*); jsdoc off as recommended (`js/jsdoc`); regexp and promise on (*"Yes."*) — their 70 recommended rules join `js/recommended`.
 - **R8 — TSLint's 6, built** in `js` and `ts`, two in the taste preset; no new package (*"Let's file all this."*).
 

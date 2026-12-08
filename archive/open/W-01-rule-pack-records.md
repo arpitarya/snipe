@@ -26,7 +26,7 @@ ball: agent
 
 **Rulings, same session (Cowork):**
 - **Separately published,** not just separate in source.
-- **Mirror every pack on both registries:** npm `@snipe/rules-<name>`, PyPI `snipe-rules-<name>`.
+- **Mirror every pack on both registries:** npm `@snipelint/rules-<name>`, PyPI `snipe-rules-<name>`.
 - **A fifth pack, `rules-data`,** for JSON, YAML, TOML and Markdown.
 - **`snipe init` installs the packs for the languages it detects;** the engine package itself carries no rules.
 
@@ -40,7 +40,7 @@ The records describe five separately published rule packs plus a rule-free engin
 
 | DoD | what | state |
 |---|---|---|
-| 1 · L6 | SR-LAW-6 law text and decision 10 name the packs: npm `snipelint` + `@snipe/cli-*` + `@snipe/rules-{js,html,css,python,data}`; PyPI `snipe` + `snipe-rules-{js,html,css,python,data}`. Decision 3 ("complete alone") narrows to the engine: every language, formatter, MCP, LSP; rules come from packs. The ruling is named. | ✅ 2026-10-19 |
+| 1 · L6 | SR-LAW-6 law text and decision 10 name the packs: npm `snipelint` + `@snipelint/cli-*` + `@snipelint/rules-{js,html,css,python,data}`; PyPI `snipe` + `snipe-rules-{js,html,css,python,data}`. Decision 3 ("complete alone") narrows to the engine: every language, formatter, MCP, LSP; rules come from packs. The ruling is named. | ✅ 2026-10-19 |
 | 2 · versions | One version for the engine and all five packs, released together (L6 decision 9 extended); a pack declares `min_snipe`. | ✅ 2026-10-19 |
 | 3 · SR-RULE-PACKS | Rewritten: the five packs, their languages and presets (table below), resolution of `extends = ["snipe:js/recommended"]` from either registry, third-party packs unchanged. The old "embedded in the binary" choice moves to *Alternatives considered* with the ruling as the reason. | ✅ 2026-10-19 |
 | 4 · SR-PACKAGES | Distribution table gains the 10 pack packages; crate `snipe-rules-builtin` is removed; packs live in `packs/<name>/` in the source repo. | ✅ 2026-10-19 |
@@ -56,11 +56,11 @@ The records describe five separately published rule packs plus a rule-free engin
 | Package (npm · PyPI) | Languages | Presets |
 |---|---|---|
 | `snipe` · `snipe` | none: the engine; ships only `snipe/*` meta diagnostics and `graph/no-deprecated-usage` | — |
-| `@snipe/rules-js` · `snipe-rules-js` | JS, JSX, TS, TSX, incl. Node, React, Stencil | `js/recommended`, `ts/recommended`, `react/recommended`, `node/recommended`, `stencil/recommended`, `js/strict` |
-| `@snipe/rules-html` · `snipe-rules-html` | HTML (and HTML in Markdown/templates) | `html/recommended`, `html/a11y`, `html/document` |
-| `@snipe/rules-css` · `snipe-rules-css` | CSS | `css/recommended`, `css/standard` |
-| `@snipe/rules-python` · `snipe-rules-python` | Python | `py/recommended`, `py/strict` |
-| `@snipe/rules-data` · `snipe-rules-data` | JSON, YAML, TOML, Markdown | `data/recommended`, `md/recommended`, `package-json`, `tsconfig`, `pyproject`, `github-actions` |
+| `@snipelint/rules-js` · `snipe-rules-js` | JS, JSX, TS, TSX, incl. Node, React, Stencil | `js/recommended`, `ts/recommended`, `react/recommended`, `node/recommended`, `stencil/recommended`, `js/strict` |
+| `@snipelint/rules-html` · `snipe-rules-html` | HTML (and HTML in Markdown/templates) | `html/recommended`, `html/a11y`, `html/document` |
+| `@snipelint/rules-css` · `snipe-rules-css` | CSS | `css/recommended`, `css/standard` |
+| `@snipelint/rules-python` · `snipe-rules-python` | Python | `py/recommended`, `py/strict` |
+| `@snipelint/rules-data` · `snipe-rules-data` | JSON, YAML, TOML, Markdown | `data/recommended`, `md/recommended`, `package-json`, `tsconfig`, `pyproject`, `github-actions` |
 
 Graph rules live with their language: `graph/no-unused-exports` in js and python, `graph/no-unused-css-classes` in css.
 

@@ -1,4 +1,4 @@
-//! Native rules for Markdown in `@snipe/rules-data`, reimplementing the
+//! Native rules for Markdown in `@snipelint/rules-data`, reimplementing the
 //! documented behaviour of markdownlint's non-layout rules (MIT); no
 //! markdownlint code or text is used.
 //!

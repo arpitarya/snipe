@@ -31,12 +31,12 @@ The hard requirements are stated as **laws** in [`records/`](../records/README.m
 | [L3](../records/0005_LAW-3-languages.md) | JS, TS, Python, JSON, YAML, TOML, Markdown, CSS and HTML, each alone or in any combination |
 | [L4](../records/0006_LAW-4-every-rule-has-a-fix.md) | Every rule has a fix: `auto` wherever safe, otherwise `suggest` (diff) or `manual` (written steps, carried by a skill) |
 | [L5](../records/0007_LAW-5-no-model-in-the-engine.md) | No model in the engine; works the same with or without an agent |
-| [L6](../records/0008_LAW-6-python-and-node-packages.md) | One release: `snipe` on PyPI and npm, each a complete engine, identical output; rules as nineteen packs, seventeen on npm and twelve on PyPI; npm sub-packages only as `@snipe/*` |
+| [L6](../records/0008_LAW-6-python-and-node-packages.md) | One release: `snipe` on PyPI and npm, each a complete engine, identical output; rules as nineteen packs, seventeen on npm and twelve on PyPI; npm sub-packages only as `@snipelint/*` |
 | [L7](../records/0009_LAW-7-linter-and-formatter.md) | Always both a linter and a formatter, for every L3 language |
 | [L8](../records/0010_LAW-8-performance-budgets.md) | Performance budgets: set from measurement, never exceeded, never loosened |
 
 Feature decisions:
-- [SR-RULE-PACKS](../records/0101_rule-packs.md): nineteen first-party rule packs (seventeen `@snipe/rules-*` on npm, twelve `snipe-rules-*` on PyPI), team packs and local rules.
+- [SR-RULE-PACKS](../records/0101_rule-packs.md): nineteen first-party rule packs (seventeen `@snipelint/rules-*` on npm, twelve `snipe-rules-*` on PyPI), team packs and local rules.
 - [SR-AGENT-SURFACES](../records/0102_agent-surfaces.md): skills, steering, instructions, hooks.
 - [SR-PROJECT-GRAPH](../records/0103_project-graph.md): the overview of every graph snipe builds and which record owns each.
 - [SR-MODULE-GRAPH](../records/0122_module-graph.md): cross-file rules over a whole-repo symbol graph.
@@ -115,9 +115,9 @@ Feature decisions:
    pre-commit    Copilot, Kiro, Codex Kiro)          (post-edit)    scanning
        │
   ┌────┴──────────────────────┐
-  │ npm:  snipe  (+ @snipe/<platform> binaries via optionalDependencies)
+  │ npm:  snipe  (+ @snipelint/<platform> binaries via optionalDependencies)
   │ PyPI: snipe  (platform wheels built with maturin, binary only)
-  │ npm:  @snipe/rules-{js,html,css,python,data}   rule packs (SR-RULE-PACKS)
+  │ npm:  @snipelint/rules-{js,html,css,python,data}   rule packs (SR-RULE-PACKS)
   │ PyPI: snipe-rules-{js,html,css,python,data}
   └───────────────────────────┘
 ```

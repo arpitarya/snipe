@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-34
-description: "Arpit, 2026-10-25 (voice): each rule pack gets an optional companion package holding a Fux index of its rules — @snipe/rules-<name>-fux-index on npm, snipe-rules-<name>-fux-index on PyPI — never inside the pack and never installed by default."
+description: "Arpit, 2026-10-25 (voice): each rule pack gets an optional companion package holding a Fux index of its rules — @snipelint/rules-<name>-fux-index on npm, snipe-rules-<name>-fux-index on PyPI — never inside the pack and never installed by default."
 item: W-34
 filed: 2026-10-25
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -18,13 +18,13 @@ ball: agent
 |---|---|---|---|
 | 1 | Wait for Fux's spike (20 plain-words questions over the JS rules; bar 16 of 20 in the top 5) and Fux's design of a shipped index | proof that free-text search over the rules is worth a package | ✅ done — fux item 299 closed (fux 5.1.0; SR-PKG-INDEX, `fux pack`) |
 | 2 | Amend the records: L6 names a third kind of package on both registries; SR-RULE-PACKS and SR-PACKAGES say what it holds and how it is built | the packages are legal | ✅ L6 decision 12, SR-PACKAGES decision 14, SR-RULE-PACKS decision 6 |
-| 3 | Build: CI runs Fux over each pack's `rules/` and packs the index as `@snipe/rules-<name>-fux-index` and `snipe-rules-<name>-fux-index`, same version as the pack | 15 npm + 10 PyPI optional packages | ✅ `scripts/fux-index.py` (pinned fux 5.1.1 since 2026-10-26); `ci.yml`'s `package` job; `dist/fux-index/`, not in the release set |
+| 3 | Build: CI runs Fux over each pack's `rules/` and packs the index as `@snipelint/rules-<name>-fux-index` and `snipe-rules-<name>-fux-index`, same version as the pack | 15 npm + 10 PyPI optional packages | ✅ `scripts/fux-index.py` (pinned fux 5.1.1 since 2026-10-26); `ci.yml`'s `package` job; `dist/fux-index/`, not in the release set |
 | 4 | `snipe init` leaves them out; it only prints how to add them when the repo uses Fux | nobody downloads an index they did not ask for | ✅ `crates/snipe-cli/tests/fux_index.rs` |
 | 5 | Reserve the 25 names and publish with the next release | teams can install them | 🔴 npm trust for the 15 ✅ 2026-10-27 (W-85); PyPI → [W-87](W-87-pypi-day-2.md) and [W-88](W-88-pypi-day-3.md) (the six PyPI projects left), ruled 2026-10-27 — PyPI 4 of 10 live (`css`, `data`, `html`, `js`), each with its trusted publisher (bound 2026-10-27); left `react`, `scss`, `python`, `security-js`, `security-html`, `security-python`. npm all 15 live on the registry (0.2.0); none trusted `publish.yml` at 2026-10-27 01:00 IST — `npm-trust.sh` (or each package's *Settings → Trusted Publisher*, your security key) still to do; RELEASING.md §"The optional Fux index packages" |
 
 **Arpit, 2026-10-25 (voice):** *"I want snipe to have a separate package for
 Fux index. It shouldn't be added as a default one."* → *"I would like to go with
-@snipe/rules-js-fux-index."* → on PyPI: *"Both. It should be NPM as well as
+@snipelint/rules-js-fux-index."* → on PyPI: *"Both. It should be NPM as well as
 PyPI."*
 
 **Model:** Opus for step 2 (a law amendment); Sonnet for steps 3–4 once Fux item 298
@@ -43,7 +43,7 @@ the consumer's repo.
 
 - **One index package per pack**, released with its pack at the same version
   ([SR-LAW-6](../../records/0008_LAW-6-python-and-node-packages.md) decision 9).
-  - npm: `@snipe/rules-<name>-fux-index` for each of decision 11's ten npm packs.
+  - npm: `@snipelint/rules-<name>-fux-index` for each of decision 11's ten npm packs.
   - PyPI: `snipe-rules-<name>-fux-index` for each of its six PyPI packs.
 - **Never inside the rule pack, never a dependency of it, never installed by
   `snipe init` by default.**

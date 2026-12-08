@@ -18,7 +18,7 @@ export function resolveBinary(root = process.cwd()) {
     const candidates = process.platform === "linux" ? [`${key}-gnu`, `${key}-musl`] : [key];
     for (const k of candidates) {
       try {
-        return createRequire(pkg).resolve(`@snipe/cli-${k}/${exe}`);
+        return createRequire(pkg).resolve(`@snipelint/cli-${k}/${exe}`);
       } catch {
         /* try the next libc */
       }

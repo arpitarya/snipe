@@ -48,7 +48,7 @@ const FILE: &str = "/**\n * Adds.\n * @example\n * var total = add(1, 2);\n */\n
 /// A project with the `js` pack installed, `config` after `preview = true`, and `a.js`.
 fn project(name: &str, config: &str) -> PathBuf {
     let d = temp(name);
-    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipe/rules-js"));
+    copy_dir(&repo().join("packs/js"), &d.join("node_modules/@snipelint/rules-js"));
     fs::write(d.join("snipe.toml"), format!("extends = [\"snipe:js/markers\"]\npreview = true\nlanguages = [\"javascript\"]\n{config}")).unwrap();
     fs::write(d.join("a.js"), FILE).unwrap();
     d

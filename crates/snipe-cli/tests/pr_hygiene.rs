@@ -175,9 +175,9 @@ fn a_preset_shares_the_git_rules_settings_and_the_project_table_wins() {
     let d = temp("preset", "");
     // A pack whose manifest name is first-party, holding only a preset that
     // sets the engine's `git/*` rules, as a team's own preset would.
-    let pack = d.join("node_modules/@snipe/rules-js");
+    let pack = d.join("node_modules/@snipelint/rules-js");
     fs::create_dir_all(pack.join("presets/js")).unwrap();
-    fs::write(pack.join("snipe-pack.toml"), "name = \"@snipe/rules-js\"\nversion = \"0.0.1\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"javascript\"]\npresets = [\"js/team\"]\n").unwrap();
+    fs::write(pack.join("snipe-pack.toml"), "name = \"@snipelint/rules-js\"\nversion = \"0.0.1\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"javascript\"]\npresets = [\"js/team\"]\n").unwrap();
     fs::write(
         pack.join("presets/js/team.toml"),
         "[rules]\n\"git/commit-message\" = { severity = \"warn\", options = { types = [\"feat\"], skip = { fixups = false } } }\n\"git/pr-size\" = { options = { max_lines = 3 } }\n",

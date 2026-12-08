@@ -44,7 +44,7 @@ fn copy_dir(from: &Path, to: &Path) {
 }
 
 fn install(d: &Path, short: &str) {
-    copy_dir(&repo().join("packs").join(short), &d.join("node_modules/@snipe").join(format!("rules-{short}")));
+    copy_dir(&repo().join("packs").join(short), &d.join("node_modules/@snipelint").join(format!("rules-{short}")));
 }
 
 /// A team pack with one security rule, the way W-54–W-57's rules are written.
@@ -179,7 +179,7 @@ fn presets_extend_other_packs() {
     fs::write(e.join("a.ts"), "let a = 1;\n").unwrap();
     let (code, out, err) = snipe(&e, &["check"]);
     assert_eq!(code, 2, "{out}{err}");
-    assert!(err.contains("@snipe/rules-security-js") && err.contains("extended by snipe:sec-ts/recommended"), "{err}");
+    assert!(err.contains("@snipelint/rules-security-js") && err.contains("extended by snipe:sec-ts/recommended"), "{err}");
     let _ = fs::remove_dir_all(&d);
     let _ = fs::remove_dir_all(&e);
 }

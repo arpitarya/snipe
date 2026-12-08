@@ -298,7 +298,7 @@ fn expand_expressions(line: &str) -> String {
 }
 
 fn ours(name: &str) -> bool {
-    name == "snipe" || name == "snipelint" || name == "snipe-skills" || name.starts_with("@snipe/") || name.starts_with("snipe-rules-") || name.starts_with("snipe_rules_")
+    name == "snipe" || name == "snipelint" || name == "snipe-skills" || name.starts_with("@snipelint/") || name.starts_with("snipe-rules-") || name.starts_with("snipe_rules_")
 }
 
 type Install = (String, String, Vec<String>);

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-tailwind` (npm) · `snipe-rules-tailwind` (PyPI) |
+| **Pack** | `@snipelint/rules-tailwind` (npm) · `snipe-rules-tailwind` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX, HTML |
 | **Turned on by** | `snipe:tailwind/recommended` at `warn` |
 | **Severity when named without one** | `error` |
@@ -18,11 +18,11 @@
 
 ## What it checks
 
-Every class in a class list is one the project's own Tailwind CSS generates, its theme and plugins included, as `@snipe/provider-tailwind` reports. Name the project's own classes in `ignore`.
+Every class in a class list is one the project's own Tailwind CSS generates, its theme and plugins included, as `@snipelint/provider-tailwind` reports. Name the project's own classes in `ignore`.
 
 **Why:** A typo (`fleex`) or a class from another version silently styles nothing.
 
-It reads the class table `@snipe/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
+It reads the class table `@snipelint/provider-tailwind` builds from the project's own `tailwindcss`; without the table it finds nothing, and the run says why (`[providers] on_missing`).
 
 ## Configuration
 
@@ -33,7 +33,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-tailwind
+npm install --save-dev @snipelint/rules-tailwind
 pip install snipe-rules-tailwind
 ```
 

@@ -16,11 +16,11 @@ ball: arpit
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | The decider picks the names and the Redux Toolkit source (below) | the two packs can be scoped | ✅ 2026-10-24: `@snipe/rules-redux-toolkit` (namespace `redux-toolkit`), `@snipe/rules-tanstack-query` (namespace `tanstack-query`, renamed 2026-10-25 from `react-query`); source (a) |
+| 1 | The decider picks the names and the Redux Toolkit source (below) | the two packs can be scoped | ✅ 2026-10-24: `@snipelint/rules-redux-toolkit` (namespace `redux-toolkit`), `@snipelint/rules-tanstack-query` (namespace `tanstack-query`, renamed 2026-10-25 from `react-query`); source (a) |
 | 2 | Port TanStack's `@tanstack/eslint-plugin-query` `recommended` into `packs/tanstack-query/` | TanStack Query rules | ✅ 2026-10-25: 7 rules, all of `recommended`, `native:` on the JS AST (`tanstack_query.rs`) |
 | 3 | Write the Redux rules from the chosen source into `packs/redux-toolkit/` | Redux Toolkit rules | ✅ 2026-10-25: 12 rules, 9 `native:` (`redux_toolkit.rs`), 3 matcher-only |
 | 4 | Add both to `FIRST_PARTY_PACKS` as `npm_only`, their namespaces to the reserved list and `namespace_pack`, `init` detection by `package.json` dependency | `init` installs them in a repo that uses them | ✅ 2026-10-25: `init` keys on `@tanstack/react-query`/`react-query` and `@reduxjs/toolkit`/`redux` |
-| 5 | First hand publish of the two names, then `npm-trust.sh` (as W-31 step 7) | released | ✅ 2026-10-25: Arpit published both 0.2.0 tarballs from CI run 40189751330's `dist` (npm: "+ @snipe/rules-tanstack-query@0.2.0", "+ @snipe/rules-redux-toolkit@0.2.0") and bound both to `publish.yml` (`npm trust list`); live at 17:45 |
+| 5 | First hand publish of the two names, then `npm-trust.sh` (as W-31 step 7) | released | ✅ 2026-10-25: Arpit published both 0.2.0 tarballs from CI run 40189751330's `dist` (npm: "+ @snipelint/rules-tanstack-query@0.2.0", "+ @snipelint/rules-redux-toolkit@0.2.0") and bound both to `publish.yml` (`npm trust list`); live at 17:45 |
 
 **Arpit, 2026-10-24:** *"i want a redux tool kit and react query pack as well in npm"*
 
@@ -28,11 +28,11 @@ ball: arpit
 
 ## Goal
 
-`@snipe/rules-redux-toolkit` and `@snipe/rules-tanstack-query` on npm, each with a `recommended` preset, ported or written under SR-RULE-PACKS decision 7 and L4.
+`@snipelint/rules-redux-toolkit` and `@snipelint/rules-tanstack-query` on npm, each with a `recommended` preset, ported or written under SR-RULE-PACKS decision 7 and L4.
 
 ## The decider decides
 
-1. **Names.** Proposed: `@snipe/rules-redux` (namespace `redux`) and `@snipe/rules-query` (namespace `query`, since React Query is now TanStack Query). Or `rules-redux-toolkit` / `rules-react-query`.
+1. **Names.** Proposed: `@snipelint/rules-redux` (namespace `redux`) and `@snipelint/rules-query` (namespace `query`, since React Query is now TanStack Query). Or `rules-redux-toolkit` / `rules-react-query`.
 2. **The Redux Toolkit source.** There is no official Redux Toolkit ESLint plugin. Options:
    - **(a)** snipe's own rules from the official Redux Style Guide's Priority A and B rules (do not mutate state, reducers have no side effects, no non-serializable values in state or actions, one store per app, use Redux Toolkit, use the Immer-backed `createSlice`) — written fresh, `ported_from:` empty, each rule's README row naming its guide section;
    - **(b)** a port of the third-party `eslint-plugin-react-redux` (MIT), which covers react-redux usage more than Redux Toolkit;
@@ -40,9 +40,9 @@ ball: arpit
 
    Recommended: **(a)**, since it is the official guidance and is about Redux Toolkit itself.
 
-**Arpit, 2026-10-24 (docket):** *"redux-toolkit + react-query, (a)"* — packs `@snipe/rules-redux-toolkit` (namespace `redux-toolkit`) and `@snipe/rules-react-query` (namespace `react-query`, in `packs/react-query/`); the Redux rules written fresh from the Redux Style Guide (a). Steps 2–4 use these names in place of `packs/query/` and `packs/redux/`.
+**Arpit, 2026-10-24 (docket):** *"redux-toolkit + react-query, (a)"* — packs `@snipelint/rules-redux-toolkit` (namespace `redux-toolkit`) and `@snipelint/rules-react-query` (namespace `react-query`, in `packs/react-query/`); the Redux rules written fresh from the Redux Style Guide (a). Steps 2–4 use these names in place of `packs/query/` and `packs/redux/`.
 
-**Arpit, 2026-10-25:** *"rename react-query > tanstack query"* — the query pack is `@snipe/rules-tanstack-query`, namespace `tanstack-query`, in `packs/tanstack-query/`; its rules are `tanstack-query/*`. Supersedes the `react-query` name above.
+**Arpit, 2026-10-25:** *"rename react-query > tanstack query"* — the query pack is `@snipelint/rules-tanstack-query`, namespace `tanstack-query`, in `packs/tanstack-query/`; its rules are `tanstack-query/*`. Supersedes the `react-query` name above.
 
 ## Definition of done
 

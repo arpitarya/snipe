@@ -1,14 +1,14 @@
-# @snipe/provider-tailwind
+# @snipelint/provider-tailwind
 
 Builds the class table of snipe's `tailwind` pack
-([`@snipe/rules-tailwind`](https://www.npmjs.com/package/@snipe/rules-tailwind))
+([`@snipelint/rules-tailwind`](https://www.npmjs.com/package/@snipelint/rules-tailwind))
 from **the Tailwind CSS installed in your project** — its version, its
 stylesheet's `@theme` and `@utility`, its plugins. snipe runs it with Node when
 the pack is installed and caches the table until Tailwind, the stylesheet or this
 package changes. It holds no copy of Tailwind; `tailwindcss` (v4) is its peer
 dependency.
 
-You do not call it: `@snipe/rules-tailwind` depends on it, and `snipe init`
+You do not call it: `@snipelint/rules-tailwind` depends on it, and `snipe init`
 installs both. Point it at your stylesheet when it is not found on its own:
 
 ```toml

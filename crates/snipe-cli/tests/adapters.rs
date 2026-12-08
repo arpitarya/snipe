@@ -138,7 +138,7 @@ fn oxlint_type_aware_findings_pass_through_and_are_not_cached() {
     fs::write(d.join(".oxlintrc.json"), "{ \"options\": { \"typeAware\": true } }\n").unwrap();
     fs::create_dir_all(d.join("src")).unwrap();
     fs::write(d.join("src/index.ts"), TS).unwrap();
-    copy_dir(&Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/ts"), &d.join("node_modules/@snipe/rules-ts"));
+    copy_dir(&Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("packs/ts"), &d.join("node_modules/@snipelint/rules-ts"));
     fs::write(d.join("report.json"), report).unwrap();
     let oxlint = d.join("node_modules/.bin/oxlint");
     fs::create_dir_all(oxlint.parent().unwrap()).unwrap();

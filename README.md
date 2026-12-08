@@ -210,7 +210,7 @@ def greet(names=None):
 
 ## Rule packs
 
-Twenty-seven first-party packs: twenty on npm as `@snipe/rules-<pack>`, eighteen on PyPI as `snipe-rules-<pack>`. A pack on both registries holds the same files on both.
+Twenty-seven first-party packs: twenty on npm as `@snipelint/rules-<pack>`, eighteen on PyPI as `snipe-rules-<pack>`. A pack on both registries holds the same files on both.
 
 <!-- docs-sync:packs -->
 
@@ -335,7 +335,7 @@ $ snipe test acme/no-console-log
 - **Install.** snipe 0.5.1 and its packs are on npm and PyPI, the VS Code extension on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=snipe.snipe-vscode); the [usage guide](USAGE.md#install) has the exact commands.
 - **`snipe init`** detects your languages and writes `snipe.toml` with the matching presets.
 - **`snipe check`** reports every finding with its fix; **`snipe fix`** applies the safe ones and formats.
-- **With an AI agent:** `snipe init --agents claude,codex,copilot,kiro,cowork` installs the skills package — `@snipe/skills` (npm) or `snipe-skills` (PyPI), at snipe's exact version — and writes the hooks and instruction files from it ([usage guide](USAGE.md#with-ai-agents)).
+- **With an AI agent:** `snipe init --agents claude,codex,copilot,kiro,cowork` installs the skills package — `@snipelint/skills` (npm) or `snipe-skills` (PyPI), at snipe's exact version — and writes the hooks and instruction files from it ([usage guide](USAGE.md#with-ai-agents)).
 
 **→ [The usage guide](USAGE.md)**: install, configure, write rules, wire up agents, editors, pre-commit and CI, and every command.
 

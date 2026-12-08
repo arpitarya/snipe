@@ -694,7 +694,7 @@
       "properties": {
         "on_missing": { "description": "`skip` (default): the rules and the class sorting that need a provider's table are left out, with one note naming the package to install. `error`: the run stops with exit 2, as for a missing pack.", "enum": ["skip", "error"], "default": "skip" },
         "tailwind": {
-          "description": "`@snipe/provider-tailwind`, the tailwind pack's provider.",
+          "description": "`@snipelint/provider-tailwind`, the tailwind pack's provider.",
           "type": "object",
           "additionalProperties": false,
           "properties": {

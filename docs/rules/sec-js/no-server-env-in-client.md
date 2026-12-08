@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-security-js` (npm) · `snipe-rules-security-js` (PyPI) |
+| **Pack** | `@snipelint/rules-security-js` (npm) · `snipe-rules-security-js` (PyPI) |
 | **Languages** | JavaScript, JSX, TypeScript, TSX |
 | **Turned on by** | `snipe:sec-js/recommended` at `error` · `snipe:sec-js/strict` at `error` · `snipe:sec-ts/recommended` at `error` · `snipe:sec-ts/strict` at `error` |
 | **Severity when named without one** | `error` |
@@ -31,7 +31,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-security-js
+npm install --save-dev @snipelint/rules-security-js
 pip install snipe-rules-security-js
 ```
 

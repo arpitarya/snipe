@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-security-ts` (npm) |
+| **Pack** | `@snipelint/rules-security-ts` (npm) |
 | **Languages** | TypeScript, TSX |
 | **Turned on by** | `snipe:sec-ts/strict` at `warn` |
 | **Severity when named without one** | `error` |
@@ -33,7 +33,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-security-ts
+npm install --save-dev @snipelint/rules-security-ts
 ```
 
 **Then extend a preset that turns it on** — `snipe:sec-ts/strict` sets it to `warn`:

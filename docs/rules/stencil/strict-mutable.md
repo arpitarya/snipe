@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Pack** | `@snipe/rules-stencil` (npm) |
+| **Pack** | `@snipelint/rules-stencil` (npm) |
 | **Languages** | TypeScript, TSX |
 | **Turned on by** | `snipe:stencil/recommended` at `error` |
 | **Severity when named without one** | `error` |
@@ -32,7 +32,7 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 **Install the pack** (`snipe init` does it for the languages it finds):
 
 ```bash
-npm install --save-dev @snipe/rules-stencil
+npm install --save-dev @snipelint/rules-stencil
 ```
 
 **Then extend a preset that turns it on** — `snipe:stencil/recommended` sets it to `error`:

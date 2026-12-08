@@ -34,8 +34,8 @@ fn project(name: &str, config: &str, files: &[(&str, &str)]) -> PathBuf {
     };
     // A first-party pack's stand-ins: the css pack's native renames at the
     // rung each test needs.
-    let pack = "node_modules/@snipe/rules-css";
-    write(&format!("{pack}/snipe-pack.toml"), "name = \"@snipe/rules-css\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"css\", \"scss\", \"html\"]\npresets = [\"css/test\"]\n");
+    let pack = "node_modules/@snipelint/rules-css";
+    write(&format!("{pack}/snipe-pack.toml"), "name = \"@snipelint/rules-css\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"css\", \"scss\", \"html\"]\npresets = [\"css/test\"]\n");
     write(&format!("{pack}/rules/css/test-class-name.md"), &rule("css/test-class-name", "css/selector-class-pattern", "css", "suggest", "css"));
     write(&format!("{pack}/rules/css/test-scss-var.md"), &rule("css/test-scss-var", "scss/dollar-variable-pattern", "scss", "auto", "scss"));
     write(

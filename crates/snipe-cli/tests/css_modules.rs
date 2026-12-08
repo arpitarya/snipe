@@ -31,11 +31,11 @@ fn app(name: &str) -> PathBuf {
     let root = repo_root();
     let dir = std::env::temp_dir().join(format!("snipe-css-modules-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
-    fs::create_dir_all(dir.join("node_modules/@snipe")).unwrap();
+    fs::create_dir_all(dir.join("node_modules/@snipelint")).unwrap();
     copy_dir(&root.join("fixtures/css-modules/react"), &dir);
     for pack in ["css", "scss", "css-modules"] {
         #[cfg(unix)]
-        std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join(format!("node_modules/@snipe/rules-{pack}"))).unwrap();
+        std::os::unix::fs::symlink(root.join("packs").join(pack), dir.join(format!("node_modules/@snipelint/rules-{pack}"))).unwrap();
     }
     dir
 }
