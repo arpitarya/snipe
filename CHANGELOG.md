@@ -4,6 +4,12 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 
 ## Unreleased
 
+## 0.6.3 — 2026-12-10
+
+### Fixed
+
+- **The VS Code Marketplace upload skips a platform build that is already listed:** a re-run of the release no longer reports "Target platform … already exists" as a failure.
+
 ## 0.6.2 — 2026-12-10
 
 ### Changed

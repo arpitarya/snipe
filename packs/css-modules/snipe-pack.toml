@@ -1,5 +1,5 @@
 name = "@snipelint/rules-css-modules"
-version = "0.6.2"
+version = "0.6.3"
 min_snipe = "0.1.0"
 languages = ["css", "scss", "javascript", "jsx", "typescript", "tsx"]
 presets = ["css-modules/recommended", "css-modules/strict"]

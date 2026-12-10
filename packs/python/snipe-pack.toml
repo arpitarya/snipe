@@ -1,5 +1,5 @@
 name = "snipelint-rules-python"
-version = "0.6.2"
+version = "0.6.3"
 min_snipe = "0.1.0"
 languages = ["python"]
 presets = ["py/recommended", "py/conventions", "py/project", "py/size", "py/markers", "py/strict", "py/pylint", "py/pydocstyle"]

@@ -1,5 +1,5 @@
 name = "@snipelint/rules-redux-toolkit"
-version = "0.6.2"
+version = "0.6.3"
 min_snipe = "0.1.0"
 languages = ["javascript", "jsx", "typescript", "tsx"]
 presets = ["redux-toolkit/recommended"]

@@ -1,5 +1,5 @@
 name = "snipelint-rules-security-python"
-version = "0.6.2"
+version = "0.6.3"
 min_snipe = "0.2.0"
 languages = ["python"]
 presets = ["sec-py/recommended", "sec-py/strict"]

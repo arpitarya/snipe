@@ -1,5 +1,5 @@
 name = "@snipelint/rules-ts"
-version = "0.6.2"
+version = "0.6.3"
 min_snipe = "0.1.0"
 languages = ["typescript", "tsx"]
 presets = ["ts/recommended", "ts/conventions", "ts/type-checked"]

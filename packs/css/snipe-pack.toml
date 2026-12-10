@@ -1,5 +1,5 @@
 name = "@snipelint/rules-css"
-version = "0.6.2"
+version = "0.6.3"
 min_snipe = "0.1.0"
 languages = ["css", "scss"]
 presets = ["css/recommended", "css/standard", "css/conventions", "css/project", "css/size", "css/markers"]
