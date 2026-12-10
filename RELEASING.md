@@ -103,8 +103,8 @@ trusted; `--fux-index` adds the Fux index packages); `publish.yml` then skips th
 4. **PyPI** — owner `arpitarya`, repository `snipe`, workflow `publish.yml`,
    environment `pypi` for every project. PyPI allows **one** pending publisher per
    repository · workflow · environment, so:
-   - `snipe`: a pending publisher at <https://pypi.org/manage/account/publishing/>
-     (done 2026-10-25); the first release's `publish.yml` creates the project.
+   - `snipelint`: a pending publisher at <https://pypi.org/manage/account/publishing/>
+     (done 2026-12-08); v0.6.0's `publish.yml` created the project.
    - `snipelint-rules-{js,react,html,css,python,data}`, and with W-53
      `snipelint-rules-{security-js,security-html,security-python}` (wheels
      `snipelint_rules_security_*.whl`), and with W-103 `snipelint-rules-spell`: the first version by hand,
@@ -120,6 +120,12 @@ trusted; `--fux-index` adds the Fux index packages); `publish.yml` then skips th
      pending publishers, one at a time (W-119, `only=pypi-new`); that path was
      temporary and is gone (W-125). A new project from now on is the `twine`
      way above (four a day), then a trusted publisher.
+   - **From 2026-12-10, a new project is created by CI, one at a time** (the
+     decider: *"register one, then publish it, then register another one"*):
+     add its pending publisher on pypi.org, then
+     `gh workflow run publish.yml -R arpitarya/snipe --ref v<x> -f only=pypi -f package=<project>`,
+     and the next only once that run has created it. `snipelint` and every
+     `snipelint-rules-*` / `snipelint-skills` project were created this way.
 5. **GitHub environments** `npm` and `pypi` (*Settings → Environments*) —
    **required, both:**
    - *Deployment branches and tags* → **Selected branches and tags** → add one
@@ -135,7 +141,7 @@ After this, no release needs a token, a code or your machine.
 
 **An npm name that does not exist yet is skipped, not failed (W-142, 2026-11-10).** `publish.yml`'s `NPM_NOT_YET` lists the npm packages whose first publish by hand has not been done — `@snipelint/rules-testing`, `-nextjs`, `-tailwind`, their `-fux-index` companions and `@snipelint/provider-tailwind` at 0.5.1. The `trust` and `npm` jobs skip a listed name only while `npm view <name>` answers 404, and name it in the job summary; after the first publish and `scripts/npm-trust.sh`, delete the name from the list. Until then `snipe init` can name a pack that npm does not have.
 
-**A PyPI project that does not exist yet is skipped, not failed (W-116).** The `pypi` job uploads a wheel only if its project is on PyPI or holds a pending publisher the decider added — `PENDING` in its `exists` step: `snipe` (`snipelint-rules-deps` and its Fux index until v0.4.2 and v0.4.3 created them; drop a name once its project exists) (W-134, ruled 2026-10-30: CI creates it, never a local upload); every skipped project is named in the job summary. For a new project: add its pending publisher on pypi.org (step 4's form), add it to `PENDING`, and the Release creates it — or, after the Release, `gh workflow run publish.yml -R arpitarya/snipe --ref v<x> -f only=pypi -f package=<project>` uploads that one wheel from the tag's `dist`.
+**A PyPI project that does not exist yet is skipped, not failed (W-116).** The `pypi` job uploads a wheel only if its project is on PyPI or holds a pending publisher the decider added — `PENDING` in its `exists` step, empty since v0.6.0 created `snipelint` (drop a name once its project exists); a run by hand uploads the one project it names (W-134, ruled 2026-10-30: CI creates it, never a local upload); every skipped project is named in the job summary. For a new project: add its pending publisher on pypi.org (step 4's form), add it to `PENDING`, and the Release creates it — or, after the Release, `gh workflow run publish.yml -R arpitarya/snipe --ref v<x> -f only=pypi -f package=<project>` uploads that one wheel from the tag's `dist`.
 
 **`perf` (L8) is split and only partly waited on (W-126, the decider 2026-10-30):** `ci.yml` runs it as `perf-plan`, eight `perf <group>` jobs on `build linux-x64-gnu`'s binary, and `perf`, the merged report; nothing `needs` them. A group with no budget the decider set is `continue-on-error`, so it never holds the run or this gate. A group holding a set budget fails the run on a breach — L8 decision 7 limits the ruling to unset budgets — and so this gate refuses that commit.
 

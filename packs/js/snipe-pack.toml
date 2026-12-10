@@ -1,5 +1,5 @@
 name = "@snipelint/rules-js"
-version = "0.6.0"
+version = "0.6.1"
 min_snipe = "0.1.0"
 languages = ["javascript", "jsx", "typescript", "tsx"]
 presets = ["js/recommended", "js/typescript", "js/conventions", "js/project", "js/size", "js/markers", "js/jsdoc", "js/strict", "js/taste", "js/sonarjs", "js/regexp"]

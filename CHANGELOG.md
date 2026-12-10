@@ -4,6 +4,14 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 
 ## Unreleased
 
+## 0.6.1 — 2026-12-10
+
+### Fixed
+
+- **The release pipeline publishes every `snipelint` package:** a run by hand of `publish.yml` with `only=pypi` accepts a `snipelint-*` project name (it still asked for `snipe-*`) and creates the project it names once its pending publisher is on pypi.org, so each new PyPI project is created by CI, one at a time. npm's list of names not yet first-published is empty: every `snipelint` name was first-published for 0.6.0.
+
+## 0.6.0 — 2026-12-10
+
 ### Changed
 
 - **codelaw is now snipe:** the command, config file (`snipe.toml`), `.snipe/` folder, rule namespace, skills and editor extension are renamed. Install `snipelint` from npm or PyPI; the packs are `@snipelint/rules-*` on npm and `snipelint-rules-*` on PyPI, and every other package starts with `snipelint` too, because `snipe` and `@snipe` are taken on both registries. The command is still `snipe`. The repository is `arpitarya/snipe`. The `codelaw` packages are deprecated and point here.

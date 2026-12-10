@@ -3,7 +3,7 @@
   "publisher": "snipe",
   "displayName": "snipe - Rules for AI Agents: Lint, Format, Spell",
   "description": "snipe in the editor: diagnostics, quick fixes, fix-on-save and formatting for JS, TS, Python, JSON, YAML, TOML, Markdown, CSS, SCSS and HTML, from the project's own snipe.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "license": "MIT",
   "icon": "icon.png",
   "preview": true,
@@ -35,7 +35,7 @@
   ],
   "contributes": {
     "tomlValidation": [
-      { "fileMatch": "snipe.toml", "url": "https://raw.githubusercontent.com/arpitarya/snipe/v0.6.0/crates/snipe-config/snipe.schema.json" }
+      { "fileMatch": "snipe.toml", "url": "https://raw.githubusercontent.com/arpitarya/snipe/v0.6.1/crates/snipe-config/snipe.schema.json" }
     ],
     "commands": [
       { "command": "snipe.fixAll", "title": "Fix all auto-fixable problems", "category": "snipe" },

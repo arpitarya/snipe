@@ -42,7 +42,8 @@ env:
   # npm names that do not exist yet (W-142: the decider first-publishes each by hand, then deletes it from
   # this list). A name here is skipped ONLY while npm answers 404 for it — one that exists is published
   # and trust-checked like every other, so this never hides a real failure. PyPI does the same with `PENDING`.
-  NPM_NOT_YET: ' @snipelint/provider-tailwind @snipelint/rules-testing @snipelint/rules-nextjs @snipelint/rules-tailwind @snipelint/rules-testing-fux-index @snipelint/rules-nextjs-fux-index @snipelint/rules-tailwind-fux-index '
+  # Empty since 2026-12-10: every snipelint name was first-published (staged, approved in one batch) for v0.6.0.
+  NPM_NOT_YET: ' '
 jobs:
   gate:
     name: the release commit is green on main
@@ -71,7 +72,7 @@ jobs:
             exit 1
           }
           if [ "$ONLY" = pypi ]; then
-            [[ "$PACKAGE" =~ ^snipe(-[a-z0-9-]+)?$ ]] || { echo "::error::only=pypi needs -f package=<a snipe PyPI project>, not '${PACKAGE}'"; exit 1; }
+            [[ "$PACKAGE" =~ ^snipelint(-[a-z0-9-]+)?$ ]] || { echo "::error::only=pypi needs -f package=<a snipelint PyPI project>, not '${PACKAGE}'"; exit 1; }
             echo "PyPI only, one project: ${PACKAGE} from ${GITHUB_REF_NAME}"
           else
             echo "npm only: PyPI and the release checksums wait for the GitHub Release on ${GITHUB_REF_NAME}"
@@ -325,16 +326,18 @@ jobs:
           (cd dist/fux-index && sha256sum --strict --quiet -c SHA256SUMS)
           [ "$(find dist/fux-index/npm dist/fux-index/pypi -type f | wc -l)" = "$(wc -l < dist/fux-index/SHA256SUMS)" ] || { echo "::error::dist/fux-index holds a file its SHA256SUMS does not list"; exit 1; }
       - id: exists
-        name: only wheels whose PyPI project exists, or holds a pending publisher (snipe); the rest are named, not failed (L6 decision 9)
+        name: only wheels whose PyPI project exists, or holds a pending publisher; the rest are named, not failed (L6 decision 9)
         env:
           ONLY: ${{ inputs.only }}
           PACKAGE: ${{ inputs.package }}
-        # PENDING: the projects CI may create, each through the pending publisher
-        # the decider added on pypi.org (L6 decision 9; snipe since W-30;
-        # snipelint-rules-deps (W-134) and snipelint-rules-deps-fux-index (W-151) were
-        # here until v0.4.2 and v0.4.3 created them). Every other missing project is skipped.
+        # PENDING: the projects a Release may create, each through the pending
+        # publisher the decider added on pypi.org (L6 decision 9; snipelint was
+        # here until v0.6.0 created it). A run by hand (only=pypi) names one
+        # project, and may create it: the decider adds its pending publisher
+        # first, one project at a time (SR-PACKAGES decision 11, 2026-12-10).
+        # Every other missing project is skipped.
         run: |
-          PENDING=" snipelint "
+          PENDING=" "
           mkdir -p upload
           {
             echo "### PyPI"
@@ -342,7 +345,7 @@ jobs:
               proj="$(basename "$w" | cut -d- -f1 | tr '_' '-')"
               if [ "$ONLY" = pypi ] && [ "$proj" != "$PACKAGE" ]; then continue; fi
               code="$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/$proj/json")"
-              if [ "$code" = 200 ] || [[ "$PENDING" == *" $proj "* ]]; then
+              if [ "$code" = 200 ] || [[ "$PENDING" == *" $proj "* ]] || [ "$ONLY" = pypi ]; then
                 cp "$w" upload/; echo "- ✓ upload \`$proj\`"
               else
                 echo "- ⏭ skipped \`$proj\` — not on PyPI yet (HTTP $code) and no pending publisher"

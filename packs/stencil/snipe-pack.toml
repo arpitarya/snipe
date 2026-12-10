@@ -1,5 +1,5 @@
 name = "@snipelint/rules-stencil"
-version = "0.6.0"
+version = "0.6.1"
 min_snipe = "0.1.0"
 languages = ["typescript", "tsx"]
 presets = ["stencil/recommended", "stencil/conventions"]
