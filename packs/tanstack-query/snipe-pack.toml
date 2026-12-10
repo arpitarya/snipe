@@ -1,5 +1,5 @@
 name = "@snipelint/rules-tanstack-query"
-version = "0.6.1"
+version = "0.6.2"
 min_snipe = "0.1.0"
 languages = ["javascript", "jsx", "typescript", "tsx"]
 presets = ["tanstack-query/recommended"]

@@ -4,6 +4,8 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 
 ## Unreleased
 
+## 0.6.2 — 2026-12-10
+
 ### Changed
 
 - **A new icon for the editor extension:** a dark snipe whose long bill points at a red target, on cream. It replaces the bracketed check mark on navy.

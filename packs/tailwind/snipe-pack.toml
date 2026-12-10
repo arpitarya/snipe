@@ -1,5 +1,5 @@
 name = "@snipelint/rules-tailwind"
-version = "0.6.1"
+version = "0.6.2"
 min_snipe = "0.4.3"
 languages = ["javascript", "jsx", "typescript", "tsx", "html"]
 presets = ["tailwind/recommended"]
