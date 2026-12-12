@@ -422,13 +422,18 @@ jobs:
           # The exchange is Open VSX's POST /api/-/trusted-publishing/token, body {namespace, extension, token}; it
           # answers {value, expiresTimestamp} — a token scoped to this extension for minutes (what `ovsx publish
           # --trusted-publishing` does; the audience is /api/version's trustedPublishingAudience). The trusted
-          # publisher is arpitarya/snipe · publish.yml · environment vscode (registered 2026-11-05).
+          # publisher is arpitarya/snipe · publish.yml · environment vscode, added once the `snipe` namespace is verified.
           echo "### Open VSX" >> "$GITHUB_STEP_SUMMARY"
           idt="$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Fopen-vsx.org" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
           echo "::add-mask::$idt"
           body="$(IDT="$idt" python3 -c 'import json,os; print(json.dumps({"namespace":"snipe","extension":"snipe-vscode","token":os.environ["IDT"]}))')"
           code="$(curl -sS -o "$RUNNER_TEMP/t.out" -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d "$body" 'https://open-vsx.org/api/-/trusted-publishing/token')"
           tok="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("value") or "")' "$RUNNER_TEMP/t.out" 2>/dev/null || true)"
+          if [ "$code" = 403 ] && grep -qi 'no trusted publisher' "$RUNNER_TEMP/t.out"; then
+            # The `snipe` namespace awaits verification (claimed 2026-12-10); until its trusted publisher exists, skip.
+            echo "::warning title=Open VSX::no trusted publisher for snipe.snipe-vscode yet; Open VSX skipped"
+            echo "- ⏭ skipped: no trusted publisher for snipe.snipe-vscode yet" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
           if [ "${code:0:1}" != 2 ] || [ -z "$tok" ]; then
             echo "- ✗ token exchange HTTP $code: $(head -c 400 "$RUNNER_TEMP/t.out")" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
           fi

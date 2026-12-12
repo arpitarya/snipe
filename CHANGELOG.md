@@ -4,6 +4,12 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 
 ## Unreleased
 
+## 0.6.4 — 2026-12-12
+
+### Fixed
+
+- **The release's VS Code deployment no longer shows as failed while Open VSX is pending:** until Open VSX trusts the workflow for `snipe.snipe-vscode`, its upload is skipped with a warning; the VS Code Marketplace upload is unchanged.
+
 ## 0.6.3 — 2026-12-10
 
 ### Fixed
