@@ -160,4 +160,10 @@
 #   strings without SR-WORK-CLEANUP or a `no SR affected` line; the record names neither name,
 #   so it was unaffected. Every commit after e2fdb15e passes the replay (checked locally over
 #   301d318..HEAD, 2026-12-05).
-e2fdb15e0810779186b7790df51ee8a115f86cad
+# - 2026-12-12, CI run 48937978365's `lint` (moved on the decider's ruling of 2026-12-12: "fix it and
+#   keep fixing and make sure version is deployed"): e2fdb15 -> 9469829. One commit fails the replay:
+#   9469829c (the 0.6.4 bump), whose message lacked the `no SR affected` line for the version copies in
+#   packs/ and packaging/vscode (SR-RULE-PACKS, SR-EDITOR; a version string only) — the session's clone
+#   had no commit-msg hook installed. It is pushed, so it cannot be reworded; it is the newest failing
+#   commit, so the baseline is that commit. Every commit after it passes the replay.
+9469829c7ec0b476b0c6c45e79ffdbe1d7d318a7
