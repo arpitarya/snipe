@@ -23,12 +23,12 @@ pub mod sheets;
 pub use config::GraphConfig;
 pub use dangling::{dangling, defined_classes, introduced};
 pub use deprecated::{DeprecatedUse, Marked};
-pub use facts::{Decl, DeclKind, FactLang, FileFacts, Span, SpecForm, Specifier, extract};
+pub use facts::{Decl, DeclKind, FactLang, FileFacts, PyClass, PyMethod, PyParam, PyParamKind, Span, SpecForm, Specifier, extract};
 pub use link::{BuildTimes, Graph, GraphInput, Manifest, Module, Use, is_manifest, is_test_file};
 pub use query::{GraphFinding, GraphRule, Query, compile, refs, run, why_unused};
 
 /// Bumped whenever extraction changes: part of the facts cache key.
-pub const FACTS_VERSION: &str = "graph-facts-9";
+pub const FACTS_VERSION: &str = "graph-facts-10";
 
 /// Whether the graph reads facts from a language.
 pub fn reads(language: snipe_core::Language) -> bool {

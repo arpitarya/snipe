@@ -245,6 +245,41 @@ fn the_facts_do_not_change_with_the_cache() {
     assert!(f.imports[1].type_checking && f.imports[1].guarded && !f.imports[0].guarded && !f.imports[2].guarded);
 }
 
+#[test]
+fn a_class_carries_its_methods_parameters_and_decorators() {
+    // W-205: what a subclass in another file reads.
+    let text = "import abc, typing\n@typing.final\n@dataclass(frozen=True)\nclass K(Base, metaclass=abc.ABCMeta):\n    x = 1\n    def __init__(self, a, /, b, c=1, *args, d, e=2, **kw): ...\n    @abc.abstractmethod\n    async def run(self, *, force: bool = False) -> None: ...\n    @staticmethod\n    def make(n: int, *rest: str): ...\n";
+    let f = extract(Language::Python, text).unwrap();
+    let back: FileFacts = serde_json::from_str(&serde_json::to_string(&f).unwrap()).unwrap();
+    assert_eq!(f, back);
+    let k = &f.py.unwrap().classes[0];
+    assert_eq!(k.bases, vec!["Base"]);
+    assert_eq!(k.metaclass.as_deref(), Some("abc.ABCMeta"));
+    assert_eq!(k.decorators, vec!["typing.final", "dataclass"]);
+    let names: Vec<&str> = k.methods.iter().map(|m| m.name.as_str()).collect();
+    assert_eq!(names, ["__init__", "run", "make"]);
+    let init: Vec<(&str, PyParamKind, bool)> = k.methods[0].params.iter().map(|p| (p.name.as_str(), p.kind, p.default)).collect();
+    assert_eq!(
+        init,
+        [
+            ("self", PyParamKind::PositionalOnly, false),
+            ("a", PyParamKind::PositionalOnly, false),
+            ("/", PyParamKind::Marker, false),
+            ("b", PyParamKind::Positional, false),
+            ("c", PyParamKind::Positional, true),
+            ("args", PyParamKind::VarPositional, false),
+            ("d", PyParamKind::KeywordOnly, false),
+            ("e", PyParamKind::KeywordOnly, true),
+            ("kw", PyParamKind::VarKeyword, false),
+        ]
+    );
+    assert!(k.methods[1].is_async && k.methods[1].decorators == ["abc.abstractmethod"]);
+    let run: Vec<(&str, PyParamKind, bool)> = k.methods[1].params.iter().map(|p| (p.name.as_str(), p.kind, p.default)).collect();
+    assert_eq!(run, [("self", PyParamKind::Positional, false), ("*", PyParamKind::Marker, false), ("force", PyParamKind::KeywordOnly, true)]);
+    let make: Vec<(&str, PyParamKind)> = k.methods[2].params.iter().map(|p| (p.name.as_str(), p.kind)).collect();
+    assert_eq!(make, [("n", PyParamKind::Positional), ("rest", PyParamKind::VarPositional)]);
+}
+
 /// L8 measurement (W-185), not a check: `SNIPE_PY_SAMPLE=<dir> cargo test
 /// -p snipe-graph --release measure_python_facts -- --ignored --nocapture`.
 #[test]

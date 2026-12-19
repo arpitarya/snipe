@@ -373,6 +373,7 @@ packages/legacy/src/plugins.py:14:1  info  graph/no-unused-exports  `register` l
   - **What it does not measure.** Missed findings: a published package whose `exports` point at a build folder is kept whole (excalidraw's six packages), a file nothing imports is not judged, and SCSS is not read. The CSS sample is three findings.
 
 - **Built 2026-12-16.** `graph/untested-function`, `graph/function-coverage` and the new-code coverage finding carry the three parts of [L12](0014_LAW-12-every-message-explains-itself.md) (`what` names the function and its coverage, `why` the minimum, `after_fix` the effect of adding a test); the graph's behaviour did not change. (W-200, closed 2026-12-16)
+- **Built 2026-12-19.** A Python module's facts carry each class's methods (name, `async`, decorators, parameters with kind and default), decorators and metaclass (`PyClass`, `PyMethod`, `PyParam`); `FACTS_VERSION` is `graph-facts-10`, so every cached facts value is read again once ([SR-PY-INFERENCE](0120_python-inference.md) decision 8; W-205)
 
 ### Alternatives considered
 

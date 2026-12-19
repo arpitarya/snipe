@@ -206,6 +206,50 @@ pub struct PyClass {
     /// `Generic[T]` is `Generic`). Keyword arguments, calls and `*bases`
     /// are not bases the graph can follow.
     pub bases: Vec<String>,
+    /// `metaclass=` as written, dotted (W-205).
+    pub metaclass: Option<String>,
+    /// The class's decorators, each as written without `@` and arguments
+    /// (`dataclass`, `typing.final`) (W-205).
+    pub decorators: Vec<String>,
+    /// The functions its body defines, in order (W-205): what a subclass in
+    /// another file overrides, calls or inherits.
+    pub methods: Vec<PyMethod>,
+}
+
+/// A method of a [`PyClass`] (W-205, SR-PY-INFERENCE decision 8).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PyMethod {
+    pub name: String,
+    pub is_async: bool,
+    /// Each decorator as written without `@` and arguments
+    /// (`staticmethod`, `abc.abstractmethod`, `typing.final`).
+    pub decorators: Vec<String>,
+    pub params: Vec<PyParam>,
+}
+
+/// One parameter of a [`PyMethod`], in order.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PyParam {
+    /// The name; `*` for a bare keyword-only marker, `/` for the
+    /// positional-only marker.
+    pub name: String,
+    pub kind: PyParamKind,
+    pub default: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PyParamKind {
+    /// Before `/`.
+    PositionalOnly,
+    Positional,
+    /// After `*` or `*args`.
+    KeywordOnly,
+    /// `*args`.
+    VarPositional,
+    /// `**kwargs`.
+    VarKeyword,
+    /// A bare `*` or `/`.
+    Marker,
 }
 
 /// What the Python queries read about one file beyond its imports and
@@ -775,7 +819,28 @@ impl<'a> Extractor<'a> {
                     }
                 }
             }
-            classes.push(PyClass { name: s.name.clone(), span, top: s.scope == 0, bases });
+            let metaclass = def.child_by_field_name("superclasses").and_then(|list| {
+                named_children(list)
+                    .into_iter()
+                    .filter(|k| k.kind() == "keyword_argument")
+                    .find(|k| k.child_by_field_name("name").is_some_and(|n| self.t(n) == "metaclass"))
+                    .and_then(|k| k.child_by_field_name("value"))
+                    .filter(|v| matches!(v.kind(), "identifier" | "attribute"))
+                    .map(|v| self.t(v).split_whitespace().collect())
+            });
+            let decorators = self.py_decorators(def);
+            let mut methods = Vec::new();
+            if let Some(body) = def.child_by_field_name("body") {
+                for st in named_children(body) {
+                    let f = if st.kind() == "decorated_definition" { st.child_by_field_name("definition") } else { Some(st) };
+                    let Some(f) = f.filter(|f| f.kind() == "function_definition") else { continue };
+                    let Some(name) = f.child_by_field_name("name") else { continue };
+                    let is_async = f.child(0).is_some_and(|c| c.kind() == "async");
+                    let params = f.child_by_field_name("parameters").map(|p| self.py_params(p)).unwrap_or_default();
+                    methods.push(PyMethod { name: self.t(name).to_owned(), is_async, decorators: self.py_decorators(f), params });
+                }
+            }
+            classes.push(PyClass { name: s.name.clone(), span, top: s.scope == 0, bases, metaclass, decorators, methods });
         }
         classes.sort_by_key(|c| c.span);
         self.f.py = Some(PyFacts {
@@ -787,6 +852,65 @@ impl<'a> Extractor<'a> {
             free: if m.has_star_import { free.into_iter().collect() } else { Vec::new() },
             classes,
         });
+    }
+
+    /// The decorators on `def` (a class or function definition), each as
+    /// written without `@` and without a call's arguments.
+    fn py_decorators(&self, def: Node<'_>) -> Vec<String> {
+        let Some(wrapper) = def.parent().filter(|p| p.kind() == "decorated_definition") else { return Vec::new() };
+        named_children(wrapper)
+            .into_iter()
+            .filter(|d| d.kind() == "decorator")
+            .filter_map(|d| d.named_child(0))
+            .map(|e| {
+                let e = if e.kind() == "call" { e.child_by_field_name("function").unwrap_or(e) } else { e };
+                self.t(e).split_whitespace().collect()
+            })
+            .collect()
+    }
+
+    /// A function's parameters, in order, with their kinds (W-205).
+    fn py_params(&self, list: Node<'_>) -> Vec<PyParam> {
+        let all = named_children(list);
+        let slash = all.iter().any(|p| p.kind() == "positional_separator");
+        let mut out = Vec::new();
+        let mut before_slash = slash;
+        let mut keyword_only = false;
+        for p in all {
+            let (name, kind, default) = match p.kind() {
+                "identifier" => (self.t(p).to_owned(), None, false),
+                "typed_parameter" => (p.named_child(0).map(|n| self.t(n).to_owned()).unwrap_or_default(), None, false),
+                "default_parameter" | "typed_default_parameter" => (p.child_by_field_name("name").map(|n| self.t(n).to_owned()).unwrap_or_default(), None, true),
+                "list_splat_pattern" => (p.named_child(0).map(|n| self.t(n).to_owned()).unwrap_or_default(), Some(PyParamKind::VarPositional), false),
+                "dictionary_splat_pattern" => (p.named_child(0).map(|n| self.t(n).to_owned()).unwrap_or_default(), Some(PyParamKind::VarKeyword), false),
+                "keyword_separator" => ("*".to_owned(), Some(PyParamKind::Marker), false),
+                "positional_separator" => ("/".to_owned(), Some(PyParamKind::Marker), false),
+                _ => continue,
+            };
+            // `*args: int` is a typed_parameter around a list_splat_pattern.
+            let kind = kind.or_else(|| match p.named_child(0).map(|c| c.kind()) {
+                Some("list_splat_pattern") if p.kind() == "typed_parameter" => Some(PyParamKind::VarPositional),
+                Some("dictionary_splat_pattern") if p.kind() == "typed_parameter" => Some(PyParamKind::VarKeyword),
+                _ => None,
+            });
+            let name = if matches!(kind, Some(PyParamKind::Marker)) { name } else { name.trim_start_matches('*').to_owned() };
+            let kind = match kind {
+                Some(PyParamKind::Marker) if name == "/" => {
+                    before_slash = false;
+                    PyParamKind::Marker
+                }
+                Some(PyParamKind::Marker) | Some(PyParamKind::VarPositional) => {
+                    keyword_only = true;
+                    kind.expect("matched")
+                }
+                Some(k) => k,
+                None if before_slash => PyParamKind::PositionalOnly,
+                None if keyword_only => PyParamKind::KeywordOnly,
+                None => PyParamKind::Positional,
+            };
+            out.push(PyParam { name, kind, default });
+        }
+        out
     }
 
     /// `declare module "./x" { interface I { … } }` merges into `./x`'s

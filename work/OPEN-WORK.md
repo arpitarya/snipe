@@ -36,7 +36,7 @@ here. Read that record before changing anything below it.
 🟢 **W-202** `agent` `at:` built 12-19, 65 rules narrowed; range warnings 807 → 474. Left: 48 rules need a capture, 87 natives, 3 graph; 62 in-token rules need a design. Then the check fails. Filed by Arpit (Cowork). [detail](open/W-202-flag-the-smallest-span.md)
 
 
-🟢 **W-205** `agent` Python class facts across files: methods, parameters, decorators in the graph, so 17 class rows follow an imported base. No type checker. Filed by Arpit (Cowork). [detail](open/W-205-python-class-facts.md)
+🟢 **W-205** `agent` Python class facts across files. Step 1 built 12-19: the graph's `PyClass` has methods, parameters, decorators. Left: the 17 class rows follow an imported base, gated on `py/project`. No type checker. Filed by Arpit (Cowork). [detail](open/W-205-python-class-facts.md)
 
 🟢 **W-206** `agent` Graph at scale, design (a): packed cache, a prune that keeps warm runs warm, interned paths, flat adjacency; measured 10k–1M. Filed by Arpit (Cowork). [detail](open/W-206-graph-cache-and-layout.md)
 
