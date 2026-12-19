@@ -44,7 +44,7 @@ here. Read that record before changing anything below it.
 
 🟡 **W-207** waits on **W-206** `agent` Relink only what an edit changed: the one-file hook under 300 ms at 10k; then the `graph_*` budgets. Filed by Arpit (Cowork). [detail](open/W-207-graph-incremental-relink.md)
 
-🟢 **W-105** `agent` Type-aware TypeScript, nine rules. TypeScript 7.1 GA is on npm (`7.1.2`, 2026-12-17): re-pin from the RC (PR #10), then release as preview and measure. Merged 10-30. Filed by Arpit (Cowork). [detail](open/W-105-type-aware-engine.md)
+🟢 **W-105** `agent` Type-aware TypeScript, nine rules. Re-pinned to 7.1.2 GA 12-19 (PR #12; cold p95 7.0 s, warm 5.0 s on CI). Left: step 7, promotion and the rest of the list. Merged 10-30. Filed by Arpit (Cowork). [detail](open/W-105-type-aware-engine.md)
 
 🟡 **W-188** waits on **W-105** `agent` The JS value-type rows (built 11-09 on one file's facts) ask the type helper; `jsdoc-no-unnecessary-type-assertion`. Filed by Arpit (Cowork). [detail](open/W-188-js-value-rows-type-aware.md)
 
