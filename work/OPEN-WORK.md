@@ -22,8 +22,9 @@ here. Read that record before changing anything below it.
 
 | what the decider decides | filed |
 |---|---|
+| 🔴 **W-208** the four data packages (`browsers`, `polyfills`, `confusables`, `python-deprecations`) are built into every release from now on, but npm and PyPI have never seen the names. When you cut the next release (0.7.1): publish `npm/snipelint-data-*.tgz` once by hand and run `npm-trust.sh`, and add the four PyPI pending publishers one at a time — the steps are in RELEASING.md §*The four data packages*. Recommended: do it with 0.7.1. [detail](open/W-208-publish-data-packages.md) | 2026-12-18 |
+| ↳ **blocks:** nothing else in the queue | |
 
-*Empty since 2026-12-18 — next gate: Arpit cuts the 0.7.0 Release (npm and PyPI are at 0.6.4); pushes W-126's branch once it is built; W-208's pending publishers once its step 1 is built.*
 
 
 ---
@@ -52,11 +53,12 @@ here. Read that record before changing anything below it.
 ### ci/cd (3)
 
 
-🟢 **W-126** `agent` Ruled 12-18: `build linux-x64-gnu` its own job (composite action; `ci.yml` stays the signer workflow), `corpus-pack` and `perf-op` on it; ~15m a Rust change (24m now). Proven on a branch Arpit pushes. Filed by Arpit (Cowork). [detail](open/W-126-fast-pipeline.md)
+🟢 **W-126** `agent` `build linux-x64-gnu` is its own job since 12-19 (composite action `build-wheel`; `ci.yml` stays the signer), `corpus-pack`, `perf-op` and `action` on it. Left: time three runs (~15m a Rust change, 24m before), then the next release's gate. Filed by Arpit (Cowork). [detail](open/W-126-fast-pipeline.md)
+
+🔴 **W-208** `arpit` Data packages built into every release (12-19); you first-publish the four names with the next release. Split from W-142. Filed by Arpit (Cowork). [detail](open/W-208-publish-data-packages.md)
 
 🟢 **W-95** `agent` VS Code extension: Marketplace live (0.4.0); Open VSX by trusted publishing in `publish.yml` since 11-05, proven by the next release. Left: a VSCodium install after it (Open VSX's darwin-arm64 is 0.3.0). Filed by Arpit (Cowork). [detail](open/W-95-publish-vscode-extension.md)
 
-🟢 **W-208** `agent` Publish the four data packages (`browsers`, `polyfills`, `confusables`, `python-deprecations`) as `snipelint-data-*` and `@snipelint/data-*`; on neither registry (12-18). Split from W-142. Filed by Arpit (Cowork). [detail](open/W-208-publish-data-packages.md)
 
 ### cleanup (0)
 

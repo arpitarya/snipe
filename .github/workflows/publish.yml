@@ -42,8 +42,9 @@ env:
   # npm names that do not exist yet (W-142: the decider first-publishes each by hand, then deletes it from
   # this list). A name here is skipped ONLY while npm answers 404 for it — one that exists is published
   # and trust-checked like every other, so this never hides a real failure. PyPI does the same with `PENDING`.
-  # Empty since 2026-12-10: every snipelint name was first-published (staged, approved in one batch) for v0.6.0.
-  NPM_NOT_YET: ' '
+  # Empty 2026-12-10 → 2026-12-19: every snipelint name was first-published (staged, approved in one batch) for v0.6.0.
+  # W-208 (2026-12-19): the four data packages, until the decider first-publishes each by hand.
+  NPM_NOT_YET: ' @snipelint/data-browsers @snipelint/data-confusables @snipelint/data-polyfills @snipelint/data-python-deprecations '
 jobs:
   gate:
     name: the release commit is green on main
@@ -234,7 +235,7 @@ jobs:
           echo "$FUXSUMS  dist/fux-index/SHA256SUMS" | sha256sum --strict --quiet -c
           (cd dist/fux-index && sha256sum --strict --quiet -c SHA256SUMS)
           [ "$(find dist/fux-index/npm dist/fux-index/pypi -type f | wc -l)" = "$(wc -l < dist/fux-index/SHA256SUMS)" ] || { echo "::error::dist/fux-index holds a file its SHA256SUMS does not list"; exit 1; }
-      - name: publish — the eight binaries, the npm packs, snipe, then @snipelint/skills and the dev-server plugins, then the Fux index packages
+      - name: publish — the eight binaries and the data packages, the npm packs, snipe, then @snipelint/skills and the dev-server plugins, then the Fux index packages
         # snipe names the binaries as optionalDependencies, so it goes after them: a
         # failure before it leaves the previous snipe as `latest`, intact.
         # @snipelint/skills depends on snipe at its exact version (W-77), and the
@@ -264,7 +265,16 @@ jobs:
           one() {
             local id
             id="$(tar -xzOf "$1" package/package.json | node -p 'const p = JSON.parse(require("fs").readFileSync(0, "utf8")); p.name + "@" + p.version')"
-            [ "${id##*@}" = "$v" ] || { echo "::error::$id is not the release version $v"; return 1; }  # the version after the LAST @
+            # the version after the LAST @; a data package is on its own YYYY.M.D line (L6 decision 15, W-208)
+            case "${id%@*}" in
+              @snipelint/data-*) [[ "${id##*@}" =~ ^[0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}$ ]] || { echo "::error::$id is not on a YYYY.M.D version line"; return 1; }
+                                 if npm view "$id" version >/dev/null 2>&1; then echo "✓ $id is already on npm"; return 0; fi
+                                 if [[ "$NPM_NOT_YET" == *" ${id%@*} "* ]] && ! npm view "${id%@*}" version >/dev/null 2>&1; then
+                                   echo "⏭ $id is not on npm yet (first publish by hand, W-208): skipped"
+                                   echo "- ⏭ skipped \`${id%@*}\` — not on npm yet; first publish by hand (W-208)" >> "$GITHUB_STEP_SUMMARY"; return 0; fi
+                                 echo "→ $id (latest)"; npm publish "$1" --tag latest --provenance --access public; return ;;
+              *) [ "${id##*@}" = "$v" ] || { echo "::error::$id is not the release version $v"; return 1; } ;;
+            esac
             if npm view "$id" version >/dev/null 2>&1; then echo "✓ $id is already on npm"; return 0; fi
             if [[ "$NPM_NOT_YET" == *" ${id%@*} "* ]] && ! npm view "${id%@*}" version >/dev/null 2>&1; then
               echo "⏭ $id is not on npm yet (first publish by hand, W-142): skipped"
@@ -281,7 +291,7 @@ jobs:
           export -f one
           export v tag
           tier() { printf '%s\n' "$@" | xargs -P 8 -I{} bash -eo pipefail -c 'one "$1"' _ {}; }
-          tier ./dist/npm/snipelint-cli-*.tgz ./dist/npm/snipelint-provider-*.tgz
+          tier ./dist/npm/snipelint-cli-*.tgz ./dist/npm/snipelint-provider-*.tgz ./dist/npm/snipelint-data-*.tgz
           tier ./dist/npm/snipelint-rules-*.tgz
           tier ./dist/npm/snipelint-[0-9]*.tgz
           tier ./dist/npm/snipelint-skills-*.tgz ./dist/npm/snipelint-vite-plugin-*.tgz ./dist/npm/snipelint-webpack-plugin-*.tgz ./dist/npm/snipelint-next-*.tgz

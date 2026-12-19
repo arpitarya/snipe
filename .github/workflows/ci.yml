@@ -19,6 +19,8 @@
 #   build ×8  one maturin wheel per platform; the npm binary is taken OUT of it, so
 #             both registries ship the same bytes (L6 decision 2); each runs its
 #             binary's --version and every pack's tests on its own platform; a crash on the way leaves its core and a symbolized backtrace as the artifact `crash-<key>` (W-169)
+#             — linux-x64-gnu is its own job, `build-linux-x64-gnu`, which corpus, perf and action need alone;
+#             every leg's steps are .github/actions/build-wheel (W-126 step 7, ruled 2026-12-18)
 #   action    W-97: action.yml (`uses: ./`) on fixtures/github-action, from this run's linux wheel
 #   package   every npm tarball and wheel — the skills package (W-77) among them —
 #             and the release checks (SHA256SUMS included); on main, a build attestation of every file publish.yml uploads
@@ -306,11 +308,10 @@ jobs:
     # 2026-10-30). Nothing `needs` this job. A gated group (a set budget)
     # fails the run on a breach — L8 decision 7 — and so publish.yml's gate;
     # an ungated one is `continue-on-error` and holds neither.
-    # `needs: build` waits for all eight legs, but only linux-x64-gnu's binary
-    # is used: another platform's failure does not skip the measurement (run
-    # 42053047689: linux-arm64-musl red, perf skipped). With no linux-x64-gnu
-    # artifact the download fails, and the run is red already.
-    needs: [perf-plan, build]
+    # It needs only `build-linux-x64-gnu`, the one binary it reads (W-126 step
+    # 7): it starts when that leg is done, not when all eight are, and another
+    # platform's failure does not skip the measurement (run 42053047689).
+    needs: [perf-plan, build-linux-x64-gnu]
     if: ${{ !cancelled() && needs.perf-plan.outputs.run == 'true' }}
     name: perf ${{ matrix.group }}
     runs-on: ubuntu-24.04 # L8 reference machine (the decider, 2026-10-24); never ubuntu-latest
@@ -457,7 +458,7 @@ jobs:
     # `scripts/corpus.py run --pack <pack> --update` and commit the reviewed diff.
     # The binary is the one this run shipped — `build linux-x64-gnu`'s, taken
     # out of its wheel — not a second `cargo build --release` (W-126).
-    needs: [corpus-packs, build]
+    needs: [corpus-packs, build-linux-x64-gnu] # the one binary it reads (W-126 step 7)
     name: corpus ${{ matrix.pack }}
     runs-on: ubuntu-latest
     timeout-minutes: 25 # 15 until 11-08: `corpus python` (776 rules, one thread) ran past it; the rules now run in parallel (W-126), this is the margin
@@ -527,6 +528,27 @@ jobs:
           [ "$RESULT" = success ] || { echo "::error title=corpus::a pack's corpus job did not succeed ($RESULT)"; exit 1; }
           echo "✔ every pack's corpus run held"
 
+  build-linux-x64-gnu:
+    # W-126 step 7 (ruled 2026-12-18): the one leg `corpus-pack`, `perf-op` and
+    # `action` read, as its own job, so they start when it is done (~5m) and not
+    # when the slowest of all eight is (~15m, Windows and macOS). Its steps are
+    # the matrix's, through the composite action — the job, and so every file's
+    # attestation signer, stays in ci.yml (publish.yml's `--signer-workflow`).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
+    name: build linux-x64-gnu
+    runs-on: ubuntu-latest
+    timeout-minutes: 35 # 20, plus the crash capture's unstripped rebuild (W-169)
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false # nothing here pushes (W-18)
+      - uses: ./.github/actions/build-wheel
+        with:
+          key: linux-x64-gnu
+          target: x86_64-unknown-linux-gnu
+          maturin: --zig --compatibility manylinux2014
+          reuse: ${{ env.REUSE }}
+
   build:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
     name: build ${{ matrix.key }}
@@ -535,10 +557,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The keys and targets are scripts/package.py's TARGETS; `package` fails
-        # if this list and that one differ.
+        # The keys and targets are scripts/package.py's TARGETS, less
+        # linux-x64-gnu, which is its own job above (W-126); `package` fails
+        # if the eight `build-<key>` artifacts and that list differ.
         include:
-          - { key: linux-x64-gnu, target: x86_64-unknown-linux-gnu, os: ubuntu-latest, maturin: --zig --compatibility manylinux2014 }
           - { key: linux-x64-musl, target: x86_64-unknown-linux-musl, os: ubuntu-latest, maturin: --zig }
           - { key: linux-arm64-gnu, target: aarch64-unknown-linux-gnu, os: ubuntu-24.04-arm, maturin: --zig --compatibility manylinux2014 }
           - { key: linux-arm64-musl, target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm, maturin: --zig }
@@ -550,82 +572,12 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false # nothing here pushes (W-18)
-      - id: rustc # the pinned toolchain, read from the file — nothing is installed to learn it
-        run: echo "v=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
-      - id: wheel
-        # Everything that goes into the wheel: the engine's sources, the Python
-        # module, the licence and README it carries, and these build steps.
-        if: env.REUSE == 'true'
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: ./.github/actions/build-wheel
         with:
-          path: out/wheel
-          key: wheel-${{ matrix.key }}-${{ steps.rustc.outputs.v }}-${{ env.MATURIN_VERSION }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.toml', 'Cargo.lock', 'crates/**', 'templates/**', 'packaging/python/**', 'packaging/README.md', 'LICENSE', 'scripts/package.py', '.github/workflows/ci.yml') }}
-      - if: steps.wheel.outputs.cache-hit == 'true'
-        run: echo "::notice title=build ${{ matrix.key }}::reused the wheel built from these exact sources with rustc ${{ steps.rustc.outputs.v }}"
-      - if: steps.wheel.outputs.cache-hit != 'true'
-        run: rustup toolchain install ${{ steps.rustc.outputs.v }} --profile minimal --target ${{ matrix.target }} --no-self-update
-      - if: steps.wheel.outputs.cache-hit != 'true'
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: ${{ matrix.target }}
-          cache-on-failure: true
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0 — the scripts need it on a reused wheel too
-        with:
-          python-version: '3.12'
-      - name: maturin${{ contains(matrix.maturin, 'zig') && ' + zig' || '' }}
-        if: steps.wheel.outputs.cache-hit != 'true'
-        run: pip install --disable-pip-version-check -q "maturin${{ contains(matrix.maturin, 'zig') && '[zig]' || '' }}==$MATURIN_VERSION"
-      - if: steps.wheel.outputs.cache-hit != 'true'
-        run: python scripts/package.py prepare-wheel
-      - name: the wheel (maturin's bin bindings, SR-PACKAGES decision 5)
-        if: steps.wheel.outputs.cache-hit != 'true'
-        working-directory: packaging/python
-        run: maturin build --release --locked --target ${{ matrix.target }} ${{ matrix.maturin }} --out ../../out/wheel
-      - if: steps.wheel.outputs.cache-hit != 'true' && env.REUSE == 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: out/wheel
-          key: ${{ steps.wheel.outputs.cache-primary-key }}
-      - name: the npm binary is the wheel's binary
-        run: python scripts/package.py extract out/wheel/*.whl out/bin/${{ matrix.key }}
-      - name: a crash leaves a core (W-169)
-        run: scripts/crash-capture.sh arm "$RUNNER_TEMP/crash"
-      - name: the binary runs, says its version, and passes every pack's tests
-        run: |
-          ulimit -c unlimited 2>/dev/null || true # the core of a crash below (W-169); Windows dumps through WER
-          b="out/bin/${{ matrix.key }}/snipe"; [ -f "$b.exe" ] && b="$b.exe"
-          python scripts/version.py --check --binary "$b"
-          # Every pack runs, and a failing pack prints its failing checks: the
-          # last line alone said "1 failed" on win32 and not which check (W-72).
-          rc=0
-          for p in packs/*/; do
-            out="$("$b" test "$p" 2>&1)" || { echo "$out" | grep -A6 '✖' || true; rc=1; }
-            echo "$out" | tail -1
-            "$b" rules lint "$p" | tail -1
-          done
-          exit "$rc"
-      - name: the crash, symbolized (W-169)
-        # The core, the shipped binary, an unstripped twin built here (never
-        # shipped) and backtrace.txt — every thread's stack from gdb or lldb.
-        if: failure()
-        timeout-minutes: 15
-        run: |
-          b="out/bin/${{ matrix.key }}/snipe"; [ -f "$b.exe" ] && b="$b.exe"
-          scripts/crash-capture.sh collect "$RUNNER_TEMP/crash" "$b" ${{ matrix.target }} ${{ matrix.maturin }}
-          [ -f "$RUNNER_TEMP/crash/backtrace.txt" ] && { echo '### the crash (W-169)'; echo '```'; head -c 60000 "$RUNNER_TEMP/crash/backtrace.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
-      - if: failure()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        with:
-          name: crash-${{ matrix.key }}
-          path: ${{ runner.temp }}/crash/
-          if-no-files-found: ignore
-          retention-days: 14
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        with:
-          name: build-${{ matrix.key }}
-          path: out/
-          if-no-files-found: error
-          retention-days: 7
+          key: ${{ matrix.key }}
+          target: ${{ matrix.target }}
+          maturin: ${{ matrix.maturin }}
+          reuse: ${{ env.REUSE }}
 
   action:
     # W-97: this repository's own GitHub Action (action.yml, `uses: ./`) on
@@ -633,7 +585,7 @@ jobs:
     # published snipe may predate what the Action calls). One local rule makes
     # its one `debugger` an error: exit 1, one annotation at the path from the
     # repository root, and a SARIF file with that result. Nothing is uploaded.
-    needs: build
+    needs: build-linux-x64-gnu
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -671,7 +623,7 @@ jobs:
           PY
 
   package:
-    needs: build
+    needs: [build, build-linux-x64-gnu]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -764,7 +716,7 @@ jobs:
     # (the standard library; @vscode/vsce is not ratified, L11). The output is the
     # artifact `vscode`, never `dist`: publish.yml does not upload it until the
     # decider has created the publisher and the tokens (RELEASING.md).
-    needs: build
+    needs: [build, build-linux-x64-gnu]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

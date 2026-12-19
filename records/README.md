@@ -302,6 +302,7 @@ yet is owned by an open `W-nn`.
 | `fixtures/migrate` | SR-CLI-MCP | decision 15: the three repos `snipe migrate` is tested on (W-94) |
 | `fixtures/github-action` | SR-PACKAGES | decision 15: the project CI's `action` job runs the Action on (W-97) |
 | `.github/workflows` | SR-PACKAGES | decision 11: build once in CI, publish as built |
+| `.github/actions` | SR-PACKAGES | decision 11: `build-wheel`, the steps every `ci.yml` build leg runs (W-126 step 7) |
 | `RELEASING.md` | SR-PACKAGES | decision 11: how a release is cut |
 | `rust-toolchain.toml` | SR-PACKAGES | decision 13: the one pinned Rust toolchain |
 

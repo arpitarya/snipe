@@ -141,6 +141,68 @@ def read_packs() -> tuple[tuple[str, ...], tuple[str, ...]]:
 NPM_PACKS, PYPI_PACKS = read_packs()
 PACKS = tuple(dict.fromkeys(NPM_PACKS + PYPI_PACKS))
 
+# The data packages (L6 decision 15; W-208): `data-packages/<short>/` as
+# `@snipelint/data-<short>` and `snipelint-data-<short>`, the same files on both.
+# Each is on its own `YYYY.M.D` version line, the table's own `version`; the
+# engine finds them as `node_modules/@snipelint/data-<short>/` or
+# `<site-packages>/snipelint_data_<short>/`, each holding `data/<short>.json`.
+DATA_SRC = ROOT / "data-packages"
+# short -> the SPDX licence of what the package holds: snipe's MIT, and the
+# licence of the data a generated table is derived from (its NOTICE has the text).
+DATA_LICENCES = {
+    "browsers": "MIT",
+    "confusables": "MIT AND Unicode-3.0",
+    "polyfills": "MIT",
+    "python-deprecations": "MIT AND PSF-2.0",
+}
+
+
+def read_data_packages() -> tuple[str, ...]:
+    """The folders of `data-packages/`, which must be exactly DATA_LICENCES' keys."""
+    got = tuple(sorted(p.parent.parent.name for p in DATA_SRC.glob("*/data/*.json")))
+    if got != tuple(sorted(DATA_LICENCES)):
+        sys.exit(f"✗ data-packages/ holds {list(got)}, scripts/package.py DATA_LICENCES names {sorted(DATA_LICENCES)}")
+    return got
+
+
+DATA_PACKAGES = read_data_packages()
+
+
+def data_module(short: str) -> str:
+    """`python-deprecations` is `snipelint_data_python_deprecations` (the engine's lookup)."""
+    return "snipelint_data_" + short.replace("-", "_")
+
+
+def data_version(short: str) -> str:
+    """The table's own `version`, `YYYY.M.D` (L6 decision 15): the package's version."""
+    table = json.loads((DATA_SRC / short / "data" / f"{short}.json").read_text(encoding="utf-8"))
+    v = str(table.get("version", ""))
+    if not re.fullmatch(r"\d{4}\.\d{1,2}\.\d{1,2}", v):
+        sys.exit(f"✗ data-packages/{short}/data/{short}.json: version {v!r} is not YYYY.M.D (L6 decision 15)")
+    return v
+
+
+def data_description(short: str) -> str:
+    """The README's first paragraph after its title, on one line."""
+    text = (DATA_SRC / short / "README.md").read_text(encoding="utf-8")
+    paras = [p.strip() for p in text.split("\n\n") if p.strip() and not p.lstrip().startswith("#")]
+    return re.sub(r"\s+", " ", paras[0]) if paras else f"snipe's {short} table"
+
+
+def stage_data(short: str, stage: pathlib.Path) -> pathlib.Path:
+    """`data-packages/<short>/` plus the licence files: what both registries' copies hold."""
+    d = stage / f"data-{short}"
+    shutil.copytree(DATA_SRC / short, d, ignore=shutil.ignore_patterns(".*"))
+    copy_licences(d)
+    return d
+
+
+def data_manifest(short: str) -> dict:
+    m = base_manifest(f"@snipelint/data-{short}", data_version(short), data_description(short))
+    m["license"] = DATA_LICENCES[short]
+    m["keywords"] = ["snipe", "snipe-data", "snipelint"]
+    return m
+
 # key -> (npm os, npm cpu, npm libc or None, Rust target, wheel platform-tag pattern)
 TARGETS = {
     "darwin-arm64": ("darwin", "arm64", None, "aarch64-apple-darwin", r"macosx_\d+_\d+_arm64"),
@@ -298,7 +360,7 @@ def wheel_for_pack(name: str, v: str, src: pathlib.Path, dest: pathlib.Path, suf
     return data_wheel(dist, f"snipelint-rules-{name}{suffix}", pep440(v), description or pack_meta(name)["description"], src, dest)
 
 
-def data_wheel(dist: str, name: str, pv: str, summary: str, src: pathlib.Path, dest: pathlib.Path, requires: tuple[str, ...] = ()) -> pathlib.Path:
+def data_wheel(dist: str, name: str, pv: str, summary: str, src: pathlib.Path, dest: pathlib.Path, requires: tuple[str, ...] = (), licence: str = LICENCE) -> pathlib.Path:
     """One pure py3-none-any wheel whose package `dist` is the folder `src`, reproducible.
     `requires` are its Requires-Dist lines: none but the skills package's (W-77)."""
     info = f"{dist}-{pv}.dist-info"
@@ -308,7 +370,7 @@ def data_wheel(dist: str, name: str, pv: str, summary: str, src: pathlib.Path, d
         f"Name: {name}",
         f"Version: {pv}",
         f"Summary: {summary}",
-        f"License-Expression: {LICENCE}",
+        f"License-Expression: {licence}",
         *[f"License-File: {f}" for f in LICENCE_FILES],
         f"Project-URL: Repository, {REPO}",
         "Requires-Python: >=3.11",
@@ -469,6 +531,12 @@ def assemble(bins: pathlib.Path, wheels: pathlib.Path, out: pathlib.Path) -> Non
             wheel_for_pack(name, v, pd, pypi_out)
         if name in NPM_PACKS:
             pack_tarball(name, v, pd, npm_out)
+    # the data packages: the same folder on both, each at its own version (W-208)
+    for short in DATA_PACKAGES:
+        dd = stage_data(short, stage)
+        dv = data_version(short)
+        data_tarball(data_manifest(short), dd, npm_out / f"snipelint-data-{short}-{dv}.tgz")
+        data_wheel(data_module(short), f"snipelint-data-{short}", pep440(dv), data_description(short), dd, pypi_out, licence=DATA_LICENCES[short])
     # the skills package: the same folder on both, snipe at exactly v (W-77)
     sd = stage_skills(stage)
     data_tarball(skills_npm_manifest(v), sd, npm_out / f"snipelint-skills-{v}.tgz")
@@ -513,10 +581,13 @@ def check(out: pathlib.Path) -> None:
         files = tar_files(t)
         man = json.loads(files["package.json"])
         npm[man["name"]] = files
-        if man["version"] != v:
-            bad.append(f"{t.name}: version {man['version']} != {v}")
-        if man.get("license") != LICENCE:
-            bad.append(f"{t.name}: license {man.get('license')} != {LICENCE}")
+        data_short = man["name"][len("@snipelint/data-"):] if man["name"].startswith("@snipelint/data-") else None
+        want_v = data_version(data_short) if data_short in DATA_PACKAGES else v
+        want_lic = DATA_LICENCES[data_short] if data_short in DATA_PACKAGES else LICENCE
+        if man["version"] != want_v:
+            bad.append(f"{t.name}: version {man['version']} != {want_v}")
+        if man.get("license") != want_lic:
+            bad.append(f"{t.name}: license {man.get('license')} != {want_lic}")
         for f in LICENCE_FILES + ("README.md",):
             if f not in files:
                 bad.append(f"{t.name}: has no {f}")
@@ -539,7 +610,7 @@ def check(out: pathlib.Path) -> None:
             bad.append(f"{t.name}: only snipe may have optionalDependencies")
         if "scripts" in man:
             bad.append(f"{t.name}: has lifecycle scripts")
-    want_npm = {"snipelint"} | {f"@snipelint/cli-{k}" for k in TARGETS} | {f"@snipelint/rules-{n}" for n in NPM_PACKS} | {n for n, _ in DEV_PLUGINS.values()} | {SKILLS_NPM} | {n for n, _, _, _ in PROVIDERS.values()}
+    want_npm = {"snipelint"} | {f"@snipelint/cli-{k}" for k in TARGETS} | {f"@snipelint/rules-{n}" for n in NPM_PACKS} | {n for n, _ in DEV_PLUGINS.values()} | {SKILLS_NPM} | {n for n, _, _, _ in PROVIDERS.values()} | {f"@snipelint/data-{d}" for d in DATA_PACKAGES}
     bad.extend(sync_dev_core(check=True))
     if set(npm) != want_npm:
         bad.append(f"npm names: missing {sorted(want_npm - set(npm))}, not allowed {sorted(set(npm) - want_npm)}")
@@ -554,14 +625,21 @@ def check(out: pathlib.Path) -> None:
     seen_tags: dict[str, str] = {}
     pypi_packs: dict[str, dict[str, bytes]] = {}
     pypi_skills: dict[str, bytes] | None = None
+    pypi_data: dict[str, dict[str, bytes]] = {}
     for w in sorted((out / "pypi").iterdir()):
-        m = re.match(r"^(snipelint(?:_rules_[a-z_]+|_skills)?)-([^-]+)-([^-]+)-([^-]+)-([^-]+)\.whl$", w.name)
+        m = re.match(r"^(snipelint(?:_rules_[a-z_]+|_data_[a-z_]+|_skills)?)-([^-]+)-([^-]+)-([^-]+)-([^-]+)\.whl$", w.name)
         if not m:
             bad.append(f"pypi: {w.name} is not a wheel snipe publishes")
             continue
         dist, wv, py, abi, plat = m.groups()
-        if wv != pv:
-            bad.append(f"{w.name}: version {wv} != {pv}")
+        data_short = next((d for d in DATA_PACKAGES if data_module(d) == dist), None)
+        want_pv = pep440(data_version(data_short)) if data_short else pv
+        want_lic = DATA_LICENCES[data_short] if data_short else LICENCE
+        if dist.startswith("snipelint_data_") and not data_short:
+            bad.append(f"pypi: {w.name} is not a data package data-packages/ holds")
+            continue
+        if wv != want_pv:
+            bad.append(f"{w.name}: version {wv} != {want_pv}")
         with zipfile.ZipFile(w) as z:
             meta = z.read(f"{dist}-{wv}.dist-info/METADATA").decode()
             names = z.namelist()
@@ -571,8 +649,8 @@ def check(out: pathlib.Path) -> None:
                     bad.append(f"{w.name}: Requires-Dist {requires} != ['snipelint=={pv}'] — snipe at exactly its version (SR-PACKAGES decision 3b)")
             elif requires:
                 bad.append(f"{w.name}: has Requires-Dist — zero runtime dependencies")
-            if f"License-Expression: {LICENCE}" not in meta:
-                bad.append(f"{w.name}: METADATA has no License-Expression: {LICENCE}")
+            if f"License-Expression: {want_lic}" not in meta:
+                bad.append(f"{w.name}: METADATA has no License-Expression: {want_lic}")
             for f in LICENCE_FILES:
                 if not any(n.endswith(f"/licenses/{f}") for n in names):
                     bad.append(f"{w.name}: has no dist-info/licenses/{f}")
@@ -591,6 +669,11 @@ def check(out: pathlib.Path) -> None:
                 for f in ("snipe/__init__.py", "snipe/__main__.py", "snipe/py.typed"):
                     if f not in names:
                         bad.append(f"{w.name}: has no {f}")
+            elif data_short:
+                if (py, abi, plat) != ("py3", "none", "any"):
+                    bad.append(f"{w.name}: a data wheel is py3-none-any")
+                prefix = f"{dist}/"
+                pypi_data[data_short] = {n[len(prefix):]: z.read(n) for n in names if n.startswith(prefix) and not n.endswith("/")}
             elif dist == SKILLS_MODULE:
                 if (py, abi, plat) != ("py3", "none", "any"):
                     bad.append(f"{w.name}: the skills wheel is py3-none-any")
@@ -625,6 +708,21 @@ def check(out: pathlib.Path) -> None:
             a, b = copies["npm"], copies["PyPI"]
             diff = sorted(set(a) ^ set(b)) or sorted(k for k in a if a[k] != b.get(k))
             bad.append(f"rules-{name}: npm and PyPI differ ({len(diff)} files, e.g. {diff[:3]})")
+
+    # data parity (W-208, L6 decision 15): npm and PyPI hold data-packages/<short>/
+    # (+ LICENSE) byte for byte, at the table's own version
+    if sorted(pypi_data) != sorted(DATA_PACKAGES):
+        bad.append(f"PyPI data packages: missing {sorted(set(DATA_PACKAGES) - set(pypi_data))}")
+    for short in DATA_PACKAGES:
+        src = DATA_SRC / short
+        want = {p.relative_to(src).as_posix(): p.read_bytes() for p in src.rglob("*") if p.is_file() and not p.name.startswith(".")}
+        for f in LICENCE_FILES:
+            want[f] = (ROOT / f).read_bytes()
+        copies = {"npm": {k: x for k, x in npm.get(f"@snipelint/data-{short}", {}).items() if k != "package.json"}, "PyPI": pypi_data.get(short, {})}
+        for reg, files in copies.items():
+            if files != want:
+                diff = sorted(set(files) ^ set(want)) or sorted(k for k in files if files[k] != want.get(k))
+                bad.append(f"data-{short}: the {reg} copy is not data-packages/{short}/ (+ LICENSE) ({len(diff)} files differ, e.g. {diff[:3]})")
 
     # skills parity (W-77, L6): npm and PyPI hold templates/agents/ byte for byte,
     # plus the licence, the README and a manifest at this version
@@ -710,9 +808,9 @@ def main() -> None:
         d = stage_skills(args.outdir)
         print(f"✔ the skills package at {versionmod.read_version()} in {d} (SNIPE_SKILLS={d} points snipe at it)")
     else:
-        for n in ["snipelint", *[f"@snipelint/cli-{k}" for k in TARGETS], *[f"@snipelint/rules-{x}" for x in NPM_PACKS], *[n for n, _ in DEV_PLUGINS.values()], SKILLS_NPM]:
+        for n in ["snipelint", *[f"@snipelint/cli-{k}" for k in TARGETS], *[f"@snipelint/rules-{x}" for x in NPM_PACKS], *[n for n, _ in DEV_PLUGINS.values()], SKILLS_NPM, *[f"@snipelint/data-{d}" for d in DATA_PACKAGES]]:
             print(f"npm {n}")
-        for n in ["snipelint", *[f"snipelint-rules-{x}" for x in PYPI_PACKS], SKILLS_PYPI]:
+        for n in ["snipelint", *[f"snipelint-rules-{x}" for x in PYPI_PACKS], SKILLS_PYPI, *[f"snipelint-data-{d}" for d in DATA_PACKAGES]]:
             print(f"pypi {n}")
 
 

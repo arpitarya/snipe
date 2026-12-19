@@ -1,0 +1,114 @@
+# W-126 step 7 (ruled 2026-12-18): one platform's wheel, binary, pack tests and
+# `build-<key>` artifact — the steps every `build` leg runs, shared by ci.yml's
+# `build` matrix (seven legs) and its own `build-linux-x64-gnu` job, which
+# `corpus-pack`, `perf-op` and `action` need without waiting for the other
+# seven. A composite action, not a reusable workflow, so the jobs stay in
+# ci.yml: publish.yml verifies every file's attestation against
+# `--signer-workflow .github/workflows/ci.yml`, and that pin does not change.
+# The caller checks out the repository first (this file is in it).
+name: build-wheel
+description: "snipe's wheel and binary for one platform, checked and uploaded as build-<key> (ci.yml)"
+inputs:
+  key:
+    description: "scripts/package.py's TARGETS key, e.g. linux-x64-gnu"
+    required: true
+  target:
+    description: "the Rust target triple"
+    required: true
+  maturin:
+    description: "extra maturin flags (--zig, --compatibility …)"
+    required: false
+    default: ''
+  reuse:
+    description: "'true' when a wheel built from these exact sources may be reused (ci.yml's REUSE)"
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: rustc # the pinned toolchain, read from the file — nothing is installed to learn it
+      shell: bash
+      run: echo "v=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+    - id: wheel
+      # Everything that goes into the wheel: the engine's sources, the Python
+      # module, the licence and README it carries, and these build steps.
+      if: inputs.reuse == 'true'
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: out/wheel
+        key: wheel-${{ inputs.key }}-${{ steps.rustc.outputs.v }}-${{ env.MATURIN_VERSION }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.toml', 'Cargo.lock', 'crates/**', 'templates/**', 'packaging/python/**', 'packaging/README.md', 'LICENSE', 'scripts/package.py', '.github/workflows/ci.yml', '.github/actions/build-wheel/**') }}
+    - if: steps.wheel.outputs.cache-hit == 'true'
+      shell: bash
+      run: echo "::notice title=build ${{ inputs.key }}::reused the wheel built from these exact sources with rustc ${{ steps.rustc.outputs.v }}"
+    - if: steps.wheel.outputs.cache-hit != 'true'
+      shell: bash
+      run: rustup toolchain install ${{ steps.rustc.outputs.v }} --profile minimal --target ${{ inputs.target }} --no-self-update
+    - if: steps.wheel.outputs.cache-hit != 'true'
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        key: ${{ inputs.target }}
+        cache-on-failure: true
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0 — the scripts need it on a reused wheel too
+      with:
+        python-version: '3.12'
+    - name: maturin${{ contains(inputs.maturin, 'zig') && ' + zig' || '' }}
+      if: steps.wheel.outputs.cache-hit != 'true'
+      shell: bash
+      run: pip install --disable-pip-version-check -q "maturin${{ contains(inputs.maturin, 'zig') && '[zig]' || '' }}==$MATURIN_VERSION"
+    - if: steps.wheel.outputs.cache-hit != 'true'
+      shell: bash
+      run: python scripts/package.py prepare-wheel
+    - name: the wheel (maturin's bin bindings, SR-PACKAGES decision 5)
+      if: steps.wheel.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: packaging/python
+      run: maturin build --release --locked --target ${{ inputs.target }} ${{ inputs.maturin }} --out ../../out/wheel
+    - if: steps.wheel.outputs.cache-hit != 'true' && inputs.reuse == 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: out/wheel
+        key: ${{ steps.wheel.outputs.cache-primary-key }}
+    - name: the npm binary is the wheel's binary
+      shell: bash
+      run: python scripts/package.py extract out/wheel/*.whl out/bin/${{ inputs.key }}
+    - name: a crash leaves a core (W-169)
+      shell: bash
+      run: scripts/crash-capture.sh arm "$RUNNER_TEMP/crash"
+    - name: the binary runs, says its version, and passes every pack's tests
+      id: packs
+      shell: bash
+      run: |
+        ulimit -c unlimited 2>/dev/null || true # the core of a crash below (W-169); Windows dumps through WER
+        b="out/bin/${{ inputs.key }}/snipe"; [ -f "$b.exe" ] && b="$b.exe"
+        python scripts/version.py --check --binary "$b"
+        # Every pack runs, and a failing pack prints its failing checks: the
+        # last line alone said "1 failed" on win32 and not which check (W-72).
+        rc=0
+        for p in packs/*/; do
+          out="$("$b" test "$p" 2>&1)" || { echo "$out" | grep -A6 '✖' || true; rc=1; }
+          echo "$out" | tail -1
+          "$b" rules lint "$p" | tail -1
+        done
+        exit "$rc"
+    - name: the crash, symbolized (W-169)
+      # The core, the shipped binary, an unstripped twin built here (never
+      # shipped) and backtrace.txt — every thread's stack from gdb or lldb.
+      # (A composite step has no timeout-minutes: the job's bounds it.)
+      if: failure()
+      shell: bash
+      run: |
+        b="out/bin/${{ inputs.key }}/snipe"; [ -f "$b.exe" ] && b="$b.exe"
+        scripts/crash-capture.sh collect "$RUNNER_TEMP/crash" "$b" ${{ inputs.target }} ${{ inputs.maturin }}
+        [ -f "$RUNNER_TEMP/crash/backtrace.txt" ] && { echo '### the crash (W-169)'; echo '```'; head -c 60000 "$RUNNER_TEMP/crash/backtrace.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+    - if: failure()
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+      with:
+        name: crash-${{ inputs.key }}
+        path: ${{ runner.temp }}/crash/
+        if-no-files-found: ignore
+        retention-days: 14
+    - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+      with:
+        name: build-${{ inputs.key }}
+        path: out/
+        if-no-files-found: error
+        retention-days: 7

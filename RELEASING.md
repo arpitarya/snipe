@@ -126,6 +126,12 @@ trusted; `--fux-index` adds the Fux index packages); `publish.yml` then skips th
      `gh workflow run publish.yml -R arpitarya/snipe --ref v<x> -f only=pypi -f package=<project>`,
      and the next only once that run has created it. `snipelint` and every
      `snipelint-rules-*` / `snipelint-skills` project were created this way.
+   - **The four data packages** (W-208, L6 decision 15): `snipelint-data-{browsers,confusables,polyfills,python-deprecations}`
+     the same way, one at a time, from the first `v*` tag whose `dist` holds them
+     (`snipelint_data_*.whl`; each on its own `YYYY.M.D` version). On npm,
+     `@snipelint/data-*` are steps 2–3: publish `npm/snipelint-data-*.tgz` by hand,
+     run `npm-trust.sh`, then delete the four names from `NPM_NOT_YET` in `publish.yml`.
+     A data version already on a registry is skipped, so every release re-offers them harmlessly.
 5. **GitHub environments** `npm` and `pypi` (*Settings → Environments*) —
    **required, both:**
    - *Deployment branches and tags* → **Selected branches and tags** → add one

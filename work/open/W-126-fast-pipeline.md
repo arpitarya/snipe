@@ -5,8 +5,8 @@ description: "Arpit, 2026-10-29 (voice): the whole CI/CD pipeline, push to publi
 item: W-126
 filed: 2026-10-29
 filed_by: "Arpit (Cowork, Opus 5.5)"
-updated: 2026-12-18
-updated_by: "Cowork (Opus 5.5): docket ruling written back"
+updated: 2026-12-19
+updated_by: "Claude project thread (Opus 5.5): step 7 built; proof runs on the pushed branch"
 ball: agent
 ---
 
@@ -22,7 +22,7 @@ ball: agent
 | 4 | Measure again on three runs of each kind; record the times beside L8's (context, not budgets) | proof, not hope | 🔄 cached 2 of 3 (4m25, 4m11 ✅); Rust/pack change 1 of 3 (10m33 — `perf` the tail, 4m12 without it); release 1 of 3 (3m50) |
 | 5 | Ruled 2026-10-30 (below): `perf` split across parallel jobs, and nothing waits on its verdict | a Rust/pack-change run near the other jobs' ~4 min | ✅ ruled |
 | 6 | Agent: `perf` as a matrix, one job per L8 operation (or a few groups), each on the release binary `build linux-x64-gnu` made (not its own `cargo build --release`, 3m09); the run's verdict, `publish.yml`'s gate and branch protection do not wait on it | `perf` off the critical path | ✅ built 11-05; **first run 11-08: `perf` finished 3m27 after the last build leg, 2m44 for its slowest group** (§Measured, 2026-11-08) |
-| 7 | Ruled 2026-12-18 (below): `build linux-x64-gnu` out of the matrix into its own job, its steps shared with the matrix through a composite action so `ci.yml` stays the signer workflow `publish.yml` pins; `corpus-pack` and `perf-op` need that job, not all of `build` | a Rust-change run near 15m (24m today), a pack-change run near 14m | ⏳ agent builds it; proof: three CI runs on a branch Arpit pushes, then `publish.yml`'s gate green on the next release |
+| 7 | Ruled 2026-12-18 (below): `build linux-x64-gnu` out of the matrix into its own job, its steps shared with the matrix through a composite action so `ci.yml` stays the signer workflow `publish.yml` pins; `corpus-pack` and `perf-op` need that job, not all of `build` | a Rust-change run near 15m (24m today), a pack-change run near 14m | ✅ built 2026-12-19 — `.github/actions/build-wheel` (every leg's steps, the crash capture and the upload), `build-linux-x64-gnu` (check name unchanged: `build linux-x64-gnu`) and `build` ×7; `corpus-pack`, `perf-op` and `action` need the one job, `package` and `vscode` both; the wheel cache key adds the action's files. The composite's crash step loses its own 15-minute limit (composite steps take none; the job's 35 bounds it). ⏳ proof: three CI runs on `claude/project-thread-wd4pc9` (pushed by Claude on Arpit's 12-19 *"implement everything"*), then `publish.yml`'s gate green on the next release |
 
 **Arpit, 2026-10-29 (voice):** *"I want the most optimized CI/CD pipeline. Can it be done under five minutes?"* — told publishing likely can, the eight Rust builds are the hard part — *"Yes, I want the overall, the whole CI/CD pipeline from start to end to be faster."* — then, in text, *"Research and file it."* Earlier the same call: *"We'll stick with it"* on keeping eight platform `.vsix` builds.
 
