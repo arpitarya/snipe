@@ -24,6 +24,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
+## 2026-12-19 — snipe config examples per repo shape; W-209 filed (preview-off message)  ·  Claude project thread (Opus 5.5)
+
+- **Asked:** *"in snipe extension how does the snipe finding extension work how can it be configured"*, then *"give me examples of configuration based on diff diff kind of repo and the stures"*, then (voice) *"That is a bug. It should say that okay, you need to turn on preview."*
+- **Done:** explained the extension from SR-EDITOR (chat). Wrote six config examples (React app, Next.js, FastAPI, TS library, JS workspace monorepo, React + Django), each loaded and run with the published 0.7.0 packages. Found that nearly every pack rule is `preview`, so a config without `preview = true` lints nothing and says `snipe/no-rules`. Filed W-209 (🟢 agent, build).
+- **Decided / left open:** Arpit ruled the message a bug. Left open for the decider: whether `snipe init` should write `preview = true`, or rules be promoted to stable (W-209 hazards).
+- **Mistakes:** none.
+- **Next:** build W-209.
+
+---
+
 ## 2026-12-18 — OPEN-WORK brought up to date: TypeScript 7.1 GA, the 0.7.0 release gate  ·  Claude project thread (Opus 5.5)
 
 - **Asked:** *"Read the open work file and get it up to date. With all the latest status or latest changes."* (voice)

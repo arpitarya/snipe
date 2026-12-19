@@ -28,9 +28,11 @@ here. Read that record before changing anything below it.
 
 ---
 
-## Open items (13)
+## Open items (14)
 
-### build (8)
+### build (9)
+
+🟢 **W-209** `agent` `snipe/no-rules` says "no rule pack is configured" when the packs are installed but every rule is `preview`; say to set `preview = true`, and say it too when only some rules are skipped. Filed by Arpit (Claude project voice). [detail](open/W-209-say-preview-is-off.md)
 
 🟢 **W-201** `agent` The 1,952 pattern, graph and target rules are in three parts and the migration switch is off (2026-12-18). Left: the 1,023 `native:` rules, whose text is built in Rust; a design is in the item file. Filed by Arpit (Cowork). [detail](open/W-201-three-part-messages-every-rule.md)
 
