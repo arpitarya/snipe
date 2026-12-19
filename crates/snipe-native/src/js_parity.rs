@@ -38,6 +38,7 @@ mod params;
 mod names;
 mod parameterized;
 mod atomic;
+mod resolver;
 mod comment_type;
 
 const JS: &[Language] = &[Language::Javascript, Language::Jsx, Language::Typescript, Language::Tsx];
@@ -725,6 +726,7 @@ pub static RULES: &[&dyn NativeRule] = &[
     &names::NameReplacements,
     &parameterized::ParameterizedTests,
     &atomic::RequireAtomicUpdates,
+    &resolver::NoMultiplePromiseResolverCalls,
     &comment_type::CommentType,
     &MaxNestedCalls,
     &TryComplexity,

@@ -261,7 +261,7 @@ preserve-caught-error,covered,js/preserve-caught-error,,,,,,suggest,yes,,
 quote-props,retired,,,,,,,auto,,yes,deprecated upstream
 quotes,retired,,,,,,,auto,,yes,deprecated upstream
 radix,port,,js,js/radix,suggest,P2,C,suggest,,,
-require-atomic-updates,port,,js,js/require-atomic-updates,manual,P2,C,none,,,
+require-atomic-updates,port,,js,js/require-atomic-updates,manual,P2,C,none,,,built 0.5.0 on its own walk (W-139); W-204 adds the shared walk
 require-await,port,,js,js/require-await,suggest,P2,C,suggest,,,
 require-unicode-regexp,port,,js,js/require-unicode-regexp,suggest,P2,C,suggest,,,
 require-yield,covered,js/require-yield,,,,,,none,yes,,

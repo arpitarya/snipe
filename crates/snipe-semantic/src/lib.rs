@@ -5,6 +5,7 @@
 
 mod globals;
 mod js;
+pub mod js_flow;
 mod model;
 mod py_flow;
 mod python;

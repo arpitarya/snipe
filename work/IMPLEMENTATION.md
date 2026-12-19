@@ -11,6 +11,7 @@ against this file before an item may be closed
 
 | date | item | what landed | outcome | evidence |
 |---|---|---|---|---|
+| 2026-12-19 | W-204 (closed) | `snipe_semantic::js_flow` (the per-function flow walk of SR-CODE-PATH-GRAPH) and `js/no-multiple-promise-resolver-calls` on it, preview, in no preset; `js/require-atomic-updates` was already built (0.5.0) | built — 12 cases, 0 findings on the 699-file JS corpus | Arpit (12-18 ruling) |
 | 2026-12-19 | W-202 (step 4 in part; open) | `at: $CAPTURE` (SR-RULE-FORMAT decision 3g) in the loader, the matcher and the engine; decision 8's rewording in `snipe test` (a `Do` that only adds lines passes); 65 rules narrowed with `at:` | built — L13 warnings 807 → 474, every pack 0 failed; 200 rules left | Arpit (12-18 ruling) |
 | 2026-12-19 | W-201 (closed) | the 1,023 `native:` rules carry `why`/`after_fix` in their `message:` and the engine's text is `what`; `Message::Plain` and `PLAIN_MESSAGES_ALLOWED` deleted; `snipe test`'s L12 checks run on natives; five natives name the spot (`js/max-lines`, `js/jsdoc-type-formatting`, `js/prefer-get-or-insert-computed`, `react/no-context`, `react/error-boundaries`) | built — every pack passes `snipe test`; [SR-RULE-FORMAT](../records/0112_rule-format.md) decision 3 | Arpit (voice, 12-19: "implement everything") |
 | 2026-12-19 | W-203 (closed) | nothing built: the searches re-run at 0.7.0, #1 for "snipe lint" on the Marketplace and GitHub ([proposal](proposals/marketplace-search.md) §7) | done | Arpit (voice, 12-19) |

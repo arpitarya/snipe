@@ -15,7 +15,7 @@
 
 | Pack | Installed by `init` when | Rules | On | On with `preview = true` | Off, opt-in preset | Off, in no preset |
 |---|---|--:|--:|--:|--:|--:|
-| [js](defaults/js.md) | a JavaScript or TypeScript file | 970 | 0 | 165 | 543 | 262 |
+| [js](defaults/js.md) | a JavaScript or TypeScript file | 971 | 0 | 165 | 543 | 263 |
 | [ts](defaults/ts.md) | a TypeScript file | 67 | 0 | 25 | 11 | 31 |
 | [react](defaults/react.md) | `package.json` depends on `react` | 163 | 0 | 77 | 5 | 81 |
 | [node](defaults/node.md) | never — a project adds it | 41 | 0 | 0 | 11 | 30 |
@@ -42,7 +42,7 @@
 | [airflow](defaults/airflow.md) | never — installing the pack is the opt-in | 8 | 0 | 0 | 1 | 7 |
 | [numpy](defaults/numpy.md) | never — installing the pack is the opt-in | 4 | 0 | 0 | 4 | 0 |
 | [pandas](defaults/pandas.md) | never — installing the pack is the opt-in | 12 | 0 | 0 | 12 | 0 |
-| **all** | | **2974** | **31** | **638** | **1547** | **758** |
+| **all** | | **2975** | **31** | **638** | **1547** | **759** |
 
 A graph rule that two packs ship counts once in each; the totals therefore may exceed the rule count.
 

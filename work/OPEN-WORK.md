@@ -28,14 +28,13 @@ here. Read that record before changing anything below it.
 
 ---
 
-## Open items (10)
+## Open items (9)
 
-### build (7)
+### build (6)
 
 
 🟢 **W-202** `agent` `at:` built 12-19, 65 rules narrowed; range warnings 807 → 474. Left: 48 rules need a capture, 87 natives, 3 graph; 62 in-token rules need a design. Then the check fails. Filed by Arpit (Cowork). [detail](open/W-202-flag-the-smallest-span.md)
 
-🟢 **W-204** `agent` JS flow walk per function (ported from the Python pass) and its two rules, `js/require-atomic-updates` and `js/no-multiple-promise-resolver-calls`, `preview`, in no preset. Unblocks W-102. Filed by Arpit (Cowork). [detail](open/W-204-js-flow-walk.md)
 
 🟢 **W-205** `agent` Python class facts across files: methods, parameters, decorators in the graph, so 17 class rows follow an imported base. No type checker. Filed by Arpit (Cowork). [detail](open/W-205-python-class-facts.md)
 
@@ -62,7 +61,7 @@ here. Read that record before changing anything below it.
 
 ### reporting and benchmarks (1)
 
-🟡 **W-102** waits on **W-204** `agent` 7 tasks × 9 runs (~$65), `PREREG.md` amended first; once every rule is built. Filed by Arpit (Cowork). [detail](open/W-102-guidance-vs-check-experiment.md)
+🟢 **W-102** `agent` 7 tasks × 9 runs (~$65), `PREREG.md` amended first; W-204 closed 12-19, so it can run once Arpit says go on the spend. Filed by Arpit (Cowork). [detail](open/W-102-guidance-vs-check-experiment.md)
 
 
 ### record update (0)

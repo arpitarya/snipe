@@ -76,6 +76,12 @@ assignment (SR-PY-INFERENCE); JavaScript has none. Two ported rows wait on one.
 - W-189 owes the proposal; W-191 places this record under SR-PROJECT-GRAPH's
   overview of the graphs.
 
+### As built (W-204, 2026-12-19)
+
+- **The walk:** [`crates/snipe-semantic/src/js_flow.rs`](../crates/snipe-semantic/src/js_flow.rs), `snipe_semantic::js_flow::walk` and the `JsFlow` trait (`join`, `call`, `suspend`). A rule's state is its own type; the walk keeps no graph. A `catch` starts from the join of the states at every point in its `try` that can throw (a call or `new` once its arguments are evaluated, an `await`, a `throw`); a `try` with no `catch` hands those points to the enclosing one; `finally` runs after the block, or from those points when every path left it. A loop's condition literally `true` never ends it.
+- **`js/no-multiple-promise-resolver-calls`** (preview, in no preset) runs on it from each `new Promise(executor)`, so the walk runs only while that rule is on (decision 3). On the pinned corpus (699 files) it finds 0.
+- **`js/require-atomic-updates`** was built in 0.5.0 on its own walk ([`crates/snipe-native/src/js_parity/atomic.rs`](../crates/snipe-native/src/js_parity/atomic.rs), W-139), the same edges with its two sets; it stays there. Moving it onto `js_flow` changes no behaviour and is left until a third rule needs the walk.
+
 ### Alternatives considered
 
 - **No record until the design is picked** — rejected by the decider
@@ -105,6 +111,7 @@ assignment (SR-PY-INFERENCE); JavaScript has none. Two ported rows wait on one.
 **Records** — [SR-PY-INFERENCE](0120_python-inference.md) · [SR-PROJECT-GRAPH](0103_project-graph.md)
 
 **Code**
+- [`crates/snipe-semantic/src/js_flow.rs`](../crates/snipe-semantic/src/js_flow.rs)
 
 - [`crates/snipe-semantic/src/py_flow.rs`](../crates/snipe-semantic/src/py_flow.rs)
 

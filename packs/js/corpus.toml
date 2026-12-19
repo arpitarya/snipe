@@ -454,6 +454,7 @@
 "js/no-mixed-completion-style" = 0
 "js/no-multi-assign" = 0
 "js/no-multi-str" = 0
+"js/no-multiple-promise-resolver-calls" = 0
 "js/no-mutate-reactive-state-in-updated-hook" = 0
 "js/no-named-default" = 0
 "js/no-negated-array-predicate" = 0

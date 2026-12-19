@@ -5,7 +5,7 @@
 Back to [what a fresh install turns on](../defaults.md) · [every rule of the pack](../README.md#js).
 
 - **Installed by `snipe init` when:** a JavaScript or TypeScript file.
-- **Rules:** 970 — 0 on, 165 on with `preview = true`, 543 off in an opt-in preset, 262 in no preset.
+- **Rules:** 971 — 0 on, 165 on with `preview = true`, 543 off in an opt-in preset, 263 in no preset.
 
 ## Presets
 
@@ -481,6 +481,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`js/no-mixed-completion-style`](../js/no-mixed-completion-style.md) | off — in no preset | — | — |
 | [`js/no-multi-assign`](../js/no-multi-assign.md) | off — in no preset | — | — |
 | [`js/no-multi-str`](../js/no-multi-str.md) | off — in no preset | — | — |
+| [`js/no-multiple-promise-resolver-calls`](../js/no-multiple-promise-resolver-calls.md) | off — in no preset | — | — |
 | [`js/no-mutate-reactive-state-in-updated-hook`](../js/no-mutate-reactive-state-in-updated-hook.md) | off — opt-in preset | — | `js/sonarjs` |
 | [`js/no-named-default`](../js/no-named-default.md) | off — opt-in preset | — | `js/strict` |
 | [`js/no-negated-array-predicate`](../js/no-negated-array-predicate.md) | off — opt-in preset | — | `js/strict` |

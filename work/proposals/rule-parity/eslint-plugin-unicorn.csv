@@ -132,7 +132,7 @@ no-manually-wrapped-comments,layout,,,,,,,auto,,,the formatter owns it (SR-FORMA
 no-mismatched-map-key,port,,js,js/no-mismatched-map-key,manual,P1,B,none,yes,,
 no-misrefactored-assignment,port,,js,js/no-misrefactored-assignment,suggest,P1,B,suggest,yes,,
 no-missing-local-resource,port,,js,js/no-missing-local-resource,auto,P2,B,auto,,,
-no-multiple-promise-resolver-calls,port,,js,js/no-multiple-promise-resolver-calls,manual,P1,B,none,yes,,
+no-multiple-promise-resolver-calls,port,,js,js/no-multiple-promise-resolver-calls,manual,P1,B,none,yes,,built 2026-12-19 on the JS flow walk (W-204)
 no-named-default,port,,js,js/no-named-default,auto,P1,B,auto,yes,,
 no-negated-array-predicate,port,,js,js/no-negated-array-predicate,auto,P1,B,auto,yes,,
 no-negated-comparison,port,,js,js/no-negated-comparison,auto,P1,B,auto,yes,,

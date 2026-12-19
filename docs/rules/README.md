@@ -2,7 +2,7 @@
 
 # Rule reference
 
-**One page per rule: what it checks, every way to configure it, how to fix it, and its examples.** 2973 rules in 27 packs, plus the engine's 28 own rules.
+**One page per rule: what it checks, every way to configure it, how to fix it, and its examples.** 2974 rules in 27 packs, plus the engine's 28 own rules.
 
 ## Configuring any rule — the forms
 
@@ -39,7 +39,7 @@ remap = { error = "warn" }
 
 | Pack | npm | PyPI | Rules | With options |
 |---|---|---|---|---|
-| [js](#js) | `@snipelint/rules-js` | `snipelint-rules-js` | 970 | 64 |
+| [js](#js) | `@snipelint/rules-js` | `snipelint-rules-js` | 971 | 64 |
 | [ts](#ts) | `@snipelint/rules-ts` | — | 67 | 2 |
 | [react](#react) | `@snipelint/rules-react` | `snipelint-rules-react` | 163 | 10 |
 | [node](#node) | `@snipelint/rules-node` | — | 41 | 4 |
@@ -526,6 +526,7 @@ Presets: `snipe:js/recommended` · `snipe:js/typescript` · `snipe:js/convention
 | [`js/no-mixed-completion-style`](js/no-mixed-completion-style.md) | A test callback is async or takes done, not both | `manual` | — | *[rules] only* |
 | [`js/no-multi-assign`](js/no-multi-assign.md) | No chained assignment | `auto` | — | *[rules] only* |
 | [`js/no-multi-str`](js/no-multi-str.md) | No multiline strings with a backslash | `auto` | — | *[rules] only* |
+| [`js/no-multiple-promise-resolver-calls`](js/no-multiple-promise-resolver-calls.md) | A promise executor calls `resolve` or `reject` once on each path | `manual` | — | *[rules] only* |
 | [`js/no-mutate-reactive-state-in-updated-hook`](js/no-mutate-reactive-state-in-updated-hook.md) | No changing reactive state in Vue's `updated` hook | `manual` | — | `js/sonarjs` |
 | [`js/no-named-default`](js/no-named-default.md) | import x rather than import { default as x } | `auto` | — | `js/strict` |
 | [`js/no-negated-array-predicate`](js/no-negated-array-predicate.md) | every() rather than a negated some(), and the reverse | `auto` | — | `js/strict` |

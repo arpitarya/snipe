@@ -69,6 +69,8 @@ A pattern sees one node and its neighbours; "is this name used", "does this iden
 - **The model is in the hot path** for every JS/TS and Python file that a scope-aware rule touches; it is built lazily and measured by `check_warm_10k` ([L8](0010_LAW-8-performance-budgets.md)).
 - It is the floor under three records: the module graph links its imports and exports, the Python flow pass reads one of its scopes, and the Python inference layers ask it their scope questions.
 
+- **Built 2026-12-19 (W-204).** `snipe_semantic::js_flow` — the per-function JavaScript flow walk of [SR-CODE-PATH-GRAPH](0121_code-path-graph.md) — lives beside the model and the Python flow pass; like `py_flow`, it runs only when a rule asks, never as part of building the model.
+
 ### Alternatives considered
 
 - **A type program for every language:** rejected — [L3](0005_LAW-3-languages.md); TypeScript's is [SR-TYPES](0117_types.md)'s, asked only where the project has one.

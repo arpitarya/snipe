@@ -38,7 +38,7 @@ Each rule's fix class ([SR-LAW-4](../../records/0006_LAW-4-every-rule-has-a-fix.
 
 | auto | suggest | manual | value | restructure | authored | security | waiting to move up |
 |---|---|---|---|---|---|---|---|
-| 282 | 300 | 388 | 147 | 152 | 45 | 42 | 2 |
+| 282 | 300 | 389 | 147 | 153 | 45 | 42 | 2 |
 
 <!-- /rule-docs:fix-ladder -->
 
