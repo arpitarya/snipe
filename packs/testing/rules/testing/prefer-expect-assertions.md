@@ -109,6 +109,7 @@ match:
   inside: { matches: test-fn, regex: '^async' }
   has: { nthChild: 1, pattern: $FIRST }
   not: { has: { stopBy: end, regex: '^expect\.(hasAssertions|assertions)\(' } }
+at: "$FIRST"
 message:
   what: "This async test does not start with `expect.hasAssertions()` or `expect.assertions(n)` (line $$LINE)"
   why: "An assertion in a callback or a `catch` may never run, and without a count the test still passes when it is skipped"

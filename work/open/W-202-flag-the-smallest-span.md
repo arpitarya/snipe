@@ -5,8 +5,8 @@ description: "Arpit, 2026-12-16 (Cowork voice): build L13: every diagnostic flag
 item: W-202
 filed: 2026-12-16
 filed_by: "Arpit (Cowork voice, Opus 5.5)"
-updated: 2026-12-18
-updated_by: "Cowork (Opus 5.5): docket ruling written back"
+updated: 2026-12-19
+updated_by: "Claude Code (Opus 5.5)"
 ball: agent
 ---
 
@@ -19,8 +19,8 @@ ball: agent
 | 1 | The engine refuses to emit a range covering a whole file; `scope: file` rules anchor at line 1 with an empty range | no more whole-file squiggles | ✅ |
 | 2 | `format/unformatted` emits one diagnostic per diff hunk, on that hunk's lines | each messy region flagged alone | ✅ |
 | 3 | The editor offers "Format this region" and "Format file" on each one | fix one spot or all | ✅ |
-| 4 | Audit every rule for ranges wider than their match; tighten them | the smallest span everywhere | ⏳ ruled 2026-12-18: build `at: $CAPTURE`, then retune the 205 wider rules one pack per session (audited 2026-12-16: 205 wider, 119 disjoint) |
-| 5 | `snipe test` checks ranges against `Do`/`Don't` differences (decision 8) | regressions fail CI | 🟡 advisory warning; ruled 2026-12-18: a failure once step 4 is done, with decision 8 reworded so a disjoint finding passes |
+| 4 | Audit every rule for ranges wider than their match; tighten them | the smallest span everywhere | 🟡 `at:` built 2026-12-19; 65 rules narrowed with it; left: 110 `match:`, 87 native, 3 graph rules (474 warnings, from 807) |
+| 5 | `snipe test` checks ranges against `Do`/`Don't` differences (decision 8) | regressions fail CI | 🟡 decision 8's rewording built 2026-12-19 (a `Do` that only adds lines passes); still a warning until step 4 is done |
 
 **Arpit, 2026-12-16 (voice):** *"I don't want the whole file to be flagged. I just want particular lines or just a smallest section whatever has the error to be highlighted."* Then: *"Create work items so that L9 and L10 can be implemented for all the laws."*
 
@@ -37,7 +37,7 @@ ball: agent
 | 1 · engine | whole-file ranges refused (exit 2); `scope: file` in the rule schema | ✅ `file_wide: true` stands in for `scope: file` (that key already means something); ruled 2026-12-18 |
 | 2 · formatter | hunks from `snipe-format`'s diff; one finding each; region fix verified under L4 decision 9 | ✅ |
 | 3 · editor | two code actions per region in `snipe-lsp`; `crates/snipe-lsp/tests/server.rs` covers them | ✅ |
-| 4 · audit | rules reporting a wider range than their match listed and fixed | ⏳ listed (below); `at:` ruled 2026-12-18, then fixed one pack per session |
+| 4 · audit | rules reporting a wider range than their match listed and fixed | 🟡 `at:` built; 65 of 175 `match:` rules fixed (below) |
 | 5 · tests | `snipe test` range checks; a `laws.rs` case for L13 | 🟡 the range check warns and does not fail; the `laws.rs` case is in |
 
 ## Blockers
@@ -70,3 +70,21 @@ SR-LAW-13, SR-FORMATTER, SR-EDITOR, SR-RULE-FORMAT (`scope: file`).
 
 - A hunk that can't be formatted alone (its layout depends on lines around it) offers only "Format file"; don't fake a region fix.
 - Many small findings per file: check `perf` and the corpus counts.
+
+## What was done (2026-12-19)
+
+- **`at: $CAPTURE` built** (SR-RULE-FORMAT decision 3g): `crates/snipe-rules` parses it beside `match:` only, `crates/snipe-match` refuses a capture the match does not bind and gives `Match::flag()`, and the engine uses that span as the finding's range; the fix still replaces the match. Tests: `at_names_one_capture_beside_match_only`, `at_flags_the_capture_and_the_fix_keeps_the_match`.
+- **Decision 8 reworded, built** (`crates/snipe-test`): the lines that differ are found by a longest common subsequence of lines, so a `Do` that only adds lines (an import, a definition first) passes. That took the warned `match:` rules from 205 to 175.
+- **65 rules narrowed** by trying each capture of the rule as `at:` and keeping the first that clears every L13 warning with the rule's tests still green (`js` 30, `py` 14, `testing` 11, `ts` 3, `next` 2, `react` 2, `sec-js` 2, `node` 1).
+- **Warnings: 807 → 474.** All 27 packs still pass `snipe test` with 0 failed.
+
+## What is left (step 4)
+
+| kind | rules | what it takes |
+|---|---|---|
+| `match:` on one comment or string token | 62 (the `js/jsdoc-*` text rules, most of them) | the problem is one line inside one token; no capture can name it. A way to flag a span inside a token (a regex group, or the line `$$LINE` names) is a design choice for the decider |
+| `match:` with captures, none of which fits | 48 | a new capture on the offending node (a `has:` clause), one rule at a time |
+| native | 87 | the range is set in Rust; each rule's `NativeFinding` start and end narrowed |
+| graph | 3 | `json/package-deps-sorted`, `yaml/gha-action-schema`, `yaml/gha-workflow-schema` |
+
+The check stays a warning until the list is empty (step 5).

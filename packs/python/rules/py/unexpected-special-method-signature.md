@@ -25,6 +25,7 @@ match:
         - has: {field: name, pattern: $N, regex: '^__(eq|ne|lt|le|gt|ge|contains|getitem|delitem)__$'}
         - has: {field: parameters, any: [{regex: '^\(\s*\w+\s*\)$'}, {regex: '^\(\s*\w+\s*,[^,=*]+,[^=*]+\)$'}]}
   inside: {kind: block, inside: {kind: class_definition}}
+at: "$N"
 message:
   what: "`$N` takes the wrong number of parameters for a special method"
   why: "Python calls special methods with a fixed number of arguments, so any other signature raises `TypeError` when the operator, builtin or `with` statement uses it"

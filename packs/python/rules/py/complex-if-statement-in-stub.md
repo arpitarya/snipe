@@ -22,6 +22,7 @@ match:
     field: condition
     pattern: $C
     not: {kind: comparison_operator, has: {nthChild: 1, regex: '^sys\.(version_info|platform)'}}
+at: "$C"
 message:
   what: "The stub's `if $C:` is not a `sys.version_info` or `sys.platform` test"
   why: "Type checkers evaluate only those comparisons in a stub; any other test is treated as unknown and both branches count, so the stub declares names that may not exist"

@@ -112,6 +112,7 @@ match:
     - { has: { pattern: 'beforeEach($$$A)', has: { field: function, pattern: $HOOK } }, follows: { stopBy: end, has: { pattern: 'beforeEach($$$B)' } } }
     - { has: { pattern: 'afterAll($$$A)', has: { field: function, pattern: $HOOK } }, follows: { stopBy: end, has: { pattern: 'afterAll($$$B)' } } }
     - { has: { pattern: 'afterEach($$$A)', has: { field: function, pattern: $HOOK } }, follows: { stopBy: end, has: { pattern: 'afterEach($$$B)' } } }
+at: "$HOOK"
 message:
   what: "This block already has a `$HOOK`; this is a second one"
   why: "Two hooks of one kind run in declaration order, which is easy to miss, so setup or teardown is split across places and a change to one can silently depend on the other"

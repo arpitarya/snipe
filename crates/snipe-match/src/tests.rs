@@ -324,3 +324,27 @@ fn in_checks_a_capture_against_a_string_list_option() {
     let r = parse_rule_ok(&bad);
     assert!(compile(&r, Grammar::JavaScript, &BTreeMap::new()).is_err());
 }
+
+#[test]
+fn at_flags_the_capture_and_the_fix_keeps_the_match() {
+    // SR-RULE-FORMAT decision 3g, SR-LAW-13 decision 1 (W-202).
+    let block = "match:\n  pattern: for (const $X of $XS) { $$$BODY }\nat: $XS\nmessage:\n  what: \"loop over `$XS`\"\n  why: \"the fixture rule flags this spot as a problem\"\n  after_fix: \"fixing it removes the flagged spot\"";
+    let r = rule(Language::Javascript, block);
+    let compiled = compile(&r, Grammar::JavaScript, &BTreeMap::new()).unwrap();
+    let src = "for (const a of items) {\n  use(a);\n}\n";
+    let root = snipe_lang::parse(Language::Javascript, src);
+    let m = root.root().dfs().find_map(|n| compiled.try_match(n, None)).unwrap();
+    assert_eq!(&src[m.start..m.end], src.trim_end());
+    let (s, e) = m.flag();
+    assert_eq!(&src[s..e], "items");
+    // A multi-capture flags the span it covers.
+    let r = rule(Language::Javascript, &block.replace("at: $XS", "at: $$$BODY"));
+    let compiled = compile(&r, Grammar::JavaScript, &BTreeMap::new()).unwrap();
+    let m = root.root().dfs().find_map(|n| compiled.try_match(n, None)).unwrap();
+    let (s, e) = m.flag();
+    assert_eq!(&src[s..e], "use(a);");
+    // A capture the match does not bind is refused.
+    let r = rule(Language::Javascript, &block.replace("at: $XS", "at: $NOPE"));
+    let Err(e) = compile(&r, Grammar::JavaScript, &BTreeMap::new()) else { panic!("an unbound `at:` compiled") };
+    assert!(e.contains("`at:` names `$NOPE`"), "{e}");
+}

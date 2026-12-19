@@ -118,6 +118,7 @@ match:
       any:
         - { matches: test-call, not: { has: { field: function, regex: '\.each' } } }
         - matches: hook-call
+at: "$DONE"
 message:
   what: "The callback takes `$DONE` to signal completion"
   why: "If `$DONE` is never called the test times out, and an exception thrown before it is called is reported as a timeout instead of as the real error"

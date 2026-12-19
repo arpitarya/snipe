@@ -33,7 +33,7 @@ here. Read that record before changing anything below it.
 ### build (7)
 
 
-🟢 **W-202** `agent` Ruled 12-18: add `at: $CAPTURE` (SR-RULE-FORMAT), retune the 205 one pack per session, then the range check fails instead of warns; `file_wide: true` kept. Left: build `at:`, retune, flip the check. Filed by Arpit (Cowork). [detail](open/W-202-flag-the-smallest-span.md)
+🟢 **W-202** `agent` `at:` built 12-19, 65 rules narrowed; range warnings 807 → 474. Left: 48 rules need a capture, 87 natives, 3 graph; 62 in-token rules need a design. Then the check fails. Filed by Arpit (Cowork). [detail](open/W-202-flag-the-smallest-span.md)
 
 🟢 **W-204** `agent` JS flow walk per function (ported from the Python pass) and its two rules, `js/require-atomic-updates` and `js/no-multiple-promise-resolver-calls`, `preview`, in no preset. Unblocks W-102. Filed by Arpit (Cowork). [detail](open/W-204-js-flow-walk.md)
 

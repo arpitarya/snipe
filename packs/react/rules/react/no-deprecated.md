@@ -26,6 +26,7 @@ match:
     - pattern: ReactDOM.hydrate($$$A)
     - pattern: ReactDOM.unmountComponentAtNode($$$A)
     - pattern: ReactDOMServer.renderToNodeStream($$$A)
+at: "$M"
 message:
   what: "This code uses a React API that is deprecated (line $$LINE)"
   why: "Deprecated APIs are removed in later React versions, so the code breaks on upgrade, and the legacy `componentWill…` lifecycles also misbehave under concurrent rendering"

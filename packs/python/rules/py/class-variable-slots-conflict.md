@@ -27,6 +27,7 @@ match:
       inside:
         kind: block
         has: {kind: expression_statement, has: {kind: assignment, all: [{has: {field: left, kind: identifier, pattern: $N}}, {has: {field: right, regex: '.'}}]}}
+at: "$N"
 message:
   what: "`$N` is listed in `__slots__` and also assigned a class variable"
   why: "Python raises `ValueError` when the class is created, because the class variable and the slot descriptor cannot share the name `$N`"

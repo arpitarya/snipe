@@ -31,6 +31,7 @@ match:
     - { pattern: "for (let $K in $O) $B", all: [{ pattern: $LET }] }
     - { pattern: "for (var $K in $O) $B", all: [{ pattern: $VAR }] }
     - { pattern: "for ($K in $O) $B", all: [{ pattern: $BARE }] }
+at: "$K"
 message:
   what: "This `for…in` over `$O` is not filtered"
   why: "`for…in` also visits enumerable properties inherited through the prototype chain, so `$K` can take keys the object does not own and the body handles values it did not expect"

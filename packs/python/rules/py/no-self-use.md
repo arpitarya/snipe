@@ -44,6 +44,7 @@ match:
             regex: '^@\s*(((builtins|abc|typing|typing_extensions|functools)\.)?(staticmethod|classmethod|abstractmethod|abstractclassmethod|abstractstaticmethod|abstractproperty|override|overload|property|cached_property)|[\w.]+\.(setter|getter|deleter|validator))\b'
 where:
   $S: unused
+at: "$M"
 message:
   what: "Method `$M` takes `$S` and never uses it"
   why: "A method that does not depend on the instance hides that it is a plain function and invites calls on objects it has no need of"

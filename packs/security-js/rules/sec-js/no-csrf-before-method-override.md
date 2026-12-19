@@ -25,6 +25,7 @@ match:
         pattern: $CSRF
         kind: expression_statement
         regex: '^\w+\.use\((csrf|csurf|lusca\.csrf|csrfProtection)\b'
+at: "$CSRF"
 message:
   what: "`methodOverride` is registered before the CSRF middleware `$CSRF`"
   why: "The CSRF middleware decides by the request's method; a `POST` rewritten to `DELETE` after the check was never checked as one that changes state, so a forged request gets through"

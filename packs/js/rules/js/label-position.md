@@ -27,6 +27,7 @@ match:
         - kind: while_statement
         - kind: do_statement
         - kind: switch_statement
+at: "$LABEL"
 message:
   what: "The label `$LABEL` is on a statement that is not a loop or a `switch`"
   why: "A `break` or `continue` can only use a label on a loop or `switch`; on any other statement it is almost always a leftover, or an object literal's key mistaken for a statement"

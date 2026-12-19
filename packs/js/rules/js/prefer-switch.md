@@ -19,6 +19,7 @@ match:
   kind: if_statement
   pattern: "if ($X === $A) { $$$S1 } else if ($X === $B) { $$$S2 } else if ($X === $C) { $$$S3 }"
   not: { inside: { kind: else_clause } }
+at: "$X"
 message:
   what: "An `if`/`else if` chain compares `$X` with `===` three times"
   why: "`$X` is written again in every test, so a typo in one of them silently tests a different value, and the cases are not lined up where they can be compared"

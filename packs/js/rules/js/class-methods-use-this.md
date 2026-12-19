@@ -34,6 +34,7 @@ match:
       - regex: '^(?:@[^\n]*\s+)*(?:(?:public|private|protected|readonly|async|override|abstract|declare)\s+)*static\b'
       - has: { field: name, regex: '^constructor$' }
       - has: { field: body, has: { stopBy: { matches: boundary }, any: [{ kind: this }, { kind: super }] } }
+at: "$M"
 message:
   what: "The method `$M` never uses `this` or `super`"
   why: "A method that never touches its instance is a plain function inside a class; as `static` or a free function it says it needs no instance, and callers need not build one"

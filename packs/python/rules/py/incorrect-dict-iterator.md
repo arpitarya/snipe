@@ -27,6 +27,7 @@ match:
       pattern: $D.items()
       all:
       - {pattern: $IT}
+at: "$LEFT"
 message:
   what: "`$D.items()` is looped over only to use the key `$K`"
   why: "`items()` builds a (key, value) pair on every step and the loop then throws the value away, which is wasted work and hides that only the keys are used"

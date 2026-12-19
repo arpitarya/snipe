@@ -22,6 +22,7 @@ match:
     kind: program
     stopBy: end
     has: { pattern: "import * as $NS from $SRC" }
+at: "$SRC"
 message:
   what: "`$NS[…]` reads the namespace import `$NS` with a computed key"
   why: "A computed key could name any export, so the bundler has to keep every export of the module and tree shaking cannot drop the unused ones"

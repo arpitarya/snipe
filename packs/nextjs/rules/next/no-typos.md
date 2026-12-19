@@ -51,6 +51,7 @@ constraints:
   N:
     regex: '^(?i:getstaticprops?|getstaticpaths?|getserversideprops?|getstaticprop|getserversideprop|getstaticpath)$'
     not: { regex: '^(getStaticProps|getStaticPaths|getServerSideProps)$' }
+at: "$S"
 message:
   what: "`$N` looks like a misspelled Next.js data function"
   why: "Next.js finds `getStaticProps`, `getStaticPaths` and `getServerSideProps` by exact name, so a misspelled one is never called and the page silently gets no data"

@@ -34,6 +34,7 @@ match:
       any:
       - pattern: $I += $X
       - pattern: $I -= $X
+at: "$I"
 message:
   what: "The loop ends on an equality test of `$I`, but steps `$I` by `$X`"
   why: "A step larger than one can jump over the exact end value, so the equality is never true and the loop does not end"

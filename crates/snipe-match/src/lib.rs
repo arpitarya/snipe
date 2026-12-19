@@ -66,9 +66,17 @@ pub struct Match {
     /// `substring`, `convert`): text with no span, for templates only
     /// (SR-RULE-FORMAT decision 3b; W-162).
     pub transformed: BTreeMap<String, String>,
+    /// The span of the rule's `at:` capture, when it has one and the
+    /// capture is bound: the finding's range (SR-LAW-13 decision 1).
+    pub at: Option<(usize, usize)>,
 }
 
 impl Match {
+    /// The finding's range: the `at:` capture's span, else the match's.
+    pub fn flag(&self) -> (usize, usize) {
+        self.at.unwrap_or((self.start, self.end))
+    }
+
     /// The source span a multi-capture covers, or `None` if it is empty.
     pub fn multi_span(&self, name: &str) -> Option<(usize, usize)> {
         let m = self.multi.get(name)?;
@@ -87,6 +95,8 @@ pub struct CompiledMatch {
     types: Vec<(String, TypeExpr)>,
     /// The names `transform:` defines.
     transform_vars: Vec<String>,
+    /// `at:`'s capture name, without its `$` or `$$$`.
+    at: Option<String>,
     /// The parents a node may have for this rule to be asked about it.
     gate: ParentGate,
     /// Keeps the shared regexes its matchers name alive.
@@ -314,7 +324,7 @@ pub fn compile(rule: &RuleFile, grammar: Grammar, data: &BTreeMap<String, Arc<se
 /// [`compile`], naming the regexes `shared` holds instead of compiling them
 /// again.
 pub fn compile_shared(rule: &RuleFile, grammar: Grammar, data: &BTreeMap<String, Arc<serde_json::Value>>, shared: &SharedRegexes) -> Result<CompiledMatch, String> {
-    let BlockKind::Match { rule: matcher, constraints, utils, predicates, types, auto_when, transform } = &rule.block.kind else {
+    let BlockKind::Match { rule: matcher, constraints, utils, predicates, types, auto_when, transform, at } = &rule.block.kind else {
         return Err("not a `match:` rule".into());
     };
     let (matcher, constraints, utils) = (&matcher.value(), constraints.as_ref().map(snipe_rules::Json::value), utils.as_ref().map(snipe_rules::Json::value));
@@ -361,8 +371,18 @@ pub fn compile_shared(rule: &RuleFile, grammar: Grammar, data: &BTreeMap<String,
             return Err(format!("`where:` names `{var}`, but `$$${name}` captures a list of nodes; a predicate applies to one node (`$NAME`)"));
         }
     }
+    let at = match at {
+        Some(a) => {
+            let name = a.trim_start_matches('$');
+            if !core.defined_vars().contains(name) || transform_vars.iter().any(|t| t == name) {
+                return Err(format!("`at:` names `{a}`, which `match:` does not capture"));
+            }
+            Some(name.to_owned())
+        }
+        None => None,
+    };
     let gate = ParentGate::of(matcher, utils.as_ref(), grammar);
-    Ok(CompiledMatch { core, auto_when, predicates, types, transform_vars, gate, _shared: shared.clone() })
+    Ok(CompiledMatch { core, auto_when, predicates, types, transform_vars, at, gate, _shared: shared.clone() })
 }
 
 impl CompiledMatch {
@@ -448,7 +468,12 @@ impl CompiledMatch {
                 multi.insert(var.to_owned(), nodes.iter().map(captured).collect());
             }
         }
-        Some(Match { start: range.start, end: range.end, kind: m.kind().to_string(), single, multi, auto, transformed })
+        // `at:` (decision 3g): an unbound or empty capture flags the match.
+        let at = self.at.as_ref().and_then(|a| match single.get(a) {
+            Some(c) => Some((c.start, c.end)),
+            None => multi.get(a).and_then(|v: &Vec<Captured>| Some((v.first()?.start, v.last()?.end))),
+        });
+        Some(Match { start: range.start, end: range.end, kind: m.kind().to_string(), single, multi, auto, transformed, at })
     }
 }
 

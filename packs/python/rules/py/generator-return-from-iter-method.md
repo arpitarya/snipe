@@ -66,6 +66,7 @@ match:
                               - has: {nthChild: 1, kind: type, pattern: $AY}
                               - has: {nthChild: 2, kind: type, regex: '^(None|Any)$'}
                               - not: {has: {nthChild: 3}}
+at: "$GS"
 message:
   what: "This `__iter__` or `__aiter__` is annotated as a generator but only yields (line $$LINE)"
   why: "A caller of `iter()` gets an iterator and can only call `next()` on it, so `Generator` promises `send()` and `throw()` that the caller cannot use"

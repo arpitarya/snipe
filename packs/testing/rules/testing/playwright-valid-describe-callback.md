@@ -116,6 +116,7 @@ match:
     - has: { field: arguments, has: { nthChild: 2, any: [{ kind: arrow_function }, { kind: function_expression }], has: { field: parameters, has: { nthChild: 1 } } } }
     - has: { field: arguments, has: { nthChild: 2, any: [{ kind: arrow_function }, { kind: function_expression }], has: { field: parameter, kind: identifier } } }
     - has: { field: arguments, has: { nthChild: 2, any: [{ kind: arrow_function }, { kind: function_expression }], has: { field: body, has: { kind: return_statement } } } }
+at: "$D"
 message:
   what: "The `$D` callback is not a plain synchronous function with no parameters"
   why: "The runner calls the `describe` callback synchronously to collect tests, so an `async` one registers its tests after collection is over and they never run; parameters and returns are ignored"

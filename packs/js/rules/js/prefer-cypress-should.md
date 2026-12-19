@@ -32,6 +32,7 @@ match:
             - has: { stopBy: end, kind: call_expression, regex: '^expect\(' }
             - not: { has: { stopBy: end, kind: identifier, regex: '^cy$' } }
             - not: { has: { stopBy: end, kind: return_statement } }
+at: "$THEN"
 message:
   what: "`.$THEN(...)` checks the element once, at the moment it is found"
   why: "`then` runs its callback a single time, so on a page that is still updating the check passes or fails by timing, which is the classic source of flaky Cypress tests"

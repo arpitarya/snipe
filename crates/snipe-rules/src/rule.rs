@@ -349,6 +349,10 @@ pub enum BlockKind {
         /// (`replace`, `substring`, `convert`) for the `fix:` template
         /// (SR-RULE-FORMAT decision 3b; W-162).
         transform: Option<Box<serde_json::Value>>,
+        /// `at:`, the capture whose span is the finding's range (decision
+        /// 3g; SR-LAW-13 decision 1): `$NAME` or `$$$NAME`. The fix still
+        /// replaces the match.
+        at: Option<String>,
     },
     /// Kept as text, like `match:`: read back when the rule is compiled.
     Graph(Json),
@@ -691,7 +695,7 @@ fn yaml_value(text: &str) -> Result<serde_json::Value, String> {
 }
 
 const BLOCK_KEYS: &[&str] =
-    &["match", "constraints", "utils", "transform", "where", "type", "auto_when", "graph", "target", "assert", "native", "message", "fix"];
+    &["match", "at", "constraints", "utils", "transform", "where", "type", "auto_when", "graph", "target", "assert", "native", "message", "fix"];
 
 const MESSAGE_KEYS: &[&str] = &["what", "why", "after_fix"];
 
@@ -747,6 +751,13 @@ fn parse_message(value: serde_json::Value, native: bool) -> Result<Message, Stri
     }
 }
 
+/// `$NAME` or `$$$NAME`: upper-case letters, digits and `_`, not starting
+/// with a digit.
+fn is_capture_name(s: &str) -> bool {
+    let name = s.strip_prefix("$$$").or_else(|| s.strip_prefix('$')).unwrap_or("");
+    !name.is_empty() && !name.starts_with(|c: char| c.is_ascii_digit()) && name.chars().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_')
+}
+
 fn parse_block(code: &str) -> Result<Block, String> {
     let value = yaml_value(code)?;
     let serde_json::Value::Object(mut map) = value else {
@@ -769,6 +780,12 @@ fn parse_block(code: &str) -> Result<Block, String> {
     }
     // Each value is taken out of the parsed block, not copied (W-172); a key
     // taken is not looked at again below.
+    let at = match map.remove("at") {
+        None => None,
+        Some(_) if forms[0] != "match" => return Err("`at:` only goes with `match:`".into()),
+        Some(serde_json::Value::String(s)) if is_capture_name(&s) => Some(s),
+        Some(_) => return Err("`at:` names one capture of the match, as `$NAME` or `$$$NAME` (SR-LAW-13: the finding covers that capture)".into()),
+    };
     let kind = match forms[0] {
         "match" => BlockKind::Match {
             rule: Json::new(&map.remove("match").unwrap()),
@@ -778,6 +795,7 @@ fn parse_block(code: &str) -> Result<Block, String> {
             types: map.remove("type").map(Box::new),
             auto_when: map.remove("auto_when").map(Box::new),
             transform: map.remove("transform").map(Box::new),
+            at,
         },
         "graph" => BlockKind::Graph(Json::new(&map.remove("graph").unwrap())),
         "target" => BlockKind::Target {
@@ -1624,6 +1642,19 @@ let a: number = 1;
         assert!(parse_message(blank, false).unwrap_err().contains("`why` is empty"));
         let typo = serde_json::json!({ "what": "w", "why": "y", "after_fix": "a", "afterfix": "x" });
         assert!(parse_message(typo, false).unwrap_err().contains("unknown key `afterfix`"));
+    }
+
+    #[test]
+    fn at_names_one_capture_beside_match_only() {
+        // SR-RULE-FORMAT decision 3g (W-202).
+        let msg = "message:\n  what: w\n  why: y\n  after_fix: a";
+        let b = parse_block(&format!("match: {{ pattern: f($X) }}\nat: $X\n{msg}")).unwrap();
+        assert!(matches!(b.kind, BlockKind::Match { at: Some(ref a), .. } if a == "$X"));
+        assert!(parse_block(&format!("match: {{ pattern: f($$$A) }}\nat: $$$A\n{msg}")).is_ok());
+        for bad in ["X", "$x", "$1A", "[$X]"] {
+            assert!(parse_block(&format!("match: {{ pattern: f($X) }}\nat: {bad}\n{msg}")).unwrap_err().contains("names one capture"), "{bad}");
+        }
+        assert!(parse_block(&format!("graph: {{ cycles: true }}\nat: $X\n{msg}")).unwrap_err().contains("only goes with `match:`"));
     }
 
     #[test]

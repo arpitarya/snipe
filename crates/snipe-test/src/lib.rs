@@ -445,16 +445,18 @@ impl<'a> Tester<'a> {
     }
 
     /// L13 decision 8, on one `Don't` example's findings: each range lies
-    /// within the lines that differ from the paired `Do`. Advisory until the
-    /// audit of every first-party rule's range is done (W-202 step 4), so it
-    /// is a warning, never a failure.
+    /// within the lines that differ from the paired `Do`. A `Do` that only
+    /// adds lines (an import at the top, a definition first) leaves every
+    /// line of the `Don't` alone, so a finding anywhere in it is not too
+    /// wide and passes. Advisory until the audit of every first-party rule's
+    /// range is done (W-202 step 4), so it is a warning, never a failure.
     fn range_checks(&mut self, at: &str, found: &[Diagnostic], dont: &str, paired: Option<&str>) {
         let Some(paired) = paired else { return };
         let (a, b): (Vec<&str>, Vec<&str>) = (dont.lines().collect(), paired.lines().collect());
-        let head = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
-        let tail = a[head..].iter().rev().zip(b[head..].iter().rev()).take_while(|(x, y)| x == y).count();
-        // 1-based, inclusive; an insertion in the Do lets the line it goes before count.
-        let (lo, hi) = (head + 1, (a.len() - tail).max(head + 1));
+        let Some((lo, hi)) = changed_lines(&a, &b) else {
+            self.report.checks += found.len();
+            return;
+        };
         for d in found {
             self.report.checks += 1;
             if (d.start.line as usize) < lo || (d.end.line as usize) > hi + usize::from(d.end.column == 1 && d.end.line > d.start.line) {
@@ -826,3 +828,31 @@ pub fn render(reports: &[RuleReport], color: bool) -> String {
 
 #[cfg(test)]
 mod tests;
+
+/// The first and last line (1-based, inclusive) of `dont` that the `Do`
+/// changes or removes, by a longest common subsequence of lines; `None`
+/// when the `Do` only adds lines, so no line of the `Don't` differs (L13
+/// decision 8).
+fn changed_lines(dont: &[&str], paired: &[&str]) -> Option<(usize, usize)> {
+    let (n, m) = (dont.len(), paired.len());
+    let mut lcs = vec![vec![0u32; m + 1]; n + 1];
+    for i in (0..n).rev() {
+        for j in (0..m).rev() {
+            lcs[i][j] = if dont[i] == paired[j] { lcs[i + 1][j + 1] + 1 } else { lcs[i + 1][j].max(lcs[i][j + 1]) };
+        }
+    }
+    let (mut i, mut j) = (0, 0);
+    let mut changed: Vec<usize> = Vec::new();
+    while i < n {
+        if j < m && dont[i] == paired[j] {
+            i += 1;
+            j += 1;
+        } else if j < m && lcs[i][j + 1] >= lcs[i + 1][j] {
+            j += 1;
+        } else {
+            changed.push(i + 1);
+            i += 1;
+        }
+    }
+    Some((*changed.first()?, *changed.last()?))
+}

@@ -18,6 +18,7 @@ Class components do not define `UNSAFE_componentWillMount`, `UNSAFE_componentWil
 match:
   kind: method_definition
   has: { field: name, regex: '^UNSAFE_component(WillMount|WillReceiveProps|WillUpdate)$', pattern: $N }
+at: "$N"
 message:
   what: "`$N` is a legacy `UNSAFE_` lifecycle method"
   why: "These methods misbehave under concurrent rendering, where they can run more than once or on renders that are thrown away, which is why React renamed them"

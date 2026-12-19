@@ -26,6 +26,7 @@ match:
   any:
     - all: [{not: {has: {field: body, has: {stopBy: {any: [{kind: function_definition}, {kind: lambda}, {kind: class_definition}]}, any: [{kind: return_statement, regex: '^return\s*\S'}, {kind: yield}]}}}}, {has: {field: parameters, pattern: $P}}]
     - {has: {field: body, has: {stopBy: {any: [{kind: function_definition}, {kind: lambda}, {kind: class_definition}]}, any: [{kind: return_statement, regex: '^return\s*\S'}, {kind: yield}]}}}
+at: "$P"
 message:
   what: "Public function `$NAME` has no return annotation"
   why: "Without a return type a type checker cannot check the callers of `$NAME`, and the reader cannot tell what comes back"

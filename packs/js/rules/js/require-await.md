@@ -22,6 +22,7 @@ match:
     - has: { pattern: $$ASYNC, regex: '^async$' }
   has: { field: body, kind: statement_block, regex: "[^\\s{}]" }
   not: { has: { stopBy: { any: [{kind: function_declaration}, {kind: function_expression}, {kind: arrow_function}, {kind: method_definition}] }, any: [{kind: await_expression}, {kind: for_in_statement, regex: '^for\s+await'}] } }
+at: "$ASYNC"
 message:
   what: "This `async` function has a body but never uses `await` (line $$LINE)"
   why: "Without `await` the `async` keyword only wraps the return value in a promise, which usually means an `await` was forgotten and the function does not wait for what it starts"

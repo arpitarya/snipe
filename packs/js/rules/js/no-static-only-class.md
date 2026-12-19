@@ -38,6 +38,7 @@ match:
       inside:
         has:
           kind: class_heritage
+at: "$M"
 message:
   what: "This class holds only static members, such as `$M`"
   why: "A class made only of static members is never instantiated, so it is a namespace in disguise; module-level functions say the same and tree-shake better"

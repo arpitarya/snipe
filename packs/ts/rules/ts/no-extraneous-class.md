@@ -41,6 +41,7 @@ match:
               - {kind: abstract_method_signature}
               - {kind: method_signature}
               not: {regex: '^((public|private|protected)\s+)?static\b'}
+at: "$N"
 message:
   what: "Class `$N` is empty or holds only static members"
   why: "A class that is never instantiated is a module in disguise; plain exports are simpler and let bundlers drop what is unused"

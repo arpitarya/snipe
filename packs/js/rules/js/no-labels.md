@@ -18,6 +18,7 @@ Statements are not labelled, and `break`/`continue` take no label.
 match:
   kind: labeled_statement
   has: { field: label, pattern: $L }
+at: "$L"
 message:
   what: "The statement is labelled `$L`"
   why: "Labels are rare enough that readers misread them, and a labelled `break` or `continue` is mostly a `goto` in disguise that hides where control goes"

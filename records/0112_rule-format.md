@@ -200,7 +200,7 @@ The decider asked for a record of the rule-file template. The format so far exis
 
    - **A config entry's `fix` (W-156, 2026-11-05).** The rule set refuses a rule entry whose `fix` is above the rule's own `fix:` ([SR-CONFIG](0110_config.md) decision 11d), an engine rule's too; a lower one becomes the rule's `RuleConfig.fix` for the files the entry covers.
 
-3g. **`at: $CAPTURE`** (W-202; **ruled by Arpit, 2026-12-18**, voice docket: *"Yes to both."*; **ruled, not yet built**). Beside `match:` only, `at:` names one capture of the match; the finding's range is that capture's span ([SR-LAW-13](0015_LAW-13-flag-the-smallest-span.md) decision 1). The match, the message and the fix are unchanged: the fix still replaces the match, or its targets. A capture the match does not bind is a load error; a multi-capture (`$$$NAME`) gives the span it covers.
+3g. **`at: $CAPTURE`** (W-202; **ruled by Arpit, 2026-12-18**, voice docket: *"Yes to both."*; **built 2026-12-19**: `BlockKind::Match.at`, `snipe_match::Match::flag`, the engine's finding range; an `at:` capture that is unbound on one match, or an empty `$$$NAME`, flags the whole match). Beside `match:` only, `at:` names one capture of the match; the finding's range is that capture's span ([SR-LAW-13](0015_LAW-13-flag-the-smallest-span.md) decision 1). The match, the message and the fix are unchanged: the fix still replaces the match, or its targets. A capture the match does not bind is a load error; a multi-capture (`$$$NAME`) gives the span it covers.
 
 4. **Body sections, in this order:**
    1. One summary paragraph.

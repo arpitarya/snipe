@@ -113,6 +113,7 @@ match:
     has: { field: function, pattern: $CB, regex: '\.(then|catch|finally)$' }
     all:
       - has: { field: arguments, has: { stopBy: end, matches: expect-call } }
+at: "$CB"
 message:
   what: "`$CB` holds an assertion in a promise the test does not await or return"
   why: "The test finishes before the callback runs, so its `expect` is never counted and a failing assertion goes unnoticed"

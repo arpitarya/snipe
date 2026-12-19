@@ -110,6 +110,7 @@ match:
   all:
     - has: { field: function, pattern: $R, regex: '^(render|renderHook)$' }
     - inside: { stopBy: end, kind: call_expression, has: { field: function, pattern: $HOOK, regex: '^(beforeEach|beforeAll)$' } }
+at: "$HOOK"
 message:
   what: "`$R` is called inside `$HOOK`"
   why: "Rendering in a hook shares one setup across tests and hides what each test renders; Testing Library cleans up after every test, so a `beforeAll` render is already gone by the second test"

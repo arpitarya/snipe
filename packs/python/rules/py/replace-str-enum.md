@@ -32,6 +32,7 @@ match:
                 - all: [{has: {field: superclasses, all: [{has: {nthChild: 2}}, {not: {has: {nthChild: 3}}}, {not: {has: {kind: keyword_argument}}}]}}, {has: {field: superclasses, pattern: $QUAL}}]
                 - regex: ''
     - has: {field: name, pattern: $NAME}
+at: "$ARGS"
 message:
   what: "`$NAME` inherits both `str` and `Enum`"
   why: "From Python 3.11 `format()` and f-strings print a `(str, Enum)` member as its name (`Color.RED`) rather than its value, which surprises code written for older versions; `StrEnum` keeps the value on every version"

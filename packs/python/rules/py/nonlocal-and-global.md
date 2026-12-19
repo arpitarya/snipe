@@ -19,6 +19,7 @@ match:
   kind: identifier
   pattern: $N
   inside: {kind: nonlocal_statement, inside: {kind: block, has: {kind: global_statement, has: {kind: identifier, pattern: $N}}}}
+at: "$N"
 message:
   what: "`$N` is declared both `nonlocal` and `global` in this function"
   why: "A name cannot belong to two scopes at once, so Python rejects it with a SyntaxError and the module does not load"

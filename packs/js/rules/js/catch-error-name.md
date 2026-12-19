@@ -18,6 +18,7 @@ The parameter of a `catch` clause is named `error`; `_`, and names ending in `Er
 match:
   kind: catch_clause
   has: { field: parameter, kind: identifier, pattern: $N, not: { regex: '^(_|error|err_?|.*Error)$' } }
+at: "$N"
 message:
   what: "The caught error is named `$N`, not `error`"
   why: "When every handler calls the caught value `error`, they all read the same way, whereas `e` or `ex` says nothing about what the value is"

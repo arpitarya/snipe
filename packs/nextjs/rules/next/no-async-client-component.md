@@ -29,6 +29,7 @@ match:
     - has: {field: name, regex: '^[A-Z]', pattern: $C}
     - has: {field: value, kind: arrow_function, regex: ^async\b}
   inside: {stopBy: end, matches: client_file}
+at: "$C"
 message:
   what: "`$C` is a component in a `\"use client\"` file declared `async`"
   why: "React does not support async client components, so they fail at run time or render nothing"

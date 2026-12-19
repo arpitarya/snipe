@@ -1325,10 +1325,12 @@ fn run_unit(project: &Project, entry: &FileEntry, unit: &Unit<'_>, mode: &RunMod
                     // Outside `auto_when:` an `auto` rule's finding is `suggest`.
                     let rung = (!m.auto).then_some(FixClass::Suggest);
                     let (message, parts) = message.render(|t| interpolate(&snipe_match::expand_options(t, &rule.loaded.rule.options, &cfg.options), m, &unit.text));
+                    // `at:` narrows the range; the fix still replaces the match (L13).
+                    let (start, end) = m.flag();
                     out.push(Finding {
                         rule: *index,
-                        start: m.start,
-                        end: m.end,
+                        start,
+                        end,
                         message,
                         parts,
                         edits,

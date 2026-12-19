@@ -36,6 +36,7 @@ match:
     inside:
       kind: call_expression
       has: { field: function, kind: member_expression, has: { field: property, regex: '^then$' } }
+at: "$LAST"
 message:
   what: "This `.then()` callback has a block body with no `return` and no `throw`, so it hands `undefined` to the next step (line $$LINE)"
   why: "The next link of the chain receives whatever the callback returns, so a callback that falls off its end passes `undefined` on; it is almost always a forgotten `return` before an inner promise, and the chain then runs ahead of work it should have waited for"

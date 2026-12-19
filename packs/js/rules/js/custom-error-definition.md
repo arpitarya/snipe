@@ -20,6 +20,7 @@ match:
   kind: class_declaration
   has: { field: name, regex: 'Error$', pattern: $N }
   not: { has: { kind: class_heritage, regex: 'Error\b' } }
+at: "$N"
 message:
   what: "The class `$N` is named like an error but does not extend `Error`"
   why: "Without `extends Error` the object has no stack trace and fails `instanceof Error`, so error handlers and logging miss it"

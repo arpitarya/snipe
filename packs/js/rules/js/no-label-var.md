@@ -20,6 +20,7 @@ match:
   kind: labeled_statement
   has: { field: label, pattern: $L }
   inside: { stopBy: end, kind: program, has: { stopBy: end, kind: variable_declarator, has: { field: name, pattern: $L } } }
+at: "$L"
 message:
   what: "The label `$L` has the same name as a variable declared in this file"
   why: "Labels and variables live in separate namespaces, so the shared name reads as one thing when it is two and a reader cannot tell which `$L` a `break` or a value refers to"

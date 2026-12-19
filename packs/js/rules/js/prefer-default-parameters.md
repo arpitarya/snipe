@@ -19,6 +19,7 @@ match:
   pattern: "function $N($P) { $P = $P || $D; $$$B }"
 constraints:
   P: { kind: identifier }
+at: "$N"
 message:
   what: "`$P` gets its fallback by reassignment at the top of `$N`"
   why: "The fallback is hidden in the body instead of the signature where callers look for it, and `||` replaces every falsy argument, not only a missing one"

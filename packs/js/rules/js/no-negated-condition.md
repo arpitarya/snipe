@@ -61,6 +61,7 @@ match:
     - has: { field: condition, kind: binary_expression, all: [{ pattern: "$LT3 != $RT3" }, { pattern: $NT3 }] }
     - has: { field: consequence, pattern: $CT3 }
     - has: { field: alternative, pattern: $AT3 }
+at: "$NI1"
 message:
   what: "The condition `$COND` is negated although the statement has an `else` branch"
   why: "`if (!a) x else y` reads as a double negative, where `if (a) y else x` says the same directly"

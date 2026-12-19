@@ -113,6 +113,7 @@ match:
     has: { field: function, regex: '\.(then|catch|finally)$', has: { field: property, pattern: $P } }
     all:
       - has: { field: arguments, has: { stopBy: end, matches: expect-call } }
+at: "$P"
 message:
   what: "A `.$P` callback calls `expect`, but its promise is neither awaited nor returned"
   why: "The test finishes before the callback runs, so its assertion is never counted and the test passes even if the assertion would have failed"

@@ -25,6 +25,7 @@ match:
     - pattern: "for (;;) { if ($D) break; $$$B }"
       not: { pattern: "for (;;) { if (!$C) break; $$$B }" }
       all: [{ pattern: $POS }]
+at: "$C"
 message:
   what: "An endless loop starts by breaking out on a condition (line $$LINE)"
   why: "The loop's exit hides inside the body as the first statement, so a reader sees `while (true)` and has to read on to learn when it stops"

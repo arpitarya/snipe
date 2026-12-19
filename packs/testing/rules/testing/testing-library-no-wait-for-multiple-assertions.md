@@ -109,6 +109,7 @@ match:
   kind: statement_block
   inside: { any: [{ kind: arrow_function }, { kind: function_expression }], inside: { kind: arguments, inside: { kind: call_expression, has: { field: function, regex: '^waitFor$' } } } }
   has: { kind: expression_statement, pattern: $EXTRA, has: { stopBy: end, matches: expect-call }, nthChild: { position: 2, ofRule: { kind: expression_statement, has: { stopBy: end, matches: expect-call } } } }
+at: "$EXTRA"
 message:
   what: "This `waitFor` callback holds more than one assertion; `$EXTRA` is the second"
   why: "`waitFor` retries the whole callback until it passes, so a slow assertion delays the others, and a failure reports only the last one that threw"

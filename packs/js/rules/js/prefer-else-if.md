@@ -29,6 +29,7 @@ constraints:
   X: { kind: identifier }
   A: { any: [{ kind: string }, { kind: number }] }
   B: { any: [{ kind: string }, { kind: number }] }
+at: "$B"
 message:
   what: "`if ($X === $B)` tests `$X` again straight after another `if` on `$X`"
   why: "Two separate `if` statements make the reader work out whether both cases can run, and the second test still runs after the first branch has matched"

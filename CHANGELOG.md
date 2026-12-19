@@ -11,6 +11,7 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 - **Found by its name (W-203, W-95):** at 0.7.0 the extension is first for "snipe lint" on the VS Code Marketplace, on Open VSX and in VSCodium; the repository is first on GitHub.
 - **Faster CI (W-126):** the Linux build is its own job, so the checks that need it start sooner.
 
+- **Findings cover less (W-202):** a rule can say which capture its finding covers, `at: $NAME`, and 65 rules now flag only the part that is wrong (the loop's iterable, the name, the argument) instead of the whole statement; the fix is unchanged. `snipe test` no longer warns about a finding when the `Do` only adds lines elsewhere.
 - **Every native rule explains itself too (W-201):** the 1,023 rules built in Rust now say why it matters and what fixing it does, beside the engine's own text for each finding. A `native:` rule's `message:` takes `why` and `after_fix` only, and does not load without them. `js/max-lines`, `js/jsdoc-type-formatting`, `js/prefer-get-or-insert-computed`, `react/no-context` and `react/error-boundaries` now name the line, type, value or call they flag.
 
 ## 0.7.0 — 2026-12-18

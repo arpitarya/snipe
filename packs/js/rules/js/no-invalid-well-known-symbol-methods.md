@@ -24,6 +24,7 @@ match:
     - all:
         - regex: '^async\s*\*'
         - has: { field: name, kind: computed_property_name, has: { kind: member_expression, regex: '^Symbol\.iterator$', pattern: $I } }
+at: "$D"
 message:
   what: "The `async` method `$N` is on a synchronous protocol symbol"
   why: "`Symbol.dispose` and `Symbol.iterator` are synchronous, so the protocol ignores the Promise an `async` method returns: cleanup runs late or iteration yields Promises"

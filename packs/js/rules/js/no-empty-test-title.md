@@ -28,6 +28,7 @@ match:
         nthChild: 1
         kind: string
         regex: ^.\s*.$
+at: "$T"
 message:
   what: "`$T` is called with an empty title"
   why: "The title is what a failing run prints, so with an empty one the report says nothing about which test failed or what it checked"

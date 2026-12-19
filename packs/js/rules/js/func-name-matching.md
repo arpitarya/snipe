@@ -27,6 +27,7 @@ match:
       has: { field: key, pattern: $BINDING }
       all: [{ has: { field: value, kind: function_expression, has: { field: name, kind: identifier, pattern: $FN } } }]
       not: { pattern: { context: "({ $X: function $X($$$P) { $$$S } })", selector: pair } }
+at: "$BINDING"
 message:
   what: "`$BINDING` is assigned a function expression named `$FN`"
   why: "A stack trace shows the function's own name, not the variable's, so a name that differs from the binding sends the reader to something they cannot search for"

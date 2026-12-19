@@ -365,6 +365,7 @@ That's 34 rules: 9 auto, 11 suggest and 14 manual. **33 ship today** (all but `m
 
 - **Built 2026-12-18.** The migration switch `PLAIN_MESSAGES_ALLOWED` is `false`: a plain-string `message:` no longer loads, and all 1,952 pattern, graph and target rules of the 27 packs carry `what`/`why`/`after_fix` ([L12](0014_LAW-12-every-message-explains-itself.md)). The 1,023 `native:` rules are not yet on three parts. (W-201, 2026-12-18)
 - **Built 2026-12-19.** `Message::Plain` and `PLAIN_MESSAGES_ALLOWED` are deleted. A `native:` rule's `message:` carries `why` and `after_fix` and the engine's text is its `what` ([SR-RULE-FORMAT](0112_rule-format.md) decision 3); all 1,023 native rules of the packs carry them. (W-201, 2026-12-19)
+- **Built 2026-12-19.** 65 pack rules name the capture their finding covers with `at:` ([SR-RULE-FORMAT](0112_rule-format.md) decision 3g, [L13](0015_LAW-13-flag-the-smallest-span.md)). (W-202, 2026-12-19)
 
 ### Alternatives considered
 

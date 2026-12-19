@@ -39,6 +39,7 @@ match:
             any:
               - { pattern: $I++, all: [{ pattern: $POSTINC }] }
               - { pattern: ++$I, all: [{ pattern: $PREINC }] }
+at: "$POSTDEC"
 message:
   what: "The counter `$I` moves away from the condition that ends this `for` loop"
   why: "A counter that moves the wrong way never meets the end condition, so the loop never ends and the program hangs or runs out of memory"

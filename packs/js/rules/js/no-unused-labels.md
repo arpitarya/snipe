@@ -25,6 +25,7 @@ match:
     has:
       stopBy: end
       any: [{ pattern: "break $L;" }, { pattern: "continue $L;" }]
+at: "$L"
 message:
   what: "The label `$L` is not the target of any `break` or `continue`"
   why: "An unused label is left over from a refactor and makes the reader look for a jump that is not there"

@@ -20,6 +20,7 @@ match:
   all:
     - has: { field: name, kind: identifier, pattern: $NAME }
     - has: { field: body, pattern: $BODY }
+at: "$NAME"
 message:
   what: "`module $NAME` uses the old spelling of a namespace"
   why: "`module Foo {}` is the old spelling and is easy to confuse with an external module declaration such as `declare module \"x\"`"

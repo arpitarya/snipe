@@ -38,6 +38,7 @@ constraints:
   A: { matches: path }
   C: { matches: path }
   M: { regex: '^(keys|values|entries)$' }
+at: "$X"
 message:
   what: "The loop iterates `$SRC`, an empty fallback for a source that may be missing"
   why: "The `if (source)` guard says the source may be missing; the fallback hides that inside the loop header and builds a throwaway empty array or object"
