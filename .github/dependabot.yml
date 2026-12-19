@@ -1,0 +1,17 @@
+# Dependabot version updates: one weekly PR that bumps the GitHub Actions the
+# workflows use. Action versions aren't pinned in SR-LAW-11 (D-30..D-32 ratify
+# the actions, not their versions), so a bump leaves no record stale.
+# Crate, npm and Python pins live in SR-LAW-11's ledger and are bumped by hand
+# with the record edited in the same change, so they are left out here.
+# Security updates for every ecosystem are on in the repo's settings.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
