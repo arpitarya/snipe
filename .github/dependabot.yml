@@ -1,0 +1,55 @@
+# Dependabot version updates, weekly, one grouped PR per ecosystem.
+#
+# GitHub Actions: SR-LAW-11 ratifies the actions (D-30..D-32), not their
+# versions, so an action bump leaves no record stale and may merge on green CI.
+#
+# Cargo, npm and pip: SR-LAW-11's ledger records these pins. A bump PR from
+# here is NOT ready to merge as opened: the record has to be edited in the same
+# PR (L0), and a bump that adds a transitive package or a new major needs the
+# decider's ratification first (L11 decision 4). CI's dependencies test fails
+# on the second case; the first is on the person merging.
+#
+# Not covered here, because a scheduled job of snipe's own already bumps them:
+# fux (root pyproject.toml / uv.lock, fux-bump.yml) and TypeScript
+# (fixtures/types, typescript-bump.yml).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      cargo:
+        patterns: ["*"]
+    commit-message:
+      prefix: deps
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: npm
+    directory: /packaging/vscode
+    schedule:
+      interval: weekly
+    groups:
+      vscode:
+        patterns: ["*"]
+    commit-message:
+      prefix: deps
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: pip
+    directory: /packaging/python
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+    open-pull-requests-limit: 3

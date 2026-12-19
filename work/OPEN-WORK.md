@@ -28,9 +28,11 @@ here. Read that record before changing anything below it.
 
 ---
 
-## Open items (9)
+## Open items (10)
 
-### build (6)
+### build (7)
+
+🟢 **W-209** `agent` `snipe/no-rules` says "no rule pack is configured" when the packs are installed but every rule is `preview`; say to set `preview = true`, and say it too when only some rules are skipped. Filed by Arpit (Claude project voice). [detail](open/W-209-say-preview-is-off.md)
 
 
 🟢 **W-202** `agent` `at:` built 12-19, 65 rules narrowed; range warnings 807 → 474. Left: 48 rules need a capture, 87 natives, 3 graph; 62 in-token rules need a design. Then the check fails. Filed by Arpit (Cowork). [detail](open/W-202-flag-the-smallest-span.md)

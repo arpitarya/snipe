@@ -24,13 +24,25 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
-## 2026-12-19 — the green items: W-105, W-208, W-126, W-95, W-203, W-201  ·  Claude project thread (Opus 5.5)
+## 2026-12-19 — the green items: W-105, W-208, W-126, W-95, W-203, W-201, W-202, W-204, W-205  ·  Claude project thread (Opus 5.5)
 
 - **Asked:** *"there are multiple work items that are in green. Let's go ahead and implement everything. And for the research one, let's research and tell me whether now it ranks up or not."* (voice); *"keep merging the PRs. If every check goes through, just keep merging them."*
 - **Done:** W-105 re-pinned to TypeScript 7.1.2 (PR #12 merged). W-208's four data packages built into `package.py` and `publish.yml`. W-126 step 7: `build linux-x64-gnu` its own job through the composite action `.github/actions/build-wheel`. W-95 proven on Open VSX and VSCodium's gallery, closed by the decider's card. W-203: searches re-run at 0.7.0, #1 for "snipe lint" on the Marketplace and GitHub, closed. W-201: the 1,023 native rules carry `why`/`after_fix`, the plain form is deleted, five natives name the spot; closed. All on PR #15.
 - **Decided / left open:** W-203 was picked from `research` on the decider's own ask (rule 37a yields to it). The domain verification and social image stay his by hand.
 - **Mistakes:** none so far. `snipe-cli --test targets` fails on this machine before and after W-201; not caused by it.
-- **Next:** merge PR #15 when green, then W-202.
+- **Later the same session:** W-202 in part (`at:` built, 65 rules narrowed, warnings 807 → 474), W-204 closed (`js_flow` and `js/no-multiple-promise-resolver-calls`), W-205 step 1 (`PyClass` methods). W-102's spend put to Arpit on a card.
+- **Next:** merge PR #15 when green, then W-205 step 2; W-206 needs its own session (1M-file runs).
+
+---
+
+## 2026-12-19 — snipe config examples per repo shape; W-209 filed (preview-off message)  ·  Claude project thread (Opus 5.5)
+
+- **Asked:** *"in snipe extension how does the snipe finding extension work how can it be configured"*, then *"give me examples of configuration based on diff diff kind of repo and the stures"*, then (voice) *"That is a bug. It should say that okay, you need to turn on preview."*
+- **Done:** explained the extension from SR-EDITOR (chat). Wrote six config examples (React app, Next.js, FastAPI, TS library, JS workspace monorepo, React + Django), each loaded and run with the published 0.7.0 packages. Found that nearly every pack rule is `preview`, so a config without `preview = true` lints nothing and says `snipe/no-rules`. Filed W-209 (🟢 agent, build).
+- **Decided / left open:** Arpit ruled the message a bug. Left open for the decider: whether `snipe init` should write `preview = true`, or rules be promoted to stable (W-209 hazards).
+- **Mistakes:** none.
+- **Next:** build W-209.
+
 ---
 
 ## 2026-12-18 — OPEN-WORK brought up to date: TypeScript 7.1 GA, the 0.7.0 release gate  ·  Claude project thread (Opus 5.5)
