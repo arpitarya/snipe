@@ -24,6 +24,8 @@ here. Read that record before changing anything below it.
 |---|---|
 | 🔴 **W-208** the four data packages (`browsers`, `polyfills`, `confusables`, `python-deprecations`) are built into every release from now on, but npm and PyPI have never seen the names. When you cut the next release (0.7.1): publish `npm/snipelint-data-*.tgz` once by hand and run `npm-trust.sh`, and add the four PyPI pending publishers one at a time — the steps are in RELEASING.md §*The four data packages*. Recommended: do it with 0.7.1. [detail](open/W-208-publish-data-packages.md) | 2026-12-18 |
 | ↳ **blocks:** nothing else in the queue | |
+| 🔴 **W-95** the extension is on the Marketplace and Open VSX at 0.7.0 for all eight platforms, and VSCodium's gallery returns it first for "snipe lint". Left is a hand install in a clean VSCodium with diagnostics and fix-on-save checked. Close W-95 on the evidence, or keep it for that check? Recommended: close it. [detail](open/W-95-publish-vscode-extension.md) | 2026-10-27 |
+| ↳ **blocks:** nothing else in the queue | |
 
 
 
@@ -57,7 +59,7 @@ here. Read that record before changing anything below it.
 
 🔴 **W-208** `arpit` Data packages built into every release (12-19); you first-publish the four names with the next release. Split from W-142. Filed by Arpit (Cowork). [detail](open/W-208-publish-data-packages.md)
 
-🟢 **W-95** `agent` VS Code extension: Marketplace live (0.4.0); Open VSX by trusted publishing in `publish.yml` since 11-05, proven by the next release. Left: a VSCodium install after it (Open VSX's darwin-arm64 is 0.3.0). Filed by Arpit (Cowork). [detail](open/W-95-publish-vscode-extension.md)
+🔴 **W-95** `arpit` VS Code extension: Marketplace and Open VSX both at 0.7.0 on all eight platforms (trusted publishing proven 12-18); VSCodium's gallery finds it first. Close it, or check VSCodium by hand. Filed by Arpit (Cowork). [detail](open/W-95-publish-vscode-extension.md)
 
 
 ### cleanup (0)

@@ -5,9 +5,9 @@ description: "Arpit, 2026-10-27 (W-36 gap G2): the VS Code extension on the Visu
 item: W-95
 filed: 2026-10-27
 filed_by: "Arpit (Cowork, Opus 5.5)"
-updated: 2026-11-05
-updated_by: "Claude Code (Opus 5.5)"
-ball: agent
+updated: 2026-12-19
+updated_by: "Claude project thread (Opus 5.5): Open VSX trusted publishing proven by 0.7.0; VSCodium's gallery serves it"
+ball: arpit
 ---
 
 # W-95 — The editor extension on both stores
@@ -111,6 +111,12 @@ Why: Biome, Ruff and oxc each ship first-party extensions (VS Code, Zed, JetBrai
 **Listed, 2026-10-29 (checked 23:30 IST, Cowork):** Arpit published `snipe.snipe-vscode` by hand — the Marketplace answers *"snipe - Rules for AI Agents: Lint, Format, Spell"*, flags `validated, public, preview`, first published 2026-10-29 16:46 UTC (22:16 IST); its page is <https://marketplace.visualstudio.com/items?itemName=snipe.snipe-vscode>. **Only one of eight platforms is there: 0.3.0 `darwin-arm64`** — VS Code on Windows, Linux and Intel Macs finds no build to install. Left: the other seven (the next release's `publish.yml` job, or by hand with *Update* from `dist/vscode/`), then Open VSX (W-117), README/USAGE's install line.
 
 **Published by CI, 2026-10-30:** v0.4.0's `publish.yml` (40932853880) uploaded all eight `snipe-vscode-<platform>-0.4.0.vsix` to the Marketplace by trusted publishing (✓ each); Open VSX skipped, no `OVSX_PAT` (W-117).
+
+## Proven 2026-12-19 (Claude project thread, from Arpit's Chrome)
+
+- **Open VSX by trusted publishing works:** 0.7.0's `publish.yml` (2026-12-18 04:08 UTC) put all eight platforms on open-vsx.org at **0.7.0** (`GET /api/snipe/snipe-vscode/<platform>` for `darwin-arm64`, `darwin-x64`, `linux-x64`, `linux-arm64`, `alpine-x64`, `alpine-arm64`, `win32-x64`, `win32-arm64`). The 0.3.0-on-darwin-arm64 gap of 11-05 is gone.
+- **VSCodium's gallery finds it:** Open VSX's VS Code gallery endpoint (`POST /vscode/gallery/extensionquery`, what VSCodium's extension view calls, filtered to `Microsoft.VisualStudio.Code`) answers `snipe lint` with `snipe.snipe-vscode` **first**, 0.7.0 on all eight platforms, and its darwin-arm64 `.vsix` downloads (HTTP 200, 15 326 792 bytes, a zip). Open VSX's own search ranks it first too.
+- **Not done:** a person installing it in a clean VSCodium and watching diagnostics and fix-on-save in the window. No VSCodium can be driven from the cloud session (open-vsx.org is outside its proxy). **For the decider:** close W-95 on this evidence (recommended), or keep it for that check by hand.
 
 ## Left
 
