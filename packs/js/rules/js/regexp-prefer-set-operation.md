@@ -14,6 +14,9 @@ Under the `v` flag, `(?!a)\w` is written `[\w--a]`.
 
 ```snipe
 native: js/regexp-prefer-set-operation
+message:
+  why: "One class says it, without a lookaround"
+  after_fix: "The lookahead before the class is a set subtraction, so the pattern says which characters it matches"
 ```
 
 ## Examples

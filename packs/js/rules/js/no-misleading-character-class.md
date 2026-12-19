@@ -18,6 +18,9 @@ the pair.
 
 ```snipe
 native: js/no-misleading-character-class
+message:
+  why: "A class matches one code point at a time, so `[👍🏻]` matches the thumb or the tone, never the pair"
+  after_fix: "The character made of several code points is matched as one, so the class matches what it shows"
 ```
 
 ## How to fix

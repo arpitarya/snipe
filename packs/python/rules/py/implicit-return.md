@@ -15,6 +15,9 @@ A function with a `return` of a value other than `None` does not fall off its en
 
 ```snipe
 native: py/implicit-return
+message:
+  why: "A function that returns a value on some paths and silently returns `None` on others is easy to misread; the explicit `return None` says it is on purpose"
+  after_fix: "The function ends with an explicit `return`, so it says what it returns on every path"
 ```
 
 ## Examples

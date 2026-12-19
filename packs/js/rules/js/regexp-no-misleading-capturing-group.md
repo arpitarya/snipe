@@ -15,6 +15,9 @@ A capturing group whose first element is optional isn't right after a greedy qua
 
 ```snipe
 native: js/regexp-no-misleading-capturing-group
+message:
+  why: "The group looks like it captures digits; it never does"
+  after_fix: "The quantifier before the group no longer swallows its start, so the group captures what it seems to"
 ```
 
 ## How to fix

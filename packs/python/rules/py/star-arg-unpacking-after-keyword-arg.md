@@ -16,6 +16,9 @@ In a call, `*args` comes before keyword arguments.
 
 ```snipe
 native: py/star-arg-unpacking-after-keyword-arg
+message:
+  why: "`f(x=1, *args)` fills positions before `x`, which reads backwards and can raise `TypeError` for a duplicate argument"
+  after_fix: "`*args` comes before the keyword arguments, so the call reads in the order Python passes them"
 ```
 
 ## How to fix

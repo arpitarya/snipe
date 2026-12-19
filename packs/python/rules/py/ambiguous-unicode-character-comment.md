@@ -20,6 +20,9 @@ A character is reported when Unicode lists it as easy to mistake for one ASCII c
 
 ```snipe
 native: py/ambiguous-unicode-character-comment
+message:
+  why: "A comment that names a variable with a lookalike letter is not found by a search for the name, and a curly quote or a no-break space in a commented-out line breaks it the day it is uncommented"
+  after_fix: "The lookalike character is its ASCII twin, so the comment reads and searches as it looks"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/at-root-no-redundant
+message:
+  why: "It does nothing there"
+  after_fix: "The redundant `@at-root` is gone; the output does not change"
 ```
 
 ## Examples

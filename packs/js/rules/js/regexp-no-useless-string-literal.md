@@ -14,6 +14,9 @@ Under the `v` flag, a `\q{…}` string of one character is written in the class 
 
 ```snipe
 native: js/regexp-no-useless-string-literal
+message:
+  why: "The string literal adds nothing"
+  after_fix: "The string literal of single characters is plain characters in the class; what matches does not change"
 ```
 
 ## Examples

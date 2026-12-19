@@ -16,6 +16,9 @@ A `var` is hoisted to its function, but code that uses it outside the block it i
 
 ```snipe
 native: js/block-scoped-var
+message:
+  why: "Code that relies on hoisting out of a block reads as a mistake and breaks when the `var` becomes `let`"
+  after_fix: "The variable is declared in the scope where it is used, so reading it no longer depends on `var` hoisting"
 ```
 
 ## How to fix

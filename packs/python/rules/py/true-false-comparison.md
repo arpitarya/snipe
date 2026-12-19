@@ -15,6 +15,9 @@ A condition tests a value directly (`if ready:`, `if not ready:`) instead of com
 
 ```snipe
 native: py/true-false-comparison
+message:
+  why: "`== True` is noise and is false for truthy values that aren't exactly `True`"
+  after_fix: "The value is tested directly, so the test no longer depends on it being exactly `True` or `False`"
 ```
 
 ## Examples

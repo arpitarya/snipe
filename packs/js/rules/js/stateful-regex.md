@@ -16,6 +16,9 @@ Three shapes are reported. A regular expression with both `g` and `y` (literal o
 
 ```snipe
 native: js/stateful-regex
+message:
+  why: "A global expression remembers where its last match ended; code that forgets this skips matches or loops forever"
+  after_fix: "The global regular expression no longer carries `lastIndex` between uses, so every test sees the whole string"
 ```
 
 ## How to fix

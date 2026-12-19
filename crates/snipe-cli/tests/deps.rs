@@ -213,7 +213,7 @@ fn refresh_writes_a_sorted_snapshot_and_check_reads_it() {
         .as_array()
         .unwrap()
         .iter()
-        .map(|d| (d["file"].as_str().unwrap().to_owned(), d["severity"].as_str().unwrap().to_owned(), d["message"].as_str().unwrap().to_owned()))
+        .map(|d| (d["file"].as_str().unwrap().to_owned(), d["severity"].as_str().unwrap().to_owned(), d["what"].as_str().unwrap().to_owned()))
         .collect();
     let want = [
         ("package.json", "warn", "`react` ^18.3.1 — installed 18.3.1, latest 19.2.0 (major)"),

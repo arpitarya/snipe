@@ -15,6 +15,9 @@ A plain string literal has `{name}` placeholders and every simple name in them i
 
 ```snipe
 native: py/missing-f-string-syntax
+message:
+  why: "The placeholders print as written instead of being filled"
+  after_fix: "The string is an f-string, so the names in braces are replaced by their values"
 ```
 
 ## How to fix

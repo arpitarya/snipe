@@ -18,6 +18,9 @@ Every `<script src>` and `<link rel="stylesheet">` (and `modulepreload`, and `pr
 
 ```snipe
 native: html/require-sri
+message:
+  why: "Subresource Integrity makes the browser refuse a file that changed on the CDN or in transit"
+  after_fix: "The script or stylesheet carries an integrity hash, so a changed or tampered file is refused instead of run"
 ```
 
 ## How to fix

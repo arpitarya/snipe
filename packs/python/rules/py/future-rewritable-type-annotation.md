@@ -15,6 +15,9 @@ A parameter, a return type or a variable outside a function is annotated with a 
 
 ```snipe
 native: py/future-rewritable-type-annotation
+message:
+  why: "With the import, annotations are not evaluated, so the shorter built-in forms work on the older version and the `typing` import can go"
+  after_fix: "The `__future__` import is added, so the annotation can drop `typing` and use the builtin syntax"
 ```
 
 ## How to fix

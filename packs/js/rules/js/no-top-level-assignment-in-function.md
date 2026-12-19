@@ -16,6 +16,9 @@ A variable declared at the top of a module (an import included) is not assigned,
 
 ```snipe
 native: js/no-top-level-assignment-in-function
+message:
+  why: "A function that rewrites module state hides a dependency between its callers and makes the module's behaviour depend on the order its functions are called in"
+  after_fix: "The function returns the new value and the caller assigns it, so the module's state changes in plain sight"
 ```
 
 ## How to fix

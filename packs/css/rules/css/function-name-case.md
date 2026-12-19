@@ -14,6 +14,9 @@ A function name is written in lower case (`rgb()`, not `RGB()`); the camel-case 
 
 ```snipe
 native: css/function-name-case
+message:
+  why: "One case is easier to search for"
+  after_fix: "The function name is in lower case, like the rest of the stylesheet; nothing it does changes"
 ```
 
 ## Examples

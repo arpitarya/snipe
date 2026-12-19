@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: py/invalid-format-index
+message:
+  why: "`'{0[1]}'.format('a')` raises `IndexError` or `TypeError` when the line runs"
+  after_fix: "The field indexes something the value has, so `.format` no longer raises `IndexError` or `KeyError`"
 ```
 
 ## How to fix

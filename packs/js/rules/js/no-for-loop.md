@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-for-loop
+message:
+  why: "`for…of` says the loop visits each item, with no index to get wrong"
+  after_fix: "The index loop is a `for…of`, so it cannot go out of bounds or skip an element"
 ```
 
 ## Examples

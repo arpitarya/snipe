@@ -17,6 +17,9 @@ Query v5: "Rename `cacheTime` to `gcTime`" and "The `useErrorBoundary` option ha
 
 ```snipe
 native: tanstack-query/no-renamed-v4-options
+message:
+  why: "v5 reads only the new names, so an option under its v4 name does nothing. *Migrating to TanStack Query v5: \"Rename `cacheTime` to `gcTime`\" and \"The `useErrorBoundary` option has been renamed to `throwOnError`\".*"
+  after_fix: "The option uses its v5 name, so TanStack Query reads it instead of ignoring it"
 ```
 
 ## How to fix

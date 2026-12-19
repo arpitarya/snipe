@@ -15,6 +15,9 @@ Every block tag is one the plugin's default (TypeScript) mode knows — JSDoc's,
 
 ```snipe
 native: js/jsdoc-check-tag-names
+message:
+  why: "A misspelt tag is silently dropped by documentation tools, and two spellings of one tag make a codebase's docs hard to search"
+  after_fix: "The tag is written its preferred way, so every JSDoc tool reads it; the documentation does not change"
 ```
 
 ## How to fix

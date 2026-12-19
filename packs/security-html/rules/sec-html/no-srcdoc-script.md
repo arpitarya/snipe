@@ -16,6 +16,9 @@ An `<iframe srcdoc>` does not contain a `<script>`, an event handler or a `javas
 
 ```snipe
 native: sec-html/no-srcdoc-script
+message:
+  why: "`srcdoc` content runs with the origin of the page that holds it unless the iframe is sandboxed, so script in it is script in the page"
+  after_fix: "The document loads from its own file, so script no longer runs from an attribute's contents"
 ```
 
 ## How to fix

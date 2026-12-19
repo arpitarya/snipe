@@ -14,6 +14,9 @@ A colour is written as a hex value, not by name: `red` is `#ff0000`.
 
 ```snipe
 native: css/color-named
+message:
+  why: "Names hide the exact value, and some are surprising (`darkgray` is lighter than `gray`)"
+  after_fix: "The named colour is written as a value instead, as the project asks; the colour does not change"
 ```
 
 ## Examples

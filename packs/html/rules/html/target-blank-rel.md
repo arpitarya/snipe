@@ -13,6 +13,9 @@ An `<a>` or `<area>` with `target="_blank"` and an `href` (or a `<form>` with an
 
 ```snipe
 native: html/target-blank-rel
+message:
+  why: "Without it, older browsers give the opened page a handle on this one (`window.opener`), which it can use to redirect it"
+  after_fix: "The link sets `rel=\"noopener\"`, so the opened page cannot reach back through `window.opener`"
 ```
 
 ## Examples

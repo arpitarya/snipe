@@ -15,6 +15,9 @@ In one `a && b && …` chain, a comparison is redundant when an earlier one alre
 
 ```snipe
 native: js/no-redundant-comparison
+message:
+  why: "A comparison that can't change the result is noise, and often a sign that a different variable was meant"
+  after_fix: "The comparison already decided earlier in the chain is gone; the result does not change"
 ```
 
 ## Examples

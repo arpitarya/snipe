@@ -15,6 +15,9 @@ A class, id or attribute selector isn't joined to a type selector: `a.link` is `
 
 ```snipe
 native: css/selector-no-qualifying-type
+message:
+  why: "The type adds specificity and ties the style to one element"
+  after_fix: "The type selector is gone, so the class, id or attribute alone selects the element and the specificity drops"
 ```
 
 ## How to fix

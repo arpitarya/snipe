@@ -18,6 +18,9 @@ A document has one top-level heading, its title. Every later level-1 heading is 
 
 ```snipe
 native: md/single-h1
+message:
+  why: "The level-1 heading names the document; a second one splits the outline in two and gives the page two titles"
+  after_fix: "The document has one level-1 heading, its title, so its outline has one root"
 ```
 
 ## How to fix

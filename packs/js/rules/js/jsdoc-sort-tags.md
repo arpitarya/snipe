@@ -14,6 +14,9 @@ The tags of a block follow the plugin's default sequence — `@summary`, `@modul
 
 ```snipe
 native: js/jsdoc-sort-tags
+message:
+  why: "A fixed order makes a block's `@param`s, return and notes easy to find, and keeps two authors' blocks the same shape"
+  after_fix: "The tags are in the prescribed order, so each block reads the same way; the content does not change"
 ```
 
 ## How to fix

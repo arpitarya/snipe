@@ -15,6 +15,9 @@ Inside `calc()` and the other math functions, `+` and `-` have whitespace on bot
 
 ```snipe
 native: css/function-calc-no-unspaced-operator
+message:
+  why: "Without the spaces `-10px` reads as a negative number and `100%-10px` as one token, so the expression is invalid and the declaration is dropped"
+  after_fix: "`+` and `-` have spaces around them, so the browser parses the expression as maths instead of rejecting the whole value"
 ```
 
 ## Examples

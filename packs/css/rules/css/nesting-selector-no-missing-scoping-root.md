@@ -16,6 +16,9 @@ The nesting selector `&` is used only inside a style rule (or under `@scope`), w
 
 ```snipe
 native: css/nesting-selector-no-missing-scoping-root
+message:
+  why: "At the top level `&` matches the root element, which is almost never what was meant"
+  after_fix: "`&` sits in a rule it can refer to, so the selector matches what was meant instead of `:scope`"
 ```
 
 ## How to fix

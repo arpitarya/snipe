@@ -16,6 +16,9 @@ Functions aren't named `l`, `O` or `I`.
 
 ```snipe
 native: py/ambiguous-function-name
+message:
+  why: "In many fonts they are indistinguishable from `1` and `0`"
+  after_fix: "The function has a name that cannot be misread as `1` or `0`, everywhere it is called"
 ```
 
 ## How to fix

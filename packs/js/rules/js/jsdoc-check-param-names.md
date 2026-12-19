@@ -16,6 +16,9 @@ The `@param` tags of a block name the function's parameters, in order: a tag wit
 
 ```snipe
 native: js/jsdoc-check-param-names
+message:
+  why: "A `@param` that names no parameter is stale documentation, usually left from a rename, and tools that read the block show the wrong signature"
+  after_fix: "Each `@param` names a real parameter, so the documentation describes the function as it is"
 ```
 
 ## How to fix

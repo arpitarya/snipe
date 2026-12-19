@@ -16,6 +16,9 @@ In an `async def`, a call `client.get(...)` (or `post`, `put`, `delete`, `head`,
 
 ```snipe
 native: py/blocking-http-call-httpx-in-async-function
+message:
+  why: "The call blocks the event loop for the length of the request"
+  after_fix: "The call uses `httpx.AsyncClient`, so it no longer blocks the event loop while it waits"
 ```
 
 ## How to fix

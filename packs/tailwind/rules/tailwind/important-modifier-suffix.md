@@ -14,6 +14,9 @@ A class marked important writes `!` at its end — `p-4!`, `md:p-4!` — as Tail
 
 ```snipe
 native: tailwind/important-modifier-suffix
+message:
+  why: "v4 reads both, but one spelling keeps searches and reviews simple, and the leading form is deprecated in v4"
+  after_fix: "The important modifier comes last, the current syntax; the styles do not change"
 ```
 
 ## How to fix

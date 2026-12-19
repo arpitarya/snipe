@@ -17,6 +17,9 @@ A call that resolves to `os.execl`, `execle`, `execlp`, `execlpe`, `execv`, `exe
 
 ```snipe
 native: sec-py/start-process-with-no-shell
+message:
+  why: "A process started with a value the program did not write runs whatever that value names. The `os` functions have no shell to inject into, so the risk is the program or the arguments an attacker can choose (CWE-78)"
+  after_fix: "The program and every argument are fixed or validated, so input can no longer choose what runs"
 ```
 
 ## How to fix

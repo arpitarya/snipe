@@ -30,6 +30,9 @@ warn_days      = 14      # warn this many days before the expiry
 
 ```snipe
 native: js/skipped-test
+message:
+  why: "A skipped test is a check that is switched off, and nothing shows it. A reason says why, an expiry makes it come back for review on a day somebody agreed to, and a failing skip on that day is how it gets turned on again instead of staying off for years"
+  after_fix: "The skipped test says why and until when, so it is not forgotten"
 ```
 
 ## How to fix

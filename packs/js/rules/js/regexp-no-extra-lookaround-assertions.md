@@ -14,6 +14,9 @@ A lookahead that ends with a lookahead, or a lookbehind that starts with a lookb
 
 ```snipe
 native: js/regexp-no-extra-lookaround-assertions
+message:
+  why: "The inner assertion adds nothing but brackets"
+  after_fix: "The nested lookaround is merged into its parent; what matches does not change"
 ```
 
 ## Examples

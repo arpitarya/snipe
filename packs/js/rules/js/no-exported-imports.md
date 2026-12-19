@@ -16,6 +16,9 @@ A name brought in by `import` and then listed in `export { … }` (no `from`) is
 
 ```snipe
 native: js/no-exported-imports
+message:
+  why: "`export … from` says in one statement that the module only passes the name on, and it does not add a local binding that nothing reads"
+  after_fix: "The import is re-exported in one statement, so where the name comes from is clear"
 ```
 
 ## How to fix

@@ -207,7 +207,8 @@ jsdoc_rule!(TypeFormatting, "js/jsdoc-type-formatting", |n, b, ctx, out| {
             msg = "Must have no initial spacing".to_owned();
         }
         let edits = if fix { vec![TextEdit::new(t.type_start, t.type_end, canonical)] } else { vec![] };
-        out.push(find(t.type_start, t.type_end, msg, edits));
+        // L12: name the type as written, so two findings never read the same.
+        out.push(find(t.type_start, t.type_end, format!("`{{{text}}}`: {msg}"), edits));
     }
 });
 

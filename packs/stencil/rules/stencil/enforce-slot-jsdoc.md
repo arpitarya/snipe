@@ -19,6 +19,9 @@ tag hides a slot from its users, and a stale one promises a slot that isn't ther
 
 ```snipe
 native: stencil/enforce-slot-jsdoc
+message:
+  why: "Stencil builds the component's documentation and editor hints from these tags, so a missing tag hides a slot from its users, and a stale one promises a slot that isn't there"
+  after_fix: "Every slot and its `@slot` tag match, so the generated docs list the slots the component renders"
 ```
 
 ## How to fix

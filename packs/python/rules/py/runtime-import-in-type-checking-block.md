@@ -15,6 +15,9 @@ A name imported inside a module-level `if TYPE_CHECKING:` block is used somewher
 
 ```snipe
 native: py/runtime-import-in-type-checking-block
+message:
+  why: "At run time the name does not exist, and the code fails with a `NameError`"
+  after_fix: "The name used at run time is imported for real, so the code no longer raises `NameError` when it runs"
 ```
 
 ## Examples

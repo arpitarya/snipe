@@ -19,7 +19,7 @@ pub use fix_ladder::{FixStats, fix_stats_text};
 pub use engine_rules::{ENGINE_RULES, EngineRule, TEST_RULES, TESTS_PRESET, engine_fix_exception, engine_rule};
 pub use pack::{ExtendsSpec, FIRST_PARTY_NAMESPACES, FIRST_PARTY_PACKS, FIRST_PARTY_PROVIDERS, read_manifest, FirstPartyPack, PackManifest, Preset, RulePack, first_party, first_party_npm, first_party_pypi, load_pack, keep_packs_from_first_load, load_pack_cached, load_pack_from, load_rules_dir, namespace_pack};
 pub use rule::{
-    Message, PLAIN_MESSAGES_ALLOWED,
+    Message,
     Block, BlockKind, Case, Example, ExampleKind, FindingTarget, FixTarget, Json, KNOWN_SKILLS, OnDemand, LanguageExamples, OptionSpec, RESERVED_NAMESPACES,
     OWASP_TOP_10_2025, RuleFile, SECURITY_NAMESPACES, Scope, Security, SecuritySeverity, Snippet, Stability, parse_cases, parse_rule,
 };

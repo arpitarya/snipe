@@ -14,6 +14,9 @@ The line of dashes under a NumPy-style section name comes on the next line, not 
 
 ```snipe
 native: py/missing-section-underline-after-name
+message:
+  why: "Parsers look for the underline on the line right under the name"
+  after_fix: "The underline follows its name directly, so doc tools recognise the section"
 ```
 
 ## Examples

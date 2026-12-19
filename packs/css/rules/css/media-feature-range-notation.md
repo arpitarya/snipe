@@ -14,6 +14,9 @@ Range media features use the comparison syntax, `(width >= 600px)`, not `min-` a
 
 ```snipe
 native: css/media-feature-range-notation
+message:
+  why: "Comparisons read like the condition they express, and can state exclusive bounds"
+  after_fix: "The media feature is written in the range syntax; which screens match does not change"
 ```
 
 ## Examples

@@ -18,6 +18,9 @@ The bit is read from the file's mode (`FileContext::is_executable`, SR-ARCHITECT
 
 ```snipe
 native: py/shebang-not-executable
+message:
+  why: "A shebang is read only when the file is run directly, which needs the executable bit; without it the line does nothing and misleads the reader"
+  after_fix: "The file with a shebang is executable, so it runs as the command it says it is"
 ```
 
 ## How to fix

@@ -24,6 +24,9 @@ team that has settled on props or a store keeps one way of passing data.
 
 ```snipe
 native: react/no-context
+message:
+  why: "Context hides where a value comes from and re-renders every consumer when it changes; a team that has settled on props or a store keeps one way of passing data"
+  after_fix: "The value is passed another way, as the project asks, so the component's inputs are explicit"
 ```
 
 ## How to fix

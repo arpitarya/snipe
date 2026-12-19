@@ -18,6 +18,9 @@ A class name matches `pattern`, kebab-case by default.
 
 ```snipe
 native: html/class-pattern
+message:
+  why: "Consistent names are predictable"
+  after_fix: "The class follows the project's pattern, renamed in the CSS and scripts that use it too"
 ```
 
 ## How to fix

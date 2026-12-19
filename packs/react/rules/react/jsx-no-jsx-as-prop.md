@@ -16,6 +16,9 @@ A component's prop isn't a JSX element written in place: `<Card icon={<Star />} 
 
 ```snipe
 native: react/jsx-no-jsx-as-prop
+message:
+  why: "It is a new element every render, so the child always re-renders"
+  after_fix: "The element is hoisted or memoised, so the child no longer re-renders on every render of the parent"
 ```
 
 ## How to fix

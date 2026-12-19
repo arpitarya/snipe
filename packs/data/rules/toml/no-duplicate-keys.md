@@ -15,6 +15,9 @@ A key is defined once in its table, and a `[table]` header appears once. That co
 
 ```snipe
 native: toml/no-duplicate-keys
+message:
+  why: "TOML forbids defining a key or table twice and conforming parsers refuse the file, so the mistake breaks every tool that reads it"
+  after_fix: "The key or table is defined once, so the file parses; TOML parsers refuse a duplicate"
 ```
 
 ## How to fix

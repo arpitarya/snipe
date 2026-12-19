@@ -17,6 +17,9 @@ since: 0.3.0
 
 ```snipe
 native: deps/stale-snapshot
+message:
+  why: "An old snapshot hides every release since it was written, so `deps/outdated` says a dependency is current when it isn't"
+  after_fix: "The snapshot is current, so the outdated, vulnerability and licence checks judge today's registries, not last month's"
 ```
 
 ## How to fix

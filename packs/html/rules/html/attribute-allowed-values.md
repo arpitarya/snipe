@@ -16,6 +16,9 @@ An attribute with a fixed set of values (`type`, `dir`, `loading`, …) uses one
 
 ```snipe
 native: html/attribute-allowed-values
+message:
+  why: "Browsers fall back to a default for a value they don't know, so a typo silently changes behaviour"
+  after_fix: "The attribute has a value HTML allows, so the browser applies it instead of falling back to its default"
 ```
 
 ## How to fix

@@ -18,6 +18,9 @@ A rule whose selector is named in `list` doesn't declare the properties listed f
 
 ```snipe
 native: css/rule-selector-property-disallowed-list
+message:
+  why: "A project reserves some properties for its components"
+  after_fix: "The declaration the project disallows for this selector is gone or moved where it belongs"
 ```
 
 ## How to fix

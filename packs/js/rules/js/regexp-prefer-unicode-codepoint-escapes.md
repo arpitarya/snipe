@@ -14,6 +14,9 @@ With the `u` or `v` flag, a surrogate pair written `\uD83D\uDE00` is `\u{1F600}`
 
 ```snipe
 native: js/regexp-prefer-unicode-codepoint-escapes
+message:
+  why: "One escape for one character"
+  after_fix: "The astral character is one code point escape instead of a surrogate pair; what matches does not change"
 ```
 
 ## Examples

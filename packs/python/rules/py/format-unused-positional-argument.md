@@ -16,6 +16,9 @@ A `.format()` call has no positional arguments the string never refers to.
 
 ```snipe
 native: py/format-unused-positional-argument
+message:
+  why: "An extra argument is usually a missing `{}` field"
+  after_fix: "The positional argument no field uses is gone; the string produced does not change"
 ```
 
 ## Examples

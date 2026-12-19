@@ -16,6 +16,9 @@ Each `%` placeholder ends with a conversion Python knows (`s`, `r`, `a`, `d`, `f
 
 ```snipe
 native: py/percent-format-unsupported-character
+message:
+  why: "An unknown conversion raises `ValueError: unsupported format character`"
+  after_fix: "The conversion is a known one, so `%` no longer raises `ValueError`"
 ```
 
 ## How to fix

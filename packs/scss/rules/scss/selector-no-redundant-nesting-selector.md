@@ -14,6 +14,9 @@ A nested selector doesn't start with `& ` (a descendant of the parent is what ne
 
 ```snipe
 native: scss/selector-no-redundant-nesting-selector
+message:
+  why: "The `&` adds nothing there"
+  after_fix: "The redundant `&` is gone; the output does not change"
 ```
 
 ## Examples

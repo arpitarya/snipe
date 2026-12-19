@@ -23,6 +23,9 @@ In `snipe.toml`, under `[rules]`: `"js/no-implicit-globals" = { severity = "erro
 
 ```snipe
 native: js/no-implicit-globals
+message:
+  why: "A script's globals collide with every other script on the page; a declaration wrapped in a function, or put on `window` on purpose, does not"
+  after_fix: "The script's names stay local or are assigned to `window` on purpose, so other scripts can no longer clash with them"
 ```
 
 ## How to fix

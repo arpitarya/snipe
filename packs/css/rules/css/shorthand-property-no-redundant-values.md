@@ -14,6 +14,9 @@ Box shorthands such as `margin`, `padding`, `inset`, `gap` and `border-radius` g
 
 ```snipe
 native: css/shorthand-property-no-redundant-values
+message:
+  why: "The shorter form says the same thing"
+  after_fix: "The shorthand loses its repeated values; the computed values do not change"
 ```
 
 ## Examples

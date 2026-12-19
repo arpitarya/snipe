@@ -18,6 +18,9 @@ A function call in a value names a CSS function: `clamp()`, `color-mix()` — no
 
 ```snipe
 native: css/function-no-unknown
+message:
+  why: "An unknown function drops the declaration"
+  after_fix: "The function is one browsers know, so the declaration is no longer dropped"
 ```
 
 ## How to fix

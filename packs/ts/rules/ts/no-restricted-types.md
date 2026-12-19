@@ -17,6 +17,9 @@ A type named in the `types` option isn't used. With no option set, the rule does
 
 ```snipe
 native: ts/no-restricted-types
+message:
+  why: "A project bans types it has replaced, such as `Object` or a legacy alias"
+  after_fix: "The type the project names replaces the restricted one, as its configuration asks"
 ```
 
 ## How to fix

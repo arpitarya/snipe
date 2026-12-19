@@ -14,6 +14,9 @@ A non-capturing group holding one quantified element isn't quantified again when
 
 ```snipe
 native: js/regexp-no-trivially-nested-quantifier
+message:
+  why: "Two quantifiers where one does reads as a puzzle"
+  after_fix: "The nested quantifiers are one; what matches does not change"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ In `grid-template-areas` (and `grid-template`, `grid`), every row string has at 
 
 ```snipe
 native: css/named-grid-areas-no-invalid
+message:
+  why: "The browser drops an invalid `grid-template-areas` declaration, and the grid loses all its named areas"
+  after_fix: "Every named area is a rectangle and every row has the same cells, so the browser applies the grid template instead of dropping it"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A `.js`, `.mjs`, `.jsx`, `.ts` or `.tsx` file — which ESLint 10 parses as an E
 
 ```snipe
 native: js/import-unambiguous
+message:
+  why: "Tools that decide by content treat such a file as a script: no strict mode, top-level names become globals"
+  after_fix: "The file has an `import` or `export` or is named `.cjs`, so every tool parses it as the same kind of module"
 ```
 
 ## How to fix

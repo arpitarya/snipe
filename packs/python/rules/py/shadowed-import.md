@@ -16,6 +16,9 @@ An import statement binds a name that an earlier import in the same block alread
 
 ```snipe
 native: py/shadowed-import
+message:
+  why: "Every later use of the name means the second import and the first is dead; the code reads as if both were available"
+  after_fix: "Each import has its own name, so the first one is still reachable"
 ```
 
 ## How to fix

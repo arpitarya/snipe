@@ -17,6 +17,9 @@ It reads the class table `@snipelint/provider-tailwind` builds from the project'
 
 ```snipe
 native: tailwind/no-conflicting-classes
+message:
+  why: "The class written last looks like the winner and often is not"
+  after_fix: "One class sets the property, so the element's style no longer depends on the stylesheet's order"
 ```
 
 ## How to fix

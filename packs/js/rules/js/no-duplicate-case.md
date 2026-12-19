@@ -15,6 +15,9 @@ Each `case` in a `switch` tests a different expression.
 
 ```snipe
 native: js/no-duplicate-case
+message:
+  why: "A repeated case can never match: the first one always wins"
+  after_fix: "Each case label is different, so the case that was meant can run"
 ```
 
 ## How to fix

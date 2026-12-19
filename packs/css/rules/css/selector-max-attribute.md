@@ -18,6 +18,9 @@ A selector holds at most `max` attribute selectors (2 by default).
 
 ```snipe
 native: css/selector-max-attribute
+message:
+  why: "A selector that specific is hard to override and ties the styles to the markup"
+  after_fix: "The element is selected by a class of its own, so the selector is short and no longer breaks when the markup's attributes change"
 ```
 
 ## How to fix

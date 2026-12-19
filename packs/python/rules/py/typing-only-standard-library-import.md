@@ -15,6 +15,9 @@ An import from a standard-library module (from the pack's table of module names)
 
 ```snipe
 native: py/typing-only-standard-library-import
+message:
+  why: "An import used only to describe types is paid for at start-up and can make an import cycle; under `TYPE_CHECKING` only the type checker reads it"
+  after_fix: "The import used only in annotations moves under `TYPE_CHECKING`, so it is not loaded at run time"
 ```
 
 ## Examples

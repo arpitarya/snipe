@@ -18,6 +18,9 @@ No function named in the `list` option is used. With no option set, the rule doe
 
 ```snipe
 native: css/function-disallowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The disallowed function is gone from the value, as the project's configuration asks"
 ```
 
 ## How to fix

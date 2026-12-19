@@ -17,6 +17,9 @@ A `<button>` has text a screen reader can announce: content, `aria-label`, `aria
 
 ```snipe
 native: html/text-content
+message:
+  why: "Without it the button is announced as just \"button\""
+  after_fix: "The button has text or a label, so screen readers announce what it does"
 ```
 
 ## How to fix

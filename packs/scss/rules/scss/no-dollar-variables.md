@@ -16,6 +16,9 @@ No `$variable` is declared: the project uses custom properties instead.
 
 ```snipe
 native: scss/no-dollar-variables
+message:
+  why: "Custom properties are visible to the browser and its tools"
+  after_fix: "A custom property replaces the Sass variable, as the project asks"
 ```
 
 ## How to fix

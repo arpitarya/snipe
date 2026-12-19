@@ -16,6 +16,9 @@ A class with elements doesn't cancel them out: `[^\s\S]`, `[\d&&\s]` match nothi
 
 ```snipe
 native: js/regexp-no-empty-character-class
+message:
+  why: "The pattern can never match there"
+  after_fix: "The class lists the characters meant, so the pattern can match at all"
 ```
 
 ## How to fix

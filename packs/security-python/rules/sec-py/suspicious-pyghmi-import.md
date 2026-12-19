@@ -17,6 +17,9 @@ since: 0.5.0
 
 ```snipe
 native: sec-py/suspicious-pyghmi-import
+message:
+  why: "IPMI sends authentication material that can be captured and cracked offline, and many BMCs expose it by default. An encrypted management protocol (Redfish over TLS, SSH to the BMC) does not have the weakness (CWE-319)"
+  after_fix: "The management client uses an encrypted protocol, so credentials no longer cross the network in the clear"
 ```
 
 ## How to fix

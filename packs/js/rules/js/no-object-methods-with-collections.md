@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-object-methods-with-collections
+message:
+  why: "A `Map` or `Set` keeps its contents out of its own properties, so the `Object` methods see an empty object"
+  after_fix: "The collection's own methods are used, so its entries are read instead of an empty list"
 ```
 
 ## Examples

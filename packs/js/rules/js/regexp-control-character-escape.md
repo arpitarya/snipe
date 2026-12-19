@@ -14,6 +14,9 @@ A tab, newline, vertical tab, form feed, carriage return or NUL in a pattern is 
 
 ```snipe
 native: js/regexp-control-character-escape
+message:
+  why: "The control escapes are the forms every reader knows"
+  after_fix: "The control character is written with its control escape, so the pattern says which one it matches"
 ```
 
 ## Examples

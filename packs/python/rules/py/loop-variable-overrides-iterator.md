@@ -16,6 +16,9 @@ A `for` loop's target doesn't reuse a name read in the iterable expression.
 
 ```snipe
 native: py/loop-variable-overrides-iterator
+message:
+  why: "After the loop the name holds the last item, not the collection, which breaks later uses"
+  after_fix: "The loop variable has its own name, so the iterated value is still there after the loop"
 ```
 
 ## How to fix

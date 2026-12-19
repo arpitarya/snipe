@@ -18,6 +18,9 @@ A selector holds at most `max` classes (3 by default).
 
 ```snipe
 native: css/selector-max-class
+message:
+  why: "A selector that specific is hard to override and ties the styles to the markup"
+  after_fix: "The element is selected by a class of its own, so the selector is short and easy to override"
 ```
 
 ## How to fix

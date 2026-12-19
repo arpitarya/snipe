@@ -33,6 +33,9 @@ Where it is reported, and the fix:
 
 ```snipe
 native: deps/runtime-agreement
+message:
+  why: "The version CI tests is the only one known to work; every other place should name the same one"
+  after_fix: "Every file names the same Node or Python version, so local runs, CI and deploys use one runtime"
 ```
 
 ## How to fix

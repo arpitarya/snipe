@@ -16,6 +16,9 @@ Buttons are written as `<button>`, not `<input type="button">`, `submit`, `reset
 
 ```snipe
 native: html/prefer-button
+message:
+  why: "`<button>` can hold markup and is styled and labelled more consistently"
+  after_fix: "A `<button>` replaces the `<input>`, so its label can hold markup and styling it is simpler"
 ```
 
 ## How to fix

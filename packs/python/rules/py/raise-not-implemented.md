@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/raise-not-implemented
+message:
+  why: "`NotImplemented` is a value for binary operators; raising it is a `TypeError`"
+  after_fix: "`NotImplementedError` is raised, so the `raise` no longer fails with `TypeError`"
 ```
 
 ## Examples

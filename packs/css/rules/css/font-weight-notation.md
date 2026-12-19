@@ -16,6 +16,9 @@ With `mode: numeric` (the default) `font-weight: bold` is `700` and `normal` is 
 
 ```snipe
 native: css/font-weight-notation
+message:
+  why: "One notation is easier to compare"
+  after_fix: "The font weight is numeric; the weight shown does not change"
 ```
 
 ## Examples

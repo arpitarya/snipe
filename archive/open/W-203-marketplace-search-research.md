@@ -5,8 +5,8 @@ description: "Arpit, 2026-12-16 (Cowork voice): research why searching 'snipe li
 item: W-203
 filed: 2026-12-16
 filed_by: "Arpit (Cowork voice, Opus 5.5)"
-updated: 2026-12-16
-updated_by: "Cowork (Opus 5.5)"
+updated: 2026-12-19
+updated_by: "Claude Code (Opus 5.5)"
 ball: cowork
 ---
 
@@ -21,7 +21,7 @@ ball: cowork
 | 3 | Propose listing changes (name, keywords, tags, verified publisher, description) | a fix the decider can pick | ✅ 2026-12-16 — [proposal](../proposals/marketplace-search.md) §3 (draft) |
 | 3b | The same for GitHub: why `arpitarya/snipe` is absent from "snipe lint" | the repo found too | ✅ 2026-12-16 — no description, no topics, no website link ([proposal](../proposals/marketplace-search.md) §5) |
 | 4 | The decider picks; the builder changes `packaging/vscode/package.json` in a release and the repo's GitHub settings | users find it | 🟡 2026-12-16 ruled *"implement everything else"* (no support email); keywords, display name, README title and the Action's name built; the GitHub About fields, domain verification and social image are the decider's by hand ([proposal](../proposals/marketplace-search.md) §6) |
-| 5 | After the next release, re-run the searches | proof it worked | ⏳ |
+| 5 | After the next release, re-run the searches | proof it worked | ✅ 2026-12-19 at 0.7.0 — #1 on the Marketplace and on GitHub for "snipe lint" ([proposal](../proposals/marketplace-search.md) §7) |
 
 **Arpit, 2026-12-16 (voice):** *"Create another work item for research. When I search for snipe lint in VS Code Marketplace, nothing comes up."*
 
@@ -45,8 +45,8 @@ Searching "snipe lint" (and "snipelint", "snipe") on the VS Code Marketplace, on
 
 | DoD | what | state |
 |---|---|---|
-| 1 · finding | the cause, with evidence (screenshots or API responses) | ⏳ |
-| 2 · proposal | a proposal in `work/proposals/` with ranked fixes | ⏳ |
+| 1 · finding | the cause, with evidence (screenshots or API responses) | ✅ the 0.6.4 listing's name and keywords; fixed by §6, proven by §7 |
+| 2 · proposal | a proposal in `work/proposals/` with ranked fixes | ✅ [marketplace-search.md](../proposals/marketplace-search.md) |
 
 ## Blockers
 
@@ -59,3 +59,7 @@ No SR affected until the decider picks (then SR-EDITOR, possibly SR-PACKAGES).
 ## Hazards
 
 - A rename of the extension id strands existing installs; prefer display name and keywords first.
+
+## Closed 2026-12-19
+
+Arpit, 2026-12-19 (voice): *"for the research one, let's research and tell me whether now it ranks up or not. Because we have published the version."* It does: see the proposal's §7. Publisher domain verification and the social image stay the decider's own, by hand, and are not needed for the ranking.

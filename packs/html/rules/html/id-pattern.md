@@ -18,6 +18,9 @@ An id matches `pattern`, kebab-case by default.
 
 ```snipe
 native: html/id-pattern
+message:
+  why: "Consistent ids are predictable"
+  after_fix: "The id follows the project's pattern, renamed where it is referenced too"
 ```
 
 ## How to fix

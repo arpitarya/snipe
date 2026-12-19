@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: html/aria-hidden-body
+message:
+  why: "It hides the whole page from assistive technology, while sighted users still see it"
+  after_fix: "`aria-hidden` is gone from `<body>`, so assistive technology can read the page again"
 ```
 
 ## Examples

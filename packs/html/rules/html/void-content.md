@@ -15,6 +15,9 @@ Void elements (`<br>`, `<img>`, `<input>`, `<meta>`, …) are written without an
 
 ```snipe
 native: html/void-content
+message:
+  why: "They can't have content; browsers ignore most such end tags, and read `</br>` and `</p>` as new elements"
+  after_fix: "The void element has no end tag, which HTML forbids; nothing rendered changes"
 ```
 
 ## Examples

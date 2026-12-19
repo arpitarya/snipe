@@ -15,6 +15,9 @@ A regular expression uses only the flags the language defines: `d`, `g`, `i`, `m
 
 ```snipe
 native: js/regexp-no-non-standard-flag
+message:
+  why: "Other flags are engine extensions or typos"
+  after_fix: "The flag is a standard one, so every engine accepts the pattern"
 ```
 
 ## How to fix

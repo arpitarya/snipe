@@ -20,6 +20,9 @@ In `snipe.toml`, under `[rules]`: `"js/import-prefer-namespace-import" = { sever
 
 ```snipe
 native: js/import-prefer-namespace-import
+message:
+  why: "Some modules (`react`, `react-dom`) are used through their namespace, and one import style for them keeps usages greppable"
+  after_fix: "The module is imported as a namespace, as the project imports it everywhere"
 ```
 
 ## Examples

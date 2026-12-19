@@ -15,6 +15,9 @@ A document starts with `<!DOCTYPE html>`.
 
 ```snipe
 native: html/missing-doctype
+message:
+  why: "Without it browsers render in quirks mode, which lays the page out differently from the standard"
+  after_fix: "The document has `<!DOCTYPE html>`, so the browser renders in standards mode, not quirks mode"
 ```
 
 ## Examples

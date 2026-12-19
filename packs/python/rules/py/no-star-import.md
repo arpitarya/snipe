@@ -15,6 +15,9 @@ Modules import the names they use explicitly instead of `from module import *`.
 
 ```snipe
 native: py/no-star-import
+message:
+  why: "A star import hides where names come from, can silently replace local names, and stops a linter from finding undefined names"
+  after_fix: "The star is replaced by the names used, so where each name comes from is plain and no import shadows another"
 ```
 
 ## How to fix

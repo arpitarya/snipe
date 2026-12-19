@@ -16,6 +16,9 @@ A hex colour has 3, 4, 6 or 8 hexadecimal digits.
 
 ```snipe
 native: css/color-no-invalid-hex
+message:
+  why: "An invalid colour drops the whole declaration"
+  after_fix: "The colour is a valid hex value, so the browser applies it instead of dropping the declaration"
 ```
 
 ## How to fix

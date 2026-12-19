@@ -17,6 +17,9 @@ A name given a type in the docstring (`:type x: int`, `:param int x:`, `x (int):
 
 ```snipe
 native: py/differing-type-doc
+message:
+  why: "A type line for a parameter that is not there is a misspelling, or documentation that was not updated with the code"
+  after_fix: "The docstring types only parameters that exist, so it describes the function as it is"
 ```
 
 ## How to fix

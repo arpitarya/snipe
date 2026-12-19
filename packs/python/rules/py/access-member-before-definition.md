@@ -16,6 +16,9 @@ A method reads `self.x` on a line before the line that first assigns it in the s
 
 ```snipe
 native: py/access-member-before-definition
+message:
+  why: "The first read raises `AttributeError` (or reads whatever a subclass assigned), so the code only works by accident"
+  after_fix: "The attribute is assigned before it is read, so the read no longer raises `AttributeError`"
 ```
 
 ## How to fix

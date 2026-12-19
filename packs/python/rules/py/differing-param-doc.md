@@ -17,6 +17,9 @@ A name documented as a parameter (`:param x:`, an `Args` entry, a NumPy `Paramet
 
 ```snipe
 native: py/differing-param-doc
+message:
+  why: "An entry for a parameter that is not there is a misspelling, or documentation that was not updated with the code"
+  after_fix: "The docstring names only parameters that exist, so it describes the function as it is"
 ```
 
 ## How to fix

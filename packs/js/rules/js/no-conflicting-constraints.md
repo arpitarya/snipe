@@ -16,6 +16,9 @@ A JSX `<input type="number">` or `type="range"` with `min` above `max`, and a `<
 
 ```snipe
 native: js/no-conflicting-constraints
+message:
+  why: "No value can satisfy both bounds, so the field can never be valid"
+  after_fix: "The bounds are in order, so the field accepts the values meant instead of none"
 ```
 
 ## How to fix

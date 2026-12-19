@@ -14,6 +14,9 @@ A regular expression writes several spaces as ` {n}`, not as a run of spaces.
 
 ```snipe
 native: js/no-regex-spaces
+message:
+  why: "A run of spaces is impossible to count by eye"
+  after_fix: "The run of spaces is written as a quantifier, so the number of spaces matched is plain to read"
 ```
 
 ## Examples

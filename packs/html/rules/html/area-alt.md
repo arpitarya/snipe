@@ -19,6 +19,9 @@ An `<area>` with `href` has non-empty `alt` text, and an `<area>` without `href`
 
 ```snipe
 native: html/area-alt
+message:
+  why: "A screen reader announces a linked area by its `alt`; without it the link has no name"
+  after_fix: "Each linked `<area>` says where it leads, so screen-reader users can use the image map"
 ```
 
 ## How to fix

@@ -30,6 +30,9 @@ itself: a test suite's `describe` callback is long on purpose, so exempt it with
 
 ```snipe
 native: js/max-lines-per-function
+message:
+  why: "A function that long does several jobs, and its name can say only one. The limit is a prompt to extract, not a goal in itself: a test suite's `describe` callback is long on purpose, so exempt it with `ignore_names`"
+  after_fix: "The function is split into named parts below the limit, so each part can be read and tested alone"
 ```
 
 ## How to fix

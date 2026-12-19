@@ -23,6 +23,9 @@ that line runs.
 
 ```snipe
 native: js/no-undef
+message:
+  why: "An undeclared name is usually a typo or a missing import, and throws a ReferenceError when that line runs"
+  after_fix: "The name is declared or imported, so the line no longer throws a `ReferenceError` when it runs"
 ```
 
 ## How to fix

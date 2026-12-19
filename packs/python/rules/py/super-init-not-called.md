@@ -16,6 +16,9 @@ A class defines `__init__` and has an ancestor in this file that defines one too
 
 ```snipe
 native: py/super-init-not-called
+message:
+  why: "The base's attributes are never set up, so methods it provides fail later with `AttributeError`"
+  after_fix: "`__init__` calls its base's, so the base's attributes are set up"
 ```
 
 ## How to fix

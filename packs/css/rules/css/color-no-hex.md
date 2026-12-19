@@ -14,6 +14,9 @@ A colour is written with `rgb()`, not as a hex value.
 
 ```snipe
 native: css/color-no-hex
+message:
+  why: "A project that writes colours as functions reads them one way"
+  after_fix: "The hex colour is written in a colour function instead, as the project asks; the colour does not change"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ that isn't there.
 
 ```snipe
 native: stencil/own-methods-must-be-private
+message:
+  why: "Only `@Method()` members reach users of the element; a public own method suggests an API that isn't there"
+  after_fix: "The component's own method is private, so it is not part of the element's public API"
 ```
 
 ## Examples

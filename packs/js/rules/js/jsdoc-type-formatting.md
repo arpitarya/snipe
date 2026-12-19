@@ -15,6 +15,9 @@ The `{type}` of `@param`, `@property`, `@returns`, `@this`, `@throws`, `@type`, 
 
 ```snipe
 native: js/jsdoc-type-formatting
+message:
+  why: "One way of writing a type makes a codebase's docs easy to scan, and lets a person tell a real difference from a stylistic one"
+  after_fix: "The type is written in the one format; the type itself does not change"
 ```
 
 ## How to fix

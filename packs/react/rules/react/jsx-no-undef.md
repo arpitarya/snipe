@@ -15,6 +15,9 @@ Every component used as a JSX tag is imported or declared.
 
 ```snipe
 native: react/jsx-no-undef
+message:
+  why: "An undeclared component throws a ReferenceError when it renders"
+  after_fix: "The component is declared or imported, so rendering no longer throws a `ReferenceError`"
 ```
 
 ## How to fix

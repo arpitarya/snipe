@@ -16,6 +16,9 @@ In a class that has no base other than `object` and a `__slots__` of string lite
 
 ```snipe
 native: py/non-slot-assignment
+message:
+  why: "Assigning an attribute that is not in `__slots__` raises `AttributeError` when the object is created"
+  after_fix: "`__init__` assigns only slotted attributes, so constructing the object no longer raises `AttributeError`"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A multi-line template literal that upstream is told is whitespace-insensitive is
 
 ```snipe
 native: js/template-indent
+message:
+  why: "A template whose whitespace does not matter should look like the code around it, not hang at the left margin or float at a stale indent"
+  after_fix: "The template is indented with its code; what it produces does not change"
 ```
 
 ## Examples

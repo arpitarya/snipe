@@ -16,6 +16,9 @@ A `.format()` call has no keyword arguments the string never names.
 
 ```snipe
 native: py/format-unused-named-argument
+message:
+  why: "An unused keyword is usually a misspelled field name"
+  after_fix: "The keyword argument no field uses is gone; the string produced does not change"
 ```
 
 ## Examples

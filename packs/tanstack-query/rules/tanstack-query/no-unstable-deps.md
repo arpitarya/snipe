@@ -19,6 +19,9 @@ callback or memo change, on every render.
 
 ```snipe
 native: tanstack-query/no-unstable-deps
+message:
+  why: "The result object is new on every render, so a dependency on it makes the effect run, and the callback or memo change, on every render"
+  after_fix: "The hook's fields are dependencies instead of the result object, so effects and memos stop running on every render"
 ```
 
 ## How to fix

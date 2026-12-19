@@ -18,6 +18,9 @@ A class defining more than `max` public methods (20 by default) is reported. As 
 
 ```snipe
 native: py/too-many-public-methods
+message:
+  why: "A class with many public methods has many reasons to change; splitting it gives each a name"
+  after_fix: "The class is split by responsibility, so each class's interface is small enough to learn"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ A non-capturing group is there to bound an alternation or a quantifier: `(?:ab)c
 
 ```snipe
 native: js/regexp-no-useless-non-capturing-group
+message:
+  why: "The brackets add noise"
+  after_fix: "The non-capturing group that grouped nothing is gone; what matches does not change"
 ```
 
 ## Examples

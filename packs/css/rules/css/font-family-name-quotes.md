@@ -14,6 +14,9 @@ A family name of several words is quoted, and a generic family keyword (`serif`,
 
 ```snipe
 native: css/font-family-name-quotes
+message:
+  why: "A quoted keyword names a font called “serif”, not the generic family"
+  after_fix: "Font family names are quoted only where they must be, so every name parses the same in every browser"
 ```
 
 ## Examples

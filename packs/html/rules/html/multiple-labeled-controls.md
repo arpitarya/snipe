@@ -17,6 +17,9 @@ A `<label>` is associated with at most one control, by nesting or by `for`.
 
 ```snipe
 native: html/multiple-labeled-controls
+message:
+  why: "A label names one control; assistive technology announces the others without the right name"
+  after_fix: "Each label labels one control, so each control is announced with its own name"
 ```
 
 ## How to fix

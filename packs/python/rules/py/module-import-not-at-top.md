@@ -15,6 +15,9 @@ Module-level imports come before other code. A docstring, `__future__` imports, 
 
 ```snipe
 native: py/module-import-not-at-top
+message:
+  why: "Imports scattered through a module hide its dependencies, and code that runs before them can change what they load"
+  after_fix: "The import moves to the top of the module, so the module's dependencies are read in one place"
 ```
 
 ## How to fix

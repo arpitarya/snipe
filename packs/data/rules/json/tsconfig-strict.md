@@ -15,6 +15,9 @@ A `tsconfig.json` sets `"strict": true` in `compilerOptions`. A config that `ext
 
 ```snipe
 native: json/tsconfig-strict
+message:
+  why: "Strict mode turns on the checks that catch `null` and `undefined` mistakes and implicit `any`; without it the compiler lets most of those bugs through"
+  after_fix: "`strict` is on, so TypeScript reports the null, `any` and `this` mistakes it otherwise lets through"
 ```
 
 ## Examples

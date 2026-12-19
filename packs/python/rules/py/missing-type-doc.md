@@ -17,6 +17,9 @@ A function whose docstring documents some of its parameters gives each one a typ
 
 ```snipe
 native: py/missing-type-doc
+message:
+  why: "A parameter documented without a type leaves the reader to find it in the body"
+  after_fix: "Every documented parameter has its type, so callers know what to pass"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ A parameter, a return type or a variable outside a function is annotated with a 
 
 ```snipe
 native: py/future-required-type-annotation
+message:
+  why: "Without the import the interpreter evaluates the annotation when the function is defined, and `int | None` or `list[int]` then raises a `TypeError` on the older version"
+  after_fix: "`from __future__ import annotations` is added, so the annotation no longer fails on the oldest Python the project supports"
 ```
 
 ## How to fix

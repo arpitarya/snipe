@@ -18,6 +18,9 @@ A declaration ends in no `!` annotation other than `!important`.
 
 ```snipe
 native: css/annotation-no-unknown
+message:
+  why: "A misspelt annotation such as `!imprtant` makes the browser drop the whole declaration"
+  after_fix: "Only `!important` remains, so the browser no longer drops the whole declaration over an annotation it does not know"
 ```
 
 ## How to fix

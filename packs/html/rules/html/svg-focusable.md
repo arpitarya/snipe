@@ -14,6 +14,9 @@ An inline `<svg>` has `focusable="false"`.
 
 ```snipe
 native: html/svg-focusable
+message:
+  why: "Older browsers put an `<svg>` in the tab order, so keyboard users stop on a picture"
+  after_fix: "The `<svg>` says it isn't focusable, so keyboard users no longer stop on a decoration"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-duplicate-parameterized-test-case
+message:
+  why: "A row repeated in a table runs the same case again and says nothing new, and usually means the row meant to be different"
+  after_fix: "The repeated row is gone, so each case runs once"
 ```
 
 ## Examples

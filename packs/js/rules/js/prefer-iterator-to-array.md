@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/prefer-iterator-to-array
+message:
+  why: "`.toArray()` states the conversion and keeps a helper chain reading left to right"
+  after_fix: "`.toArray()` replaces the spread, so the conversion says what it does"
 ```
 
 ## Examples

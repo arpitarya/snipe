@@ -16,6 +16,9 @@ A section of a docstring (`Args:`, `Returns`, …) is followed by something othe
 
 ```snipe
 native: py/empty-docstring-section
+message:
+  why: "A header with nothing under it documents nothing"
+  after_fix: "The section has content or is gone, so the docstring has no heading over nothing"
 ```
 
 ## How to fix

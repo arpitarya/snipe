@@ -18,6 +18,9 @@ Every property is a known CSS property. Custom properties, vendor-prefixed prope
 
 ```snipe
 native: css/no-unknown-property
+message:
+  why: "The browser drops a declaration whose property it does not know, so a typo silently loses the style"
+  after_fix: "The property is one browsers know, so the declaration applies instead of being dropped"
 ```
 
 ## Examples

@@ -18,6 +18,9 @@ The bundler's `localsConvention` (`[css] modules_convention`) counts: under `cam
 
 ```snipe
 native: css-modules/class-naming
+message:
+  why: "`.btn-primary` is `styles[\"btn-primary\"]` and cannot be `styles.btn-primary`; a name that needs brackets is easy to mistype and is not found by a search for `styles.btnPrimary`"
+  after_fix: "The class and every `styles.name` that reads it use a name valid in JavaScript, so it is read with a dot and no lookup comes back `undefined`"
 ```
 
 ## How to fix

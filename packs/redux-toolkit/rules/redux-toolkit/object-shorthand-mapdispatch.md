@@ -17,6 +17,9 @@ that by hand. *Style Guide, Priority B: Use the Object Shorthand Form of mapDisp
 
 ```snipe
 native: redux-toolkit/object-shorthand-mapdispatch
+message:
+  why: "`connect` binds an object of action creators to `dispatch` itself; the function form only repeats that by hand. *Style Guide, Priority B: Use the Object Shorthand Form of mapDispatch with connect.*"
+  after_fix: "`mapDispatch` is an object of action creators, so the wiring is shorter and each creator is bound for you"
 ```
 
 ## How to fix

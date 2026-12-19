@@ -14,6 +14,9 @@ A module's `__all__` lists its names in isort's order: CONSTANTS, then Classes, 
 
 ```snipe
 native: py/all-sorted
+message:
+  why: "A sorted `__all__` is easy to scan and to keep in sync with the module"
+  after_fix: "`__all__` is sorted, so a name is quick to find; what the module exports does not change"
 ```
 
 ## Examples

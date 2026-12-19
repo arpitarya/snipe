@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: react/no-clone-element
+message:
+  why: "Cloning hides which props a child really gets, and breaks when the child is wrapped"
+  after_fix: "The props are passed explicitly, so the child's props are visible where it is rendered"
 ```
 
 ## How to fix

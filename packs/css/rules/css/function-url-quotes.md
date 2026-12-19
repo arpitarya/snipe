@@ -16,6 +16,9 @@ With `mode: always` (the default), the address in `url()` is quoted; with `never
 
 ```snipe
 native: css/function-url-quotes
+message:
+  why: "A quoted address can hold any character"
+  after_fix: "The URL is quoted, so characters in it can no longer end it early; the address does not change"
 ```
 
 ## Examples

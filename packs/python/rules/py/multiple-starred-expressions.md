@@ -15,6 +15,9 @@ An unpacking assignment has at most one starred target.
 
 ```snipe
 native: py/multiple-starred-expressions
+message:
+  why: "Two starred targets are ambiguous and a `SyntaxError`"
+  after_fix: "One target keeps its star, so the assignment compiles; Python refuses two"
 ```
 
 ## How to fix

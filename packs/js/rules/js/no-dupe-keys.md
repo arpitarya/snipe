@@ -17,6 +17,9 @@ An object literal names each key once; `a`, `'a'` and `["a"]` are the same key, 
 
 ```snipe
 native: js/no-dupe-keys
+message:
+  why: "The later value silently replaces the earlier one"
+  after_fix: "Each key appears once, so the object holds the value meant instead of the last one written"
 ```
 
 ## How to fix

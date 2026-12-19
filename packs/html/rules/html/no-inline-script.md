@@ -16,6 +16,9 @@ Elements don't have inline event handlers (`onclick`, `onload`, …) or `javascr
 
 ```snipe
 native: html/no-inline-script
+message:
+  why: "Inline script mixes behaviour into markup, can't be cached or tested, and is blocked by a strict Content Security Policy"
+  after_fix: "The behaviour is attached from a script, so the page works under a Content Security Policy that blocks inline code"
 ```
 
 ## How to fix

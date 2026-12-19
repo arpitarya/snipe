@@ -16,6 +16,9 @@ A method `m` of a class and an assignment `self.m = …` in a method of the same
 
 ```snipe
 native: py/method-hidden
+message:
+  why: "The instance attribute shadows the method, so calling `obj.m()` calls whatever was assigned, or fails"
+  after_fix: "The attribute and the method have different names, so the method is still callable on instances"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ An attribute or item isn't annotated without a value (`obj.x: 1`, `d["k"]: v`).
 
 ```snipe
 native: py/unintentional-type-annotation
+message:
+  why: "This is almost always a typo for `=`: nothing is assigned"
+  after_fix: "The `:` is `=` where an assignment was meant, so the value is actually assigned"
 ```
 
 ## How to fix

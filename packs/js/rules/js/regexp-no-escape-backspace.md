@@ -14,6 +14,9 @@ A backspace in a class is written `\x08`, not `[\b]`, which reads as a word boun
 
 ```snipe
 native: js/regexp-no-escape-backspace
+message:
+  why: "`\\b` means two things; one of them is rare"
+  after_fix: "The backspace is written `\\x08`, so it is not mistaken for a word boundary"
 ```
 
 ## Examples

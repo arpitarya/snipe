@@ -14,6 +14,9 @@ A `//` comment isn't written after code on the same line; it goes on the line ab
 
 ```snipe
 native: scss/double-slash-comment-inline
+message:
+  why: "A trailing comment is easily lost when the line changes"
+  after_fix: "The `//` comment is on its own line, as the project writes comments"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-this-outside-of-class
+message:
+  why: "Outside a class, `this` is whatever the caller binds, so the same function behaves differently depending on how it is called"
+  after_fix: "The function takes the object as a parameter or becomes a method, so `this` is what it means"
 ```
 
 ## How to fix

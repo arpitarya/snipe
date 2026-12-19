@@ -15,6 +15,9 @@ A `TypeVar`, `ParamSpec` or `TypeVarTuple` bound to a name that starts with one 
 
 ```snipe
 native: py/unused-private-type-var
+message:
+  why: "A private type variable nothing refers to is left over from a refactor"
+  after_fix: "The unused private TypeVar is gone"
 ```
 
 ## Examples

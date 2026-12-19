@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/load-partial-extension
+message:
+  why: "Sass finds the file; the extension ties the code to one syntax"
+  after_fix: "The partial is loaded without its extension; the same file loads"
 ```
 
 ## Examples

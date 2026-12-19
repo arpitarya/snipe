@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-late-event-control
+message:
+  why: "Once the handler suspends, dispatch has finished and the default action has already happened: the late call does nothing"
+  after_fix: "The event is controlled before the first `await`, so the default action or propagation is actually stopped"
 ```
 
 ## How to fix

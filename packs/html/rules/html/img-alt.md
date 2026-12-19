@@ -20,6 +20,9 @@ Every `<img>` has an `alt` attribute: a description, or `alt=""` for a purely de
 
 ```snipe
 native: html/img-alt
+message:
+  why: "Screen readers read the file name of an image without `alt`; `alt` is also shown when the image fails to load"
+  after_fix: "The image has `alt` text, so screen readers say what it shows and it is described when it fails to load"
 ```
 
 ## How to fix

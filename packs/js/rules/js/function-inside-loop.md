@@ -16,6 +16,9 @@ A function or arrow inside a loop (at any depth) is reported at its head when it
 
 ```snipe
 native: js/function-inside-loop
+message:
+  why: "All the functions share the one variable, so when they run they see its last value"
+  after_fix: "Each function sees the loop value meant for it, instead of every function seeing the last one"
 ```
 
 ## How to fix

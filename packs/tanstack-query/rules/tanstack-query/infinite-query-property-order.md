@@ -16,6 +16,9 @@ page-param callbacks get `unknown` pages instead of `queryFn`'s result.
 
 ```snipe
 native: tanstack-query/infinite-query-property-order
+message:
+  why: "TypeScript infers the page type from the options in the order they are written: written first, the page-param callbacks get `unknown` pages instead of `queryFn`'s result"
+  after_fix: "`queryFn` comes before the page-param callbacks, so TypeScript infers the page type from it"
 ```
 
 ## How to fix

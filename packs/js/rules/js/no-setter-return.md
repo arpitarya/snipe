@@ -15,6 +15,9 @@ A setter body contains no `return <value>`; a bare `return;` to leave early is f
 
 ```snipe
 native: js/no-setter-return
+message:
+  why: "The value a setter returns is discarded, so returning one hides a mistake"
+  after_fix: "The setter returns nothing, so no value is returned that the language throws away"
 ```
 
 ## How to fix

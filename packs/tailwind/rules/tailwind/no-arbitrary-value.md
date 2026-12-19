@@ -16,6 +16,9 @@ A class takes its value from the theme (`w-4`), not an arbitrary one in brackets
 
 ```snipe
 native: tailwind/no-arbitrary-value
+message:
+  why: "Arbitrary values bypass the design scale; every one is a size, colour or spacing nobody chose for the system"
+  after_fix: "A theme value replaces the arbitrary one, so the design stays on the project's scale"
 ```
 
 ## How to fix

@@ -278,7 +278,7 @@ fn a_rule_panic_exits_2() {
     fs::write(pack.join("snipe-pack.toml"), "name = \"@snipelint/rules-js\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"javascript\"]\npresets = [\"js/recommended\"]\n").unwrap();
     fs::write(
         pack.join("rules/js/test-panic.md"),
-        "---\nid: js/test-panic\ntitle: panics\nlanguages: [javascript]\nfix: manual\nfix_reason: test\nfix_exception: value\nstability: stable\n---\n\nSummary.\n\n**Why:** test.\n\n```snipe\nnative: test/panic\n```\n\n## How to fix\n\n1. Nothing.\n\n## Examples\n\n### JavaScript\n\n#### Don't\n\n```js\nx\n```\n\n#### Do\n\n```js\ny\n```\n",
+        "---\nid: js/test-panic\ntitle: panics\nlanguages: [javascript]\nfix: manual\nfix_reason: test\nfix_exception: value\nstability: stable\n---\n\nSummary.\n\n**Why:** test.\n\n```snipe\nnative: test/panic\nmessage:\n  why: \"test\"\n  after_fix: \"test\"\n```\n\n## How to fix\n\n1. Nothing.\n\n## Examples\n\n### JavaScript\n\n#### Don't\n\n```js\nx\n```\n\n#### Do\n\n```js\ny\n```\n",
     )
     .unwrap();
     fs::write(pack.join("presets/js/recommended.toml"), "[rules]\n\"js/test-panic\" = \"warn\"\n").unwrap();

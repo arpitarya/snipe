@@ -15,6 +15,9 @@ A `<script>` is closed with `</script>`, also when it has `src`; `<script … />
 
 ```snipe
 native: html/script-element
+message:
+  why: "HTML ignores the `/>`, so the browser reads everything up to the next `</script>` as script and the content in between disappears"
+  after_fix: "The `<script>` has its end tag, so the markup after it is no longer swallowed as script"
 ```
 
 ## Examples

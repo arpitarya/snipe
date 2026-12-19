@@ -17,6 +17,9 @@ since: 0.1.0
 
 ```snipe
 native: html/valid-autocomplete
+message:
+  why: "Browsers ignore an invalid value, so autofill and password managers can't help the user"
+  after_fix: "The `autocomplete` value is valid, so browsers and password managers fill the field correctly"
 ```
 
 ## How to fix

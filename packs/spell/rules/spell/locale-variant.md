@@ -17,6 +17,9 @@ The fix writes the locale's spelling, in the word's case.
 
 ```snipe
 native: spell/locale-variant
+message:
+  why: "one locale reads as one voice, and a search for `color` finds every place the word is used"
+  after_fix: "The word is spelled in the project's locale, so the prose uses one spelling throughout"
 ```
 
 ## How to fix

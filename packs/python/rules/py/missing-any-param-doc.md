@@ -17,6 +17,9 @@ A function that has parameters (besides `self` and `cls`) and a docstring that d
 
 ```snipe
 native: py/missing-any-param-doc
+message:
+  why: "A docstring that never mentions the parameters sends the reader to the code"
+  after_fix: "The parameters are documented, so callers know what each one is for"
 ```
 
 ## How to fix

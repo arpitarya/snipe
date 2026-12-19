@@ -16,6 +16,9 @@ The sheet has no `//` comments: CSS has only `/* … */` comments.
 
 ```snipe
 native: css/no-invalid-double-slash-comments
+message:
+  why: "CSS reads `//` as part of a selector or property, so the rule or declaration after it is dropped"
+  after_fix: "The `//` comment is a `/* */` comment or gone, so the browser no longer swallows the declaration after it"
 ```
 
 ## How to fix

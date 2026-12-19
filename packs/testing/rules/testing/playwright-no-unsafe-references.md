@@ -16,6 +16,9 @@ The function given to `page.evaluate()` or `page.addInitScript()` (and the same 
 
 ```snipe
 native: testing/playwright-no-unsafe-references
+message:
+  why: "The function is serialised and run in the browser, where the test's variables do not exist: the reference throws there, or reads another variable. Values reach the browser as the function's argument"
+  after_fix: "The value is passed as the argument, so the function works in the browser, where outer variables do not exist"
 ```
 
 ## How to fix

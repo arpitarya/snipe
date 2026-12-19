@@ -18,6 +18,9 @@ A selector does not come after a more specific selector that targets the same el
 
 ```snipe
 native: css/no-descending-specificity
+message:
+  why: "The earlier, more specific rule wins whatever the order, so reading the sheet top to bottom misleads"
+  after_fix: "The less specific rule comes first, so the order of the stylesheet agrees with which rule wins"
 ```
 
 ## How to fix

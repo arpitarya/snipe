@@ -18,6 +18,9 @@ A `<form method="post">` has a hidden anti-forgery field, or a template tag that
 
 ```snipe
 native: sec-html/form-csrf-token
+message:
+  why: "Without a token another site can submit the form with the signed-in user's cookies"
+  after_fix: "The form carries the CSRF token, so another site can no longer submit it as the signed-in user"
 ```
 
 ## How to fix

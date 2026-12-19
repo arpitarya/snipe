@@ -15,6 +15,9 @@ The group iterator from `itertools.groupby()` is consumed once inside its loop.
 
 ```snipe
 native: py/reuse-of-groupby-generator
+message:
+  why: "Each group is a one-shot iterator; a second pass, or a pass inside a nested loop, sees nothing"
+  after_fix: "The group is made a list once, so its second use no longer sees it empty"
 ```
 
 ## How to fix

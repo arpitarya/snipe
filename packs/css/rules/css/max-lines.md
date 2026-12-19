@@ -31,6 +31,9 @@ comments not counted)".
 
 ```snipe
 native: css/max-lines
+message:
+  why: "A very long stylesheet mixes concerns, is slow to read and review, and makes it hard to see which rule wins"
+  after_fix: "The stylesheet is split below the limit, so each file holds one concern and is quicker to read and review"
 ```
 
 ## How to fix

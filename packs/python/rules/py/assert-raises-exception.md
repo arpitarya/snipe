@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: py/assert-raises-exception
+message:
+  why: "They pass for any error at all, including a typo in the code under test"
+  after_fix: "The test expects the exception the code should raise, so it no longer passes on any error at all"
 ```
 
 ## How to fix

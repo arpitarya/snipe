@@ -17,6 +17,9 @@ A tag's `{type}` parses as a TypeScript, JSDoc or Closure type; a namepath is we
 
 ```snipe
 native: js/jsdoc-valid-types
+message:
+  why: "A type that does not parse is ignored or mis-read by every tool that reads the comment, and a mistyped tag silently documents nothing"
+  after_fix: "The type, name or namepath is valid, so editors and type checkers can read it"
 ```
 
 ## How to fix

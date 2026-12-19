@@ -16,6 +16,9 @@ Elements have their required attributes: `src` on `<img>`, `lang` on `<html>`, `
 
 ```snipe
 native: html/element-required-attributes
+message:
+  why: "Without them the element does nothing useful: an `<img>` without `src` shows nothing, and an `<html>` without `lang` makes screen readers guess the language"
+  after_fix: "The element has the attributes HTML requires, so it works as specified"
 ```
 
 ## How to fix

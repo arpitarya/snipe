@@ -18,6 +18,9 @@ An at-rule named in `list` holds each descriptor listed for it: `{ "font-face": 
 
 ```snipe
 native: css/at-rule-property-required-list
+message:
+  why: "A project makes sure a `@font-face` says how it loads"
+  after_fix: "The at-rule carries the descriptors the project requires, so it behaves the way the project expects"
 ```
 
 ## How to fix

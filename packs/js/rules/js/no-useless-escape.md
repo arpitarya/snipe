@@ -16,6 +16,9 @@ read.
 
 ```snipe
 native: js/no-useless-escape
+message:
+  why: "A useless escape suggests the author meant something else, and makes the string harder to read"
+  after_fix: "The backslash that changed nothing is gone; the string or pattern stays the same"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ isn't there.
 
 ```snipe
 native: stencil/own-props-must-be-private
+message:
+  why: "Only `@Prop()` fields reach users of the element; a public plain field suggests an API that isn't there"
+  after_fix: "The component's own field is private, so it is not part of the element's public API"
 ```
 
 ## Examples

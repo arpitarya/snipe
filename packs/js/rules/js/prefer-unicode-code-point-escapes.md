@@ -14,6 +14,9 @@ In a string or template, a `\xHH` or `\uHHHH` escape is written `\u{…}`, and a
 
 ```snipe
 native: js/prefer-unicode-code-point-escapes
+message:
+  why: "The code point form names the character directly, astral ones included"
+  after_fix: "The escape is a code point escape, so it names the character's code point directly"
 ```
 
 ## Examples

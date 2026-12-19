@@ -16,6 +16,9 @@ The sheet uses no at-rule that was removed from or deprecated by the CSS specifi
 
 ```snipe
 native: css/at-rule-no-deprecated
+message:
+  why: "Browsers dropped or never shipped these at-rules, so what they wrap does not apply"
+  after_fix: "The deprecated at-rule is replaced by its current form, so browsers that dropped the old one still apply the styles"
 ```
 
 ## Examples

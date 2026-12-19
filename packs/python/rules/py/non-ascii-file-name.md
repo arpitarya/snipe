@@ -16,6 +16,9 @@ A Python file whose module name — its file name without `.py`, or its folder's
 
 ```snipe
 native: py/non-ascii-file-name
+message:
+  why: "An import of a non-ASCII module depends on the file system's Unicode normalisation, which differs between macOS, Windows and Linux"
+  after_fix: "The file's name is ASCII, so it imports the same on every file system and in every encoding"
 ```
 
 ## How to fix

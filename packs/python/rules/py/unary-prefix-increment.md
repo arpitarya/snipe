@@ -15,6 +15,9 @@ Code doesn't write `++x` or `--x`.
 
 ```snipe
 native: py/unary-prefix-increment
+message:
+  why: "Python has no increment operator: `++x` is `+(+x)`, which leaves `x` unchanged"
+  after_fix: "`x += 1` replaces `++x`, so the value actually changes instead of being negated twice"
 ```
 
 ## How to fix

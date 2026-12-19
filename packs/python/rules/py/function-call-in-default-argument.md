@@ -18,6 +18,9 @@ A parameter's default isn't computed by a function call, except calls known to r
 
 ```snipe
 native: py/function-call-in-default-argument
+message:
+  why: "The call runs once, when the function is defined, so every call shares the same result — a stale timestamp, or one shared object"
+  after_fix: "The default is computed at each call, so calls no longer share one value made when the function was defined"
 ```
 
 ## How to fix

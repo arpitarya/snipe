@@ -16,6 +16,9 @@ In a JSX `<table>` with a known layout (rows of literal `<td>`/`<th>` cells in `
 
 ```snipe
 native: js/table-header-reference
+message:
+  why: "Assistive technology reads a cell's headers from `headers`; one that points at the wrong header makes every announcement of that cell wrong"
+  after_fix: "The cell's `headers` names a header of its own row or column, so screen readers announce the right header"
 ```
 
 ## How to fix

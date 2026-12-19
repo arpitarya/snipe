@@ -14,6 +14,9 @@ since: 0.3.0
 
 ```snipe
 native: scss/at-if-no-null
+message:
+  why: "Every value other than `null` and `false` is truthy in Sass, so testing the value says the same thing in fewer words"
+  after_fix: "`@if` tests the value directly; the result does not change"
 ```
 
 ## Examples

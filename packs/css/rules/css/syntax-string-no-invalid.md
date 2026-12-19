@@ -16,6 +16,9 @@ The `syntax` of a `@property` rule is `"*"` or a `|`-separated list of supported
 
 ```snipe
 native: css/syntax-string-no-invalid
+message:
+  why: "A browser ignores a `@property` rule whose syntax is invalid, so the custom property is not registered"
+  after_fix: "The `@property` syntax names a supported type, so the browser registers the property instead of ignoring the rule"
 ```
 
 ## How to fix

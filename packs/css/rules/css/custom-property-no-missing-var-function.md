@@ -15,6 +15,9 @@ A value names a custom property defined in the same sheet only inside `var()`.
 
 ```snipe
 native: css/custom-property-no-missing-var-function
+message:
+  why: "Without `var()` the value is the identifier `--name`, which is invalid for most properties, so the declaration is dropped"
+  after_fix: "The custom property is read through `var()`, so the browser uses its value instead of treating the name as an invalid keyword"
 ```
 
 ## Examples

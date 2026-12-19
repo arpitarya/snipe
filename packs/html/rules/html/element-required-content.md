@@ -16,6 +16,9 @@ Elements that need a particular child have it: `<html>` has `<head>` and `<body>
 
 ```snipe
 native: html/element-required-content
+message:
+  why: "A page without a `<title>` has no name in tabs, bookmarks and screen readers; a `<details>` without `<summary>` gets a generic label"
+  after_fix: "The element holds the children HTML requires, so it is complete and announced correctly"
 ```
 
 ## How to fix

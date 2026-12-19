@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/function-color-channel
+message:
+  why: "The legacy functions are deprecated in Dart Sass"
+  after_fix: "`color.channel()` reads the channel, so the value is right in every colour space"
 ```
 
 ## How to fix

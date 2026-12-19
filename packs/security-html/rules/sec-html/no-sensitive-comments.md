@@ -14,6 +14,9 @@ An HTML comment does not hold a password, key, token, private IP address, intern
 
 ```snipe
 native: sec-html/no-sensitive-comments
+message:
+  why: "Comments are sent to every visitor, so a developer's note becomes a disclosure"
+  after_fix: "The comment that exposed a secret or host is gone, so it no longer ships to every visitor"
 ```
 
 ## Examples

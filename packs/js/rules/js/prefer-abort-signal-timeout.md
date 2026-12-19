@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/prefer-abort-signal-timeout
+message:
+  why: "`AbortSignal.timeout()` is the timer and the signal in one, and is cleaned up by the platform"
+  after_fix: "`AbortSignal.timeout()` replaces the controller and timer, so no timer is left running after the work ends"
 ```
 
 ## Examples

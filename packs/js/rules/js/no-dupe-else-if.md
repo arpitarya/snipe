@@ -16,6 +16,9 @@ Each condition in an `if … else if …` chain is different from the ones befor
 
 ```snipe
 native: js/no-dupe-else-if
+message:
+  why: "A repeated condition's branch can never run, because the earlier one already took it"
+  after_fix: "Each condition in the chain is different, so the branch that was meant can run"
 ```
 
 ## How to fix

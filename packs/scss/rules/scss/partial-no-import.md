@@ -16,6 +16,9 @@ A partial (`_name.scss`) doesn't `@import`: the file that loads it does.
 
 ```snipe
 native: scss/partial-no-import
+message:
+  why: "Imports in partials repeat and reorder styles"
+  after_fix: "The import moves to the entry file, so the partial no longer loads its own dependencies"
 ```
 
 ## How to fix

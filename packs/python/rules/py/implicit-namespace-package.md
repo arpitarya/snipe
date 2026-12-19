@@ -16,6 +16,9 @@ A `.py` file in a folder that holds no `__init__.py` (or `__init__.pyi`) is repo
 
 ```snipe
 native: py/implicit-namespace-package
+message:
+  why: "A missing `__init__.py` makes a folder importable in one tool and invisible in another; an empty one says it is a package everywhere"
+  after_fix: "The folder has an `__init__.py`, so it is a regular package that tools and test runners find"
 ```
 
 ## How to fix

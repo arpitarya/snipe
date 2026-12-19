@@ -99,3 +99,16 @@ G1–G4 take minutes in the repo settings and README and are recommended first. 
 | G7 — social preview image | ⏳ a repo-settings upload, same block as G1–G3 |
 
 **Still the open question:** why the Marketplace leaves the listing out of VS Code-filtered search. B and C ship with the next release; re-run §1's queries a day after it.
+
+## §7 — Re-run after 0.7.0, 2026-12-19 (Claude Code)
+
+The Marketplace's own search API (the gallery `extensionquery` endpoint, filtered to VS Code, the same query the in-editor search sends) and GitHub's repository search, run from a browser:
+
+| search | VS Code Marketplace | GitHub |
+|---|---|---|
+| `snipe lint` | #1 of 2,325 | #1 |
+| `snipelint` | #1 | #1 |
+| `snipe linter` | #1 | #1 |
+| `snipe` | #1 | not in the top 100 |
+
+The listing reads "snipe (snipelint) - …", version 0.7.0, flags validated, public, preview; the publisher domain is not verified. On GitHub the description, topics and homepage are set. VSCodium's gallery (Open VSX) also returns the extension first for "snipe lint". The §6 changes did what §2 predicted.

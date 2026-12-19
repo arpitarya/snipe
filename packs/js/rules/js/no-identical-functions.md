@@ -16,6 +16,9 @@ A function whose parameters and body (of at least three lines) are the same as a
 
 ```snipe
 native: js/no-identical-functions
+message:
+  why: "Duplicated code is fixed in one copy and left broken in the other"
+  after_fix: "One function remains and is used in both places, so a fix lands once"
 ```
 
 ## How to fix

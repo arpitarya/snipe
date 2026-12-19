@@ -14,6 +14,9 @@ Three or more alternatives of one character each are written as a class: `(?:a|b
 
 ```snipe
 native: js/regexp-prefer-character-class
+message:
+  why: "A class is shorter and doesn't backtrack"
+  after_fix: "The single-character alternatives are a character class, so the pattern backtracks less; what matches does not change"
 ```
 
 ## Examples

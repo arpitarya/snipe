@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: stencil/no-unused-watch
+message:
+  why: "Watching anything else never fires, so the handler is dead code"
+  after_fix: "`@Watch` names a `@Prop` or `@State` that exists, so the watcher runs when it changes"
 ```
 
 ## How to fix

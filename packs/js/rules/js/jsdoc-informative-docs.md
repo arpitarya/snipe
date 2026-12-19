@@ -17,6 +17,9 @@ A block's description, and a tag's description, says something the documented na
 
 ```snipe
 native: js/jsdoc-informative-docs
+message:
+  why: "A comment that only repeats the name adds noise, and its presence makes a reader think the thing is documented"
+  after_fix: "The comment says something the name does not, so it is worth reading"
 ```
 
 ## How to fix

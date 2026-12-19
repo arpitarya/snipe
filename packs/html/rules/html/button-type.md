@@ -16,6 +16,9 @@ A `<button>` has a `type` attribute (`button`, `submit` or `reset`).
 
 ```snipe
 native: html/button-type
+message:
+  why: "Without one a button submits its form, so a button meant to open a menu also sends the form, also when the user presses Enter"
+  after_fix: "The button says its type, so it no longer submits its form when it was only meant to run a script"
 ```
 
 ## Examples

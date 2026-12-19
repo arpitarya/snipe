@@ -16,6 +16,9 @@ Colours use `rgb()` and `hsl()`; their aliases `rgba()` and `hsla()` are not use
 
 ```snipe
 native: css/color-function-alias-notation
+message:
+  why: "The aliases are exactly equivalent today; one spelling is easier to search and read"
+  after_fix: "`rgb()` and `hsl()` take the place of their `a` aliases, so one spelling is used; the colour does not change"
 ```
 
 ## Examples

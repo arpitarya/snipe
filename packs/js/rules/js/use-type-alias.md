@@ -16,6 +16,9 @@ A union or intersection type of three or more members, written out the same way 
 
 ```snipe
 native: js/use-type-alias
+message:
+  why: "One name for one type keeps the copies from drifting apart"
+  after_fix: "The union is a type alias used in each place, so a change to it is made once"
 ```
 
 ## How to fix

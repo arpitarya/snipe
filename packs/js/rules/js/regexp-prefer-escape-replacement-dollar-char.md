@@ -14,6 +14,9 @@ A literal `$` in a replacement string is written `$$`.
 
 ```snipe
 native: js/regexp-prefer-escape-replacement-dollar-char
+message:
+  why: "A lone `$` works by accident and breaks when a digit follows"
+  after_fix: "The dollar sign is written `$$`, so it can never be read as a group reference"
 ```
 
 ## Examples

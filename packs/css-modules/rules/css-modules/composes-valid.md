@@ -17,6 +17,9 @@ It reports `composes: a from "./b.module.css"` when `b.module.css` does not exis
 
 ```snipe
 native: css-modules/composes-valid
+message:
+  why: "a bundler resolves `composes` when it builds, and what it cannot resolve is an error at build time, or a class that quietly does nothing"
+  after_fix: "`composes` names a class that exists where it says, so the composed styles are applied instead of the build failing or silently skipping them"
 ```
 
 ## How to fix

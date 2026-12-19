@@ -21,6 +21,9 @@ A React component spans at most `max` lines (200 by default), from its first lin
 
 ```snipe
 native: react/component-max-lines
+message:
+  why: "A component that long renders several things, and a change to one of them re-reads all of them. Split out the parts that have a name of their own"
+  after_fix: "The component is split into named parts below the limit, so each part can be read and tested alone"
 ```
 
 ## How to fix

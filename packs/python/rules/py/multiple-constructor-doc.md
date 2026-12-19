@@ -16,6 +16,9 @@ A class docstring and the docstring of its `__init__` or `__new__` do not both d
 
 ```snipe
 native: py/multiple-constructor-doc
+message:
+  why: "Two descriptions of the same parameters drift apart; one is the one the reader trusts"
+  after_fix: "The constructor's parameters are documented once, so the two docstrings cannot disagree"
 ```
 
 ## How to fix

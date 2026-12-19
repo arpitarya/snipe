@@ -16,6 +16,9 @@ A class with a non-empty literal `__slots__` annotates a name without a value (`
 
 ```snipe
 native: py/declare-non-slot
+message:
+  why: "The annotation promises an instance attribute the layout has no room for, so the first assignment raises `AttributeError`"
+  after_fix: "The annotated name is a slot or marked `ClassVar`, so assigning it no longer raises `AttributeError`"
 ```
 
 ## How to fix

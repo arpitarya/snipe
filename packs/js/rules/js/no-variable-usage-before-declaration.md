@@ -16,6 +16,9 @@ A `var` that is read or written earlier in the file than its declaration — als
 
 ```snipe
 native: js/no-variable-usage-before-declaration
+message:
+  why: "Hoisting makes the early use read `undefined` instead of failing, which hides the mistake"
+  after_fix: "The declaration comes before its first use, so the value read is no longer `undefined` from hoisting"
 ```
 
 ## How to fix

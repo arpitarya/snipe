@@ -18,6 +18,9 @@ No at-rule named in the `list` option is used. With no option set, the rule does
 
 ```snipe
 native: css/at-rule-disallowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The at-rule the project disallows is gone from the stylesheet, as its configuration asks"
 ```
 
 ## How to fix

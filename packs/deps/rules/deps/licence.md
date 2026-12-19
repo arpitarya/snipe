@@ -36,6 +36,9 @@ A denied licence is reported at the rule's severity (`error`); an unknown one â€
 
 ```snipe
 native: deps/licence
+message:
+  why: "A copyleft licence deep in the tree can oblige the whole product; an unknown one is a question nobody has answered yet. Both are cheaper to answer when the package arrives than after it ships"
+  after_fix: "The dependency's licence is one the project allows, or the dependency is replaced, so what ships stays within the project's licence terms"
 ```
 
 ## How to fix

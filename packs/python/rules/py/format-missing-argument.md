@@ -16,6 +16,9 @@ A `.format()` call passes an argument for every `{}`, `{0}` and `{name}` field.
 
 ```snipe
 native: py/format-missing-argument
+message:
+  why: "A missing argument raises `IndexError` or `KeyError` when the string is formatted"
+  after_fix: "Every field has an argument, so `.format` no longer raises `IndexError` or `KeyError`"
 ```
 
 ## How to fix

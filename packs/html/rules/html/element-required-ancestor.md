@@ -16,6 +16,9 @@ Elements that only work inside a given ancestor are there: `<area>` in a `<map>`
 
 ```snipe
 native: html/element-required-ancestor
+message:
+  why: "Outside it they have no meaning and are rendered as plain text, or not at all"
+  after_fix: "The element is inside the ancestor it needs, so it behaves and is announced as its kind"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ A name other files read holds a word on the pack's list of known typos: a JSON, 
 
 ```snipe
 native: spell/known-typo-key
+message:
+  why: "a misspelled key or class is copied into every file that reads it, and `grep receive` never finds it. It is cheapest to fix before it has readers, and it is never safe to fix in one file alone"
+  after_fix: "The key, class or id is spelled right, renamed in every reader too, so lookups by name keep working"
 ```
 
 ## How to fix

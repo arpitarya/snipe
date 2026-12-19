@@ -17,6 +17,9 @@ A `font-family` list (or the family part of `font`) includes a generic family su
 
 ```snipe
 native: css/font-family-no-missing-generic-family-keyword
+message:
+  why: "When none of the named fonts is available the browser falls back to its default font, which may look nothing like the design"
+  after_fix: "The font list ends with a generic family, so the browser falls back to a similar font instead of its default when none of the named ones loads"
 ```
 
 ## How to fix

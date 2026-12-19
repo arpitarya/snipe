@@ -17,6 +17,9 @@ since: 0.1.0
 
 ```snipe
 native: py/batched-without-explicit-strict
+message:
+  why: "Without it, a short last batch passes silently. The keyword exists from Python 3.13"
+  after_fix: "`strict=` is stated, so whether a short last batch is an error is written down"
 ```
 
 ## Examples

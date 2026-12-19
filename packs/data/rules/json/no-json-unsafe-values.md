@@ -16,6 +16,9 @@ A number that is too large for a double (`1e999`, read as `Infinity`), too small
 
 ```snipe
 native: json/no-json-unsafe-values
+message:
+  why: "JSON is an interchange format: a value that one parser keeps and another rounds, replaces or rejects is a bug waiting for the second parser"
+  after_fix: "The value is one every JSON parser reads the same way, so no consumer gets a different number or string"
 ```
 
 ## How to fix

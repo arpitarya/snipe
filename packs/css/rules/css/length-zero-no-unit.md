@@ -16,6 +16,9 @@ A zero length is written `0`, without a unit. Custom properties, `line-height`, 
 
 ```snipe
 native: css/length-zero-no-unit
+message:
+  why: "`0px`, `0em` and `0` are the same length; the unit is noise"
+  after_fix: "The zero length is written without a unit; the value does not change"
 ```
 
 ## Examples

@@ -14,6 +14,9 @@ Every YAML document begins with an explicit `---` line. Comments and directives 
 
 ```snipe
 native: yaml/document-start
+message:
+  why: "An explicit start marks where a document begins, so a file can grow to hold several documents, and tools that concatenate YAML files keep the boundaries"
+  after_fix: "The document starts with `---`, so more documents can follow and concatenated files keep their boundaries"
 ```
 
 ## Examples

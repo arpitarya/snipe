@@ -16,6 +16,9 @@ A `from … import …` takes a name from a module it has left: `collections` fo
 
 ```snipe
 native: py/deprecated-import
+message:
+  why: "The old location may be removed, and a name from `typing_extensions` that the standard library has takes a dependency for nothing"
+  after_fix: "The name is imported from where it lives now, so the import keeps working when the old location goes"
 ```
 
 ## How to fix

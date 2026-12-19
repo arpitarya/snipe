@@ -18,6 +18,9 @@ A selector holds at most `max` universal selectors (1 by default).
 
 ```snipe
 native: css/selector-max-universal
+message:
+  why: "A selector that specific is hard to override and ties the styles to the markup"
+  after_fix: "The selector uses fewer `*`, so it matches only what was meant and stays fast to evaluate"
 ```
 
 ## How to fix

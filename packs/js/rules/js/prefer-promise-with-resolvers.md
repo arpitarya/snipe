@@ -14,6 +14,9 @@ A `new Promise((resolve, reject) => { … })` whose executor does nothing but co
 
 ```snipe
 native: js/prefer-promise-with-resolvers
+message:
+  why: "`Promise.withResolvers()` says what the code does — get a promise and its resolvers — without a callback and `let`s"
+  after_fix: "`Promise.withResolvers()` hands back the resolvers, so no variable is assigned from inside the executor"
 ```
 
 ## Examples

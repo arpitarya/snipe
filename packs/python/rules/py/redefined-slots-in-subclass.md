@@ -16,6 +16,9 @@ A class defined in the file whose `__slots__` lists a name that a base class def
 
 ```snipe
 native: py/redefined-slots-in-subclass
+message:
+  why: "A repeated slot adds a second descriptor and wastes memory in every instance"
+  after_fix: "The subclass's `__slots__` no longer repeats the base's, so each instance stops carrying a hidden duplicate slot"
 ```
 
 ## How to fix

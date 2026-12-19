@@ -16,6 +16,9 @@ A `%` format string using `*` for a width or precision is applied to a tuple.
 
 ```snipe
 native: py/percent-format-star-requires-sequence
+message:
+  why: "The `*` takes its value from the next positional argument, which a mapping doesn't have"
+  after_fix: "The `*` width gets a tuple with the width first, so `%` formats as meant"
 ```
 
 ## How to fix

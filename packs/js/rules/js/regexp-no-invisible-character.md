@@ -14,6 +14,9 @@ Invisible characters — a tab, a no-break space, a zero-width space — are wri
 
 ```snipe
 native: js/regexp-no-invisible-character
+message:
+  why: "A reader can't see them, so can't tell what the pattern matches"
+  after_fix: "The invisible character is written as an escape, so readers can see it is there"
 ```
 
 ## Examples

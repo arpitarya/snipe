@@ -16,6 +16,9 @@ A `%` format string with two or more positional placeholders is applied to a tup
 
 ```snipe
 native: py/percent-format-expected-sequence
+message:
+  why: "A dict is a single value, so Python raises `TypeError: not enough arguments`"
+  after_fix: "The positional placeholders get a tuple, so `%` formats each value where it belongs"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A `.jsx` or `.tsx` module that exports a component exports no other values (cons
 
 ```snipe
 native: react/only-export-components
+message:
+  why: "Fast Refresh keeps state only for modules that export components alone"
+  after_fix: "The other export moves to its own module, so Fast Refresh can keep the component's state on edit"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: css/color-function-notation
+message:
+  why: "The modern syntax is the one newer colour functions (`lab()`, `oklch()`) share"
+  after_fix: "The colour function uses space-separated arguments, the current syntax; the colour does not change"
 ```
 
 ## Examples

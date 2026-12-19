@@ -15,6 +15,9 @@ A `@Prop()` isn't marked `private` or `protected`.
 
 ```snipe
 native: stencil/props-must-be-public
+message:
+  why: "A prop is set from outside the component; hiding it in TypeScript contradicts that"
+  after_fix: "The `@Prop()` is public, so the parent can set it"
 ```
 
 ## How to fix

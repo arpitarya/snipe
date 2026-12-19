@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/at-rule-conditional-no-parentheses
+message:
+  why: "Sass needs none; they read as CSS"
+  after_fix: "The parentheses around the condition are gone; the result does not change"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/prefer-map-from-entries
+message:
+  why: "A `Map` is built for lookups by key, keeps the keys' order and has no inherited keys; an object used only like one hides that behind property syntax"
+  after_fix: "A `Map` holds the entries, so keys are not mixed with the object's own properties"
 ```
 
 ## Examples

@@ -14,6 +14,9 @@ The `scripts` of a `package.json` are in name order. A `pre<name>` or `post<name
 
 ```snipe
 native: json/package-scripts-sorted
+message:
+  why: "A sorted list is quicker to scan and gives smaller diffs when scripts are added; npm runs scripts by name, so their order means nothing to it"
+  after_fix: "The scripts are sorted by name, so a script is quick to find; none of them changes"
 ```
 
 ## Examples

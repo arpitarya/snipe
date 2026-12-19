@@ -65,7 +65,7 @@ fn a_rule_reports_once_its_option_is_set() {
     let d = project("set", "[rules]\n\"js/id-denylist\" = { severity = \"error\", options = { names = [\"data\"] } }\n");
     let (code, out, err) = snipe(&d, &["check", "--format", "agent", "a.js"]);
     assert_eq!(code, 1, "{out}{err}");
-    assert!(out.contains("a.js:1:7 js/id-denylist Identifier 'data' is restricted."), "{out}");
+    assert!(out.contains("a.js:1:7 js/id-denylist Identifier 'data' is restricted — "), "{out}");
     // `data` read on the second line is not a call's operand, so it is reported too.
     assert!(out.contains("a.js:2:14 js/id-denylist"), "{out}");
 }

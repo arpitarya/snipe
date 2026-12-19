@@ -15,6 +15,9 @@ Each key appears once in a JSON object. Keys are compared by value, so `"a"` and
 
 ```snipe
 native: json/no-duplicate-keys
+message:
+  why: "RFC 8259 leaves duplicate keys undefined: most parsers keep the last value and silently drop the first, others keep the first or refuse the file"
+  after_fix: "The key appears once, so every JSON parser reads the same value instead of most keeping the last one silently"
 ```
 
 ## How to fix

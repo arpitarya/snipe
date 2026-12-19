@@ -16,6 +16,9 @@ Inside a `@mixin`, a nested rule's selector doesn't put `&` after another select
 
 ```snipe
 native: scss/at-mixin-no-risky-nesting-selector
+message:
+  why: "What it matches then depends on every place the mixin is included"
+  after_fix: "The mixin takes its context as an argument, so `&` no longer depends on where it is included"
 ```
 
 ## How to fix

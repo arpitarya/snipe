@@ -15,6 +15,9 @@ An element isn't quantified `{0}` or `{0,0}`: it then matches only the empty str
 
 ```snipe
 native: js/regexp-no-zero-quantifier
+message:
+  why: "The element might as well not be there, which is rarely what was meant"
+  after_fix: "The element repeated zero times is gone or has its real count, so the pattern says what it matches"
 ```
 
 ## How to fix

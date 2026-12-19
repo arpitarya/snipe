@@ -17,6 +17,9 @@ The `<title>` element has text.
 
 ```snipe
 native: html/empty-title
+message:
+  why: "The title names the page in tabs, history, bookmarks, search results and screen readers"
+  after_fix: "The page has a title, so tabs, bookmarks, search results and screen readers can name it"
 ```
 
 ## How to fix

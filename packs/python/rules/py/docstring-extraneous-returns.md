@@ -16,6 +16,9 @@ A docstring has a `Returns` section only when the function has a `return` with a
 
 ```snipe
 native: py/docstring-extraneous-returns
+message:
+  why: "A section describing a value that is never returned misleads the caller"
+  after_fix: "The `Returns` section is gone, or the function returns, so the docstring matches what the function does"
 ```
 
 ## How to fix

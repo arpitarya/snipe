@@ -19,6 +19,9 @@ The first block of a document, after any front matter and HTML comments, is a le
 
 ```snipe
 native: md/first-line-heading
+message:
+  why: "The first heading names the document for readers, search results and tools that build navigation from it"
+  after_fix: "The document opens with its title heading, so renderers, tables of contents and readers know what it is"
 ```
 
 ## How to fix

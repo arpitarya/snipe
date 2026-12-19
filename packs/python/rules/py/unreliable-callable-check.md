@@ -15,6 +15,9 @@ Code tests whether an object can be called with `callable(x)`, not by looking fo
 
 ```snipe
 native: py/unreliable-callable-check
+message:
+  why: "`hasattr(x, \"__call__\")` can be fooled by `__getattr__` and misses some callables"
+  after_fix: "`callable()` replaces the `__call__` check, so the test is right for every callable"
 ```
 
 ## Examples

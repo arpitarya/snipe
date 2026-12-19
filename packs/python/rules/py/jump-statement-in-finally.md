@@ -16,6 +16,9 @@ A `finally` block doesn't leave through `return`, `break` or `continue`.
 
 ```snipe
 native: py/jump-statement-in-finally
+message:
+  why: "Leaving `finally` that way silently discards any exception in flight"
+  after_fix: "The jump moves out of `finally`, so an exception raised in the `try` is no longer silently swallowed"
 ```
 
 ## How to fix

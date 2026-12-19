@@ -20,6 +20,9 @@ An import or `require()` of a polyfill — a core-js entry (`core-js/es/array/fl
 
 ```snipe
 native: js/no-unnecessary-polyfills
+message:
+  why: "a polyfill for a feature the supported engines have is code every user downloads and runs for nothing, and a reason to keep an old build setting"
+  after_fix: "The polyfill is gone, so the bundle no longer ships code every target already has"
 ```
 
 ## How to fix

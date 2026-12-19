@@ -19,6 +19,9 @@ Every type selector is an HTML, SVG or MathML element. Custom elements (a hyphen
 
 ```snipe
 native: css/selector-type-no-unknown
+message:
+  why: "A misspelt element name matches nothing"
+  after_fix: "The type selector names a real element, so the rule matches something"
 ```
 
 ## How to fix

@@ -19,7 +19,7 @@ use std::process::Command;
 fn rule(id: &str, native: &str, languages: &str, fix: &str, ext: &str) -> String {
     let reason = if fix == "auto" { "" } else { "fix_reason: \"a rename in several files is a diff to accept\"\n" };
     format!(
-        "---\nid: {id}\ntitle: names follow the convention\nlanguages: [{languages}]\nfix: {fix}\n{reason}stability: stable\n---\n\nNames are kebab-case.\n\n**Why:** test.\n\n```snipe\nnative: {native}\n```\n\n## How to fix\n\n1. Rename it.\n\n## Examples\n\n### {}\n\n#### Don't\n\n```{ext}\n$aB: 1;\n```\n\n#### Do\n\n```{ext}\n$a-b: 1;\n```\n",
+        "---\nid: {id}\ntitle: names follow the convention\nlanguages: [{languages}]\nfix: {fix}\n{reason}stability: stable\n---\n\nNames are kebab-case.\n\n**Why:** test.\n\n```snipe\nnative: {native}\nmessage:\n  why: \"test\"\n  after_fix: \"test\"\n```\n\n## How to fix\n\n1. Rename it.\n\n## Examples\n\n### {}\n\n#### Don't\n\n```{ext}\n$aB: 1;\n```\n\n#### Do\n\n```{ext}\n$a-b: 1;\n```\n",
         if ext == "scss" { "SCSS" } else { "CSS" }
     )
 }
@@ -40,7 +40,7 @@ fn project(name: &str, config: &str, files: &[(&str, &str)]) -> PathBuf {
     write(&format!("{pack}/rules/css/test-scss-var.md"), &rule("css/test-scss-var", "scss/dollar-variable-pattern", "scss", "auto", "scss"));
     write(
         &format!("{pack}/rules/css/test-bom.md"),
-        "---\nid: css/test-bom\ntitle: no byte-order mark\nlanguages: [html]\nfix: auto\nstability: stable\n---\n\nNo mark.\n\n**Why:** test.\n\n```snipe\nnative: html/no-utf8-bom\n```\n\n## How to fix\n\n1. Remove it.\n\n## Examples\n\n### HTML\n\n#### Don't\n\n```html\n\u{feff}<p></p>\n```\n\n#### Do\n\n```html\n<p></p>\n```\n",
+        "---\nid: css/test-bom\ntitle: no byte-order mark\nlanguages: [html]\nfix: auto\nstability: stable\n---\n\nNo mark.\n\n**Why:** test.\n\n```snipe\nnative: html/no-utf8-bom\nmessage:\n  why: \"test\"\n  after_fix: \"test\"\n```\n\n## How to fix\n\n1. Remove it.\n\n## Examples\n\n### HTML\n\n#### Don't\n\n```html\n\u{feff}<p></p>\n```\n\n#### Do\n\n```html\n<p></p>\n```\n",
     );
     write(&format!("{pack}/presets/css/test.toml"), "[rules]\n\"css/test-class-name\" = \"warn\"\n\"css/test-scss-var\" = \"warn\"\n\"css/test-bom\" = \"warn\"\n");
     write("snipe.toml", &format!("extends = [\"snipe:css/test\"]\n{config}"));

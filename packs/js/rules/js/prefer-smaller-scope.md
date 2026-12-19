@@ -14,6 +14,9 @@ Two shapes are reported at the name. A `let` declared without a value, assigned 
 
 ```snipe
 native: js/prefer-smaller-scope
+message:
+  why: "A variable declared where it is used is read in one place and can't leak into code that doesn't need it"
+  after_fix: "The variable is declared in the block that uses it, so it cannot be read where it means nothing"
 ```
 
 ## Examples

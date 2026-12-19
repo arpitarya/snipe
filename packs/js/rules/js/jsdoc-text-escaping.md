@@ -21,6 +21,9 @@ In `snipe.toml`, under `[rules]`: `"js/jsdoc-text-escaping" = { severity = "warn
 
 ```snipe
 native: js/jsdoc-text-escaping
+message:
+  why: "JSDoc is rendered as HTML or Markdown by the tools that read it, and a stray `<` or backtick pair changes what a reader sees"
+  after_fix: "The JSDoc text is escaped, so Markdown or HTML renderers show it as written"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ A call of a function the file declares once (a declaration or a variable bound t
 
 ```snipe
 native: js/no-use-of-empty-return-value
+message:
+  why: "The result is always `undefined`, so the code that uses it can't be doing what it intends"
+  after_fix: "The code no longer uses a result that is always `undefined`, or the function now returns the value"
 ```
 
 ## How to fix

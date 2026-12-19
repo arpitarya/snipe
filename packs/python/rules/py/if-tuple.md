@@ -16,6 +16,9 @@ An `if` or `elif` condition isn't a non-empty tuple.
 
 ```snipe
 native: py/if-tuple
+message:
+  why: "A non-empty tuple is always true, so the branch always runs"
+  after_fix: "The `if` tests the condition meant, instead of a tuple that is always true"
 ```
 
 ## How to fix

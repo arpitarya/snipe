@@ -15,6 +15,9 @@ A function decorated with `@task` or one of its variants (`@task.python`, `.virt
 
 ```snipe
 native: airflow/airflow-task-implicit-multiple-outputs
+message:
+  why: "Airflow decides whether to split the returned dictionary into one XCom per key from the return annotation, and that inference has changed between versions. Written down, the behaviour is the same on every version"
+  after_fix: "`multiple_outputs` is stated on the task, so the shape of its XCom no longer depends on what Airflow infers from the return annotation"
 ```
 
 

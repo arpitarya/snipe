@@ -15,6 +15,9 @@ since: 0.5.1
 
 ```snipe
 native: js/no-process-global
+message:
+  why: "The global ties a module to Node.js; the import says so, works the same where `process` is not a global (Deno, Bun, edge runtimes) and keeps the dependency visible"
+  after_fix: "`process` is imported from `node:process`, so where it comes from is explicit and it works in ESM-only runtimes"
 ```
 
 ## Examples

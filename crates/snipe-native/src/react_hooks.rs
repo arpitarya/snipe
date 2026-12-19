@@ -841,6 +841,13 @@ fn returns_jsx(ret: Node<'_>) -> bool {
     ret.named_child(0).is_some_and(jsxish)
 }
 
+/// The first line of `s`, cut at 60 characters, for naming code in a message.
+fn snippet(s: &str) -> String {
+    let line = s.lines().next().unwrap_or_default().trim();
+    let cut: String = line.chars().take(60).collect();
+    if cut.len() < line.len() || s.trim().contains('\n') { format!("{cut}…") } else { cut }
+}
+
 pub struct ErrorBoundaries;
 
 impl NativeRule for ErrorBoundaries {
@@ -861,10 +868,12 @@ impl NativeRule for ErrorBoundaries {
         }
         let Some(body) = t.child_by_field_name("body") else { return };
         let inner = descendants_same_function(body);
-        let message = if inner.iter().any(|n| n.kind() == "return_statement" && returns_jsx(*n)) {
-            "`try`/`catch` around returned JSX can't catch what the children throw: React renders them later; wrap them in an Error Boundary"
-        } else if inner.iter().any(|n| n.kind() == "call_expression" && hook_called(*n, src) == Some("use")) {
-            "`try`/`catch` around `use(…)` can't catch its error: `use` suspends the component, and only an Error Boundary catches what it throws"
+        // L12: the message names the spot, the JSX or the `use(…)` call it wraps.
+        let message = if let Some(r) = inner.iter().find(|n| n.kind() == "return_statement" && returns_jsx(**n)) {
+            let jsx = r.named_child(0).map(|j| snippet(text(unparen(j), src))).unwrap_or_default();
+            format!("`try`/`catch` around the returned `{jsx}` can't catch what the children throw: React renders them later; wrap them in an Error Boundary")
+        } else if let Some(c) = inner.iter().find(|n| n.kind() == "call_expression" && hook_called(**n, src) == Some("use")) {
+            format!("`try`/`catch` around `{}` can't catch its error: `use` suspends the component, and only an Error Boundary catches what it throws", snippet(text(*c, src)))
         } else {
             return;
         };

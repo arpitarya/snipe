@@ -15,6 +15,9 @@ Adjacent `:not()` pseudo-classes are written as one `:not()` with a selector lis
 
 ```snipe
 native: css/selector-not-notation
+message:
+  why: "Selectors level 4 takes a list in `:not()`; one call reads more simply"
+  after_fix: "The `:not()`s are written in the project's one notation; what they match does not change"
 ```
 
 ## Examples

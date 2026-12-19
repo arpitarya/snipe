@@ -15,6 +15,9 @@ finds nothing.
 
 ```snipe
 native: stencil/ban-exported-const-enums
+message:
+  why: "A `const enum` is erased at compile time, so code that imports it from the built bundle finds nothing"
+  after_fix: "The exported enum is not `const`, so consumers compiled separately can still read it"
 ```
 
 ## Examples

@@ -18,6 +18,9 @@ Numbers have at most four decimal places.
 
 ```snipe
 native: css/number-max-precision
+message:
+  why: "Extra precision is noise no screen can render"
+  after_fix: "The number keeps at most four decimal places; what renders does not change"
 ```
 
 ## Examples

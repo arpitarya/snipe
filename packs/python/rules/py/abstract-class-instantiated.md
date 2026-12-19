@@ -16,6 +16,9 @@ A call `Cls(...)` where `Cls` is a class of this file built on `ABC` (or `metacl
 
 ```snipe
 native: py/abstract-class-instantiated
+message:
+  why: "Python raises `TypeError: Can't instantiate abstract class` at the call"
+  after_fix: "A concrete subclass is instantiated, so the call no longer raises `TypeError`"
 ```
 
 ## How to fix

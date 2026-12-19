@@ -24,6 +24,9 @@ A pattern with no owner takes its paths out of ownership on purpose in GitHub's 
 
 ```snipe
 native: data/codeowners-coverage
+message:
+  why: "A path with no owner is reviewed by whoever happens to look, and a stale pattern keeps an owner on the hook for code that moved, so the next file that lands there is owned by nobody and nothing says so"
+  after_fix: "Every path has an owner and every pattern still matches files, so reviews are requested from someone for every change"
 ```
 
 ## How to fix

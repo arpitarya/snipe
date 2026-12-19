@@ -15,6 +15,9 @@ A quantifier with a minimum above zero doesn't repeat something that can match t
 
 ```snipe
 native: js/regexp-confusing-quantifier
+message:
+  why: "The minimum promises characters the pattern doesn't require"
+  after_fix: "The quantifier's minimum says what it matches, so the pattern no longer accepts what it seems to refuse"
 ```
 
 ## How to fix

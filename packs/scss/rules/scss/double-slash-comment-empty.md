@@ -16,6 +16,9 @@ A `//` comment holds something. An empty one is removed.
 
 ```snipe
 native: scss/double-slash-comment-empty
+message:
+  why: "An empty comment says nothing; it is usually left over from an edit"
+  after_fix: "The empty `//` comment is gone; the output does not change"
 ```
 
 ## Examples

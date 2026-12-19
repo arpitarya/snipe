@@ -18,6 +18,9 @@ component, or a class component's `render()`. Lower-case helpers that return JSX
 
 ```snipe
 native: react/no-nested-components
+message:
+  why: "A component defined during render is a new component type on every render: React unmounts the old one and mounts the new one, so its state and its DOM are thrown away each time"
+  after_fix: "The component is defined at module level, so it keeps its state between renders of its parent"
 ```
 
 ## How to fix

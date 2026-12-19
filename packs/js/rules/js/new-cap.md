@@ -15,6 +15,9 @@ A function called with `new` has a name starting with a capital letter. Upstream
 
 ```snipe
 native: js/new-cap
+message:
+  why: "The capital is the only sign at the call site that `new` is required"
+  after_fix: "The constructor's name is capitalised, everywhere it is used, so `new` and a plain call are told apart at a glance"
 ```
 
 ## How to fix

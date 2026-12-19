@@ -18,6 +18,9 @@ An `id` is not empty and has no whitespace; it starts with a letter and uses onl
 
 ```snipe
 native: html/valid-id
+message:
+  why: "Whitespace makes the id unusable; other characters need escaping in CSS selectors and are easy to get wrong"
+  after_fix: "The id is well-formed, renamed where it is referenced too, so selectors and links reach it"
 ```
 
 ## How to fix

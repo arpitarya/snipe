@@ -14,6 +14,9 @@ A numeric escape (`\x41`, `\u0042`, `\u{43}`) of a printable ASCII character (sp
 
 ```snipe
 native: js/prefer-literal-ascii
+message:
+  why: "An escape makes the reader decode a character they could just read"
+  after_fix: "The printable character is written as itself, so the string reads as it prints"
 ```
 
 ## Examples

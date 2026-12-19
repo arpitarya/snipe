@@ -16,6 +16,9 @@ A backreference doesn't refer to a group that is optional or in another alternat
 
 ```snipe
 native: js/regexp-no-potentially-useless-backreference
+message:
+  why: "It silently matches nothing"
+  after_fix: "The group the backreference names always takes part, so the backreference matches what it seems to"
 ```
 
 ## How to fix

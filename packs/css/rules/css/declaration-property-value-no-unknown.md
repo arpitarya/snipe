@@ -16,6 +16,9 @@ A property whose value is one keyword from a fixed set — `position`, `display`
 
 ```snipe
 native: css/declaration-property-value-no-unknown
+message:
+  why: "The browser drops a declaration whose value it does not recognise"
+  after_fix: "The property gets a keyword it accepts, so the browser applies the declaration instead of dropping it"
 ```
 
 ## How to fix

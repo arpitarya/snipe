@@ -17,6 +17,9 @@ A class named in `classes` isn't used: the option maps each deprecated class to 
 
 ```snipe
 native: html/deprecated-class
+message:
+  why: "A design system retires classes as it changes"
+  after_fix: "The deprecated class is gone, so the markup uses the project's current styles"
 ```
 
 ## Examples

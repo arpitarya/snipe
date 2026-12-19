@@ -18,6 +18,9 @@ A comment holds no word named in `list`. With no option set, the rule does nothi
 
 ```snipe
 native: css/comment-word-disallowed-list
+message:
+  why: "A project keeps markers like `FIXME` out of shipped stylesheets"
+  after_fix: "The comment no longer holds the disallowed word, because it is reworded or the work it marked is done"
 ```
 
 ## How to fix

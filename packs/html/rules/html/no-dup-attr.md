@@ -14,6 +14,9 @@ An element does not have the same attribute twice (names compare without case).
 
 ```snipe
 native: html/no-dup-attr
+message:
+  why: "Browsers keep the first one and silently drop the rest, which is rarely what the author meant"
+  after_fix: "The attribute is written once, so the value browsers keep is the one meant; they keep the first"
 ```
 
 ## Examples

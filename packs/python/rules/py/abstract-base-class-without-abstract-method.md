@@ -15,6 +15,9 @@ A class that inherits only from `ABC` (or uses `ABCMeta`) declares at least one 
 
 ```snipe
 native: py/abstract-base-class-without-abstract-method
+message:
+  why: "Without one, nothing stops the base class being instantiated, and readers can't tell what subclasses must provide"
+  after_fix: "The base class has an abstract method, so subclasses must implement it and the class cannot be instantiated by mistake"
 ```
 
 ## How to fix

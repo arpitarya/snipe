@@ -16,6 +16,9 @@ A method overrides one from an ancestor in this file with the same number of pos
 
 ```snipe
 native: py/arguments-renamed
+message:
+  why: "A caller that passes the argument by keyword (`obj.save(path='x')`) fails on the subclass"
+  after_fix: "The override names its parameters like the base, so keyword calls work on both"
 ```
 
 ## How to fix

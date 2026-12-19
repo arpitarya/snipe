@@ -17,6 +17,9 @@ A call to one of the language's own functions or constructors with a number of a
 
 ```snipe
 native: js/no-invalid-argument-count
+message:
+  why: "An extra argument is dropped without a word and a missing one arrives as `undefined`; both usually mean a signature changed and a call site did not"
+  after_fix: "The call passes the arguments the function takes, so no parameter is left `undefined` by accident"
 ```
 
 ## How to fix

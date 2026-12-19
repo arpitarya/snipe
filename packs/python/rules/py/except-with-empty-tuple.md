@@ -15,6 +15,9 @@ An `except` clause doesn't name an empty tuple.
 
 ```snipe
 native: py/except-with-empty-tuple
+message:
+  why: "`except ():` catches nothing, so the handler never runs"
+  after_fix: "The handler names exceptions or is gone, so it no longer catches nothing while looking like a catch"
 ```
 
 ## How to fix

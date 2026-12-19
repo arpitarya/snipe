@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-constant-math-min-max-clamp
+message:
+  why: "The clamp is constant: its bounds are the wrong way round"
+  after_fix: "The bounds are swapped back, so the clamp limits the value instead of always returning one bound"
 ```
 
 ## How to fix

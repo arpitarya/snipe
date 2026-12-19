@@ -15,6 +15,9 @@ Comparisons with `None` use `is` / `is not`, not `==` / `!=`.
 
 ```snipe
 native: py/none-comparison
+message:
+  why: "`None` is a singleton; `==` calls the other object's `__eq__`, which may not return what you expect"
+  after_fix: "`is None` replaces `== None`, so the test no longer depends on how the other object defines `==`"
 ```
 
 ## Examples

@@ -17,6 +17,9 @@ The fix replaces the word with the nearest dictionary word: fewest edits (Damera
 
 ```snipe
 native: spell/unknown-word
+message:
+  why: "the known-typo list catches the misspellings snipe can predict; the dictionary catches the rest (`seperately`, `responce`). It is in `spell/strict`, not `spell/recommended`, because code is full of real words no dictionary holds"
+  after_fix: "The word is corrected or added to a word list, so the next unknown word stands out"
 ```
 
 ## How to fix

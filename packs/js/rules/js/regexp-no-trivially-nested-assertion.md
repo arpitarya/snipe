@@ -14,6 +14,9 @@ A lookaround doesn't hold just one assertion: `(?=$)` is `$`, `(?!\b)` is `\B`.
 
 ```snipe
 native: js/regexp-no-trivially-nested-assertion
+message:
+  why: "The wrapper adds nothing"
+  after_fix: "The lookaround around a single assertion is the assertion; what matches does not change"
 ```
 
 ## Examples

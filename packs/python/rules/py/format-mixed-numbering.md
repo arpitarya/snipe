@@ -16,6 +16,9 @@ A `.format()` string numbers its fields automatically (`{}`) or explicitly (`{0}
 
 ```snipe
 native: py/format-mixed-numbering
+message:
+  why: "Python raises `ValueError: cannot switch from manual field specification to automatic field numbering`"
+  after_fix: "The fields are all numbered or all not, so `.format` no longer raises `ValueError`"
 ```
 
 ## How to fix

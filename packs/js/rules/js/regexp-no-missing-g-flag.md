@@ -15,6 +15,9 @@ The regular expression passed to `String#replaceAll` or `String#matchAll` has th
 
 ```snipe
 native: js/regexp-no-missing-g-flag
+message:
+  why: "Without it, both throw a TypeError"
+  after_fix: "The regular expression has the `g` flag, so `replaceAll` and `matchAll` no longer throw"
 ```
 
 ## Examples

@@ -14,6 +14,9 @@ A match result's named group is read as `m.groups.name`, not `m[n]`.
 
 ```snipe
 native: js/regexp-prefer-result-array-groups
+message:
+  why: "The name survives a reordering of the groups"
+  after_fix: "The named group is read from `groups`, so adding a group no longer shifts the index read"
 ```
 
 ## Examples

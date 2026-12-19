@@ -15,6 +15,9 @@ An HTML file doesn't start with a UTF-8 byte-order mark (`EF BB BF`).
 
 ```snipe
 native: html/no-utf8-bom
+message:
+  why: "UTF-8 needs no byte-order mark. Served or concatenated, the mark can show up as stray characters, or break a server-side include or a `<!DOCTYPE>` that must come first"
+  after_fix: "The byte-order mark is gone, so nothing invisible comes before the doctype"
 ```
 
 ## How to fix

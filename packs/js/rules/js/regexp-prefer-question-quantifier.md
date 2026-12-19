@@ -14,6 +14,9 @@ The quantifier `{0,1}` is written `?`.
 
 ```snipe
 native: js/regexp-prefer-question-quantifier
+message:
+  why: "It is the usual form"
+  after_fix: "`{0,1}` is written `?`; what matches does not change"
 ```
 
 ## Examples

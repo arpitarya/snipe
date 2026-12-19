@@ -19,6 +19,9 @@ Sequentially; Model Actions as Events, Not Setters.*
 
 ```snipe
 native: redux-toolkit/no-sequential-dispatch
+message:
+  why: "Each dispatch re-renders the subscribers and leaves the state halfway between the first action and the last, a state no reducer meant. *Style Guide, Priority B: Avoid Dispatching Many Actions Sequentially; Model Actions as Events, Not Setters.*"
+  after_fix: "One action describes the event, so the store updates once and the log reads as what happened"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ Two inline elements (`<a>`, `<span>`, `<b>`, …) that are siblings have somethi
 
 ```snipe
 native: react/no-adjacent-inline-elements
+message:
+  why: "With nothing between them, the rendered words run together"
+  after_fix: "The space or text between the inline elements is there, so they no longer run together on screen"
 ```
 
 ## How to fix

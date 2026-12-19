@@ -15,6 +15,9 @@ A class pattern gives positional sub-patterns (`case Point(0, 0)`) for a class o
 
 ```snipe
 native: py/match-class-positional-attributes
+message:
+  why: "A positional pattern depends on the order of `__match_args__`; reordering the attributes there silently changes what every `case` matches"
+  after_fix: "The class pattern names its attributes, so it matches what it says without `__match_args__`"
 ```
 
 ## How to fix

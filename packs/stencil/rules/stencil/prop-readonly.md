@@ -14,6 +14,9 @@ A `@Prop()` is `readonly`, unless its options say `mutable: true`.
 
 ```snipe
 native: stencil/prop-readonly
+message:
+  why: "Props are set from outside; a component that writes one by accident fights its parent"
+  after_fix: "The `@Prop()` is `readonly`, so the component cannot change a value its parent owns"
 ```
 
 ## Examples

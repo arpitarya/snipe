@@ -15,6 +15,9 @@ A nested style rule whose selector is only `&` is not used: its declarations go 
 
 ```snipe
 native: css/block-no-redundant-nested-style-rules
+message:
+  why: "`& { … }` selects the same elements as its parent, so the wrapper only adds nesting"
+  after_fix: "The declarations move out of the `& { … }` wrapper into the rule itself; the styles applied stay the same"
 ```
 
 ## Examples

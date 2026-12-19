@@ -18,6 +18,9 @@ declaration — the second element of `const [value, setValue] = useState(…)` 
 
 ```snipe
 native: react/no-set-state-in-render
+message:
+  why: "Setting state during render schedules another render, which sets the state again: the component renders forever, or React stops it with an error"
+  after_fix: "State is no longer set on every render, so the component no longer loops"
 ```
 
 ## How to fix

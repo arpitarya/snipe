@@ -17,6 +17,9 @@ A `<fieldset>` has a `<legend>` child.
 
 ```snipe
 native: html/fieldset-legend
+message:
+  why: "The legend names the group of controls; screen readers announce it with each control in the group"
+  after_fix: "The fieldset has a legend, so screen readers announce what the group of controls is for"
 ```
 
 ## How to fix

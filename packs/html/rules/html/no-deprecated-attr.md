@@ -16,6 +16,9 @@ Elements don't use attributes HTML has made obsolete, such as `align`, `bgcolor`
 
 ```snipe
 native: html/no-deprecated-attr
+message:
+  why: "Browsers support them unevenly; CSS and current attributes do the same job reliably"
+  after_fix: "The obsolete attribute is replaced by CSS or its current form, so the page no longer relies on behaviour browsers may drop"
 ```
 
 ## How to fix

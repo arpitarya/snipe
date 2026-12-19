@@ -16,6 +16,9 @@ A function with no `*args` or `**kwargs` has an `Args` or `Parameters` section t
 
 ```snipe
 native: py/docstring-extraneous-parameter
+message:
+  why: "An entry for a parameter that no longer exists is documentation that was not updated with the code"
+  after_fix: "The docstring documents only parameters the function has, so it describes the function as it is"
 ```
 
 ## How to fix

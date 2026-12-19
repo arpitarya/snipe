@@ -14,6 +14,9 @@ An arrow whose concise body spans more than one line is rewritten as a block wit
 
 ```snipe
 native: js/consistent-arrow-return-style
+message:
+  why: "A concise body reads as one expression; once it spans lines, a block with `return` shows where it starts and ends"
+  after_fix: "The arrow's body takes the style its length calls for; what it returns does not change"
 ```
 
 ## Examples

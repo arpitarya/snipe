@@ -15,6 +15,9 @@ Outside comments and strings, the sheet uses only ordinary whitespace: no no-bre
 
 ```snipe
 native: css/no-irregular-whitespace
+message:
+  why: "An irregular space is part of the name around it, so `.menu .item` is one class name and the selector matches nothing"
+  after_fix: "The irregular whitespace is a plain space, so the selector or value parses the same in every browser and editor"
 ```
 
 ## Examples

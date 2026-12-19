@@ -17,6 +17,9 @@ doesn't count.
 
 ```snipe
 native: js/no-unused-private-class-members
+message:
+  why: "A private member nothing reads is dead code, since nothing outside the class can reach it"
+  after_fix: "The unused private member is gone, so the class holds only what it uses"
 ```
 
 ## How to fix

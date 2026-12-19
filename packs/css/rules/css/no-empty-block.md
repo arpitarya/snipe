@@ -16,6 +16,9 @@ No rule or at-rule has an empty block. A block holding only a comment is not emp
 
 ```snipe
 native: css/no-empty-block
+message:
+  why: "An empty block does nothing; it is usually left over from an edit or a placeholder that was never filled"
+  after_fix: "The empty block is gone; no styles change"
 ```
 
 ## Examples

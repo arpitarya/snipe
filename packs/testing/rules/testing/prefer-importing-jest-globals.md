@@ -16,6 +16,9 @@ A test file imports every Jest global it uses (`describe`, `it`, `test`, `expect
 
 ```snipe
 native: testing/prefer-importing-jest-globals
+message:
+  why: "An imported name is checked by the editor and the type checker, and a test file that imports its runner runs the same under another runner's globals. The import is also the one place a file says which tool it was written for"
+  after_fix: "Jest's globals are imported from `@jest/globals`, so where each name comes from is explicit and typed"
 ```
 
 `types` limits which kinds of global count: `hook`, `describe`, `test`, `expect`, `jest` (all five by default).

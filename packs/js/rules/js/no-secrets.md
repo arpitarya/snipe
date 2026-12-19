@@ -19,6 +19,9 @@ A string literal is reported when it has the shape of a known credential — a J
 
 ```snipe
 native: js/no-secrets
+message:
+  why: "A secret in the source is in every clone, every fork and every build of the repository, for good"
+  after_fix: "The secret is out of the code and read from the environment or a secret store, so it is not shipped or committed"
 ```
 
 ## How to fix

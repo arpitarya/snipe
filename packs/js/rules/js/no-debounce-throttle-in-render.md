@@ -16,6 +16,9 @@ A call of lodash's, lodash-es's or underscore's `debounce()` or `throttle()` dir
 
 ```snipe
 native: js/no-debounce-throttle-in-render
+message:
+  why: "Each render makes a new debounced function with its own timer, so the delay never takes effect"
+  after_fix: "The debounced or throttled function is made once, so it keeps its timer between renders and actually waits"
 ```
 
 ## How to fix

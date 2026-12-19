@@ -15,6 +15,9 @@ Every Python file has each import statement listed in `required_imports` (an emp
 
 ```snipe
 native: py/missing-required-import
+message:
+  why: "A project that wants every module to start with the same import (`from __future__ import annotations`) keeps that true as files are added"
+  after_fix: "The file has the imports the project requires, so it behaves like every other module"
 ```
 
 ## Examples

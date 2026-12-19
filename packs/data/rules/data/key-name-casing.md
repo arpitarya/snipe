@@ -22,6 +22,9 @@ In `snipe.toml`, under `[rules]`: `"data/key-name-casing" = { severity = "warn",
 
 ```snipe
 native: data/key-name-casing
+message:
+  why: "A config file read by hand and by code is easier to read, and to search, when its keys follow one style"
+  after_fix: "The key uses the file's one casing style, and every reader of it is renamed with it, so lookups by name keep working"
 ```
 
 ## How to fix

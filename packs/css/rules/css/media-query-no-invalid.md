@@ -18,6 +18,9 @@ Every query in `@media` and `@custom-media` is grammatical under Media Queries l
 
 ```snipe
 native: css/media-query-no-invalid
+message:
+  why: "A browser treats an invalid query as `not all`, so the block never applies"
+  after_fix: "The query follows the grammar, so the browser evaluates it instead of treating it as `not all`"
 ```
 
 ## How to fix

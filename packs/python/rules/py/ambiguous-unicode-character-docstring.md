@@ -20,6 +20,9 @@ A character is reported when Unicode lists it as easy to mistake for one ASCII c
 
 ```snipe
 native: py/ambiguous-unicode-character-docstring
+message:
+  why: "A docstring is read by people, rendered by tools and quoted into examples that are run: a lookalike character in a name or an example makes the text lie about what it says"
+  after_fix: "The lookalike character is its ASCII twin, so the docstring reads and searches as it looks"
 ```
 
 ## How to fix

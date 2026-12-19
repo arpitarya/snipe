@@ -16,6 +16,9 @@ A capturing group holds something that can match characters, not only assertions
 
 ```snipe
 native: js/regexp-no-empty-capturing-group
+message:
+  why: "The group's number is taken for nothing"
+  after_fix: "The capturing group holds what it should capture, or is gone"
 ```
 
 ## How to fix

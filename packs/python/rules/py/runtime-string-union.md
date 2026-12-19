@@ -16,6 +16,9 @@ A string (a forward reference) joined to another type with `|` in an annotation 
 
 ```snipe
 native: py/runtime-string-union
+message:
+  why: "`str | None` is not defined, and a forward reference in a union only works when the whole union is the string"
+  after_fix: "The union no longer mixes a string with a type, so evaluating it no longer raises `TypeError`"
 ```
 
 ## How to fix

@@ -19,6 +19,9 @@ Every script named in the `scripts` option is a key of `scripts` in `package.jso
 
 ```snipe
 native: json/use-required-scripts
+message:
+  why: "A project that tells contributors to run `npm test` and `npm run build` needs every package to answer to them, and CI to be able to call them without checking"
+  after_fix: "`package.json` has every script the project requires, so the commands its tooling and CI run exist"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ A range in a class runs between two digits, two lowercase or two uppercase lette
 
 ```snipe
 native: js/regexp-no-obscure-range
+message:
+  why: "`[A-z]` holds `[`, `\\`, `]`, `^`, `_` and a backtick too"
+  after_fix: "The range is listed or escaped, so which characters it matches is plain to see"
 ```
 
 ## How to fix

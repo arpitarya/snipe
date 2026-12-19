@@ -16,6 +16,9 @@ A module that imports its own dotted name — `import pkg.mod` or `from pkg impo
 
 ```snipe
 native: py/import-self
+message:
+  why: "The import runs the module a second time under another name or hands back the half-built module; either way it is not what was meant"
+  after_fix: "The module no longer imports itself and uses its own names directly"
 ```
 
 ## How to fix

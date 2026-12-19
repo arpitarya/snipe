@@ -15,6 +15,9 @@ An assertion's outcome isn't fixed by its neighbours: `a^` (without `m`) always 
 
 ```snipe
 native: js/regexp-no-useless-assertions
+message:
+  why: "Such an assertion is a mistake or noise"
+  after_fix: "The assertion that always succeeds or always fails is gone or fixed, so the pattern does what it says"
 ```
 
 ## How to fix

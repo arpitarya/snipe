@@ -14,6 +14,9 @@ A `display` value is written in its one-keyword form: `block flow` is `block`, `
 
 ```snipe
 native: css/display-notation
+message:
+  why: "The short forms are the ones every reader knows"
+  after_fix: "`display` is written in its one-value form; the layout does not change"
 ```
 
 ## Examples

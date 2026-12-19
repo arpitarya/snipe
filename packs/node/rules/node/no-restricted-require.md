@@ -23,6 +23,9 @@ In `snipe.toml`, under `[rules]`: `"node/no-restricted-require" = { severity = "
 
 ```snipe
 native: node/no-restricted-require
+message:
+  why: "A project retires a dependency or keeps a module for one layer; the rule finds the requires that went around that"
+  after_fix: "The restricted module is no longer required, as the project's configuration asks"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A `var(--name)` without a fallback names a custom property declared (or register
 
 ```snipe
 native: css/no-unknown-custom-properties
+message:
+  why: "An undefined variable makes the declaration invalid at computed time"
+  after_fix: "The custom property is declared or `var()` has a fallback, so the value is no longer the property's initial value by accident"
 ```
 
 ## How to fix

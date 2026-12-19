@@ -17,6 +17,9 @@ fine.
 
 ```snipe
 native: js/no-empty-character-class
+message:
+  why: "`[]` matches no character at all, so the whole pattern can never match"
+  after_fix: "The character class matches the characters meant, so the regular expression can match at all"
 ```
 
 ## How to fix

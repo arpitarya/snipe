@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/regexp-prefer-regexp-exec
+message:
+  why: "`exec` says the regular expression drives the match, and is what `match` calls"
+  after_fix: "`exec` replaces `match`, so the call says it returns one match"
 ```
 
 ## How to fix

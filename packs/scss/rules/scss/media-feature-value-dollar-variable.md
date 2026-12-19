@@ -16,6 +16,9 @@ A media feature's value is a `$variable`, not a literal.
 
 ```snipe
 native: scss/media-feature-value-dollar-variable
+message:
+  why: "Breakpoints live in one place"
+  after_fix: "The media query's value is a variable, so a breakpoint changes in one place"
 ```
 
 ## How to fix

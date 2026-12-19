@@ -14,6 +14,9 @@ The line of dashes under a NumPy-style section header is indented like the docst
 
 ```snipe
 native: py/overindented-section-underline
+message:
+  why: "An underline further right than its header is not read as the header's underline by the tools that parse the sections"
+  after_fix: "The underline is indented with its section, so doc tools recognise it"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/dimension-no-non-numeric-values
+message:
+  why: "Interpolation builds a string that looks like a number"
+  after_fix: "The dimension is built by multiplying by a unit, so it is a number Sass can calculate with"
 ```
 
 ## How to fix

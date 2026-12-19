@@ -16,6 +16,9 @@ A stylesheet (or `<style>` element) holds something besides whitespace.
 
 ```snipe
 native: css/no-empty-source
+message:
+  why: "An empty stylesheet is a wasted request or a file left behind"
+  after_fix: "The empty stylesheet is gone or holds its styles, so nothing links a file that does nothing"
 ```
 
 ## How to fix

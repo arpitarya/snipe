@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: py/comparison-with-callable
+message:
+  why: "`if is_ready == True:` compares the function object, not its result, and is always false"
+  after_fix: "The function is called before the comparison, so the result compares instead of the function object"
 ```
 
 ## How to fix

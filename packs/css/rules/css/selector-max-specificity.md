@@ -18,6 +18,9 @@ A selector's specificity is at most `max` (`0,4,0` by default).
 
 ```snipe
 native: css/selector-max-specificity
+message:
+  why: "A very specific selector can only be overridden by a more specific one"
+  after_fix: "The selector's specificity is within the limit, so later rules can override it without escalating"
 ```
 
 ## How to fix

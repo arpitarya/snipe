@@ -17,6 +17,9 @@ Placeholder selector names match a pattern, kebab-case by default.
 
 ```snipe
 native: scss/percent-placeholder-pattern
+message:
+  why: "A consistent scheme makes names predictable across a codebase"
+  after_fix: "The placeholder's name is kebab-case, at its definition and every `@extend`"
 ```
 
 ## How to fix

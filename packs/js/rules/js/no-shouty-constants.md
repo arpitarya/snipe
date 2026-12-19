@@ -15,6 +15,9 @@ A `const FOO = "FOO";` that is not exported and is read exactly once is reported
 
 ```snipe
 native: js/no-shouty-constants
+message:
+  why: "The name already says the value; the indirection adds a line and a lookup for the reader and nothing else"
+  after_fix: "The constant is replaced by its value or a real name, so it no longer only repeats itself"
 ```
 
 ## Examples

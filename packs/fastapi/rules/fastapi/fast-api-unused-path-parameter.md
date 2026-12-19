@@ -15,6 +15,9 @@ A route decorator (`@app.get("/items/{item_id}")` on a FastAPI app or an `APIRou
 
 ```snipe
 native: fastapi/fast-api-unused-path-parameter
+message:
+  why: "FastAPI passes a path parameter only to a parameter of the same name; one that the function does not take is never read, and a typo in either name is a request that always fails with a 422 or a handler that ignores part of the URL"
+  after_fix: "The function takes the path parameter, so FastAPI passes it in instead of the value being silently dropped"
 ```
 
 

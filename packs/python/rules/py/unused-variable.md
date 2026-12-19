@@ -15,6 +15,9 @@ A variable assigned in a function (including `with … as` and `except … as` t
 
 ```snipe
 native: py/unused-variable
+message:
+  why: "An unused local is dead code, or a sign the value was meant to be used and isn't"
+  after_fix: "The unused variable is gone, so the function holds only what it uses"
 ```
 
 ## Examples

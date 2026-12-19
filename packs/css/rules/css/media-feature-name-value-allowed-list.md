@@ -18,6 +18,9 @@ A media feature named in `list` takes only its listed values: `{ "min-width": ["
 
 ```snipe
 native: css/media-feature-name-value-allowed-list
+message:
+  why: "A project keeps to its breakpoints"
+  after_fix: "The media feature uses one of the values the project allows, as its configuration asks"
 ```
 
 ## How to fix

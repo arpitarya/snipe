@@ -14,6 +14,9 @@ A negative arbitrary value is written `m-[-4px]`, not `-m-[4px]`.
 
 ```snipe
 native: tailwind/enforces-negative-arbitrary-values
+message:
+  why: "Tailwind CSS v4 canonicalises the value form; the prefix form is an older spelling that mixes two ways of saying the same thing"
+  after_fix: "The minus sits inside the brackets, so Tailwind generates the negative value"
 ```
 
 ## How to fix

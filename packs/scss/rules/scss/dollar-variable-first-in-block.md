@@ -16,6 +16,9 @@ A block's `$variable` declarations come before its other statements.
 
 ```snipe
 native: scss/dollar-variable-first-in-block
+message:
+  why: "The inputs of a block are read first"
+  after_fix: "The variable is declared first in its block, so readers see its inputs before the rules that use them"
 ```
 
 ## How to fix

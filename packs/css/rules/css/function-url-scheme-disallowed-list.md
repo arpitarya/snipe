@@ -18,6 +18,9 @@ No URL scheme named in the `list` option is used. With no option set, the rule d
 
 ```snipe
 native: css/function-url-scheme-disallowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The URL no longer uses the disallowed scheme, as the project's configuration asks"
 ```
 
 ## How to fix

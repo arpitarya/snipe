@@ -14,6 +14,9 @@ A pattern whose every class lists both cases of the same letters (`[a-zA-Z]`) us
 
 ```snipe
 native: js/regexp-use-ignore-case
+message:
+  why: "The flag says it once"
+  after_fix: "The `i` flag replaces both cases of every letter, so the pattern is shorter; what matches does not change"
 ```
 
 ## Examples

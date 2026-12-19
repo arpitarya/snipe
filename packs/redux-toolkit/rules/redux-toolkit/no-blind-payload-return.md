@@ -19,6 +19,9 @@ warns rather than errs.
 
 ```snipe
 native: redux-toolkit/no-blind-payload-return
+message:
+  why: "Whoever dispatches the action then decides the shape of the state, and a payload with a missing or extra field changes it without the reducer knowing. *Style Guide, Priority B: Reducers Should Own the State Shape.* The guide allows a spread for a form that edits every field; `redux-toolkit/recommended` warns rather than errs"
+  after_fix: "The reducer builds its state from the fields it owns, so a payload with extra fields no longer becomes state"
 ```
 
 ## How to fix

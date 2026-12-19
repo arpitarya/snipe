@@ -15,6 +15,9 @@ When a loop body ends with an `if` (no `else`) holding more than `maximumStateme
 
 ```snipe
 native: js/prefer-continue
+message:
+  why: "A guard that leaves early keeps the loop's main work at one level of indentation"
+  after_fix: "A `continue` guard replaces the wrapping `if`, so the loop body is one level less nested"
 ```
 
 ## Examples

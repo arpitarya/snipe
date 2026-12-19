@@ -21,6 +21,9 @@ A call of a standard-library function or method that CPython's documentation dep
 
 ```snipe
 native: py/deprecated-method
+message:
+  why: "A deprecated function warns when called and is removed in a later Python; some (`datetime.utcnow()`) also return a value that is easy to misuse"
+  after_fix: "The deprecated function is replaced by its successor, so the code keeps working when Python removes it"
 ```
 
 ## How to fix

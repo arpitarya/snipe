@@ -17,6 +17,9 @@ also doesn't exist for this Query"; "you can't change `throwOnError`".*
 
 ```snipe
 native: tanstack-query/no-unsupported-suspense-options
+message:
+  why: "The suspense hooks don't read them: the query always runs, always suspends, and throws when it has no data. *Suspense: \"you therefore can't conditionally enable / disable the Query\"; \"`placeholderData` also doesn't exist for this Query\"; \"you can't change `throwOnError`\".*"
+  after_fix: "The option a suspense query does not take is gone, so the query behaves as written"
 ```
 
 ## How to fix

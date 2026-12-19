@@ -15,6 +15,9 @@ A `try`/`finally` with no `catch` whose `finally` only lets go of resources decl
 
 ```snipe
 native: js/prefer-dispose
+message:
+  why: "The block disposes in reverse order by itself, and keeps the original error when a disposer throws; a hand-written `finally` can replace it"
+  after_fix: "The resource is declared with `using`, so it is disposed on every exit without a `try`/`finally`"
 ```
 
 ## How to fix

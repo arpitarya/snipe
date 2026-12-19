@@ -17,6 +17,9 @@ Every path through a getter ends in `return <value>` or a `throw`.
 
 ```snipe
 native: js/getter-return
+message:
+  why: "A getter that falls off its end returns `undefined`, which is almost always a forgotten `return`"
+  after_fix: "The getter returns a value on every path, so reading the property never gives `undefined` by accident"
 ```
 
 ## How to fix

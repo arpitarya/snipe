@@ -14,6 +14,9 @@ A `$n` or `$<name>` in a replacement string names a group the regular expression
 
 ```snipe
 native: js/regexp-no-useless-dollar-replacements
+message:
+  why: "It inserts the text literally, a silent bug"
+  after_fix: "The `$` that named no group is escaped as `$$`, so the replacement says what it inserts"
 ```
 
 ## How to fix

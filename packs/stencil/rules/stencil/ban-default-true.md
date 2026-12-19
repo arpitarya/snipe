@@ -17,6 +17,9 @@ turned off from markup.
 
 ```snipe
 native: stencil/ban-default-true
+message:
+  why: "An HTML boolean attribute can only switch something on; a prop that starts `true` can't be turned off from markup"
+  after_fix: "The boolean prop defaults to `false`, so it works as an HTML attribute, where presence means `true`"
 ```
 
 ## How to fix

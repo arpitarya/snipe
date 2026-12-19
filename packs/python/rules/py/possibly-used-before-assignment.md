@@ -16,6 +16,9 @@ A name is read after an `if`, `elif` or `match` in which some branches bind it a
 
 ```snipe
 native: py/possibly-used-before-assignment
+message:
+  why: "When the skipped branch is the one taken, the read raises `UnboundLocalError` or `NameError`"
+  after_fix: "The name has a value on every path, so reading it no longer raises `NameError` on the path that skipped it"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ Statements after a `process.exit(…)` call in the same block are reported, beca
 
 ```snipe
 native: node/process-exit-as-throw
+message:
+  why: "Code written after a call that never returns misleads every reader who assumes it does"
+  after_fix: "Nothing follows `process.exit()`, so no code reads as if it runs after the process ends"
 ```
 
 ## Examples

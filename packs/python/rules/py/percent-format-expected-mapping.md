@@ -16,6 +16,9 @@ A `%` format string with named placeholders (`%(name)s`) is applied to a mapping
 
 ```snipe
 native: py/percent-format-expected-mapping
+message:
+  why: "Python raises `TypeError: format requires a mapping`"
+  after_fix: "The named placeholders get a mapping, so `%` no longer raises `TypeError`"
 ```
 
 ## How to fix

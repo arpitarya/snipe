@@ -15,6 +15,9 @@ A value with a flow-relative keyword uses it: `float: left` is `inline-start`, `
 
 ```snipe
 native: css/value-keyword-layout-mappings
+message:
+  why: "The layout then follows the writing direction"
+  after_fix: "The flow-relative keyword replaces the physical one, so the layout follows the writing direction in right-to-left text"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ An `@include` passes its arguments by name: `@include pad($size: 2px)`.
 
 ```snipe
 native: scss/at-mixin-named-arguments
+message:
+  why: "A named argument says what it is"
+  after_fix: "The mixin's arguments are passed by name, so each value says what it is for"
 ```
 
 ## Examples

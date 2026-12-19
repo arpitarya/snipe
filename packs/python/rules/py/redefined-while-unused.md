@@ -16,6 +16,9 @@ A function, class or import isn't redefined (by another `def`, `class`, import o
 
 ```snipe
 native: py/redefined-while-unused
+message:
+  why: "The first definition is dead: usually a copy-paste mistake, or a name clash with an import"
+  after_fix: "One definition remains, so the name means what was meant instead of the later one silently winning"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ Unpacking a dict literal's keys into a different number of targets — `a, b = {
 
 ```snipe
 native: py/unbalanced-dict-unpacking
+message:
+  why: "The unpacking raises `ValueError` the first time it runs"
+  after_fix: "The unpacking matches the dict, so it no longer raises `ValueError`"
 ```
 
 ## How to fix

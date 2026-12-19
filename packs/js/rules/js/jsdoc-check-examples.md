@@ -20,6 +20,9 @@ eslint-plugin-jsdoc's `check-examples` runs each example through ESLint and repo
 
 ```snipe
 native: js/jsdoc-check-examples
+message:
+  why: "An example that does not parse is wrong the day a reader copies it, and it stays wrong because nothing runs it"
+  after_fix: "The `@example` is code that parses, so a reader can copy it and it runs"
 ```
 
 ## How to fix

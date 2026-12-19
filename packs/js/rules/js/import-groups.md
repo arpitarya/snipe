@@ -19,6 +19,9 @@ block small.
 
 ```snipe
 native: js/import-groups
+message:
+  why: "Grouped imports show at a glance what a module depends on, and keep diffs of the import block small"
+  after_fix: "Imports are grouped builtin, external, internal and relative, so a file's dependencies read at a glance"
 ```
 
 ## Examples

@@ -18,6 +18,9 @@ Every element is either an HTML element or a custom element whose name starts wi
 
 ```snipe
 native: html/element-name
+message:
+  why: "An unknown element without a hyphen is a typo or an invalid custom element, and the browser treats it as an inline element with no meaning"
+  after_fix: "The element is an HTML element or a valid custom element, so the browser treats it as what was meant"
 ```
 
 ## How to fix

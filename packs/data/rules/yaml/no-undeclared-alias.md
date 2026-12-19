@@ -15,6 +15,9 @@ An alias `*name` refers to an anchor `&name` defined earlier in the same documen
 
 ```snipe
 native: yaml/no-undeclared-alias
+message:
+  why: "An alias with no anchor before it is an error: YAML loaders refuse the whole file, and anchors don't carry over from one document to the next"
+  after_fix: "The alias refers to an anchor defined before it, so the file loads instead of being refused"
 ```
 
 ## How to fix

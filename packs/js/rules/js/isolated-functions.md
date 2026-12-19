@@ -17,6 +17,9 @@ A function that is serialised and run elsewhere — passed to `makeSynchronous()
 
 ```snipe
 native: js/isolated-functions
+message:
+  why: "The function's source text runs in another realm (a worker, a page, a tab), where the outer variables do not exist"
+  after_fix: "The function gets what it needs as arguments, so it still works where it runs, which cannot see the outer variables"
 ```
 
 ## How to fix

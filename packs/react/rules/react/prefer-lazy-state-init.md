@@ -19,6 +19,9 @@ hooks, of `Boolean`, `String` and `Number`, of a method (`JSON.parse(…)`), and
 
 ```snipe
 native: react/prefer-lazy-state-init
+message:
+  why: "The argument is evaluated on every render even though React ignores it after the first, so an expensive call runs for nothing each time"
+  after_fix: "`useState` gets a function, so the initial value is computed once instead of on every render"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ A class lists bases whose C3 linearization has no answer — typically a base be
 
 ```snipe
 native: py/inconsistent-mro
+message:
+  why: "Python raises `TypeError: Cannot create a consistent method resolution order (MRO)` when the class statement runs"
+  after_fix: "The bases are ordered so a method resolution order exists, so the class can be defined; Python refuses it otherwise"
 ```
 
 ## How to fix

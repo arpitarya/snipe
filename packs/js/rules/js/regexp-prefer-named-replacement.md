@@ -14,6 +14,9 @@ A replacement refers to a named group with `$<name>`, not `$n`.
 
 ```snipe
 native: js/regexp-prefer-named-replacement
+message:
+  why: "The name survives a reordering of the groups"
+  after_fix: "The replacement names its group, so it survives groups being added or reordered"
 ```
 
 ## Examples

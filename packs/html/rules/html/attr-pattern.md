@@ -18,6 +18,9 @@ An attribute's name matches `pattern` (lowercase letters, digits, `-` and `:` by
 
 ```snipe
 native: html/attr-pattern
+message:
+  why: "Consistent attribute names are easy to search for"
+  after_fix: "The attribute's name follows the project's pattern, as its configuration asks"
 ```
 
 ## How to fix

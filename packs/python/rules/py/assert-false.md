@@ -15,6 +15,9 @@ Code that must never be reached raises `AssertionError` instead of using `assert
 
 ```snipe
 native: py/assert-false
+message:
+  why: "`python -O` removes asserts, so the check silently disappears"
+  after_fix: "`raise AssertionError` replaces `assert False`, so the check still fails under `python -O`"
 ```
 
 ## Examples

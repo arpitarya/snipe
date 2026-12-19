@@ -18,6 +18,9 @@ No selector named in the `list` option is used. With no option set, the rule doe
 
 ```snipe
 native: css/selector-disallowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The selector the project disallows is gone, as its configuration asks"
 ```
 
 ## How to fix

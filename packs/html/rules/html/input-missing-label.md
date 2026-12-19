@@ -16,6 +16,9 @@ Every visible `<input>`, `<select>` and `<textarea>` has a label: a `<label for>
 
 ```snipe
 native: html/input-missing-label
+message:
+  why: "Without a label, screen readers announce the control as \"edit text\" with no hint of what to enter"
+  after_fix: "The control has a label, so screen readers announce it and clicking the label focuses it"
 ```
 
 ## How to fix

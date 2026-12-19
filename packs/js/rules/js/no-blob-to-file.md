@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-blob-to-file
+message:
+  why: "The `File` copies nothing but adds an object and a name the call can take itself"
+  after_fix: "The `Blob` is used directly, so no `File` is made only to be uploaded or turned into a URL"
 ```
 
 ## Examples

@@ -189,7 +189,7 @@ fn pack_errors_stop_the_run() {
     let e = r.project().err().unwrap().to_string();
     assert!(e.contains("needs snipe 99.0.0 or newer") && e.contains("upgrade snipe"), "{e}");
 
-    let native = rule("js/future", &[Language::Javascript], "manual", "native: js/not-yet-built", &[(Language::Javascript, "x", "y")]);
+    let native = rule("js/future", &[Language::Javascript], "manual", "native: js/not-yet-built\nmessage:\n  why: \"test\"\n  after_fix: \"test\"", &[(Language::Javascript, "x", "y")]);
     pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/eqeqeq", js_eqeq()), ("js/future", native)], &[("js/recommended", "")]);
     let e = r.project().err().unwrap().to_string();
     assert!(e.contains("`native: js/not-yet-built` is not an engine rule") && e.contains("needs snipe 0.1.0 or newer"), "{e}");
@@ -202,7 +202,7 @@ fn native_rule_from_a_first_party_pack() {
         "js/no-unreachable",
         &[Language::Javascript],
         "suggest",
-        "native: js/no-unreachable",
+        "native: js/no-unreachable\nmessage:\n  why: \"test\"\n  after_fix: \"test\"",
         &[(Language::Javascript, "function f() { return 1; g(); }", "function f() { return 1; }")],
     );
     pack(&r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/no-unreachable", text)], &[("js/recommended", "[rules]\n\"js/no-unreachable\" = \"error\"\n")]);
@@ -478,7 +478,7 @@ fn check_source_matches_check() {
 /// The panic fixture (SR-ARCHITECTURE decision 25): a first-party pack whose
 /// `js/test-panic` rule runs the `test/panic` native rule, which panics.
 fn panic_pack(r: &Repo, severity: &str) {
-    let text = rule("js/test-panic", &[Language::Javascript], "manual", "native: test/panic", &[(Language::Javascript, "x", "y")]);
+    let text = rule("js/test-panic", &[Language::Javascript], "manual", "native: test/panic\nmessage:\n  why: \"test\"\n  after_fix: \"test\"", &[(Language::Javascript, "x", "y")]);
     let preset = format!("[rules]\n\"js/test-panic\" = \"{severity}\"\n\"js/eqeqeq\" = \"warn\"\n");
     pack(r, "node_modules/@snipelint/rules-js", "@snipelint/rules-js", "0.1.0", &[("js/test-panic", text), ("js/eqeqeq", js_eqeq())], &[("js/recommended", &preset)]);
     r.file("snipe.toml", "extends = [\"snipe:js/recommended\"]\n");
@@ -552,7 +552,7 @@ fn a_fix_writes_through_a_symlink() {
 fn a_pack_that_copies_a_first_party_name_is_still_third_party() {
     let r = Repo::new("fakefirstparty");
     let native = || {
-        rule("js/no-unreachable", &[Language::Javascript], "suggest", "native: js/no-unreachable", &[(Language::Javascript, "function f() { return 1; g(); }", "function f() { return 1; }")])
+        rule("js/no-unreachable", &[Language::Javascript], "suggest", "native: js/no-unreachable\nmessage:\n  why: \"test\"\n  after_fix: \"test\"", &[(Language::Javascript, "function f() { return 1; g(); }", "function f() { return 1; }")])
     };
     pack(&r, "vendor/js", "@snipelint/rules-js", "0.1.0", &[("js/no-unreachable", native())], &[("js/recommended", "")]);
     r.file("snipe.toml", "extends = [\"path:vendor/js\"]\n");
@@ -761,7 +761,7 @@ fn target_rules_refuse_what_they_cannot_do() {
 /// an option of the wrong type is a load error.
 #[test]
 fn a_size_rule_reports_its_measured_value() {
-    let text = rule("js/max-lines", &[Language::Javascript], "manual", "native: js/max-lines", &[(Language::Javascript, "x", "y")])
+    let text = rule("js/max-lines", &[Language::Javascript], "manual", "native: js/max-lines\nmessage:\n  why: \"test\"\n  after_fix: \"test\"", &[(Language::Javascript, "x", "y")])
         .replace("stability: stable\n", "stability: stable\noptions:\n  max: { type: \"integer\", default: 300 }\n");
     let build = |name: &str, options: &str| {
         let r = Repo::new(name);
@@ -773,7 +773,7 @@ fn a_size_rule_reports_its_measured_value() {
     let d = r.check();
     assert_eq!(summary(&d), ["a.js:3:1 js/max-lines manual"]);
     assert_eq!(d[0].data, Some(serde_json::json!({ "lines": 4, "max": 2 })));
-    assert_eq!(d[0].message, "4 lines (max 2; blank lines and comments not counted)");
+    assert!(d[0].message.starts_with("4 lines (max 2; blank lines and comments not counted); line 3 `c();` is the first past it — test."), "{}", d[0].message);
     let wrong = build("size-wrong", "max = \"2\"");
     let e = wrong.project().err().unwrap().to_string();
     assert!(e.contains("option `max` must be a `integer`"), "{e}");

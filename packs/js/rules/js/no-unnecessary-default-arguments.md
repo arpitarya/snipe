@@ -15,6 +15,9 @@ A call of a local function (a declaration, or a `const` holding a function) whos
 
 ```snipe
 native: js/no-unnecessary-default-arguments
+message:
+  why: "Passing the default again repeats it in every call and hides when a call really chooses a value"
+  after_fix: "The argument equal to the default is gone; the call does the same"
 ```
 
 ## Examples

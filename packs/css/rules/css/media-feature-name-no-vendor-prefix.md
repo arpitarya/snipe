@@ -16,6 +16,9 @@ Media queries use no vendor-prefixed `device-pixel-ratio` feature.
 
 ```snipe
 native: css/media-feature-name-no-vendor-prefix
+message:
+  why: "The standard `resolution` feature covers it in every current browser"
+  after_fix: "The standard `resolution` feature replaces the prefixed one, so every current browser evaluates the query"
 ```
 
 ## How to fix

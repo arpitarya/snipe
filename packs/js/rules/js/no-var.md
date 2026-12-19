@@ -15,6 +15,9 @@ Variables are declared with `let` or `const`, never `var`.
 
 ```snipe
 native: js/no-var
+message:
+  why: "`var` is function-scoped and hoisted, which causes bugs `let` and `const` rule out"
+  after_fix: "`let` or `const` replaces `var`, so the name stays inside its block and cannot be read before it is set"
 ```
 
 ## Examples

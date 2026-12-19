@@ -14,6 +14,9 @@ An identity test is negated as `x is not y`, not `not x is y`.
 
 ```snipe
 native: py/not-is-test
+message:
+  why: "`not x is y` reads as `(not x) is y`; `is not` says what is meant"
+  after_fix: "`is not` replaces `not … is`, so the test reads as one operator; the result does not change"
 ```
 
 ## Examples

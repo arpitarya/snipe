@@ -15,6 +15,9 @@ An `import` names the binding it takes (`import { parse } from ...`), not the mo
 
 ```snipe
 native: js/no-default-import
+message:
+  why: "A default import can be given any local name, so the same thing is called different names across the codebase, and renaming the export doesn't reach its importers"
+  after_fix: "The module is imported by name, so the local name matches the export's and renames follow it"
 ```
 
 ## How to fix

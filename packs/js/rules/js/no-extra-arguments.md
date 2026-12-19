@@ -16,6 +16,9 @@ A call of a function the file declares once — a declaration, a variable bound 
 
 ```snipe
 native: js/no-extra-arguments
+message:
+  why: "The extra values are silently ignored, which usually means a parameter is missing or the wrong function is called"
+  after_fix: "The call passes only the arguments the function takes, so nothing is passed that is silently ignored"
 ```
 
 ## How to fix

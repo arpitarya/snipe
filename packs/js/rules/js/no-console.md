@@ -20,6 +20,9 @@ in `[profiles.local]` and `error` in `[profiles.ci]`.
 
 ```snipe
 native: js/no-console
+message:
+  why: "`console` output is debugging left behind: it clutters the browser console and the server logs, and it can leak data. A team that wants it on a laptop and not in CI sets the rule to `warn` in `[profiles.local]` and `error` in `[profiles.ci]`"
+  after_fix: "The console call is gone, so the program no longer writes debugging output in production"
 ```
 
 ## How to fix

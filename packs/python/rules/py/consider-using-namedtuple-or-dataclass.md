@@ -16,6 +16,9 @@ A dict literal of two or more entries assigned at module level (or annotated `Fi
 
 ```snipe
 native: py/consider-using-namedtuple-or-dataclass
+message:
+  why: "A dict of dicts `{'a': {'x': 0, 'y': 1}}` repeats its field names in every row and checks none of them; a dataclass or namedtuple names them once and a type checker follows the fields"
+  after_fix: "The records are a named type, so each field is read by name instead of by position"
 ```
 
 ## How to fix

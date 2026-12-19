@@ -16,6 +16,9 @@ A document has at most one `<main>` without the `hidden` attribute.
 
 ```snipe
 native: html/no-multiple-main
+message:
+  why: "Assistive technology jumps to \"the\" main content; with two, users land on one and miss the other"
+  after_fix: "The document has one visible `<main>`, so screen-reader users can jump to the main content"
 ```
 
 ## How to fix

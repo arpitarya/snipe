@@ -16,6 +16,9 @@ A `for` target is read after the loop, and the loop may not have run: its iterab
 
 ```snipe
 native: py/undefined-loop-variable
+message:
+  why: "With an empty iterable the name is unbound (or still holds an older value) at the read"
+  after_fix: "The name is bound before the loop, so reading it after an empty loop no longer raises `NameError`"
 ```
 
 ## How to fix

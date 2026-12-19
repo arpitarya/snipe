@@ -23,6 +23,9 @@ With `autolink`, `inline`, `full`, `collapsed`, `shortcut` or `url_inline` set t
 
 ```snipe
 native: md/link-image-style
+message:
+  why: "One style of link reads alike across documents"
+  after_fix: "The link is written in a style the project allows, as its configuration asks"
 ```
 
 ## How to fix

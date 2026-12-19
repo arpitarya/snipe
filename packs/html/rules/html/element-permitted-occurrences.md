@@ -15,6 +15,9 @@ Children that may appear only once in their parent do: one `<caption>`, `<thead>
 
 ```snipe
 native: html/element-permitted-occurrences
+message:
+  why: "The browser uses the first one and ignores the rest"
+  after_fix: "The element appears once, as HTML allows, so the browser does not pick one and drop the other"
 ```
 
 ## How to fix

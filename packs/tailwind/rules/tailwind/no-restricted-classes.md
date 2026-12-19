@@ -17,6 +17,9 @@ A class matching one of `restrict`'s patterns is not used. With no patterns the 
 
 ```snipe
 native: tailwind/no-restricted-classes
+message:
+  why: "A team retires classes — `float-*`, a colour leaving the palette — and needs the stragglers found"
+  after_fix: "The restricted class is gone or replaced, as the project's configuration asks"
 ```
 
 ## How to fix

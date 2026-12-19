@@ -17,6 +17,9 @@ A `@Prop()` or `@Method()` isn't named after an HTML global attribute or an `HTM
 
 ```snipe
 native: stencil/reserved-member-names
+message:
+  why: "The element already has a member of that name, so the component's version clashes with it"
+  after_fix: "The member no longer reuses an HTML element property's name, so it no longer shadows the element's own"
 ```
 
 ## How to fix

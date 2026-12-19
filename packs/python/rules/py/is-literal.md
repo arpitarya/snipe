@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/is-literal
+message:
+  why: "Whether two equal literals are the same object is an implementation detail; Python warns about it with `SyntaxWarning`"
+  after_fix: "`==` replaces `is`, so the comparison tests the value instead of the object's identity"
 ```
 
 ## Examples

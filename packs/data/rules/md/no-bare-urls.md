@@ -14,6 +14,9 @@ A URL in running text is wrapped in angle brackets, `<https://…>`, or written 
 
 ```snipe
 native: md/no-bare-urls
+message:
+  why: "CommonMark only links a URL in angle brackets; a bare one is plain text in many renderers"
+  after_fix: "The URL is a link, so every renderer makes it clickable"
 ```
 
 ## Examples

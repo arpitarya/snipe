@@ -15,6 +15,9 @@ A dict comprehension's key depends on the loop variables.
 
 ```snipe
 native: py/static-key-dict-comprehension
+message:
+  why: "A constant key gives a dict with one entry, keeping only the last value"
+  after_fix: "The key depends on the loop variable, so the dict holds an entry per item instead of one"
 ```
 
 ## How to fix

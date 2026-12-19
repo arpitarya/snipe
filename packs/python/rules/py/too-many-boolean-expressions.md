@@ -18,6 +18,9 @@ An `if` or `elif` whose condition joins more than `max` terms with `and` and `or
 
 ```snipe
 native: py/too-many-boolean-expressions
+message:
+  why: "A long condition hides which case it is for; named parts (`is_admin = …`) or a helper function say it"
+  after_fix: "The condition's parts get names, so it reads as what it checks"
 ```
 
 ## How to fix

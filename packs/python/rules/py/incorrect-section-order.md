@@ -16,6 +16,9 @@ The sections of a docstring follow the convention's order: for Google style `Arg
 
 ```snipe
 native: py/incorrect-section-order
+message:
+  why: "A fixed order lets a reader (and a tool) find a section without scanning the docstring"
+  after_fix: "The sections come in the conventional order, so readers and doc tools find each where they expect it"
 ```
 
 ## How to fix

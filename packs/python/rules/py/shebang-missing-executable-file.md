@@ -18,6 +18,9 @@ The bit is read from the file's mode (`FileContext::is_executable`, SR-ARCHITECT
 
 ```snipe
 native: py/shebang-missing-executable-file
+message:
+  why: "Run directly, an executable file with no shebang is handed to the shell, not to Python"
+  after_fix: "The executable file has a shebang, so running it uses the Python meant instead of the shell"
 ```
 
 ## How to fix

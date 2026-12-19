@@ -16,6 +16,9 @@ In a `.map(r => …)` over the results of `await Promise.allSettled(…)` (direc
 
 ```snipe
 native: js/no-unsafe-promise-all-settled-values
+message:
+  why: "A rejected result has no `value`, so the map silently produces `undefined` for every failure"
+  after_fix: "The status is checked before `.value` is read, so a rejected result no longer reads as `undefined`"
 ```
 
 ## How to fix

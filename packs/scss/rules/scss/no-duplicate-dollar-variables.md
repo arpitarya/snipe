@@ -16,6 +16,9 @@ A `$variable` is declared once per scope. A later `!default` declaration is not 
 
 ```snipe
 native: scss/no-duplicate-dollar-variables
+message:
+  why: "The second declaration silently replaces the first, so the first is dead code or a mistake"
+  after_fix: "The variable is declared once, so its value is the one meant instead of the last one"
 ```
 
 ## How to fix

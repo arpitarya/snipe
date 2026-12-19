@@ -16,6 +16,9 @@ A component's prop isn't an object literal written in place: `<Map center={{ x: 
 
 ```snipe
 native: react/jsx-no-new-object-as-prop
+message:
+  why: "It is a new object every render, so the child always re-renders"
+  after_fix: "The object is hoisted or memoised, so the child no longer re-renders on every render of the parent"
 ```
 
 ## How to fix

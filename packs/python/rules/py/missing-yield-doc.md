@@ -17,6 +17,9 @@ A function with a `yield` (or `yield from`) has a description of the yielded val
 
 ```snipe
 native: py/missing-yield-doc
+message:
+  why: "A caller reads the docstring to learn what the generator produces"
+  after_fix: "The yielded values are documented, so callers know what they get"
 ```
 
 ## How to fix

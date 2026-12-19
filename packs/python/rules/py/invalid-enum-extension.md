@@ -16,6 +16,9 @@ A class of this file derives from an enum class of this file that already define
 
 ```snipe
 native: py/invalid-enum-extension
+message:
+  why: "Python raises `TypeError: cannot extend enumeration`"
+  after_fix: "The shared behaviour moves to a base enum without members, so subclassing no longer raises `TypeError`"
 ```
 
 ## How to fix

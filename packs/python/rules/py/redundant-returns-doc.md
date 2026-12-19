@@ -15,6 +15,9 @@ A docstring that documents a return value (`:returns:`, `:rtype:`, a `Returns:` 
 
 ```snipe
 native: py/redundant-returns-doc
+message:
+  why: "Documentation of a value that is not returned misleads the caller"
+  after_fix: "The `Returns` entry for a function that returns nothing is gone, so the docstring matches the function"
 ```
 
 ## Examples

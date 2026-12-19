@@ -15,6 +15,9 @@ A block comment, or a run of `//` comments on adjacent lines, whose text is Java
 
 ```snipe
 native: js/no-commented-code
+message:
+  why: "Code left in comments goes stale unseen, gets read as if it mattered, and is kept by version control anyway"
+  after_fix: "The commented-out code is gone; version control still holds it"
 ```
 
 ## Examples

@@ -14,6 +14,9 @@ A class's `__slots__`, a list, tuple or set of string literals, lists its names 
 
 ```snipe
 native: py/unsorted-dunder-slots
+message:
+  why: "A sorted `__slots__` is easy to scan and to keep in step with the attributes the class sets"
+  after_fix: "`__slots__` is sorted; the slots stay the same"
 ```
 
 ## Examples

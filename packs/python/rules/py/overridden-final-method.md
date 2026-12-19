@@ -16,6 +16,9 @@ A class overrides a method that an ancestor in this file declares `@final`. Read
 
 ```snipe
 native: py/overridden-final-method
+message:
+  why: "`final` says no override is allowed; the base class relies on its own method running as written"
+  after_fix: "The `@final` method is no longer overridden, so the guarantee `@final` gives holds"
 ```
 
 ## How to fix

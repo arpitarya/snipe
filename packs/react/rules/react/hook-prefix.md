@@ -16,6 +16,9 @@ can't be checked for the function's callers.
 
 ```snipe
 native: react/hook-prefix
+message:
+  why: "React and its tools recognise hooks by the `use` prefix; without it the Rules of Hooks can't be checked for the function's callers"
+  after_fix: "The function calling hooks is named `use…`, everywhere it is used, so the rules of hooks apply to it"
 ```
 
 ## How to fix

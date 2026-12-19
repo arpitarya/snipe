@@ -14,6 +14,9 @@ The lightness of `lab()`, `lch()`, `oklab()` and `oklch()` is written as a perce
 
 ```snipe
 native: css/lightness-notation
+message:
+  why: "The functions use different number scales for lightness (0–1 and 0–100); a percentage reads the same in all of them"
+  after_fix: "Lightness is written as a percentage; the colour does not change"
 ```
 
 ## Examples

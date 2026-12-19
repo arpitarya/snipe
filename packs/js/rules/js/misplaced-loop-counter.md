@@ -16,6 +16,9 @@ A `for` loop whose update (`i++`, `i = …`, `x.next()`) changes nothing its con
 
 ```snipe
 native: js/misplaced-loop-counter
+message:
+  why: "Such a loop never ends, or ends for a reason the reader can't see"
+  after_fix: "The update changes what the condition tests, so the loop ends when it should"
 ```
 
 ## How to fix

@@ -17,6 +17,9 @@ A `try` block's cyclomatic complexity — one plus each `if`, loop, `case`, `cat
 
 ```snipe
 native: js/try-complexity
+message:
+  why: "In a large `try` it is unclear which operation the `catch` is for"
+  after_fix: "The decisions move out of the `try`, so it holds only the code whose errors are caught"
 ```
 
 ## How to fix

@@ -17,6 +17,9 @@ A `package.json` says which Node.js versions the package runs on, in `engines.no
 
 ```snipe
 native: json/package-engines
+message:
+  why: "Without it, npm and package managers can't warn someone installing on an unsupported Node.js, and the package fails later with an error that doesn't say why"
+  after_fix: "`engines.node` names the Node versions the package needs, so installs on an older Node warn instead of failing later"
 ```
 
 ## Examples

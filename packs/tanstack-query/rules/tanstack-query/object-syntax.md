@@ -18,6 +18,9 @@ only support the object format."*
 
 ```snipe
 native: tanstack-query/object-syntax
+message:
+  why: "v5 removed the positional overloads: it reads the first argument as the options object, so a key passed there is not a query. *Migrating to TanStack Query v5: \"Supports a single signature, one object … now we only support the object format.\"*"
+  after_fix: "The call takes one options object, the only form v5 accepts"
 ```
 
 ## How to fix

@@ -18,6 +18,9 @@ Every media feature is in the `list` option. With no option set, the rule does n
 
 ```snipe
 native: css/media-feature-name-allowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The query uses only media features the project allows, as its configuration asks"
 ```
 
 ## How to fix

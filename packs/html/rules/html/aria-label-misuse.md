@@ -19,6 +19,9 @@ since: 0.1.0
 
 ```snipe
 native: html/aria-label-misuse
+message:
+  why: "On a plain `<span>` or `<div>` screen readers ignore the label, so the text never reaches the user"
+  after_fix: "`aria-label` sits only on elements it can name, so screen readers announce the name instead of ignoring it"
 ```
 
 ## How to fix

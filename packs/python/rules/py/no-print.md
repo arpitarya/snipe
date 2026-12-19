@@ -16,6 +16,9 @@ Code under `src/` reports through `logging`, not `print()`.
 
 ```snipe
 native: py/no-print
+message:
+  why: "`print` writes to standard output whether or not the caller wants it; a logger can be filtered, redirected and silenced"
+  after_fix: "The `print()` is gone or a logging call, so the library no longer writes to its users' standard output"
 ```
 
 ## Examples

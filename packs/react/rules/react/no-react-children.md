@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: react/no-react-children
+message:
+  why: "They read children as data, which fragments and wrappers break"
+  after_fix: "The items are a prop, so the component no longer depends on the shape of its children"
 ```
 
 ## How to fix

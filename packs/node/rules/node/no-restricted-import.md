@@ -23,6 +23,9 @@ In `snipe.toml`, under `[rules]`: `"node/no-restricted-import" = { severity = "e
 
 ```snipe
 native: node/no-restricted-import
+message:
+  why: "A project retires a dependency or keeps a module for one layer; the rule finds the imports that went around that"
+  after_fix: "The restricted module is no longer imported, as the project's configuration asks"
 ```
 
 ## How to fix

@@ -256,6 +256,7 @@ The decider asked for an SR stating that snipe has both an MCP server and a CLI.
 - **Built 2026-12-16.** Every command's failure has three parts ([L12](0014_LAW-12-every-message-explains-itself.md) decision 9): the CLI's `fail` takes only an error that already has them; JSON adds `what`/`why`/`after_fix` beside `message`, SARIF `properties.what`/`why`/`afterFix`, the text and CI formats print the joined line (CI fingerprints hash `what` with digits stripped, and `why`); the MCP server's argument errors say it too, and `snipe format` reports a region per hunk ([L13](0015_LAW-13-flag-the-smallest-span.md)). (W-200 closed, W-202 built, 2026-12-16)
 
 - **Built 2026-12-18.** The CLI and security tests' rule fixtures carry the three parts of [L12](0014_LAW-12-every-message-explains-itself.md), and the agent-format assertion expects the joined line. (W-201, 2026-12-18)
+- **Built 2026-12-19.** The CLI tests' native rule fixtures carry `why`/`after_fix`, and assertions on a native finding read its `what`. (W-201, 2026-12-19)
 
 ### Alternatives considered
 

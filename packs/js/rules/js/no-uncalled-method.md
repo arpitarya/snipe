@@ -16,6 +16,9 @@ A known array method (`sort`, `pop`, `map`, …) on a value known to be an array
 
 ```snipe
 native: js/no-uncalled-method
+message:
+  why: "A method read without `()` is a function, always truthy and never the value the code wanted"
+  after_fix: "The method is called, so the code uses its result instead of the function itself"
 ```
 
 ## How to fix

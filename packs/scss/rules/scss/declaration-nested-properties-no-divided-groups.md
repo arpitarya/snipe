@@ -16,6 +16,9 @@ A block doesn't hold two nested-property groups with the same prefix.
 
 ```snipe
 native: scss/declaration-nested-properties-no-divided-groups
+message:
+  why: "The second group is easy to miss"
+  after_fix: "The nested properties of one prefix are one group, so they are read together"
 ```
 
 ## How to fix

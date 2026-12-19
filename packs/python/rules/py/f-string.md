@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: py/f-string
+message:
+  why: "An f-string puts the value where it is printed; `.format` makes the reader match fields to arguments"
+  after_fix: "The `.format` call is an f-string, so each value sits where it is printed; the string produced does not change"
 ```
 
 ## Examples

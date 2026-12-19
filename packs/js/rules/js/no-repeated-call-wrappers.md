@@ -16,6 +16,9 @@ A local function (a declaration, or a `const`/`let` holding a function or arrow)
 
 ```snipe
 native: js/no-repeated-call-wrappers
+message:
+  why: "The wrapper is part of what the function produces; written at every call it repeats and can be forgotten"
+  after_fix: "The wrapping moves into the function, so callers no longer repeat it and none can forget it"
 ```
 
 ## How to fix

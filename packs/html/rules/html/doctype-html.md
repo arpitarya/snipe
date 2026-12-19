@@ -15,6 +15,9 @@ The doctype is `<!DOCTYPE html>`, not an HTML 4 or XHTML one.
 
 ```snipe
 native: html/doctype-html
+message:
+  why: "Legacy doctypes can put the browser in a quirks or \"almost standards\" mode, which lays pages out differently"
+  after_fix: "The doctype is `<!DOCTYPE html>`, so the browser renders in standards mode"
 ```
 
 ## Examples

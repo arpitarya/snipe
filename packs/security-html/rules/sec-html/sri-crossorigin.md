@@ -15,6 +15,9 @@ A `<script>` or `<link>` from another origin that has `integrity` also has `cros
 
 ```snipe
 native: sec-html/sri-crossorigin
+message:
+  why: "Without `crossorigin` the browser fetches the file without CORS and cannot read it to check the hash, so the `integrity` protects nothing"
+  after_fix: "The element has `crossorigin`, so the browser can check its integrity hash instead of refusing to load it"
 ```
 
 ## Examples

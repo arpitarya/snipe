@@ -17,6 +17,9 @@ Names given in `container-name`, `container` and `@container` match a pattern, k
 
 ```snipe
 native: css/container-name-pattern
+message:
+  why: "A consistent naming scheme makes names predictable across a codebase"
+  after_fix: "The container and every `@container` query that names it use the kebab-case name, so the styles still apply as before"
 ```
 
 ## How to fix

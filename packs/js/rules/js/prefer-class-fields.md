@@ -14,6 +14,9 @@ When the first statement of a class's constructor is `this.name = <literal>` (a 
 
 ```snipe
 native: js/prefer-class-fields
+message:
+  why: "A field declaration shows the object's shape and default at a glance, without reading the constructor"
+  after_fix: "The constant is a class field, so the class's shape is declared where its members are"
 ```
 
 ## Examples

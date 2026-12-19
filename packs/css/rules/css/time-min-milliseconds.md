@@ -18,6 +18,9 @@ A transition or animation duration is at least `min` milliseconds (100 by defaul
 
 ```snipe
 native: css/time-min-milliseconds
+message:
+  why: "A shorter one is an unnoticed flicker, usually a unit mistake (`ms` for `s`)"
+  after_fix: "The duration is long enough to be seen, or the transition is gone, so no motion is spent on nothing"
 ```
 
 ## How to fix

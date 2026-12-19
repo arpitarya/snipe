@@ -16,6 +16,9 @@ A `@task.branch` function, or the callable of a `BranchPythonOperator`, that has
 
 ```snipe
 native: airflow/airflow-task-branch-as-short-circuit
+message:
+  why: "A branch decides *which* downstream tasks run; a function that either continues or stops everything downstream is a short-circuit, and the short-circuit form returns the condition itself, which is simpler and what the Airflow UI labels it as"
+  after_fix: "The task becomes a short-circuit that returns its condition, so the Airflow UI and readers see that it only continues or stops what follows"
 ```
 
 ## How to fix

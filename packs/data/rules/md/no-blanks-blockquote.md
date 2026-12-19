@@ -15,6 +15,9 @@ Two blockquotes aren't separated only by a blank line.
 
 ```snipe
 native: md/no-blanks-blockquote
+message:
+  why: "Renderers disagree whether that is one quote or two"
+  after_fix: "The blockquote has no bare blank line, so it renders as one quote instead of two"
 ```
 
 ## How to fix

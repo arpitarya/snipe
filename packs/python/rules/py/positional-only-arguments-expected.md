@@ -16,6 +16,9 @@ A call `f(a=1)` to a plain module-level function of this file, defined `def f(a,
 
 ```snipe
 native: py/positional-only-arguments-expected
+message:
+  why: "Python raises `TypeError: f() got some positional-only arguments passed as keyword arguments`"
+  after_fix: "The argument is passed by position, so the call no longer raises `TypeError`"
 ```
 
 ## How to fix

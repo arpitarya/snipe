@@ -16,6 +16,9 @@ Under the `v` flag, each string of a `\q{…}` class string literal is a single 
 
 ```snipe
 native: js/regexp-grapheme-string-literal
+message:
+  why: "A class reads as a set of characters; a word inside it is easy to miss"
+  after_fix: "The multi-character string is an alternative outside the class, so each piece matches what it says"
 ```
 
 ## How to fix

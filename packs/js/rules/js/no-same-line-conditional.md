@@ -15,6 +15,9 @@ Two `if` statements in a row, where the second starts on the line the first ends
 
 ```snipe
 native: js/no-same-line-conditional
+message:
+  why: "It reads like `else if`, but both conditions are tested and both branches can run"
+  after_fix: "The second `if` starts on its own line, or becomes `else if`, so it no longer reads as part of the first"
 ```
 
 ## Examples

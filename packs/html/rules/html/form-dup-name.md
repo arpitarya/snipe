@@ -20,6 +20,9 @@ Within a form, no two controls share a `name`, except radio buttons of one group
 
 ```snipe
 native: html/form-dup-name
+message:
+  why: "The server receives both values under one name and usually keeps only one of them"
+  after_fix: "Each control has its own name, so the server receives every value instead of one overwriting another"
 ```
 
 ## How to fix

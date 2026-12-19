@@ -16,6 +16,9 @@ A dict literal formatted into a `%` string has no keys the string never names.
 
 ```snipe
 native: py/percent-format-unused-named-argument
+message:
+  why: "An unused key is usually a misspelled placeholder"
+  after_fix: "The key no placeholder uses is gone; the string produced does not change"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ A string is read only when it holds whitespace and no interpolation; keys are na
 
 ```snipe
 native: spell/known-typo
+message:
+  why: "a typo in a message, a doc or a comment reads as carelessness and hides from search (`grep receive` misses `recieve`). The list holds only words that are no English word and come from exactly one common word, so the fix is safe to run unattended"
+  after_fix: "The typo is corrected, so the text reads and searches as meant"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A function that returns a value other than `None` has a `Returns` section in its
 
 ```snipe
 native: py/docstring-missing-returns
+message:
+  why: "Callers read the docstring to learn what comes back"
+  after_fix: "The returned value is documented, so callers know what they get"
 ```
 
 ## How to fix

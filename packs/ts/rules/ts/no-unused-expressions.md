@@ -16,6 +16,9 @@ Every expression statement does something: a call, an assignment, an update, `aw
 
 ```snipe
 native: ts/no-unused-expressions
+message:
+  why: "An expression whose value is thrown away is usually a forgotten call or assignment"
+  after_fix: "The expression does what was meant, or is gone, so the line no longer does nothing"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ A class that matches every character is written `[\s\S]`, not `[\d\D]`, `[\w\W]`
 
 ```snipe
 native: js/regexp-match-any
+message:
+  why: "One recognisable spelling of “any character”"
+  after_fix: "Any character is written `[\\s\\S]`, the project's one form; what matches does not change"
 ```
 
 ## Examples

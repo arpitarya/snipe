@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/nested-star-import
+message:
+  why: "Inside a function or class a star import is a `SyntaxError` in Python 3"
+  after_fix: "The star import is replaced by the names used, so the function compiles in Python 3"
 ```
 
 ## How to fix

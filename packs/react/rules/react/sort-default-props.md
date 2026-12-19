@@ -17,6 +17,9 @@ The keys of `defaultProps` are in alphabetical order.
 
 ```snipe
 native: react/sort-default-props
+message:
+  why: "A sorted list is easy to scan"
+  after_fix: "The default props are in alphabetical order, so one is quick to find; their values do not change"
 ```
 
 ## How to fix

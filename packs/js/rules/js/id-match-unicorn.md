@@ -27,6 +27,9 @@ In `snipe.toml`, under `[rules]`: `"js/id-match-unicorn" = { severity = "error",
 
 ```snipe
 native: js/id-match-unicorn
+message:
+  why: "The same naming convention as `js/id-match`, with a switch for names a project imports from code it does not own"
+  after_fix: "The identifier matches the project's pattern, renamed everywhere it is used"
 ```
 
 ## How to fix

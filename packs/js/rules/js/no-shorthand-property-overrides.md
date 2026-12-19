@@ -16,6 +16,9 @@ In the `style={{…}}` prop of an intrinsic JSX element (`<div>`, not a componen
 
 ```snipe
 native: js/no-shorthand-property-overrides
+message:
+  why: "A shorthand resets every longhand it covers, so a longhand written before it never applies"
+  after_fix: "The shorthand comes first, so the longhand written after it takes effect instead of being reset"
 ```
 
 ## How to fix

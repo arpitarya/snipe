@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/return-outside-function
+message:
+  why: "At module or class level it is a `SyntaxError`"
+  after_fix: "The `return` is inside a function, so the module compiles"
 ```
 
 ## How to fix

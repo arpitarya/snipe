@@ -15,6 +15,9 @@ Reported at the `Object` method name: a `for…of` over `Object.keys(object)`, o
 
 ```snipe
 native: js/prefer-object-iterable-methods
+message:
+  why: "Reading `object[key]` for each key looks every value up again, and a pair of which one half is dropped says more than it uses"
+  after_fix: "The `Object` method that returns what is used replaces the other, so nothing is built only to be dropped"
 ```
 
 ## Examples

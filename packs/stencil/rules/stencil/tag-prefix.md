@@ -18,6 +18,9 @@ a tag still needs one.
 
 ```snipe
 native: stencil/tag-prefix
+message:
+  why: "One prefix keeps a project's elements apart from other libraries'"
+  after_fix: "The tag starts with the project's prefix, so its components are recognisable and cannot clash"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ The content of a docstring section starts on the line after its header (or its u
 
 ```snipe
 native: py/blank-lines-between-header-and-content
+message:
+  why: "A blank line after the header ends the section as far as the section parsers go"
+  after_fix: "The blank line between the section header and its content is gone; the docstring says the same"
 ```
 
 ## Examples

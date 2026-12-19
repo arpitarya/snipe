@@ -14,6 +14,9 @@ Each `import` statement imports one module; `import os, sys` is split into one l
 
 ```snipe
 native: py/multiple-imports-on-one-line
+message:
+  why: "One import per line keeps diffs and merges clean and lets import sorting work line by line"
+  after_fix: "Each module has its own `import` line, so a diff that adds or removes one stays small"
 ```
 
 ## Examples

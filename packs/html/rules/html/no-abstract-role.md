@@ -17,6 +17,9 @@ since: 0.1.0
 
 ```snipe
 native: html/no-abstract-role
+message:
+  why: "Abstract roles only organise the ARIA specification; browsers don't map them, so the element gets no role at all"
+  after_fix: "The element has a concrete role, so assistive technology knows what it is"
 ```
 
 ## How to fix

@@ -17,6 +17,9 @@ The `render()` method of a class component returns a value on every path.
 
 ```snipe
 native: react/require-render-return
+message:
+  why: "A `render()` that falls off its end returns `undefined`, which is almost always a forgotten `return`"
+  after_fix: "`render()` returns an element or `null`, so the component renders instead of throwing"
 ```
 
 ## How to fix

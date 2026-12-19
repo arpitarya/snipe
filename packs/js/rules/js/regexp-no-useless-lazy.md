@@ -14,6 +14,9 @@ A quantifier isn't lazy when it repeats a fixed number of times (`a{3}?`) or wha
 
 ```snipe
 native: js/regexp-no-useless-lazy
+message:
+  why: "Lazy and greedy match the same there"
+  after_fix: "The lazy marker that could not be lazy is gone; what matches does not change"
 ```
 
 ## Examples

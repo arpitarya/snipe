@@ -16,6 +16,9 @@ By default (`never`), a relative import whose path ends in an extension (`./util
 
 ```snipe
 native: js/import-extensions
+message:
+  why: "One way of writing paths across the project makes them easy to read and to search"
+  after_fix: "The relative import loses the extension it does not need, as the project's imports are written"
 ```
 
 ## Examples

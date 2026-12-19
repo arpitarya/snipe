@@ -16,6 +16,9 @@ Inside `for (… of x)` (or `x.keys()`, `x.values()`, `x.entries()`), a call tha
 
 ```snipe
 native: js/no-loop-iterable-mutation
+message:
+  why: "Adding while iterating can loop forever, and removing skips items, because the iterator sees the change"
+  after_fix: "The loop iterates a copy or collects its changes, so no element is skipped or visited twice"
 ```
 
 ## How to fix

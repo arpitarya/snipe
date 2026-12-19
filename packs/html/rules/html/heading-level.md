@@ -20,6 +20,9 @@ The first heading is `<h1>`, there is one `<h1>`, and each heading is at most on
 
 ```snipe
 native: html/heading-level
+message:
+  why: "Screen-reader users navigate the heading outline; a skipped level looks like missing content"
+  after_fix: "Heading levels start at `<h1>` and go down one at a time, so the page's outline is whole for screen readers"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A variable given an empty array, `Map`, `Set`, `WeakMap` or `WeakSet` (in its de
 
 ```snipe
 native: js/no-empty-collection
+message:
+  why: "Reading a collection that is never filled does nothing, which usually means the code that fills it was lost"
+  after_fix: "The collection is filled where it should be, or gone, so reading it no longer always finds nothing"
 ```
 
 ## How to fix

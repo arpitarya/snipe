@@ -17,6 +17,9 @@ In the constructor of a class that extends another, `this` and `super.x` are use
 
 ```snipe
 native: js/no-this-before-super
+message:
+  why: "Before `super()` runs, `this` is not initialised and touching it throws a ReferenceError"
+  after_fix: "`super()` runs before `this` is used, so the constructor no longer throws a `ReferenceError`"
 ```
 
 ## How to fix

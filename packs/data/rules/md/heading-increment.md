@@ -15,6 +15,9 @@ A heading is at most one level deeper than the heading before it: `#` can be fol
 
 ```snipe
 native: md/heading-increment
+message:
+  why: "Headings are the document's outline; a skipped level leaves a section with no parent, which confuses screen readers and tables of contents"
+  after_fix: "Heading levels go down one at a time, so the document's outline has no missing level"
 ```
 
 ## Examples

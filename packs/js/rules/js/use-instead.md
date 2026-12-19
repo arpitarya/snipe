@@ -28,6 +28,9 @@ A project names the function it wants called instead of another, once, and snipe
 
 ```snipe
 native: js/use-instead
+message:
+  why: "A wrapper is where a team puts what every call needs - an auth header, a timeout, an approved sanitizer, a logger"
+  after_fix: "The project's function replaces the one it wraps, so its extra behaviour applies here too"
 ```
 
 ## How to fix

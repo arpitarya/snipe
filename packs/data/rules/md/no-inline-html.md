@@ -18,6 +18,9 @@ A Markdown document doesn't use raw HTML elements, except those listed in `allow
 
 ```snipe
 native: md/no-inline-html
+message:
+  why: "Raw HTML ties the document to renderers that pass it through; many (GitHub among them) strip some of it, and it hides the structure Markdown tools read"
+  after_fix: "The raw HTML is Markdown, so the document renders the same on every Markdown host, including those that strip HTML"
 ```
 
 ## How to fix

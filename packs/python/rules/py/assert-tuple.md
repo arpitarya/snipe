@@ -16,6 +16,9 @@ An `assert` tests a condition, not a parenthesised `(condition, message)` tuple.
 
 ```snipe
 native: py/assert-tuple
+message:
+  why: "A non-empty tuple is always true, so the assert can never fail"
+  after_fix: "The `assert` tests its condition, with its message beside it, instead of a tuple that is always true"
 ```
 
 ## How to fix

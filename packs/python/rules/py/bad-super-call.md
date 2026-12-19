@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: py/bad-super-call
+message:
+  why: "`super(Parent, self).run()` inside `Child` runs the grandparent's `run`"
+  after_fix: "`super()` names the enclosing class, so the method resolution order is followed as written"
 ```
 
 ## How to fix

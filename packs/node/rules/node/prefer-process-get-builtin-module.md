@@ -16,6 +16,9 @@ When every Node version the project supports has `process.getBuiltinModule()` (t
 
 ```snipe
 native: node/prefer-process-get-builtin-module
+message:
+  why: "`process.getBuiltinModule()` loads a built-in synchronously from either kind of module and can't pick up a package of the same name"
+  after_fix: "`process.getBuiltinModule()` loads the built-in, so the code works in ESM and CommonJS without a dynamic `import()`"
 ```
 
 ## Examples

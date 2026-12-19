@@ -17,6 +17,9 @@ The keys of `propTypes` are in alphabetical order.
 
 ```snipe
 native: react/sort-prop-types
+message:
+  why: "A sorted list is easy to scan"
+  after_fix: "The prop types are in alphabetical order, so one is quick to find; the types do not change"
 ```
 
 ## How to fix

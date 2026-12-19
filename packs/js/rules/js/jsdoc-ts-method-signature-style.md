@@ -16,6 +16,9 @@ An object type in a tag's `{type}` writes a member that is a function as a prope
 
 ```snipe
 native: js/jsdoc-ts-method-signature-style
+message:
+  why: "The two forms differ in TypeScript: a method signature's parameters are checked bivariantly, a function property's strictly, so one form throughout is the safer one"
+  after_fix: "The member is a function property, so TypeScript checks its parameters strictly"
 ```
 
 ## How to fix

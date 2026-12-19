@@ -14,6 +14,9 @@ The type of a component's props is named after the component: `CardProps` for `C
 
 ```snipe
 native: react/props-type-name
+message:
+  why: "One naming pattern makes props types easy to find and import"
+  after_fix: "The props type is named `<Component>Props`, so it is found next to its component"
 ```
 
 ## Examples

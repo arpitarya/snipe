@@ -18,6 +18,9 @@ The text of a `tel:` link uses non-breaking spaces and hyphens.
 
 ```snipe
 native: html/tel-non-breaking
+message:
+  why: "A phone number broken over two lines is hard to read and to copy"
+  after_fix: "The phone number no longer wraps across lines, so it is read and dialled whole"
 ```
 
 ## Examples

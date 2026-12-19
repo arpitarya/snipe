@@ -17,6 +17,9 @@ A call that resolves to `paramiko.exec_command` is reported.
 
 ```snipe
 native: sec-py/paramiko-call
+message:
+  why: "A command line sent to a remote shell is parsed there: a quote or `;` in any part of it runs another command (CWE-78)"
+  after_fix: "The remote command is built from constants and quoted values, so input can no longer inject shell commands"
 ```
 
 ## How to fix

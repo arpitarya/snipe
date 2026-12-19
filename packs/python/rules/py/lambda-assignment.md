@@ -15,6 +15,9 @@ A name is bound to a function with `def`, not by assigning a `lambda`.
 
 ```snipe
 native: py/lambda-assignment
+message:
+  why: "A `def` has a real name in tracebacks, can have a docstring, and reads as a definition"
+  after_fix: "A `def` replaces the assigned lambda, so the function has its name in tracebacks"
 ```
 
 ## Examples

@@ -18,6 +18,9 @@ A module inside a package — a file whose folder has an `__init__.py`, or a pac
 
 ```snipe
 native: py/invalid-module-name
+message:
+  why: "A module name is written in every import; a dash cannot be imported at all, and a capital breaks on a case-insensitive file system"
+  after_fix: "The module's name is lowercase with underscores, so it can be imported by name"
 ```
 
 ## How to fix

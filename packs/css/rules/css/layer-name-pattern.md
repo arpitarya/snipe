@@ -17,6 +17,9 @@ Cascade layer names, in `@layer` and in `@import … layer()`, match a pattern: 
 
 ```snipe
 native: css/layer-name-pattern
+message:
+  why: "A consistent naming scheme makes names predictable across a codebase"
+  after_fix: "The layer and every `@layer` and `@import … layer()` that names it use the kebab-case name, so the cascade order stays the same"
 ```
 
 ## How to fix

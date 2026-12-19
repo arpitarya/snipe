@@ -16,6 +16,9 @@ Attributes that refer to ids — `for`, `form`, `list`, `headers`, `aria-labelle
 
 ```snipe
 native: html/no-missing-references
+message:
+  why: "A reference to a missing id silently does nothing: the label, description or relation is lost"
+  after_fix: "The reference names an element that exists, so the label, description or control it wires up works"
 ```
 
 ## How to fix

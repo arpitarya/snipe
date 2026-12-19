@@ -14,6 +14,9 @@ Under the `v` flag, an intersection's operand isn't a superset of the other, and
 
 ```snipe
 native: js/regexp-no-useless-set-operand
+message:
+  why: "The operand adds nothing"
+  after_fix: "The set operand that changed nothing is gone; what matches does not change"
 ```
 
 ## Examples

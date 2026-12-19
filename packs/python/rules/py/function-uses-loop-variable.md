@@ -16,6 +16,9 @@ A function or lambda defined in a loop doesn't read a variable the loop rebinds,
 
 ```snipe
 native: py/function-uses-loop-variable
+message:
+  why: "Python closures look names up when they run, so every closure sees the loop's last value"
+  after_fix: "Each closure binds the value meant for it, instead of every closure seeing the loop's last value"
 ```
 
 ## How to fix

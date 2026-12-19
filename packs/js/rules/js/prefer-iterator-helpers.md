@@ -15,6 +15,9 @@ Two shapes are reported. **Terminal methods:** `[...iterator].find(cb)` or `Arra
 
 ```snipe
 native: js/prefer-iterator-helpers
+message:
+  why: "Materializing the iterator first stores every element, even the ones a `find()` or a `take()` never needs"
+  after_fix: "The iterator helpers run before the array is made, so only the items kept are copied"
 ```
 
 ## Examples

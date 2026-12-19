@@ -14,6 +14,9 @@ A class doesn't list a character, range or escape that another of its elements a
 
 ```snipe
 native: js/regexp-no-dupe-characters-character-class
+message:
+  why: "A duplicate is noise, and often a typo for another character"
+  after_fix: "Each character is listed once in the class; what matches does not change"
 ```
 
 ## Examples

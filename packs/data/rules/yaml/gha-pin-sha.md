@@ -16,6 +16,9 @@ A `uses:` in a GitHub Actions workflow or composite action names a full 40-chara
 
 ```snipe
 native: yaml/gha-pin-sha
+message:
+  why: "A tag or branch can be moved to different code at any time, so a compromised or careless upstream changes what your workflow runs; a commit SHA can't change"
+  after_fix: "The action is pinned to a commit SHA, with the tag in a comment, so the workflow runs the code you reviewed"
 ```
 
 ## How to fix

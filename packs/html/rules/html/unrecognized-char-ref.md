@@ -19,6 +19,9 @@ Every named character reference (`&name;`) is one HTML defines, and ends with `;
 
 ```snipe
 native: html/unrecognized-char-ref
+message:
+  why: "An unknown reference is shown literally, and an unterminated one may be read with the text after it"
+  after_fix: "The character reference exists and is terminated, so the character meant is the one shown"
 ```
 
 ## How to fix

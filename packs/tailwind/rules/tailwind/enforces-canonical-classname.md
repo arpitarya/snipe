@@ -16,6 +16,9 @@ It reads the class table `@snipelint/provider-tailwind` builds from the project'
 
 ```snipe
 native: tailwind/enforces-canonical-classname
+message:
+  why: "The canonical form names the theme value, and two spellings of one class make the same style look different"
+  after_fix: "The class is written as Tailwind spells it, so searches and diffs match; the styles do not change"
 ```
 
 ## How to fix

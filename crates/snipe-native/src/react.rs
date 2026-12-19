@@ -531,7 +531,9 @@ impl NativeRule for NoContext {
         let Some(api) = react_api_call(model, call, ctx.source, &["createContext", "useContext"]) else { return };
         let instead = ctx.options.get("use_instead").and_then(|v| v.as_str()).filter(|s| !s.is_empty()).unwrap_or("props or the app's state store");
         let what = if api == "createContext" { "creates a React context" } else { "reads a React context" };
-        out.push(finding(call, format!("`{api}` {what}; pass the data with {instead} instead"), Vec::new()));
+        // L12: name the call as written (`createContext`, `React.createContext`).
+        let callee = call.child_by_field_name("function").map_or(api, |f| text(f, ctx.source));
+        out.push(finding(call, format!("`{callee}` {what}; pass the data with {instead} instead"), Vec::new()));
     }
 }
 

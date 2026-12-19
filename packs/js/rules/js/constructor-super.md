@@ -18,6 +18,9 @@ class `super()` is a syntax error.
 
 ```snipe
 native: js/constructor-super
+message:
+  why: "Without `super()` the instance is never initialised and the constructor throws; in a base class `super()` is a syntax error"
+  after_fix: "The constructor calls `super()` where the class extends another, and not where it doesn't, so it no longer throws when constructed"
 ```
 
 ## How to fix

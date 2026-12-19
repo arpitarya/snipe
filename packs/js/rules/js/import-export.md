@@ -16,6 +16,9 @@ A name exported more than once from the same file — two declarations, a declar
 
 ```snipe
 native: js/import-export
+message:
+  why: "A duplicate export is a syntax error in a real module loader, or silently picks one of the two"
+  after_fix: "The name is exported once, so importers get the value they ask for and bundlers stop failing on it"
 ```
 
 ## How to fix

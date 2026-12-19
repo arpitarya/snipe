@@ -16,6 +16,9 @@ A function the file declares (a name, not a member) that is called with `new` in
 
 ```snipe
 native: js/inconsistent-function-call
+message:
+  why: "A function is either a constructor or not: one of the two calls does something other than the author thinks"
+  after_fix: "The function is called one way everywhere, so it no longer runs with the wrong `this` on some calls"
 ```
 
 ## How to fix

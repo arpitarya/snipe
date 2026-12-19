@@ -15,6 +15,9 @@ An `<input>` has only attributes its `type` uses: no `accept` on a text field, n
 
 ```snipe
 native: html/input-attributes
+message:
+  why: "The browser ignores them, so they mislead readers about how the field behaves"
+  after_fix: "The input carries only attributes its type uses, so the markup says what it does"
 ```
 
 ## Examples

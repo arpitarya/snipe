@@ -16,6 +16,9 @@ Within one `try` statement, each exception class appears in only one `except` cl
 
 ```snipe
 native: py/duplicate-try-block-exception
+message:
+  why: "Only the first matching handler runs, so the later one is dead code"
+  after_fix: "Each exception is caught by one handler, so the code meant for it runs instead of a later handler's never running"
 ```
 
 ## How to fix

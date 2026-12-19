@@ -14,6 +14,9 @@ A class holding one character or escape is written without the brackets: `[a]` i
 
 ```snipe
 native: js/regexp-no-useless-character-class
+message:
+  why: "The brackets add nothing"
+  after_fix: "The one-character class is the character; what matches does not change"
 ```
 
 ## Examples

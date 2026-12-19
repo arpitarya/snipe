@@ -15,6 +15,9 @@ A regular expression has the `u` (or `v`) flag.
 
 ```snipe
 native: js/regexp-require-unicode-regexp
+message:
+  why: "It reads code points, not halves of them, and rejects mistaken escapes"
+  after_fix: "The pattern has the `u` flag, so it matches characters, not UTF-16 halves, and rejects invalid escapes"
 ```
 
 ## Examples

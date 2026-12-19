@@ -15,6 +15,9 @@ A DOM element in JSX uses React's names for attributes: `className` not `class`,
 
 ```snipe
 native: react/no-unknown-property
+message:
+  why: "React ignores or warns about the HTML spellings, so the attribute silently does nothing"
+  after_fix: "The DOM element uses React's prop name, so React sets the attribute instead of warning and dropping it"
 ```
 
 ## Examples

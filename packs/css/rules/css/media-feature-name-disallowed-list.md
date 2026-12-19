@@ -18,6 +18,9 @@ No media feature named in the `list` option is used. With no option set, the rul
 
 ```snipe
 native: css/media-feature-name-disallowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The query no longer uses the disallowed media feature, as the project's configuration asks"
 ```
 
 ## How to fix

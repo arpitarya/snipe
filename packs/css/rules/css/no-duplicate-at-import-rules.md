@@ -15,6 +15,9 @@ Each stylesheet is imported once with the same media conditions.
 
 ```snipe
 native: css/no-duplicate-at-import-rules
+message:
+  why: "The second import loads the same rules again, which costs a request and can reorder the cascade"
+  after_fix: "The stylesheet is imported once, so its rules are fetched and applied once"
 ```
 
 ## Examples

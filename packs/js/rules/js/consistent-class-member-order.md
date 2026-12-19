@@ -16,6 +16,9 @@ A class's members come in groups — by default static fields, static blocks, st
 
 ```snipe
 native: js/consistent-class-member-order
+message:
+  why: "One order lets a reader find a class's state, its constructor and its methods without searching"
+  after_fix: "The class's members are in the project's order, so each kind is where readers look for it"
 ```
 
 ## Examples

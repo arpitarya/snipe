@@ -18,6 +18,9 @@ The sheet uses no property the specifications deprecated, such as `word-wrap`, `
 
 ```snipe
 native: css/property-no-deprecated
+message:
+  why: "Deprecated properties are kept only as aliases or not at all, and may stop working"
+  after_fix: "The deprecated property is replaced by its current one, so browsers that dropped it keep applying the style"
 ```
 
 ## Examples

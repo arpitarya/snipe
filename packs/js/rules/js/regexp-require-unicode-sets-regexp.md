@@ -15,6 +15,9 @@ A regular expression has the `v` flag, the stricter successor of `u`.
 
 ```snipe
 native: js/regexp-require-unicode-sets-regexp
+message:
+  why: "It adds set operations and rejects more mistakes"
+  after_fix: "The pattern has the `v` flag, so it matches characters and can use set operations"
 ```
 
 ## Examples

@@ -14,6 +14,9 @@ The names declared by one `let`, `const` or `var` are in ascending (code-unit) o
 
 ```snipe
 native: js/sort-vars
+message:
+  why: "One order for a list of names makes it easy to scan"
+  after_fix: "The declared variables are in ascending order; what they hold does not change"
 ```
 
 ## Examples

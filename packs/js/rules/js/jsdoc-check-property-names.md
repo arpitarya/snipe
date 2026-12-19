@@ -15,6 +15,9 @@ A block does not give the same `@property` name twice (within one `@typedef`, wh
 
 ```snipe
 native: js/jsdoc-check-property-names
+message:
+  why: "A repeated property is documented twice and read as two different ones; a nested one with no root has nothing to hang from"
+  after_fix: "Each `@property` is documented once and nested ones have their root, so editors show the object's shape correctly"
 ```
 
 ## How to fix

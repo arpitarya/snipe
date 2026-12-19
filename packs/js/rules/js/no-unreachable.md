@@ -16,6 +16,9 @@ removed or moved; hoisted function declarations and uninitialised `var`s are all
 
 ```snipe
 native: js/no-unreachable
+message:
+  why: "Unreachable code never runs, so it misleads every reader who assumes it does"
+  after_fix: "The code that can never run is gone, so no reader thinks it does"
 ```
 
 ## Examples

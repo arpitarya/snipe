@@ -15,6 +15,9 @@ A form holding a password field sets `method="post"` and does not post to an `ht
 
 ```snipe
 native: sec-html/password-form-post
+message:
+  why: "A form with no `method` or with `method=\"get\"` puts the password in the URL, where history, logs and referrers keep it; an `http:` action sends it in the clear"
+  after_fix: "The form sends the password with POST over HTTPS, so it no longer appears in URLs or travels in clear text"
 ```
 
 ## Examples

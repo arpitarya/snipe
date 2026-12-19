@@ -16,6 +16,9 @@ A JSX element gives each prop once.
 
 ```snipe
 native: react/jsx-no-duplicate-props
+message:
+  why: "The last value silently wins, so the first is dead code or a mistake"
+  after_fix: "The prop is given once, so the element gets the value meant instead of the last one"
 ```
 
 ## How to fix

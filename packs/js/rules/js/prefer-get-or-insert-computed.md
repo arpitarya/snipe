@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: js/prefer-get-or-insert-computed
+message:
+  why: "The value is thrown away whenever the key exists; a callback runs only when it is needed"
+  after_fix: "`getOrInsertComputed()` replaces the check and set, so the value is computed only when the key is missing"
 ```
 
 ## Examples

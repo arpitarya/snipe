@@ -17,6 +17,9 @@ mean what it says.
 
 ```snipe
 native: js/no-loss-of-precision
+message:
+  why: "A literal with more precision than a double holds is silently rounded, so the code doesn't mean what it says"
+  after_fix: "The number keeps its value, as a BigInt or a representable number, so no digit is silently changed"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A generator that yields values other than `None` has a `Yields` section in its d
 
 ```snipe
 native: py/docstring-missing-yields
+message:
+  why: "Callers read the docstring to learn what a generator produces"
+  after_fix: "The yielded values are documented, so callers know what they get"
 ```
 
 ## How to fix

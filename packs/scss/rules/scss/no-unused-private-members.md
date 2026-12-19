@@ -16,6 +16,9 @@ A private (`-` or `_`) variable, mixin, function or placeholder is used in the f
 
 ```snipe
 native: scss/no-unused-private-members
+message:
+  why: "Nobody else can use it"
+  after_fix: "The private member nothing uses is gone, or is used where it was meant to be"
 ```
 
 ## How to fix

@@ -18,6 +18,9 @@ A `try` with at least one `except` whose body holds more than `max` statements (
 
 ```snipe
 native: py/too-many-statements-in-try-clause
+message:
+  why: "An `except` should catch the error of the one statement that can raise it; a long `try` catches it from lines that were not meant"
+  after_fix: "The `try` holds only the statement that raises, so the handler catches only what it was written for"
 ```
 
 ## How to fix

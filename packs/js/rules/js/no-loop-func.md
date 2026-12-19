@@ -16,6 +16,9 @@ A function or arrow created in a loop body or test (an immediately invoked one a
 
 ```snipe
 native: js/no-loop-func
+message:
+  why: "Every function made by the loop shares the one variable, so when they run they all see its last value"
+  after_fix: "Each function sees the loop value meant for it, instead of every function seeing the last one"
 ```
 
 ## How to fix

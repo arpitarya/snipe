@@ -15,6 +15,9 @@ An attribute that only works in a given context is used there: `formaction` on a
 
 ```snipe
 native: html/attribute-misuse
+message:
+  why: "Outside that context the browser ignores the attribute, so the author's intent is lost"
+  after_fix: "The attribute sits where it takes effect, or is gone, so the markup does what it says"
 ```
 
 ## How to fix

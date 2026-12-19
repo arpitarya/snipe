@@ -14,6 +14,9 @@ Three or more consecutive digits or same-case letters in a class are written as 
 
 ```snipe
 native: js/regexp-prefer-range
+message:
+  why: "The range is shorter and shows its bounds"
+  after_fix: "The consecutive characters are a range; what matches does not change"
 ```
 
 ## Examples

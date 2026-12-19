@@ -23,6 +23,9 @@ ignore = ["npm:typescript"] # never compared
 
 ```snipe
 native: deps/version-drift
+message:
+  why: "One version per dependency is one set of bugs, one set of types and one upgrade"
+  after_fix: "Every package in the monorepo declares the dependency with one range, so they no longer resolve different copies"
 ```
 
 ## How to fix

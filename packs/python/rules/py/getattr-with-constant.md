@@ -14,6 +14,9 @@ since: 0.1.0
 
 ```snipe
 native: py/getattr-with-constant
+message:
+  why: "`getattr` with a constant name is no safer than attribute access, only harder to read"
+  after_fix: "Plain attribute access replaces `getattr` with a constant, so the name is checked and found by tools"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ In a module with `from module import *`, every name the module reads is defined 
 
 ```snipe
 native: py/star-import-usage
+message:
+  why: "With a star import in play, a misspelled name and a name the star import provides look the same; neither can be checked"
+  after_fix: "The star import is replaced by the names used, so where each name comes from is plain"
 ```
 
 ## How to fix

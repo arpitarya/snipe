@@ -24,6 +24,15 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
+## 2026-12-19 — the green items: W-105, W-208, W-126, W-95, W-203, W-201  ·  Claude project thread (Opus 5.5)
+
+- **Asked:** *"there are multiple work items that are in green. Let's go ahead and implement everything. And for the research one, let's research and tell me whether now it ranks up or not."* (voice); *"keep merging the PRs. If every check goes through, just keep merging them."*
+- **Done:** W-105 re-pinned to TypeScript 7.1.2 (PR #12 merged). W-208's four data packages built into `package.py` and `publish.yml`. W-126 step 7: `build linux-x64-gnu` its own job through the composite action `.github/actions/build-wheel`. W-95 proven on Open VSX and VSCodium's gallery, closed by the decider's card. W-203: searches re-run at 0.7.0, #1 for "snipe lint" on the Marketplace and GitHub, closed. W-201: the 1,023 native rules carry `why`/`after_fix`, the plain form is deleted, five natives name the spot; closed. All on PR #15.
+- **Decided / left open:** W-203 was picked from `research` on the decider's own ask (rule 37a yields to it). The domain verification and social image stay his by hand.
+- **Mistakes:** none so far. `snipe-cli --test targets` fails on this machine before and after W-201; not caused by it.
+- **Next:** merge PR #15 when green, then W-202.
+---
+
 ## 2026-12-18 — OPEN-WORK brought up to date: TypeScript 7.1 GA, the 0.7.0 release gate  ·  Claude project thread (Opus 5.5)
 
 - **Asked:** *"Read the open work file and get it up to date. With all the latest status or latest changes."* (voice)

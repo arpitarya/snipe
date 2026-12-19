@@ -16,6 +16,9 @@ Elements that need a particular parent have it: `<li>` in `<ul>`, `<ol>` or `<me
 
 ```snipe
 native: html/element-permitted-parent
+message:
+  why: "Elsewhere they lose their meaning: an `<li>` outside a list is not a list item to assistive technology"
+  after_fix: "The element sits in a parent HTML allows, so the browser no longer restructures the markup around it"
 ```
 
 ## How to fix

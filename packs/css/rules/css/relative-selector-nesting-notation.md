@@ -14,6 +14,9 @@ A nested selector that starts with a combinator writes the nesting selector: `> 
 
 ```snipe
 native: css/relative-selector-nesting-notation
+message:
+  why: "The `&` shows what the combinator is relative to"
+  after_fix: "The nested relative selector starts with `&`, as the project writes them; what it matches does not change"
 ```
 
 ## Examples

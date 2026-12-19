@@ -21,6 +21,9 @@ A call that passes an argument CPython's documentation deprecates by name (`xml.
 
 ```snipe
 native: py/deprecated-argument
+message:
+  why: "A deprecated argument is ignored or warns, and is removed in a later Python: the call then raises `TypeError`"
+  after_fix: "The deprecated argument is gone or replaced, so the call keeps working when Python removes it"
 ```
 
 ## How to fix

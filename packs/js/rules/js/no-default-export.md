@@ -16,6 +16,9 @@ reliably.
 
 ```snipe
 native: js/no-default-export
+message:
+  why: "A named export has one name everywhere, so it can be found, renamed and auto-imported reliably"
+  after_fix: "The value is exported by name, and its imports with it, so every module uses the same name for it"
 ```
 
 ## How to fix

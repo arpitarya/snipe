@@ -14,6 +14,9 @@ A table's `<tr>` rows sit in a `<tbody>` (or `<thead>`/`<tfoot>`), not directly 
 
 ```snipe
 native: html/prefer-tbody
+message:
+  why: "Browsers insert the `<tbody>` anyway, so the markup doesn't match the DOM that CSS and scripts see"
+  after_fix: "The rows sit in `<tbody>`, so the table's structure is what the browser and scripts see"
 ```
 
 ## Examples

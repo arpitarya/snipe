@@ -16,6 +16,9 @@ An `import` or `require()` whose path contains `node_modules` reaches into a dep
 
 ```snipe
 native: js/no-internal-api-use
+message:
+  why: "Those files are the dependency's internals: they move between versions and break the import without warning"
+  after_fix: "The package is imported from its public entry, so an update to its internals no longer breaks the import"
 ```
 
 ## How to fix

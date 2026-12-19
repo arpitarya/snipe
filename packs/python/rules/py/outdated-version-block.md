@@ -16,6 +16,9 @@ An `if` compares `sys.version_info` with a tuple of one or two numbers (`>=`, `>
 
 ```snipe
 native: py/outdated-version-block
+message:
+  why: "A branch that never runs is dead code that still has to be read, and the version check says the project supports a Python it does not"
+  after_fix: "The version check the target already decides is gone, with the branch that never runs"
 ```
 
 ## How to fix

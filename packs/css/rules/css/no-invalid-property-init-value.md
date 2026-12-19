@@ -16,6 +16,9 @@ In an `@property` rule, `initial-value` is a value its `syntax` descriptor accep
 
 ```snipe
 native: css/no-invalid-property-init-value
+message:
+  why: "A registered property whose initial value does not fit its syntax is invalid at parse time: the whole `@property` rule is dropped and the custom property stays unregistered"
+  after_fix: "The registered property's `initial-value` matches its `syntax`, so the browser accepts the `@property` rule instead of ignoring it"
 ```
 
 ## How to fix

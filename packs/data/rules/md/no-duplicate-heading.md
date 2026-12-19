@@ -18,6 +18,9 @@ Headings under the same parent heading have different text.
 
 ```snipe
 native: md/no-duplicate-heading
+message:
+  why: "Readers and tables of contents tell sections apart by their headings, and repeated headings get anchors (`#setup`, `#setup-1`) that are easy to link to the wrong one"
+  after_fix: "Sibling headings differ, so each section has its own anchor and a link reaches the one it means"
 ```
 
 ## How to fix

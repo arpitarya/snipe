@@ -15,6 +15,9 @@ An array of two or more spreads and nothing else (`[...a, ...b]`) passed where a
 
 ```snipe
 native: js/prefer-iterator-concat
+message:
+  why: "The temporary array holds every element of every part only to be walked once"
+  after_fix: "`Iterator.concat()` replaces the temporary array, so the values are no longer copied into one"
 ```
 
 ## Examples

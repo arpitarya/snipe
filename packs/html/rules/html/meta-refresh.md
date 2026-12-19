@@ -18,6 +18,9 @@ A `<meta http-equiv="refresh">` redirects immediately (`0;url=…`); it doesn't 
 
 ```snipe
 native: html/meta-refresh
+message:
+  why: "A timed refresh moves on before slower readers and screen-reader users have finished; a reload without a URL repeats forever"
+  after_fix: "The refresh redirects at once or is a link, so users are no longer moved mid-read on a timer"
 ```
 
 ## How to fix

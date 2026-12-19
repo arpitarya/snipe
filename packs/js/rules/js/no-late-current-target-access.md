@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-late-current-target-access
+message:
+  why: "`currentTarget` is only set during dispatch; a read after the handler suspends gets `null` and fails later"
+  after_fix: "`currentTarget` is read before the first `await`, so the handler sees the element instead of `null`"
 ```
 
 ## How to fix

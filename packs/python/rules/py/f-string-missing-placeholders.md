@@ -16,6 +16,9 @@ A string with the `f` prefix contains at least one `{…}` placeholder.
 
 ```snipe
 native: py/f-string-missing-placeholders
+message:
+  why: "Without one, the prefix does nothing and often means a placeholder was forgotten"
+  after_fix: "The `f` prefix with no placeholder is gone; the string stays the same"
 ```
 
 ## Examples

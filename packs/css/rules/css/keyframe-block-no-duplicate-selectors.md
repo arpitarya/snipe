@@ -16,6 +16,9 @@ A `@keyframes` block names each keyframe selector once.
 
 ```snipe
 native: css/keyframe-block-no-duplicate-selectors
+message:
+  why: "Two blocks for one keyframe merge silently, which is usually a copy-paste slip"
+  after_fix: "Each keyframe is declared once, so the animation runs the steps that were meant instead of the last block silently winning"
 ```
 
 ## How to fix

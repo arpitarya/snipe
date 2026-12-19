@@ -16,6 +16,9 @@ Each element contains only the elements its content model allows: no `<div>` ins
 
 ```snipe
 native: html/element-permitted-content
+message:
+  why: "Browsers repair forbidden nesting by moving elements, so the DOM differs from the markup and styles and scripts miss"
+  after_fix: "The element holds only content HTML allows there, so the browser no longer moves it out on its own"
 ```
 
 ## How to fix

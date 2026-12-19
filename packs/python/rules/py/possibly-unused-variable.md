@@ -16,6 +16,9 @@ A function assigns a plain local (a name with no leading underscore, not `unused
 
 ```snipe
 native: py/possibly-unused-variable
+message:
+  why: "The name looks dead, but `locals()` may expose it, so removing it needs a check of what consumes the dictionary"
+  after_fix: "The variable is read, or `locals()` is replaced by the values it needs, so what the function uses is plain to see"
 ```
 
 ## How to fix

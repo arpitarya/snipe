@@ -15,6 +15,9 @@ A test file that calls one of Vitest's globals (`describe`, `it`, `test`, `suite
 
 ```snipe
 native: testing/prefer-importing-vitest-globals
+message:
+  why: "With `globals: false` (Vitest's default) the names are not defined at run time, and an import makes the dependency visible to the editor and the type checker"
+  after_fix: "Vitest's globals are imported from `vitest`, so where each name comes from is explicit and typed"
 ```
 
 

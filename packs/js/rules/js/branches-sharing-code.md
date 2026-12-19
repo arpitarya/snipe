@@ -15,6 +15,9 @@ The two branches of an `if`/`else` don't start (or end) with the same statement.
 
 ```snipe
 native: js/branches-sharing-code
+message:
+  why: "The repeated statement belongs outside the `if`"
+  after_fix: "The shared statement runs once before or after the `if`, so the branches show only what differs"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ A variable made once by lodash's, lodash-es's or underscore's `clone()` (importe
 
 ```snipe
 native: js/avoid-mutating-nested-properties-of-shallow-clones
+message:
+  why: "The change reaches the original object too, which the clone was made to protect"
+  after_fix: "The nested object is copied before it is changed, so the change no longer leaks into the original"
 ```
 
 ## Examples

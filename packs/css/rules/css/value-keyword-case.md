@@ -14,6 +14,9 @@ A keyword in a value (`block`, `none`, a colour name) is written in lower case.
 
 ```snipe
 native: css/value-keyword-case
+message:
+  why: "CSS keywords are case-insensitive; one case reads alike"
+  after_fix: "The keyword is in lower case; the value does not change"
 ```
 
 ## Examples

@@ -17,6 +17,9 @@ Values use no keyword the specifications deprecated, such as `overflow: overlay`
 
 ```snipe
 native: css/declaration-property-value-keyword-no-deprecated
+message:
+  why: "Deprecated keywords are aliased or dropped by browsers and may stop working"
+  after_fix: "The deprecated keyword is replaced by its current one, so browsers that dropped it keep applying the declaration"
 ```
 
 ## Examples

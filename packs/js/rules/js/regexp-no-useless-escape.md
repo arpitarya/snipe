@@ -14,6 +14,9 @@ A backslash in a pattern changes what the next character means: `\a` is `a`; `[\
 
 ```snipe
 native: js/regexp-no-useless-escape
+message:
+  why: "A needless escape makes a reader look for a meaning that isn't there"
+  after_fix: "The escape that changed nothing is gone; what matches does not change"
 ```
 
 ## Examples

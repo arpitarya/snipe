@@ -18,6 +18,9 @@ A link's text is not a generic phrase such as "click here", "here", "link" or "m
 
 ```snipe
 native: md/descriptive-link-text
+message:
+  why: "Screen-reader users often jump from link to link, hearing only the link text; \"here\" tells them nothing"
+  after_fix: "The link text says where it leads, so a reader, and a screen reader listing links, knows before following it"
 ```
 
 ## How to fix

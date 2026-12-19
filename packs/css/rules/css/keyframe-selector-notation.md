@@ -14,6 +14,9 @@ Keyframe selectors are percentages (`0%`, `100%`) unless every selector of the `
 
 ```snipe
 native: css/keyframe-selector-notation
+message:
+  why: "Mixing `from` with `50%` makes the timeline harder to read"
+  after_fix: "Keyframe selectors are written as percentages; the animation does not change"
 ```
 
 ## Examples

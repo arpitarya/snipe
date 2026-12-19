@@ -18,6 +18,9 @@ No property named in the `list` option is used. With no option set, the rule doe
 
 ```snipe
 native: css/property-disallowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The disallowed property is gone, as the project's configuration asks"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ In a Google-style docstring the name of a section is followed by a colon: `Args:
 
 ```snipe
 native: py/missing-section-name-colon
+message:
+  why: "The colon is what marks a Google-style header; without it the line reads as text"
+  after_fix: "The Google section name ends with a colon, so doc tools recognise the section"
 ```
 
 ## Examples

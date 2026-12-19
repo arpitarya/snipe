@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/function-color-relative
+message:
+  why: "The legacy functions are deprecated in Dart Sass"
+  after_fix: "`color.adjust()` replaces the legacy function, so the code keeps working when Sass removes it"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A component's prop isn't an array literal written in place: `<List items={[1, 2]
 
 ```snipe
 native: react/jsx-no-new-array-as-prop
+message:
+  why: "It is a new array every render, so the child always re-renders"
+  after_fix: "The array is hoisted or memoised, so the child no longer re-renders on every render of the parent"
 ```
 
 ## How to fix

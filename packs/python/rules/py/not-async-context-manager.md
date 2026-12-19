@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: py/not-async-context-manager
+message:
+  why: "Python raises `TypeError: 'X' object does not support the asynchronous context manager protocol` when the block is entered"
+  after_fix: "The `with` matches the kind of context manager, so entering it no longer raises `TypeError`"
 ```
 
 ## How to fix

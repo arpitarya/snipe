@@ -16,6 +16,9 @@ that the prop should be `readonly`.
 
 ```snipe
 native: stencil/strict-mutable
+message:
+  why: "`mutable: true` says the component changes the prop; if it never does, the flag only hides that the prop should be `readonly`"
+  after_fix: "`mutable: true` is only on props the component changes, so every other prop is clearly owned by the parent"
 ```
 
 ## How to fix

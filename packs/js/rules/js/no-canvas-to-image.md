@@ -16,6 +16,9 @@ Two round trips are reported at the argument: `ctx.drawImage(img, …)` where `i
 
 ```snipe
 native: js/no-canvas-to-image
+message:
+  why: "Encoding a canvas to a data URL and decoding it again, or reading pixels only to write them back, costs time and memory for what `drawImage(canvas, …)` does directly"
+  after_fix: "The source canvas is drawn directly, so the pixels no longer round-trip through an encoded image"
 ```
 
 ## How to fix

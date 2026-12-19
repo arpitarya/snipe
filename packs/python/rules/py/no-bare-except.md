@@ -15,6 +15,9 @@ Every `except` clause names the exceptions it handles.
 
 ```snipe
 native: py/no-bare-except
+message:
+  why: "A bare `except:` also catches `KeyboardInterrupt` and `SystemExit`, so Ctrl-C and `sys.exit()` stop working inside it"
+  after_fix: "The handler names the exceptions it expects, so `KeyboardInterrupt` and `SystemExit` are no longer swallowed"
 ```
 
 ## Examples

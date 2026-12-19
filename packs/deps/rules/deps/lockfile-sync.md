@@ -26,6 +26,9 @@ A dependency's finding is on its manifest line; one about the whole file on its 
 
 ```snipe
 native: deps/lockfile-sync
+message:
+  why: "The lockfile is what installs. A manifest it does not match says one thing and ships another"
+  after_fix: "The lockfile matches its manifest again, so a clean install gets the versions the manifest declares"
 ```
 
 ## How to fix

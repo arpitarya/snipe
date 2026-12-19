@@ -16,6 +16,9 @@ No declaration is marked `!important`.
 
 ```snipe
 native: css/no-important
+message:
+  why: "`!important` overrides the cascade, and the only way to override it is another `!important`, which escalates"
+  after_fix: "The rule wins by specificity, order or layer instead of `!important`, so later styles can still override it the normal way"
 ```
 
 ## How to fix

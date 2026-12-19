@@ -15,6 +15,9 @@ A string literal formatted with `%` (`"%s is %s" % (a, b)`) is written with `.fo
 
 ```snipe
 native: py/printf-string-formatting
+message:
+  why: "`.format` is clearer for long strings, and the f-string rewrite (`py/f-string`) starts from it"
+  after_fix: "`.format` replaces `%` formatting; the string produced does not change"
 ```
 
 ## Examples

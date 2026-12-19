@@ -15,6 +15,9 @@ A link or image whose destination is a path, not a URL, names a file or folder o
 
 ```snipe
 native: md/relative-links
+message:
+  why: "A relative link breaks silently when the file it names is moved or renamed; the reader gets a 404 where the documentation should be"
+  after_fix: "The link points at a file that exists, so readers reach it instead of a 404"
 ```
 
 ## How to fix

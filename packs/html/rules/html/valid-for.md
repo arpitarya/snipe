@@ -16,6 +16,9 @@ A `<label for>` refers to the id of a form control a label can name (`input`, `s
 
 ```snipe
 native: html/valid-for
+message:
+  why: "Pointed at a `<div>` or `<span>`, the label names nothing, and clicking it does nothing"
+  after_fix: "The label's `for` points at a control, so clicking it focuses the control and screen readers announce it"
 ```
 
 ## How to fix

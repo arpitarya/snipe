@@ -16,6 +16,9 @@ lodash's, lodash-es's or underscore's `memoize(fn)` with no resolver (or `undefi
 
 ```snipe
 native: js/memoize-cache-key
+message:
+  why: "Calls that differ only in a later argument return the first call's cached result"
+  after_fix: "The resolver builds the cache key from every argument, so calls that differ only in later arguments no longer get each other's result"
 ```
 
 ## How to fix

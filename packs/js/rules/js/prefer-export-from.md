@@ -14,6 +14,9 @@ An imported binding exported again — `export default x`, `export { x as y }`, 
 
 ```snipe
 native: js/prefer-export-from
+message:
+  why: "A re-export written as one statement says what it is, and the module needs no local binding for it"
+  after_fix: "The import that was only re-exported is one `export … from` statement; what the module exports stays the same"
 ```
 
 ## Examples

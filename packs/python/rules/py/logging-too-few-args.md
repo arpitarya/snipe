@@ -16,6 +16,9 @@ A `logging` call whose message literal has more `%` placeholders than the positi
 
 ```snipe
 native: py/logging-too-few-args
+message:
+  why: "logging formats the message only when it is emitted, and then reports `not enough arguments for format string` instead of the message"
+  after_fix: "Each placeholder has its argument, so the log line is formatted instead of logging an error"
 ```
 
 ## How to fix

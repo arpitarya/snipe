@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: js/regexp-prefer-w
+message:
+  why: "The escape is shorter and plainer"
+  after_fix: "Word characters are matched with `\\w`; what matches does not change"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ A `"…".format(…)` string whose fields are all explicit positions (`{0}`, `{1
 
 ```snipe
 native: py/format-literals
+message:
+  why: "Implicit positions are what most `.format` calls use, and an explicit number is one more thing to keep in step with the arguments"
+  after_fix: "The fields use implicit positions; the string produced does not change"
 ```
 
 ## Examples

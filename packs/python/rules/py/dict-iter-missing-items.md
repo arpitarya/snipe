@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: py/dict-iter-missing-items
+message:
+  why: "Iterating a dict gives its keys, so unpacking each key into two names fails, or splits a string key into characters"
+  after_fix: "The loop iterates `.items()`, so it unpacks keys and values instead of failing on the keys"
 ```
 
 ## How to fix

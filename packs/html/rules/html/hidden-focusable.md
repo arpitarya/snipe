@@ -16,6 +16,9 @@ An element keyboard focus can reach — a link, a form control, anything with `t
 
 ```snipe
 native: html/hidden-focusable
+message:
+  why: "Keyboard users land on it while screen readers say nothing, so blind keyboard users reach a silent stop"
+  after_fix: "No focusable element is hidden from assistive technology, so keyboard users no longer reach something that is never announced"
 ```
 
 ## How to fix

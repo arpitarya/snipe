@@ -18,6 +18,9 @@ A class whose methods assign more than `max` distinct attributes on their first 
 
 ```snipe
 native: py/too-many-instance-attributes
+message:
+  why: "Many attributes mean the object holds several things at once; grouping them in smaller objects names each"
+  after_fix: "The related attributes form their own class, so each class holds one concern"
 ```
 
 ## How to fix

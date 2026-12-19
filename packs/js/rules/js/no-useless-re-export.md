@@ -14,6 +14,9 @@ When a file has exactly one `export * from 'm'` (not `export * as ns`), an `expo
 
 ```snipe
 native: js/no-useless-re-export
+message:
+  why: "The wildcard already exports the name; listing it again suggests it is special and keeps two places to change"
+  after_fix: "The named re-export that `export *` already covers is gone; what the module exports stays the same"
 ```
 
 ## Examples

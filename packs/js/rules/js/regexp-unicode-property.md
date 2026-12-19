@@ -14,6 +14,9 @@ A property escape drops the `General_Category=` (or `gc=`) key, and names a scri
 
 ```snipe
 native: js/regexp-unicode-property
+message:
+  why: "One spelling of each property is easier to search for"
+  after_fix: "The Unicode property is written in its usual form; what matches does not change"
 ```
 
 ## Examples

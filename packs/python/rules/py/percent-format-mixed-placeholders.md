@@ -16,6 +16,9 @@ A `%` format string uses either positional placeholders (`%s`) or named ones (`%
 
 ```snipe
 native: py/percent-format-mixed-placeholders
+message:
+  why: "Python can't fill both from one right-hand side and raises `TypeError`"
+  after_fix: "The placeholders are all named or all positional, so `%` no longer raises `TypeError`"
 ```
 
 ## How to fix

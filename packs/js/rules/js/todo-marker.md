@@ -32,6 +32,9 @@ warn_days      = 14                           # warn this many days before the d
 
 ```snipe
 native: js/todo-marker
+message:
+  why: "A TODO with no ticket has no owner and no place to be tracked, and one with no date never comes due; both outlive the people who wrote them"
+  after_fix: "The TODO names its ticket (and date, when asked), so the work it marks can be found and tracked"
 ```
 
 ## How to fix

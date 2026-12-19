@@ -18,6 +18,9 @@ A declaration of a property named in `max` has at most that many values: `{ "mar
 
 ```snipe
 native: css/declaration-property-max-values
+message:
+  why: "A project keeps shorthands readable"
+  after_fix: "The declaration has no more values than the project allows, so it stays easy to read"
 ```
 
 ## How to fix

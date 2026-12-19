@@ -17,6 +17,9 @@ The name of each `@custom-media` (after `--`) matches a pattern, kebab-case by d
 
 ```snipe
 native: css/custom-media-pattern
+message:
+  why: "A consistent naming scheme makes names predictable across a codebase"
+  after_fix: "The custom media and every query that uses it share the kebab-case name, so the queries still match as before"
 ```
 
 ## How to fix

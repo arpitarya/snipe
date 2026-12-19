@@ -14,6 +14,9 @@ A membership test is negated as `x not in y`, not `not x in y`.
 
 ```snipe
 native: py/not-in-test
+message:
+  why: "`not x in y` reads as `(not x) in y`; `not in` says what is meant"
+  after_fix: "`not in` replaces `not … in`, so the test reads as one operator; the result does not change"
 ```
 
 ## Examples

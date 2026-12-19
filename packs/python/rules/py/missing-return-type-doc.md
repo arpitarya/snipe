@@ -17,6 +17,9 @@ A function with a `return` statement that returns a value, and no return annotat
 
 ```snipe
 native: py/missing-return-type-doc
+message:
+  why: "A caller reads the docstring to learn what type comes back"
+  after_fix: "The return type is documented or annotated, so callers and type checkers know it"
 ```
 
 ## How to fix

@@ -22,6 +22,9 @@ on import runs at a time no one chose, and may not run at all when a bundle is s
 
 ```snipe
 native: stencil/ban-side-effects
+message:
+  why: "Stencil's compiler loads modules to analyse them and bundles them lazily, so a call that runs on import runs at a time no one chose, and may not run at all when a bundle is split"
+  after_fix: "The call moves into a function or lifecycle method, so importing the module no longer runs it"
 ```
 
 ## How to fix

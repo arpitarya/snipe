@@ -18,6 +18,9 @@ A selector holds at most `max` combinators (3 by default).
 
 ```snipe
 native: css/selector-max-combinators
+message:
+  why: "A selector that specific is hard to override and ties the styles to the markup"
+  after_fix: "The element is selected by a class of its own, so the selector no longer depends on the shape of the markup around it"
 ```
 
 ## How to fix

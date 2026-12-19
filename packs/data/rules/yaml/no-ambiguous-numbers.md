@@ -14,6 +14,9 @@ A value is not an unquoted integer with a leading zero (`0755`) or an unquoted b
 
 ```snipe
 native: yaml/no-ambiguous-numbers
+message:
+  why: "YAML 1.1 reads `0755` as octal (493) and `22:22` as the number 1342; YAML 1.2 reads them as 755 and the string \"22:22\". The same file means different things to different loaders — the classic case is port mappings in `docker-compose.yml`"
+  after_fix: "The value is quoted, or written unambiguously, so YAML 1.1 and 1.2 loaders read the same thing"
 ```
 
 ## How to fix

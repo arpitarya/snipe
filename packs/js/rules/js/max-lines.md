@@ -27,6 +27,9 @@ HTML or a code block in Markdown.
 
 ```snipe
 native: js/max-lines
+message:
+  why: "A long file is hard to hold in your head, slow to review and the usual place a second responsibility hides"
+  after_fix: "The file is split along its cohesive groups below the limit, so each file is quicker to read and review"
 ```
 
 ## How to fix

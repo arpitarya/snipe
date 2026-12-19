@@ -19,6 +19,9 @@ It reads the class table `@snipelint/provider-tailwind` builds from the project'
 
 ```snipe
 native: tailwind/no-unknown-classes
+message:
+  why: "A typo (`fleex`) or a class from another version silently styles nothing"
+  after_fix: "The class is one the project's Tailwind generates, so it styles the element instead of doing nothing"
 ```
 
 ## How to fix

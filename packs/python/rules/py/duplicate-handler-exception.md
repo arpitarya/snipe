@@ -14,6 +14,9 @@ An `except` tuple names each exception once.
 
 ```snipe
 native: py/duplicate-handler-exception
+message:
+  why: "A repeated exception is redundant and often a typo for a different one"
+  after_fix: "Each exception is listed once in the handler; what it catches does not change"
 ```
 
 ## Examples

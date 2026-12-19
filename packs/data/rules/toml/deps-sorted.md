@@ -14,6 +14,9 @@ The requirement lists in `[project].dependencies` and in each `[project.optional
 
 ```snipe
 native: toml/deps-sorted
+message:
+  why: "A sorted list is quicker to scan, shows a duplicate at once and gives smaller diffs; installers don't depend on the order"
+  after_fix: "The dependencies are sorted by name, so one is quick to find and a diff of a change stays small"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: css/selector-anb-no-unmatchable
+message:
+  why: "Positions start at 1, so these selectors never match"
+  after_fix: "The An+B selector names a position that exists, so it matches the elements that were meant"
 ```
 
 ## How to fix

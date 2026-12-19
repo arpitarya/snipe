@@ -18,6 +18,9 @@ A function named in `list` isn't called. With no option set, the rule does nothi
 
 ```snipe
 native: scss/function-disallowed-list
+message:
+  why: "A project steers its authors to its own helpers"
+  after_fix: "The disallowed function is gone, as the project's configuration asks"
 ```
 
 ## How to fix

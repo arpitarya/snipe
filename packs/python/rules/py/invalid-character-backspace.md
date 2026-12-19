@@ -14,6 +14,9 @@ A literal backspace character (U+0008) inside a string or an f-string's text is 
 
 ```snipe
 native: py/invalid-character-backspace
+message:
+  why: "The character is invisible in an editor and a diff, and some tools stop at it; the escape shows what the string holds"
+  after_fix: "The backspace is written `\\b`, so readers can see it is there"
 ```
 
 ## Examples

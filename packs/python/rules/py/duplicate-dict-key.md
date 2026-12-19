@@ -15,6 +15,9 @@ A dict literal names each literal key (`"a"`, `1`, `True`) once.
 
 ```snipe
 native: py/duplicate-dict-key
+message:
+  why: "Only the last value is kept, so the earlier one is silently lost"
+  after_fix: "The key appears once, so the dict holds the value meant instead of the last one written"
 ```
 
 ## How to fix

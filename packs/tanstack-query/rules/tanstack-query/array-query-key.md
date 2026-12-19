@@ -16,6 +16,9 @@ have to be an Array at the top level".*
 
 ```snipe
 native: tanstack-query/array-query-key
+message:
+  why: "TanStack Query hashes and matches keys as arrays, and its types require one. *Query Keys: \"Query keys have to be an Array at the top level\".*"
+  after_fix: "The query key is an array, so TanStack Query accepts it and matches it in invalidation"
 ```
 
 ## How to fix

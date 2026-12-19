@@ -16,6 +16,9 @@ In JSX, the `integrity` of a `<script>` or `<link>` holds hashes the browser can
 
 ```snipe
 native: js/no-invalid-integrity
+message:
+  why: "The browser refuses a resource whose integrity it can't parse or match, so the page breaks"
+  after_fix: "The `integrity` hash is well-formed, so the browser checks the file instead of refusing to load it"
 ```
 
 ## How to fix

@@ -21,6 +21,9 @@ An `import` or `from … import` of a standard-library module that CPython's doc
 
 ```snipe
 native: py/deprecated-module
+message:
+  why: "A deprecated module warns when imported and is removed in a later Python: on the target versions that have already removed it, the import is an `ImportError`"
+  after_fix: "The deprecated module is replaced by its successor, so the code keeps working when Python removes it"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A field of a class component's state is read somewhere as `this.state.x`. A comp
 
 ```snipe
 native: react/no-unused-state
+message:
+  why: "Unread state re-renders the component for nothing"
+  after_fix: "The state field nothing reads is gone, so state holds only what renders"
 ```
 
 ## How to fix

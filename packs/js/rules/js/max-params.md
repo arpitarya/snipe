@@ -32,6 +32,9 @@ caller. Grouping related parameters in one object names them at the call site.
 
 ```snipe
 native: js/max-params
+message:
+  why: "A call with many positional arguments is easy to get in the wrong order, and every added parameter is a change to every caller. Grouping related parameters in one object names them at the call site"
+  after_fix: "The related parameters travel as one options object, so calls name each value and cannot swap two by position"
 ```
 
 ## How to fix

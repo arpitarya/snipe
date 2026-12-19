@@ -16,6 +16,9 @@ Each name a `@template` declares is used somewhere the block documents: in the t
 
 ```snipe
 native: js/jsdoc-check-template-names
+message:
+  why: "An unused type parameter documents nothing, and usually means the `@param` that used it was renamed or removed"
+  after_fix: "Every `@template` is used, so the generic parameters documented are the ones the function has"
 ```
 
 ## How to fix

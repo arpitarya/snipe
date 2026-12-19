@@ -20,6 +20,9 @@ In `snipe.toml`, under `[rules]`: `"js/string-content" = { severity = "warn", op
 
 ```snipe
 native: js/string-content
+message:
+  why: "Typography, spelling and house style in user-facing strings are a list a project keeps; the rule applies it"
+  after_fix: "The string says it the project's way, as its configuration asks"
 ```
 
 ## Examples

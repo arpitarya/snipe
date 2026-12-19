@@ -15,6 +15,9 @@ A top-level `$variable` is declared with `!default`.
 
 ```snipe
 native: scss/dollar-variable-default
+message:
+  why: "A module's settings are then configurable with `@use … with (…)`"
+  after_fix: "The top-level variable is `!default`, so a module that loads it can configure it"
 ```
 
 ## How to fix

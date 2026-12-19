@@ -16,6 +16,9 @@ Styles live in a linked stylesheet, not a `<style>` element.
 
 ```snipe
 native: html/no-style-tag
+message:
+  why: "Inline styles can't be cached or shared, and a strict Content-Security-Policy blocks them"
+  after_fix: "The rules live in a linked stylesheet, so they are cached and allowed by a strict Content Security Policy"
 ```
 
 ## How to fix

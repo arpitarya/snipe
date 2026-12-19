@@ -21,6 +21,9 @@ A module attribute or constant that CPython's documentation deprecates, named in
 
 ```snipe
 native: py/deprecated-attribute
+message:
+  why: "A deprecated attribute warns when used, or quietly stops meaning what it did, and is removed in a later Python"
+  after_fix: "The deprecated attribute is replaced by its successor, so the code keeps working when Python removes it"
 ```
 
 ## How to fix

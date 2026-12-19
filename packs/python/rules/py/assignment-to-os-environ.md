@@ -16,6 +16,9 @@ Code changes the environment through `os.environ`'s items, never by assigning a 
 
 ```snipe
 native: py/assignment-to-os-environ
+message:
+  why: "Assigning replaces Python's mapping but not the process environment, so child processes don't see the change"
+  after_fix: "`os.environ` is updated in place, so child processes see the change too"
 ```
 
 ## How to fix

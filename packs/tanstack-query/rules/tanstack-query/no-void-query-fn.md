@@ -18,6 +18,9 @@ fails, or every consumer reads `undefined`.
 
 ```snipe
 native: tanstack-query/no-void-query-fn
+message:
+  why: "TanStack Query stores what the query function returns, and treats `undefined` as an error: the query fails, or every consumer reads `undefined`"
+  after_fix: "The query function returns its data, so the query has a value instead of `undefined`"
 ```
 
 ## How to fix

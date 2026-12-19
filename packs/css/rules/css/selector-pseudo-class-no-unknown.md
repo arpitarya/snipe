@@ -18,6 +18,9 @@ Every pseudo-class is one the specifications define, and pseudo-elements are wri
 
 ```snipe
 native: css/selector-pseudo-class-no-unknown
+message:
+  why: "A browser drops a whole rule whose selector has a pseudo-class it does not know"
+  after_fix: "The pseudo-class is one browsers know, so the selector list is no longer dropped"
 ```
 
 ## How to fix

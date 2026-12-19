@@ -14,6 +14,9 @@ The dashes under a NumPy-style section name are as many as the name's letters. T
 
 ```snipe
 native: py/mismatched-section-underline-length
+message:
+  why: "An underline of another length is a sign the name or the underline was edited alone"
+  after_fix: "The underline is as long as the section name; the docstring says the same"
 ```
 
 ## Examples

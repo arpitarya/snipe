@@ -16,6 +16,9 @@ Three or more tests in one block (a file or a `describe` body) whose callbacks h
 
 ```snipe
 native: js/parameterized-tests
+message:
+  why: "Copy-pasted tests that change a number or a string say the same thing three times: one table of cases is shorter, and a new case is one more row"
+  after_fix: "The tests are one parameterized test with a row per case, so adding a case is adding a row"
 ```
 
 ## How to fix

@@ -18,6 +18,9 @@ listener.
 
 ```snipe
 native: stencil/prefer-vdom-listener
+message:
+  why: "Handlers in `render()` are scoped to the element they're on and cheaper than a host-wide listener"
+  after_fix: "The handler is attached in `render()`, so it is added and removed with the element it listens on"
 ```
 
 ## How to fix

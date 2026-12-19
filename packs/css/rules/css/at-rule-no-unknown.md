@@ -18,6 +18,9 @@ Every at-rule is one the CSS specifications define (a vendor prefix is allowed).
 
 ```snipe
 native: css/at-rule-no-unknown
+message:
+  why: "A browser skips an at-rule it does not know, block and all, so a typo silently disables its contents"
+  after_fix: "The at-rule is one browsers or the project's build tool know, so its block is no longer thrown away"
 ```
 
 ## How to fix

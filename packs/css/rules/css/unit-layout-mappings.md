@@ -15,6 +15,9 @@ A viewport or container unit with a flow-relative equivalent uses it: `vw` is `v
 
 ```snipe
 native: css/unit-layout-mappings
+message:
+  why: "The size then follows the writing direction"
+  after_fix: "The flow-relative unit replaces the physical one, so sizes follow the writing direction in vertical text"
 ```
 
 ## How to fix

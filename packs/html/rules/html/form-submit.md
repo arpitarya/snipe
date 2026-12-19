@@ -17,6 +17,9 @@ A `<form>` has a submit button, inside it or associated with it by `form=`.
 
 ```snipe
 native: html/form-submit
+message:
+  why: "Without one there is no visible way to send the form; Enter-to-submit isn't obvious and doesn't work everywhere"
+  after_fix: "The form has a submit button, so it can be sent by click and by Enter, by every user"
 ```
 
 ## How to fix

@@ -19,6 +19,9 @@ Writing Redux Logic; Use Immer for Writing Immutable Updates.*
 
 ```snipe
 native: redux-toolkit/prefer-create-slice
+message:
+  why: "`createSlice` writes the action types and action creators, and its reducers update an Immer draft, so the immutable-update mistakes can't happen. *Style Guide, Priority B: Use Redux Toolkit for Writing Redux Logic; Use Immer for Writing Immutable Updates.*"
+  after_fix: "The reducer is a `createSlice`, so its actions and reducer are made together and the state updates safely"
 ```
 
 ## How to fix

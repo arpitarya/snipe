@@ -14,6 +14,9 @@ The hue of `hsl()`, `hwb()`, `lch()` and `oklch()` is written as an angle (`120d
 
 ```snipe
 native: css/hue-degree-notation
+message:
+  why: "An explicit unit makes the value's meaning plain"
+  after_fix: "The hue is written as an angle with its unit; the colour does not change"
 ```
 
 ## Examples

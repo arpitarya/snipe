@@ -17,6 +17,9 @@ since: 0.5.0
 
 ```snipe
 native: py/banned-import-alias
+message:
+  why: "A project that fixes the alias of a module (`np` for NumPy) keeps readers from learning several"
+  after_fix: "The module is imported under the project's alias, so it reads the same everywhere"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A nested selector doesn't build a class name from its parent's (`&-item`).
 
 ```snipe
 native: scss/selector-no-union-class-name
+message:
+  why: "A reader can't search the stylesheet for `.card-item`"
+  after_fix: "The class name is written out, so a search for it finds the rule"
 ```
 
 ## How to fix

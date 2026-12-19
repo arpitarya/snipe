@@ -17,6 +17,9 @@ since: 0.3.0
 
 ```snipe
 native: scss/dollar-variable-pattern
+message:
+  why: "A consistent scheme makes names predictable across a codebase"
+  after_fix: "The variable's name is kebab-case, at its declaration and every use"
 ```
 
 ## How to fix

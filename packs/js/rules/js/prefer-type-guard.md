@@ -15,6 +15,9 @@ A function declaration or class method with one statement, `return`, that tests 
 
 ```snipe
 native: js/prefer-type-guard
+message:
+  why: "The check says what the value is, but the compiler is not told: every caller casts again"
+  after_fix: "The function is a type predicate, so callers get the narrowed type without a cast"
 ```
 
 ## Examples

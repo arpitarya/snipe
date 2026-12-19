@@ -18,6 +18,9 @@ A `@function`'s name matches `pattern`, kebab-case by default.
 
 ```snipe
 native: scss/at-function-pattern
+message:
+  why: "Consistent names are predictable"
+  after_fix: "The function's name follows the project's pattern, renamed at every call too"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ An `href`, `src`, `action`, `formaction`, `xlink:href` or `<object data>` is nev
 
 ```snipe
 native: sec-html/no-javascript-url
+message:
+  why: "A `javascript:` URL runs script from an attribute, so it is cross-site scripting waiting for one interpolated value, and a strict Content Security Policy blocks it"
+  after_fix: "A button or a real URL replaces the `javascript:` link, so the page no longer runs code from an address"
 ```
 
 ## How to fix

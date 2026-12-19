@@ -405,8 +405,8 @@ impl<'a> Tester<'a> {
 
     /// L12 decision 6, on one `Don't` example's findings: no empty part, no
     /// capture left unfilled, `why` is neither the rule's title nor `what`.
-    /// Only a rule with the three parts is checked: a plain message is on
-    /// the migration switch (W-201).
+    /// A native rule's `what` is the engine's text, so only its `why` and
+    /// `after_fix` come from the template (W-201).
     fn message_checks(&mut self, at: &str, found: &[Diagnostic], code: &str) {
         let title = self.loaded.rule.title.trim().to_lowercase();
         let templates: Vec<String> = match self.loaded.rule.block.message.as_ref().and_then(|m| m.parts()) {

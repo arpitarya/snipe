@@ -16,6 +16,9 @@ A pattern that isn't anchored or sticky doesn't start with an unbounded quantifi
 
 ```snipe
 native: js/regexp-no-super-linear-move
+message:
+  why: "A failed search takes quadratic time on a long run of those characters"
+  after_fix: "The pattern is anchored or its start bounded, so a long input no longer makes every search quadratic"
 ```
 
 ## How to fix

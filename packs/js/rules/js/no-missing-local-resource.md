@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-missing-local-resource
+message:
+  why: "The URL is resolved at run time, so a wrong path fails only when the code runs — and a case mismatch only on a case-sensitive file system"
+  after_fix: "The URL points at a file that exists, so the resource loads instead of failing at run time"
 ```
 
 ## Examples

@@ -35,6 +35,9 @@ Every message ends with the install to run (`npm install`, `uv lock`, …) and t
 
 ```snipe
 native: deps/vulnerable
+message:
+  why: "A vulnerable version stays exploitable until someone moves it, and the version that fixes one advisory can carry another; the lowest version every source leaves clean is the smallest safe change"
+  after_fix: "The dependency moves to a version without the advisory, so the known vulnerability is no longer shipped"
 ```
 
 ## How to fix

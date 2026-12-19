@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: js/regexp-negation
+message:
+  why: "The negated escape is shorter and plainer"
+  after_fix: "The negated class is the negated escape, which is shorter; what matches does not change"
 ```
 
 ## Examples

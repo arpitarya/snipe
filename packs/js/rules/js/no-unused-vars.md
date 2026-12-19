@@ -27,6 +27,9 @@ to.
 
 ```snipe
 native: js/no-unused-vars
+message:
+  why: "An unused declaration is either dead code or a sign the code doesn't do what it was meant to"
+  after_fix: "The unused name is gone, so the code holds only what it uses"
 ```
 
 ## How to fix

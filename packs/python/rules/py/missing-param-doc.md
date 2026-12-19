@@ -17,6 +17,9 @@ A function whose docstring documents some of its parameters documents all of the
 
 ```snipe
 native: py/missing-param-doc
+message:
+  why: "A reader of the docstring learns the parameters from it; the one left out is the one they have to read the code for"
+  after_fix: "Every parameter is documented, so the docstring no longer leaves some out"
 ```
 
 ## How to fix

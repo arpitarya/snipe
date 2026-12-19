@@ -23,6 +23,9 @@ In `snipe.toml`, under `[rules]`: `"js/jsdoc-require-tags" = { severity = "error
 
 ```snipe
 native: js/jsdoc-require-tags
+message:
+  why: "A project asks for a tag on every block (`@since`, `@public`) so that its documentation tooling finds it"
+  after_fix: "The JSDoc block carries the tags the project requires"
 ```
 
 ## How to fix

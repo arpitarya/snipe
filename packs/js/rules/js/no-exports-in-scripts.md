@@ -16,6 +16,9 @@ A file whose first line starts with `#!` is a script run directly, so each `expo
 
 ```snipe
 native: js/no-exports-in-scripts
+message:
+  why: "Nothing imports a script, so its exports are dead, and a module that imports it would run it"
+  after_fix: "The exports move to a module the script imports, so nothing is exported from a file that runs as a script"
 ```
 
 ## How to fix

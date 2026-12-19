@@ -15,6 +15,9 @@ A URL attribute does not carry `user:password@` in front of its host.
 
 ```snipe
 native: sec-html/no-credentials-in-url
+message:
+  why: "A URL is stored in history, logs, referrers and bookmarks, so a credential written into one is disclosed to all of them"
+  after_fix: "The credentials are out of the URL, so they no longer appear in logs, history and the `Referer` header"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: py/static-join-to-f-string
+message:
+  why: "The f-string shows the result's shape and costs no call"
+  after_fix: "The `join` of a fixed list is an f-string; the string produced does not change"
 ```
 
 ## Examples

@@ -14,6 +14,9 @@ Inside `calc()`, `min()`, `max()` and `clamp()`, a variable is written plainly: 
 
 ```snipe
 native: scss/function-calculation-no-interpolation
+message:
+  why: "Sass reads variables there directly"
+  after_fix: "The interpolation is gone from the CSS math function, so Sass can check and simplify the calculation"
 ```
 
 ## Examples

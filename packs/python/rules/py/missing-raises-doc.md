@@ -17,6 +17,9 @@ A function whose docstring has exception documentation (`:raises X:`, a `Raises:
 
 ```snipe
 native: py/missing-raises-doc
+message:
+  why: "A caller reads the docstring to learn what to catch; an exception left out is a surprise"
+  after_fix: "The exceptions the function raises are documented, so callers know to handle them"
 ```
 
 ## How to fix

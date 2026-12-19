@@ -16,6 +16,9 @@ In a class that inherits from `ABC`, a method whose body is empty is marked `@ab
 
 ```snipe
 native: py/empty-method-without-abstract-decorator
+message:
+  why: "An empty, unmarked method lets subclasses forget to implement it"
+  after_fix: "The empty method is `@abstractmethod`, so subclasses must implement it instead of inheriting a method that does nothing"
 ```
 
 ## How to fix

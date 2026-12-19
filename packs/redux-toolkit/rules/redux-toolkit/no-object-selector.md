@@ -19,6 +19,9 @@ Priority B: Call useSelector Multiple Times in Function Components.* An equality
 
 ```snipe
 native: redux-toolkit/no-object-selector
+message:
+  why: "`useSelector` re-renders when the selected value changes by reference, and a new object is a new reference after every dispatched action, so the component re-renders on all of them. *Style Guide, Priority B: Call useSelector Multiple Times in Function Components.* An equality function such as `shallowEqual` as the second argument avoids it, and is left alone"
+  after_fix: "`useSelector` selects one value per call, so the component no longer re-renders on every store change"
 ```
 
 ## How to fix

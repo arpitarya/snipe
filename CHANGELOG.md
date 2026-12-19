@@ -4,6 +4,15 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 
 ## Unreleased
 
+### Changed
+
+- **TypeScript 7.1.2 (W-105):** the type-aware rules now run on TypeScript's 7.1.2 release instead of the release candidate.
+- **The four data packages ship with every release (W-208):** `@snipelint/data-*` and `snipelint-data-*` (browsers, polyfills, confusables, python-deprecations) are built and published by the release, each with its own dated version.
+- **Found by its name (W-203, W-95):** at 0.7.0 the extension is first for "snipe lint" on the VS Code Marketplace, on Open VSX and in VSCodium; the repository is first on GitHub.
+- **Faster CI (W-126):** the Linux build is its own job, so the checks that need it start sooner.
+
+- **Every native rule explains itself too (W-201):** the 1,023 rules built in Rust now say why it matters and what fixing it does, beside the engine's own text for each finding. A `native:` rule's `message:` takes `why` and `after_fix` only, and does not load without them. `js/max-lines`, `js/jsdoc-type-formatting`, `js/prefer-get-or-insert-computed`, `react/no-context` and `react/error-boundaries` now name the line, type, value or call they flag.
+
 ## 0.7.0 — 2026-12-18
 
 **Every message explains itself.** What is off, the actual issue, and what happens if you fix it — in the three parts [SR-LAW-12](records/0014_LAW-12-every-message-explains-itself.md) names — now holds for 1,952 pack rules and for the engine's own output; and a format finding flags only the region that differs ([SR-LAW-13](records/0015_LAW-13-flag-the-smallest-span.md)).

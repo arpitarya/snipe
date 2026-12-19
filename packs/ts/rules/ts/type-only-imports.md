@@ -16,6 +16,9 @@ bundlers drop unused modules.
 
 ```snipe
 native: ts/type-only-imports
+message:
+  why: "Type-only imports are erased at compile time, which keeps runtime imports honest and helps bundlers drop unused modules"
+  after_fix: "The names used only as types are imported with `type`, so the import is erased from the compiled JavaScript"
 ```
 
 ## Examples

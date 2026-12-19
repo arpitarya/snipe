@@ -16,6 +16,9 @@ A test file has no `.only` (`it.only`, `test.only`, `describe.only`, `test.descr
 
 ```snipe
 native: js/no-focused-tests
+message:
+  why: "A focused test makes the runner skip every other test in the run, and the run still passes. It is meant as a debugging aid for one minute on a laptop and it reaches the main branch as a suite that checks almost nothing"
+  after_fix: "The focus is gone, so the whole suite runs again instead of only the focused tests"
 ```
 
 ## How to fix

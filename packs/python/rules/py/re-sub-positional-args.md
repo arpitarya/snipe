@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/re-sub-positional-args
+message:
+  why: "Their positions are easy to confuse: `re.sub(p, r, s, re.IGNORECASE)` passes the flag as `count`"
+  after_fix: "`count` and `flags` are passed by keyword, so a flag can no longer be taken for a count"
 ```
 
 ## How to fix

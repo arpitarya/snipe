@@ -16,6 +16,9 @@ A component doesn't define `hostData()`.
 
 ```snipe
 native: stencil/host-data-deprecated
+message:
+  why: "`hostData()` is deprecated; the host element's attributes are set by rendering `<Host>`"
+  after_fix: "`<Host>` in `render()` replaces `hostData()`, so the component keeps working when Stencil removes it"
 ```
 
 ## How to fix

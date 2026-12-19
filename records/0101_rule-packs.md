@@ -364,6 +364,7 @@ That's 34 rules: 9 auto, 11 suggest and 14 manual. **33 ship today** (all but `m
 - **Built 2026-12-16.** The loader takes `message:` as `what`, `why` and `after_fix` and refuses a missing or empty part ([L12](0014_LAW-12-every-message-explains-itself.md)); a plain string loads only while `PLAIN_MESSAGES_ALLOWED` is on (W-201). A rule may say `file_wide: true` for a finding that is the whole file ([L13](0015_LAW-13-flag-the-smallest-span.md)); `js/no-barrel-files`, `js/no-restricted-syntax`, `py/unsorted-imports`, `js/jsdoc-require-file-overview`, `py/missing-copyright-notice`, `py/undocumented-public-module`, `py/undocumented-public-package` and `react/jsx-filename-extension` do (the last five were reported nowhere on a file of two or more statements until 2026-12-18). (W-200 closed, W-202 built, 2026-12-16)
 
 - **Built 2026-12-18.** The migration switch `PLAIN_MESSAGES_ALLOWED` is `false`: a plain-string `message:` no longer loads, and all 1,952 pattern, graph and target rules of the 27 packs carry `what`/`why`/`after_fix` ([L12](0014_LAW-12-every-message-explains-itself.md)). The 1,023 `native:` rules are not yet on three parts. (W-201, 2026-12-18)
+- **Built 2026-12-19.** `Message::Plain` and `PLAIN_MESSAGES_ALLOWED` are deleted. A `native:` rule's `message:` carries `why` and `after_fix` and the engine's text is its `what` ([SR-RULE-FORMAT](0112_rule-format.md) decision 3); all 1,023 native rules of the packs carry them. (W-201, 2026-12-19)
 
 ### Alternatives considered
 

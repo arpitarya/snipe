@@ -16,6 +16,9 @@ In an `onUpdated()` callback, or the `updated` member of a component object (`ex
 
 ```snipe
 native: js/no-mutate-reactive-state-in-updated-hook
+message:
+  why: "The change re-renders the component, which runs the `updated` hook again: an endless update loop"
+  after_fix: "The state changes in a watcher, a computed value or an event, so the component no longer re-renders in a loop"
 ```
 
 ## How to fix

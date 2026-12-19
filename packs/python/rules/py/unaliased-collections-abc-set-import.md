@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: py/unaliased-collections-abc-set-import
+message:
+  why: "`Set` next to the builtin `set` is easy to read wrong; the alias keeps the abstract class apart"
+  after_fix: "`Set` is imported as `AbstractSet`, so it is no longer confused with the builtin `set`"
 ```
 
 ## Examples

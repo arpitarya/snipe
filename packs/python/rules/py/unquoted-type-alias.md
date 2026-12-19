@@ -15,6 +15,9 @@ An explicit alias (`X: TypeAlias = …`) whose value names an import made under 
 
 ```snipe
 native: py/unquoted-type-alias
+message:
+  why: "The value of a `TypeAlias` runs when the module loads, and a name that exists only under `TYPE_CHECKING` raises a `NameError`"
+  after_fix: "The alias is quoted, so it no longer raises `NameError` at run time when the import is only for type checking"
 ```
 
 ## Examples

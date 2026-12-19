@@ -16,6 +16,9 @@ A query is not described by an object written at the call. `useQuery`, `useInfin
 
 ```snipe
 native: tanstack-query/prefer-query-options
+message:
+  why: "A key written at each call site drifts from the key the query is fetched with, so an invalidation or a cache read silently misses. `queryOptions()` holds the key and the function in one place and types the data that comes back"
+  after_fix: "The key and function come from `queryOptions()`, so every use shares them and their types"
 ```
 
 ## How to fix

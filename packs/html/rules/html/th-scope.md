@@ -18,6 +18,9 @@ In a table whose headers are not just the first row or just the first column, ev
 
 ```snipe
 native: html/th-scope
+message:
+  why: "Screen readers announce each cell with its headers; `scope` tells them which headers belong to which cells"
+  after_fix: "Each header cell says whether it heads a row or a column, so screen readers read complex tables correctly"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ Alternatives of plain letters and digits, none a prefix of another, are in sorte
 
 ```snipe
 native: js/regexp-sort-alternatives
+message:
+  why: "A sorted list is easier to scan and to diff"
+  after_fix: "The alternatives whose order does not matter are sorted, so the pattern is easy to scan; what matches does not change"
 ```
 
 ## Examples

@@ -18,6 +18,9 @@ Every function called is a CSS function, a Sass built-in (global or `module.name
 
 ```snipe
 native: scss/function-no-unknown
+message:
+  why: "A browser drops a declaration whose value has an unknown function, and Sass passes the call through as plain CSS, so a typo fails silently"
+  after_fix: "The function is one Sass knows or a loaded module defines, so it is no longer passed through as plain CSS"
 ```
 
 ## How to fix

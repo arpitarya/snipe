@@ -16,6 +16,9 @@ A media feature with a fixed set of values (`orientation`, `hover`, `prefers-col
 
 ```snipe
 native: css/media-feature-name-value-no-unknown
+message:
+  why: "A media query with an invalid value never matches, so the block never applies"
+  after_fix: "The media feature gets a value it accepts, so the query can match instead of always failing"
 ```
 
 ## How to fix

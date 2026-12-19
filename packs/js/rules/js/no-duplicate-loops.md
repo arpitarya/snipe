@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-duplicate-loops
+message:
+  why: "Doing the work in the loop body saves the intermediate array and a second pass"
+  after_fix: "The callback moves into the loop, so the list is walked once instead of twice"
 ```
 
 ## How to fix

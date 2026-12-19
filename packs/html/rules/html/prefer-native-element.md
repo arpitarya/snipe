@@ -17,6 +17,9 @@ An element doesn't take a role a native element provides, such as `role="button"
 
 ```snipe
 native: html/prefer-native-element
+message:
+  why: "Native elements bring keyboard handling, focus and semantics for free; a role brings only the announcement"
+  after_fix: "The native element replaces the ARIA role, so keyboard behaviour and announcements come from the browser"
 ```
 
 ## How to fix

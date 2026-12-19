@@ -15,6 +15,9 @@ No declaration inside a `@keyframes` block is marked `!important`.
 
 ```snipe
 native: css/keyframe-declaration-no-important
+message:
+  why: "Browsers ignore a keyframe declaration marked `!important`, so the property is not animated"
+  after_fix: "`!important` is gone from the keyframe, where browsers ignore the whole declaration that carries it, so the value animates"
 ```
 
 ## Examples

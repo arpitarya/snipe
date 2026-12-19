@@ -20,6 +20,9 @@ A character is reported when Unicode lists it as easy to mistake for one ASCII c
 
 ```snipe
 native: py/ambiguous-unicode-character-string
+message:
+  why: "The text looks right and compares wrong: a lookalike letter makes a name, a key or a command that no search, `==` or grep finds, and a pasted `’` or `×` breaks the code the string is copied into"
+  after_fix: "The lookalike character is its ASCII twin, so the string compares equal to what it looks like"
 ```
 
 ## How to fix

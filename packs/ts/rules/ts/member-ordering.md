@@ -16,6 +16,9 @@ Members come in this order: index signatures, static fields, instance fields, st
 
 ```snipe
 native: ts/member-ordering
+message:
+  why: "A reader finds a member where they expect it"
+  after_fix: "The class's members are in the set order, so each kind is where readers look for it"
 ```
 
 ## How to fix

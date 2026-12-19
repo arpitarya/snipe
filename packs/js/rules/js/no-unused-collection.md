@@ -16,6 +16,9 @@ A local array, `Map`, `Set`, `WeakMap` or `WeakSet` whose every use is a stateme
 
 ```snipe
 native: js/no-unused-collection
+message:
+  why: "Work spent filling a collection nobody reads is wasted, and often a sign that the read was forgotten"
+  after_fix: "The collection nothing reads is gone, or its contents are used"
 ```
 
 ## How to fix

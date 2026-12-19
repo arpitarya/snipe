@@ -18,6 +18,9 @@ nothing.
 
 ```snipe
 native: react/exhaustive-deps
+message:
+  why: "A missing dependency makes the hook keep a stale value; an outside value in the list does nothing"
+  after_fix: "The dependency list names every value read, so the effect or memo reruns when one changes instead of using a stale value"
 ```
 
 ## Examples

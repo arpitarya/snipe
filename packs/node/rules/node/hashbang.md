@@ -15,6 +15,9 @@ A file the nearest `package.json` names in `bin` starts with `#!/usr/bin/env nod
 
 ```snipe
 native: node/hashbang
+message:
+  why: "npm links a `bin` entry as an executable, which the shell runs through its hashbang: without one the command fails, or runs under the wrong interpreter. A hashbang on a library file is noise that suggests it is a command"
+  after_fix: "The command starts with a Node hashbang and other files have none, so the command runs when installed and nothing else looks like one"
 ```
 
 ## How to fix

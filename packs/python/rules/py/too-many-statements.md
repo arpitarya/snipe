@@ -18,6 +18,9 @@ A function with more than `max` statements (50 by default) is reported on its na
 
 ```snipe
 native: py/too-many-statements
+message:
+  why: "A long function does many things; each one named in its own function can be read, tested and reused alone"
+  after_fix: "The function is split into named parts below the limit, so each part can be read and tested alone"
 ```
 
 ## How to fix

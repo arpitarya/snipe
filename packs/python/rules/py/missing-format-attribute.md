@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: py/missing-format-attribute
+message:
+  why: "`'{0.real}'.format(1)` works; `'{0.missing}'.format(1)` raises `AttributeError` when the line runs"
+  after_fix: "The field names an attribute the value has, so `.format` no longer raises `AttributeError`"
 ```
 
 ## How to fix

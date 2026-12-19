@@ -15,6 +15,9 @@ A local variable of a function (or a comprehension) whose name starts with an un
 
 ```snipe
 native: py/used-dummy-variable
+message:
+  why: "Readers and linters treat `_name` as a throwaway, so a read of it is a surprise"
+  after_fix: "The variable that is read loses its leading underscore, so its name no longer says it is ignored"
 ```
 
 ## How to fix

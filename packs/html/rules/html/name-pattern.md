@@ -18,6 +18,9 @@ The `name` of a form control matches `pattern` (lowercase, words joined by `-` o
 
 ```snipe
 native: html/name-pattern
+message:
+  why: "The server reads these names; one style avoids mismatches"
+  after_fix: "The field's name follows the project's pattern, renamed where the form is read too"
 ```
 
 ## How to fix

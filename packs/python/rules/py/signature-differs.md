@@ -16,6 +16,9 @@ A method overrides one from an ancestor in this file with the same parameters, b
 
 ```snipe
 native: py/signature-differs
+message:
+  why: "`Base().run()` works and `Child().run()` raises `TypeError`, though a `Child` is meant to be usable wherever a `Base` is"
+  after_fix: "The override keeps the base's defaults, so calls that rely on them behave the same on both"
 ```
 
 ## How to fix

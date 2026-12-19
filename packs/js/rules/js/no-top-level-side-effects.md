@@ -16,6 +16,9 @@ In a module with a runtime export (not `export {}` or type-only exports) and no 
 
 ```snipe
 native: js/no-top-level-side-effects
+message:
+  why: "Importing a module for one export should not change the program for everyone else; such changes depend on import order and break tree-shaking"
+  after_fix: "The change runs from an exported function, so importing the module no longer changes a global"
 ```
 
 ## How to fix

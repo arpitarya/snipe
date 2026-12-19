@@ -18,6 +18,9 @@ since: 0.1.0
 
 ```snipe
 native: html/no-autoplay
+message:
+  why: "Sound that starts by itself talks over screen readers and startles users; WCAG asks that users control playback"
+  after_fix: "The media waits for the user to play it, so nobody is startled and screen readers are not talked over"
 ```
 
 ## Examples

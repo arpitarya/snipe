@@ -16,6 +16,9 @@ A method overrides one from an ancestor in this file and differs in kind: a `pro
 
 ```snipe
 native: py/invalid-overridden-method
+message:
+  why: "Callers written against the base `await` the result or read it without a call; the override breaks both"
+  after_fix: "The override is the same kind of method as the base, so callers of the base can use it the same way"
 ```
 
 ## How to fix

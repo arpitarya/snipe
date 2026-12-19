@@ -15,6 +15,9 @@ A `TypeAlias`-annotated assignment or a `type` statement whose name starts with 
 
 ```snipe
 native: py/unused-private-type-alias
+message:
+  why: "A private alias nothing refers to is dead code"
+  after_fix: "The unused private type alias is gone"
 ```
 
 ## Examples

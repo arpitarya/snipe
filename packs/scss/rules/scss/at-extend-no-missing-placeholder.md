@@ -16,6 +16,9 @@ since: 0.3.0
 
 ```snipe
 native: scss/at-extend-no-missing-placeholder
+message:
+  why: "Extending a class drags every selector that mentions the class into the output, including ones far from the code at hand"
+  after_fix: "`@extend` targets a placeholder, so it no longer drags unrelated selectors into the output"
 ```
 
 ## How to fix

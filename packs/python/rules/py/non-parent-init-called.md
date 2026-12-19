@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: py/non-parent-init-called
+message:
+  why: "`Other.__init__` initialises attributes of a class `self` is not an instance of, or runs an `__init__` the class never meant to inherit"
+  after_fix: "`__init__` is called on a real base, so the object is initialised along its method resolution order"
 ```
 
 ## How to fix

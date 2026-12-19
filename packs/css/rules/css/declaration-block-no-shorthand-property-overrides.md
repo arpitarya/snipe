@@ -15,6 +15,9 @@ A shorthand property does not follow, in the same block, a longhand it covers.
 
 ```snipe
 native: css/declaration-block-no-shorthand-property-overrides
+message:
+  why: "The shorthand resets the longhand declared before it, so the longhand never applies"
+  after_fix: "The longhand comes after the shorthand or is folded into it, so its value is no longer reset and takes effect"
 ```
 
 ## How to fix

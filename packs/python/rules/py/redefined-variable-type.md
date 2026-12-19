@@ -16,6 +16,9 @@ A name (or `obj.attr`) is assigned a value of one type and later, in the same sc
 
 ```snipe
 native: py/redefined-variable-type
+message:
+  why: "A reader (and a type checker) expects `total` to mean one kind of thing; `total = 0` then `total = '0'` is usually one of them being wrong"
+  after_fix: "Each value of another type has its own name, so each name means one thing"
 ```
 
 ## How to fix

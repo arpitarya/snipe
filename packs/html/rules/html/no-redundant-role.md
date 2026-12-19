@@ -15,6 +15,9 @@ An element's `role` is not the role it has anyway, such as `<ul role="list">`, `
 
 ```snipe
 native: html/no-redundant-role
+message:
+  why: "The attribute repeats the element and suggests the element was chosen for its looks"
+  after_fix: "The role the element already has is gone; nothing announced changes"
 ```
 
 ## Examples

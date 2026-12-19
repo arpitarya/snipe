@@ -14,6 +14,9 @@ Hex colours use the short form when there is one: `#fff`, not `#ffffff`.
 
 ```snipe
 native: css/color-hex-length
+message:
+  why: "The short form says the same in fewer characters"
+  after_fix: "The hex colour is written in its short form; the colour does not change"
 ```
 
 ## Examples

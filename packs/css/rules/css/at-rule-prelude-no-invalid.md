@@ -18,6 +18,9 @@ The prelude of an at-rule — what comes between its name and its block — has 
 
 ```snipe
 native: css/at-rule-prelude-no-invalid
+message:
+  why: "A browser drops an at-rule whose prelude is invalid, with everything inside it"
+  after_fix: "The prelude follows the at-rule's grammar, so the browser applies the block instead of dropping it"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A name the scope binds is read where no path from the start of the scope to the 
 
 ```snipe
 native: py/used-before-assignment
+message:
+  why: "Python raises `UnboundLocalError` (in a function) or `NameError` (at module level) at that read"
+  after_fix: "The name is bound before it is read, so the read no longer raises `NameError` or `UnboundLocalError`"
 ```
 
 ## How to fix

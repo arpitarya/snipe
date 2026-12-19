@@ -18,6 +18,9 @@ Every pseudo-class is in the `list` option. With no option set, the rule does no
 
 ```snipe
 native: css/selector-pseudo-class-allowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The selector uses only pseudo-classes the project allows, as its configuration asks"
 ```
 
 ## How to fix

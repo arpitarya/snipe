@@ -16,6 +16,9 @@ No element has an inline event handler (`onclick`, `onerror`, `onload`, …).
 
 ```snipe
 native: sec-html/no-inline-event-handler
+message:
+  why: "An inline handler runs script from an attribute, so a strict Content Security Policy that blocks inline script blocks it too, and a value interpolated into it becomes cross-site scripting"
+  after_fix: "The handler is attached from a script, so the page works under a Content Security Policy that blocks inline code"
 ```
 
 ## How to fix

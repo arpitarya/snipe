@@ -18,6 +18,9 @@ operator precedence.
 
 ```snipe
 native: js/no-constant-binary-expression
+message:
+  why: "Such an expression always gives the same answer, which usually means the author misread operator precedence"
+  after_fix: "The expression tests what it was meant to, so its result is no longer fixed whatever the values"
 ```
 
 ## How to fix

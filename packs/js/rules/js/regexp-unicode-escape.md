@@ -14,6 +14,9 @@ With the `u` or `v` flag, a character above U+00FF written as an escape uses `\u
 
 ```snipe
 native: js/regexp-unicode-escape
+message:
+  why: "One escape form for every code point"
+  after_fix: "The escape is written in the code point form; what matches does not change"
 ```
 
 ## Examples

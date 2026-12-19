@@ -19,6 +19,9 @@ State.* Inside `createSlice` the state is an Immer draft, and changing it is how
 
 ```snipe
 native: redux-toolkit/no-mutating-reducer
+message:
+  why: "Redux compares state by reference: a state changed in place is the same object, so the UI doesn't update, and time-travel debugging shows the wrong history. *Style Guide, Priority A: Do Not Mutate State.* Inside `createSlice` the state is an Immer draft, and changing it is how updates are written"
+  after_fix: "The reducer returns a new value, so subscribers see the change instead of an unchanged reference"
 ```
 
 ## How to fix

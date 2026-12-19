@@ -18,6 +18,9 @@ No pseudo-element named in the `list` option is used. With no option set, the ru
 
 ```snipe
 native: css/selector-pseudo-element-disallowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The selector no longer uses the disallowed pseudo-element, as the project's configuration asks"
 ```
 
 ## How to fix

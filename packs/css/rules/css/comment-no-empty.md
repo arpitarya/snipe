@@ -16,6 +16,9 @@ Every comment has some text.
 
 ```snipe
 native: css/comment-no-empty
+message:
+  why: "An empty comment carries nothing and is usually left over from an edit"
+  after_fix: "The empty comment is gone; nothing else in the stylesheet changes"
 ```
 
 ## Examples

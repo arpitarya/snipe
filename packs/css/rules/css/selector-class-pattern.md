@@ -17,6 +17,9 @@ Class names in selectors match a pattern, kebab-case by default.
 
 ```snipe
 native: css/selector-class-pattern
+message:
+  why: "A consistent naming scheme makes names predictable across a codebase"
+  after_fix: "The class and every page and script that use it share the kebab-case name, so the styles still apply"
 ```
 
 ## How to fix

@@ -17,6 +17,9 @@ An `<input type="image">` has non-empty `alt` text.
 
 ```snipe
 native: html/input-image-alt
+message:
+  why: "The `alt` is the button's only name for screen readers and when the image doesn't load"
+  after_fix: "The image button has `alt` saying what it does, so screen-reader users know what it will do"
 ```
 
 ## How to fix

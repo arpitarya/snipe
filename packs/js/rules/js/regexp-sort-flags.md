@@ -14,6 +14,9 @@ A regular expression's flags are in alphabetical order: `gim`, not `mig`.
 
 ```snipe
 native: js/regexp-sort-flags
+message:
+  why: "One order makes flags easy to compare"
+  after_fix: "The flags are in order; what matches does not change"
 ```
 
 ## Examples

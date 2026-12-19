@@ -19,6 +19,9 @@ Guide, Priority A: Do Not Put Non-Serializable Values in State or Actions.*
 
 ```snipe
 native: redux-toolkit/no-non-serializable-state
+message:
+  why: "The DevTools, persistence and time-travel all serialize the state; a value that doesn't survive `JSON.stringify` breaks them, and Redux Toolkit's serializability check warns at run time. *Style Guide, Priority A: Do Not Put Non-Serializable Values in State or Actions.*"
+  after_fix: "State holds only serializable values, so persistence, devtools and time travel keep working"
 ```
 
 ## How to fix

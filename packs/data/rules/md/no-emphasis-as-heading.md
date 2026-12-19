@@ -17,6 +17,9 @@ A paragraph that is a single line of bold or italic text, standing alone, is a h
 
 ```snipe
 native: md/no-emphasis-as-heading
+message:
+  why: "Emphasis only looks like a heading: it doesn't appear in the outline, gets no anchor and isn't announced as a heading by screen readers"
+  after_fix: "The bold line is a heading, so it shows in the outline and the table of contents and gets an anchor"
 ```
 
 ## How to fix

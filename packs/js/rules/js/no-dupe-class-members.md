@@ -17,6 +17,9 @@ getter and a setter may share a name.
 
 ```snipe
 native: js/no-dupe-class-members
+message:
+  why: "The later declaration replaces the earlier one, so one of them is dead code"
+  after_fix: "Each member has its own name, so no later declaration silently replaces an earlier one"
 ```
 
 ## How to fix

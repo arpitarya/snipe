@@ -16,6 +16,9 @@ An `import`, `export … from`, `import()` or `require()` of a relative path tha
 
 ```snipe
 native: js/import-no-self-import
+message:
+  why: "A module that imports itself gets its own half-initialised exports, a cycle in one file"
+  after_fix: "The module no longer imports itself, so it uses its own names directly and no cycle remains"
 ```
 
 ## How to fix

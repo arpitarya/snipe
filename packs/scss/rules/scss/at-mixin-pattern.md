@@ -17,6 +17,9 @@ Mixin names match a pattern, kebab-case by default.
 
 ```snipe
 native: scss/at-mixin-pattern
+message:
+  why: "A consistent scheme makes names predictable across a codebase"
+  after_fix: "The mixin's name is kebab-case, at its definition and every `@include`"
 ```
 
 ## How to fix

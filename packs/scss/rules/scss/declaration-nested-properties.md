@@ -16,6 +16,9 @@ Properties aren't nested under a shared prefix (`font: { family: x; }`): each is
 
 ```snipe
 native: scss/declaration-nested-properties
+message:
+  why: "A reader searches for `font-family`, not `family`"
+  after_fix: "The nested properties are full declarations, so each property is searchable by its name"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/at-mixin-argumentless-call-parentheses
+message:
+  why: "The empty parentheses add nothing"
+  after_fix: "The parentheses on the call without arguments are gone; the output does not change"
 ```
 
 ## Examples

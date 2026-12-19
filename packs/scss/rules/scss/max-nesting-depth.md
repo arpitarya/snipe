@@ -18,6 +18,9 @@ A style rule nests at most `max` levels inside other style rules (default 3): `.
 
 ```snipe
 native: scss/max-nesting-depth
+message:
+  why: "Deep nesting couples a rule to the markup's shape, raises specificity, and produces long selectors nobody wrote on purpose"
+  after_fix: "The inner rule has its own class, so its selector no longer depends on how deeply it is nested"
 ```
 
 ## How to fix

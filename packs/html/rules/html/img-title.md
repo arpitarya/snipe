@@ -16,6 +16,9 @@ An `<img>` with empty `alt` has no `title`.
 
 ```snipe
 native: html/img-title
+message:
+  why: "`alt=\"\"` marks the image as decorative, while a `title` suggests it carries information; screen readers handle the mix inconsistently"
+  after_fix: "The decorative image has no `title`, so screen readers no longer announce text for something that carries none"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ after them, `onError` and `onSettled` get an `unknown` context.
 
 ```snipe
 native: tanstack-query/mutation-property-order
+message:
+  why: "TypeScript infers the context `onMutate` returns from the order the options are written: written after them, `onError` and `onSettled` get an `unknown` context"
+  after_fix: "`onMutate` comes before `onError` and `onSettled`, so TypeScript infers the context type from it"
 ```
 
 ## How to fix

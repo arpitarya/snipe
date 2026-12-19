@@ -16,6 +16,9 @@ A `\q{}` string literal holds something; an empty one makes the class match the 
 
 ```snipe
 native: js/regexp-no-empty-string-literal
+message:
+  why: "It is almost always a forgotten edit"
+  after_fix: "The empty string literal holds the strings meant, or is gone"
 ```
 
 ## How to fix

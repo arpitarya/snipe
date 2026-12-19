@@ -14,6 +14,9 @@ The pseudo-elements `::before`, `::after`, `::first-line` and `::first-letter` a
 
 ```snipe
 native: css/selector-pseudo-element-colon-notation
+message:
+  why: "Two colons tell pseudo-elements from pseudo-classes; the one-colon form exists only for CSS 2 compatibility"
+  after_fix: "The pseudo-element is written with `::`, as the current syntax has it; what it matches does not change"
 ```
 
 ## Examples

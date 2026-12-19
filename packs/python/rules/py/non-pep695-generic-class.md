@@ -16,6 +16,9 @@ A class defined at module level whose last positional base is `Generic[T, …]` 
 
 ```snipe
 native: py/non-pep695-generic-class
+message:
+  why: "Type parameters declare the variable where it is used and need no `TypeVar` and no `Generic` base"
+  after_fix: "The class declares its type parameters in brackets; the types stay the same"
 ```
 
 ## Examples

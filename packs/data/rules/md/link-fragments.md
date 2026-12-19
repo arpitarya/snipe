@@ -18,6 +18,9 @@ A link to `#fragment` in the same document matches an anchor: a heading's GitHub
 
 ```snipe
 native: md/link-fragments
+message:
+  why: "A fragment that matches nothing scrolls nowhere; it is usually a heading that was renamed after the link was written"
+  after_fix: "The fragment names a heading or anchor that exists, so the link jumps to the section instead of the top of the page"
 ```
 
 ## How to fix

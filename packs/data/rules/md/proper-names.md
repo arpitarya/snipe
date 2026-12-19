@@ -17,6 +17,9 @@ A name in `names` (`JavaScript`, `GitHub`) is written with its capitalisation, o
 
 ```snipe
 native: md/proper-names
+message:
+  why: "Consistent names read as care"
+  after_fix: "The name is spelled as the project spells it, everywhere in the document"
 ```
 
 ## Examples

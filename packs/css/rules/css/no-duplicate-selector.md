@@ -16,6 +16,9 @@ Two rules in the same at-rule context do not have the same selector list (order 
 
 ```snipe
 native: css/no-duplicate-selector
+message:
+  why: "Split declarations for one selector are hard to follow and often contradict each other"
+  after_fix: "The two rules are one, so all the selector's declarations are in one place and no later rule silently overrides an earlier one"
 ```
 
 ## How to fix

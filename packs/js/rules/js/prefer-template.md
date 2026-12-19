@@ -15,6 +15,9 @@ A string is not built by adding a string literal and another value with `+`.
 
 ```snipe
 native: js/prefer-template
+message:
+  why: "A template literal shows the shape of the result at a glance"
+  after_fix: "A template literal replaces the concatenation, so the string reads as it will print"
 ```
 
 ## How to fix

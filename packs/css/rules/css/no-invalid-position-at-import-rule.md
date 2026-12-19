@@ -17,6 +17,9 @@ Every `@import` comes before all other statements except `@charset` and `@layer`
 
 ```snipe
 native: css/no-invalid-position-at-import-rule
+message:
+  why: "Browsers ignore an `@import` that comes later, so the stylesheet is never loaded"
+  after_fix: "`@import` comes before the other rules, so the browser loads it instead of ignoring it"
 ```
 
 ## How to fix

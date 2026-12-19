@@ -17,6 +17,9 @@ A string of ten or more characters written `threshold` (3) or more times in a fi
 
 ```snipe
 native: js/no-duplicate-string
+message:
+  why: "One constant changes in one place, and its name says what the text is"
+  after_fix: "The string is declared once as a constant, so a change to it is made in one place"
 ```
 
 ## How to fix

@@ -19,6 +19,9 @@ and so is the one lazy initialisation React documents: `if (ref.current === null
 
 ```snipe
 native: react/no-ref-in-render
+message:
+  why: "React doesn't re-render when a ref changes, so a value read during render can be stale, and a write during render runs again — or not at all — when React renders a component more than once or throws a render away"
+  after_fix: "The ref is read or written outside render, so rendering stays pure and gives the same output for the same input"
 ```
 
 ## How to fix

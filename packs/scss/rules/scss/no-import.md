@@ -14,6 +14,9 @@ since: 0.3.0
 
 ```snipe
 native: scss/no-import
+message:
+  why: "`@import` puts everything it loads in one global scope; two files can silently overwrite each other's variables and mixins, and a file imported twice is compiled twice"
+  after_fix: "`@use` replaces `@import`, so the module is loaded once and its names are namespaced"
 ```
 
 ## How to fix

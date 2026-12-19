@@ -14,6 +14,9 @@ A selector uses `:is()`, not its deprecated forms `:matches()`, `:-webkit-any()`
 
 ```snipe
 native: css/selector-no-deprecated
+message:
+  why: "The old forms are kept only for compatibility"
+  after_fix: "The deprecated selector is replaced by its current form, so browsers that dropped it still match the elements"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ A string literal passed through `.format()` has balanced braces; literal braces 
 
 ```snipe
 native: py/format-invalid
+message:
+  why: "A stray brace raises `ValueError` when the string is formatted"
+  after_fix: "The format string is well formed, so `.format` no longer raises `ValueError`"
 ```
 
 ## How to fix

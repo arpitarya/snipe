@@ -20,6 +20,9 @@ Three shapes whose signature changed in Airflow 3.0 are reported:
 
 ```snipe
 native: airflow/airflow3-incompatible-function-signature
+message:
+  why: "Each of these runs on Airflow 2 and breaks, or is read differently, on 3.0"
+  after_fix: "The call or definition matches Airflow 3's signature, so the DAG imports and runs after the upgrade instead of failing at parse time"
 ```
 
 ## How to fix

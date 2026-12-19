@@ -18,6 +18,9 @@ An element named in `forbid` isn't used. With no option set, the rule does nothi
 
 ```snipe
 native: react/forbid-elements
+message:
+  why: "A project replaces raw elements with its own components"
+  after_fix: "The project's component replaces the forbidden element, as its configuration asks"
 ```
 
 ## How to fix

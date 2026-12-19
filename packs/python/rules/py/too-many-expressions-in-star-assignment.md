@@ -16,6 +16,9 @@ An unpacking assignment with a starred target has fewer than 256 targets before 
 
 ```snipe
 native: py/too-many-expressions-in-star-assignment
+message:
+  why: "Past those limits the assignment is a `SyntaxError`"
+  after_fix: "The unpacking is a list indexed by position, so it compiles within Python's limits"
 ```
 
 ## How to fix

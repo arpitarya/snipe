@@ -14,6 +14,9 @@ A `font-family` list (or the family part of `font`) names each family once. A qu
 
 ```snipe
 native: css/font-family-no-duplicate-names
+message:
+  why: "The second mention can never be used, and usually hides a typo"
+  after_fix: "Each font is listed once, so the fallback order says what it means"
 ```
 
 ## Examples

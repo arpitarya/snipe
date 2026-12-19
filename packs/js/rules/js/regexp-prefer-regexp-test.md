@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/regexp-prefer-regexp-test
+message:
+  why: "`test` returns a boolean and builds no match array"
+  after_fix: "`test` replaces the match whose result was only checked, so no match object is built"
 ```
 
 ## How to fix

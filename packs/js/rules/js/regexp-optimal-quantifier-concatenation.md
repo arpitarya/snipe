@@ -14,6 +14,9 @@ Two adjacent quantified elements aren't simpler as one: `a+a*` is `a+`; in `\w+\
 
 ```snipe
 native: js/regexp-optimal-quantifier-concatenation
+message:
+  why: "Redundant quantifiers backtrack for nothing"
+  after_fix: "The adjacent quantifiers are one, so the pattern backtracks less; what matches does not change"
 ```
 
 ## Examples

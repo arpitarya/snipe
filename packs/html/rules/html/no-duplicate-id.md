@@ -16,6 +16,9 @@ No two elements in the document have the same `id`. Ids inside a `<template>` on
 
 ```snipe
 native: html/no-duplicate-id
+message:
+  why: "`getElementById`, `label for`, `aria-labelledby` and fragment links all find the first element with the id and miss the others"
+  after_fix: "Each id is unique, so labels, links and scripts reach the element they mean"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A file with a default export and no named exports, whose default is a named clas
 
 ```snipe
 native: js/file-name-differ-from-class
+message:
+  why: "When the file is named after what it exports, an import and the file it comes from are easy to match"
+  after_fix: "The file is named after its default export, so an import and its file are easy to match"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ since: 0.1.0
 
 ```snipe
 native: css/import-notation
+message:
+  why: "One notation for imports is easier to search and read"
+  after_fix: "`@import` is written in the project's one notation; what it imports does not change"
 ```
 
 ## Examples

@@ -18,6 +18,9 @@ Pseudo-classes and pseudo-elements a build tool prefixes, such as `::-moz-placeh
 
 ```snipe
 native: css/selector-no-vendor-prefix
+message:
+  why: "Prefixing is a build step; hand-written prefixes go stale and duplicate code"
+  after_fix: "The unprefixed selector replaces the vendor one, so every current browser matches it"
 ```
 
 ## Examples

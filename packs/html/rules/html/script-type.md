@@ -14,6 +14,9 @@ A `<script>` doesn't say `type="text/javascript"` or another JavaScript MIME typ
 
 ```snipe
 native: html/script-type
+message:
+  why: "JavaScript is the default; the attribute adds nothing, and legacy types such as `text/ecmascript` mislead"
+  after_fix: "The `type` on a plain JavaScript script is gone; nothing it runs changes"
 ```
 
 ## Examples

@@ -17,6 +17,9 @@ An `<input type="password">` has `autocomplete`, set to `new-password` or `curre
 
 ```snipe
 native: html/autocomplete-password
+message:
+  why: "Password managers autofill password fields anyway; saying which kind stops them filling a saved password into a \"new password\" field"
+  after_fix: "The password field names which password it wants, so password managers fill or generate the right one"
 ```
 
 ## How to fix

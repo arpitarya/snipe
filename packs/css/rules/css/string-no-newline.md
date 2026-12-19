@@ -17,6 +17,9 @@ A string in a selector does not contain an unescaped line break. With the defaul
 
 ```snipe
 native: css/string-no-newline
+message:
+  why: "A raw line break ends a CSS string early, so the selector is invalid and the rule is dropped"
+  after_fix: "The string is on one line or its break is escaped, so the selector parses instead of being dropped"
 ```
 
 ## How to fix

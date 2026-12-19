@@ -15,6 +15,9 @@ A Google or NumPy docstring with a `Yields` section belongs to a function that h
 
 ```snipe
 native: py/redundant-yields-doc
+message:
+  why: "Documentation of a yield that is not there misleads the caller"
+  after_fix: "The `Yields` entry for a function that yields nothing is gone, so the docstring matches the function"
 ```
 
 ## Examples

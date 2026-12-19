@@ -15,6 +15,9 @@ Inside `@font-face`, `@counter-style`, `@property`, `@font-palette-values`, `@pa
 
 ```snipe
 native: css/at-rule-descriptor-no-unknown
+message:
+  why: "An at-rule ignores descriptors it does not define, so a misplaced property silently does nothing"
+  after_fix: "The descriptor is one the at-rule defines, so the browser applies it instead of silently ignoring it"
 ```
 
 ## How to fix

@@ -17,6 +17,9 @@ rarely what was written.
 
 ```snipe
 native: js/no-unexpected-multiline
+message:
+  why: "Without semicolons, JavaScript joins such lines: `a\\n(b)` is the call `a(b)`, which is rarely what was written"
+  after_fix: "The lines are separate expressions again, so the second no longer silently calls or indexes the first"
 ```
 
 ## How to fix

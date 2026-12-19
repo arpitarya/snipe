@@ -16,6 +16,9 @@ The page does not use `<object>`, `<embed>` or `<applet>` (an `<object>` that ho
 
 ```snipe
 native: sec-html/no-plugin-embed
+message:
+  why: "They load a plugin or another document with the page's trust, and the plugins that needed them are gone from browsers"
+  after_fix: "A native element replaces the plugin, so the page no longer depends on content browsers refuse to run"
 ```
 
 ## How to fix

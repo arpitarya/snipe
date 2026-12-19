@@ -16,6 +16,9 @@ A class component lists static methods, then lifecycle members in React's order,
 
 ```snipe
 native: react/sort-comp
+message:
+  why: "Every component reads the same way"
+  after_fix: "The class's members are in the set order, so each kind is where readers look for it"
 ```
 
 ## How to fix

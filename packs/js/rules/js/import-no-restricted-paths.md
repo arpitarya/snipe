@@ -23,6 +23,9 @@ In `snipe.toml`, under `[rules]`: `"js/import-no-restricted-paths" = { severity 
 
 ```snipe
 native: js/import-no-restricted-paths
+message:
+  why: "Code for one environment (client, server, a layer) must not reach into another; a boundary only the rule enforces is a boundary that holds"
+  after_fix: "The import no longer crosses the restricted zone, so the architecture's boundary holds"
 ```
 
 ## How to fix

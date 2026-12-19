@@ -14,6 +14,9 @@ A set literal lists each literal value once.
 
 ```snipe
 native: py/duplicate-set-value
+message:
+  why: "A repeated item is dropped silently and is often a typo for another value"
+  after_fix: "Each item is listed once in the set; the set holds the same items"
 ```
 
 ## Examples

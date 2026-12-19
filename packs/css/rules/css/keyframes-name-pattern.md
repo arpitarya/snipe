@@ -17,6 +17,9 @@ The name of each `@keyframes` matches a pattern, kebab-case by default.
 
 ```snipe
 native: css/keyframes-name-pattern
+message:
+  why: "A consistent naming scheme makes names predictable across a codebase"
+  after_fix: "The keyframes and every `animation` that names them use the kebab-case name, so the animation still runs"
 ```
 
 ## How to fix

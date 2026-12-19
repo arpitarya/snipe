@@ -14,6 +14,9 @@ The header of a docstring section (`Args:`, `Returns`, `Parameters` …) is inde
 
 ```snipe
 native: py/overindented-section
+message:
+  why: "A header pushed to the right of the docstring's text is read as part of the previous section's content"
+  after_fix: "The section header is indented with the docstring, so doc tools recognise it"
 ```
 
 ## Examples

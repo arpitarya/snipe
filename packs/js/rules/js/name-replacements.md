@@ -27,6 +27,9 @@ A name with a discouraged word in it is reported at its declaration: `err` shoul
 
 ```snipe
 native: js/name-replacements
+message:
+  why: "Code is written once and read many times: `cb`, `err` and `tmp` make every reader decode them, and a clear name costs nothing"
+  after_fix: "The abbreviation is spelled out, so the name says what it holds, everywhere it is used"
 ```
 
 ## Examples

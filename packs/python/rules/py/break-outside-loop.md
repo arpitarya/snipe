@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/break-outside-loop
+message:
+  why: "Outside a loop it is a `SyntaxError`"
+  after_fix: "The `break` is inside a loop or replaced by `return`, so the module compiles"
 ```
 
 ## How to fix

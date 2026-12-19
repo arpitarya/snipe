@@ -15,6 +15,9 @@ A `strip`, `lstrip` or `rstrip` call on a string (or bytes) whose argument liter
 
 ```snipe
 native: py/bad-str-strip-call
+message:
+  why: "`\"wwwxyz.www\".lstrip(\"www.\")` strips every leading `w` and `.`, which is rarely what was meant"
+  after_fix: "`removeprefix` or `removesuffix` replaces the strip, so the text removed is the word, not any of its characters"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ A `<base href>` is a path, not a URL on another origin.
 
 ```snipe
 native: sec-html/no-external-base
+message:
+  why: "Every relative URL, form action and script on the page resolves against `<base>`, so one that points elsewhere hands them all to that site"
+  after_fix: "`<base>` no longer points at another origin, so relative URLs load from this site"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ A parameter's default isn't a list, dict or set (literal, comprehension or const
 
 ```snipe
 native: py/no-mutable-default
+message:
+  why: "The default is created once, when the function is defined, and every call shares and mutates the same object"
+  after_fix: "The default is `None` and the value is made in the body, so calls no longer share and change one object"
 ```
 
 ## Examples

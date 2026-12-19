@@ -17,6 +17,9 @@ A call or `new` passed as an argument to a call, passed to a call, … is report
 
 ```snipe
 native: js/max-nested-calls
+message:
+  why: "Past three levels the reader has to unwind the expression from the inside out"
+  after_fix: "The inner calls get names, so the expression reads step by step"
 ```
 
 ## How to fix

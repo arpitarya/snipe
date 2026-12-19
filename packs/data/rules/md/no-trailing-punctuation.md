@@ -16,6 +16,9 @@ A heading doesn't end with `.`, `,`, `;`, `:` or `!` (the `punctuation` option s
 
 ```snipe
 native: md/no-trailing-punctuation
+message:
+  why: "A heading is a title, not a sentence"
+  after_fix: "The heading ends without punctuation, like the rest of the document's headings"
 ```
 
 ## Examples

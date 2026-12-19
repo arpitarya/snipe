@@ -17,6 +17,9 @@ A file's name (before its first `.`) and, by default, each folder on its path fr
 
 ```snipe
 native: js/filename-case
+message:
+  why: "One naming scheme makes files easy to find and avoids imports that work on one file system and fail on a case-sensitive one"
+  after_fix: "The file and its imports use the project's case, so the import works on case-sensitive file systems too"
 ```
 
 ## How to fix

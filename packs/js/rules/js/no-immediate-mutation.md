@@ -15,6 +15,9 @@ A variable given an array, object, `Set` or `Map` literal and changed by the nex
 
 ```snipe
 native: js/no-immediate-mutation
+message:
+  why: "Building the value in one expression shows its whole content where it is created"
+  after_fix: "The literal is written with its final contents, so it is built in one step"
 ```
 
 ## Examples

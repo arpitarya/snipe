@@ -18,6 +18,9 @@ A DOM element doesn't take a prop named in `forbid`. With no option set, the rul
 
 ```snipe
 native: react/forbid-dom-props
+message:
+  why: "A project steers styling or ids through its own components"
+  after_fix: "The forbidden prop is gone from the DOM element, as the project's configuration asks"
 ```
 
 ## How to fix

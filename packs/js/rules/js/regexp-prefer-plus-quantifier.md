@@ -14,6 +14,9 @@ The quantifier `{1,}` is written `+`.
 
 ```snipe
 native: js/regexp-prefer-plus-quantifier
+message:
+  why: "It is the usual form"
+  after_fix: "`{1,}` is written `+`; what matches does not change"
 ```
 
 ## Examples

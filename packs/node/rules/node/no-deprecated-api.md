@@ -18,6 +18,9 @@ Code doesn't use Node.js APIs the documentation deprecates — `new Buffer()`, `
 
 ```snipe
 native: node/no-deprecated-api
+message:
+  why: "Deprecated APIs are unsafe, slow or due for removal, and each has a documented replacement"
+  after_fix: "The deprecated API is replaced by its current one, so the code keeps working when Node removes it"
 ```
 
 ## How to fix

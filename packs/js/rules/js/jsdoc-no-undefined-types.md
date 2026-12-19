@@ -17,6 +17,9 @@ A name used in a tag's `{type}` — or in an `@augments` / `@extends` — is def
 
 ```snipe
 native: js/jsdoc-no-undefined-types
+message:
+  why: "A type that names nothing is read as `any` by TypeScript and as an error by every documentation tool, and it is usually a typo or a missing import"
+  after_fix: "The type names something defined, so editors and type checkers resolve it instead of treating it as `any`"
 ```
 
 ## How to fix

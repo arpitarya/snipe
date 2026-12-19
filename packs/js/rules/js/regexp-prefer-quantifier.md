@@ -14,6 +14,9 @@ An element repeated in a row is written with a quantifier when that is shorter: 
 
 ```snipe
 native: js/regexp-prefer-quantifier
+message:
+  why: "The count is visible at a glance"
+  after_fix: "The repeated element is written with a quantifier, so the count is plain to see"
 ```
 
 ## Examples

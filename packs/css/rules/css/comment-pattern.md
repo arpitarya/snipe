@@ -18,6 +18,9 @@ A comment's text matches the regular expression in `pattern`. With no option set
 
 ```snipe
 native: css/comment-pattern
+message:
+  why: "A project keeps markers (`TODO(name):`) greppable"
+  after_fix: "The comment follows the project's pattern, so tools and readers that rely on it find it"
 ```
 
 ## How to fix

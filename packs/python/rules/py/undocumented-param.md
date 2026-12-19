@@ -16,6 +16,9 @@ When a docstring has an `Args` (Google) or `Parameters` (NumPy) section, it desc
 
 ```snipe
 native: py/undocumented-param
+message:
+  why: "A parameter list that leaves some out is read as the complete one"
+  after_fix: "Every parameter has a description, so callers know what each one is for"
 ```
 
 ## How to fix

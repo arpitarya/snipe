@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/strip-with-multi-characters
+message:
+  why: "They remove any of the given characters, not a prefix or suffix; `\"note.txt\".rstrip(\".txt\")` gives `\"no\"`"
+  after_fix: "`removeprefix` or `removesuffix` replaces the strip, so the text removed is the word, not any of its characters"
 ```
 
 ## How to fix

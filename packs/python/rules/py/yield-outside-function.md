@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: py/yield-outside-function
+message:
+  why: "Outside a function they are a `SyntaxError`"
+  after_fix: "The `yield` or `await` is inside a function, so the module compiles"
 ```
 
 ## How to fix

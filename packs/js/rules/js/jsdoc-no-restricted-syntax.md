@@ -23,6 +23,9 @@ In `snipe.toml`, under `[rules]`: `"js/jsdoc-no-restricted-syntax" = { severity 
 
 ```snipe
 native: js/jsdoc-no-restricted-syntax
+message:
+  why: "A TypeScript project keeps types out of its comments, or a project retires a tag; the rule finds the blocks that still carry it"
+  after_fix: "The restricted JSDoc block is gone or rewritten, as the project's configuration asks"
 ```
 
 ## How to fix

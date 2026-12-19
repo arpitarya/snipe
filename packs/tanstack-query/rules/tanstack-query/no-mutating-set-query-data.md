@@ -20,6 +20,9 @@ cache by mutating data (that you retrieved from the cache) in place."*
 
 ```snipe
 native: tanstack-query/no-mutating-set-query-data
+message:
+  why: "The cache and every component reading it still hold the same object, so nothing re-renders and the data a later update starts from is already changed. *Updates from Mutation Responses: \"Updates via `setQueryData` must be performed in an immutable way"
+  after_fix: "The updater returns a new value, so components that read the query re-render with it"
 ```
 
 ## How to fix

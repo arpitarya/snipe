@@ -210,7 +210,7 @@ impl Project {
         for (_, rule) in rules {
             let Matcher::Graph(g) = &rule.matcher else { continue };
             let languages = &rule.loaded.rule.languages;
-            let template = rule.loaded.rule.block.message.clone().unwrap_or_else(|| snipe_rules::Message::Plain(rule.loaded.rule.title.clone()));
+            let template = rule.loaded.rule.block.message.clone().expect("the loader requires a message (L12)");
             let found: Vec<(GraphFinding, Option<Severity>)> = match g.query {
                 Query::InconsistentTerms => self.term_findings(rule, sources).into_iter().map(|f| (f, None)).collect(),
                 Query::Flags(check) => self.flag_findings(rule, check, graph, sources, &mut flag_reports),

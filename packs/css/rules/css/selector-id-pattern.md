@@ -17,6 +17,9 @@ Ids in selectors match a pattern, kebab-case by default.
 
 ```snipe
 native: css/selector-id-pattern
+message:
+  why: "A consistent naming scheme makes names predictable across a codebase"
+  after_fix: "The id and every page and script that use it share the kebab-case name, so the styles and lookups still match"
 ```
 
 ## How to fix

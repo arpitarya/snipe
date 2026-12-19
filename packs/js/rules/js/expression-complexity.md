@@ -17,6 +17,9 @@ One expression holds at most `max` (3) of the operators `&&`, `||`, `??` and `?:
 
 ```snipe
 native: js/expression-complexity
+message:
+  why: "A long boolean expression is easier to read as named parts"
+  after_fix: "The parts of the condition get names, so it reads as what it checks"
 ```
 
 ## How to fix

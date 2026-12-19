@@ -16,6 +16,9 @@ A file that the nearest `package.json` names in `bin` (directly, without `.js`, 
 
 ```snipe
 native: node/no-unpublished-bin
+message:
+  why: "npm creates the command's link to a file it did not ship, and the command fails after install"
+  after_fix: "The `bin` file is one npm publishes, so the command exists after install"
 ```
 
 ## How to fix

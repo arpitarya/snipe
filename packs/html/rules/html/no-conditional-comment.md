@@ -15,6 +15,9 @@ The document has no conditional comments (`<!--[if IE]>…<![endif]-->`).
 
 ```snipe
 native: html/no-conditional-comment
+message:
+  why: "Only Internet Explorer 9 and older read them; every current browser treats them as comments, so the markup inside is dead"
+  after_fix: "The Internet Explorer conditional comment is gone, so the markup is the same for every browser"
 ```
 
 ## How to fix

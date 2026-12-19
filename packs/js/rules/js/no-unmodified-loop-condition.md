@@ -16,6 +16,9 @@ A variable in a `while`, `do…while` or `for` condition that nothing in the loo
 
 ```snipe
 native: js/no-unmodified-loop-condition
+message:
+  why: "An unchanged condition is almost always a missing increment or the wrong variable"
+  after_fix: "The loop changes what its condition tests, so it ends instead of running forever"
 ```
 
 ## How to fix

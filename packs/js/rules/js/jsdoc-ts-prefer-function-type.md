@@ -15,6 +15,9 @@ An object type with one member, a call signature — `{(a: string): void}` — i
 
 ```snipe
 native: js/jsdoc-ts-prefer-function-type
+message:
+  why: "A function type says the same thing in one line; the object form is for a function that also has properties"
+  after_fix: "The lone call signature is a function type; the type stays the same and reads shorter"
 ```
 
 ## How to fix

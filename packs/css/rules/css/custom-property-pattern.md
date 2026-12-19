@@ -17,6 +17,9 @@ Custom property names (after `--`), in declarations, `var()` and `@property`, ma
 
 ```snipe
 native: css/custom-property-pattern
+message:
+  why: "A consistent naming scheme makes names predictable across a codebase"
+  after_fix: "The custom property and every `var()` that reads it use the kebab-case name, so the values still apply as before"
 ```
 
 ## How to fix

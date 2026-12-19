@@ -14,6 +14,9 @@ A code block in which every line is a command starting with `$` drops the `$`. A
 
 ```snipe
 native: md/commands-show-output
+message:
+  why: "Readers copy commands straight from the block, and a pasted `$` makes every one of them fail"
+  after_fix: "The `$` prompt is gone from commands that show no output, so they can be copied and run as they are"
 ```
 
 ## Examples

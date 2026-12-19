@@ -16,6 +16,9 @@ An attribute is one the element (or every element) defines; `data-*`, `aria-*` a
 
 ```snipe
 native: html/no-unknown-attributes
+message:
+  why: "A misspelt attribute does nothing"
+  after_fix: "The attribute is one the element has, or a `data-` attribute, so it is no longer silently ignored"
 ```
 
 ## How to fix

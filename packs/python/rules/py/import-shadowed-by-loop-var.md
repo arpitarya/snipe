@@ -16,6 +16,9 @@ A `for` loop's target doesn't rebind a name that an import in the same scope bou
 
 ```snipe
 native: py/import-shadowed-by-loop-var
+message:
+  why: "After the loop the name no longer refers to the module, so later uses break in ways that are hard to trace"
+  after_fix: "The loop variable has its own name, so the import is still the module after the loop"
 ```
 
 ## How to fix

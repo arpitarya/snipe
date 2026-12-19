@@ -15,6 +15,9 @@ A `<label>` that wraps its control doesn't also point at it with `for`.
 
 ```snipe
 native: html/no-redundant-for
+message:
+  why: "Wrapping already associates them; the `for` is one more id reference to keep in sync"
+  after_fix: "The wrapping label has no `for`, so it cannot point at a different control than the one it wraps"
 ```
 
 ## Examples

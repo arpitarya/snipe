@@ -14,6 +14,9 @@ An end tag is just `</name>`, with no attributes.
 
 ```snipe
 native: html/close-attr
+message:
+  why: "HTML ignores attributes on an end tag, so they are dead text that looks meaningful"
+  after_fix: "The end tag carries no attributes, which browsers ignore anyway; nothing rendered changes"
 ```
 
 ## Examples

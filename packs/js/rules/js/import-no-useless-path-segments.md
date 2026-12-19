@@ -15,6 +15,9 @@ A relative import path with segments that change nothing — `//`, `/./`, a trai
 
 ```snipe
 native: js/import-no-useless-path-segments
+message:
+  why: "The shortest path to a file is the easiest to read and to keep right when files move"
+  after_fix: "The import path loses its useless segments; it still resolves to the same file"
 ```
 
 ## Examples

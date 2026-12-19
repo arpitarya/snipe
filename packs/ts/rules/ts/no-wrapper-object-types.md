@@ -16,6 +16,9 @@ primitive types reject.
 
 ```snipe
 native: ts/no-wrapper-object-types
+message:
+  why: "The wrapper types describe boxed objects almost no code uses, and accept values the primitive types reject"
+  after_fix: "The primitive type replaces the wrapper object type, so primitives are typed as what they are"
 ```
 
 ## Examples

@@ -19,6 +19,9 @@ subscription, a timer, a promise's `then`) is fine, and so is one given a value 
 
 ```snipe
 native: react/no-set-state-in-effect
+message:
+  why: "An effect runs after React has committed a render; setting state there commits a second render at once, so every change costs two renders, and the first one shows stale values"
+  after_fix: "The value is computed during render or set from an event, so the component no longer renders twice per change"
 ```
 
 ## How to fix

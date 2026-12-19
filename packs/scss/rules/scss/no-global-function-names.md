@@ -14,6 +14,9 @@ The built-in functions Dart Sass moved into modules are called through their mod
 
 ```snipe
 native: scss/no-global-function-names
+message:
+  why: "The global names are deprecated in Dart Sass and go away in 3.0. Module functions also keep a file's names from colliding"
+  after_fix: "The module function replaces the global one, so the code keeps working when Sass removes global functions"
 ```
 
 ## Examples

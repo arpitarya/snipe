@@ -16,6 +16,9 @@ After an `if`, `for` or `while` whose body is a single statement without braces 
 
 ```snipe
 native: js/no-unenclosed-multiline-block
+message:
+  why: "The indentation tells the reader one thing and the code does another"
+  after_fix: "The braces match the indentation, so only the statements meant run in the block"
 ```
 
 ## How to fix

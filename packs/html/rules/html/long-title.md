@@ -18,6 +18,9 @@ The `<title>` text is at most 70 characters.
 
 ```snipe
 native: html/long-title
+message:
+  why: "Search results and browser tabs cut long titles, often before the words that matter"
+  after_fix: "The title is short enough to show whole in tabs and search results"
 ```
 
 ## How to fix

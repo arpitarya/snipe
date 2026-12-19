@@ -18,6 +18,9 @@ A function (`def` or `async def`, a method included) with more than `max` `retur
 
 ```snipe
 native: py/too-many-return-statements
+message:
+  why: "Many exits make a function hard to follow and to change; a lookup table or smaller functions usually say it more plainly"
+  after_fix: "The returns collapse into a table or fewer exits, so the function's results are read in one place"
 ```
 
 ## How to fix

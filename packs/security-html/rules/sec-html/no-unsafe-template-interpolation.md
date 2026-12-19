@@ -16,6 +16,9 @@ A template does not turn escaping off: Handlebars `{{{ }}}`, Jinja and Nunjucks 
 
 ```snipe
 native: sec-html/no-unsafe-template-interpolation
+message:
+  why: "The value is written into the page as markup, so any part of it a user controls is cross-site scripting"
+  after_fix: "The interpolation escapes its value, so a value can no longer inject markup or script"
 ```
 
 ## How to fix

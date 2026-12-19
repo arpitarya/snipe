@@ -15,6 +15,9 @@ A call to a `@function` passes its arguments by name: `size($base: 2)`.
 
 ```snipe
 native: scss/at-function-named-arguments
+message:
+  why: "A named argument says what it is, and survives a reordered signature"
+  after_fix: "The arguments are passed by name, so each value says what it is for"
 ```
 
 ## Examples

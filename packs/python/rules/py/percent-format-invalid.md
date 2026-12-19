@@ -16,6 +16,9 @@ A string formatted with `%` has no unfinished placeholder such as `%(name` or a 
 
 ```snipe
 native: py/percent-format-invalid
+message:
+  why: "Python raises `ValueError` when the string is formatted"
+  after_fix: "The format string is complete, so `%` no longer raises `ValueError`"
 ```
 
 ## How to fix

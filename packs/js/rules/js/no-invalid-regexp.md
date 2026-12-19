@@ -17,6 +17,9 @@ and groups close, quantifiers follow something, and the flags are known and not 
 
 ```snipe
 native: js/no-invalid-regexp
+message:
+  why: "An invalid pattern throws a SyntaxError when that line runs, not when the file loads"
+  after_fix: "The pattern and flags are valid, so `RegExp()` no longer throws when the line runs"
 ```
 
 ## How to fix

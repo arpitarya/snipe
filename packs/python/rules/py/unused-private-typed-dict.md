@@ -15,6 +15,9 @@ A class derived from `TypedDict`, or a `TypedDict(...)` call assigned to a name,
 
 ```snipe
 native: py/unused-private-typed-dict
+message:
+  why: "A private typed dict nothing refers to is dead code"
+  after_fix: "The unused private TypedDict is gone"
 ```
 
 ## Examples

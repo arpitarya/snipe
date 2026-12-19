@@ -15,6 +15,9 @@ The static keys of an object literal are in ascending (code-unit) order, ESLint'
 
 ```snipe
 native: js/sort-keys
+message:
+  why: "Sorted keys are easy to scan and merge without conflicts"
+  after_fix: "The keys are in ascending order, so one is quick to find; the object holds the same entries"
 ```
 
 ## Examples

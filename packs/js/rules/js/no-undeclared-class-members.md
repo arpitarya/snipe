@@ -15,6 +15,9 @@ In a class with no `extends`, every `this.name` a method reads, writes or calls 
 
 ```snipe
 native: js/no-undeclared-class-members
+message:
+  why: "A member that only appears in one method's body is easy to misspell and hard to find; declaring it lists the object's shape in one place"
+  after_fix: "The class declares the member, so its shape is written down and a typo in `this.x` no longer creates a new property"
 ```
 
 ## Examples

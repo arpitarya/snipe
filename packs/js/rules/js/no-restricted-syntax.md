@@ -27,6 +27,9 @@ In `snipe.toml`, under `[rules]`: `"js/no-restricted-syntax" = { severity = "err
 
 ```snipe
 native: js/no-restricted-syntax
+message:
+  why: "A team bans a construct (`for...in`, `with`, a legacy API) with the rule's message saying what to use"
+  after_fix: "The restricted syntax is rewritten as the project's message says"
 ```
 
 ## How to fix

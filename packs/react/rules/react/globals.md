@@ -18,6 +18,9 @@ effects, event handlers and other callbacks are fine.
 
 ```snipe
 native: react/globals
+message:
+  why: "React may render a component any number of times, in any order, and throw renders away; a module-level value changed during render changes a different number of times than the component appears to render, and leaks between components and requests"
+  after_fix: "Render no longer changes a module-level value, so renders stay pure and concurrent rendering cannot see a half-made change"
 ```
 
 ## How to fix

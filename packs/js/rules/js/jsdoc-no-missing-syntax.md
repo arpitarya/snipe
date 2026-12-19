@@ -23,6 +23,9 @@ In `snipe.toml`, under `[rules]`: `"js/jsdoc-no-missing-syntax" = { severity = "
 
 ```snipe
 native: js/jsdoc-no-missing-syntax
+message:
+  why: "A project asks that some code be documented (a `@file` block, a `@module`, every exported class) and wants the file that skips it named"
+  after_fix: "The JSDoc block the project requires is there, so the code is documented as its configuration asks"
 ```
 
 ## How to fix

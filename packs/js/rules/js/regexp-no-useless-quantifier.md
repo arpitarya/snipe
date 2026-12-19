@@ -14,6 +14,9 @@ A quantifier isn't `{1}`, and doesn't repeat something that matches only the emp
 
 ```snipe
 native: js/regexp-no-useless-quantifier
+message:
+  why: "It reads as repetition and isn't"
+  after_fix: "The quantifier that did nothing is gone; what matches does not change"
 ```
 
 ## Examples

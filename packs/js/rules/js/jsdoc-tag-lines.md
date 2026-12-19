@@ -14,6 +14,9 @@ A JSDoc block has no blank line between its description and the first tag, betwe
 
 ```snipe
 native: js/jsdoc-tag-lines
+message:
+  why: "A blank line splits a tag from the description that introduces it in some tools' output, and the layout is one a formatter can hold the whole codebase to"
+  after_fix: "The blank lines inside the JSDoc block are gone; the content does not change"
 ```
 
 ## How to fix

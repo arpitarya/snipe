@@ -16,6 +16,9 @@ In a class deriving `enum.Flag` or `enum.IntFlag`, a member given as an integer 
 
 ```snipe
 native: py/implicit-flag-alias
+message:
+  why: "`C = 3` is an alias of `A | B` that reads like a new flag, and `D = 5` beside `A = 1` is one whose meaning depends on the other members' bits"
+  after_fix: "The multi-bit member is written as a union of members, so what it combines is plain to see"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ since: 0.5.1
 
 ```snipe
 native: js/no-redundant-default-export
+message:
+  why: "Two ways to import one binding invite two spellings across the project, and tools that rename the export have to find both"
+  after_fix: "The name is exported one way, so every importer uses the same name for it"
 ```
 
 ## How to fix

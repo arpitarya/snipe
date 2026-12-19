@@ -16,6 +16,9 @@ A `url()` names its scheme: not `//cdn.example.com/a.png`.
 
 ```snipe
 native: css/function-url-no-scheme-relative
+message:
+  why: "A scheme-relative address loads over HTTP from an HTTP page"
+  after_fix: "The URL names `https:`, so it is fetched securely wherever the page is served from"
 ```
 
 ## How to fix

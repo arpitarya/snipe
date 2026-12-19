@@ -15,6 +15,9 @@ A lazy quantifier isn't the last thing in the pattern: `a+?` at the end always m
 
 ```snipe
 native: js/regexp-no-lazy-ends
+message:
+  why: "The quantifier reads as a range but matches its minimum"
+  after_fix: "The lazy quantifier at the end matches its minimum or becomes greedy, so the pattern says what it takes"
 ```
 
 ## How to fix

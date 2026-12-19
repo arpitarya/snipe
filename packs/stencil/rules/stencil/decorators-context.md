@@ -17,6 +17,9 @@ appear only in a class decorated with `@Component`.
 
 ```snipe
 native: stencil/decorators-context
+message:
+  why: "Outside a component Stencil ignores them, so the code silently does nothing"
+  after_fix: "The decorators sit in a `@Component` class, so Stencil applies them instead of ignoring them"
 ```
 
 ## How to fix

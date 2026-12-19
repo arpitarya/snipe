@@ -15,6 +15,9 @@ ESLint's default (`always`): each scope declares its variables in one statement 
 
 ```snipe
 native: js/one-var
+message:
+  why: "A taste rule: one declaration lists a scope's variables in one place"
+  after_fix: "The declarations are written in the project's one style; nothing they hold changes"
 ```
 
 ## Examples

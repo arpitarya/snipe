@@ -20,6 +20,9 @@ In `snipe.toml`, under `[rules]`: `"js/jsdoc-match-name" = { severity = "warn", 
 
 ```snipe
 native: js/jsdoc-match-name
+message:
+  why: "A project that names its parameters one way wants the documentation to say the same"
+  after_fix: "The tag uses a name the project allows, as its configuration asks"
 ```
 
 ## Examples

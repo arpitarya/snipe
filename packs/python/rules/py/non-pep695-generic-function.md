@@ -16,6 +16,9 @@ A function defined at module level (not in a class or another function) whose pa
 
 ```snipe
 native: py/non-pep695-generic-function
+message:
+  why: "Type parameters are scoped to the function and need no module-level `TypeVar`"
+  after_fix: "The function declares its type parameters in brackets; the types stay the same"
 ```
 
 ## Examples

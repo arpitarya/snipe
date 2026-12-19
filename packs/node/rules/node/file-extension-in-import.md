@@ -15,6 +15,9 @@ By default (`always`), an `import`, `export … from` or `import()` of a relativ
 
 ```snipe
 native: node/file-extension-in-import
+message:
+  why: "Node's ES module loader does not add extensions, so an import without one fails at run time"
+  after_fix: "The relative import names its file's extension, so Node's ESM loader resolves it"
 ```
 
 ## Examples

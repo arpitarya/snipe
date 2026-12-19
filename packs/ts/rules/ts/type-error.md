@@ -18,7 +18,6 @@ one run, one report, and no second tool to wire up.
 ```snipe
 native: ts-type-error
 message:
-  what: "TypeScript reports an error in the types of this file (line $$LINE)"
   why: "These are the errors `tsc` would stop on, so the code does not type-check and may fail or misbehave at run time"
   after_fix: "Read the `TS` code and message in the finding and fix the code, or the type it is checked against, as `tsc` would ask; no automatic fix is offered yet"
 ```

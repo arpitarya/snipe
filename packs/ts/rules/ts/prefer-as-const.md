@@ -14,6 +14,9 @@ A literal cast to its own literal type (`"a" as "a"`) uses `as const` instead.
 
 ```snipe
 native: ts/prefer-as-const
+message:
+  why: "`as const` says the same thing once, and stays right when the literal changes"
+  after_fix: "`as const` replaces the repeated literal type, so the value and its type cannot drift apart"
 ```
 
 ## Examples

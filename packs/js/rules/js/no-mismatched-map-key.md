@@ -16,6 +16,9 @@ When `m.has(k)` (or `!m.has(k)`) guards an `if`, a `while`, a `?:` or the right 
 
 ```snipe
 native: js/no-mismatched-map-key
+message:
+  why: "A guard on one key and a read of another is a copy-paste slip: the read may return `undefined` the guard was meant to rule out"
+  after_fix: "The guard checks the key that is read, so `get()` can no longer return `undefined` after a passing `has()`"
 ```
 
 ## How to fix

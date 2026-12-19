@@ -16,6 +16,9 @@ Children with a required order are in it: in a table, `<caption>` then `<colgrou
 
 ```snipe
 native: html/element-permitted-order
+message:
+  why: "Out of order, browsers ignore or move the element, so it doesn't do its job"
+  after_fix: "The children come in the order HTML requires, so the browser reads them as written"
 ```
 
 ## How to fix

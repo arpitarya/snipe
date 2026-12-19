@@ -14,6 +14,9 @@ A chain of two or more `.replaceAll("c", r)` or `.replace(/c/g, r)` calls that e
 
 ```snipe
 native: js/prefer-single-replace
+message:
+  why: "One pass over the string with one pattern does what the chain does in several"
+  after_fix: "One `replaceAll()` with a character class replaces the chain, so the string is walked once"
 ```
 
 ## Examples

@@ -14,6 +14,9 @@ A line inside a multi-line docstring starts at least as far right as the line th
 
 ```snipe
 native: py/under-indentation
+message:
+  why: "Documentation tools strip the common indentation of a docstring's lines; one line pulled to the left changes what they strip from the rest"
+  after_fix: "The docstring's lines are indented with its quotes, so it renders as written"
 ```
 
 ## Examples

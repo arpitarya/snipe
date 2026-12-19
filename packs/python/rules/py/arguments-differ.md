@@ -16,6 +16,9 @@ A method overrides one from an ancestor in this file with fewer positional param
 
 ```snipe
 native: py/arguments-differ
+message:
+  why: "A call written for the base (`obj.save(path, mode)`) fails or misbehaves on the subclass"
+  after_fix: "The override takes the base method's arguments, so callers of the base can call it too"
 ```
 
 ## How to fix

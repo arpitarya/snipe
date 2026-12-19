@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: py/useless-contextlib-suppress
+message:
+  why: "With no arguments it suppresses nothing, so the `with` block is misleading"
+  after_fix: "`suppress()` names the exceptions it suppresses, or is gone, so it no longer does nothing"
 ```
 
 ## How to fix

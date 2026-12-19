@@ -15,6 +15,9 @@ A pattern uses no syntax only the legacy mode (Annex B) allows: a lone `]` or `{
 
 ```snipe
 native: js/regexp-strict
+message:
+  why: "These forms are errors with the `u` flag and hide mistakes without it"
+  after_fix: "The pattern uses strict syntax, so it means the same with and without the `u` flag"
 ```
 
 ## Examples

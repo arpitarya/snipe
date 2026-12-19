@@ -18,6 +18,9 @@ A selector holds at most `max` id selectors (1 by default).
 
 ```snipe
 native: css/selector-max-id
+message:
+  why: "A selector that specific is hard to override and ties the styles to the markup"
+  after_fix: "The selector uses fewer ids, so its specificity no longer forces every later override to use ids too"
 ```
 
 ## How to fix

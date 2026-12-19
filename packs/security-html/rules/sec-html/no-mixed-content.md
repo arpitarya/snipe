@@ -15,6 +15,9 @@ A `src`, a form `action`, a stylesheet or script `href` and a download link neve
 
 ```snipe
 native: sec-html/no-mixed-content
+message:
+  why: "A resource fetched over plain HTTP can be read and changed by anyone on the network, and a browser blocks or warns about it on an HTTPS page"
+  after_fix: "The subresource or form uses HTTPS, so the browser loads or sends it instead of blocking it or exposing it"
 ```
 
 ## Examples

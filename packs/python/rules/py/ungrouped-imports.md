@@ -16,6 +16,9 @@ Taking the standard-library imports first, then the others, then relative ones, 
 
 ```snipe
 native: py/ungrouped-imports
+message:
+  why: "Imports of one package split by another's hide that two lines import from the same place, and make the block harder to sort"
+  after_fix: "The imports of one package sit together, so the module's dependencies are read at a glance"
 ```
 
 ## How to fix

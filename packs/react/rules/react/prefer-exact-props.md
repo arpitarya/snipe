@@ -16,6 +16,9 @@ A component's `propTypes` object is wrapped in the project's exact-props functio
 
 ```snipe
 native: react/prefer-exact-props
+message:
+  why: "A misspelt prop otherwise passes silently"
+  after_fix: "The prop types are exact, so an unknown prop is reported instead of silently passed"
 ```
 
 ## Examples

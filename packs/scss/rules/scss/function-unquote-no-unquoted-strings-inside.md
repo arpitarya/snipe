@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/function-unquote-no-unquoted-strings-inside
+message:
+  why: "It does nothing"
+  after_fix: "The `unquote()` around an already unquoted string is gone; the output does not change"
 ```
 
 ## Examples

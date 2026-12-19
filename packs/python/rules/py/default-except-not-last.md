@@ -16,6 +16,9 @@ In a `try` statement, a bare `except:` comes after every other handler.
 
 ```snipe
 native: py/default-except-not-last
+message:
+  why: "Handlers after a bare `except:` can never run, and Python rejects it as a `SyntaxError`"
+  after_fix: "The bare `except:` is the last handler, so the handlers after it can run; Python refuses it otherwise"
 ```
 
 ## How to fix

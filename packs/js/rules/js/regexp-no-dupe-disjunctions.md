@@ -15,6 +15,9 @@ An alternative doesn't repeat an earlier one, and a single-character alternative
 
 ```snipe
 native: js/regexp-no-dupe-disjunctions
+message:
+  why: "It can never match, and it slows the backtracking down"
+  after_fix: "The repeated alternative is gone, so the pattern no longer backtracks over the same text twice"
 ```
 
 ## How to fix

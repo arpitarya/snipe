@@ -18,6 +18,9 @@ A selector holds at most `max` compound selectors (3 by default).
 
 ```snipe
 native: css/selector-max-compound-selectors
+message:
+  why: "A selector that specific is hard to override and ties the styles to the markup"
+  after_fix: "The element is selected by a class of its own, so the selector no longer depends on how deeply the markup is nested"
 ```
 
 ## How to fix

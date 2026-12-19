@@ -133,6 +133,7 @@ The decider asked for a VS Code extension as well as an LSP. Earlier records nam
 - **Built 2026-12-16.** The LSP message is `what`, `Why:` and `After fix:` on three lines and the hover card no longer repeats it ([L12](0014_LAW-12-every-message-explains-itself.md)); `format/unformatted` is one diagnostic per hunk with the code actions *Format this region* and *Format file* ([L13](0015_LAW-13-flag-the-smallest-span.md)); the VS Code extension reads the parts. (W-200 closed, W-202 built, 2026-12-16)
 
 - **Built 2026-12-18.** The LSP parity test builds its expected text with the three editor lines of [L12](0014_LAW-12-every-message-explains-itself.md). (W-201, 2026-12-18)
+- **Built 2026-12-19.** The LSP test's native rule fixture carries `why`/`after_fix` of [L12](0014_LAW-12-every-message-explains-itself.md). (W-201, 2026-12-19)
 
 ### Alternatives considered
 

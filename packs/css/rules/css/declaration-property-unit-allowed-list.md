@@ -18,6 +18,9 @@ Every unit is in the `list` option. With no option set, the rule does nothing.
 
 ```snipe
 native: css/declaration-property-unit-allowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The value uses a unit the project allows, as its configuration asks"
 ```
 
 ## How to fix

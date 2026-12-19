@@ -15,6 +15,9 @@ A CSS Module has no `:global` selector.
 
 ```snipe
 native: css-modules/no-global
+message:
+  why: "`:global` leaves the module's scope: the rule can match, and be matched by, any element on the page, which is what modules exist to prevent. Put global rules in a plain stylesheet"
+  after_fix: "The module keeps only local classes, so its styles can no longer leak to elements in other components"
 ```
 
 ## How to fix

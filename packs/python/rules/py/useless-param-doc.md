@@ -16,6 +16,9 @@ A parameter whose name starts with `_`, `ignored_` or `unused_` is one the funct
 
 ```snipe
 native: py/useless-param-doc
+message:
+  why: "A function does not describe the parameters it ignores; an entry for one says it matters"
+  after_fix: "The documentation of the ignored parameter is gone, so the docstring describes what is used"
 ```
 
 ## Examples

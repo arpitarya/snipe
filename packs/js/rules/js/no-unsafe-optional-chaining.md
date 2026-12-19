@@ -17,6 +17,9 @@ spread into an array or call, destructured, iterated with `for … of`, used on 
 
 ```snipe
 native: js/no-unsafe-optional-chaining
+message:
+  why: "In those places `undefined` throws a TypeError, which defeats the point of `?.`"
+  after_fix: "The chain has a fallback or its `?.` moves, so the expression no longer throws when it is `undefined`"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ After `const { a } = obj` (or `const { a: b } = obj`, or from `this`), a later `
 
 ```snipe
 native: js/consistent-destructuring
+message:
+  why: "Reading the same value two ways makes the reader check whether they differ"
+  after_fix: "The property is read through its destructured name, so the code uses one name for one value"
 ```
 
 ## Examples

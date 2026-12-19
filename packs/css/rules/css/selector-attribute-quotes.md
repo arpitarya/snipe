@@ -14,6 +14,9 @@ The value in an attribute selector is quoted: `[type=text]` is `[type="text"]`.
 
 ```snipe
 native: css/selector-attribute-quotes
+message:
+  why: "A quoted value can hold any character"
+  after_fix: "The attribute selector's value is quoted; what it matches does not change"
 ```
 
 ## Examples

@@ -14,6 +14,9 @@ A `linear-gradient()` direction is written `to <side>`: the legacy `top` (the si
 
 ```snipe
 native: css/function-linear-gradient-no-nonstandard-direction
+message:
+  why: "Browsers read the legacy form only with a prefix; unprefixed it drops the declaration"
+  after_fix: "The gradient direction is written in the standard `to …` syntax, so every browser draws it the way it was meant"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ A function doesn't read a name before assigning it, when that name also exists i
 
 ```snipe
 native: py/undefined-local
+message:
+  why: "Assigning makes the name local for the whole function, so the earlier read raises `UnboundLocalError` instead of seeing the outer value"
+  after_fix: "The local is assigned before it is read, or declared `global`, so the read no longer raises `UnboundLocalError`"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ The fix renames the declaration and every use in the file, and only when that is
 
 ```snipe
 native: spell/known-typo-identifier
+message:
+  why: "a misspelled name spreads: every caller copies it, and `grep receive` never finds `recieveAll`. Fixing it is cheapest where it is declared, before it has callers in other files"
+  after_fix: "The name is spelled right, everywhere in the file, so searches for it find it"
 ```
 
 ## How to fix

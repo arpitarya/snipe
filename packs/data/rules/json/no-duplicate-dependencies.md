@@ -17,6 +17,9 @@ A package name appears in only one of `dependencies`, `devDependencies`, `peerDe
 
 ```snipe
 native: json/no-duplicate-dependencies
+message:
+  why: "Two entries for one package can ask for two versions, and which one the package manager installs is not what the file's reader would guess"
+  after_fix: "The dependency is in one group only, so which version and which kind of install it gets is no longer ambiguous"
 ```
 
 ## How to fix

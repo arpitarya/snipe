@@ -15,6 +15,9 @@ A `for` loop's target names are read in the loop body, or start with `_` to say 
 
 ```snipe
 native: py/unused-loop-control-variable
+message:
+  why: "An unused loop variable often means the body uses the wrong name"
+  after_fix: "The unused loop variable is named `_`, so readers know it is ignored"
 ```
 
 ## Examples

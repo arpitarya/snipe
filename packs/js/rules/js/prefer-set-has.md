@@ -15,6 +15,9 @@ A variable initialised with an array (a literal, `Array()`, `Array.from()`/`Arra
 
 ```snipe
 native: js/prefer-set-has
+message:
+  why: "`includes()` scans the whole array each time; `Set.has()` is a lookup"
+  after_fix: "A `Set` holds the list, so each lookup is constant time instead of a scan"
 ```
 
 ## Examples

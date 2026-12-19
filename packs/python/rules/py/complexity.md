@@ -19,6 +19,9 @@ A function's cyclomatic complexity is 1 plus the number of ways control can bran
 
 ```snipe
 native: py/complexity
+message:
+  why: "Each branch is another path a reader must hold in mind and a test must cover. Past about twenty a function is not understood, only trusted. The limit is a prompt to split, not a goal in itself"
+  after_fix: "The function's branches move into named functions, so each one is small enough to test path by path"
 ```
 
 ## How to fix

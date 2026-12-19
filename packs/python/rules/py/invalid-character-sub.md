@@ -14,6 +14,9 @@ A literal SUB (control-Z) character (U+001A) inside a string or an f-string's te
 
 ```snipe
 native: py/invalid-character-sub
+message:
+  why: "The character is invisible in an editor and a diff, and some tools stop at it; the escape shows what the string holds"
+  after_fix: "The SUB character is written `\\x1a`, so readers can see it is there and no tool reads it as end of file"
 ```
 
 ## Examples

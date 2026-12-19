@@ -18,6 +18,9 @@ Every media feature in `@media` and `@custom-media` is one the Media Queries spe
 
 ```snipe
 native: css/media-feature-name-no-unknown
+message:
+  why: "A media feature the browser does not know never matches, so the block never applies"
+  after_fix: "The media feature is one browsers know, so the query can match instead of always failing"
 ```
 
 ## How to fix

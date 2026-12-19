@@ -22,6 +22,9 @@ In `snipe.toml`, under `[rules]`: `"md/require-frontmatter-fields" = { severity 
 
 ```snipe
 native: md/require-frontmatter-fields
+message:
+  why: "A documentation site or a search index reads its page titles and summaries from front matter; a page without them shows up blank"
+  after_fix: "The front matter carries every field the project lists, so tools that read it find them"
 ```
 
 ## How to fix

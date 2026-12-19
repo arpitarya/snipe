@@ -16,6 +16,9 @@ A class that is not itself abstract (it neither lists `ABC` or `Protocol` as a b
 
 ```snipe
 native: py/abstract-method
+message:
+  why: "The class cannot be instantiated, and a reader cannot tell from it which methods are missing"
+  after_fix: "The class implements every abstract method it inherits, so it can be instantiated without a `TypeError`"
 ```
 
 ## How to fix

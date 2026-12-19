@@ -16,6 +16,9 @@ An `animation-name` (or an `animation` shorthand's name) is defined by a `@keyfr
 
 ```snipe
 native: css/no-unknown-animations
+message:
+  why: "A misspelt name runs no animation, silently"
+  after_fix: "The animation names `@keyframes` that exist, so it runs instead of doing nothing"
 ```
 
 ## How to fix

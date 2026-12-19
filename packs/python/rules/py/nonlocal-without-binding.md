@@ -16,6 +16,9 @@ A `nonlocal` statement in a function names a variable that no enclosing function
 
 ```snipe
 native: py/nonlocal-without-binding
+message:
+  why: "Python refuses to compile it: `SyntaxError: no binding for nonlocal 'x' found`"
+  after_fix: "The name is bound in the enclosing function, so the module compiles; Python refuses the `nonlocal` otherwise"
 ```
 
 ## How to fix

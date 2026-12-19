@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-gratuitous-expressions
+message:
+  why: "A test whose answer is already known is dead logic, often a sign that a different variable was meant"
+  after_fix: "The condition the enclosing `if` already decided is gone, or tests what was meant"
 ```
 
 ## How to fix

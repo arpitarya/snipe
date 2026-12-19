@@ -16,6 +16,9 @@ An element is an HTML element, or a custom element (its name holds a `-`).
 
 ```snipe
 native: html/no-unknown-elements
+message:
+  why: "Browsers treat an unknown element as a plain inline box"
+  after_fix: "The element is defined by HTML or is a dashed custom element, so the browser treats it as what was meant"
 ```
 
 ## How to fix

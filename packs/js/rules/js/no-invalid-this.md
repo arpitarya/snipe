@@ -16,6 +16,9 @@ In strict code (modules, and `.cjs` files with `"use strict"`), `this` outside a
 
 ```snipe
 native: js/no-invalid-this
+message:
+  why: "Reading a property of `undefined` throws at run time"
+  after_fix: "The function gets the object as a parameter or is a method, so `this` is never `undefined` there"
 ```
 
 ## How to fix

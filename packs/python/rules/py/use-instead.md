@@ -28,6 +28,9 @@ A project names the function it wants called instead of another, once, and snipe
 
 ```snipe
 native: py/use-instead
+message:
+  why: "A wrapper is where a team puts what every call needs - a timeout, an auth header, a logger. Code that calls the wrapped function directly skips all of it, and only a rule can notice"
+  after_fix: "The project's function replaces the one it wraps, so its extra behaviour applies here too"
 ```
 
 ## How to fix

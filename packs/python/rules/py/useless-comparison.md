@@ -15,6 +15,9 @@ A comparison isn't written as a statement on its own.
 
 ```snipe
 native: py/useless-comparison
+message:
+  why: "Its result is discarded; usually `=` or `assert` was meant"
+  after_fix: "The comparison whose result was thrown away is an assignment, an `assert` or gone, so the line does what was meant"
 ```
 
 ## How to fix

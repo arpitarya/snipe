@@ -17,6 +17,9 @@ A function with a `yield` (or `yield from`) and no return annotation has the typ
 
 ```snipe
 native: py/missing-yield-type-doc
+message:
+  why: "A caller reads the docstring to learn what type the generator produces"
+  after_fix: "The yield type is documented or annotated, so callers and type checkers know it"
 ```
 
 ## How to fix

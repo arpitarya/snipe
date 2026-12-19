@@ -28,6 +28,9 @@ Rules: [SR-WORK-ARCHIVE](../records/0057_WORK-archive.md).
 
 | file | closed | where the live answer lives now |
 |---|---|---|
+| [`W-201-three-part-messages-every-rule.md`](open/W-201-three-part-messages-every-rule.md) | 2026-12-19 | done — every first-party rule, the 1,023 natives included, has the three parts; the plain form is deleted — [SR-LAW-12](../records/0014_LAW-12-every-message-explains-itself.md) consequences, [SR-RULE-FORMAT](../records/0112_rule-format.md) decision 3 |
+| [`W-95-publish-vscode-extension.md`](open/W-95-publish-vscode-extension.md) | 2026-12-19 | done — the decider closed it on the evidence: Marketplace and Open VSX at 0.7.0 on all eight platforms; publishing is [`RELEASING.md`](../RELEASING.md) and [SR-EDITOR](../records/0114_editor.md) |
+| [`W-203-marketplace-search-research.md`](open/W-203-marketplace-search-research.md) | 2026-12-19 | done — #1 for "snipe lint" on the Marketplace and GitHub at 0.7.0: [proposal](../work/proposals/marketplace-search.md) §7 |
 | [`W-142-framework-pack-names.md`](open/W-142-framework-pack-names.md) | 2026-12-18 | done — every pack name is live at 0.6.4 on PyPI and npm (v0.6.0 carried them; CI created each PyPI project, [L6](../records/0008_LAW-6-python-and-node-packages.md) decision 9); the data packages are [W-208](../work/open/W-208-publish-data-packages.md) |
 | [`W-189-js-code-path-graph-research.md`](open/W-189-js-code-path-graph-research.md) | 2026-12-18 | ruled — [proposal](../work/proposals/js-code-path-graph.md); [SR-CODE-PATH-GRAPH](../records/0121_code-path-graph.md) accepted; built by W-204 |
 | [`W-177-python-type-checker-research.md`](open/W-177-python-type-checker-research.md) | 2026-12-18 | ruled — [proposal](../work/proposals/python-type-checker.md), [compare](../work/compare/python-type-checker.compare.md); [SR-PY-INFERENCE](../records/0120_python-inference.md) decision 8; built by W-205 |

@@ -26,6 +26,9 @@ In `snipe.toml`, under `[rules]`: `"js/id-match" = { severity = "error", options
 
 ```snipe
 native: js/id-match
+message:
+  why: "A naming convention is a pattern; the rule applies the one the project wrote down"
+  after_fix: "The identifier matches the project's pattern, renamed everywhere it is used"
 ```
 
 ## How to fix

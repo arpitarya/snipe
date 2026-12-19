@@ -17,6 +17,9 @@ always matches the empty string.
 
 ```snipe
 native: js/no-useless-backreference
+message:
+  why: "A backreference that comes first, sits inside its own group or in another alternative always matches the empty string"
+  after_fix: "The backreference can match something, so the pattern does what it says"
 ```
 
 ## How to fix

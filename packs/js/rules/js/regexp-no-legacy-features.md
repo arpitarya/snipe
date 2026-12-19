@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: js/regexp-no-legacy-features
+message:
+  why: "They are a global record of the last match anywhere: any other match overwrites them"
+  after_fix: "The match result is read from the match, so the code no longer depends on global `RegExp` state that the next match overwrites"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ A `for` loop iterates a name bound once to a set (a `{1, 2}` display, a set comp
 
 ```snipe
 native: py/modified-iterating-set
+message:
+  why: "Python raises `RuntimeError: Set changed size during iteration`, or skips elements"
+  after_fix: "The loop iterates a copy, so changing the set no longer raises `RuntimeError`"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-useless-iterator-to-array
+message:
+  why: "`.toArray()` builds an array only for the next step to walk it again"
+  after_fix: "The iterator is used directly, so no array is built for nothing"
 ```
 
 ## Examples

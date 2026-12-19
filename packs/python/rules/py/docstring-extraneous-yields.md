@@ -16,6 +16,9 @@ A docstring has a `Yields` section only when the function yields. Abstract metho
 
 ```snipe
 native: py/docstring-extraneous-yields
+message:
+  why: "A section for values that are never yielded misleads the caller"
+  after_fix: "The `Yields` section is gone, or the function yields, so the docstring matches what the function does"
 ```
 
 ## How to fix

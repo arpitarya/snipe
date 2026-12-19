@@ -18,6 +18,9 @@ element or a spread reads every field, so the component re-renders on every chan
 
 ```snipe
 native: tanstack-query/no-rest-destructuring
+message:
+  why: "A query result tracks which fields are read and re-renders only when one of them changes. A rest element or a spread reads every field, so the component re-renders on every change to the query"
+  after_fix: "The fields used are destructured by name, so the component re-renders only when they change"
 ```
 
 ## How to fix

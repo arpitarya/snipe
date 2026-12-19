@@ -17,6 +17,9 @@ since: 0.5.0
 
 ```snipe
 native: testing/playwright-prefer-native-locators
+message:
+  why: "The native locators read like the page is used, survive markup changes that keep the accessible name, and give a clearer error when nothing matches"
+  after_fix: "A role or label locator replaces the attribute selector, so the test finds elements the way users do"
 ```
 
 

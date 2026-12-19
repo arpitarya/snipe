@@ -28,6 +28,9 @@ The fix moves the range's version to the latest and keeps its operator: `^`, `~`
 
 ```snipe
 native: deps/outdated
+message:
+  why: "A dependency left behind stops getting fixes and security patches, and the jump grows with every release; a deprecated or yanked version was withdrawn by its own maintainers"
+  after_fix: "The range names the latest version, so the project gets its fixes; run the tests, since a new major can change behaviour"
 ```
 
 ## How to fix

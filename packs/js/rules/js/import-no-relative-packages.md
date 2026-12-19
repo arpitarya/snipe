@@ -15,6 +15,9 @@ A relative import that resolves to a file of another package — one whose neare
 
 ```snipe
 native: js/import-no-relative-packages
+message:
+  why: "A relative path across packages skips the package's entry and its declared dependency, so it breaks once the packages are published or built separately"
+  after_fix: "The import names the package instead of reaching into its folder, so the package's entry point and build are used"
 ```
 
 ## Examples

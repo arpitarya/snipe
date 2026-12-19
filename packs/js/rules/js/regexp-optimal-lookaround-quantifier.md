@@ -15,6 +15,9 @@ The last element of a lookahead (or the first of a lookbehind) isn't a ranged qu
 
 ```snipe
 native: js/regexp-optimal-lookaround-quantifier
+message:
+  why: "The range is checked, never used"
+  after_fix: "The quantifier at the lookaround's edge matches its minimum, which is all a lookaround checks"
 ```
 
 ## How to fix

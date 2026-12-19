@@ -14,6 +14,9 @@ The names in an `import { … }` are in ascending (code-unit) order by their loc
 
 ```snipe
 native: js/sort-imports
+message:
+  why: "Sorted members are easy to scan and merge"
+  after_fix: "The members of the import are in ascending order, so one is quick to find; what is imported does not change"
 ```
 
 ## Examples

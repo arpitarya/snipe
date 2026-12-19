@@ -14,6 +14,9 @@ A lookaround equal to `^`, `$`, `\b` or `\B` is written as that assertion: `a(?!
 
 ```snipe
 native: js/regexp-prefer-predefined-assertion
+message:
+  why: "The assertion is shorter and plainer"
+  after_fix: "The lookaround is written as its predefined assertion; what matches does not change"
 ```
 
 ## Examples

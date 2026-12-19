@@ -15,6 +15,9 @@ When a `<map>` has both `id` and `name`, they are the same.
 
 ```snipe
 native: html/map-id-name
+message:
+  why: "HTML requires them to match; tools that look maps up by `id` and browsers that use `name` would find different maps"
+  after_fix: "The map's `id` and `name` match, so every browser finds it from `usemap`"
 ```
 
 ## How to fix

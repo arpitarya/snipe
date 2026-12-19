@@ -15,6 +15,9 @@ In a page that uses AngularJS, `href="{{…}}"` and `src="{{…}}"` are written 
 
 ```snipe
 native: sec-html/angularjs-url-expression
+message:
+  why: "The browser requests the literal `{{…}}` before AngularJS fills it in, and an unvetted expression in a URL is an injection point; the `ng-` forms are set only after interpolation"
+  after_fix: "`ng-href` and `ng-src` replace the plain attributes, so AngularJS sanitises the URL before the browser loads it"
 ```
 
 ## Examples

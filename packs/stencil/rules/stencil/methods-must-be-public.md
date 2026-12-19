@@ -16,6 +16,9 @@ that.
 
 ```snipe
 native: stencil/methods-must-be-public
+message:
+  why: "A `@Method()` is part of the element's public API; hiding it in TypeScript contradicts that"
+  after_fix: "The `@Method()` member is public, so callers of the element can reach it"
 ```
 
 ## How to fix

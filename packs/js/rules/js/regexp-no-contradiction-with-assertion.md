@@ -15,6 +15,9 @@ An optional element right after a `\b` or `\B` either can never match there or m
 
 ```snipe
 native: js/regexp-no-contradiction-with-assertion
+message:
+  why: "The quantifier claims a choice the assertion has already made"
+  after_fix: "The element the assertion contradicted is required or gone, so the pattern says what it can match"
 ```
 
 ## How to fix

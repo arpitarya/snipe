@@ -16,6 +16,9 @@ Every `@Prop()`, `@Method()` and `@Event()` has a `/** … */` comment.
 
 ```snipe
 native: stencil/required-jsdoc
+message:
+  why: "Stencil turns these comments into the component's documentation and editor hints"
+  after_fix: "The public member has JSDoc, so the generated docs describe it"
 ```
 
 ## How to fix

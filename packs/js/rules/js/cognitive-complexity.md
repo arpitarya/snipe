@@ -17,6 +17,9 @@ Cognitive complexity (SonarSource's measure) adds one for each break in the line
 
 ```snipe
 native: js/cognitive-complexity
+message:
+  why: "Nesting costs a reader more than length; the measure tracks that"
+  after_fix: "The function is split into named parts below the limit, so it can be read and tested one part at a time"
 ```
 
 ## How to fix

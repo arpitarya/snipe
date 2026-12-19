@@ -18,6 +18,9 @@ reproduces the state. *Style Guide, Priority A: Reducers Must Not Have Side Effe
 
 ```snipe
 native: redux-toolkit/no-side-effects-in-reducer
+message:
+  why: "A reducer must give the same next state for the same state and action, so that replaying actions reproduces the state. *Style Guide, Priority A: Reducers Must Not Have Side Effects.*"
+  after_fix: "The reducer has no side effects, so the same action on the same state always gives the same state"
 ```
 
 ## How to fix

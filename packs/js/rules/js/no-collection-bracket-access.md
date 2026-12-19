@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-collection-bracket-access
+message:
+  why: "Entries live in the collection, not in properties: a bracket write is lost to `has()`, `get()` and iteration, and a bracket read returns `undefined`"
+  after_fix: "The collection is read with its methods, so the value is the entry's instead of an unrelated property"
 ```
 
 ## Examples

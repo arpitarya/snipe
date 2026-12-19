@@ -15,6 +15,9 @@ An `<input>` has a `type` attribute.
 
 ```snipe
 native: html/no-implicit-input-type
+message:
+  why: "The default, `text`, is easy to leave by accident where `email`, `number` or `search` was meant"
+  after_fix: "The input says its type, so what it accepts is written down instead of defaulting to text"
 ```
 
 ## Examples

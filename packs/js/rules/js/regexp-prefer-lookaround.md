@@ -15,6 +15,9 @@ A replacement that starts or ends with `$1`, where group 1 is the pattern's firs
 
 ```snipe
 native: js/regexp-prefer-lookaround
+message:
+  why: "The capture and the reinsertion say less than a lookaround"
+  after_fix: "A lookaround replaces the captured text put back, so the replacement no longer repeats it"
 ```
 
 ## How to fix

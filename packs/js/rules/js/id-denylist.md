@@ -22,6 +22,9 @@ In `snipe.toml`, under `[rules]`: `"js/id-denylist" = { severity = "error", opti
 
 ```snipe
 native: js/id-denylist
+message:
+  why: "A project denies names that say nothing (`data`, `temp`, `e`) so that each name tells the reader what the value is"
+  after_fix: "The identifier is renamed to say what it holds, everywhere it is used"
 ```
 
 ## How to fix

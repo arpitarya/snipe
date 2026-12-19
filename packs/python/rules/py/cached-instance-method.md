@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: py/cached-instance-method
+message:
+  why: "The cache keeps a reference to every `self` it sees, so instances are never freed"
+  after_fix: "The cache is no longer on the method, so it no longer keeps every instance alive"
 ```
 
 ## How to fix

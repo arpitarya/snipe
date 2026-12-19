@@ -14,6 +14,9 @@ A character up to U+00FF written as an escape uses `\xHH`, not `\u00HH` or `\u{H
 
 ```snipe
 native: js/regexp-hexadecimal-escape
+message:
+  why: "One short form for the Latin-1 range"
+  after_fix: "The character is a hexadecimal escape, so the pattern names it the one way; what matches does not change"
 ```
 
 ## Examples

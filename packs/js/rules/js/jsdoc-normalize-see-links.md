@@ -15,6 +15,9 @@ A labelled link in a `@see` tag is written `{@link target|label}`: a Markdown li
 
 ```snipe
 native: js/jsdoc-normalize-see-links
+message:
+  why: "Documentation tools read `{@link}`, not Markdown, in a `@see`; a mix of forms means some links come out as plain text"
+  after_fix: "The `@see` link is written in one form, so every JSDoc tool renders its label"
 ```
 
 ## How to fix

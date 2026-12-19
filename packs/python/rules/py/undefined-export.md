@@ -17,6 +17,9 @@ Every name in a module's `__all__` is defined or imported in that module.
 
 ```snipe
 native: py/undefined-export
+message:
+  why: "`from module import *` raises `AttributeError` on a missing name, and readers trust `__all__` as the module's API"
+  after_fix: "`__all__` names only defined names, so `from module import *` no longer raises `AttributeError`"
 ```
 
 ## How to fix

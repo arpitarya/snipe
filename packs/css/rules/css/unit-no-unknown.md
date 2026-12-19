@@ -18,6 +18,9 @@ A number's unit is a CSS unit: `px`, `rem`, `dvh` — not a typo. The `ignore` o
 
 ```snipe
 native: css/unit-no-unknown
+message:
+  why: "An unknown unit drops the declaration"
+  after_fix: "The unit is one browsers know, so the declaration applies instead of being dropped"
 ```
 
 ## How to fix

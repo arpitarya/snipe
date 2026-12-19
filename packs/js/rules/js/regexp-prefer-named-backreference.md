@@ -14,6 +14,9 @@ A backreference to a named group uses `\k<name>`, not its number.
 
 ```snipe
 native: js/regexp-prefer-named-backreference
+message:
+  why: "The name survives a reordering of the groups"
+  after_fix: "The backreference names its group, so it survives groups being added or reordered"
 ```
 
 ## Examples

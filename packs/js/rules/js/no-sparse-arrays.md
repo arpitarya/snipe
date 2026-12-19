@@ -16,6 +16,9 @@ methods.
 
 ```snipe
 native: js/no-sparse-arrays
+message:
+  why: "A hole is usually a typo, and holes behave differently from `undefined` in many array methods"
+  after_fix: "The array has no holes, so every slot holds a value and array methods no longer skip it"
 ```
 
 ## How to fix

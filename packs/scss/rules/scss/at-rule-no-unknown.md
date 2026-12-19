@@ -18,6 +18,9 @@ Every at-rule is one CSS or Sass defines: `@mixin`, `@include`, `@use`, `@if`, `
 
 ```snipe
 native: scss/at-rule-no-unknown
+message:
+  why: "A browser skips a CSS at-rule it does not know, block and all, and Sass passes an unknown one through, so a typo silently disables its contents"
+  after_fix: "The at-rule is one Sass or the build tool knows, so it is no longer passed through as plain CSS"
 ```
 
 ## How to fix

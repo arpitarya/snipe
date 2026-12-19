@@ -18,6 +18,9 @@ A nested selector matches the regular expression in `pattern`. With no option se
 
 ```snipe
 native: css/selector-nested-pattern
+message:
+  why: "A project allows only some kinds of nesting (`^&:` for states)"
+  after_fix: "The nested selector follows the project's pattern, as its configuration asks"
 ```
 
 ## How to fix

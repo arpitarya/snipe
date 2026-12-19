@@ -18,6 +18,9 @@ Every `::` pseudo-element is one the specifications define. Vendor-prefixed ones
 
 ```snipe
 native: css/selector-pseudo-element-no-unknown
+message:
+  why: "A browser drops a whole rule whose selector has a pseudo-element it does not know"
+  after_fix: "The pseudo-element is one browsers know, so the selector list is no longer dropped"
 ```
 
 ## How to fix

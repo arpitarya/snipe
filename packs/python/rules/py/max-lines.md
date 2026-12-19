@@ -28,6 +28,9 @@ code to `[files] lint_generated = false`. Only the host file is measured, never 
 
 ```snipe
 native: py/max-lines
+message:
+  why: "A module that long is usually several modules: it is slow to review, and every import of it pays for all of it"
+  after_fix: "The module is split along its cohesive groups below the limit, so each module is quicker to read and review"
 ```
 
 ## How to fix

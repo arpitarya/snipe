@@ -17,6 +17,9 @@ Every `<h1>`–`<h6>` has text, or an image with `alt` text.
 
 ```snipe
 native: html/empty-heading
+message:
+  why: "Screen-reader users navigate by headings; an empty heading is a stop with nothing to announce"
+  after_fix: "The heading has text or is gone, so screen-reader users navigating by headings no longer land on nothing"
 ```
 
 ## How to fix

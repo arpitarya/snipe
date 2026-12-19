@@ -444,7 +444,7 @@ fn a_multi_file_fix_is_one_workspace_edit_over_every_file() {
     write(&format!("{pack}/snipe-pack.toml"), "name = \"@snipelint/rules-css\"\nversion = \"0.1.0\"\nmin_snipe = \"0.1.0\"\nlanguages = [\"css\"]\npresets = [\"css/test\"]\n");
     write(
         &format!("{pack}/rules/css/test-class-name.md"),
-        "---\nid: css/test-class-name\ntitle: classes are kebab-case\nlanguages: [css]\nfix: suggest\nfix_reason: test\nstability: stable\n---\n\nKebab-case.\n\n**Why:** test.\n\n```snipe\nnative: css/selector-class-pattern\n```\n\n## How to fix\n\n1. Rename it.\n\n## Examples\n\n### CSS\n\n#### Don't\n\n```css\n.aB {}\n```\n\n#### Do\n\n```css\n.a-b {}\n```\n",
+        "---\nid: css/test-class-name\ntitle: classes are kebab-case\nlanguages: [css]\nfix: suggest\nfix_reason: test\nstability: stable\n---\n\nKebab-case.\n\n**Why:** test.\n\n```snipe\nnative: css/selector-class-pattern\nmessage:\n  why: \"test\"\n  after_fix: \"test\"\n```\n\n## How to fix\n\n1. Rename it.\n\n## Examples\n\n### CSS\n\n#### Don't\n\n```css\n.aB {}\n```\n\n#### Do\n\n```css\n.a-b {}\n```\n",
     );
     write(&format!("{pack}/presets/css/test.toml"), "[rules]\n\"css/test-class-name\" = \"warn\"\n");
     write("snipe.toml", "extends = [\"snipe:css/test\"]\n");

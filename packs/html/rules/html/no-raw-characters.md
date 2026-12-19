@@ -16,6 +16,9 @@ Text doesn't contain a raw `<` or an `&` that could be read as a character refer
 
 ```snipe
 native: html/no-raw-characters
+message:
+  why: "The parser can read them as markup: `&copy=1` becomes `©=1`, and `<` may start a tag"
+  after_fix: "The special character is escaped, so it can no longer start a tag or reference by accident"
 ```
 
 ## Examples

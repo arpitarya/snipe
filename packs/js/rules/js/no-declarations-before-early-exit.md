@@ -14,6 +14,9 @@ A `let` or `const` whose every use comes after the next guard — an `if` where 
 
 ```snipe
 native: js/no-declarations-before-early-exit
+message:
+  why: "Work done before an exit that doesn't need it is wasted, and the reader has to carry the name past the guard"
+  after_fix: "The declaration moves below the early exit, so it is only made when it is used"
 ```
 
 ## Examples

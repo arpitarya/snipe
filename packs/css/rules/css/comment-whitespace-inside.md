@@ -14,6 +14,9 @@ A comment has a space after `/*` and before `*/`.
 
 ```snipe
 native: css/comment-whitespace-inside
+message:
+  why: "The text reads apart from its delimiters"
+  after_fix: "A space sits inside the comment's delimiters, as in the rest of the stylesheet; nothing else changes"
 ```
 
 ## Examples

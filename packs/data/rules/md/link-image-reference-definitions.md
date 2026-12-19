@@ -16,6 +16,9 @@ A `[label]: url` definition is referred to by some link or image, and no label i
 
 ```snipe
 native: md/link-image-reference-definitions
+message:
+  why: "A definition nothing uses is dead text that goes stale, and only the first of two definitions counts, so the second one misleads"
+  after_fix: "Every reference definition is used once and defined once, so the links resolve to the address that was meant"
 ```
 
 ## Examples

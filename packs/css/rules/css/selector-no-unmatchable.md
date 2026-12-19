@@ -16,6 +16,9 @@ A compound selector doesn't name two ids, two types, or anything after a pseudo-
 
 ```snipe
 native: css/selector-no-unmatchable
+message:
+  why: "It matches nothing, so its rule never applies"
+  after_fix: "The selector can match, so the rule's styles reach the elements they were written for"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A block does not declare every longhand of a shorthand (`margin-top`, `margin-ri
 
 ```snipe
 native: css/declaration-block-no-redundant-longhand-properties
+message:
+  why: "One shorthand is shorter and says plainly that every side is set"
+  after_fix: "One shorthand replaces the full set of longhands; the computed values stay the same"
 ```
 
 ## How to fix

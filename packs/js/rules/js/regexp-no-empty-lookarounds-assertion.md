@@ -16,6 +16,9 @@ A lookaround doesn't match the empty string: `(?=)`, `(?=a*)`. A positive one th
 
 ```snipe
 native: js/regexp-no-empty-lookarounds-assertion
+message:
+  why: "The assertion asserts nothing"
+  after_fix: "The lookaround requires the characters it checks, so it is no longer always true"
 ```
 
 ## How to fix

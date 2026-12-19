@@ -17,6 +17,9 @@ the compiler can't tell.
 
 ```snipe
 native: ts/no-unsafe-declaration-merging
+message:
+  why: "The merged interface adds members to the class's type that the class never initialises, and the compiler can't tell"
+  after_fix: "The interface no longer merges with the class, so the class's type no longer claims members it never initialises"
 ```
 
 ## How to fix

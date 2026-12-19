@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/prefer-array-iterable-methods
+message:
+  why: "`entries()` builds a pair per element; when one half is thrown away, the loop says more than it means"
+  after_fix: "The loop iterates the values or keys it uses, so it no longer builds pairs only to drop half"
 ```
 
 ## Examples

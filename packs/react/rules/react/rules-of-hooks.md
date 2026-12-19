@@ -19,6 +19,9 @@ not others mixes up every hook after it.
 
 ```snipe
 native: react/rules-of-hooks
+message:
+  why: "React matches hook calls to state by their order, so a hook that runs on some renders and not others mixes up every hook after it"
+  after_fix: "The hook is called at the top level, so React pairs it with the same state on every render"
 ```
 
 ## How to fix

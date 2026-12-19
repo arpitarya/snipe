@@ -18,6 +18,9 @@ A declaration block declares each property once. Back-to-back declarations whose
 
 ```snipe
 native: css/declaration-block-no-duplicate-properties
+message:
+  why: "The later declaration overrides the earlier one, so the earlier one is dead code or a mistake"
+  after_fix: "The property is declared once, so the block says plainly which value wins and no edit lands on the dead one"
 ```
 
 ## Examples

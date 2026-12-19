@@ -19,6 +19,9 @@ A function component takes at most `max` props (8 by default). The props are cou
 
 ```snipe
 native: react/max-props
+message:
+  why: "Every prop is a decision made at each place the component is rendered, and a component with a dozen has no single job. Props that always travel together are one thing with a name"
+  after_fix: "Related props travel as one object, so the component's interface is small enough to learn"
 ```
 
 ## How to fix

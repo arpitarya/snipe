@@ -14,6 +14,9 @@ A `let` whose names all get their value in the declaration and are never reassig
 
 ```snipe
 native: js/prefer-const
+message:
+  why: "`const` tells the reader the binding won't change, and the engine enforces it"
+  after_fix: "`const` replaces `let` for a name never reassigned, so readers know its value stays the same"
 ```
 
 ## Examples

@@ -18,6 +18,9 @@ An `@import`'s file extension is in `list`. With no option set, the rule does no
 
 ```snipe
 native: scss/at-import-partial-extension-allowed-list
+message:
+  why: "A project loads its partials one way"
+  after_fix: "The `@import` uses an extension the project allows, as its configuration asks"
 ```
 
 ## How to fix

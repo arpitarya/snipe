@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/no-unused-iterator-helper
+message:
+  why: "An iterator helper is a recipe, not an action: dropping its result drops the work, and the code reads as if it had run"
+  after_fix: "The lazy helper's result is consumed, so the work it describes actually runs"
 ```
 
 ## Examples

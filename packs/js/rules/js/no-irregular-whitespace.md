@@ -17,6 +17,9 @@ text it silently becomes part of the value, so the text looks right and compares
 
 ```snipe
 native: js/no-irregular-whitespace
+message:
+  why: "Irregular whitespace is invisible in most editors. In a template, regular expression or JSX text it silently becomes part of the value, so the text looks right and compares wrong"
+  after_fix: "The irregular whitespace is a plain space, so the text matches and diffs the same in every editor"
 ```
 
 ## Examples

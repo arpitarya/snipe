@@ -15,6 +15,9 @@ A map's string keys are quoted: `("small": 1px)`.
 
 ```snipe
 native: scss/map-keys-quotes
+message:
+  why: "An unquoted key that happens to be a colour name is a colour"
+  after_fix: "The map key is quoted, so it is no longer read as a colour name or another value by accident"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ Each name an `import` binds is read somewhere in the module, listed in `__all__`
 
 ```snipe
 native: py/unused-import
+message:
+  why: "An unused import is dead weight: it slows start-up, can hide a missing dependency, and makes readers look for a use that isn't there"
+  after_fix: "The unused import is gone, so the module loads only what it uses"
 ```
 
 ## Examples

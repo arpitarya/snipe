@@ -15,6 +15,9 @@ A key of a function component's `propTypes` is read by the component, through it
 
 ```snipe
 native: react/no-unused-prop-types
+message:
+  why: "An unread prop is dead API that callers keep passing"
+  after_fix: "The prop type nothing reads is gone, so the component's type lists only what it uses"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A statement isn't a bare name, number, attribute access or container literal who
 
 ```snipe
 native: py/useless-expression
+message:
+  why: "It has no effect; usually something was meant to be returned, assigned or called"
+  after_fix: "The expression is returned, assigned or called as meant, or gone, so the line does something"
 ```
 
 ## How to fix

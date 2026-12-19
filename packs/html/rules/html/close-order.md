@@ -16,6 +16,9 @@ Every element whose end tag is required is closed, and no end tag closes an elem
 
 ```snipe
 native: html/close-order
+message:
+  why: "Browsers repair mismatched tags by guessing, and the guess often nests content differently from what the author meant"
+  after_fix: "Every element is closed where it ends and in order, so the browser builds the tree that was written instead of repairing it"
 ```
 
 ## How to fix

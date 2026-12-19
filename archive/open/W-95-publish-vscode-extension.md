@@ -7,7 +7,7 @@ filed: 2026-10-27
 filed_by: "Arpit (Cowork, Opus 5.5)"
 updated: 2026-12-19
 updated_by: "Claude project thread (Opus 5.5): Open VSX trusted publishing proven by 0.7.0; VSCodium's gallery serves it"
-ball: arpit
+ball: agent
 ---
 
 # W-95 — The editor extension on both stores
@@ -231,3 +231,7 @@ Verified badge (optional): *Claim namespace ownership* at <https://github.com/Ec
 ### Record affected
 
 [SR-PACKAGES](../../records/0107_packages.md) (the extension's upload, already `curl`, W-95's ruling) · RELEASING.md.
+
+## Closed 2026-12-19
+
+The decider chose **Close W-95** on the evidence above (decision card, 2026-12-19): Open VSX and VSCodium's gallery serve 0.7.0 on all eight platforms, and the Marketplace too. No hand check in VSCodium is owed.

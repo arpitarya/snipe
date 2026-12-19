@@ -16,6 +16,9 @@ Indexing a tuple or list literal with an integer literal outside its length — 
 
 ```snipe
 native: py/potential-index-error
+message:
+  why: "The expression always raises `IndexError`"
+  after_fix: "The index is inside the sequence, so the read no longer raises `IndexError`"
 ```
 
 ## How to fix

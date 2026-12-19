@@ -15,6 +15,9 @@ Elements whose end tag HTML lets you leave out (`<li>`, `<p>`, `<td>`, `<option>
 
 ```snipe
 native: html/no-implicit-close
+message:
+  why: "Implied end tags make nesting hard to read, and an element closed by the next tag is easy to break when markup moves"
+  after_fix: "The element is closed explicitly, so the tree the browser builds is the one written"
 ```
 
 ## Examples

@@ -31,6 +31,9 @@ caller. Grouping related parameters in one object, or making them keyword-only, 
 
 ```snipe
 native: py/max-params
+message:
+  why: "A call with many positional arguments is easy to get in the wrong order, and every added parameter is a change to every caller. Grouping related parameters in one object, or making them keyword-only, names them at the call site"
+  after_fix: "The related parameters travel as one object, so calls name each value and cannot swap two by position"
 ```
 
 ## How to fix

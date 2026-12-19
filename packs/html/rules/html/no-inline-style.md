@@ -19,6 +19,9 @@ Elements don't have a `style` attribute, except one that only sets `display` or 
 
 ```snipe
 native: html/no-inline-style
+message:
+  why: "Inline styles can't be reused, override stylesheets with high specificity, and are blocked by a strict Content Security Policy"
+  after_fix: "The styles live in a stylesheet, so they can be reused, overridden normally and allowed by a strict Content Security Policy"
 ```
 
 ## How to fix

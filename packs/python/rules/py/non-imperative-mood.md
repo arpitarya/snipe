@@ -19,6 +19,9 @@ The first line of a function's docstring is written as a command: `Return the me
 
 ```snipe
 native: py/non-imperative-mood
+message:
+  why: "PEP 257 asks that the summary describe the function's effect as a command, so every docstring in a project reads the same"
+  after_fix: "The docstring starts with an imperative verb, so it reads as what the function does, like the project's others"
 ```
 
 ## How to fix

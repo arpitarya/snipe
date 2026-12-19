@@ -15,6 +15,9 @@ The three arguments of `__exit__` (`__aexit__` when async) are annotated `object
 
 ```snipe
 native: py/bad-exit-annotation
+message:
+  why: "A context manager's `__exit__` receives the exception triple; a type checker that sees another annotation rejects `with` statements that are fine"
+  after_fix: "`__exit__` is annotated as typeshed expects, so type checkers read the context manager correctly"
 ```
 
 ## Examples

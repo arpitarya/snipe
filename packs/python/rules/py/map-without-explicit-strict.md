@@ -17,6 +17,9 @@ since: 0.1.0
 
 ```snipe
 native: py/map-without-explicit-strict
+message:
+  why: "Without it, `map` silently stops at the shortest input. The keyword exists from Python 3.14"
+  after_fix: "`strict=` is stated, so whether iterables of different lengths are an error is written down"
 ```
 
 ## Examples

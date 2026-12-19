@@ -16,6 +16,9 @@ A `(--name)` in a media query is defined by `@custom-media --name` in the same s
 
 ```snipe
 native: css/no-unknown-custom-media
+message:
+  why: "An undefined custom media matches nothing"
+  after_fix: "The custom media is defined or correctly named, so the query can match"
 ```
 
 ## How to fix

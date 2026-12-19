@@ -19,6 +19,9 @@ queries share one cache entry, so a change to it shows stale data and refetches 
 
 ```snipe
 native: tanstack-query/exhaustive-deps
+message:
+  why: "TanStack Query caches by key. A value the function reads but the key leaves out makes two different queries share one cache entry, so a change to it shows stale data and refetches nothing"
+  after_fix: "The query key names every value the query reads, so the query refetches when one changes instead of serving stale data"
 ```
 
 ## Examples

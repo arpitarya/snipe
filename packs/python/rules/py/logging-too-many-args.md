@@ -16,6 +16,9 @@ A `logging` call (`logging.info`, `logger.warning`, …, on `logging` or a recei
 
 ```snipe
 native: py/logging-too-many-args
+message:
+  why: "logging formats the message only when it is emitted, and then reports `not all arguments converted` instead of the message"
+  after_fix: "The message has a placeholder for each argument, so every value appears in the log line"
 ```
 
 ## How to fix

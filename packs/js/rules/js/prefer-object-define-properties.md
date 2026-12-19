@@ -14,6 +14,9 @@ Two or more `Object.defineProperty(target, key, descriptor)` statements in a row
 
 ```snipe
 native: js/prefer-object-define-properties
+message:
+  why: "One call states the whole set of properties and repeats the target once"
+  after_fix: "One `Object.defineProperties()` call defines the properties together; each property stays the same"
 ```
 
 ## Examples

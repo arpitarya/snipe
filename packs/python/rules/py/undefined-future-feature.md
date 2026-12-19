@@ -15,6 +15,9 @@ Every name imported from `__future__` is a feature Python defines.
 
 ```snipe
 native: py/undefined-future-feature
+message:
+  why: "An unknown feature is a `SyntaxError` when the module is compiled"
+  after_fix: "The `__future__` import names a real feature, so the module compiles"
 ```
 
 ## How to fix

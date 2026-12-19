@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/at-use-no-redundant-alias
+message:
+  why: "The module is already named that"
+  after_fix: "The alias that repeated the module's name is gone; the namespace stays the same"
 ```
 
 ## Examples

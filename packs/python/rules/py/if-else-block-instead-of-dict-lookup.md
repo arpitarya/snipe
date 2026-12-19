@@ -16,6 +16,9 @@ An `if` / `elif` chain that compares one name with `==` to three or more distinc
 
 ```snipe
 native: py/if-else-block-instead-of-dict-lookup
+message:
+  why: "A dictionary shows the mapping at a glance and is changed in one place"
+  after_fix: "A dictionary replaces the chain of returns, so each pair is one line and adding one is one line"
 ```
 
 ## How to fix

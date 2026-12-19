@@ -17,6 +17,9 @@ An element's props are in alphabetical order; a spread starts a new run.
 
 ```snipe
 native: react/jsx-sort-props
+message:
+  why: "A sorted list is easy to scan and to diff"
+  after_fix: "The props are in alphabetical order, so one is quick to find; what the element gets does not change"
 ```
 
 ## How to fix

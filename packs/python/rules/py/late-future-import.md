@@ -16,6 +16,9 @@ since: 0.1.0
 
 ```snipe
 native: py/late-future-import
+message:
+  why: "Python rejects a late `__future__` import with a `SyntaxError`"
+  after_fix: "The `__future__` import comes first, so the module compiles; Python refuses it later"
 ```
 
 ## How to fix

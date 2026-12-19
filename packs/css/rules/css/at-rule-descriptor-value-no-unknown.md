@@ -16,6 +16,9 @@ Descriptors that take a fixed set of keywords — `font-display`, `system`, `inh
 
 ```snipe
 native: css/at-rule-descriptor-value-no-unknown
+message:
+  why: "The browser drops a descriptor with a value it does not recognise, so the at-rule falls back to its default"
+  after_fix: "The descriptor gets a value it accepts, so the browser applies it instead of dropping it"
 ```
 
 ## How to fix

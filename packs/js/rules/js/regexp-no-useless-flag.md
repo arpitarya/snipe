@@ -14,6 +14,9 @@ A pattern doesn't carry `i` with no cased letter, `m` with no `^` or `$`, or `s`
 
 ```snipe
 native: js/regexp-no-useless-flag
+message:
+  why: "The flag suggests behaviour the pattern doesn't have"
+  after_fix: "The flag that changed nothing is gone; what matches does not change"
 ```
 
 ## Examples

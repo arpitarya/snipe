@@ -17,6 +17,9 @@ since: 0.5.0
 
 ```snipe
 native: sec-py/suspicious-httpoxy-import
+message:
+  why: "CGI passes the `Proxy` request header to the program as the `HTTP_PROXY` environment variable, which HTTP clients in the same process then obey: a request can route the program's outgoing calls through an attacker's proxy (httpoxy, CVE-2016-5385)"
+  after_fix: "The application is served through WSGI or ASGI, so a client's `Proxy` header can no longer set `HTTP_PROXY`"
 ```
 
 ## How to fix

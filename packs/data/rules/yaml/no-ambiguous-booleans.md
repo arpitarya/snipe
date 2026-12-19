@@ -14,6 +14,9 @@ A value is not a bare `yes`, `no`, `on` or `off` (in any of their capitalisation
 
 ```snipe
 native: yaml/no-ambiguous-booleans
+message:
+  why: "YAML 1.2 reads these words as strings, but YAML 1.1 loaders, still common (PyYAML, Ruby's Psych, many tools built on them), read them as booleans: `country: no` becomes `false`"
+  after_fix: "The value is quoted, or a real `true`/`false`, so every YAML loader reads the same thing"
 ```
 
 ## Examples

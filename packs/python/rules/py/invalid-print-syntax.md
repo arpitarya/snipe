@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/invalid-print-syntax
+message:
+  why: "In Python 3 it shifts the `print` function right, raising `TypeError`"
+  after_fix: "`print(…, file=…)` replaces `print >>`, so the line runs in Python 3"
 ```
 
 ## How to fix

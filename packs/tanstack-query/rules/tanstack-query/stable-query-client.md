@@ -17,6 +17,9 @@ is shared. An async Server Component runs once per request and may make one.
 
 ```snipe
 native: tanstack-query/stable-query-client
+message:
+  why: "A client made during render is a new, empty cache on every render: every query refetches and nothing is shared. An async Server Component runs once per request and may make one"
+  after_fix: "The `QueryClient` is made once, so its cache survives re-renders"
 ```
 
 ## Examples

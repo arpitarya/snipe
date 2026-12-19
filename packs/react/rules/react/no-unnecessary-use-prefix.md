@@ -17,6 +17,9 @@ later), and functions passed to a test mock (`vi.mock`, `jest.mock`, `mock.modul
 
 ```snipe
 native: react/no-unnecessary-use-prefix
+message:
+  why: "The `use` prefix tells React's tools — and readers — that the Rules of Hooks apply; on a plain function it forbids calling it in a condition or a loop for no reason"
+  after_fix: "The function that calls no hook loses its `use` prefix, everywhere it is used, so it can be called anywhere"
 ```
 
 ## How to fix

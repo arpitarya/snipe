@@ -19,6 +19,9 @@ A reference link or image — `[text][label]`, `[label][]`, `![alt][label]` — 
 
 ```snipe
 native: md/reference-links-images
+message:
+  why: "A reference to an undefined label isn't a link at all: it renders as the literal brackets"
+  after_fix: "The reference names a defined label, so it renders as a link instead of literal brackets"
 ```
 
 ## How to fix

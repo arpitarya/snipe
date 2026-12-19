@@ -16,6 +16,9 @@ A hidden input named like a password, token, secret or API key does not hold a l
 
 ```snipe
 native: sec-html/no-secret-in-hidden-input
+message:
+  why: "A hidden field is part of the page everyone receives, so a secret written into it is disclosed to every visitor"
+  after_fix: "The secret stays on the server, so it no longer reaches every visitor in the page source"
 ```
 
 ## How to fix

@@ -22,6 +22,9 @@ In `snipe.toml`, under `[rules]`: `"js/file-header" = { severity = "warn", optio
 
 ```snipe
 native: js/file-header
+message:
+  why: "A licence or copyright notice has to be at the top of every file; the rule is the check that none was forgotten"
+  after_fix: "The file starts with the project's header, so no file ships without its licence or copyright notice"
 ```
 
 ## Examples

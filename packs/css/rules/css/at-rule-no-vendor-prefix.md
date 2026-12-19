@@ -18,6 +18,9 @@ At-rules a build tool prefixes, such as `@-webkit-keyframes`, are written withou
 
 ```snipe
 native: css/at-rule-no-vendor-prefix
+message:
+  why: "Prefixing is a build step; hand-written prefixes go stale and duplicate code"
+  after_fix: "The unprefixed at-rule replaces the vendor one, so every current browser applies it, not one engine"
 ```
 
 ## Examples

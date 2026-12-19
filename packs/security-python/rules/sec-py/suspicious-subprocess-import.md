@@ -17,6 +17,9 @@ since: 0.5.0
 
 ```snipe
 native: sec-py/suspicious-subprocess-import
+message:
+  why: "A subprocess call is where a command line is built from data, and the injection rules (`sec-py/no-shell`) only see the call. Listing the import points a reviewer at each module that can start a process (CWE-78)"
+  after_fix: "Every call passes a list of arguments without `shell=True`, so input can no longer inject shell commands"
 ```
 
 ## How to fix

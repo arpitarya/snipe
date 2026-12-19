@@ -14,6 +14,9 @@ The quantifier `{0,}` is written `*`.
 
 ```snipe
 native: js/regexp-prefer-star-quantifier
+message:
+  why: "It is the usual form"
+  after_fix: "`{0,}` is written `*`; what matches does not change"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ No two `<map>` elements share a `name`.
 
 ```snipe
 native: html/map-dup-name
+message:
+  why: "An image's `usemap` picks one by name, so the other map is unreachable"
+  after_fix: "Each image map has its own name, so every `usemap` reaches the map it means"
 ```
 
 ## How to fix

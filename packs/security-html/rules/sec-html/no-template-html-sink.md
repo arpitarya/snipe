@@ -16,6 +16,9 @@ A template does not bind a value as HTML: Angular `[innerHTML]` and `[outerHTML]
 
 ```snipe
 native: sec-html/no-template-html-sink
+message:
+  why: "The value is written into the page as markup, so any part of it a user controls is cross-site scripting"
+  after_fix: "The binding writes text, so a value can no longer inject markup or script"
 ```
 
 ## How to fix

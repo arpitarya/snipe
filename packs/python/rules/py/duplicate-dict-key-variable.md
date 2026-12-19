@@ -15,6 +15,9 @@ A dict literal uses the same variable as a key at most once.
 
 ```snipe
 native: py/duplicate-dict-key-variable
+message:
+  why: "Both entries have the same key at run time, so only the last value is kept"
+  after_fix: "The key appears once, so the dict holds the value meant instead of the last one written"
 ```
 
 ## How to fix

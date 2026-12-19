@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/block-no-redundant-nesting
+message:
+  why: "The nesting adds a level and nothing else"
+  after_fix: "The block that only held one nested block is merged into it; the output does not change"
 ```
 
 ## Examples

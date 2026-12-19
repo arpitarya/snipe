@@ -16,6 +16,9 @@ A plain generator function (not itself decorated with `@contextmanager`) yields,
 
 ```snipe
 native: py/contextmanager-generator-missing-cleanup
+message:
+  why: "If the consumer stops before the generator ends, Python raises `GeneratorExit` at the `yield`, the context manager's code after its own `yield` never runs, and the resource stays acquired"
+  after_fix: "The `yield` is wrapped in `try`/`finally`, so the cleanup runs even when the generator is closed early"
 ```
 
 ## How to fix

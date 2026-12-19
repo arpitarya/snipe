@@ -19,6 +19,9 @@ default; the `prefixes` option changes the list).
 
 ```snipe
 native: stencil/ban-prefix
+message:
+  why: "Reserved prefixes may clash with Stencil's own elements"
+  after_fix: "The tag uses the project's own prefix, so it can no longer clash with a standard or vendor element"
 ```
 
 ## How to fix

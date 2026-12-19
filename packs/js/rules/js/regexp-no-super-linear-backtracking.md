@@ -15,6 +15,9 @@ A repeated group can't match the same text in many ways: `(?:\w|\d)*` (alternati
 
 ```snipe
 native: js/regexp-no-super-linear-backtracking
+message:
+  why: "A failing match on a long input can take exponential time — a denial of service"
+  after_fix: "The overlapping alternatives no longer overlap, so a crafted input can no longer make the match take exponential time"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A function's parameters, destructured ones included, all have different names.
 
 ```snipe
 native: js/no-dupe-args
+message:
+  why: "The later parameter silently hides the earlier one, so one argument can never be read"
+  after_fix: "Each parameter has its own name, so the body reads the argument it means instead of the last one"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: js/regexp-no-useless-two-nums-quantifier
+message:
+  why: "One number says it"
+  after_fix: "`{n,n}` is written `{n}`; what matches does not change"
 ```
 
 ## Examples

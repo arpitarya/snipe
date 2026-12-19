@@ -125,6 +125,7 @@ Real repos mix a JS/TS front end, Python services, config files and docs. A lint
 - **Built 2026-12-16.** `crates/snipe-cli/tests/laws.rs` gained the L12 and L13 cases; no language was added or removed. (W-200, W-202, 2026-12-16)
 
 - **Built 2026-12-18.** The `fixtures/l3` rules carry the three parts of [L12](0014_LAW-12-every-message-explains-itself.md); no language was added or removed. (W-201, 2026-12-18)
+- **Built 2026-12-19.** The text-config test's native rule fixture carries `why`/`after_fix` of [L12](0014_LAW-12-every-message-explains-itself.md); no language was added or removed. (W-201, 2026-12-19)
 
 ### Alternatives considered
 

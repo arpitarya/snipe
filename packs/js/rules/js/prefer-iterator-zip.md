@@ -15,6 +15,9 @@ A `for` loop with a block body, a `let` index starting at `0`, stepped by one (`
 
 ```snipe
 native: js/prefer-iterator-zip
+message:
+  why: "Reading several arrays at one index says \"walk them together\" in a way the reader has to reconstruct; `Iterator.zip` says it and stops at the shortest by itself. No engine ships it yet, so check the runtime before applying the suggestion"
+  after_fix: "`Iterator.zip()` walks the arrays together, so no index can drift out of step"
 ```
 
 ## Examples

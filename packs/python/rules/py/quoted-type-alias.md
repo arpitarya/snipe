@@ -16,6 +16,9 @@ A string in the value of a type alias is a forward reference that is not needed,
 
 ```snipe
 native: py/quoted-type-alias
+message:
+  why: "A quoted alias is a string that every reader and every tool has to parse again, and a runtime library that reads the alias sees a string where the type was meant"
+  after_fix: "The quotes are gone from the alias; the type stays the same"
 ```
 
 ## Examples

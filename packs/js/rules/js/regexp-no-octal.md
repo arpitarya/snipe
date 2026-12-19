@@ -15,6 +15,9 @@ A pattern doesn't use an octal escape such as `\07`; `\0` alone is allowed.
 
 ```snipe
 native: js/regexp-no-octal
+message:
+  why: "It reads like a backreference"
+  after_fix: "The octal escape is a hexadecimal escape or a fixed backreference, so the pattern means one thing"
 ```
 
 ## How to fix

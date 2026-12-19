@@ -23,6 +23,9 @@ In `snipe.toml`, under `[rules]`: `"js/comment-regex" = { severity = "error", op
 
 ```snipe
 native: js/comment-regex
+message:
+  why: "A team keeps some words out of comments (`FIXME`, a ticket-less `HACK`, a person's name) or requires a form; the project's pattern says which"
+  after_fix: "The comment no longer matches the project's pattern, because what it said is done or reworded"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ Under the `v` flag, `[a&&[^b]]` is `[a--[b]]`, `[a--[^b]]` is `[a&&[b]]`, and `[
 
 ```snipe
 native: js/regexp-simplify-set-operations
+message:
+  why: "Fewer negations are easier to read"
+  after_fix: "The set operation is in its simplest form; what matches does not change"
 ```
 
 ## Examples

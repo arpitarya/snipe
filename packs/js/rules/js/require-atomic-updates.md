@@ -17,6 +17,9 @@ An assignment inside an `async` or generator function that stores into a variabl
 
 ```snipe
 native: js/require-atomic-updates
+message:
+  why: "Between the read and the write another call can run and change the value, and the write then undoes it: an update lost without an error"
+  after_fix: "The value is read after the `await`, so the assignment no longer overwrites a change made while the code waited"
 ```
 
 ## How to fix

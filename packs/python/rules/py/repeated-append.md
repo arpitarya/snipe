@@ -15,6 +15,9 @@ Two or more `xs.append(a)` statements in a row on a name bound once to a list (a
 
 ```snipe
 native: py/repeated-append
+message:
+  why: "One call says what the statements say together, and the list is grown once"
+  after_fix: "The consecutive appends are one `extend`; the list holds the same items"
 ```
 
 ## Examples

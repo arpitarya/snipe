@@ -16,6 +16,9 @@ An exception a function raises (`raise Name`, `raise Name(...)`, or a bare `rais
 
 ```snipe
 native: py/docstring-missing-exception
+message:
+  why: "Callers read the docstring to learn what they must handle"
+  after_fix: "The raised exception is documented, so callers know to handle it"
 ```
 
 ## How to fix

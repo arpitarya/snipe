@@ -16,6 +16,9 @@ An `except` clause names exception classes (or tuples of them), not literals or 
 
 ```snipe
 native: py/except-with-non-exception-classes
+message:
+  why: "Catching anything else raises `TypeError` the moment an exception reaches the handler"
+  after_fix: "The handler names exception classes, so it no longer raises `TypeError` when an exception reaches it"
 ```
 
 ## How to fix

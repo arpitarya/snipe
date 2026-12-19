@@ -18,6 +18,9 @@ A media feature named in `list` uses only its listed units: `{ "min-width": ["em
 
 ```snipe
 native: css/media-feature-name-unit-allowed-list
+message:
+  why: "Breakpoints in one unit compare easily"
+  after_fix: "The media feature's value uses a unit the project allows, as its configuration asks"
 ```
 
 ## How to fix

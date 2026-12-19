@@ -20,6 +20,9 @@ With `allow_external`, `allow_relative` or `allow_absolute` set to `false`, link
 
 ```snipe
 native: html/allowed-links
+message:
+  why: "A site served from several paths needs relative links, or none"
+  after_fix: "The address uses a form the project allows, as its configuration asks"
 ```
 
 ## How to fix

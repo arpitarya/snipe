@@ -17,6 +17,9 @@ A function with a `return` statement that returns a value (not a bare `return` o
 
 ```snipe
 native: py/missing-return-doc
+message:
+  why: "A caller reads the docstring to learn what comes back"
+  after_fix: "The returned value is documented, so callers know what they get"
 ```
 
 ## How to fix

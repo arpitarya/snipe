@@ -18,6 +18,9 @@ Blocks nest at most `max` deep (4 by default; Pylint's `too-many-nested-blocks` 
 
 ```snipe
 native: py/max-depth
+message:
+  why: "Every level of nesting is another condition a reader must keep in mind to know when a line runs. Deep nesting is also where the bug lives: the `else` that belongs to the wrong `if`"
+  after_fix: "The nesting is flattened below the limit, so the code's main path reads from top to bottom"
 ```
 
 ## How to fix

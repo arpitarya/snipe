@@ -16,6 +16,9 @@ Unpacking a tuple, list or set literal into a different number of targets — `a
 
 ```snipe
 native: py/unbalanced-tuple-unpacking
+message:
+  why: "The assignment always raises `ValueError`"
+  after_fix: "The unpacking has as many targets as values, so it no longer raises `ValueError`"
 ```
 
 ## How to fix

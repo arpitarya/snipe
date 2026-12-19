@@ -18,6 +18,9 @@ The document's headings follow `headings`, a list such as `["# Title", "## Usage
 
 ```snipe
 native: md/required-headings
+message:
+  why: "A set of documents keeps one structure"
+  after_fix: "The document follows the required outline, so readers and tools find each section where they expect it"
 ```
 
 ## How to fix

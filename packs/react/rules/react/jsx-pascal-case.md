@@ -15,6 +15,9 @@ A component named in JSX is PascalCase: no underscores (`<User_Card>`) and not a
 
 ```snipe
 native: react/jsx-pascal-case
+message:
+  why: "JSX reads a capitalised name as a component; one casing for all of them keeps imports and file names predictable"
+  after_fix: "The component's name is PascalCase, everywhere it is used, so JSX treats it as a component, not an HTML tag"
 ```
 
 ## How to fix

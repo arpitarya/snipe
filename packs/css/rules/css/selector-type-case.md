@@ -14,6 +14,9 @@ A type selector is written in lower case; SVG's camel-case element names keep th
 
 ```snipe
 native: css/selector-type-case
+message:
+  why: "HTML element names are case-insensitive; one case reads alike"
+  after_fix: "The type selector is in lower case; what it matches does not change"
 ```
 
 ## Examples

@@ -19,6 +19,9 @@ is a local binding that shadows the global (`Math` as a parameter).
 
 ```snipe
 native: react/purity
+message:
+  why: "React may render a component any number of times and expects the same output for the same props and state; a value that changes on every call makes the output change on every render and breaks hydration"
+  after_fix: "The impure call moves out of render, so the component gives the same output for the same input"
 ```
 
 ## How to fix

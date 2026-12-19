@@ -17,6 +17,9 @@ A comment on a line of its own, or a line of a string statement (a docstring), i
 
 ```snipe
 native: py/doc-line-too-long
+message:
+  why: "Prose is read in a narrow column; code line length is the formatter's business, but a long comment is the author's"
+  after_fix: "The line is wrapped under the limit, so it reads without scrolling"
 ```
 
 ## How to fix

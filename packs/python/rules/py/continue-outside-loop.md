@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/continue-outside-loop
+message:
+  why: "Outside a loop it is a `SyntaxError`"
+  after_fix: "The `continue` is inside a loop, so the module compiles"
 ```
 
 ## How to fix

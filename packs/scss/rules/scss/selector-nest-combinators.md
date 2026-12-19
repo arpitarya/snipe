@@ -15,6 +15,9 @@ A selector of two compounds is written nested: `.a > .b {}` is `.a { > .b {} }`.
 
 ```snipe
 native: scss/selector-nest-combinators
+message:
+  why: "The nesting shows the relation"
+  after_fix: "The combinator is written by nesting, as the project writes selectors; the output does not change"
 ```
 
 ## How to fix

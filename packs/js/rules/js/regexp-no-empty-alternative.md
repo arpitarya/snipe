@@ -15,6 +15,9 @@ A disjunction has no empty alternative: `(?:a|b|)` is written `(?:a|b)?`.
 
 ```snipe
 native: js/regexp-no-empty-alternative
+message:
+  why: "An empty alternative is easy to miss and is often a stray `|`"
+  after_fix: "The empty alternative is an optional group or gone, so what may be left out is plain to see"
 ```
 
 ## How to fix

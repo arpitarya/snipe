@@ -28,6 +28,9 @@ In `snipe.toml`, under `[rules]`: `"js/consistent-function-style" = { severity =
 
 ```snipe
 native: js/consistent-function-style
+message:
+  why: "One syntax for one kind of function lets a reader tell a declared function from a callback at a glance"
+  after_fix: "The function uses the syntax its role asks for, so the codebase reads one way"
 ```
 
 ## Examples

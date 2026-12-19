@@ -15,6 +15,9 @@ A parameter of a named function (or of a method called as `this.name(…)`) whos
 
 ```snipe
 native: js/no-parameters-only-used-in-recursion
+message:
+  why: "The value goes around the recursion and nothing ever looks at it, so the parameter does no work and the callers pay to compute it"
+  after_fix: "The parameter that only went round the recursion is gone, from the signature and every call"
 ```
 
 ## Examples

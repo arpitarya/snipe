@@ -21,6 +21,9 @@ touched for Mutations"; "Removed `keepPreviousData` in favor of `placeholderData
 
 ```snipe
 native: tanstack-query/no-removed-v4-options
+message:
+  why: "v5 removed these options and ignores them, so the code they hold never runs. *Migrating to TanStack Query v5: \"`onSuccess`, `onError` and `onSettled` have been removed from Queries"
+  after_fix: "The option v5 removed is gone and its work moved, so the query no longer passes an option that is ignored"
 ```
 
 ## How to fix

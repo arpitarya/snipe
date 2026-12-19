@@ -16,6 +16,9 @@ A comment is written in one of the `types` the project allows — by default `si
 
 ```snipe
 native: js/comment-type
+message:
+  why: "One comment style per codebase is read faster, and a block comment that holds no code is a line comment in a longer coat"
+  after_fix: "The comment uses the allowed comment type; nothing the code does changes"
 ```
 
 ## Examples

@@ -17,6 +17,9 @@ slip.
 
 ```snipe
 native: ts/no-duplicate-enum-values
+message:
+  why: "Two members with one value are indistinguishable at run time, which is usually a copy-paste slip"
+  after_fix: "Each enum member has its own value, so members are no longer equal by accident"
 ```
 
 ## How to fix

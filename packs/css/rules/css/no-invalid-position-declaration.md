@@ -16,6 +16,9 @@ A declaration sits inside a style rule, in an at-rule nested inside one, or in a
 
 ```snipe
 native: css/no-invalid-position-declaration
+message:
+  why: "A declaration with no rule around it applies to nothing; the browser drops it"
+  after_fix: "The declaration sits inside a style rule, so it applies to the elements it was meant for instead of being dropped"
 ```
 
 ## How to fix

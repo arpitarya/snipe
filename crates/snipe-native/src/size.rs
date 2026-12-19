@@ -352,7 +352,7 @@ fn file_lines(rule: &Size, root: Node<'_>, ctx: &NativeContext<'_>, out: &mut Ve
     let (start, end) = line_span(ctx.source, row);
     let note = skips.note();
     let note = if note.is_empty() { String::new() } else { format!("; {note}") };
-    out.push(NativeFinding { start, end, message: format!("{total} lines (max {max}{note})"), edits: Vec::new() });
+    out.push(NativeFinding { start, end, message: format!("{total} lines (max {max}{note}); line {} `{}` is the first past it", row + 1, ctx.source[start..end].trim().chars().take(60).collect::<String>()), edits: Vec::new() });
 }
 
 /// The bytes of line `row` without its indent and line break.
@@ -1055,11 +1055,11 @@ mod tests {
         let src = "a();\n\n// c\n/* x\n y */\nb();\nc(); // t\n";
         assert!(js(&JS_FILE, src, json!({ "max": 3 })).is_empty());
         let f = js(&JS_FILE, src, json!({ "max": 2 }));
-        assert_eq!(messages(&f), ["3 lines (max 2; blank lines and comments not counted)"]);
+        assert_eq!(messages(&f), ["3 lines (max 2; blank lines and comments not counted); line 7 `c(); // t` is the first past it"]);
         // reported at the first line over the limit: `c();`
         assert_eq!(&src[f[0].start..f[0].end], "c(); // t");
         let f = js(&JS_FILE, src, json!({ "max": 5, "skip_blank_lines": false, "skip_comments": false }));
-        assert_eq!(messages(&f), ["7 lines (max 5)"]);
+        assert_eq!(messages(&f), ["7 lines (max 5); line 6 `b();` is the first past it"]);
         assert_eq!(&src[f[0].start..f[0].end], "b();");
     }
 
@@ -1067,7 +1067,7 @@ mod tests {
     fn file_lines_jsx_comment_and_imports() {
         let src = "import a from 'a';\nimport b from 'b';\nx = <div>\n  {/* hi */}\n</div>;\n";
         let f = run(&JS_FILE, Language::Jsx, "a.jsx", src, json!({ "max": 2 }));
-        assert_eq!(messages(&f), ["4 lines (max 2; blank lines and comments not counted)"]);
+        assert_eq!(messages(&f), ["4 lines (max 2; blank lines and comments not counted); line 3 `x = <div>` is the first past it"]);
         let f = run(&JS_FILE, Language::Jsx, "a.jsx", src, json!({ "max": 2, "skip_imports": true }));
         assert!(f.is_empty(), "{f:?}");
     }
@@ -1077,9 +1077,9 @@ mod tests {
         let src = "\"\"\"Module\ndoc\"\"\"\nimport os\n\ndef f():\n    \"\"\"d\"\"\"\n    return 1\n";
         assert!(py(&PY_FILE, src, json!({ "max": 6 })).is_empty());
         let f = py(&PY_FILE, src, json!({ "max": 5 }));
-        assert_eq!(messages(&f), ["6 lines (max 5; blank lines and comments not counted)"]);
+        assert_eq!(messages(&f), ["6 lines (max 5; blank lines and comments not counted); line 7 `return 1` is the first past it"]);
         let f = py(&PY_FILE, src, json!({ "max": 2, "skip_docstrings": true }));
-        assert_eq!(messages(&f), ["3 lines (max 2; blank lines, comments and docstrings not counted)"]);
+        assert_eq!(messages(&f), ["3 lines (max 2; blank lines, comments and docstrings not counted); line 7 `return 1` is the first past it"]);
     }
 
     #[test]

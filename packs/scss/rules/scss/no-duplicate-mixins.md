@@ -16,6 +16,9 @@ A mixin is defined once per scope.
 
 ```snipe
 native: scss/no-duplicate-mixins
+message:
+  why: "The later definition replaces the earlier one; every `@include` before it silently gets the other body"
+  after_fix: "The mixin is defined once, so `@include` gets the one meant instead of the last one"
 ```
 
 ## How to fix

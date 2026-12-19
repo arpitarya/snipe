@@ -16,6 +16,9 @@ A type annotation written as a string parses as a Python expression.
 
 ```snipe
 native: py/forward-annotation-syntax-error
+message:
+  why: "Type checkers and `typing.get_type_hints()` fail on an annotation they can't parse"
+  after_fix: "The string annotation parses, so type checkers and `get_type_hints` can read it"
 ```
 
 ## How to fix

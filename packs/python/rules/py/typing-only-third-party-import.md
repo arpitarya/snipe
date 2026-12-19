@@ -15,6 +15,9 @@ An import of a module that is not the standard library's and not the project's o
 
 ```snipe
 native: py/typing-only-third-party-import
+message:
+  why: "An import used only to describe types is paid for at start-up and can make an import cycle; under `TYPE_CHECKING` only the type checker reads it"
+  after_fix: "The import used only in annotations moves under `TYPE_CHECKING`, so the package is not loaded at run time"
 ```
 
 ## Examples

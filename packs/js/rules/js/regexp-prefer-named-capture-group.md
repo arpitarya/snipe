@@ -16,6 +16,9 @@ A capturing group has a name: `(?<year>\d{4})`, not `(\d{4})`.
 
 ```snipe
 native: js/regexp-prefer-named-capture-group
+message:
+  why: "A name says what the group holds; a number doesn't"
+  after_fix: "The group is named and read by name, so adding a group no longer shifts what each number means"
 ```
 
 ## How to fix

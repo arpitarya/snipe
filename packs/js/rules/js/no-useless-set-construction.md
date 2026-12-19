@@ -15,6 +15,9 @@ The set-algebra methods (`union`, `intersection`, `difference`, `symmetricDiffer
 
 ```snipe
 native: js/no-useless-set-construction
+message:
+  why: "Each extra `Set` copies every element for nothing; the method already reads the collection it is given"
+  after_fix: "The collection is passed as it is, so no `Set` is built for nothing"
 ```
 
 ## Examples

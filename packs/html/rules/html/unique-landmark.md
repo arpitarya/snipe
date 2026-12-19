@@ -17,6 +17,9 @@ When a landmark appears more than once (two `<nav>`, two `<aside>`, …), each h
 
 ```snipe
 native: html/unique-landmark
+message:
+  why: "Screen-reader users jump between landmarks by name; two unnamed `<nav>` are indistinguishable"
+  after_fix: "Each repeated landmark has its own name, so screen-reader users can tell them apart"
 ```
 
 ## How to fix

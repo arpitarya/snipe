@@ -15,6 +15,9 @@ A string literal (or implicit concatenation of literals) split by a call to `spl
 
 ```snipe
 native: py/split-static-string
+message:
+  why: "A list literal is plainer than a method call that always produces the same list"
+  after_fix: "The split is a list literal; the list stays the same"
 ```
 
 ## Examples

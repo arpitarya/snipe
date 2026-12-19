@@ -15,6 +15,9 @@ A class derived from `Protocol` whose name starts with one underscore is used in
 
 ```snipe
 native: py/unused-private-protocol
+message:
+  why: "A private protocol nothing refers to is dead code"
+  after_fix: "The unused private Protocol is gone"
 ```
 
 ## Examples

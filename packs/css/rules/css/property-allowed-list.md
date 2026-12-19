@@ -18,6 +18,9 @@ Every property is in the `list` option. With no option set, the rule does nothin
 
 ```snipe
 native: css/property-allowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "Only properties the project allows remain, as its configuration asks"
 ```
 
 ## How to fix

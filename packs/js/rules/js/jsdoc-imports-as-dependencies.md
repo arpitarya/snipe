@@ -16,6 +16,9 @@ A package named in an `import('pkg')` type inside a JSDoc tag is in the nearest 
 
 ```snipe
 native: js/jsdoc-imports-as-dependencies
+message:
+  why: "A type that points at a package the project does not depend on resolves on the author's machine and nowhere else"
+  after_fix: "The package named in the type is a dependency, so the type resolves on a clean install"
 ```
 
 ## How to fix

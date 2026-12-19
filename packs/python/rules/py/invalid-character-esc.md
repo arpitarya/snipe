@@ -14,6 +14,9 @@ A literal ESC character (U+001B) inside a string or an f-string's text is writte
 
 ```snipe
 native: py/invalid-character-esc
+message:
+  why: "The character is invisible in an editor and a diff, and some tools stop at it; the escape shows what the string holds"
+  after_fix: "The ESC character is written `\\x1b`, so readers can see it is there"
 ```
 
 ## Examples

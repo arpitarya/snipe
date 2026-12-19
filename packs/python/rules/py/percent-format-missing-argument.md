@@ -16,6 +16,9 @@ A dict literal formatted into a `%` string has a key for every named placeholder
 
 ```snipe
 native: py/percent-format-missing-argument
+message:
+  why: "A missing key raises `KeyError` when the string is formatted"
+  after_fix: "Each named placeholder has its key, so `%` no longer raises `KeyError`"
 ```
 
 ## How to fix

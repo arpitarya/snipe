@@ -15,6 +15,9 @@ A group holds something: `(?:)` and `()` match only the empty string.
 
 ```snipe
 native: js/regexp-no-empty-group
+message:
+  why: "An empty group is noise or a forgotten edit"
+  after_fix: "The empty group is gone; what matches does not change"
 ```
 
 ## Examples

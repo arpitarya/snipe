@@ -16,6 +16,9 @@ A `raise` inside an `except` block that raises a new exception says `from err` o
 
 ```snipe
 native: py/raise-without-from-inside-except
+message:
+  why: "Without it, the traceback reads as if a second error happened while handling the first"
+  after_fix: "The `raise` says `from`, so the traceback shows the caught exception as the cause instead of an error during handling"
 ```
 
 ## How to fix

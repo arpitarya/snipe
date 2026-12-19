@@ -18,6 +18,9 @@ A selector holds at most `max` type selectors (2 by default).
 
 ```snipe
 native: css/selector-max-type
+message:
+  why: "A selector that specific is hard to override and ties the styles to the markup"
+  after_fix: "The element is selected by a class of its own, so the selector no longer depends on which tags the markup uses"
 ```
 
 ## How to fix

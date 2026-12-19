@@ -18,6 +18,9 @@ Every at-rule is in the `list` option. With no option set, the rule does nothing
 
 ```snipe
 native: css/at-rule-allowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "Only the at-rules the project allows remain in the stylesheet, as its configuration asks"
 ```
 
 ## How to fix

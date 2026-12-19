@@ -15,6 +15,9 @@ A property with a flow-relative equivalent uses it: `margin-left` is `margin-inl
 
 ```snipe
 native: css/property-layout-mappings
+message:
+  why: "The layout then follows the writing direction"
+  after_fix: "The flow-relative property replaces the physical one, so the layout follows the writing direction in right-to-left and vertical text"
 ```
 
 ## How to fix

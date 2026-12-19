@@ -18,6 +18,9 @@ Media queries use no media type the specifications deprecated: `tv`, `handheld`,
 
 ```snipe
 native: css/media-type-no-deprecated
+message:
+  why: "Deprecated media types match nothing, so the block never applies"
+  after_fix: "A current media type replaces the deprecated one, so the query keeps matching the devices it was meant for"
 ```
 
 ## How to fix

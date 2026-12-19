@@ -14,6 +14,9 @@ A `$variable` in a `@keyframes`, `@counter-style` or `@supports` prelude is inte
 
 ```snipe
 native: scss/dollar-variable-no-missing-interpolation
+message:
+  why: "Without it, Sass writes the variable's name, not its value"
+  after_fix: "The variable in the at-rule's name is interpolated, so Sass inserts its value instead of the literal name"
 ```
 
 ## Examples

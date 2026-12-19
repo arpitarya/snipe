@@ -19,6 +19,9 @@ The docstring of a property does not start with `return`, `returns`, `get`, `get
 
 ```snipe
 native: py/property-docstring-starts-with-verb
+message:
+  why: "The Google Python style guide asks that a property's docstring read like an attribute's (`\"\"\"The Bigtable path.\"\"\"`), not like a function's (`\"\"\"Returns the Bigtable path.\"\"\"`), because the property is used as a value"
+  after_fix: "The docstring names the value, so it reads as what the property is"
 ```
 
 ## How to fix

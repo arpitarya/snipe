@@ -14,6 +14,9 @@ Division is written `math.div($a, $b)`, not `$a / $b`. A `/` that Sass treats as
 
 ```snipe
 native: scss/no-slash-division
+message:
+  why: "Dart Sass deprecates `/` as division and removes it in 3.0; the slash is ambiguous with CSS separators"
+  after_fix: "`math.div()` replaces `/`, so the division keeps working when Sass removes slash division"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ In a complete `if / else if / else` chain whose branches are blocks, statements 
 
 ```snipe
 native: js/prefer-hoisting-branch-code
+message:
+  why: "Code repeated in every branch is not conditional; written once it can't drift apart"
+  after_fix: "The statements every branch repeats move out of the branches, so they run once and the branches show only what differs"
 ```
 
 ## Examples

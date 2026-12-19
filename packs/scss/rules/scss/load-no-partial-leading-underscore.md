@@ -14,6 +14,9 @@ since: 0.3.0
 
 ```snipe
 native: scss/load-no-partial-leading-underscore
+message:
+  why: "Sass finds `_colors.scss` from `\"colors\"`; the underscore in the path is noise, and a file renamed to drop it breaks every load"
+  after_fix: "The partial is loaded without its leading underscore; the same file loads"
 ```
 
 ## Examples

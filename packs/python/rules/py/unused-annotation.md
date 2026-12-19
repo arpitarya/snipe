@@ -16,6 +16,9 @@ A local variable annotated without a value (`x: int`) is used somewhere in the f
 
 ```snipe
 native: py/unused-annotation
+message:
+  why: "A local annotation that nothing uses declares nothing; local annotations aren't even evaluated"
+  after_fix: "The annotated local nothing uses is gone"
 ```
 
 ## Examples

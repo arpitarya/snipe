@@ -15,6 +15,9 @@ A comment in SCSS is written `//`, not `/* */` (which Sass copies into the CSS);
 
 ```snipe
 native: scss/comment-no-loud
+message:
+  why: "Notes for authors don't belong in the shipped stylesheet"
+  after_fix: "The comment is a silent `//` comment, so it no longer ships in the compiled CSS"
 ```
 
 ## How to fix

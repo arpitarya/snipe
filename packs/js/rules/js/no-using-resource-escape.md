@@ -16,6 +16,9 @@ A resource declared with `using` or `await using` is disposed when its scope exi
 
 ```snipe
 native: js/no-using-resource-escape
+message:
+  why: "The disposer has run by the time the caller sees the resource: a file handle closed, a connection released"
+  after_fix: "The resource stays in the scope that disposes it, so nothing uses it after it is closed"
 ```
 
 ## How to fix

@@ -14,6 +14,9 @@ A section header of a docstring has a blank line above it. The fix adds one. The
 
 ```snipe
 native: py/no-blank-line-before-section
+message:
+  why: "The blank line separates the section from the paragraph or section above"
+  after_fix: "A blank line comes before the section; the docstring says the same"
 ```
 
 ## Examples

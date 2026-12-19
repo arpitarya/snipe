@@ -17,6 +17,9 @@ around ordinary work — parsing, a computation — is fine.
 
 ```snipe
 native: react/error-boundaries
+message:
+  why: "Returning JSX only describes the children; React renders them later, outside the `try`, so what they throw is never caught there. `use` suspends by throwing, and only an Error Boundary (or Suspense) handles what it throws"
+  after_fix: "An Error Boundary catches errors in children, so a render error shows the fallback instead of escaping the `try`"
 ```
 
 ## How to fix

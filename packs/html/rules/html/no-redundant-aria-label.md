@@ -15,6 +15,9 @@ A form control doesn't have an `aria-label` equal to the text of its `<label for
 
 ```snipe
 native: html/no-redundant-aria-label
+message:
+  why: "The label already names the control; the copy drifts out of date when only the visible label is edited"
+  after_fix: "The `aria-label` that repeated the label is gone, so the name is announced once"
 ```
 
 ## Examples

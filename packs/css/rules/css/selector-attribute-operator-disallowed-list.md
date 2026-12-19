@@ -18,6 +18,9 @@ No attribute operator named in the `list` option is used. With no option set, th
 
 ```snipe
 native: css/selector-attribute-operator-disallowed-list
+message:
+  why: "A project keeps to the subset of CSS it has agreed on"
+  after_fix: "The attribute selector no longer uses the disallowed operator, as the project's configuration asks"
 ```
 
 ## How to fix

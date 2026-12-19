@@ -16,6 +16,9 @@ A regular expression used only to test, search or replace with a fixed string ha
 
 ```snipe
 native: js/regexp-no-unused-capturing-group
+message:
+  why: "The group costs and suggests the capture matters"
+  after_fix: "The group whose capture nothing reads is non-capturing, so the captures that remain are the ones used"
 ```
 
 ## Examples

@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/no-explicit-stacklevel
+message:
+  why: "The default `stacklevel=1` points the warning at the line inside your library, not at the caller who needs to change"
+  after_fix: "`stacklevel` is set, so the warning points at the caller's line instead of the library's"
 ```
 
 ## Examples

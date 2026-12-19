@@ -16,6 +16,9 @@ A loop body with more than one `break` or `continue` that leaves or restarts thi
 
 ```snipe
 native: js/too-many-break-or-continue-in-loop
+message:
+  why: "Each extra exit is another path the reader has to trace to know when the loop stops"
+  after_fix: "The loop has one exit, so how and when it ends is read in one place"
 ```
 
 ## How to fix

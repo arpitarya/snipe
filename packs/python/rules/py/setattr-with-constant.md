@@ -14,6 +14,9 @@ since: 0.1.0
 
 ```snipe
 native: py/setattr-with-constant
+message:
+  why: "`setattr` with a constant name is no safer than an assignment, only harder to read"
+  after_fix: "Plain assignment replaces `setattr` with a constant, so the attribute is checked and found by tools"
 ```
 
 ## Examples

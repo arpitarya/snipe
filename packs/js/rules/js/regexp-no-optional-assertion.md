@@ -14,6 +14,9 @@ An assertion isn't the whole of an optional group: `(?:\b)?` asserts nothing, si
 
 ```snipe
 native: js/regexp-no-optional-assertion
+message:
+  why: "The assertion looks like a check and isn't one"
+  after_fix: "The optional assertion is gone, since an optional assertion checks nothing"
 ```
 
 ## Examples

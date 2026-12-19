@@ -15,6 +15,9 @@ since: 0.1.0
 
 ```snipe
 native: py/raise-literal
+message:
+  why: "Raising a literal is a `TypeError` in Python 3"
+  after_fix: "An exception class is raised with the literal as its message, so the `raise` no longer fails with `TypeError`"
 ```
 
 ## How to fix

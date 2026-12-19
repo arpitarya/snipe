@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: py/too-many-positional-sub-patterns
+message:
+  why: "Python raises `TypeError: C() accepts N positional sub-patterns (M given)` when the `case` is reached"
+  after_fix: "The class pattern has no more positional sub-patterns than the class matches, so matching no longer raises `TypeError`"
 ```
 
 ## How to fix

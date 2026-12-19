@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/prefer-temporal-conversion
+message:
+  why: "The conversion method keeps every field, including the sub-millisecond ones and the calendar, that a rebuild by hand can drop"
+  after_fix: "The `Temporal` conversion method replaces the rebuilt value, so no field is lost or mistyped"
 ```
 
 ## Examples

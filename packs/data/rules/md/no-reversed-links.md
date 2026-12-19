@@ -14,6 +14,9 @@ Text written as `(text)[url]` is a link with its brackets swapped. Footnote refe
 
 ```snipe
 native: md/no-reversed-links
+message:
+  why: "The reversed form doesn't render as a link: readers see the brackets and the raw URL"
+  after_fix: "The link is written `[text](url)`, so it renders as a link instead of literal brackets"
 ```
 
 ## Examples

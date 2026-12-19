@@ -16,6 +16,9 @@ The document uses no element HTML has made obsolete: `<center>`, `<font>`, `<mar
 
 ```snipe
 native: html/deprecated
+message:
+  why: "Obsolete elements have no defined meaning, and some are rendered differently, or not at all, by current browsers"
+  after_fix: "The obsolete element is replaced by its current one or CSS, so the page no longer relies on behaviour browsers may drop"
 ```
 
 ## How to fix

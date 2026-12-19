@@ -14,6 +14,9 @@ A `\c` not followed by a letter is written `\\c`: without the `u` flag the backs
 
 ```snipe
 native: js/regexp-no-standalone-backslash
+message:
+  why: "It reads as a broken control escape"
+  after_fix: "The backslash is escaped, so the pattern means one thing under `u` and without it"
 ```
 
 ## Examples

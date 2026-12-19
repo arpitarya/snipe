@@ -17,6 +17,9 @@ A link with `href` has text that says where it goes: content, an image with `alt
 
 ```snipe
 native: html/link-text
+message:
+  why: "Screen readers announce a link by its text; without it the user hears only \"link\""
+  after_fix: "The link has text or a name, so screen readers announce where it goes"
 ```
 
 ## How to fix

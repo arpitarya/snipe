@@ -16,6 +16,9 @@ A function with two or more `return`s, all with a value, that cannot fall off it
 
 ```snipe
 native: js/no-invariant-returns
+message:
+  why: "A return value that never varies carries no information, and callers that test it are dead code"
+  after_fix: "The function returns what varies, or nothing, so callers no longer branch on a value that never changes"
 ```
 
 ## How to fix

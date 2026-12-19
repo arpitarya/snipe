@@ -14,6 +14,9 @@ A `class` attribute lists each class once.
 
 ```snipe
 native: html/no-dup-class
+message:
+  why: "The repeat does nothing, and suggests a merge went wrong"
+  after_fix: "The class is listed once; nothing rendered changes"
 ```
 
 ## Examples

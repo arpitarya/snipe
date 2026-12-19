@@ -15,6 +15,9 @@ Types are compared with `is` / `is not`, or checked with `isinstance()`, not wit
 
 ```snipe
 native: py/type-comparison
+message:
+  why: "`type(x) == T` ignores subclasses and can be fooled by a metaclass's `__eq__`"
+  after_fix: "`isinstance` or `is` replaces `==` on types, so subclasses are handled as meant"
 ```
 
 ## How to fix

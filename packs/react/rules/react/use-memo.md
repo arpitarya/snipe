@@ -19,6 +19,9 @@ whose result is thrown away.
 
 ```snipe
 native: react/use-memo
+message:
+  why: "`useMemo` caches the value its callback returns, calling it with no arguments: an `async` callback caches a promise, a parameter is always `undefined`, and a callback that returns nothing is a side effect in render, which belongs in `useEffect`"
+  after_fix: "`useMemo` computes and returns a value, and side effects live in an effect, so the memo means what it says"
 ```
 
 ## How to fix

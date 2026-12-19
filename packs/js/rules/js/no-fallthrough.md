@@ -16,6 +16,9 @@ through` before the next case.
 
 ```snipe
 native: js/no-fallthrough
+message:
+  why: "Falling through is easy to do by accident and hard to see in review"
+  after_fix: "The case ends with `break` or says it falls through on purpose, so the next case's code no longer runs by accident"
 ```
 
 ## How to fix

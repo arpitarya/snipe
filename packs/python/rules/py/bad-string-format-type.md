@@ -16,6 +16,9 @@ since: 0.5.0
 
 ```snipe
 native: py/bad-string-format-type
+message:
+  why: "Python raises `TypeError: %d format: a real number is required, not str`"
+  after_fix: "The conversion matches its argument, so formatting no longer raises `TypeError`"
 ```
 
 ## How to fix

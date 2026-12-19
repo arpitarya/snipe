@@ -15,6 +15,9 @@ since: 0.5.0
 
 ```snipe
 native: js/prefer-iterator-to-array-at-end
+message:
+  why: "Iterator helpers are lazy: calling `.toArray()` first builds a temporary array and moves the rest of the chain onto `Array`"
+  after_fix: "`.toArray()` moves to the end of the chain, so the helpers before it stay lazy"
 ```
 
 ## Examples

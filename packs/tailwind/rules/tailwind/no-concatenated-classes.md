@@ -15,6 +15,9 @@ A class list is not built with `+`. Write one template literal, or pass the part
 
 ```snipe
 native: tailwind/no-concatenated-classes
+message:
+  why: "`+` hides where the spaces go — `\"p-4\" + size` glues two classes into one — and neither the sorter nor the other rules can read the parts"
+  after_fix: "The classes are one string or template, so Tailwind's scanner sees every class and generates it"
 ```
 
 ## How to fix

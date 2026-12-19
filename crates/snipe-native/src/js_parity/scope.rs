@@ -1265,7 +1265,7 @@ srule!(PreferGetOrInsertComputed, "js/prefer-get-or-insert-computed", &["call_ex
         edits.push(TextEdit::new(prop.start_byte(), prop.end_byte(), "getOrInsertComputed"));
         edits.push(TextEdit::new(value.start_byte(), value.end_byte(), body));
     }
-    out.push(finding(value, "`getOrInsert()` evaluates this value even when the key is present: use `getOrInsertComputed()` with a callback", edits));
+    out.push(finding(value, format!("`getOrInsert()` evaluates `{}` even when the key is present: use `getOrInsertComputed()` with a callback", text(value, src)), edits));
 });
 
 // ---- unicorn: no-top-level-side-effects -------------------------------------

@@ -16,6 +16,9 @@ The first statement of a module, class or function isn't an f-string meant as it
 
 ```snipe
 native: py/f-string-docstring
+message:
+  why: "Python treats an f-string there as an expression, so `__doc__` stays empty"
+  after_fix: "The docstring is a plain string, so it is stored as the docstring instead of being thrown away"
 ```
 
 ## How to fix

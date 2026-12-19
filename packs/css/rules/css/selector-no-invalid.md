@@ -16,6 +16,9 @@ A selector parses: no unbalanced brackets, no empty selector in a list, no trail
 
 ```snipe
 native: css/selector-no-invalid
+message:
+  why: "An invalid selector drops the whole rule"
+  after_fix: "The selector is valid, so the browser applies the rule instead of dropping the whole selector list"
 ```
 
 ## How to fix

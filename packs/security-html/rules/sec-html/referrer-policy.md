@@ -15,6 +15,9 @@ A `referrerpolicy` attribute or `<meta name="referrer">` is not `unsafe-url` or 
 
 ```snipe
 native: sec-html/referrer-policy
+message:
+  why: "Both send the full URL of the page, query string included, to other sites, and a URL often holds a token or an identifier"
+  after_fix: "The policy no longer sends full URLs to other sites, so paths and query strings stay private"
 ```
 
 ## Examples

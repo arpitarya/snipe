@@ -16,6 +16,9 @@ Each exception named in a `Raises` section of a docstring is one the function bo
 
 ```snipe
 native: py/docstring-extraneous-exception
+message:
+  why: "An entry for an exception that is never raised misleads the caller into handling it"
+  after_fix: "The docstring lists only exceptions the function raises, so callers handle the ones that happen"
 ```
 
 ## How to fix

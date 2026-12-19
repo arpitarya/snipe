@@ -14,6 +14,9 @@ A range in a class covers at least three characters: `[a-a]` is `[a]`, `[a-b]` i
 
 ```snipe
 native: js/regexp-no-useless-range
+message:
+  why: "A tiny range hides two plain characters"
+  after_fix: "The one- or two-character range is listed; what matches does not change"
 ```
 
 ## Examples

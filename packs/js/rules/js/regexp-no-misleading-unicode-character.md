@@ -14,6 +14,9 @@ A quantifier doesn't follow a character built from several code points (an emoji
 
 ```snipe
 native: js/regexp-no-misleading-unicode-character
+message:
+  why: "`/👍🏻+/` repeats the skin tone, not the thumb"
+  after_fix: "The quantifier applies to the whole character, so it repeats what it shows"
 ```
 
 ## Examples

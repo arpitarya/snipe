@@ -16,6 +16,9 @@ A class that `extends` another class of the same file and defines only `get x` o
 
 ```snipe
 native: js/no-incomplete-accessor-override
+message:
+  why: "After `set v` alone, reading `v` on the subclass gives `undefined` instead of calling the inherited getter"
+  after_fix: "Both accessors are overridden, so reading or writing the property no longer falls through to `undefined`"
 ```
 
 ## How to fix

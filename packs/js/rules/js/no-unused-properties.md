@@ -15,6 +15,9 @@ A variable initialised once with an object literal and never reassigned, whose u
 
 ```snipe
 native: js/no-unused-properties
+message:
+  why: "A property nothing reads is dead data that still looks meaningful"
+  after_fix: "The property nothing reads is gone from the object"
 ```
 
 ## Examples

@@ -16,6 +16,9 @@ An inline `<script>` or a `<style>` has a `nonce` attribute.
 
 ```snipe
 native: html/require-csp-nonce
+message:
+  why: "A Content-Security-Policy with a nonce blocks those without one"
+  after_fix: "The inline script or style carries the response's nonce, so a strict Content Security Policy lets it run"
 ```
 
 ## How to fix

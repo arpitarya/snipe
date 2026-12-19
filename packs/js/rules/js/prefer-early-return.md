@@ -15,6 +15,9 @@ When a function's body ends with an `if` (no `else`) holding more than `maximumS
 
 ```snipe
 native: js/prefer-early-return
+message:
+  why: "A guard that returns early keeps the function's main path at one level of indentation"
+  after_fix: "An early `return` replaces the wrapping `if`, so the function's main path is one level less nested"
 ```
 
 ## Examples

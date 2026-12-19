@@ -18,6 +18,9 @@ Every name the module reads is bound in an enclosing scope, imported, or one of 
 
 ```snipe
 native: py/undefined-name
+message:
+  why: "An undefined name raises `NameError` when the line runs — usually a typo or a missing import"
+  after_fix: "The name is defined or imported, so the line no longer raises `NameError` when it runs"
 ```
 
 ## How to fix

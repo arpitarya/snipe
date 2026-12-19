@@ -30,6 +30,9 @@ limit: "412 lines (max 400; blank lines and comments not counted)".
 
 ```snipe
 native: html/max-lines
+message:
+  why: "A very long page is hard to read and review and usually holds parts that want their own component, partial or include. Neither html-validate nor HTMLHint has a rule for it, so these defaults are snipe's own. The `html/size` preset turns it on"
+  after_fix: "The page is split into partials below the limit, so each part is quicker to read and review"
 ```
 
 ## How to fix

@@ -16,6 +16,9 @@ A declaration block declares each custom property once.
 
 ```snipe
 native: css/declaration-block-no-duplicate-custom-properties
+message:
+  why: "Only the last declaration counts, so the earlier one is dead code or a mistake"
+  after_fix: "The custom property is declared once, so the block says plainly which value it has"
 ```
 
 ## How to fix

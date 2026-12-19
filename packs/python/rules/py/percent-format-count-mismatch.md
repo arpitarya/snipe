@@ -16,6 +16,9 @@ The tuple (or single literal) formatted into a `%` string has as many values as 
 
 ```snipe
 native: py/percent-format-count-mismatch
+message:
+  why: "Too few values raise `TypeError: not enough arguments`; too many raise `TypeError: not all arguments converted`"
+  after_fix: "Each placeholder has one value, so `%` no longer raises `TypeError`"
 ```
 
 ## How to fix

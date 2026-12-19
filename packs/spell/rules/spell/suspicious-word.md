@@ -15,6 +15,9 @@ An entry of `[spell] words` in the root `snipe.toml` is itself on the known-typo
 
 ```snipe
 native: spell/suspicious-word
+message:
+  why: "a word list grows by people pasting in whatever the checker flagged; one typo in it silences the check for the whole project"
+  after_fix: "The accepted word that hid a typo is corrected, or confirmed in the word list, so the list no longer hides mistakes"
 ```
 
 ## How to fix

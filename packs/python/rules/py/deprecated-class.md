@@ -21,6 +21,9 @@ A class that CPython's documentation deprecates, named in a `from module import 
 
 ```snipe
 native: py/deprecated-class
+message:
+  why: "A deprecated class warns when used and is removed in a later Python"
+  after_fix: "The deprecated class is replaced by its successor, so the code keeps working when Python removes it"
 ```
 
 ## How to fix

@@ -15,6 +15,9 @@ A file doesn't `@use`, `@forward` or `@import` the same URL twice.
 
 ```snipe
 native: scss/no-duplicate-load-rules
+message:
+  why: "The second load is a mistake: Sass refuses a repeated `@use`"
+  after_fix: "The module is loaded once, as Sass requires"
 ```
 
 ## How to fix

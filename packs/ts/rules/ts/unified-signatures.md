@@ -15,6 +15,9 @@ Two adjacent overloads don't differ in only one parameter's type (write a union)
 
 ```snipe
 native: ts/unified-signatures
+message:
+  why: "Fewer overloads are easier to call and to read"
+  after_fix: "One signature replaces the overloads, so callers see one way to call it"
 ```
 
 ## How to fix

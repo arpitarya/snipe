@@ -17,6 +17,9 @@ since: 0.5.0
 
 ```snipe
 native: deps/incomplete-scan
+message:
+  why: "A clean `deps/vulnerable` result means \"no source we read knows of one\"; when a source was not read, a clean result says less than it seems to"
+  after_fix: "Every advisory source has been read into the snapshot, so a vulnerability it lists is no longer missed"
 ```
 
 ## How to fix

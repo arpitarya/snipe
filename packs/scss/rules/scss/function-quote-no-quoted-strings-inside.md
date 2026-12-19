@@ -14,6 +14,9 @@ since: 0.5.0
 
 ```snipe
 native: scss/function-quote-no-quoted-strings-inside
+message:
+  why: "It does nothing"
+  after_fix: "The `quote()` around an already quoted string is gone; the output does not change"
 ```
 
 ## Examples

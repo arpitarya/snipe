@@ -17,6 +17,9 @@ A reference that comes, in source order, before the declaration it resolves to i
 
 ```snipe
 native: js/no-use-before-define
+message:
+  why: "A `let`, `const` or `class` read before its line throws; a hoisted `var` reads `undefined`; and code is easier to follow when names are defined first"
+  after_fix: "The declaration comes before its first use, so the code reads in order and no longer hits the temporal dead zone"
 ```
 
 ## How to fix

@@ -17,6 +17,9 @@ reads after the assignment.
 
 ```snipe
 native: js/no-useless-assignment
+message:
+  why: "A dead store is wasted work and usually means the code reads the wrong variable"
+  after_fix: "The value nothing reads is no longer stored, or is read where it was meant to be"
 ```
 
 ## How to fix

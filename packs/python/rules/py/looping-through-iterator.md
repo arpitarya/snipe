@@ -16,6 +16,9 @@ A `for` statement that is directly in the body of another loop iterates a name t
 
 ```snipe
 native: py/looping-through-iterator
+message:
+  why: "An iterator runs out. The second pass of the outer loop finds the inner loop empty"
+  after_fix: "The iterator is rebuilt for each pass or made a list, so the nested loop no longer sees it empty after the first pass"
 ```
 
 ## How to fix
