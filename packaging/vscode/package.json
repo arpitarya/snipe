@@ -128,11 +128,11 @@
     "test": "tsc -p . && node --test out/test/binary.test.js out/test/logging.test.js out/test/findings.test.js"
   },
   "dependencies": {
-    "vscode-languageclient": "9.0.1"
+    "vscode-languageclient": "12.0.0"
   },
   "devDependencies": {
-    "@types/node": "20.17.6",
-    "@types/vscode": "1.82.0",
-    "typescript": "5.6.3"
+    "@types/node": "26.6.12",
+    "@types/vscode": "1.150.0",
+    "typescript": "7.0.2"
   }
 }
