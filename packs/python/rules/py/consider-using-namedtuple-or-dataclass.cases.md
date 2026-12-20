@@ -10,7 +10,7 @@ MAPPING = {
 ```
 
 ```expect
-1:11 py/consider-using-namedtuple-or-dataclass
+1:1 py/consider-using-namedtuple-or-dataclass
 ```
 
 ### case: keys that are constants
@@ -28,7 +28,7 @@ MAPPING = {
 ```
 
 ```expect
-6:11 py/consider-using-namedtuple-or-dataclass
+6:1 py/consider-using-namedtuple-or-dataclass
 ```
 
 ### case: int keys
@@ -87,7 +87,7 @@ def func():
 ```
 
 ```expect
-5:22 py/consider-using-namedtuple-or-dataclass
+5:5 py/consider-using-namedtuple-or-dataclass
 ```
 
 ### case: lists of one length
@@ -100,7 +100,7 @@ MAPPING = {
 ```
 
 ```expect
-1:11 py/consider-using-namedtuple-or-dataclass
+1:1 py/consider-using-namedtuple-or-dataclass
 ```
 
 ### case: lists of different lengths and empty lists
@@ -130,7 +130,7 @@ MAPPING = {
 ```
 
 ```expect
-1:11 py/consider-using-namedtuple-or-dataclass
+1:1 py/consider-using-namedtuple-or-dataclass
 ```
 
 ### case: lists of dicts

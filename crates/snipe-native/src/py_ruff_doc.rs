@@ -455,7 +455,7 @@ fn closing_quotes(ds: &Ds<'_>, out: &mut Vec<Found>) {
                 let q = ds.end - 3;
                 let spaces = src[..q].chars().rev().take_while(|c| c.is_whitespace() && *c != '\n').map(char::len_utf8).sum::<usize>();
                 let text = format!("\n{}", clean_space(ds.indentation()));
-                out.push(("D209", f(ds.start, ds.end, "Move the closing quotes of a multi-line docstring to a line of their own".into(), vec![TextEdit::new(q - spaces, q, text)])));
+                out.push(("D209", f(q, ds.end, "Move the closing quotes of a multi-line docstring to a line of their own".into(), vec![TextEdit::new(q - spaces, q, text)])));
             }
             return;
         }
@@ -1154,11 +1154,16 @@ fn doc_findings(ds: &Ds<'_>, secs: &[Sect], ctx: &NativeContext<'_>, out: &mut V
             }
         }
     if !is_abstract(def, src) {
-        if returns_sec.is_some() && (body.returns.is_empty() || body.returns.iter().all(|k| *k == RetKind::Implicit)) {
-            report(out, "DOC202", "The docstring has a `Returns` section but the function returns nothing".into(), ds_start, ds_end);
+        // The section's header, not the whole docstring (L13).
+        if let Some(sec) = returns_sec
+            && (body.returns.is_empty() || body.returns.iter().all(|k| *k == RetKind::Implicit))
+        {
+            report(out, "DOC202", "The docstring has a `Returns` section but the function returns nothing".into(), sec.name_start, sec.name_end);
         }
-        if yields_sec.is_some() && body.yields.is_empty() {
-            report(out, "DOC403", "The docstring has a `Yields` section but the function yields nothing".into(), ds_start, ds_end);
+        if let Some(sec) = yields_sec
+            && body.yields.is_empty()
+        {
+            report(out, "DOC403", "The docstring has a `Yields` section but the function yields nothing".into(), sec.name_start, sec.name_end);
         }
         if let Some(_s) = raises_sec {
             let mut extra: Vec<String> = Vec::new();

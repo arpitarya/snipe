@@ -926,7 +926,7 @@ rule!(TooManyPublicMethods, "py/too-many-public-methods", &["class_definition"],
         .filter(|(s, d)| is_public_method(*s, *d, src) && !decorator_names(*s, src).iter().any(|d| d == "overload" || d == "typing.overload" || d == "typing_extensions.overload"))
         .count();
     if count > max {
-        out.push(hit(n, format!("Too many public methods ({count} > {max})")));
+        out.push(hit(field(n, "name").unwrap_or(n), format!("Too many public methods ({count} > {max})")));
     }
 });
 
@@ -1160,7 +1160,7 @@ rule!(UnbalancedDictUnpacking, "py/unbalanced-dict-unpacking", &["assignment", "
         }
         let Some(values) = unpack_len(r, src) else { return };
         if values != targets.len() {
-            out.push(hit(n, format!("Unbalanced dict unpacking: {} target(s), {values} key(s)", targets.len())));
+            out.push(hit(left, format!("Unbalanced dict unpacking: {} target(s), {values} key(s)", targets.len())));
         }
         return;
     }
@@ -1196,7 +1196,7 @@ rule!(UnbalancedDictUnpacking, "py/unbalanced-dict-unpacking", &["assignment", "
         if targets.len() == 2 || starred {
             return;
         }
-        out.push(hit(n, format!("Unbalanced dict unpacking: {} target(s), each item has 2 values", targets.len())));
+        out.push(hit(left, format!("Unbalanced dict unpacking: {} target(s), each item has 2 values", targets.len())));
         return;
     }
     for p in pairs {
@@ -1204,7 +1204,7 @@ rule!(UnbalancedDictUnpacking, "py/unbalanced-dict-unpacking", &["assignment", "
         let Some(v) = v else { return };
         let len = unpack_len(v, src).unwrap_or(1);
         if len != targets.len() && !(starred && len >= targets.len()) {
-            out.push(hit(n, format!("Unbalanced dict unpacking: {} target(s), a {} with {len} value(s)", targets.len(), if method == "keys" { "key" } else { "value" })));
+            out.push(hit(left, format!("Unbalanced dict unpacking: {} target(s), a {} with {len} value(s)", targets.len(), if method == "keys" { "key" } else { "value" })));
             return;
         }
     }

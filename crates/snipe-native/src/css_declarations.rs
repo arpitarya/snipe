@@ -516,21 +516,20 @@ css_rule!(NamedGridAreasNoInvalid, "css/named-grid-areas-no-invalid", |sheet, sr
             continue;
         }
         if rows.iter().any(|row| row.len() != rows[0].len()) {
-            // Short rows padded with empty cells, when every area is then a rectangle.
+            // Each short row is its own finding (L13), padded with empty
+            // cells when every area is then a rectangle.
             let width = rows.iter().map(Vec::len).max().unwrap_or(0);
             let padded: Vec<Vec<String>> = rows.iter().map(|row| row.iter().cloned().chain(std::iter::repeat_n(".".to_owned(), width - row.len())).collect()).collect();
-            let edits = if not_rectangles(&padded).is_empty() {
-                significant(&vals)
-                    .into_iter()
-                    .filter(|n| n.kind == VKind::Str)
-                    .zip(&rows)
-                    .filter(|(n, row)| row.len() < width && n.end - n.start >= 2)
-                    .map(|(n, row)| TextEdit::insert(n.end - 1, " .".repeat(width - row.len())))
-                    .collect()
-            } else {
-                Vec::new()
-            };
-            out.push(fixed(r.0, r.1, "Every grid row string must have the same number of cells", edits));
+            let fixable = not_rectangles(&padded).is_empty();
+            let strings: Vec<_> = significant(&vals).into_iter().filter(|n| n.kind == VKind::Str).collect();
+            if strings.len() != rows.len() {
+                out.push(finding(r.0, r.1, "Every grid row string must have the same number of cells"));
+                continue;
+            }
+            for (n, row) in strings.iter().zip(&rows).filter(|(_, row)| row.len() < width) {
+                let edits = if fixable && n.end - n.start >= 2 { vec![TextEdit::insert(n.end - 1, " .".repeat(width - row.len()))] } else { Vec::new() };
+                out.push(fixed(n.start, n.end, "Every grid row string must have the same number of cells", edits));
+            }
             continue;
         }
         for name in not_rectangles(&rows) {

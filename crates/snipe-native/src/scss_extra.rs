@@ -709,7 +709,8 @@ scss_rule!(SelectorNestCombinators, "scss/selector-nest-combinators", |sheet, sr
         let indent: String = src[ls..n.start].chars().take_while(|c| c.is_whitespace()).collect();
         let body = body.replace('\n', "\n  ");
         let new = format!("{first} {{\n{indent}  {inner} {body}\n{indent}}}");
-        out.push(fixed(n.name.0, b.1 + 1, format!("Nest `{inner}` inside `{first}`"), vec![TextEdit::new(n.start, b.1 + 1, new)]));
+        // The selector, not the block (L13).
+        out.push(fixed(n.name.0, n.name.1, format!("Nest `{inner}` inside `{first}`"), vec![TextEdit::new(n.start, b.1 + 1, new)]));
     }
 });
 

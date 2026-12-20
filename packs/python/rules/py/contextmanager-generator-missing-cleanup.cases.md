@@ -20,7 +20,7 @@ def gen():
 ```
 
 ```expect
-13:5 py/contextmanager-generator-missing-cleanup
+13:10 py/contextmanager-generator-missing-cleanup
 ```
 
 ### case: a manager defined after the generator
@@ -42,7 +42,7 @@ def later():
 ```
 
 ```expect
-2:5 py/contextmanager-generator-missing-cleanup
+2:10 py/contextmanager-generator-missing-cleanup
 ```
 
 ### case: a manager that only handles another exception
@@ -67,7 +67,7 @@ def gen():
 ```
 
 ```expect
-15:5 py/contextmanager-generator-missing-cleanup
+15:10 py/contextmanager-generator-missing-cleanup
 ```
 
 ### case: try/finally in the manager

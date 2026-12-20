@@ -18,5 +18,5 @@ for a, b, c in {"x": 1}.items():
 ```
 
 ```expect
-1:1 py/unbalanced-dict-unpacking
+1:5 py/unbalanced-dict-unpacking
 ```

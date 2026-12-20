@@ -507,7 +507,14 @@ impl NativeRule for BanExportedConstEnums {
         if let Some(e) = n.child_by_field_name("declaration").filter(|d| d.kind() == "enum_declaration")
             && text(e, ctx.source).starts_with("const")
         {
-            out.push(finding(e, "An exported `const enum` disappears at compile time and breaks consumers of the bundle; use a plain `enum`", vec![TextEdit::delete(e.start_byte(), e.start_byte() + "const ".len())]));
+            // The `const enum Name` head, not the members (L13).
+            let end = e.child_by_field_name("name").map_or(e.start_byte() + "const enum".len(), |nm| nm.end_byte());
+            out.push(NativeFinding {
+                start: e.start_byte(),
+                end,
+                message: "An exported `const enum` disappears at compile time and breaks consumers of the bundle; use a plain `enum`".to_owned(),
+                edits: vec![TextEdit::delete(e.start_byte(), e.start_byte() + "const ".len())],
+            });
         }
     }
 }
@@ -722,6 +729,6 @@ mod tests {
         assert_eq!(found(&RequiredJsdoc), ["open", "count", "title"]);
         assert_eq!(found(&ReservedMemberNames), ["title"]);
         assert_eq!(found(&StrictMutable), ["true"]);
-        assert_eq!(found(&BanExportedConstEnums), ["const enum Size { S, M }"]);
+        assert_eq!(found(&BanExportedConstEnums), ["const enum Size"]);
     }
 }

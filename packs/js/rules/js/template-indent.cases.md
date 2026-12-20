@@ -59,7 +59,7 @@ where id = ${id}
 ```
 
 ```expect
-2:16 js/template-indent
+3:1 js/template-indent
 ```
 
 ```fixed
@@ -87,7 +87,7 @@ function run() {
 ```
 
 ```expect
-2:22 js/template-indent
+3:1 js/template-indent
 ```
 
 ```fixed
@@ -112,7 +112,7 @@ text
 ```
 
 ```expect
-2:17 js/template-indent
+3:1 js/template-indent
 ```
 
 ```fixed
@@ -134,7 +134,7 @@ function run() {
 ```
 
 ```expect
-2:21 js/template-indent
+3:1 js/template-indent
 ```
 
 ```fixed
@@ -156,7 +156,7 @@ select 1
 ```
 
 ```expect
-2:13 js/template-indent
+3:1 js/template-indent
 ```
 
 ```fixed
@@ -179,7 +179,7 @@ select 1
 ```
 
 ```expect
-2:15 js/template-indent
+3:1 js/template-indent
 ```
 
 ```fixed
@@ -216,7 +216,7 @@ foo
 ```
 
 ```expect
-2:39 js/template-indent
+3:1 js/template-indent
 ```
 
 ```fixed

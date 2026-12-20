@@ -11,6 +11,7 @@ against this file before an item may be closed
 
 | date | item | what landed | outcome | evidence |
 |---|---|---|---|---|
+| 2026-12-20 | W-202 (part; open) | 17 native rules flag the name, operand or line that is wrong instead of the whole node | built — warnings 294 → 257; every pack 0 failed; corpus counts unchanged | Arpit (12-18 ruling) |
 | 2026-12-20 | W-202 (part; open) | `snipe test`'s range check passes a one-line finding (Arpit's ruling, L13 decision 8); 19 rules narrowed with a new `$AT_SPAN` capture | built — warnings 474 → 294; corpus counts unchanged | Arpit (12-20 card) |
 | 2026-12-20 | W-205 (closed) | `py_classes.rs` reads an imported base's graph facts with the rule option `follow_imports` (`Imported::gather`, through `FileContext::read`); `py/project` sets it on 16 class rules; `graph-facts-11` (`opaque`, `subscripted`, `assigns`, `self_stores`); a cross-file case on each page; `method-hidden` → B-087 | built — 5 unit tests, 915 rules / 8747 checks pass | Arpit (12-18 ruling) |
 | 2026-12-19 | W-205 (step 1; open) | `snipe_graph::PyClass` gains `metaclass`, `decorators` and `methods` (`PyMethod`, `PyParam`, `PyParamKind`); `FACTS_VERSION` `graph-facts-10` | built — no rule reads them yet | Arpit (12-18 ruling) |

@@ -1,7 +1,7 @@
 //! W-139 strand W-139-js, rows that read the text of a template or a
 //! comment: eslint-plugin-unicorn v79.0.0's `template-indent`.
 
-use super::{JS, finding};
+use super::JS;
 use crate::util::{named_children, text};
 use crate::{NativeContext, NativeFinding, NativeRule};
 use snipe_core::{Language, TextEdit};
@@ -173,7 +173,11 @@ impl NativeRule for TemplateIndent {
                 }
             }
         }
-        out.push(finding(n, "This template's indentation does not follow the code around it: indent it to match", edits));
+        // The template's lines after its first, which the fix re-indents,
+        // not the line it opens on (L13).
+        let start = src[n.start_byte()..n.end_byte()].find('\n').map_or(n.start_byte(), |i| n.start_byte() + i + 1);
+        let end = n.end_byte();
+        out.push(NativeFinding { start, end, message: "This template's indentation does not follow the code around it: indent it to match".to_owned(), edits });
     }
 }
 

@@ -25,7 +25,7 @@ a {
 ```
 
 ```expect
-3:5 css/named-grid-areas-no-invalid
+4:5 css/named-grid-areas-no-invalid
 ```
 
 ```fixed

@@ -22,7 +22,7 @@ class A:
 ```
 
 ```expect
-3:9 py/new-line-after-last-paragraph
+5:13 py/new-line-after-last-paragraph
 ```
 
 ```fixed

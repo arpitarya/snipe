@@ -151,7 +151,7 @@ select 1
 }
 ```
 
-**Reports** at `2:13`.
+**Reports** at `3:1`.
 
 **After `snipe fix`:**
 

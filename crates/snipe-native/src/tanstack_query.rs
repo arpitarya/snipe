@@ -649,7 +649,8 @@ impl NativeRule for NoVoidQueryFn {
             is_undefined(b, src)
         };
         if void {
-            out.push(finding(f, "The query function returns nothing; TanStack Query caches what it returns, and `undefined` is an error", Vec::new()));
+            // The `queryFn` key, not the whole function (L13).
+            out.push(finding(member_key(m), "The query function returns nothing; TanStack Query caches what it returns, and `undefined` is an error", Vec::new()));
         }
     }
 }
@@ -714,7 +715,22 @@ fn order_check(call: Node<'_>, src: &str, functions: &[&str], first: &[&str], th
     }
     let a = first.iter().map(|x| format!("`{x}`")).collect::<Vec<_>>().join(", ");
     let b = then.iter().map(|x| format!("`{x}`")).collect::<Vec<_>>().join(" and ");
-    out.push(finding(object, format!("In `{name}`'s options, {a} comes before {b}: {why}"), edits));
+    // The first member that belongs earlier: a `first` one after a `then` one (L13).
+    let group = |m: &Node| member_name(*m, src).map(|n| if first.contains(&n) { 0 } else if then.contains(&n) { 1 } else { 2 });
+    let mut seen_then = false;
+    let late = all.iter().copied().find(|m| {
+        let g = group(m);
+        let hit = seen_then && g == Some(0);
+        seen_then |= g == Some(1);
+        hit
+    });
+    out.push(finding(late.map_or(object, member_key), format!("In `{name}`'s options, {a} comes before {b}: {why}"), edits));
+}
+
+/// A member's key (`queryFn` of `queryFn: …`, a method's name), or the
+/// member itself.
+fn member_key(m: Node<'_>) -> Node<'_> {
+    m.child_by_field_name("key").or_else(|| m.child_by_field_name("name")).unwrap_or(m)
 }
 
 pub struct InfiniteQueryPropertyOrder;

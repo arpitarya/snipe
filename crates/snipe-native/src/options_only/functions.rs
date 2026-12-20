@@ -3,7 +3,7 @@
 //! style is `ignore` until the project sets one, so the rule does nothing
 //! until then.
 
-use super::{at, finding, opt_str};
+use super::{finding, opt_str};
 use crate::util::{children, text};
 use snipe_core::TextEdit;
 use tree_sitter::Node;
@@ -179,8 +179,10 @@ super::orule!(ConsistentFunctionStyle, "js/consistent-function-style", NEEDS, &[
         && !children(n).iter().any(|c| c.kind() == "formal_parameters" && text(*c, src).contains("this"))
         && !unsafe_to_convert(n)
         && !mentions_arguments(n, src);
+    // The function's head, up to its body: the part whose syntax is wrong (L13).
+    let head_end = n.child_by_field_name("body").map_or(n.end_byte(), |b| n.start_byte() + src[n.start_byte()..b.start_byte()].trim_end().len());
     if !can_suggest {
-        out.push(at(n, message));
+        out.push(finding(n.start_byte(), head_end, message, Vec::new()));
         return;
     }
     let Some(body) = n.child_by_field_name("body") else { return };
@@ -195,5 +197,5 @@ super::orule!(ConsistentFunctionStyle, "js/consistent-function-style", NEEDS, &[
     } else {
         format!("{pre}function ({params}){ret} {{ return {}; }}", text(body, src))
     };
-    out.push(finding(n.start_byte(), n.end_byte(), message, vec![TextEdit::new(n.start_byte(), n.end_byte(), replacement)]));
+    out.push(finding(n.start_byte(), head_end, message, vec![TextEdit::new(n.start_byte(), n.end_byte(), replacement)]));
 });

@@ -9,7 +9,7 @@ for n in seen:
 ```
 
 ```expect
-2:1 py/modified-iterating-set
+2:10 py/modified-iterating-set
 ```
 
 ```fixed
@@ -32,8 +32,8 @@ def f(b: set[int]):
 ```
 
 ```expect
-2:1 py/modified-iterating-set
-7:5 py/modified-iterating-set
+2:10 py/modified-iterating-set
+7:14 py/modified-iterating-set
 ```
 
 ### case: another set is changed

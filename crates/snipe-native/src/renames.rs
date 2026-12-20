@@ -137,7 +137,7 @@ impl NativeRule for HookPrefix {
             return;
         }
         let edits = rename_binding_at(ctx, name.start_byte(), &format!("use{}", upper_first(n)));
-        out.push(finding(f.start_byte(), f.end_byte(), format!("`{n}` calls hooks, so it is a hook: name it `use…`"), edits));
+        out.push(finding(name.start_byte(), name.end_byte(), format!("`{n}` calls hooks, so it is a hook: name it `use…`"), edits));
     }
 }
 

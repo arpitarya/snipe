@@ -538,9 +538,11 @@ fn contextmanager_generator_missing_cleanup(n: Node<'_>, ctx: &NativeContext<'_>
                 if cm_yields.iter().all(|y| cleanup_runs(cm, *y, src)) {
                     continue;
                 }
+                // The `with` line's clause, not the block (L13).
+                let head = named_children(w).into_iter().find(|c| c.kind() == "with_clause").unwrap_or(w);
                 out.push(NativeFinding {
-                    start: w.start_byte(),
-                    end: w.end_byte(),
+                    start: head.start_byte(),
+                    end: head.end_byte(),
                     message: format!("The context used in function `{}` will not be exited", text(fname, src)),
                     edits: Vec::new(),
                 });

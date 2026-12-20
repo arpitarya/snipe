@@ -35,7 +35,7 @@ here. Read that record before changing anything below it.
 🟢 **W-209** `agent` `snipe/no-rules` says "no rule pack is configured" when the packs are installed but every rule is `preview`; say to set `preview = true`, and say it too when only some rules are skipped. Filed by Arpit (Claude project voice). [detail](open/W-209-say-preview-is-off.md)
 
 
-🟢 **W-202** `agent` 84 rules narrowed; one-line findings pass (Arpit 12-20); range warnings 807 → 294. Left: 38 match rules, 18 natives; ~44 jsdoc in-token rules need a design. Then the check fails. Filed by Arpit (Cowork). [detail](open/W-202-flag-the-smallest-span.md)
+🟢 **W-202** `agent` 101 rules narrowed; one-line findings pass (Arpit 12-20); range warnings 807 → 257. Left: 38 match rules (keyword or whole-statement spans); ~45 jsdoc in-token rules wait on a card. Then the check fails. Filed by Arpit (Cowork). [detail](open/W-202-flag-the-smallest-span.md)
 
 
 

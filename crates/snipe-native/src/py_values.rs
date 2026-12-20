@@ -190,8 +190,8 @@ fn modified_iterating_set(n: Node<'_>, ctx: &NativeContext<'_>, out: &mut Vec<Na
             {
                 let name = text(iter, src);
                 out.push(NativeFinding {
-                    start: n.start_byte(),
-                    end: n.end_byte(),
+                    start: iter.start_byte(),
+                    end: iter.end_byte(),
                     message: format!("Iterated set `{name}` is modified within the `for` loop"),
                     edits: vec![TextEdit::new(iter.start_byte(), iter.end_byte(), format!("{name}.copy()"))],
                 });
@@ -1199,7 +1199,7 @@ fn consider_namedtuple_or_dataclass(n: Node<'_>, ctx: &NativeContext<'_>, out: &
             })
     };
     if eligible {
-        out.push(at(d, "Consider using a namedtuple or dataclass for the dictionary's values", Vec::new()));
+        out.push(at(n.child_by_field_name("left").unwrap_or(d), "Consider using a namedtuple or dataclass for the dictionary's values", Vec::new()));
     }
 }
 
