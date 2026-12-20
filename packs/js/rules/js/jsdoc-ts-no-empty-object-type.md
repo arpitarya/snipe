@@ -19,6 +19,7 @@ match:
   all:
   - regex: ^/\*\*[^*/]
   - regex: (?m)^[ \t]*(?:/\*\*|\*)[ \t]*@\w+[ \t]*\{[^{}\n]*\{[ \t]*\}
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*((?:@\w+[ \t]*\{[^{}\n]*\{[ \t]*\})[^\n]*)' }
 message:
   what: "A JSDoc type uses the empty object type `{}`, as `{{}}` or inside a generic such as `{Array<{}>}` (line $$LINE)"
   why: "`{}` does not mean an empty object: it accepts every value except `null` and `undefined`, so the type checks almost nothing"

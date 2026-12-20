@@ -20,6 +20,7 @@ match:
   all:
   - regex: ^/\*\*[^*/]
   - regex: (?m)^[ \t]*(?:/\*\*|\*)[ \t]*@(?:property|prop)(?:[ \t]+[^{\s]|[ \t]*(?:\*/|\r?\n[ \t]*\*(?:[ \t]*@|[ \t]*\r?\n|/)))
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*((?:@(?:property|prop)(?:[ \t]+[^{\s]|[ \t]*(?:\*/|$)))[^\n]*)' }
 message:
   what: "A JavaScript JSDoc `@property` tag has no `{type}` (line $$LINE)"
   why: "The JSDoc type is the only type the property has in JavaScript, so without it editors and `checkJs` treat the property as `any`"

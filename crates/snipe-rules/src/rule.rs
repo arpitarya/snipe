@@ -328,6 +328,19 @@ impl Json {
     }
 }
 
+/// A `match:` rule's `at:` (SR-RULE-FORMAT decision 3g): which part of the
+/// match the finding covers. `at: $NAME` is a capture alone; the map form
+/// `{ capture: $NAME, regex: '…' }` narrows to the regex's first match in
+/// that capture's text (or the match's, without `capture:`), to its first
+/// group when it has one. A regex that does not match flags the capture.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct At {
+    /// `$NAME` or `$$$NAME`, with its sigil.
+    pub capture: Option<String>,
+    /// Compiled with the rule (`snipe-match`), so a bad one is a load error.
+    pub regex: Option<String>,
+}
+
 /// The four forms of a `snipe` block (SR-RULE-FORMAT decision 3).
 #[derive(Clone, Debug, PartialEq)]
 pub enum BlockKind {
@@ -349,10 +362,10 @@ pub enum BlockKind {
         /// (`replace`, `substring`, `convert`) for the `fix:` template
         /// (SR-RULE-FORMAT decision 3b; W-162).
         transform: Option<Box<serde_json::Value>>,
-        /// `at:`, the capture whose span is the finding's range (decision
-        /// 3g; SR-LAW-13 decision 1): `$NAME` or `$$$NAME`. The fix still
-        /// replaces the match.
-        at: Option<String>,
+        /// `at:`, the part of the match that is the finding's range
+        /// (decision 3g; SR-LAW-13 decision 1): a capture, a regex within
+        /// it, or both. The fix still replaces the match.
+        at: Option<At>,
     },
     /// Kept as text, like `match:`: read back when the rule is compiled.
     Graph(Json),
@@ -783,8 +796,27 @@ fn parse_block(code: &str) -> Result<Block, String> {
     let at = match map.remove("at") {
         None => None,
         Some(_) if forms[0] != "match" => return Err("`at:` only goes with `match:`".into()),
-        Some(serde_json::Value::String(s)) if is_capture_name(&s) => Some(s),
-        Some(_) => return Err("`at:` names one capture of the match, as `$NAME` or `$$$NAME` (SR-LAW-13: the finding covers that capture)".into()),
+        Some(serde_json::Value::String(s)) if is_capture_name(&s) => Some(At { capture: Some(s), regex: None }),
+        Some(serde_json::Value::Object(mut o)) => {
+            let capture = match o.remove("capture") {
+                None => None,
+                Some(serde_json::Value::String(s)) if is_capture_name(&s) => Some(s),
+                Some(_) => return Err("`at:`'s `capture:` names one capture of the match, as `$NAME` or `$$$NAME`".into()),
+            };
+            let regex = match o.remove("regex") {
+                None => None,
+                Some(serde_json::Value::String(s)) => Some(s),
+                Some(_) => return Err("`at:`'s `regex:` is a regex, as a string".into()),
+            };
+            if let Some(k) = o.keys().next() {
+                return Err(format!("`at:` takes `capture:` and `regex:`, not `{k}:`"));
+            }
+            if capture.is_none() && regex.is_none() {
+                return Err("`at:` needs `capture:`, `regex:` or both".into());
+            }
+            Some(At { capture, regex })
+        }
+        Some(_) => return Err("`at:` names one capture of the match, as `$NAME` or `$$$NAME`, or is a map of `capture:` and `regex:` (SR-LAW-13: the finding covers that part)".into()),
     };
     let kind = match forms[0] {
         "match" => BlockKind::Match {
@@ -1649,7 +1681,7 @@ let a: number = 1;
         // SR-RULE-FORMAT decision 3g (W-202).
         let msg = "message:\n  what: w\n  why: y\n  after_fix: a";
         let b = parse_block(&format!("match: {{ pattern: f($X) }}\nat: $X\n{msg}")).unwrap();
-        assert!(matches!(b.kind, BlockKind::Match { at: Some(ref a), .. } if a == "$X"));
+        assert!(matches!(b.kind, BlockKind::Match { at: Some(ref a), .. } if a.capture.as_deref() == Some("$X") && a.regex.is_none()));
         assert!(parse_block(&format!("match: {{ pattern: f($$$A) }}\nat: $$$A\n{msg}")).is_ok());
         for bad in ["X", "$x", "$1A", "[$X]"] {
             assert!(parse_block(&format!("match: {{ pattern: f($X) }}\nat: {bad}\n{msg}")).unwrap_err().contains("names one capture"), "{bad}");

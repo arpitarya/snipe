@@ -348,3 +348,31 @@ fn at_flags_the_capture_and_the_fix_keeps_the_match() {
     let Err(e) = compile(&r, Grammar::JavaScript, &BTreeMap::new()) else { panic!("an unbound `at:` compiled") };
     assert!(e.contains("`at:` names `$NOPE`"), "{e}");
 }
+
+#[test]
+fn at_regex_flags_one_line_inside_a_comment() {
+    // SR-RULE-FORMAT decision 3g's map form (W-202; Arpit, 2026-12-20).
+    let block = "match:\n  kind: comment\n  regex: '@acess'\nat: { regex: '@acess\\b[^\\n]*' }\nmessage:\n  what: \"misspelt tag\"\n  why: \"the fixture rule flags this spot as a problem\"\n  after_fix: \"fixing it removes the flagged spot\"";
+    let r = rule(Language::Javascript, block);
+    let compiled = compile(&r, Grammar::JavaScript, &BTreeMap::new()).unwrap();
+    let src = "/**\n * Does a thing.\n * @acess private\n */\nfunction f() {}\n";
+    let root = snipe_lang::parse(Language::Javascript, src);
+    let m = root.root().dfs().find_map(|n| compiled.try_match(n, None)).unwrap();
+    let (s, e) = m.flag();
+    assert_eq!(&src[s..e], "@acess private");
+    // A group narrows to the group; a capture bounds the search.
+    let r = rule(Language::Javascript, &block.replace("at: { regex: '@acess\\b[^\\n]*' }", "at: { capture: $$MATCH, regex: '@acess[ \\t]+(\\w+)' }").replace("kind: comment\n", "kind: comment\n  pattern: $$MATCH\n").replace("pattern: $$MATCH", "all: [{ pattern: $C }]").replace("$$MATCH", "$C"));
+    let compiled = compile(&r, Grammar::JavaScript, &BTreeMap::new()).unwrap();
+    let m = root.root().dfs().find_map(|n| compiled.try_match(n, None)).unwrap();
+    let (s, e) = m.flag();
+    assert_eq!(&src[s..e], "private");
+    // A regex that does not match leaves the finding on the match.
+    let r = rule(Language::Javascript, &block.replace("'@acess\\b[^\\n]*'", "'@nope'"));
+    let compiled = compile(&r, Grammar::JavaScript, &BTreeMap::new()).unwrap();
+    let m = root.root().dfs().find_map(|n| compiled.try_match(n, None)).unwrap();
+    assert_eq!(m.flag(), (m.start, m.end));
+    // A bad regex is a load error.
+    let r = rule(Language::Javascript, &block.replace("'@acess\\b[^\\n]*'", "'('"));
+    let Err(e) = compile(&r, Grammar::JavaScript, &BTreeMap::new()) else { panic!("a bad `at:` regex compiled") };
+    assert!(e.contains("`at:`'s `regex:`"), "{e}");
+}

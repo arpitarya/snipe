@@ -8,7 +8,7 @@ let names = [];
 ```
 
 ```expect
-1:1 js/jsdoc-check-types
+1:5 js/jsdoc-check-types
 ```
 
 ### case: Object with type arguments and a link to String are fine

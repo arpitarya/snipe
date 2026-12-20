@@ -22,5 +22,5 @@ const rows = [];
 ```
 
 ```expect
-1:1 js/jsdoc-ts-no-empty-object-type
+1:5 js/jsdoc-ts-no-empty-object-type
 ```

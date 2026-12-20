@@ -20,6 +20,7 @@ match:
   all:
     - regex: '^/\*\*[^*/]'
     - regex: '(^/\*\*|\n)[ \t]*(\*[ \t]*)?@(abstract|async|generator|global|hideconstructor|ignore|inheritdoc|inheritDoc|inner|instance|internal|overload|override|package|private|protected|public|readonly|static)[ \t]+[^\s*]'
+at: { regex: '(?m)(?:^/\*\*|\n)[ \t]*(?:\*[ \t]*)?((?:@(?:abstract|async|generator|global|hideconstructor|ignore|inheritdoc|inheritDoc|inner|instance|internal|overload|override|package|private|protected|public|readonly|static)[ \t]+[^\s*])[^\n]*)' }
 message:
   what: "A JSDoc flag tag such as `@private` or `@readonly` has text after it on its line (line $$LINE)"
   why: "Documentation tools treat these tags as flags and discard whatever follows, so the text the author wrote there never reaches a reader"

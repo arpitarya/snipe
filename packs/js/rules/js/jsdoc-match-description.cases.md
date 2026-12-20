@@ -14,7 +14,7 @@ function total() {
 ```
 
 ```expect
-1:1 js/jsdoc-match-description
+2:4 js/jsdoc-match-description
 ```
 
 ### case: no description at all is fine

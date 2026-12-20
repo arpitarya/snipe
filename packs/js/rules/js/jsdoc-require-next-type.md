@@ -20,6 +20,7 @@ match:
   all:
   - regex: ^/\*\*[^*/]
   - regex: (?m)^[ \t]*(?:/\*\*|\*)[ \t]*@next(?:[ \t]+[^{\s]|[ \t]*(?:\*/|\r?\n[ \t]*\*(?:[ \t]*@|[ \t]*\r?\n|/)))
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*((?:@next(?:[ \t]+[^{\s]|[ \t]*(?:\*/|$)))[^\n]*)' }
 message:
   what: "A JSDoc `@next` tag has no `{type}` right after it (line $$LINE)"
   why: "Without the type, tools and readers cannot check what callers may pass to `next()`, so a wrong argument is not caught"

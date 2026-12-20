@@ -88,6 +88,7 @@ match:
         has:
           field: right
           all: *id001
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*((?:@yields?\b)[^\n]*)' }
 message:
   what: "A JSDoc `@yields` tag sits on a generator whose body yields no value (line $$LINE)"
   why: "A `@yields` on a generator that yields nothing promises its consumers values they never get, so they iterate expecting data and receive `undefined`"

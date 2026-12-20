@@ -20,6 +20,7 @@ match:
   all:
   - regex: ^/\*\*[^*/]
   - regex: (?m)^[ \t]*(?:/\*\*|\*)[ \t]*@(?:throws|exception)(?:[ \t]+[^{\s]|[ \t]*(?:\*/|\r?\n[ \t]*\*(?:[ \t]*@|[ \t]*\r?\n|/)))
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*((?:@(?:throws|exception)(?:[ \t]+[^{\s]|[ \t]*(?:\*/|$)))[^\n]*)' }
 message:
   what: "A JSDoc `@throws` tag has no `{type}` for the error (line $$LINE)"
   why: "The error type is what callers branch on in `catch`, and a description alone cannot be checked or searched for"

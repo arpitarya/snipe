@@ -22,6 +22,7 @@ match:
     - regex: '@[A-Za-z]+[ \t]*\{[^}\n]*(\b(String|Number|Boolean|Symbol|BigInt)\b|\bObject[^<.\w]|\.<)'
 transform:
   TAG: { replace: { source: $BLOCK, replace: '(?s)^.*?(@[A-Za-z]+[ \t]*\{[^}\n]*(?:\b(?:String|Number|Boolean|Symbol|BigInt)\b|\bObject[^<.\w]|\.<)[^}\n]*\}).*$', by: '$1' } }
+at: { regex: '(?m)(@[A-Za-z]+[ \t]*\{[^}\n]*(?:\b(?:String|Number|Boolean|Symbol|BigInt)\b|\bObject[^<.\w]|\.<))' }
 message:
   what: "`$TAG` names a wrapper object or the dotted array form in its JSDoc type"
   why: "`String` is the wrapper object, not the primitive a function takes; TypeScript reads `{String}` as that object type, so checked JavaScript gets the wrong types"

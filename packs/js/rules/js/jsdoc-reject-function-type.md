@@ -20,6 +20,7 @@ match:
   all:
     - regex: '^/\*\*[^*/]'
     - regex: '@[A-Za-z]+[ \t]*\{[^}\n]*\bFunction\b[^}\n]*\}'
+at: { regex: '(?m)(@[A-Za-z]+[ \t]*\{[^}\n]*\bFunction\b[^}\n]*\})' }
 message:
   what: "A JSDoc type is the bare `Function` (line $$LINE)"
   why: "`Function` accepts any callable and returns `any`, so neither the arguments passed nor the result used are checked"

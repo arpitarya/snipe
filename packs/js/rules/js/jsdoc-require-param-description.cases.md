@@ -27,7 +27,7 @@ function greet(name) {}
 ```
 
 ```expect
-1:1 js/jsdoc-require-param-description
+3:4 js/jsdoc-require-param-description
 ```
 
 ### case: a one-line block
@@ -38,5 +38,5 @@ function f(n) {}
 ```
 
 ```expect
-1:1 js/jsdoc-require-param-description
+1:5 js/jsdoc-require-param-description
 ```

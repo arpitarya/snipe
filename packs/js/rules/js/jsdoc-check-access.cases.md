@@ -12,7 +12,7 @@ function read() {}
 ```
 
 ```expect
-1:1 js/jsdoc-check-access
+4:4 js/jsdoc-check-access
 ```
 
 ### case: one shorthand tag is fine

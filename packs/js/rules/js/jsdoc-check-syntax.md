@@ -22,6 +22,7 @@ match:
     - regex: '(^/\*\*|\n)[ \t]*(\*[ \t]*)?@(param|arg|argument|property|prop)[ \t]*\{[^{}\n]*=\}'
 transform:
   TAG: { replace: { source: $BLOCK, replace: '(?s)^.*?(@(?:param|arg|argument|property|prop)[ \t]*\{[^{}\n]*=\}[ \t]*[A-Za-z_$][\w$.]*).*$', by: '$1' } }
+at: { regex: '(?m)(?:^/\*\*|\n)[ \t]*(?:\*[ \t]*)?((?:@(?:param|arg|argument|property|prop)[ \t]*\{[^{}\n]*=\})[^\n]*)' }
 message:
   what: "`$TAG` uses Closure's `{Type=}` form for an optional value"
   why: "`{Type=}` is Google Closure syntax; JSDoc and TypeScript tooling read the bracketed name, so the trailing `=` is ignored or misread and the parameter looks required"

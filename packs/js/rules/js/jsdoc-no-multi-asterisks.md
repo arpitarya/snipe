@@ -20,6 +20,7 @@ match:
     - any:
         - regex: '\n[ \t]*\*\*'
         - regex: '[ \t]\*\*+/$'
+at: { regex: '(?m)\n[ \t]*((?:\*\*)[^\n]*)' }
 message:
   what: "A JSDoc line starts with more than one `*`, or the block ends with `**/` (line $$LINE)"
   why: "The extra asterisk is read as part of the description text or as bold markup, so rendered docs show stray characters"

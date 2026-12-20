@@ -27,6 +27,7 @@ match:
         - regex: '(^/\*\*|\n)[ \t]*(\*[ \t]*)?@(access|package|private|protected|public)\b[\s\S]*\n[ \t]*(\*[ \t]*)?@(access|package|private|protected|public)\b'
 transform:
   TAG: { replace: { source: $BLOCK, replace: '(?s)^.*?(@(?:access[ \t]+[^\s*]+|access|package|private|protected|public)).*$', by: '$1' } }
+at: { regex: '(?m)(?:^/\*\*|\n)[ \t]*(?:\*[ \t]*)?((?:@access\b)[^\n]*)' }
 message:
   what: "The JSDoc access tag `$TAG` is not a known level, or the block has more than one access tag"
   why: "Documentation tools ignore or mis-file a member whose access level is misspelt or stated twice, so the published API says something the author did not mean"

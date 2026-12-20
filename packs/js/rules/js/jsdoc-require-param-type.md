@@ -20,6 +20,7 @@ match:
   all:
   - regex: ^/\*\*[^*/]
   - regex: (?m)^[ \t]*(?:/\*\*|\*)[ \t]*@(?:param|arg|argument)(?:[ \t]+[^{\s]|[ \t]*(?:\*/|\r?\n[ \t]*\*(?:[ \t]*@|[ \t]*\r?\n|/)))
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*((?:@(?:param|arg|argument)(?:[ \t]+[^{\s]|[ \t]*(?:\*/|$)))[^\n]*)' }
 message:
   what: "A JavaScript JSDoc `@param` tag has no `{type}` (line $$LINE)"
   why: "The JSDoc type is the only type a JavaScript parameter has, so without it editors and `checkJs` treat the parameter as `any` and cannot catch a wrong argument"

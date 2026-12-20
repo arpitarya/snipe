@@ -20,6 +20,7 @@ match:
   all:
     - regex: '^/\*\*[^*/]'
     - regex: '@[A-Za-z]+[ \t]*\{[^}\n]*(\bany\b|\*)[^}\n]*\}'
+at: { regex: '(?m)(@[A-Za-z]+[ \t]*\{[^}\n]*(?:\bany\b|\*)[^}\n]*\})' }
 message:
   what: "A JSDoc type is `any` or `*`, alone or inside a union or generic (line $$LINE)"
   why: "`any` switches type checking off for the value and everything it flows into, so the documented API promises nothing to its callers"

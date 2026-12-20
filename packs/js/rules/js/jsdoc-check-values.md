@@ -31,6 +31,7 @@ transform:
   NOVER: { replace: { source: $BLOCK, replace: '@(?:version|since)[ \t]+[v=]?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?', by: '' } }
   NOKIND: { replace: { source: $NOVER, replace: '@kind[ \t]+(?:class|constant|event|external|file|function|member|mixin|module|namespace|typedef)\b', by: '' } }
   TAG: { replace: { source: $NOKIND, replace: '(?s)^.*?(@(?:version|since|kind)\b[ \t]*[^\s*]*).*$', by: '$1' } }
+at: { regex: '(?m)(?:^/\*\*|\n)[ \t]*(?:\*[ \t]*)?((?:@(?:version|since)\b)[^\n]*)' }
 message:
   what: "`$TAG` is not a valid `@version`, `@since` or `@kind` value"
   why: "Documentation generators sort and filter by these values, so one that is not a version or a kind is dropped or mis-sorted"

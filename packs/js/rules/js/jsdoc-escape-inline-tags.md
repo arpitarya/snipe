@@ -19,6 +19,7 @@ match:
   all:
     - regex: '^/\*\*[^*/]'
     - regex: '(^/\*\*|\n[ \t]*\*?)[ \t]*[^@\s*`][^\n`]*[ \t]@[A-Za-z]'
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)?[ \t]*([^@\s*`][^\n`]*[ \t]@[A-Za-z][^\n]*)' }
 message:
   what: "A JSDoc description line has a bare `@word` after a space, such as `@types/node` (line $$LINE)"
   why: "TypeScript reads an `@` after whitespace as the start of a new tag, so the rest of the sentence is cut from the description and filed under a tag that does not exist"

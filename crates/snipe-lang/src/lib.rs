@@ -118,6 +118,23 @@ pub fn syntax_error_count(root: &Root) -> usize {
     count
 }
 
+/// Where the first error or missing node starts, in document order, if the
+/// tree has one: the spot a "does not parse" finding points at (SR-LAW-13).
+pub fn first_syntax_error(root: &Root) -> Option<usize> {
+    fn walk(node: tree_sitter::Node<'_>) -> Option<usize> {
+        if node.is_error() || node.is_missing() {
+            return Some(node.start_byte());
+        }
+        if !node.has_error() {
+            return None;
+        }
+        let mut cursor = node.walk();
+        let children: Vec<_> = node.children(&mut cursor).collect();
+        children.into_iter().find_map(walk)
+    }
+    walk(root.root().get_inner_node())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

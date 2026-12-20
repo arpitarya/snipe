@@ -8,7 +8,7 @@ let list = [];
 ```
 
 ```expect
-1:1 js/jsdoc-reject-any-type
+1:5 js/jsdoc-reject-any-type
 ```
 
 ### case: a word containing any

@@ -97,6 +97,8 @@ pub struct CompiledMatch {
     transform_vars: Vec<String>,
     /// `at:`'s capture name, without its `$` or `$$$`.
     at: Option<String>,
+    /// `at:`'s `regex:`, searched within the capture's (or the match's) text.
+    at_regex: Option<regex::Regex>,
     /// The parents a node may have for this rule to be asked about it.
     gate: ParentGate,
     /// Keeps the shared regexes its matchers name alive.
@@ -378,7 +380,11 @@ pub fn compile_shared(rule: &RuleFile, grammar: Grammar, data: &BTreeMap<String,
             return Err(format!("`where:` names `{var}`, but `$$${name}` captures a list of nodes; a predicate applies to one node (`$NAME`)"));
         }
     }
-    let at = match at {
+    let at_regex = match at.as_ref().and_then(|a| a.regex.as_deref()) {
+        Some(r) => Some(regex::Regex::new(r).map_err(|e| format!("`at:`'s `regex:` is not a regex: {e}"))?),
+        None => None,
+    };
+    let at = match at.as_ref().and_then(|a| a.capture.as_deref()) {
         Some(a) => {
             let name = a.trim_start_matches('$');
             if !core.defined_vars().contains(name) || transform_vars.iter().any(|t| t == name) {
@@ -389,7 +395,7 @@ pub fn compile_shared(rule: &RuleFile, grammar: Grammar, data: &BTreeMap<String,
         None => None,
     };
     let gate = ParentGate::of(matcher, utils.as_ref(), grammar);
-    Ok(CompiledMatch { core, auto_when, predicates, types, transform_vars, at, gate, _shared: shared.clone() })
+    Ok(CompiledMatch { core, auto_when, predicates, types, transform_vars, at, at_regex, gate, _shared: shared.clone() })
 }
 
 impl CompiledMatch {
@@ -476,12 +482,29 @@ impl CompiledMatch {
             }
         }
         // `at:` (decision 3g): an unbound or empty capture flags the match.
-        let at = self.at.as_ref().and_then(|a| match single.get(a) {
+        let mut at = self.at.as_ref().and_then(|a| match single.get(a) {
             Some(c) => Some((c.start, c.end)),
             None => multi.get(a).and_then(|v: &Vec<Captured>| Some((v.first()?.start, v.last()?.end))),
         });
+        // `at:`'s `regex:` narrows within that span (or the match's): its
+        // first match, or that match's first group; no match leaves it.
+        if let Some(re) = &self.at_regex {
+            let (s, e) = at.unwrap_or((range.start, range.end));
+            if let Some(narrow) = regex_span(re, source, s, e) {
+                at = Some(narrow);
+            }
+        }
         Some(Match { start: range.start, end: range.end, kind: m.kind().to_string(), single, multi, auto, transformed, at })
     }
+}
+
+/// The first match of `re` in `source[start..end]`, or its first group
+/// when the regex has one and it took part, as source offsets. An empty
+/// match is no narrowing.
+fn regex_span(re: &regex::Regex, source: &str, start: usize, end: usize) -> Option<(usize, usize)> {
+    let caps = re.captures(source.get(start..end)?)?;
+    let m = caps.get(1).or_else(|| caps.get(0))?;
+    (!m.is_empty()).then(|| (start + m.start(), start + m.end()))
 }
 
 /// Replace `$OPTION.<name>` in a message with the option as the project

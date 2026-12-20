@@ -20,6 +20,7 @@ match:
   all:
   - regex: ^/\*\*[^*/]
   - regex: (?m)^[ \t]*(?:/\*\*|\*)[ \t]*@returns?(?:[ \t]+[^{\s]|[ \t]*(?:\*/|\r?\n[ \t]*\*(?:[ \t]*@|[ \t]*\r?\n|/)))
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*((?:@returns?(?:[ \t]+[^{\s]|[ \t]*(?:\*/|$)))[^\n]*)' }
 message:
   what: "A JavaScript JSDoc `@returns` tag has no `{type}` (line $$LINE)"
   why: "In JavaScript the JSDoc type is the only declared return type, so without it editors and `checkJs` treat the result as `any` and cannot catch its misuse"

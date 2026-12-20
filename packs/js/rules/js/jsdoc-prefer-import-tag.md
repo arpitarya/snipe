@@ -20,6 +20,7 @@ match:
   all:
     - regex: '^/\*\*[^*/]'
     - regex: '(^/\*\*|\n)[ \t]*(\*[ \t]*)?@(param|arg|argument|returns?|type|property|prop|this|throws|yields|satisfies|template)\b[ \t]*\{[^}\n]*\bimport\('
+at: { regex: '(?m)(?:^/\*\*|\n)[ \t]*(?:\*[ \t]*)?((?:@(?:param|arg|argument|returns?|type|property|prop|this|throws|yields|satisfies|template)\b[ \t]*\{[^}\n]*\bimport\()[^\n]*)' }
 message:
   what: "A JSDoc type spells out an inline `import(\"module\").Name` (line $$LINE)"
   why: "An inline `import()` type repeats the module path at every use, is hard to read, and has to be edited in each place when the module moves"

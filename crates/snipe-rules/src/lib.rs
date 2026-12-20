@@ -20,7 +20,7 @@ pub use engine_rules::{ENGINE_RULES, EngineRule, TEST_RULES, TESTS_PRESET, engin
 pub use pack::{ExtendsSpec, FIRST_PARTY_NAMESPACES, FIRST_PARTY_PACKS, FIRST_PARTY_PROVIDERS, read_manifest, FirstPartyPack, PackManifest, Preset, RulePack, first_party, first_party_npm, first_party_pypi, load_pack, keep_packs_from_first_load, load_pack_cached, load_pack_from, load_rules_dir, namespace_pack};
 pub use rule::{
     Message,
-    Block, BlockKind, Case, Example, ExampleKind, FindingTarget, FixTarget, Json, KNOWN_SKILLS, OnDemand, LanguageExamples, OptionSpec, RESERVED_NAMESPACES,
+    At, Block, BlockKind, Case, Example, ExampleKind, FindingTarget, FixTarget, Json, KNOWN_SKILLS, OnDemand, LanguageExamples, OptionSpec, RESERVED_NAMESPACES,
     OWASP_TOP_10_2025, RuleFile, SECURITY_NAMESPACES, Scope, Security, SecuritySeverity, Snippet, Stability, parse_cases, parse_rule,
 };
 pub use ruleset::{LoadOptions, LoadedRule, RuleSet, RuleSource};

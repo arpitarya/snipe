@@ -180,6 +180,7 @@ The decider asked for an SR for the linter itself, covering JavaScript, TypeScri
 - **Built 2026-12-16.** An adapter finding is mapped onto the three parts of [L12](0014_LAW-12-every-message-explains-itself.md): the tool's message is `what`, the manifest's rule summary is `why` (a mapping with none is refused), the mapped rung gives `after_fix`; the four manifests (oxlint, Ruff, stylelint, html-validate) carry the summaries. (W-200, closed 2026-12-16)
 
 - **Built 2026-12-18.** `$$LINE` joins the interpolation built-ins of `snipe-match`: the line the match starts on, never the matched text ([L12](0014_LAW-12-every-message-explains-itself.md)); the match tests' rules carry three parts. (W-201, 2026-12-18)
+- **Built 2026-12-20.** `snipe-match` compiles `at:`'s map form: `regex:` searched within the capture's span (or the match's), its first group when it has one; a bad regex refuses the rule. (W-202, 2026-12-20)
 - **Built 2026-12-19.** `snipe-match` compiles `at:` and refuses a capture the match does not bind; `Match::flag` is the finding's span ([L13](0015_LAW-13-flag-the-smallest-span.md)). (W-202, 2026-12-19)
 
 ### Alternatives considered

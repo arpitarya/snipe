@@ -40,6 +40,7 @@ match:
         - regex: '^/\*\*[ \t]*(\n[ \t]*\*[ \t]*)*[a-z]'
         - regex: '^/\*\*([^@]|\{@)*[^.?!\s*][ \t]*((\n[ \t]*\*?[ \t]*)*\*/$|(\n[ \t]*\*?[ \t]*)+@)'
     - precedes: {matches: fn}
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*([^\s*@/][^\n]*)' }
 message:
   what: "A function's JSDoc description starts with a lowercase letter or does not end with `.`, `?` or `!` (line $$LINE)"
   why: "A description in fragments reads as an unfinished note in hovers and generated docs"

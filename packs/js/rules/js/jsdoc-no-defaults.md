@@ -19,6 +19,7 @@ match:
   all:
     - regex: '^/\*\*[^*/]'
     - regex: '(^/\*\*|\n)[ \t]*(\*[ \t]*)?@(param|arg|argument)[ \t]*(\{[^}\n]*\}[ \t]*)?\[[^\]=\s]+='
+at: { regex: '(?m)(?:^/\*\*|\n)[ \t]*(?:\*[ \t]*)?((?:@(?:param|arg|argument)[ \t]*(?:\{[^}\n]*\}[ \t]*)?\[[^\]=\s]+=)[^\n]*)' }
 message:
   what: "A JSDoc `@param` gives its parameter a default as `[name=value]` (line $$LINE)"
   why: "A default written only in the comment can drift from the one the code applies, and TypeScript ignores it, so the doc can state a value the function does not use"

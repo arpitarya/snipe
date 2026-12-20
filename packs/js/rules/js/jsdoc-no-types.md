@@ -19,6 +19,7 @@ match:
   all:
     - regex: '^/\*\*[^*/]'
     - regex: '(^/\*\*|\n)[ \t]*(\*[ \t]*)?@(param|arg|argument|returns?)[ \t]*\{'
+at: { regex: '(?m)(?:^/\*\*|\n)[ \t]*(?:\*[ \t]*)?((?:@(?:param|arg|argument|returns?)[ \t]*\{)[^\n]*)' }
 message:
   what: "A TypeScript JSDoc `@param` or `@returns` carries a `{type}` (line $$LINE)"
   why: "The type in the comment duplicates the signature, and when one is changed the other is left saying something false"

@@ -20,6 +20,7 @@ match:
   all:
   - regex: ^/\*\*[^*/]
   - regex: (?m)^[ \t]*(?:/\*\*|\*)[ \t]*@template\b[ \t]*(?:\{(?:[^{}\n]|\{(?:[^{}\n]|\{[^{}\n]*\})*\})*\}[ \t]*)?(?:\[[^\]\n]*\]|[\w$]+(?:[ \t]*,[ \t]*[\w$]+)*)[ \t]*(?:\*/|\r?\n[ \t]*\*(?:[ \t]*@|[ \t]*\r?\n|/))
+at: { regex: '(?m)^[ \t]*(?:/\*\*|\*)[ \t]*(@template\b[ \t]*(?:\{(?:[^{}\n]|\{(?:[^{}\n]|\{[^{}\n]*\})*\})*\}[ \t]*)?(?:\[[^\]\n]*\]|[\w$]+(?:[ \t]*,[ \t]*[\w$]+)*))[ \t]*(?:\*/|\r?\n[ \t]*\*(?:[ \t]*@|[ \t]*\r?\n|/))' }
 message:
   what: "A JSDoc `@template` tag names a type parameter but gives no description (line $$LINE)"
   why: "A bare type-parameter name says nothing about what the type stands for or what it is constrained to, so readers must infer it from the body"
