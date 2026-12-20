@@ -63,7 +63,7 @@ here. Read that record before changing anything below it.
 
 ### reporting and benchmarks (1)
 
-🟢 **W-102** `agent` 7 tasks × 9 runs (~$65), `PREREG.md` amended first; W-204 closed 12-19, so it can run once Arpit says go on the spend. Filed by Arpit (Cowork). [detail](open/W-102-guidance-vs-check-experiment.md)
+🟡 **W-102** waits on **W-188** `agent` 7 tasks × 9 runs (~$65), `PREREG.md` amended first; held 12-20 (Arpit) until the type-aware TS rules land (W-105, W-188). Filed by Arpit (Cowork). [detail](open/W-102-guidance-vs-check-experiment.md)
 
 
 ### record update (0)

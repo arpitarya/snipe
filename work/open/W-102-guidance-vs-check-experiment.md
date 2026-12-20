@@ -5,8 +5,8 @@ description: "Arpit, 2026-10-27 (W-36 R4): measure whether an agent with Fux and
 item: W-102
 filed: 2026-10-27
 filed_by: "Arpit (Cowork, Opus 5.5)"
-updated: 2026-12-19
-updated_by: "Claude Code (Opus 5.5): W-204 closed 2026-12-19"
+updated: 2026-12-20
+updated_by: "Claude Code (Opus 5.5): Arpit held the run, 2026-12-20"
 ball: agent
 ---
 
@@ -179,3 +179,5 @@ No SR affected — an experiment. README by W-35's rule.
 ## Later — rework
 
 Not measured in this run: extra agent turns, tokens and cost per arm, the second headline (*"and it saves you X in tokens"*). Backlog: B-072.
+
+**Arpit, 2026-12-20 (decision card):** on *"Run the W-102 guidance experiment now, at about $65 in model runs?"* he chose **"Hold until the TS rules land"**: the run waits for W-105's type-aware rules and W-188.
