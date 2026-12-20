@@ -10,7 +10,7 @@ feature: "dependencies by ratification only"
 owns:
   - crates/snipe-cli/tests/dependencies.rs
 laws: [L0, L2, L11]
-timestamp: 2026-11-05T12:00:00Z
+timestamp: 2026-12-20T07:00:00Z
 content_sha: ""
 ratifies: "Arpit, 2026-10-26 (Cowork): Okay. Create a law, no dependencies. For Rust, for Python, for JavaScript, TypeScript, JSON, CSS, YAML, TOML, HTML, nothing. No dependencies. Create a law. And then tell me what all dependencies do we have. We will ratify them one by one."
 ---
@@ -107,20 +107,20 @@ On 2026-10-26 snipe had 47 direct Rust crates (376 in `Cargo.lock` with their ow
 | D-01 | **Biome** | `biome_formatter`, `biome_languages`, `biome_js_parser`, `biome_js_formatter`, `biome_json_parser`, `biome_json_formatter`, `biome_css_parser`, `biome_css_formatter` | formats JS, TS, JSX, JSON (CSS and SCSS until 2026-11-05, now Oxc's, D-52; `biome_css_formatter` and `biome_css_parser` are no longer built) | git `0b4c11f` (Biome 2.5.15) | 133 | ratified 2026-10-26 — *"Ratify."* |
 | D-02 | **Ruff** | `ruff_formatter`, `ruff_python_formatter`, `ruff_python_parser`, `ruff_python_ast`, `ruff_text_size` | formats Python | `=0.0.21` (Ruff 0.17.4) | 162 | ratified 2026-10-26 — *"Ratify."* · 2026-11-07 (W-173): ratified again at `=0.0.21`, the only release whose `ruff_db` takes `zip` ≥ 9.0.5 (Dependabot's five `zip` 8.6.0 advisories) — *"Bump Ruff to 0.0.21 (Recommended)"* (the decider, Claude Code); the tree as pinned that day (decision 4): `zip@9`, `typed-path@0.13`, the `phf@0.14` family (already in the lock), and new to D-02 `getrandom@0.4`, `nix@0.31` (macOS), `r-efi@6` (UEFI only), and `fastrand@2`, `cfg_aliases@0.2` (already in the lock); gone: `psm`, `stacker`, `cc`, `shlex`, `find-msvc-tools`, `ar_archive_writer`, `object@0.39`, `rand@0.8`, `rand_core@0.6` |
 | D-03 | **ast-grep** | `ast-grep-core`, `ast-grep-config`, `ast-grep-language` | the `match:` rule engine; brings the tree-sitter grammars for JS, TS, Python, JSON, YAML, Markdown, CSS, HTML | `=0.51.0` | 91 | ratified 2026-10-26 — *"Ratify."* |
-| D-04 | **tree-sitter** | `tree-sitter`, `tree-sitter-language`, `tree-sitter-md`, `tree-sitter-toml-ng` | the parser runtime every lint rule stands on; Markdown and TOML grammars | `=0.27.0` | 26 | ratified 2026-10-26 — *"Ratify."* |
+| D-04 | **tree-sitter** | `tree-sitter`, `tree-sitter-language`, `tree-sitter-md`, `tree-sitter-toml-ng` | the parser runtime every lint rule stands on; Markdown and TOML grammars | `=0.27.3` (`tree-sitter-md` `=0.5.4`) | 26 | ratified 2026-10-26 — *"Ratify."* · 2026-12-20: moved inside the ratified tree to 0.27.3, `tree-sitter-md` 0.5.4 (Dependabot PR 16's patch and minor bumps; no new package, no new major, so no re-ratification — decision 4) |
 | D-05 | **tree-sitter-css fork** | in-tree copy of `tree-sitter-css` 0.25.0 (+ `cc`, build) | the CSS grammar (B-047: SCSS joins via tree-sitter-scss, W-62) | vendored | 3 | ratified 2026-10-26 — *"Ratify."* |
 | D-06 | **taplo** | `taplo` | formats TOML | `=0.14.0` | 64 | ratified 2026-10-26 — *"Ratify."* |
 | D-07 | **pretty_yaml** | `pretty_yaml` | formatted YAML until 2026-11-05; **not used since** (W-141: Oxc, D-52) | `=0.6.0` | 10 | ratified 2026-10-26 — *"Ratify."* · unused since 2026-11-05; its ledger lines went with the code |
 | D-08 | **dprint Markdown** | `dprint-plugin-markdown`, `dprint-core` | formatted Markdown until 2026-11-05; **not used since** (W-141: Oxc, D-52) | `=0.26.0` | 23 | ratified 2026-10-26 — *"Ratify."* · unused since 2026-11-05; its ledger lines went with the code |
 | D-09 | **markup_fmt** | `markup_fmt` | formats HTML | `=0.27.6` | 12 | ratified 2026-10-26 — *"Ratify."* |
-| D-10 | **serde** | `serde`, `serde_json` | reads and writes JSON and Rust data everywhere | 1.0.229 / 1.0.154 | 16 | ratified 2026-10-26 — *"Ratify."* |
+| D-10 | **serde** | `serde`, `serde_json` | reads and writes JSON and Rust data everywhere | 1.0.230 / 1.0.157 | 16 | ratified 2026-10-26 — *"Ratify."* · 2026-12-20: moved inside the ratified tree to 1.0.230 / 1.0.157 (Dependabot PR 16's patch and minor bumps; no new package, no new major, so no re-ratification — decision 4) |
 | D-11 | **toml** | `toml`, `toml_edit` | reads `snipe.toml`; edits it keeping the user's formatting | 1.1.8 / 0.25.17 | 19 | ratified 2026-10-26 — *"Ratify."* |
 | D-12 | **serde-saphyr** | `serde-saphyr` | reads YAML for the data rules | 2.0.0 | 28 | ratified 2026-10-26 — *"Ratify."* |
-| D-13 | **pulldown-cmark** | `pulldown-cmark` | reads rule files (Markdown) | 0.13.4 | 4 | ratified 2026-10-26 — *"Ratify."* |
-| D-14 | **clap** | `clap` | command-line parsing | 4.6.7 | 21 | ratified 2026-10-26 — *"Ratify."* |
+| D-13 | **pulldown-cmark** | `pulldown-cmark` | reads rule files (Markdown) | 0.13.6 | 4 | ratified 2026-10-26 — *"Ratify."* · 2026-12-20: moved inside the ratified tree to 0.13.6 (Dependabot PR 16's patch and minor bumps; no new package, no new major, so no re-ratification — decision 4) |
+| D-14 | **clap** | `clap` | command-line parsing | 4.6.10 | 21 | ratified 2026-10-26 — *"Ratify."* · 2026-12-20: moved inside the ratified tree to 4.6.10 (Dependabot PR 16's patch and minor bumps; no new package, no new major, so no re-ratification — decision 4) |
 | D-15 | **LSP** | `lsp-server`, `lsp-types` | the editor server | 0.10.0 / 0.97.0 | 20 | ratified 2026-10-26 — *"Ratify."* |
-| D-16 | **regex** | `regex` | regular expressions in rules and config | 1.13.1 | 5 | ratified 2026-10-26 — *"Ratify."* |
-| D-17 | **file walking** | `ignore`, `globset` | `.gitignore`-aware discovery, globs | 0.4.33 / 0.4.20 | 22 | ratified 2026-10-26 — *"Ratify."* |
+| D-16 | **regex** | `regex` | regular expressions in rules and config | 1.13.2 | 5 | ratified 2026-10-26 — *"Ratify."* · 2026-12-20: moved inside the ratified tree to 1.13.2 (Dependabot PR 16's patch and minor bumps; no new package, no new major, so no re-ratification — decision 4) |
+| D-17 | **file walking** | `ignore`, `globset` | `.gitignore`-aware discovery, globs | 0.4.35 / 0.4.22 | 22 | ratified 2026-10-26 — *"Ratify."* · 2026-12-20: moved inside the ratified tree to 0.4.35 / 0.4.22 (Dependabot PR 16's patch and minor bumps; no new package, no new major, so no re-ratification — decision 4) |
 | D-18 | **rayon** | `rayon` | checks files in parallel (L8 budgets) | 1.12.0 | 6 | ratified 2026-10-26 — *"Ratify."* |
 | D-19 | **blake3** | `blake3` | content hashes for the cache | 1.8.7 | 9 | ratified 2026-10-26 — *"Ratify."* |
 | D-21 | **similar** | `similar` | diffs (`--diff`, LSP range formatting) | 2.7.0 | 13 | ratified 2026-10-26 — *"Ratify."* |
