@@ -112721,14 +112721,20 @@ class Shape(ABC):
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (which concrete subclass to build, or which method to implement, is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `error`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `error` · `snipe:py/pylint` at `error`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/abstract-class-instantiated.md
 
 ### What it checks
 
-A call `Cls(...)` where `Cls` is a class of this file built on `ABC` (or `metaclass=ABCMeta`) that still has an `@abstractmethod` no class on the way down implements. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A call `Cls(...)` where `Cls` is a class of this file built on `ABC` (or `metaclass=ABCMeta`) that still has an `@abstractmethod` no class on the way down implements. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** Python raises `TypeError: Can't instantiate abstract class` at the call.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -112771,14 +112777,20 @@ shape = Square()
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (what the method should do is the author's to write)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/abstract-method.md
 
 ### What it checks
 
-A class that is not itself abstract (it neither lists `ABC` or `Protocol` as a base nor sets `metaclass=ABCMeta` nor declares an `@abstractmethod`) inherits an `@abstractmethod` from a class of this file and does not override it. One finding for each such method. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A class that is not itself abstract (it neither lists `ABC` or `Protocol` as a base nor sets `metaclass=ABCMeta` nor declares an `@abstractmethod`) inherits an `@abstractmethod` from a class of this file and does not override it. One finding for each such method. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** The class cannot be instantiated, and a reader cannot tell from it which methods are missing.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -112848,14 +112860,20 @@ hints = inspect.get_annotations(Model)
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (where the attribute should first be assigned, or what the read should see before then, is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `error`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `error` · `snipe:py/pylint` at `error`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/access-member-before-definition.md
 
 ### What it checks
 
-A method reads `self.x` on a line before the line that first assigns it in the same method, and no other method of the class or of an in-file ancestor assigns `x`, and the class has no class-level `x`. Also in `__init__`: a `self.method()` call before the line that assigns an attribute `method` reads without assigning it first. A read inside a `try` whose handler catches `AttributeError` (or everything), a read in a nested function or lambda, a bare `self.x: int` annotation, a class whose name ends in `Mixin`, and a class with a base the file imports are not read.
+A method reads `self.x` on a line before the line that first assigns it in the same method, and no other method of the class or of an in-file ancestor assigns `x`, and the class has no class-level `x`. Also in `__init__`: a `self.method()` call before the line that assigns an attribute `method` reads without assigning it first. A read inside a `try` whose handler catches `AttributeError` (or everything), a read in a nested function or lambda, a bare `self.x: int` annotation, a class whose name ends in `Mixin`, and, without the option, a class with a base the file imports are not read. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** The first read raises `AttributeError` (or reads whatever a subclass assigned), so the code only works by accident.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -113290,14 +113308,20 @@ def connect(timeout: float = ...) -> None: ...
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (which signature is right, the base's or the override's, is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/arguments-differ.md
 
 ### What it checks
 
-A method overrides one from an ancestor in this file with fewer positional parameters, with more that have no default, or without a keyword-only parameter the base has (unless the override takes `**kwargs`). `__init__`, `__new__`, `__init_subclass__`, `__post_init__`, `__call__` and `__class_getitem__`, static methods, properties, overloads, and methods where either side takes `*args` are not read. Renamed parameters are `py/arguments-renamed`. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A method overrides one from an ancestor in this file with fewer positional parameters, with more that have no default, or without a keyword-only parameter the base has (unless the override takes `**kwargs`). `__init__`, `__new__`, `__init_subclass__`, `__post_init__`, `__call__` and `__class_getitem__`, static methods, properties, overloads, and methods where either side takes `*args` are not read. Renamed parameters are `py/arguments-renamed`. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** A call written for the base (`obj.save(path, mode)`) fails or misbehaves on the subclass.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -113336,14 +113360,20 @@ class Child(Base):
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (which name is right, the base's or the override's, is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/arguments-renamed.md
 
 ### What it checks
 
-A method overrides one from an ancestor in this file with the same number of positional parameters and a different name for one of them (names that start with an underscore are left alone). Other differences are `py/arguments-differ`; the same exemptions apply. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A method overrides one from an ancestor in this file with the same number of positional parameters and a different name for one of them (names that start with an underscore are left alone). Other differences are `py/arguments-differ`; the same exemptions apply. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** A caller that passes the argument by keyword (`obj.save(path='x')`) fails on the subclass.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -114500,14 +114530,20 @@ print('%s items' % 'three')
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `suggest` (naming the enclosing class changes which method runs (it stops skipping a level), so it is offered, not applied)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `error`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `error` · `snipe:py/pylint` at `error`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/bad-super-call.md
 
 ### What it checks
 
-`super(X, self)` in a method of class `C`, where `X` is another class of this file. The first argument names the class the lookup starts after, which is the class the method is in; naming another class skips or repeats a level. `super(type(self), self)` and `super(self.__class__, self)` are not read.
+`super(X, self)` in a method of class `C`, where `X` is another class of this file (or, with `follow_imports` on, a class the file imports from the project; `py/project` sets it). The first argument names the class the lookup starts after, which is the class the method is in; naming another class skips or repeats a level. `super(type(self), self)` and `super(self.__class__, self)` are not read.
 
 **Why:** `super(Parent, self).run()` inside `Child` runs the grandparent's `run`.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -123196,14 +123232,20 @@ if mode in ["fast", "slow"]:
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (which base order the author meant is theirs)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `error`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `error` · `snipe:py/pylint` at `error`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/inconsistent-mro.md
 
 ### What it checks
 
-A class lists bases whose C3 linearization has no answer — typically a base before a subclass of it (`class C(A, B)` where `B` derives from `A`). Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A class lists bases whose C3 linearization has no answer — typically a base before a subclass of it (`class C(A, B)` where `B` derives from `A`). Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** Python raises `TypeError: Cannot create a consistent method resolution order (MRO)` when the class statement runs.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -123996,14 +124038,20 @@ obj.__class__ = Other
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (whether the members belong in a base or the subclass should not be one is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `error`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `error` · `snipe:py/pylint` at `error`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/invalid-enum-extension.md
 
 ### What it checks
 
-A class of this file derives from an enum class of this file that already defines members (`Enum`, `IntEnum`, `StrEnum`, `Flag` and `IntFlag` count; so do enums derived from them). Only an enum without members can be a base. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A class of this file derives from an enum class of this file that already defines members (`Enum`, `IntEnum`, `StrEnum`, `Flag` and `IntFlag` count; so do enums derived from them). Only an enum without members can be a base. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** Python raises `TypeError: cannot extend enumeration`.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -124774,14 +124822,20 @@ TAX = 0.2
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (whether the base or the override is the one to change is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/invalid-overridden-method.md
 
 ### What it checks
 
-A method overrides one from an ancestor in this file and differs in kind: a `property` overridden by a method or the other way round, or an `async def` overridden by a plain `def` or the other way round. Dunder methods are not read. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A method overrides one from an ancestor in this file and differs in kind: a `property` overridden by a method or the other way round, or an `async def` overridden by a plain `def` or the other way round. Dunder methods are not read. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** Callers written against the base `await` the result or read it without a call; the override breaks both.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -130261,14 +130315,20 @@ def average(values):
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (which iterator to return is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `error`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `error` · `snipe:py/pylint` at `error`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/non-iterator-returned.md
 
 ### What it checks
 
-A class's `__iter__` returns, on every path, a list, tuple, dict, set, number, string or comprehension; `self` when no class of the file's chain defines `__next__`; an instance of a class of this file that defines no `__next__`; or such a class itself (with no metaclass). A method with `yield`, an `async def`, and any returned value the file does not state (a call, an attribute) are not read; one unknown return is enough to say nothing.
+A class's `__iter__` returns, on every path, a list, tuple, dict, set, number, string or comprehension; `self` when no class of the file's chain defines `__next__`; an instance of a class of this file that defines no `__next__`; or such a class itself (with no metaclass). A method with `yield`, an `async def`, and any returned value the file does not state (a call, an attribute) are not read; one unknown return is enough to say nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** `for x in obj` calls `iter(obj)`, which raises `TypeError: iter() returned non-iterator` as soon as the loop starts.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -130368,14 +130428,20 @@ os.chmod(path, 0o644)
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (which base was meant, or whether the class should derive from it, is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/non-parent-init-called.md
 
 ### What it checks
 
-`Other.__init__(self, ...)` in a class's `__init__`, where `Other` is a class of this file that is not among the class's ancestors. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+`Other.__init__(self, ...)` in a class's `__init__`, where `Other` is a class of this file that is not among the class's ancestors. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** `Other.__init__` initialises attributes of a class `self` is not an instance of, or runs an `__init__` the class never meant to inherit.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -130916,14 +130982,20 @@ def counter():
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (which object to enter, or whether to use `with`, is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `error`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `error` · `snipe:py/pylint` at `error`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/not-async-context-manager.md
 
 ### What it checks
 
-`async with x:` where `x` is a literal, a call of a builtin such as `slice(None)`, a call of a function of this file decorated with `contextlib.contextmanager` (a synchronous generator manager), or an instance of a class of this file whose chain (every base in the file) does not define both `__aenter__` and `__aexit__`. A class with a base the file imports, a class with a metaclass, a class whose name ends in `Mixin`, and any value the file does not state are not read.
+`async with x:` where `x` is a literal, a call of a builtin such as `slice(None)`, a call of a function of this file decorated with `contextlib.contextmanager` (a synchronous generator manager), or an instance of a class of this file whose chain (every base in the file) does not define both `__aenter__` and `__aexit__`. Without the option, a class with a base the file imports is not read; With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing. A class with a metaclass, a class whose name ends in `Mixin`, and any value the file does not state are not read.
 
 **Why:** Python raises `TypeError: 'X' object does not support the asynchronous context manager protocol` when the block is entered.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -132300,14 +132372,20 @@ def get(key: int) -> int:
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (whether to drop `@final` or the override is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/overridden-final-method.md
 
 ### What it checks
 
-A class overrides a method that an ancestor in this file declares `@final`. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A class overrides a method that an ancestor in this file declares `@final`. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** `final` says no override is allowed; the base class relies on its own method running as written.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -136989,14 +137067,20 @@ print(1)
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (whether the base's default or the override's requirement is right is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/signature-differs.md
 
 ### What it checks
 
-A method overrides one from an ancestor in this file with the same parameters, but one the base makes optional (it has a default) the override requires. A call written for the base (`obj.run(1)`) fails on the subclass. Fewer, more or renamed parameters are `py/arguments-differ` and `py/arguments-renamed`; this is the case where the count agrees and only the defaults do not. `__init__`, `__new__`, `__call__` and the other dunders `py/arguments-differ` skips, static methods, properties, overloads, and methods where either side takes `*args` are not read. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing.
+A method overrides one from an ancestor in this file with the same parameters, but one the base makes optional (it has a default) the override requires. A call written for the base (`obj.run(1)`) fails on the subclass. Fewer, more or renamed parameters are `py/arguments-differ` and `py/arguments-renamed`; this is the case where the count agrees and only the defaults do not. `__init__`, `__new__`, `__call__` and the other dunders `py/arguments-differ` skips, static methods, properties, overloads, and methods where either side takes `*args` are not read. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** `Base().run()` works and `Child().run()` raises `TypeError`, though a `Child` is meant to be usable wherever a `Base` is.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -137928,14 +138012,20 @@ class Registry(collections.UserDict):
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (whether to drop `@final` or the subclass is the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/subclassed-final-class.md
 
 ### What it checks
 
-A class of this file derives from another class of this file that is decorated `@final` (`typing.final`, `typing_extensions.final`). Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A class of this file derives from another class of this file that is decorated `@final` (`typing.final`, `typing_extensions.final`). Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** `final` says no subclass is allowed; type checkers reject it and the class's own design assumed it.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 
@@ -138069,14 +138159,20 @@ class A(B):
 
 - **Pack:** `snipelint-rules-python` · **Languages:** Python
 - **Fix:** `manual` (the arguments the base's `__init__` takes are the author's)
-- **Severity when named:** `error` · **Turned on by:** `snipe:py/pylint` at `warn`
+- **Severity when named:** `error` · **Turned on by:** `snipe:py/project` at `warn` · `snipe:py/pylint` at `warn`
 - **Page:** https://github.com/arpitarya/snipe/blob/main/docs/rules/py/super-init-not-called.md
 
 ### What it checks
 
-A class defines `__init__` and has an ancestor in this file that defines one too, but its `__init__` has no `super(...)` call and no `Base.__init__(...)` call. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A class defines `__init__` and has an ancestor in this file that defines one too, but its `__init__` has no `super(...)` call and no `Base.__init__(...)` call. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** The base's attributes are never set up, so methods it provides fail later with `AttributeError`.
+
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
 
 ### How to fix
 

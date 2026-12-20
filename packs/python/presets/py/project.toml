@@ -1,4 +1,4 @@
-description = "The rules that read the whole repo, so they build the project graph: module-level names nothing imports (vulture), and Pylint's import and class rules that read other files (cyclic-import, import-error, no-name-in-module, relative-beyond-top-level, unused-wildcard-import, too-many-ancestors, W-185; import-private-name, W-186); opt in"
+description = "The rules that read the whole repo, so they build the project graph: module-level names nothing imports (vulture), and Pylint's import and class rules that read other files (cyclic-import, import-error, no-name-in-module, relative-beyond-top-level, unused-wildcard-import, too-many-ancestors, W-185; import-private-name, W-186); and Pylint's class rules with `follow_imports`, so an override, an abstract method or a final class is judged against a base another file defines (W-205); opt in"
 
 [rules]
 "graph/no-unused-exports" = "error"
@@ -9,3 +9,23 @@ description = "The rules that read the whole repo, so they build the project gra
 "py/unused-wildcard-import" = "warn"
 "py/too-many-ancestors" = "warn"
 "py/import-private-name" = "warn"
+
+# W-205: Pylint's class rules, reading an imported base from the project's
+# graph facts; at `py/pylint`'s level, so the order of the two presets
+# changes nothing.
+"py/inconsistent-mro" = { severity = "error", options = { follow_imports = true } }
+"py/bad-super-call" = { severity = "error", options = { follow_imports = true } }
+"py/non-parent-init-called" = { severity = "warn", options = { follow_imports = true } }
+"py/super-init-not-called" = { severity = "warn", options = { follow_imports = true } }
+"py/subclassed-final-class" = { severity = "warn", options = { follow_imports = true } }
+"py/overridden-final-method" = { severity = "warn", options = { follow_imports = true } }
+"py/invalid-enum-extension" = { severity = "error", options = { follow_imports = true } }
+"py/abstract-class-instantiated" = { severity = "error", options = { follow_imports = true } }
+"py/abstract-method" = { severity = "warn", options = { follow_imports = true } }
+"py/invalid-overridden-method" = { severity = "warn", options = { follow_imports = true } }
+"py/arguments-differ" = { severity = "warn", options = { follow_imports = true } }
+"py/arguments-renamed" = { severity = "warn", options = { follow_imports = true } }
+"py/signature-differs" = { severity = "warn", options = { follow_imports = true } }
+"py/access-member-before-definition" = { severity = "error", options = { follow_imports = true } }
+"py/non-iterator-returned" = { severity = "error", options = { follow_imports = true } }
+"py/not-async-context-manager" = { severity = "error", options = { follow_imports = true } }

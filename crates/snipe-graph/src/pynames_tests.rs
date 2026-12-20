@@ -369,3 +369,22 @@ fn a_private_name_of_another_package() {
         vec!["other/use.py:_helper", "other/use.py:public as p", "other/use.py:pkg._impl", "other/use.py:_exit"]
     );
 }
+
+#[test]
+fn a_class_carries_its_assignments_self_stores_and_opaque_bases() {
+    // W-205 step 2: an enum's members, the attributes a subclass inherits,
+    // and whether the ancestry can be followed at all.
+    let text = "class E(Enum):\n    RED = 1\n    a, b = 2, 3\n    def f(self, x):\n        self.y = x\n        self.z, w = 1, 2\n        def g(): self.no = 1\n    @staticmethod\n    def s(): pass\nclass G(Generic[T], Base):\n    pass\nclass O(make_base()):\n    pass\n";
+    let f = extract(Language::Python, text).unwrap();
+    let back: FileFacts = serde_json::from_str(&serde_json::to_string(&f).unwrap()).unwrap();
+    assert_eq!(f, back);
+    let py = f.py.unwrap();
+    let e = &py.classes[0];
+    assert_eq!(e.assigns, ["RED", "a", "b"]);
+    assert_eq!(e.methods[0].self_stores, ["y", "z"]);
+    assert!(e.methods[1].self_stores.is_empty());
+    assert!(!e.opaque);
+    let g = &py.classes[1];
+    assert_eq!((g.bases.clone(), g.subscripted.clone(), g.opaque), (vec!["Generic".to_owned(), "Base".to_owned()], vec!["Generic".to_owned()], false));
+    assert!(py.classes[2].opaque);
+}

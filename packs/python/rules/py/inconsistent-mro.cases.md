@@ -69,3 +69,49 @@ class D(B, C): ...
 ```expect
 (none)
 ```
+
+### case: a base read from another file (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class A:
+    pass
+
+
+class B(A):
+    pass
+# pkg/child.py
+from .base import A, B
+
+
+class C(A, B):
+    pass
+```
+
+```expect
+pkg/child.py:4:7 py/inconsistent-mro
+```
+
+### case: a base read from another file, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class A:
+    pass
+
+
+class B(A):
+    pass
+# pkg/child.py
+from .base import A, B
+
+
+class C(A, B):
+    pass
+```
+
+```expect
+(none)
+```

@@ -118,3 +118,45 @@ class Child(Base):
 ```expect
 (none)
 ```
+
+### case: a base method read from another file (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def run(self, n=1):
+        pass
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def run(self, n):
+        pass
+```
+
+```expect
+pkg/child.py:5:9 py/signature-differs
+```
+
+### case: a base method read from another file, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def run(self, n=1):
+        pass
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def run(self, n):
+        pass
+```
+
+```expect
+(none)
+```

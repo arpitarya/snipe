@@ -11,6 +11,7 @@ against this file before an item may be closed
 
 | date | item | what landed | outcome | evidence |
 |---|---|---|---|---|
+| 2026-12-20 | W-205 (closed) | `py_classes.rs` reads an imported base's graph facts with the rule option `follow_imports` (`Imported::gather`, through `FileContext::read`); `py/project` sets it on 16 class rules; `graph-facts-11` (`opaque`, `subscripted`, `assigns`, `self_stores`); a cross-file case on each page; `method-hidden` → B-087 | built — 5 unit tests, 915 rules / 8747 checks pass | Arpit (12-18 ruling) |
 | 2026-12-19 | W-205 (step 1; open) | `snipe_graph::PyClass` gains `metaclass`, `decorators` and `methods` (`PyMethod`, `PyParam`, `PyParamKind`); `FACTS_VERSION` `graph-facts-10` | built — no rule reads them yet | Arpit (12-18 ruling) |
 | 2026-12-19 | W-204 (closed) | `snipe_semantic::js_flow` (the per-function flow walk of SR-CODE-PATH-GRAPH) and `js/no-multiple-promise-resolver-calls` on it, preview, in no preset; `js/require-atomic-updates` was already built (0.5.0) | built — 12 cases, 0 findings on the 699-file JS corpus | Arpit (12-18 ruling) |
 | 2026-12-19 | W-202 (step 4 in part; open) | `at: $CAPTURE` (SR-RULE-FORMAT decision 3g) in the loader, the matcher and the engine; decision 8's rewording in `snipe test` (a `Do` that only adds lines passes); 65 rules narrowed with `at:` | built — L13 warnings 807 → 474, every pack 0 failed; 200 rules left | Arpit (12-18 ruling) |

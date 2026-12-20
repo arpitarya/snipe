@@ -374,6 +374,7 @@ packages/legacy/src/plugins.py:14:1  info  graph/no-unused-exports  `register` l
 
 - **Built 2026-12-16.** `graph/untested-function`, `graph/function-coverage` and the new-code coverage finding carry the three parts of [L12](0014_LAW-12-every-message-explains-itself.md) (`what` names the function and its coverage, `why` the minimum, `after_fix` the effect of adding a test); the graph's behaviour did not change. (W-200, closed 2026-12-16)
 - **Built 2026-12-19.** A Python module's facts carry each class's methods (name, `async`, decorators, parameters with kind and default), decorators and metaclass (`PyClass`, `PyMethod`, `PyParam`); `FACTS_VERSION` is `graph-facts-10`, so every cached facts value is read again once ([SR-PY-INFERENCE](0120_python-inference.md) decision 8; W-205)
+- **Built 2026-12-20.** A Python class's facts also say whether a base cannot be followed (`opaque`), which bases are subscripted, the names its body assigns, and the attributes each method sets on `self`; `FACTS_VERSION` is `graph-facts-11`. The per-file class rules take these facts for an imported base with `snipe_graph::extract`, from a file read through the file context ([SR-PY-INFERENCE](0120_python-inference.md) decision 8; W-205)
 
 ### Alternatives considered
 

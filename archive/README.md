@@ -28,6 +28,7 @@ Rules: [SR-WORK-ARCHIVE](../records/0057_WORK-archive.md).
 
 | file | closed | where the live answer lives now |
 |---|---|---|
+| [`W-205-python-class-facts.md`](open/W-205-python-class-facts.md) | 2026-12-20 | done — [SR-PY-INFERENCE](../records/0120_python-inference.md) decision 8: the 16 class rows read an imported base with `follow_imports` (`py/project`); `graph-facts-11`; `method-hidden`'s ancestor case is B-087 |
 | [`W-204-js-flow-walk.md`](open/W-204-js-flow-walk.md) | 2026-12-19 | done — [SR-CODE-PATH-GRAPH](../records/0121_code-path-graph.md) §As built: `snipe_semantic::js_flow` and `js/no-multiple-promise-resolver-calls`; `js/require-atomic-updates` since 0.5.0 |
 | [`W-201-three-part-messages-every-rule.md`](open/W-201-three-part-messages-every-rule.md) | 2026-12-19 | done — every first-party rule, the 1,023 natives included, has the three parts; the plain form is deleted — [SR-LAW-12](../records/0014_LAW-12-every-message-explains-itself.md) consequences, [SR-RULE-FORMAT](../records/0112_rule-format.md) decision 3 |
 | [`W-95-publish-vscode-extension.md`](open/W-95-publish-vscode-extension.md) | 2026-12-19 | done — the decider closed it on the evidence: Marketplace and Open VSX at 0.7.0 on all eight platforms; publishing is [`RELEASING.md`](../RELEASING.md) and [SR-EDITOR](../records/0114_editor.md) |

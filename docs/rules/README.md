@@ -59,7 +59,7 @@ remap = { error = "warn" }
 | [nextjs](#nextjs) | `@snipelint/rules-nextjs` | — | 22 | 0 |
 | [testing](#testing) | `@snipelint/rules-testing` | — | 174 | 10 |
 | [tailwind](#tailwind) | `@snipelint/rules-tailwind` | `snipelint-rules-tailwind` | 8 | 2 |
-| [python](#python) | — | `snipelint-rules-python` | 915 | 51 |
+| [python](#python) | — | `snipelint-rules-python` | 915 | 67 |
 | [security-python](#security-python) | — | `snipelint-rules-security-python` | 66 | 0 |
 | [django](#django) | — | `snipelint-rules-django` | 7 | 0 |
 | [fastapi](#fastapi) | — | `snipelint-rules-fastapi` | 3 | 0 |
@@ -2176,10 +2176,10 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 |---|---|---|---|---|
 | [`graph/no-unused-exports`](graph/no-unused-exports.md) | Exported symbols must be used somewhere | `suggest` | — | `js/project`, `py/project` |
 | [`py/abstract-base-class-without-abstract-method`](py/abstract-base-class-without-abstract-method.md) | An abstract base class has an abstract method | `suggest` | — | `py/recommended`, `py/strict` |
-| [`py/abstract-class-instantiated`](py/abstract-class-instantiated.md) | A class with abstract methods is not instantiated | `manual` | — | `py/pylint` |
-| [`py/abstract-method`](py/abstract-method.md) | A concrete class implements the abstract methods it inherits | `manual` | — | `py/pylint` |
+| [`py/abstract-class-instantiated`](py/abstract-class-instantiated.md) | A class with abstract methods is not instantiated | `manual` | `follow_imports` | `py/project`, `py/pylint` |
+| [`py/abstract-method`](py/abstract-method.md) | A concrete class implements the abstract methods it inherits | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/access-annotations-from-class-dict`](py/access-annotations-from-class-dict.md) | annotationlib, not __dict__\['__annotations__'\] | `suggest` | — | `py/strict` |
-| [`py/access-member-before-definition`](py/access-member-before-definition.md) | An attribute is assigned before `self` reads it | `manual` | — | `py/pylint` |
+| [`py/access-member-before-definition`](py/access-member-before-definition.md) | An attribute is assigned before `self` reads it | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/all-sorted`](py/all-sorted.md) | `__all__` is sorted | `auto` | — | `py/recommended`, `py/strict` |
 | [`py/ambiguous-class-name`](py/ambiguous-class-name.md) | No classes named `l`, `O` or `I` | `manual` | — | `py/recommended`, `py/strict` |
 | [`py/ambiguous-function-name`](py/ambiguous-function-name.md) | No functions named `l`, `O` or `I` | `manual` | — | `py/recommended`, `py/strict` |
@@ -2191,8 +2191,8 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/any-eq-ne-annotation`](py/any-eq-ne-annotation.md) | object, not Any, for __eq__'s other | `auto` | — | `py/strict` |
 | [`py/any-type`](py/any-type.md) | No Any in a function signature | `manual` | — | `py/strict` |
 | [`py/argument-default-in-stub`](py/argument-default-in-stub.md) | A stub's defaults are simple | `auto` | — | `py/strict` |
-| [`py/arguments-differ`](py/arguments-differ.md) | An override takes the arguments of the method it overrides | `manual` | — | `py/pylint` |
-| [`py/arguments-renamed`](py/arguments-renamed.md) | An override names its parameters like the method it overrides | `manual` | — | `py/pylint` |
+| [`py/arguments-differ`](py/arguments-differ.md) | An override takes the arguments of the method it overrides | `manual` | `follow_imports` | `py/project`, `py/pylint` |
+| [`py/arguments-renamed`](py/arguments-renamed.md) | An override names its parameters like the method it overrides | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/assert-false`](py/assert-false.md) | Don't `assert False` | `suggest` | — | `py/recommended`, `py/strict` |
 | [`py/assert-on-string-literal`](py/assert-on-string-literal.md) | No assert on a string | `manual` | — | `py/strict` |
 | [`py/assert-raises-exception`](py/assert-raises-exception.md) | Tests don't expect a bare `Exception` | `manual` | — | `py/recommended`, `py/strict` |
@@ -2225,7 +2225,7 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/bad-str-strip-call`](py/bad-str-strip-call.md) | strip() takes a set of characters, not a word | `suggest` | — | `py/strict`, `py/pylint` |
 | [`py/bad-string-format-character`](py/bad-string-format-character.md) | % formats use valid conversion characters | `manual` | — | `py/strict` |
 | [`py/bad-string-format-type`](py/bad-string-format-type.md) | A `%` format's conversions match its literal arguments | `manual` | — | `py/strict` |
-| [`py/bad-super-call`](py/bad-super-call.md) | `super()` names the class it is called in | `suggest` | — | `py/pylint` |
+| [`py/bad-super-call`](py/bad-super-call.md) | `super()` names the class it is called in | `suggest` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/bad-thread-instantiation`](py/bad-thread-instantiation.md) | Thread(target=f), not Thread(f) | `suggest` | — | `py/pylint` |
 | [`py/bad-version-info-comparison`](py/bad-version-info-comparison.md) | A version check in a stub uses < or >= | `manual` | — | `py/strict` |
 | [`py/bad-version-info-order`](py/bad-version-info-order.md) | A version branch in a stub puts the newer version first | `manual` | — | `py/strict` |
@@ -2461,7 +2461,7 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/impossible-comparison`](py/impossible-comparison.md) | An `and` of comparisons is not always false | `manual` | — | `py/pylint` |
 | [`py/in-dict-keys`](py/in-dict-keys.md) | k in d, not k in d.keys() | `suggest` | — | `py/strict`, `py/pylint` |
 | [`py/in-empty-collection`](py/in-empty-collection.md) | No membership test on an empty literal | `manual` | — | `py/strict` |
-| [`py/inconsistent-mro`](py/inconsistent-mro.md) | A class's bases have a consistent method resolution order | `manual` | — | `py/pylint` |
+| [`py/inconsistent-mro`](py/inconsistent-mro.md) | A class's bases have a consistent method resolution order | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/inconsistent-return-statements`](py/inconsistent-return-statements.md) | Either every return gives a value or none does | `manual` | — | `py/pylint` |
 | [`py/incorrect-decorator-order`](py/incorrect-decorator-order.md) | Decorators that only work in one order are written in it | `suggest` | — | *[rules] only* |
 | [`py/incorrect-dict-iterator`](py/incorrect-dict-iterator.md) | d.keys() or d.values(), not items() with a discarded half | `auto` | — | `py/strict` |
@@ -2484,7 +2484,7 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/invalid-character-zero-width-space`](py/invalid-character-zero-width-space.md) | A zero-width space character in a string is written \u200b | `auto` | — | `py/strict` |
 | [`py/invalid-class-name`](py/invalid-class-name.md) | Class names are CapWords | `suggest` | — | `py/strict`, `py/pylint` |
 | [`py/invalid-class-object`](py/invalid-class-object.md) | __class__ is assigned a class | `manual` | — | `py/pylint` |
-| [`py/invalid-enum-extension`](py/invalid-enum-extension.md) | An enum that defines members is not subclassed | `manual` | — | `py/pylint` |
+| [`py/invalid-enum-extension`](py/invalid-enum-extension.md) | An enum that defines members is not subclassed | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/invalid-envvar-default`](py/invalid-envvar-default.md) | os.getenv's default is a string | `suggest` | — | `py/strict` |
 | [`py/invalid-envvar-value`](py/invalid-envvar-value.md) | os.getenv takes a string name | `manual` | — | `py/strict` |
 | [`py/invalid-escape-sequence`](py/invalid-escape-sequence.md) | No invalid escapes in strings | `auto` | — | `py/strict`, `py/pylint` |
@@ -2506,7 +2506,7 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/invalid-match-args-definition`](py/invalid-match-args-definition.md) | __match_args__ is a tuple of strings | `manual` | — | `py/pylint` |
 | [`py/invalid-mock-access`](py/invalid-mock-access.md) | Mock assertions are called | `auto` | — | `py/strict` |
 | [`py/invalid-module-name`](py/invalid-module-name.md) | A module's name is lowercase with underscores | `manual` | `ignore_names` | `py/strict` |
-| [`py/invalid-overridden-method`](py/invalid-overridden-method.md) | An override keeps the kind of the method it overrides | `manual` | — | `py/pylint` |
+| [`py/invalid-overridden-method`](py/invalid-overridden-method.md) | An override keeps the kind of the method it overrides | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/invalid-pathlib-with-suffix`](py/invalid-pathlib-with-suffix.md) | with_suffix takes a leading dot | `suggest` | — | `py/strict` |
 | [`py/invalid-print-syntax`](py/invalid-print-syntax.md) | No Python 2 `print >>` | `suggest` | — | `py/recommended`, `py/strict` |
 | [`py/invalid-repr-returned`](py/invalid-repr-returned.md) | __repr__ returns a str | `manual` | — | `py/pylint` |
@@ -2652,10 +2652,10 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/non-empty-init-module`](py/non-empty-init-module.md) | __init__.py holds imports only | `manual` | — | *[rules] only* |
 | [`py/non-empty-stub-body`](py/non-empty-stub-body.md) | A stub function has no body | `auto` | — | `py/strict` |
 | [`py/non-imperative-mood`](py/non-imperative-mood.md) | A function's docstring starts in the imperative mood | `manual` | `property_decorators`, `ignore_decorators` | `py/pydocstyle` |
-| [`py/non-iterator-returned`](py/non-iterator-returned.md) | `__iter__` returns an iterator | `manual` | — | `py/pylint` |
+| [`py/non-iterator-returned`](py/non-iterator-returned.md) | `__iter__` returns an iterator | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/non-lowercase-variable-in-function`](py/non-lowercase-variable-in-function.md) | Variables in a function are lowercase | `suggest` | — | `py/strict`, `py/pylint` |
 | [`py/non-octal-permissions`](py/non-octal-permissions.md) | File modes are octal | `suggest` | — | `py/strict` |
-| [`py/non-parent-init-called`](py/non-parent-init-called.md) | `__init__` is called only on a base class | `manual` | — | `py/pylint` |
+| [`py/non-parent-init-called`](py/non-parent-init-called.md) | `__init__` is called only on a base class | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/non-pep585-annotation`](py/non-pep585-annotation.md) | list\[int\], not typing.List\[int\] | `suggest` | — | `py/strict` |
 | [`py/non-pep604-annotation-optional`](py/non-pep604-annotation-optional.md) | X \| None, not Optional\[X\] | `suggest` | — | `py/strict` |
 | [`py/non-pep604-annotation-union`](py/non-pep604-annotation-union.md) | X \| Y, not Union\[X, Y\] | `suggest` | — | `py/strict` |
@@ -2670,7 +2670,7 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/none-not-at-end-of-union`](py/none-not-at-end-of-union.md) | None goes last in a union | `suggest` | — | `py/strict` |
 | [`py/nonlocal-and-global`](py/nonlocal-and-global.md) | No name both nonlocal and global | `manual` | — | `py/strict` |
 | [`py/nonlocal-without-binding`](py/nonlocal-without-binding.md) | A `nonlocal` name is bound in an enclosing function | `manual` | — | `py/strict`, `py/pylint` |
-| [`py/not-async-context-manager`](py/not-async-context-manager.md) | `async with` takes an async context manager | `manual` | — | `py/pylint` |
+| [`py/not-async-context-manager`](py/not-async-context-manager.md) | `async with` takes an async context manager | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/not-in-test`](py/not-in-test.md) | Write `x not in y` | `auto` | — | `py/recommended`, `py/strict` |
 | [`py/not-is-test`](py/not-is-test.md) | Write `x is not y` | `auto` | — | `py/recommended`, `py/strict` |
 | [`py/numeric-literal-too-long`](py/numeric-literal-too-long.md) | No long numeric literals in stubs | `auto` | — | `py/strict` |
@@ -2714,7 +2714,7 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/overindented-section-underline`](py/overindented-section-underline.md) | A section underline is not over-indented | `auto` | — | `py/pydocstyle` |
 | [`py/overlapping-except`](py/overlapping-except.md) | An except tuple does not list an exception twice over | `manual` | — | *[rules] only* |
 | [`py/overload-with-docstring`](py/overload-with-docstring.md) | An @overload has no docstring | `suggest` | — | `py/pydocstyle` |
-| [`py/overridden-final-method`](py/overridden-final-method.md) | A method decorated `@final` is not overridden | `manual` | — | `py/pylint` |
+| [`py/overridden-final-method`](py/overridden-final-method.md) | A method decorated `@final` is not overridden | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/p-print`](py/p-print.md) | No pprint left in code | `suggest` | — | `py/strict` |
 | [`py/parenthesize-chained-operators`](py/parenthesize-chained-operators.md) | Parenthesize `and` inside `or` | `auto` | — | `py/strict` |
 | [`py/pass-in-class-body`](py/pass-in-class-body.md) | No pass in a stub class with other members | `auto` | — | `py/strict` |
@@ -2847,7 +2847,7 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/shebang-missing-python`](py/shebang-missing-python.md) | A shebang names python | `manual` | — | `py/strict` |
 | [`py/shebang-not-executable`](py/shebang-not-executable.md) | A file with a shebang is executable | `manual` | — | `py/strict` |
 | [`py/shebang-not-first-line`](py/shebang-not-first-line.md) | The shebang is the first line | `auto` | — | `py/strict` |
-| [`py/signature-differs`](py/signature-differs.md) | An override keeps the defaults of the method it overrides | `manual` | — | `py/pylint` |
+| [`py/signature-differs`](py/signature-differs.md) | An override keeps the defaults of the method it overrides | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/signature-in-docstring`](py/signature-in-docstring.md) | A docstring's first line is not the function's signature | `manual` | — | `py/pydocstyle` |
 | [`py/simplifiable-condition`](py/simplifiable-condition.md) | No `and True` in a condition | `auto` | — | `py/pylint` |
 | [`py/simplify-boolean-expression`](py/simplify-boolean-expression.md) | `c and <falsy> or v` is written `v` | `suggest` | — | `py/pylint` |
@@ -2874,11 +2874,11 @@ Presets: `snipe:py/recommended` · `snipe:py/conventions` · `snipe:py/project` 
 | [`py/strip-with-multi-characters`](py/strip-with-multi-characters.md) | `.strip()` isn't given a word | `suggest` | — | `py/recommended`, `py/strict` |
 | [`py/stub-body-multiple-statements`](py/stub-body-multiple-statements.md) | A stub function's body is one statement | `manual` | — | `py/strict` |
 | [`py/subclass-builtin`](py/subclass-builtin.md) | UserDict, not a dict subclass | `suggest` | — | *[rules] only* |
-| [`py/subclassed-final-class`](py/subclassed-final-class.md) | A class decorated `@final` is not subclassed | `manual` | — | `py/pylint` |
+| [`py/subclassed-final-class`](py/subclassed-final-class.md) | A class decorated `@final` is not subclassed | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/subprocess-popen-preexec-fn`](py/subprocess-popen-preexec-fn.md) | No preexec_fn | `manual` | — | `py/strict` |
 | [`py/subprocess-run-without-check`](py/subprocess-run-without-check.md) | subprocess.run says check= | `suggest` | — | `py/strict`, `py/pylint` |
 | [`py/super-call-with-parameters`](py/super-call-with-parameters.md) | super(), not super(Class, self) | `auto` | — | `py/strict`, `py/pylint` |
-| [`py/super-init-not-called`](py/super-init-not-called.md) | `__init__` calls its base class's `__init__` | `manual` | — | `py/pylint` |
+| [`py/super-init-not-called`](py/super-init-not-called.md) | `__init__` calls its base class's `__init__` | `manual` | `follow_imports` | `py/project`, `py/pylint` |
 | [`py/super-without-brackets`](py/super-without-brackets.md) | super(), not super | `auto` | — | `py/strict` |
 | [`py/superfluous-else-break`](py/superfluous-else-break.md) | No else after break | `suggest` | — | `py/strict`, `py/pylint` |
 | [`py/superfluous-else-continue`](py/superfluous-else-continue.md) | No else after continue | `suggest` | — | `py/strict`, `py/pylint` |

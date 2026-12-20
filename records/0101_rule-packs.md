@@ -367,6 +367,7 @@ That's 34 rules: 9 auto, 11 suggest and 14 manual. **33 ship today** (all but `m
 - **Built 2026-12-19.** `Message::Plain` and `PLAIN_MESSAGES_ALLOWED` are deleted. A `native:` rule's `message:` carries `why` and `after_fix` and the engine's text is its `what` ([SR-RULE-FORMAT](0112_rule-format.md) decision 3); all 1,023 native rules of the packs carry them. (W-201, 2026-12-19)
 - **Built 2026-12-19.** 65 pack rules name the capture their finding covers with `at:` ([SR-RULE-FORMAT](0112_rule-format.md) decision 3g, [L13](0015_LAW-13-flag-the-smallest-span.md)). (W-202, 2026-12-19)
 - **Built 2026-12-19.** `js/no-multiple-promise-resolver-calls` (eslint-plugin-unicorn's, `preview`, in no preset) on the JavaScript flow walk of [SR-CODE-PATH-GRAPH](0121_code-path-graph.md). (W-204, 2026-12-19)
+- **Built 2026-12-20.** Sixteen of the Python pack's Pylint class rules take the option `follow_imports` (read an imported base from the project's graph facts), and `py/project` turns them on with it, at `py/pylint`'s level; each page has a cross-file case ([SR-PY-INFERENCE](0120_python-inference.md) decision 8, W-205).
 
 ### Alternatives considered
 

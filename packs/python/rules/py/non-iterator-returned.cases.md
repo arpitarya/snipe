@@ -167,3 +167,43 @@ class Bag(Base):
 ```expect
 (none)
 ```
+
+### case: an instance of an imported class with no __next__ (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Box:
+    pass
+# pkg/child.py
+from .base import Box
+
+
+class Bag:
+    def __iter__(self):
+        return Box()
+```
+
+```expect
+pkg/child.py:5:9 py/non-iterator-returned
+```
+
+### case: an instance of an imported class with no __next__, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Box:
+    pass
+# pkg/child.py
+from .base import Box
+
+
+class Bag:
+    def __iter__(self):
+        return Box()
+```
+
+```expect
+(none)
+```

@@ -28,7 +28,7 @@ pub use link::{BuildTimes, Graph, GraphInput, Manifest, Module, Use, is_manifest
 pub use query::{GraphFinding, GraphRule, Query, compile, refs, run, why_unused};
 
 /// Bumped whenever extraction changes: part of the facts cache key.
-pub const FACTS_VERSION: &str = "graph-facts-10";
+pub const FACTS_VERSION: &str = "graph-facts-11";
 
 /// Whether the graph reads facts from a language.
 pub fn reads(language: snipe_core::Language) -> bool {

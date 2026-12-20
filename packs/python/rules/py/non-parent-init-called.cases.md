@@ -69,3 +69,55 @@ class B:
 ```expect
 (none)
 ```
+
+### case: an imported class that is not a base (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Other:
+    def __init__(self):
+        pass
+
+
+class Base:
+    def __init__(self):
+        pass
+# pkg/child.py
+from .base import Base, Other
+
+
+class Child(Base):
+    def __init__(self):
+        Other.__init__(self)
+```
+
+```expect
+pkg/child.py:6:9 py/non-parent-init-called
+```
+
+### case: an imported class that is not a base, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Other:
+    def __init__(self):
+        pass
+
+
+class Base:
+    def __init__(self):
+        pass
+# pkg/child.py
+from .base import Base, Other
+
+
+class Child(Base):
+    def __init__(self):
+        Other.__init__(self)
+```
+
+```expect
+(none)
+```

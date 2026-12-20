@@ -56,3 +56,45 @@ class Child(Base):
 ```expect
 (none)
 ```
+
+### case: an imported class named in super() (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Parent:
+    def run(self):
+        pass
+# pkg/child.py
+from .base import Parent
+
+
+class Child(Parent):
+    def run(self):
+        super(Parent, self).run()
+```
+
+```expect
+pkg/child.py:6:15 py/bad-super-call
+```
+
+### case: an imported class named in super(), without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Parent:
+    def run(self):
+        pass
+# pkg/child.py
+from .base import Parent
+
+
+class Child(Parent):
+    def run(self):
+        super(Parent, self).run()
+```
+
+```expect
+(none)
+```

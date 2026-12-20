@@ -69,3 +69,47 @@ class More(Num):
 ```expect
 8:7 py/invalid-enum-extension
 ```
+
+### case: an enum read from another file (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+from enum import Enum
+
+
+class Color(Enum):
+    RED = 1
+# pkg/child.py
+from .base import Color
+
+
+class More(Color):
+    pass
+```
+
+```expect
+pkg/child.py:4:7 py/invalid-enum-extension
+```
+
+### case: an enum read from another file, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+from enum import Enum
+
+
+class Color(Enum):
+    RED = 1
+# pkg/child.py
+from .base import Color
+
+
+class More(Color):
+    pass
+```
+
+```expect
+(none)
+```

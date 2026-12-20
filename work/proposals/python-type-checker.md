@@ -8,7 +8,7 @@ timestamp: 2026-12-18T08:45:00+05:30
 
 # Python type checker or graph facts — W-177's proposal
 
-**Ruled 2026-12-18** (Arpit, voice): *"Let's file this as work item. Whatever you proposed sounds good."* → **option B**, built as [W-205](../open/W-205-python-class-facts.md); option C parked with a reopen-trigger in [python-type-checker.compare.md](../compare/python-type-checker.compare.md).
+**Ruled 2026-12-18** (Arpit, voice): *"Let's file this as work item. Whatever you proposed sounds good."* → **option B**, built as [W-205](../../archive/open/W-205-python-class-facts.md); option C parked with a reopen-trigger in [python-type-checker.compare.md](../compare/python-type-checker.compare.md).
 
 ## §1 — The gap is two problems
 
