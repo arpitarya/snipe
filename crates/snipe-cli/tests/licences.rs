@@ -26,6 +26,9 @@ const ALLOWED: &[&str] = &[
     // Conditions only a redistributed modified copy of the package itself;
     // the decider ruled it permissive, 2026-10-22 (npm, W-20).
     "Artistic-2.0",
+    // OSI-approved, only its notice must travel with the code; the decider
+    // ruled it permissive, 2026-12-20 (minimatch 10+, vscode-languageclient 12).
+    "BlueOak-1.0.0",
 ];
 
 fn tokens(expr: &str) -> Vec<String> {

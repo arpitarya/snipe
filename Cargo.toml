@@ -6,9 +6,9 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.7.0"
+version = "0.7.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.98"
 publish = false
 
 [workspace.dependencies]
@@ -34,9 +34,9 @@ snipe-format = { path = "crates/snipe-format" }
 snipe-types = { path = "crates/snipe-types" }
 
 # Grammars and matcher: pinned (SR-ARCHITECTURE decision 3). All MIT.
-ast-grep-core = { version = "=0.51.0", features = ["tree-sitter"] }
-ast-grep-config = { version = "=0.51.0" }
-ast-grep-language = { version = "=0.51.0", default-features = false, features = [
+ast-grep-core = { version = "=0.51.4", features = ["tree-sitter"] }
+ast-grep-config = { version = "=0.51.4" }
+ast-grep-language = { version = "=0.51.4", default-features = false, features = [
   "tree-sitter-javascript",
   "tree-sitter-typescript",
   "tree-sitter-python",
@@ -46,9 +46,9 @@ ast-grep-language = { version = "=0.51.0", default-features = false, features = 
   "tree-sitter-css",
   "tree-sitter-html",
 ] }
-tree-sitter = "=0.27.0"
+tree-sitter = "=0.27.3"
 tree-sitter-toml-ng = "=0.7.0"
-tree-sitter-md = "=0.5.3"
+tree-sitter-md = "=0.5.4"
 # tree-sitter-scss: snipe's in-tree copy of 1.0.0 (MIT); L11's list (records/0013_LAW-11-dependencies.md) D-33.
 tree-sitter-scss = { path = "crates/snipe-lang/grammars/tree-sitter-scss" }
 
@@ -71,7 +71,7 @@ regex = "1.10"
 semver = "1.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-serde-saphyr = "2.0"
+serde-saphyr = "3.1"
 toml = "1.1"
 
 # L2: Biome reaches the MPL-2.0 `option-ext` through `directories`; this MIT

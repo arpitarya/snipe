@@ -15,9 +15,9 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const HOSTS = {
-  vite: { dir: "vite", deps: { vite: "^7" }, plugin: "vite-plugin", bin: ["vite", "--port", "5173", "--strictPort"], url: "http://127.0.0.1:5173/", ws: { port: 5173, protocol: "vite-hmr", match: (m) => m.type === "error" } },
-  webpack: { dir: "webpack", deps: { webpack: "^5", "webpack-cli": "^6", "webpack-dev-server": "^5" }, plugin: "webpack-plugin", bin: ["webpack", "serve", "--port", "8081"], url: "http://127.0.0.1:8081/", ws: { port: 8081, path: "/ws", origin: true, match: (m) => m.type === "errors" || m.type === "warnings" } },
-  rspack: { dir: "rspack", deps: { "@rspack/core": "^1", "@rspack/cli": "^1" }, plugin: "webpack-plugin", bin: ["rspack", "serve", "--port", "8082"], url: "http://127.0.0.1:8082/", ws: { port: 8082, path: "/ws", origin: true, match: (m) => m.type === "errors" || m.type === "warnings" } },
+  vite: { dir: "vite", deps: { vite: "^7" }, plugin: "vite-plugin", bin: ["vite", "--port", "5173", "--strictPort"], url: "http://127.0.0.1:5173/", ws: { port: 5173, protocol: "vite-hmr", isFinding: (m) => m.type === "error" } },
+  webpack: { dir: "webpack", deps: { webpack: "^5", "webpack-cli": "^6", "webpack-dev-server": "^5" }, plugin: "webpack-plugin", bin: ["webpack", "serve", "--port", "8081"], url: "http://127.0.0.1:8081/", ws: { port: 8081, path: "/ws", origin: true, isFinding: (m) => m.type === "errors" || m.type === "warnings" } },
+  rspack: { dir: "rspack", deps: { "@rspack/core": "^1", "@rspack/cli": "^1" }, plugin: "webpack-plugin", bin: ["rspack", "serve", "--port", "8082"], url: "http://127.0.0.1:8082/", ws: { port: 8082, path: "/ws", origin: true, isFinding: (m) => m.type === "errors" || m.type === "warnings" } },
   // Next.js under webpack: the compile prints the finding in the terminal; Turbopack has no webpack-plugin API, the plugin's own watcher prints it.
   next: { dir: "next", deps: { next: "^15", react: "^19", "react-dom": "^19" }, plugin: "next", bin: ["next", "dev", "--port", "3000"], url: "http://127.0.0.1:3000/" },
   "next-turbopack": { dir: "next", deps: { next: "^15", react: "^19", "react-dom": "^19" }, plugin: "next", bin: ["next", "dev", "--turbopack", "--port", "3001"], url: "http://127.0.0.1:3001/" },
@@ -98,7 +98,7 @@ try {
       try {
         const m = JSON.parse(text);
         seen.push(m.type);
-        if (host.ws.match(m) && /debugger/i.test(text) && overlay === null) overlay = performance.now();
+        if (host.ws.isFinding(m) && /debugger/i.test(text) && overlay === null) overlay = performance.now();
       } catch { seen.push("(not JSON)"); }
     };
     ws.onclose = (e) => seen.push(`(closed ${e.code} ${e.reason})`);

@@ -30,7 +30,7 @@ pub use predicate::{Predicate, Subject, parse_predicates};
 pub use target::{CompiledTarget, Pred, Slot, TargetFinding, compile_target};
 pub use types::{TypeExpr, parse_types};
 
-use ast_grep_config::{DeserializeEnv, RuleCore, SerializableRuleCore};
+use ast_grep_config::{DeserializeEnv, RuleCore, SerializableGlobalRule, SerializableRuleCore};
 use ast_grep_core::Matcher;
 use ast_grep_core::matcher::MatcherExt;
 use snipe_lang::{Grammar, SyntaxNode};
@@ -144,19 +144,26 @@ impl SharedRegexes {
                 }
             }
         }
-        let globals = ast_grep_config::GlobalRules::default();
+        // Only regexes that compile are shared; one that does not is left
+        // inline, where its rule reports it. ast-grep-config 0.51.4 builds a
+        // registry only through `parse_global_utils` (`GlobalRules::insert` is
+        // private since), so the checked ones are registered in one call.
         let mut ids = std::collections::HashMap::new();
+        let mut utils = Vec::new();
         for re in found {
             let id = format!("__snipe_regex_{}", ids.len());
-            let core = serde_json::from_value::<SerializableRuleCore>(serde_json::json!({ "rule": { "regex": re } }))
-                .ok()
-                .and_then(|s| s.get_matcher(DeserializeEnv::new(Grammar::JavaScript)).ok());
+            let core = serde_json::from_value::<SerializableRuleCore>(serde_json::json!({ "rule": { "regex": re } })).ok();
             if let Some(core) = core
-                && globals.insert(&id, core, None).is_ok()
+                && core.get_matcher(DeserializeEnv::new(Grammar::JavaScript)).is_ok()
             {
+                utils.push(SerializableGlobalRule { core, id: id.clone(), arguments: None, language: Grammar::JavaScript });
                 ids.insert(re, id);
             }
         }
+        let globals = DeserializeEnv::parse_global_utils(utils).unwrap_or_else(|_| {
+            ids.clear();
+            ast_grep_config::GlobalRules::default()
+        });
         SharedRegexes { globals, ids: Arc::new(ids) }
     }
 }

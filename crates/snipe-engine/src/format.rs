@@ -320,7 +320,7 @@ pub fn hunks(text: &str, formatted: &str) -> Vec<Hunk> {
     let mut starts = vec![0];
     starts.extend(text.match_indices('\n').map(|(i, _)| i + 1));
     let at = |line: usize| starts.get(line).copied().unwrap_or(text.len()).min(text.len());
-    let new_lines = diff.new_slices();
+    let new_lines: Vec<_> = diff.iter_new_slices().collect();
     let mut out: Vec<Hunk> = Vec::new();
     let mut open: Option<(usize, usize, usize, usize)> = None;
     let close = |open: &mut Option<(usize, usize, usize, usize)>, out: &mut Vec<Hunk>| {

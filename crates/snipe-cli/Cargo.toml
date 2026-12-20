@@ -31,7 +31,7 @@ toml.workspace = true
 tree-sitter.workspace = true
 ignore.workspace = true
 # `snipe format --diff` (SR-FORMATTER decision 1).
-similar = "=2.7.0"
+similar = "=3.2.0"
 # `snipe bench` (SR-LAW-8): the workload's digest, and the peak memory of a child (`wait4`).
 blake3.workspace = true
 libc.workspace = true

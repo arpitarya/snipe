@@ -15,7 +15,7 @@ owns:
   - crates/snipe-lang/src/class_lists.rs
   - fixtures/format
 laws: [L0, L2, L3, L4, L5, L6]
-timestamp: 2026-11-17T12:00:00Z
+timestamp: 2026-12-20T07:00:00Z
 content_sha: ""
 ---
 
@@ -71,7 +71,7 @@ Teams run a linter and a formatter as two tools: ESLint plus Prettier, or Ruff c
    |---|---|---|---|---|
    | JS · JSX · TS · TSX | Biome formatter (`biome_js_formatter`) | Prettier-compatible (Biome tracks its Prettier compatibility in a published report) | MIT / Apache-2.0 | git dependency pinned to a Biome release tag; the crates.io copies are stale |
    | JSON · JSONC | Biome formatter (`biome_json_formatter`) | Prettier-compatible | MIT / Apache-2.0 | same pin |
-   | Python | Ruff formatter (`ruff_python_formatter`) | Black-compatible (> 99.9 % identical lines on Django and Zulip, per Ruff), except the blank line after a function docstring (decision 10) | MIT | crates.io, pinned exactly (`=0.0.21`, the crates Ruff 0.17.4 publishes; from `=0.0.18` on 2026-11-07, W-173 — byte-identical output on a 756-file Python corpus) |
+   | Python | Ruff formatter (`ruff_python_formatter`) | Black-compatible (> 99.9 % identical lines on Django and Zulip, per Ruff), except the blank line after a function docstring (decision 10) | MIT | crates.io, pinned exactly (`=0.0.23`, ratified 2026-12-20 in [SR-LAW-11](0013_LAW-11-dependencies.md) D-02; before it `=0.0.21`, the crates Ruff 0.17.4 publishes, from `=0.0.18` on 2026-11-07, W-173 — byte-identical output on a 756-file Python corpus) |
    | YAML | Oxc's formatter (`oxc_formatter_yaml`; W-141, replaced `pretty_yaml` 2026-11-05) | Prettier-compatible (Oxc's own Prettier fixtures: 301/302) | MIT | git revision of `oxc-project/oxc` ([L11](0013_LAW-11-dependencies.md) D-52); its parsers from crates.io |
    | TOML | `taplo` formatter | taplo style | MIT | crates.io |
    | Markdown | Oxc's formatter (`oxc_formatter_markdown`; W-141, replaced `dprint-plugin-markdown` 2026-11-05); a fenced block in a language snipe formats, and front matter, go to that language's engine through Oxc's dispatcher (`[format.markdown] format_code_blocks`) | Prettier-compatible, CommonMark/GFM (273/283) | MIT | the same Oxc revision |

@@ -73,17 +73,32 @@ function log(at: Level, message: string): void {
 }
 
 /**
- * What the language client writes to its output channel: its own
- * `[Level - time] text` lines and the server's `logMessage`s. They are
- * parsed and sent through `log`, so one channel has one set of timestamps.
+ * What the language client writes to its output channel: its own lines at
+ * their level, and the server's `logMessage`s. vscode-languageclient 12 asks
+ * for a `LogOutputChannel` and calls `trace`/`debug`/`info`/`warn`/`error`;
+ * each goes through `log`, which applies `snipe.logLevel`, so one channel has
+ * one set of timestamps. `append`/`appendLine` still parse the older
+ * `[Level - time] text` form, for any line written that way.
  */
-function clientChannel(): vscode.OutputChannel {
+function clientChannel(): vscode.LogOutputChannel {
+  const text = (message: string | Error, args: unknown[]): string =>
+    [message instanceof Error ? (message.stack ?? message.message) : message, ...args.map((a) => (typeof a === "string" ? a : JSON.stringify(a)))].join(" ");
   return {
     name: "snipe",
+    // The client sends everything; `log` filters by `snipe.logLevel`.
+    get logLevel() {
+      return vscode.LogLevel.Trace;
+    },
+    onDidChangeLogLevel: new vscode.EventEmitter<vscode.LogLevel>().event,
+    trace: (message: string, ...args: unknown[]) => log("debug", text(message, args)),
+    debug: (message: string, ...args: unknown[]) => log("debug", text(message, args)),
+    info: (message: string, ...args: unknown[]) => log("info", text(message, args)),
+    warn: (message: string, ...args: unknown[]) => log("warn", text(message, args)),
+    error: (message: string | Error, ...args: unknown[]) => log("error", text(message, args)),
     append: (value: string) => log("debug", value),
     appendLine: (value: string) => {
-      const { level: at, text } = fromClientLine(value);
-      log(at, text);
+      const { level: at, text: line } = fromClientLine(value);
+      log(at, line);
     },
     replace: () => undefined,
     clear: () => undefined,
