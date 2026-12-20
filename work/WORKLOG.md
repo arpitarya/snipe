@@ -24,6 +24,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
+## 2026-12-20 — W-102 held, W-205 closed  ·  Claude project thread (Opus 5.5)
+
+- **Asked:** the same session as the 12-19 entry below, continued after PR #15 merged: the rest of the green items, merging each PR once every check passes.
+- **Done:** W-102's hold recorded (Arpit's card: *"Hold until the TS rules land"*; PR #19 merged). W-205 steps 2–3: `py_classes.rs` reads an imported base's graph facts with `follow_imports`, which `py/project` sets on 16 class rules; `graph-facts-11`; a cross-file case on each page; item archived.
+- **Decided / left open:** an options-only preset entry turns a rule on at its default level, so `py/project` writes `py/pylint`'s level beside the option, and a project extending `py/project` alone now gets the 16 class rules. `method-hidden` reads no ancestry: B-087.
+- **Mistakes:** none.
+- **Next:** W-202's remainder (48 rules need a capture, 87 natives, 3 graph rules; the 62 in-token rules wait on a design call).
+
+---
+
 ## 2026-12-19 — the green items: W-105, W-208, W-126, W-95, W-203, W-201, W-202, W-204, W-205  ·  Claude project thread (Opus 5.5)
 
 - **Asked:** *"there are multiple work items that are in green. Let's go ahead and implement everything. And for the research one, let's research and tell me whether now it ranks up or not."* (voice); *"keep merging the PRs. If every check goes through, just keep merging them."*

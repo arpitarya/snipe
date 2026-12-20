@@ -31,7 +31,7 @@ The call-return rows stay open; each rule page says what it does not read.
 
 ## References
 
-[SR-PY-INFERENCE](../../records/0120_python-inference.md) decision 8 · [SR-TYPES](../../records/0117_types.md) · [W-205](../open/W-205-python-class-facts.md)
+[SR-PY-INFERENCE](../../records/0120_python-inference.md) decision 8 · [SR-TYPES](../../records/0117_types.md) · [W-205](../../archive/open/W-205-python-class-facts.md)
 
 ## Reopen-trigger
 

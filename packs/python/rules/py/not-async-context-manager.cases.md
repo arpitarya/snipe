@@ -169,3 +169,51 @@ async def main():
 ```expect
 (none)
 ```
+
+### case: an imported class with no __aenter__ (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Plain:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        pass
+# pkg/child.py
+from .base import Plain
+
+
+async def f():
+    async with Plain():
+        pass
+```
+
+```expect
+pkg/child.py:5:16 py/not-async-context-manager
+```
+
+### case: an imported class with no __aenter__, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Plain:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        pass
+# pkg/child.py
+from .base import Plain
+
+
+async def f():
+    async with Plain():
+        pass
+```
+
+```expect
+(none)
+```

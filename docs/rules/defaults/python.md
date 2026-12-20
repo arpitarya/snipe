@@ -13,7 +13,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 |---|---|--:|---|---|
 | `py/recommended` | yes, once the pack is installed | 97 | 96 error, 1 warn | Ruff 0.17.1's long-standing default (E4, E7, E9, F) plus flake8-bugbear (B), isort's import order (I001) and sorted __all__ (RUF022), reimplemented |
 | `py/conventions` | no — opt in | 2 | 2 warn | House conventions from snipe's starter catalogue that no upstream preset covers |
-| `py/project` | no — opt in | 8 | 4 error, 4 warn | The rules that read the whole repo, so they build the project graph: module-level names nothing imports (vulture), and Pylint's import and class rules that read other files (cyclic-import, import-error, no-name-in-module, relative-beyond-top-level, unused-wildcard-import, too-many-ancestors, W-185 |
+| `py/project` | no — opt in | 24 | 11 error, 13 warn | The rules that read the whole repo, so they build the project graph: module-level names nothing imports (vulture), and Pylint's import and class rules that read other files (cyclic-import, import-error, no-name-in-module, relative-beyond-top-level, unused-wildcard-import, too-many-ancestors, W-185 |
 | `py/size` | no — opt in | 5 | 5 warn | Size limits: lines per module and function, parameters, complexity and nesting depth (Pylint's and Ruff's defaults) |
 | `py/markers` | no — opt in | 2 | 2 error | TODO comments with a ticket (and a date when asked), skipped tests with a reason and an expiry |
 | `py/strict` | no — opt in | 622 | 96 error, 526 warn | `py/recommended` plus the rest of Ruff's stable rules, reimplemented, at `warn` — every rule Ruff ships stable that no other `py/*` preset holds, apart from the `D` rules (`py/pydocstyle`), the copyright-notice rule (a team's policy) and the options-only `py/missing-required-import` |
@@ -28,10 +28,10 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 |---|---|---|---|
 | [`graph/no-unused-exports`](../graph/no-unused-exports.md) | off — opt-in preset | — | `js/project`, `py/project` |
 | [`py/abstract-base-class-without-abstract-method`](../py/abstract-base-class-without-abstract-method.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
-| [`py/abstract-class-instantiated`](../py/abstract-class-instantiated.md) | off — opt-in preset | — | `py/pylint` |
-| [`py/abstract-method`](../py/abstract-method.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/abstract-class-instantiated`](../py/abstract-class-instantiated.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
+| [`py/abstract-method`](../py/abstract-method.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/access-annotations-from-class-dict`](../py/access-annotations-from-class-dict.md) | off — opt-in preset | — | `py/strict` |
-| [`py/access-member-before-definition`](../py/access-member-before-definition.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/access-member-before-definition`](../py/access-member-before-definition.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/all-sorted`](../py/all-sorted.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
 | [`py/ambiguous-class-name`](../py/ambiguous-class-name.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
 | [`py/ambiguous-function-name`](../py/ambiguous-function-name.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
@@ -43,8 +43,8 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/any-eq-ne-annotation`](../py/any-eq-ne-annotation.md) | off — opt-in preset | — | `py/strict` |
 | [`py/any-type`](../py/any-type.md) | off — opt-in preset | — | `py/strict` |
 | [`py/argument-default-in-stub`](../py/argument-default-in-stub.md) | off — opt-in preset | — | `py/strict` |
-| [`py/arguments-differ`](../py/arguments-differ.md) | off — opt-in preset | — | `py/pylint` |
-| [`py/arguments-renamed`](../py/arguments-renamed.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/arguments-differ`](../py/arguments-differ.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
+| [`py/arguments-renamed`](../py/arguments-renamed.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/assert-false`](../py/assert-false.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
 | [`py/assert-on-string-literal`](../py/assert-on-string-literal.md) | off — opt-in preset | — | `py/strict` |
 | [`py/assert-raises-exception`](../py/assert-raises-exception.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
@@ -77,7 +77,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/bad-str-strip-call`](../py/bad-str-strip-call.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
 | [`py/bad-string-format-character`](../py/bad-string-format-character.md) | off — opt-in preset | — | `py/strict` |
 | [`py/bad-string-format-type`](../py/bad-string-format-type.md) | off — opt-in preset | — | `py/strict` |
-| [`py/bad-super-call`](../py/bad-super-call.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/bad-super-call`](../py/bad-super-call.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/bad-thread-instantiation`](../py/bad-thread-instantiation.md) | off — opt-in preset | — | `py/pylint` |
 | [`py/bad-version-info-comparison`](../py/bad-version-info-comparison.md) | off — opt-in preset | — | `py/strict` |
 | [`py/bad-version-info-order`](../py/bad-version-info-order.md) | off — opt-in preset | — | `py/strict` |
@@ -313,7 +313,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/impossible-comparison`](../py/impossible-comparison.md) | off — opt-in preset | — | `py/pylint` |
 | [`py/in-dict-keys`](../py/in-dict-keys.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
 | [`py/in-empty-collection`](../py/in-empty-collection.md) | off — opt-in preset | — | `py/strict` |
-| [`py/inconsistent-mro`](../py/inconsistent-mro.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/inconsistent-mro`](../py/inconsistent-mro.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/inconsistent-return-statements`](../py/inconsistent-return-statements.md) | off — opt-in preset | — | `py/pylint` |
 | [`py/incorrect-decorator-order`](../py/incorrect-decorator-order.md) | off — in no preset | — | — |
 | [`py/incorrect-dict-iterator`](../py/incorrect-dict-iterator.md) | off — opt-in preset | — | `py/strict` |
@@ -336,7 +336,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/invalid-character-zero-width-space`](../py/invalid-character-zero-width-space.md) | off — opt-in preset | — | `py/strict` |
 | [`py/invalid-class-name`](../py/invalid-class-name.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
 | [`py/invalid-class-object`](../py/invalid-class-object.md) | off — opt-in preset | — | `py/pylint` |
-| [`py/invalid-enum-extension`](../py/invalid-enum-extension.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/invalid-enum-extension`](../py/invalid-enum-extension.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/invalid-envvar-default`](../py/invalid-envvar-default.md) | off — opt-in preset | — | `py/strict` |
 | [`py/invalid-envvar-value`](../py/invalid-envvar-value.md) | off — opt-in preset | — | `py/strict` |
 | [`py/invalid-escape-sequence`](../py/invalid-escape-sequence.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
@@ -358,7 +358,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/invalid-match-args-definition`](../py/invalid-match-args-definition.md) | off — opt-in preset | — | `py/pylint` |
 | [`py/invalid-mock-access`](../py/invalid-mock-access.md) | off — opt-in preset | — | `py/strict` |
 | [`py/invalid-module-name`](../py/invalid-module-name.md) | off — opt-in preset | — | `py/strict` |
-| [`py/invalid-overridden-method`](../py/invalid-overridden-method.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/invalid-overridden-method`](../py/invalid-overridden-method.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/invalid-pathlib-with-suffix`](../py/invalid-pathlib-with-suffix.md) | off — opt-in preset | — | `py/strict` |
 | [`py/invalid-print-syntax`](../py/invalid-print-syntax.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
 | [`py/invalid-repr-returned`](../py/invalid-repr-returned.md) | off — opt-in preset | — | `py/pylint` |
@@ -504,10 +504,10 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/non-empty-init-module`](../py/non-empty-init-module.md) | off — in no preset | — | — |
 | [`py/non-empty-stub-body`](../py/non-empty-stub-body.md) | off — opt-in preset | — | `py/strict` |
 | [`py/non-imperative-mood`](../py/non-imperative-mood.md) | off — opt-in preset | — | `py/pydocstyle` |
-| [`py/non-iterator-returned`](../py/non-iterator-returned.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/non-iterator-returned`](../py/non-iterator-returned.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/non-lowercase-variable-in-function`](../py/non-lowercase-variable-in-function.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
 | [`py/non-octal-permissions`](../py/non-octal-permissions.md) | off — opt-in preset | — | `py/strict` |
-| [`py/non-parent-init-called`](../py/non-parent-init-called.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/non-parent-init-called`](../py/non-parent-init-called.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/non-pep585-annotation`](../py/non-pep585-annotation.md) | off — opt-in preset | — | `py/strict` |
 | [`py/non-pep604-annotation-optional`](../py/non-pep604-annotation-optional.md) | off — opt-in preset | — | `py/strict` |
 | [`py/non-pep604-annotation-union`](../py/non-pep604-annotation-union.md) | off — opt-in preset | — | `py/strict` |
@@ -522,7 +522,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/none-not-at-end-of-union`](../py/none-not-at-end-of-union.md) | off — opt-in preset | — | `py/strict` |
 | [`py/nonlocal-and-global`](../py/nonlocal-and-global.md) | off — opt-in preset | — | `py/strict` |
 | [`py/nonlocal-without-binding`](../py/nonlocal-without-binding.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
-| [`py/not-async-context-manager`](../py/not-async-context-manager.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/not-async-context-manager`](../py/not-async-context-manager.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/not-in-test`](../py/not-in-test.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
 | [`py/not-is-test`](../py/not-is-test.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
 | [`py/numeric-literal-too-long`](../py/numeric-literal-too-long.md) | off — opt-in preset | — | `py/strict` |
@@ -566,7 +566,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/overindented-section-underline`](../py/overindented-section-underline.md) | off — opt-in preset | — | `py/pydocstyle` |
 | [`py/overlapping-except`](../py/overlapping-except.md) | off — in no preset | — | — |
 | [`py/overload-with-docstring`](../py/overload-with-docstring.md) | off — opt-in preset | — | `py/pydocstyle` |
-| [`py/overridden-final-method`](../py/overridden-final-method.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/overridden-final-method`](../py/overridden-final-method.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/p-print`](../py/p-print.md) | off — opt-in preset | — | `py/strict` |
 | [`py/parenthesize-chained-operators`](../py/parenthesize-chained-operators.md) | off — opt-in preset | — | `py/strict` |
 | [`py/pass-in-class-body`](../py/pass-in-class-body.md) | off — opt-in preset | — | `py/strict` |
@@ -699,7 +699,7 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/shebang-missing-python`](../py/shebang-missing-python.md) | off — opt-in preset | — | `py/strict` |
 | [`py/shebang-not-executable`](../py/shebang-not-executable.md) | off — opt-in preset | — | `py/strict` |
 | [`py/shebang-not-first-line`](../py/shebang-not-first-line.md) | off — opt-in preset | — | `py/strict` |
-| [`py/signature-differs`](../py/signature-differs.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/signature-differs`](../py/signature-differs.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/signature-in-docstring`](../py/signature-in-docstring.md) | off — opt-in preset | — | `py/pydocstyle` |
 | [`py/simplifiable-condition`](../py/simplifiable-condition.md) | off — opt-in preset | — | `py/pylint` |
 | [`py/simplify-boolean-expression`](../py/simplify-boolean-expression.md) | off — opt-in preset | — | `py/pylint` |
@@ -726,11 +726,11 @@ Back to [what a fresh install turns on](../defaults.md) · [every rule of the pa
 | [`py/strip-with-multi-characters`](../py/strip-with-multi-characters.md) | on with `preview = true` | error | `py/recommended`, `py/strict` |
 | [`py/stub-body-multiple-statements`](../py/stub-body-multiple-statements.md) | off — opt-in preset | — | `py/strict` |
 | [`py/subclass-builtin`](../py/subclass-builtin.md) | off — in no preset | — | — |
-| [`py/subclassed-final-class`](../py/subclassed-final-class.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/subclassed-final-class`](../py/subclassed-final-class.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/subprocess-popen-preexec-fn`](../py/subprocess-popen-preexec-fn.md) | off — opt-in preset | — | `py/strict` |
 | [`py/subprocess-run-without-check`](../py/subprocess-run-without-check.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
 | [`py/super-call-with-parameters`](../py/super-call-with-parameters.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
-| [`py/super-init-not-called`](../py/super-init-not-called.md) | off — opt-in preset | — | `py/pylint` |
+| [`py/super-init-not-called`](../py/super-init-not-called.md) | off — opt-in preset | — | `py/project`, `py/pylint` |
 | [`py/super-without-brackets`](../py/super-without-brackets.md) | off — opt-in preset | — | `py/strict` |
 | [`py/superfluous-else-break`](../py/superfluous-else-break.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |
 | [`py/superfluous-else-continue`](../py/superfluous-else-continue.md) | off — opt-in preset | — | `py/strict`, `py/pylint` |

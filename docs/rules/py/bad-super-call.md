@@ -8,9 +8,9 @@
 |---|---|
 | **Pack** | `snipelint-rules-python` (PyPI) |
 | **Languages** | Python |
-| **Turned on by** | `snipe:py/pylint` at `error` |
+| **Turned on by** | `snipe:py/project` at `error` · `snipe:py/pylint` at `error` |
 | **Severity when named without one** | `error` |
-| **Options** | none — severity only |
+| **Options** | `follow_imports` |
 | **Fix** | `suggest` — `snipe fix --unsafe` applies it; review the diff, it can change behaviour (naming the enclosing class changes which method runs (it stops skipping a level), so it is offered, not applied) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
@@ -18,7 +18,7 @@
 
 ## What it checks
 
-`super(X, self)` in a method of class `C`, where `X` is another class of this file. The first argument names the class the lookup starts after, which is the class the method is in; naming another class skips or repeats a level. `super(type(self), self)` and `super(self.__class__, self)` are not read.
+`super(X, self)` in a method of class `C`, where `X` is another class of this file (or, with `follow_imports` on, a class the file imports from the project; `py/project` sets it). The first argument names the class the lookup starts after, which is the class the method is in; naming another class skips or repeats a level. `super(type(self), self)` and `super(self.__class__, self)` are not read.
 
 **Why:** `super(Parent, self).run()` inside `Child` runs the grandparent's `run`.
 
@@ -34,11 +34,11 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 pip install snipelint-rules-python
 ```
 
-**Then extend a preset that turns it on** — `snipe:py/pylint` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:py/project` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["snipe:py/pylint"]
+extends = ["snipe:py/project"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
@@ -54,9 +54,81 @@ extends = ["snipe:py/pylint"]
 - **`error`** fails the run (exit 1) · **`warn`** fails only with `--max-warnings N` · **`info`** never fails · **`off`** turns it off.
 - **Naming it with a severity turns it on** even when no preset does.
 
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
+
+**Every option at its default** — a starting point to copy:
+
+```toml
+[rules."py/bad-super-call"]
+severity = "error"
+
+[rules."py/bad-super-call".options]
+follow_imports = false
+```
+
+**The same, inline, with example values:**
+
+```toml
+[rules]
+"py/bad-super-call" = { severity = "error", options = { follow_imports = true } }
+```
+
+- **A table without `severity`** changes only the options: the severity stays what a preset or an earlier layer set, and a rule that is off stays off.
+- **A list option replaces its default** — copy the default entries you want to keep.
+- **An unknown option or a value of the wrong type** stops the run with exit 2 and names the nearest option.
+
+#### `follow_imports`
+
+*boolean* · default `false`
+
+also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it
+
+```toml
+[rules."py/bad-super-call".options]
+follow_imports = true
+```
+
+### Options in action
+
+Each case below is one of the rule's tests (`packs/python/rules/py/bad-super-call.cases.md`): the options, the input, and what snipe reports.
+
+#### an imported class named in super() (`follow_imports`, W-205)
+
+```toml
+[rules."py/bad-super-call".options]
+follow_imports = true
+```
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Parent:
+    def run(self):
+        pass
+# pkg/child.py
+from .base import Parent
+
+class Child(Parent):
+    def run(self):
+        super(Parent, self).run()
+```
+
+**Reports** at `pkg/child.py:6:15`.
+
 ### For a group of files
 
 A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
+
+```toml
+[scope.tests]
+rules = { "py/bad-super-call" = { options = { follow_imports = true } } }
+```
+
+Or switch it off there:
 
 ```toml
 [scope.tests]
@@ -82,14 +154,14 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 ```toml
 # pyproject.toml
 [tool.snipe.rules]
-"py/bad-super-call" = { severity = "warn" }
+"py/bad-super-call" = { severity = "warn", options = { follow_imports = true } }
 ```
 
 ```json
 {
   "snipe": {
     "rules": {
-      "py/bad-super-call": {"severity": "warn"}
+      "py/bad-super-call": {"severity": "warn", "options": {"follow_imports": true}}
     }
   }
 }

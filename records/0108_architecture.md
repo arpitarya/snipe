@@ -257,6 +257,7 @@ The decider asked for the architecture to be designed and its gaps filled. The f
 - **Built 2026-12-19.** A native finding's text becomes the `what` of [L12](0014_LAW-12-every-message-explains-itself.md), joined with its rule file's `why` and `after_fix` (`crates/snipe-engine/src/lint.rs`); `js/max-lines`, `js/jsdoc-type-formatting`, `js/prefer-get-or-insert-computed`, `react/no-context` and `react/error-boundaries` name the spot in that text. (W-201, 2026-12-19)
 - **Built 2026-12-19.** A `match:` finding's range is its `at:` capture's span when the rule names one (`Match::flag`, [L13](0015_LAW-13-flag-the-smallest-span.md) decision 1); the fix still replaces the match. (W-202, 2026-12-19)
 - **Built 2026-12-19.** `js/no-multiple-promise-resolver-calls` is a native rule that runs the JavaScript flow walk (`snipe_semantic::js_flow`, [SR-CODE-PATH-GRAPH](0121_code-path-graph.md)) inside its own `check`, so nothing runs while it is off. (W-204, 2026-12-19)
+- **Built 2026-12-20.** `snipe-native` depends on the workspace's `snipe-graph`: the Python class rules take an imported module's graph facts (`snipe_graph::extract`) from a file read through `FileContext::read`, so the read is a recorded question (decision 15b; [SR-PY-INFERENCE](0120_python-inference.md) decision 8, W-205). `multi_file::py_module_file` is shared with them.
 
 ### Alternatives considered
 

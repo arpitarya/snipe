@@ -241,3 +241,47 @@ class Child(Base):
 ```expect
 (none)
 ```
+
+### case: an attribute the imported base does not set (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def other(self):
+        self.elsewhere = 1
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def go(self):
+        print(self.ready)
+        self.ready = False
+```
+
+```expect
+pkg/child.py:6:15 py/access-member-before-definition
+```
+
+### case: an attribute the imported base does not set, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def other(self):
+        self.elsewhere = 1
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def go(self):
+        print(self.ready)
+        self.ready = False
+```
+
+```expect
+(none)
+```

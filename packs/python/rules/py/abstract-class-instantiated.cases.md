@@ -80,3 +80,47 @@ a = A()
 ```expect
 (none)
 ```
+
+### case: an abstract class read from another file (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+import abc
+
+
+class Shape(abc.ABC):
+    @abc.abstractmethod
+    def area(self):
+        pass
+# pkg/child.py
+from .base import Shape
+
+Shape()
+```
+
+```expect
+pkg/child.py:3:1 py/abstract-class-instantiated
+```
+
+### case: an abstract class read from another file, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+import abc
+
+
+class Shape(abc.ABC):
+    @abc.abstractmethod
+    def area(self):
+        pass
+# pkg/child.py
+from .base import Shape
+
+Shape()
+```
+
+```expect
+(none)
+```

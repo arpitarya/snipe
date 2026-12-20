@@ -16,15 +16,23 @@ use tree_sitter::Node;
 
 struct Method<'t> {
     name: &'t str,
-    node: Node<'t>,
+    /// The definition; `None` for a method of an imported class, which is
+    /// known only by its facts.
+    node: Option<Node<'t>>,
     decorators: Vec<&'t str>,
     is_async: bool,
+    params: Params<'t>,
+    /// An imported class's method: the attributes it assigns on `self`.
+    self_stores: Vec<&'t str>,
 }
 
 struct Class<'t> {
     name: &'t str,
-    node: Node<'t>,
-    name_node: Node<'t>,
+    /// The definition and its name; `None` for an imported class.
+    node: Option<Node<'t>>,
+    name_node: Option<Node<'t>>,
+    /// Which file: 0 is the file checked, `k` is `Imported::files[k - 1]`.
+    file: usize,
     /// Dotted text of each plain base.
     bases: Vec<&'t str>,
     /// A base is a call, a subscript or a starred expression.
@@ -36,12 +44,217 @@ struct Class<'t> {
     metaclass: Option<&'t str>,
     decorators: Vec<&'t str>,
     methods: Vec<Method<'t>>,
+    /// The body's statements; empty for an imported class.
     body: Vec<Node<'t>>,
+    /// An imported class: the names its body assigns (its facts).
+    assigns: Option<Vec<&'t str>>,
+}
+
+impl Class<'_> {
+    fn imported(&self) -> bool {
+        self.file != 0
+    }
+}
+
+/// The classes of other files that the file's classes derive from (W-205
+/// step 2, SR-PY-INFERENCE decision 8): each imported module's graph facts,
+/// read through the file context so the cache records every file read.
+/// Owned by the rule's frame, so the table can borrow from it. Empty unless
+/// the rule's `follow_imports` option is on (`py/project` sets it).
+#[derive(Default)]
+struct Imported {
+    files: Vec<ImportedFile>,
+    /// The file's own `from m import Name [as Bound]`: bound name → the
+    /// file (index into `files`) and the name there.
+    local: BTreeMap<String, (Option<usize>, String)>,
+}
+
+struct ImportedFile {
+    path: String,
+    facts: snipe_graph::FileFacts,
+    imports: BTreeMap<String, (Option<usize>, String)>,
+}
+
+/// How many other files one check may read for its class table.
+const MAX_IMPORTED_FILES: usize = 16;
+
+/// `from m import a as b, c` at a module's top level: (module as written,
+/// name, bound name) for each name.
+fn from_imports(root: Node<'_>, src: &str) -> Vec<(String, String, String)> {
+    let mut out = Vec::new();
+    for st in named_children(root) {
+        if st.kind() != "import_from_statement" {
+            continue;
+        }
+        let Some(module) = st.child_by_field_name("module_name") else { continue };
+        let module = text(module, src).split_whitespace().collect::<String>();
+        let mut cur = st.walk();
+        for n in st.children_by_field_name("name", &mut cur) {
+            match n.kind() {
+                "dotted_name" => {
+                    let t = text(n, src).to_owned();
+                    out.push((module.clone(), t.clone(), t));
+                }
+                "aliased_import" => {
+                    if let (Some(nm), Some(al)) = (n.child_by_field_name("name"), n.child_by_field_name("alias")) {
+                        out.push((module.clone(), text(nm, src).to_owned(), text(al, src).to_owned()));
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    out
+}
+
+impl Imported {
+    fn gather(root: Node<'_>, ctx: &NativeContext<'_>) -> Imported {
+        let mut imp = Imported::default();
+        if !crate::option_is_set(ctx.options, "follow_imports") {
+            return imp;
+        }
+        let src = ctx.source;
+        let own: BTreeSet<&str> = Table::own_classes(root, src).into_iter().collect();
+        // The names that may mean an imported class: a base, a call
+        // (`Base()`, `with Ctx():`) or a class pattern (`case Point(…)`).
+        let mut wanted: BTreeSet<&str> = BTreeSet::new();
+        for (c, b) in Table::own_bases(root, src) {
+            if !own.contains(b) || c == b {
+                wanted.insert(b);
+            }
+        }
+        let mut stack = vec![root];
+        while let Some(x) = stack.pop() {
+            for k in named_children(x) {
+                match k.kind() {
+                    "call" => {
+                        if let Some(f) = k.child_by_field_name("function").filter(|f| f.kind() == "identifier") {
+                            wanted.insert(text(f, src));
+                        }
+                    }
+                    "class_pattern" => {
+                        if let Some(d) = k.named_child(0).filter(|d| d.kind() == "dotted_name") {
+                            wanted.insert(text(d, src));
+                        }
+                    }
+                    _ => {}
+                }
+                stack.push(k);
+            }
+        }
+        // (importing file's path, module as written, name), and the slot
+        // that learns which file the module is.
+        let mut queue: Vec<(String, String, String)> = Vec::new();
+        for (module, name, bound) in from_imports(root, src) {
+            imp.local.insert(bound.clone(), (None, name.clone()));
+            if wanted.contains(bound.as_str()) && !own.contains(bound.as_str()) {
+                queue.push((ctx.file.path().to_owned(), module, name));
+            }
+        }
+        let mut asked: BTreeSet<(usize, String)> = BTreeSet::new();
+        let mut i = 0;
+        while i < queue.len() {
+            let (from, module, name) = queue[i].clone();
+            i += 1;
+            let Some(k) = imp.load(ctx, &from, &module) else { continue };
+            if from == ctx.file.path() {
+                for (m, n, b) in from_imports(root, src) {
+                    if m == module {
+                        imp.local.insert(b, (Some(k), n));
+                    }
+                }
+            }
+            // What file `k` must answer for `name`: the class and its
+            // bases, or the import that re-exports it.
+            let mut todo = vec![name];
+            while let Some(n) = todo.pop() {
+                if !asked.insert((k, n.clone())) {
+                    continue;
+                }
+                let f = &imp.files[k];
+                let classes = f.facts.py.as_ref().map(|p| p.classes.as_slice()).unwrap_or_default();
+                let top = classes.iter().filter(|c| c.top && c.name == n).collect::<Vec<_>>();
+                if let [c] = top.as_slice() {
+                    for b in &c.bases {
+                        if classes.iter().any(|x| x.top && &x.name == b) {
+                            todo.push(b.clone());
+                        } else if let Some((_, orig)) = f.imports.get(b) {
+                            let module = imp.module_of(k, b);
+                            queue.push((f.path.clone(), module, orig.clone()));
+                        }
+                    }
+                } else if top.is_empty()
+                    && let Some((_, orig)) = f.imports.get(&n)
+                {
+                    let module = imp.module_of(k, &n);
+                    queue.push((f.path.clone(), module, orig.clone()));
+                }
+            }
+        }
+        // Each imported file's imports, now that every file is loaded.
+        let paths: BTreeMap<String, usize> = imp.files.iter().enumerate().map(|(k, f)| (f.path.clone(), k)).collect();
+        for k in 0..imp.files.len() {
+            let from = imp.files[k].path.clone();
+            let facts = &imp.files[k].facts;
+            let mut resolved = BTreeMap::new();
+            for i in &facts.imports {
+                let (snipe_graph::facts::ImportKind::Named(orig), Some(bound)) = (&i.kind, &i.local) else { continue };
+                let file = crate::multi_file::py_module_file(ctx, &from, &i.source).and_then(|p| paths.get(&p).copied());
+                resolved.insert(bound.clone(), (file, orig.clone()));
+            }
+            imp.files[k].imports = resolved;
+        }
+        imp
+    }
+
+    /// The module a name of file `k` is imported from, as written.
+    fn module_of(&self, k: usize, bound: &str) -> String {
+        self.files[k]
+            .facts
+            .imports
+            .iter()
+            .find(|i| i.local.as_deref() == Some(bound) && matches!(i.kind, snipe_graph::facts::ImportKind::Named(_)))
+            .map(|i| i.source.clone())
+            .unwrap_or_default()
+    }
+
+    /// The index of the file `module` names from `from`, read and its facts
+    /// taken when it is new.
+    fn load(&mut self, ctx: &NativeContext<'_>, from: &str, module: &str) -> Option<usize> {
+        let path = crate::multi_file::py_module_file(ctx, from, module)?;
+        if path == ctx.file.path() {
+            return None;
+        }
+        if let Some(k) = self.files.iter().position(|f| f.path == path) {
+            return Some(k);
+        }
+        if self.files.len() >= MAX_IMPORTED_FILES {
+            return None;
+        }
+        let text = ctx.file.read(&path)?;
+        let facts = snipe_graph::extract(snipe_core::Language::Python, &text)?;
+        // Names only: which file each resolves to is settled once all are loaded.
+        let imports = facts
+            .imports
+            .iter()
+            .filter_map(|i| match (&i.kind, &i.local) {
+                (snipe_graph::facts::ImportKind::Named(orig), Some(bound)) => Some((bound.clone(), (None, orig.clone()))),
+                _ => None,
+            })
+            .collect();
+        self.files.push(ImportedFile { path, facts, imports });
+        Some(self.files.len() - 1)
+    }
 }
 
 struct Table<'t> {
     classes: Vec<Class<'t>>,
-    by_name: BTreeMap<&'t str, usize>,
+    /// How many of `classes` are the file's own: they come first.
+    locals: usize,
+    /// Each file's own top-level classes by name (a name defined twice is
+    /// left out); 0 is the file checked.
+    own: Vec<BTreeMap<&'t str, usize>>,
+    imp: &'t Imported,
     src: &'t str,
 }
 
@@ -51,19 +264,66 @@ fn leaf(dotted: &str) -> &str {
     dotted.rsplit('.').next().unwrap_or(dotted)
 }
 
-impl<'t> Table<'t> {
-    fn build(root: Node<'t>, src: &'t str) -> Table<'t> {
-        let mut classes = Vec::new();
-        for s in named_children(root) {
-            let def = if s.kind() == "decorated_definition" { s.child_by_field_name("definition").unwrap_or(s) } else { s };
-            if def.kind() != "class_definition" {
-                continue;
+impl Params<'_> {
+    fn from_facts(ps: &[snipe_graph::PyParam]) -> Params<'_> {
+        use snipe_graph::PyParamKind as K;
+        let mut p = Params { positional: Vec::new(), defaults: 0, posonly: 0, kwonly: Vec::new(), vararg: false, kwarg: false };
+        for x in ps {
+            match x.kind {
+                K::PositionalOnly | K::Positional => {
+                    p.positional.push(x.name.as_str());
+                    if x.default {
+                        p.defaults += 1;
+                    }
+                    if x.kind == K::PositionalOnly {
+                        p.posonly = p.positional.len();
+                    }
+                }
+                K::KeywordOnly => p.kwonly.push(x.name.as_str()),
+                K::VarPositional => p.vararg = true,
+                K::VarKeyword => p.kwarg = true,
+                K::Marker => {}
             }
+        }
+        p
+    }
+}
+
+fn class_def(s: Node<'_>) -> Option<Node<'_>> {
+    let def = if s.kind() == "decorated_definition" { s.child_by_field_name("definition").unwrap_or(s) } else { s };
+    (def.kind() == "class_definition").then_some(def)
+}
+
+impl<'t> Table<'t> {
+    /// The names of the file's top-level classes.
+    fn own_classes(root: Node<'t>, src: &'t str) -> Vec<&'t str> {
+        named_children(root).into_iter().filter_map(class_def).filter_map(|d| d.child_by_field_name("name")).map(|n| text(n, src)).collect()
+    }
+
+    /// (class, base) for each plain or subscripted base of a top-level class.
+    fn own_bases(root: Node<'t>, src: &'t str) -> Vec<(&'t str, &'t str)> {
+        let mut out = Vec::new();
+        for def in named_children(root).into_iter().filter_map(class_def) {
+            let (Some(n), Some(sup)) = (def.child_by_field_name("name"), def.child_by_field_name("superclasses")) else { continue };
+            for b in kids(sup) {
+                let b = if b.kind() == "subscript" { b.child_by_field_name("value").unwrap_or(b) } else { b };
+                if b.kind() == "identifier" {
+                    out.push((text(n, src), text(b, src)));
+                }
+            }
+        }
+        out
+    }
+
+    fn build(root: Node<'t>, src: &'t str, imp: &'t Imported) -> Table<'t> {
+        let mut classes = Vec::new();
+        for def in named_children(root).into_iter().filter_map(class_def) {
             let Some(name_node) = def.child_by_field_name("name") else { continue };
             let mut c = Class {
                 name: text(name_node, src),
-                node: def,
-                name_node,
+                node: Some(def),
+                name_node: Some(name_node),
+                file: 0,
                 bases: Vec::new(),
                 opaque_base: false,
                 opaque_other: false,
@@ -72,6 +332,7 @@ impl<'t> Table<'t> {
                 decorators: decorators(def).into_iter().map(|d| text(decorator_target(d), src)).collect(),
                 methods: Vec::new(),
                 body: Vec::new(),
+                assigns: None,
             };
             if let Some(sup) = def.child_by_field_name("superclasses") {
                 for b in kids(sup) {
@@ -105,30 +366,94 @@ impl<'t> Table<'t> {
                     {
                         c.methods.push(Method {
                             name: text(n, src),
-                            node: f,
+                            node: Some(f),
                             decorators: decorators(f).into_iter().map(|d| text(decorator_target(d), src)).collect(),
                             is_async: text(f, src).starts_with("async"),
+                            params: params(f, src),
+                            self_stores: Vec::new(),
                         });
                     }
                 }
             }
             classes.push(c);
         }
-        let mut by_name: BTreeMap<&str, usize> = BTreeMap::new();
-        let mut dup: BTreeSet<&str> = BTreeSet::new();
-        for (i, c) in classes.iter().enumerate() {
-            if by_name.insert(c.name, i).is_some() {
-                dup.insert(c.name);
+        let locals = classes.len();
+        for (k, f) in imp.files.iter().enumerate() {
+            for pc in f.facts.py.iter().flat_map(|p| p.classes.iter()).filter(|c| c.top) {
+                let sub: Vec<&str> = pc.subscripted.iter().map(String::as_str).collect();
+                classes.push(Class {
+                    name: pc.name.as_str(),
+                    node: None,
+                    name_node: None,
+                    file: k + 1,
+                    bases: pc.bases.iter().map(String::as_str).filter(|b| !sub.contains(b)).collect(),
+                    opaque_base: pc.opaque || !sub.is_empty(),
+                    opaque_other: pc.opaque,
+                    sub_bases: sub,
+                    metaclass: pc.metaclass.as_deref(),
+                    decorators: pc.decorators.iter().map(String::as_str).collect(),
+                    methods: pc
+                        .methods
+                        .iter()
+                        .map(|m| Method {
+                            name: m.name.as_str(),
+                            node: None,
+                            decorators: m.decorators.iter().map(String::as_str).collect(),
+                            is_async: m.is_async,
+                            params: Params::from_facts(&m.params),
+                            self_stores: m.self_stores.iter().map(String::as_str).collect(),
+                        })
+                        .collect(),
+                    body: Vec::new(),
+                    assigns: Some(pc.assigns.iter().map(String::as_str).collect()),
+                });
             }
         }
-        for d in dup {
-            by_name.remove(d);
+        let mut own: Vec<BTreeMap<&str, usize>> = vec![BTreeMap::new(); imp.files.len() + 1];
+        let mut dup: Vec<BTreeSet<&str>> = vec![BTreeSet::new(); imp.files.len() + 1];
+        for (i, c) in classes.iter().enumerate() {
+            if own[c.file].insert(c.name, i).is_some() {
+                dup[c.file].insert(c.name);
+            }
         }
-        Table { classes, by_name, src }
+        for (o, d) in own.iter_mut().zip(dup) {
+            for n in d {
+                o.remove(n);
+            }
+        }
+        Table { classes, locals, own, imp, src }
     }
 
+    /// The file's own classes, with their index.
+    fn local(&self) -> impl Iterator<Item = (usize, &Class<'t>)> {
+        self.classes.iter().enumerate().take(self.locals)
+    }
+
+    /// The class `name` means in file `file`: its own, or one it imports
+    /// (followed through re-exports).
+    fn resolve(&self, file: usize, name: &str) -> Option<usize> {
+        let mut file = file;
+        let mut name = name;
+        for _ in 0..8 {
+            if let Some(&i) = self.own[file].get(name) {
+                return Some(i);
+            }
+            let imports = if file == 0 { &self.imp.local } else { &self.imp.files[file - 1].imports };
+            let (Some(k), orig) = imports.get(name)? else { return None };
+            file = k + 1;
+            name = orig.as_str();
+        }
+        None
+    }
+
+    /// The class base `b` of class `c` names.
+    fn base_of(&self, c: usize, b: &str) -> Option<usize> {
+        self.resolve(self.classes[c].file, b)
+    }
+
+    /// The class `base` names in the file checked.
     fn base_index(&self, base: &str) -> Option<usize> {
-        self.by_name.get(base).copied()
+        self.resolve(0, base)
     }
 
     /// The in-file ancestors of class `i`, nearest first (depth first, in
@@ -149,7 +474,7 @@ impl<'t> Table<'t> {
             let cls = &self.classes[c];
             closed &= !cls.opaque_base;
             for b in cls.bases.iter().rev() {
-                match self.base_index(b) {
+                match self.base_of(c, b) {
                     Some(j) => stack.push(j),
                     None if matches!(leaf(b), "object" | "ABC") => {}
                     None => closed = false,
@@ -160,8 +485,8 @@ impl<'t> Table<'t> {
     }
 
     fn is_enum(&self, i: usize) -> bool {
-        let c = &self.classes[i];
-        c.bases.iter().any(|b| ENUMS.contains(b) || self.base_index(b).is_some_and(|j| j != i && self.is_enum(j)))
+        let (anc, _) = self.ancestry(i);
+        std::iter::once(i).chain(anc).any(|j| self.classes[j].bases.iter().any(|b| ENUMS.contains(b)))
     }
 
     fn is_abc(&self, i: usize) -> bool {
@@ -186,7 +511,7 @@ impl<'t> Table<'t> {
         let c = &self.classes[i];
         let mut lists: Vec<Vec<String>> = Vec::new();
         for b in &c.bases {
-            match self.base_index(b) {
+            match self.base_of(i, b) {
                 Some(j) => lists.push(self.mro(j, stack)?),
                 None => lists.push(vec![(*b).to_owned()]),
             }
@@ -216,6 +541,16 @@ impl<'t> Table<'t> {
 
 fn at(n: Node<'_>, message: String) -> NativeFinding {
     NativeFinding { start: n.start_byte(), end: n.end_byte(), message, edits: Vec::new() }
+}
+
+/// A finding on a class's name: only the file's own classes have one.
+fn at_name(c: &Class<'_>, message: String) -> Option<NativeFinding> {
+    c.name_node.map(|n| at(n, message))
+}
+
+/// A finding on a method's name.
+fn at_method(m: &Method<'_>, message: String) -> Option<NativeFinding> {
+    m.node.and_then(|n| n.child_by_field_name("name")).map(|n| at(n, message))
 }
 
 // ---------------------------------------------------------------- parameters
@@ -284,25 +619,30 @@ fn is_static(m: &Method<'_>) -> bool {
 
 // ---------------------------------------------------------------- rules
 
-fn module_table<'t>(n: Node<'t>, ctx: &NativeContext<'t>) -> Table<'t> {
-    Table::build(n, ctx.source)
+/// `table!(t, root, ctx)` binds `t` to the module's class table, with the
+/// imported classes the rule's `follow_imports` option asks for (W-205).
+macro_rules! table {
+    ($t:ident, $root:expr, $ctx:expr) => {
+        let imported = Imported::gather($root, $ctx);
+        let $t = Table::build($root, $ctx.source, &imported);
+    };
 }
 
 fn inconsistent_mro<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    for (i, c) in t.classes.iter().enumerate() {
+    table!(t, n, ctx);
+    for (i, c) in t.local() {
         if c.bases.len() < 2 || t.mro(i, &mut Vec::new()).is_some() {
             continue;
         }
-        out.push(at(c.name_node, format!("Cannot create a consistent method resolution order (MRO) for bases {}", c.bases.join(", "))));
+        out.extend(at_name(c, format!("Cannot create a consistent method resolution order (MRO) for bases {}", c.bases.join(", "))));
     }
 }
 
 fn bad_super_call<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    for c in &t.classes {
-        let mut stack = vec![c.node];
+    for (_, c) in t.local() {
+        let mut stack: Vec<Node<'_>> = c.node.into_iter().collect();
         while let Some(x) = stack.pop() {
             for k in named_children(x) {
                 if k.kind() == "class_definition" {
@@ -347,16 +687,16 @@ fn calls_in<'t>(n: Node<'t>, out: &mut Vec<Node<'t>>) {
 }
 
 fn non_parent_init_called<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    for (i, c) in t.classes.iter().enumerate() {
+    for (i, c) in t.local() {
         let Some(init) = init_body(c) else { continue };
         let (anc, closed) = t.ancestry(i);
         if !closed {
             continue;
         }
         let mut calls = Vec::new();
-        if let Some(b) = init.node.child_by_field_name("body") {
+        if let Some(b) = init.node.and_then(|x| x.child_by_field_name("body")) {
             calls_in(b, &mut calls);
         }
         for k in calls {
@@ -375,14 +715,14 @@ fn non_parent_init_called<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Ve
 }
 
 fn super_init_not_called<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    for (i, c) in t.classes.iter().enumerate() {
+    for (i, c) in t.local() {
         let Some(init) = init_body(c) else { continue };
         let (anc, _) = t.ancestry(i);
         let Some(&base) = anc.iter().find(|&&j| t.method(j, "__init__").is_some()) else { continue };
         let mut calls = Vec::new();
-        if let Some(b) = init.node.child_by_field_name("body") {
+        if let Some(b) = init.node.and_then(|x| x.child_by_field_name("body")) {
             calls_in(b, &mut calls);
         }
         let delegates = calls.iter().any(|k| {
@@ -391,36 +731,34 @@ fn super_init_not_called<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec
                 ft == "super" || ft.ends_with(".__init__") || ft.ends_with(".__init__")
             })
         });
-        if !delegates && let Some(nm) = init.node.child_by_field_name("name") {
+        if !delegates && let Some(nm) = init.node.and_then(|x| x.child_by_field_name("name")) {
             out.push(at(nm, format!("`__init__` method from base class `{}` is not called", t.classes[base].name)));
         }
     }
 }
 
 fn subclassed_final_class<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    for c in &t.classes {
+    table!(t, n, ctx);
+    for (_, c) in t.local() {
         for b in &c.bases {
             if let Some(j) = t.base_index(b)
                 && t.has_decorator(&t.classes[j].decorators, "final")
             {
-                out.push(at(c.name_node, format!("Class `{}` is a subclass of a class decorated with `typing.final`: `{b}`", c.name)));
+                out.extend(at_name(c, format!("Class `{}` is a subclass of a class decorated with `typing.final`: `{b}`", c.name)));
             }
         }
     }
 }
 
 fn overridden_final_method<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    for (i, c) in t.classes.iter().enumerate() {
+    table!(t, n, ctx);
+    for (i, c) in t.local() {
         let (anc, _) = t.ancestry(i);
         for m in &c.methods {
             for &j in &anc {
                 if let Some(bm) = t.method(j, m.name) {
-                    if t.has_decorator(&bm.decorators, "final")
-                        && let Some(nm) = m.node.child_by_field_name("name")
-                    {
-                        out.push(at(nm, format!("Method `{}` overrides a final method of class `{}`", m.name, t.classes[j].name)));
+                    if t.has_decorator(&bm.decorators, "final") {
+                        out.extend(at_method(m, format!("Method `{}` overrides a final method of class `{}`", m.name, t.classes[j].name)));
                     }
                     break;
                 }
@@ -430,6 +768,9 @@ fn overridden_final_method<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut V
 }
 
 fn members(t: &Table<'_>, i: usize) -> bool {
+    if let Some(a) = &t.classes[i].assigns {
+        return a.iter().any(|n| !n.starts_with('_'));
+    }
     t.classes[i].body.iter().any(|s| {
         s.kind() == "expression_statement"
             && s.named_child(0).is_some_and(|a| {
@@ -439,14 +780,14 @@ fn members(t: &Table<'_>, i: usize) -> bool {
 }
 
 fn invalid_enum_extension<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    for c in &t.classes {
+    table!(t, n, ctx);
+    for (_, c) in t.local() {
         for b in &c.bases {
             if let Some(j) = t.base_index(b)
                 && t.is_enum(j)
                 && members(&t, j)
             {
-                out.push(at(c.name_node, format!("Enum class `{b}` defines members and cannot be extended")));
+                out.extend(at_name(c, format!("Enum class `{b}` defines members and cannot be extended")));
             }
         }
     }
@@ -472,17 +813,16 @@ fn abstract_methods(t: &Table<'_>, i: usize) -> Vec<(String, usize)> {
 }
 
 fn abstract_class_instantiated<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    let abstract_names: BTreeMap<&str, Vec<(String, usize)>> = t
-        .classes
-        .iter()
-        .enumerate()
-        .filter(|(i, _)| t.is_abc(*i) && t.ancestry(*i).1)
-        .filter_map(|(i, c)| {
-            let a = abstract_methods(&t, i);
-            (!a.is_empty()).then_some((c.name, a))
-        })
+    // The names the file can call that mean an abstract class: its own
+    // classes and the ones it imports.
+    let abstract_names: BTreeSet<&str> = t
+        .own[0]
+        .keys()
+        .copied()
+        .chain(t.imp.local.keys().map(String::as_str))
+        .filter(|name| t.resolve(0, name).is_some_and(|i| t.is_abc(i) && t.ancestry(i).1 && !abstract_methods(&t, i).is_empty()))
         .collect();
     if abstract_names.is_empty() {
         return;
@@ -496,7 +836,7 @@ fn abstract_class_instantiated<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &m
             }
             let Some(f) = k.child_by_field_name("function").filter(|f| f.kind() == "identifier") else { continue };
             let name = text(f, src);
-            if abstract_names.contains_key(name) && t.base_index(name).is_some() {
+            if abstract_names.contains(name) {
                 out.push(at(k, format!("Abstract class `{name}` with abstract methods instantiated")));
             }
         }
@@ -504,8 +844,8 @@ fn abstract_class_instantiated<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &m
 }
 
 fn abstract_method<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    for (i, c) in t.classes.iter().enumerate() {
+    table!(t, n, ctx);
+    for (i, c) in t.local() {
         let (anc, closed) = t.ancestry(i);
         // A class that declares itself abstract may leave methods abstract.
         let declares = c.bases.iter().any(|b| leaf(b) == "ABC" || leaf(b) == "Protocol") || c.metaclass.is_some_and(|m| leaf(m) == "ABCMeta");
@@ -513,21 +853,21 @@ fn abstract_method<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<Nativ
             continue;
         }
         for (name, owner) in abstract_methods(&t, i) {
-            out.push(at(c.name_node, format!("Method `{name}` is abstract in class `{}` but is not overridden in child class `{}`", t.classes[owner].name, c.name)));
+            out.extend(at_name(c, format!("Method `{name}` is abstract in class `{}` but is not overridden in child class `{}`", t.classes[owner].name, c.name)));
         }
     }
 }
 
 fn method_hidden<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    for c in &t.classes {
+    for (_, c) in t.local() {
         // `self.name = …` in any method of the class.
         let mut assigned: BTreeMap<&str, usize> = BTreeMap::new();
         for m in &c.methods {
-            let selves = params(m.node, src).positional.first().copied();
-            let Some(selfname) = selves else { continue };
-            let mut stack = vec![m.node];
+            let selves = m.params.positional.first().copied();
+            let (Some(selfname), Some(node)) = (selves, m.node) else { continue };
+            let mut stack = vec![node];
             while let Some(x) = stack.pop() {
                 for k in named_children(x) {
                     if matches!(k.kind(), "class_definition" | "lambda") {
@@ -549,8 +889,8 @@ fn method_hidden<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeF
             if m.decorators.iter().any(|d| matches!(leaf(d), "property" | "setter" | "getter" | "deleter" | "cached_property" | "overload")) {
                 continue;
             }
-            if let (Some(line), Some(nm)) = (assigned.get(m.name), m.node.child_by_field_name("name")) {
-                out.push(at(nm, format!("An attribute defined in line {line} hides method `{}`", m.name)));
+            if let Some(line) = assigned.get(m.name) {
+                out.extend(at_method(m, format!("An attribute defined in line {line} hides method `{}`", m.name)));
             }
         }
     }
@@ -562,8 +902,8 @@ fn kind_of(m: &Method<'_>) -> (&'static str, bool) {
 }
 
 fn invalid_overridden_method<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    for (i, c) in t.classes.iter().enumerate() {
+    table!(t, n, ctx);
+    for (i, c) in t.local() {
         let (anc, closed) = t.ancestry(i);
         if !closed {
             continue;
@@ -575,7 +915,7 @@ fn invalid_overridden_method<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut
             let Some(base) = anc.iter().find_map(|&j| t.method(j, m.name)) else { continue };
             let (bk, ba) = kind_of(base);
             let (ok, oa) = kind_of(m);
-            let Some(nm) = m.node.child_by_field_name("name") else { continue };
+            let Some(nm) = m.node.and_then(|x| x.child_by_field_name("name")) else { continue };
             if bk != ok {
                 out.push(at(nm, format!("Method `{}` was expected to be `{bk}`, found it instead as `{ok}`", m.name)));
             } else if bk == "method" && ba != oa {
@@ -598,9 +938,8 @@ enum Mode {
 }
 
 /// For each method that overrides an in-file ancestor's: what differs.
-fn overrides<'t>(t: &Table<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>, mode: Mode) {
-    let src = ctx.source;
-    for (i, c) in t.classes.iter().enumerate() {
+fn overrides(t: &Table<'_>, out: &mut Vec<NativeFinding>, mode: Mode) {
+    for (i, c) in t.local() {
         let (anc, closed) = t.ancestry(i);
         if !closed {
             continue;
@@ -613,19 +952,19 @@ fn overrides<'t>(t: &Table<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFin
             if is_static(base) || base.decorators.iter().any(|d| matches!(leaf(d), "property" | "overload")) {
                 continue;
             }
-            let (bp, op) = (params(base.node, src), params(m.node, src));
+            let (bp, op) = (&base.params, &m.params);
             if bp.vararg || op.vararg {
                 continue;
             }
             let bpos: Vec<&str> = bp.positional.iter().skip(1).copied().collect();
             let opos: Vec<&str> = op.positional.iter().skip(1).copied().collect();
-            let Some(nm) = m.node.child_by_field_name("name") else { continue };
+            let Some(nm) = m.node.and_then(|x| x.child_by_field_name("name")) else { continue };
             let base_name = format!("{}.{}", t.classes[bj].name, m.name);
             let own_name = format!("{}.{}", c.name, m.name);
             let required = |p: &Params<'_>| p.positional.len().saturating_sub(1) - p.defaults.min(p.positional.len().saturating_sub(1));
             let differs = opos.len() < bpos.len()
-                || required(&op) > bpos.len()
-                || (opos.len() > bpos.len() && !op.kwarg && required(&op) > required(&bp))
+                || required(op) > bpos.len()
+                || (opos.len() > bpos.len() && !op.kwarg && required(op) > required(bp))
                 || bp.kwonly.iter().any(|k| !op.kwonly.contains(k) && !op.kwarg);
             if differs {
                 if mode == Mode::Differ {
@@ -643,7 +982,7 @@ fn overrides<'t>(t: &Table<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFin
             if mode == Mode::Signature {
                 // The same parameters, but the override asks for one the base made optional.
                 let first_default = |p: &Params<'_>| p.positional.len() - p.defaults.min(p.positional.len());
-                let (bf, of) = (first_default(&bp).saturating_sub(1), first_default(&op).saturating_sub(1));
+                let (bf, of) = (first_default(bp).saturating_sub(1), first_default(op).saturating_sub(1));
                 let n = bpos.len().min(opos.len());
                 if (0..n).any(|k| k >= bf && k < of) {
                     out.push(at(nm, format!("Signature of `{own_name}` differs from the overridden `{base_name}`: a parameter the base makes optional is required")));
@@ -658,19 +997,19 @@ fn overrides<'t>(t: &Table<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFin
 }
 
 fn arguments_differ<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    overrides(&t, ctx, out, Mode::Differ)
+    table!(t, n, ctx);
+    overrides(&t, out, Mode::Differ)
 }
 
 fn arguments_renamed<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    overrides(&t, ctx, out, Mode::Renamed)
+    table!(t, n, ctx);
+    overrides(&t, out, Mode::Renamed)
 }
 
 
 fn signature_differs<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
-    overrides(&t, ctx, out, Mode::Signature)
+    table!(t, n, ctx);
+    overrides(&t, out, Mode::Signature)
 }
 
 // ------------------------------------------------- attributes set on `self`
@@ -743,11 +1082,11 @@ fn line_of(src: &str, pos: usize) -> usize {
 }
 
 /// The first parameter of a method that is an instance method.
-fn self_name<'t>(m: &Method<'t>, src: &'t str) -> Option<&'t str> {
+fn self_name<'t>(m: &Method<'t>) -> Option<&'t str> {
     if m.decorators.iter().any(|d| matches!(leaf(d), "staticmethod" | "classmethod")) {
         return None;
     }
-    params(m.node, src).positional.first().copied()
+    m.params.positional.first().copied()
 }
 
 /// Names a class body binds: methods, nested classes, assignments and
@@ -814,9 +1153,9 @@ fn guarded_by_attribute_error(n: Node<'_>, stop: Node<'_>, src: &str) -> bool {
 }
 
 fn access_member_before_definition<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    for (i, c) in t.classes.iter().enumerate() {
+    for (i, c) in t.local() {
         if is_mixin(c.name) {
             continue;
         }
@@ -828,21 +1167,28 @@ fn access_member_before_definition<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out
         // attributes an ancestor's methods assign: neither is "before".
         let mut known: BTreeSet<&str> = BTreeSet::new();
         for &j in std::iter::once(&i).chain(anc.iter()) {
-            known.extend(class_level_names(&t.classes[j], src));
+            let cj = &t.classes[j];
+            match &cj.assigns {
+                // An imported class: its facts.
+                Some(a) => known.extend(a.iter().copied().chain(cj.methods.iter().map(|m| m.name))),
+                None => known.extend(class_level_names(cj, src)),
+            }
         }
         for &j in &anc {
             for m in &t.classes[j].methods {
-                if let Some(s) = self_name(m, src) {
-                    known.extend(self_attrs(m.node, s, src).iter().filter(|a| a.role == Role::Store).map(|a| a.name));
+                match (self_name(m), m.node) {
+                    (Some(s), Some(node)) => known.extend(self_attrs(node, s, src).iter().filter(|a| a.role == Role::Store).map(|a| a.name)),
+                    (Some(_), None) => known.extend(m.self_stores.iter().copied()),
+                    _ => {}
                 }
             }
         }
         // For each method: its accesses; and which methods assign each name.
-        let per_method: Vec<(usize, &str, Vec<SelfAttr<'t>>)> = c
+        let per_method: Vec<(usize, &str, Vec<SelfAttr<'_>>)> = c
             .methods
             .iter()
             .enumerate()
-            .filter_map(|(k, m)| self_name(m, src).map(|s| (k, s, self_attrs(m.node, s, src))))
+            .filter_map(|(k, m)| Some((k, self_name(m)?, self_attrs(m.node?, self_name(m)?, src))))
             .collect();
         let mut assigners: BTreeMap<&str, BTreeSet<usize>> = BTreeMap::new();
         for (k, _, accs) in &per_method {
@@ -865,7 +1211,7 @@ fn access_member_before_definition<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out
                     || line_of(src, a.node.start_byte()) >= line_of(src, d)
                     || assigners.get(a.name).is_some_and(|s| s.len() != 1)
                     || !reported.insert(a.name)
-                    || guarded_by_attribute_error(a.node, m.node, src)
+                    || m.node.is_some_and(|mn| guarded_by_attribute_error(a.node, mn, src))
                 {
                     continue;
                 }
@@ -876,7 +1222,7 @@ fn access_member_before_definition<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out
             }
             // `self.method()` in `__init__` before the attributes the method reads are assigned.
             let mut calls = Vec::new();
-            if let Some(b) = m.node.child_by_field_name("body") {
+            if let Some(b) = m.node.and_then(|x| x.child_by_field_name("body")) {
                 calls_in(b, &mut calls);
             }
             for call in calls {
@@ -886,11 +1232,12 @@ fn access_member_before_definition<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out
                     continue;
                 }
                 let Some(cm) = c.methods.iter().rev().find(|x| x.name == text(an, src)) else { continue };
-                let Some(cs) = self_name(cm, src) else { continue };
+                let Some(cs) = self_name(cm) else { continue };
                 if std::ptr::eq(cm, m) {
                     continue;
                 }
-                let called = self_attrs(cm.node, cs, src);
+                let Some(cn) = cm.node else { continue };
+                let called = self_attrs(cn, cs, src);
                 let mut done: BTreeSet<&str> = BTreeSet::new();
                 for r in called.iter().filter(|a| a.role == Role::Read) {
                     let Some(&d) = first_store.get(r.name) else { continue };
@@ -946,15 +1293,15 @@ enum Value {
 }
 
 fn non_iterator_returned<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    for (i, c) in t.classes.iter().enumerate() {
+    for (i, c) in t.local() {
         let Some(m) = c.methods.iter().rev().find(|m| m.name == "__iter__") else { continue };
-        let Some(body) = m.node.child_by_field_name("body") else { continue };
+        let Some(body) = m.node.and_then(|x| x.child_by_field_name("body")) else { continue };
         if m.is_async || has_yield(body) {
             continue;
         }
-        let selfname = params(m.node, src).positional.first().copied().unwrap_or("self");
+        let selfname = m.params.positional.first().copied().unwrap_or("self");
         let mut rets = Vec::new();
         returns_of(body, &mut rets);
         let values: Vec<Value> = rets
@@ -983,9 +1330,8 @@ fn non_iterator_returned<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec
             .collect();
         if let Some(Value::NotIterator(what)) = values.first()
             && values.iter().all(|v| matches!(v, Value::NotIterator(_)))
-            && let Some(nm) = m.node.child_by_field_name("name")
         {
-            out.push(at(nm, format!("`__iter__` returns a non-iterator ({what}): it has no `__next__`")));
+            out.extend(at_method(m, format!("`__iter__` returns a non-iterator ({what}): it has no `__next__`")));
         }
     }
 }
@@ -998,7 +1344,7 @@ fn not_async_context_manager<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut
     if !text(n, src).starts_with("async") {
         return;
     }
-    let t = module_table(n_root(n), ctx);
+    table!(t, n_root(n), ctx);
     // Module-level functions decorated with `contextmanager`.
     let root = n_root(n);
     for item in named_children(n).into_iter().flat_map(|c| if c.kind() == "with_clause" { named_children(c) } else { vec![c] }) {
@@ -1115,11 +1461,12 @@ fn slot_chain(t: &Table<'_>, i: usize) -> Option<Vec<usize>> {
         }
         out.push(c);
         let cls = &t.classes[c];
-        if cls.opaque_other || cls.metaclass.is_some() {
+        // An imported class's `__slots__` is not in its facts.
+        if cls.opaque_other || cls.metaclass.is_some() || cls.imported() {
             return None;
         }
         for b in cls.bases.iter().chain(cls.sub_bases.iter()) {
-            match t.base_index(b) {
+            match t.base_of(c, b) {
                 Some(j) => stack.push(j),
                 None if matches!(leaf(b), "object" | "Generic" | "Protocol" | "ABC") => {}
                 None => return None,
@@ -1153,9 +1500,9 @@ fn is_classvar(ann: Node<'_>, src: &str) -> bool {
 }
 
 fn declare_non_slot<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    for (i, c) in t.classes.iter().enumerate() {
+    for (i, c) in t.local() {
         let Slots::Names(own) = own_slots(c, src) else { continue };
         if own.is_empty() {
             continue;
@@ -1205,9 +1552,9 @@ fn int_literal(n: Node<'_>, src: &str) -> Option<u64> {
 }
 
 fn implicit_flag_alias<'t>(n: Node<'t>, ctx: &NativeContext<'t>, out: &mut Vec<NativeFinding>) {
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
-    for c in &t.classes {
+    for (_, c) in t.local() {
         if !c.bases.iter().any(|b| matches!(*b, "Flag" | "IntFlag" | "enum.Flag" | "enum.IntFlag")) {
             continue;
         }
@@ -1261,7 +1608,8 @@ const SELF_MATCHING: &[&str] = &["bool", "bytearray", "bytes", "dict", "float", 
 fn match_args(t: &Table<'_>, i: usize, depth: usize) -> Option<Vec<String>> {
     let src = t.src;
     let c = &t.classes[i];
-    if depth > 8 || c.opaque_base || c.metaclass.is_some() {
+    // An imported class's `__match_args__` is not in its facts.
+    if depth > 8 || c.opaque_base || c.metaclass.is_some() || c.imported() {
         return None;
     }
     for st in &c.body {
@@ -1316,7 +1664,7 @@ fn match_args(t: &Table<'_>, i: usize, depth: usize) -> Option<Vec<String>> {
         if SELF_MATCHING.contains(&leaf(b)) || matches!(leaf(b), "NamedTuple" | "tuple") {
             return None;
         }
-        if let Some(j) = t.base_index(b) {
+        if let Some(j) = t.base_of(i, b) {
             return match_args(t, j, depth + 1);
         }
         if leaf(b) != "object" {
@@ -1347,7 +1695,7 @@ fn too_many_positional_sub_patterns<'t>(n: Node<'t>, ctx: &NativeContext<'t>, ou
     if !ctx.source.contains("case ") {
         return;
     }
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
     let mut pats = Vec::new();
     class_patterns(n, &mut pats);
@@ -1374,7 +1722,7 @@ fn match_class_positional_attributes<'t>(n: Node<'t>, ctx: &NativeContext<'t>, o
     if !ctx.source.contains("case ") {
         return;
     }
-    let t = module_table(n, ctx);
+    table!(t, n, ctx);
     let src = ctx.source;
     let mut pats = Vec::new();
     class_patterns(n, &mut pats);
@@ -1446,3 +1794,91 @@ pub(crate) static RULES: &[&dyn NativeRule] = &[
     &ArgumentsDiffer,
     &ArgumentsRenamed,
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::MemoryFiles;
+    use snipe_core::Language;
+
+    /// Run `rule` on `pkg/child.py` with the given neighbours, following
+    /// imports when `follow` is set.
+    fn run(rule: &dyn NativeRule, src: &str, files: &[(&str, &str)], follow: bool) -> Vec<String> {
+        let root = snipe_lang::parse(Language::Python, src);
+        let model = snipe_semantic::build(Language::Python, &root, src);
+        let mut options = BTreeMap::new();
+        if follow {
+            options.insert("follow_imports".to_owned(), serde_json::Value::Bool(true));
+        }
+        let data = BTreeMap::new();
+        let file = MemoryFiles::new("pkg/child.py", src, files);
+        let ctx = NativeContext { source: src, language: Language::Python, semantic: model.as_ref(), options: &options, data: &data, file: &file };
+        let mut out = Vec::new();
+        for node in root.root().dfs() {
+            if rule.kinds().contains(&node.kind().as_ref()) {
+                rule.check(node, &ctx, &mut out);
+            }
+        }
+        out.into_iter().map(|f| format!("{}..{} {}", f.start, f.end, f.message)).collect()
+    }
+
+    const BASE: &str = "import abc\nfrom typing import final\n\nclass Base(abc.ABC):\n    def save(self, path, mode):\n        self.saved = True\n    @abc.abstractmethod\n    def run(self): ...\n    @final\n    def close(self): ...\n    def __init__(self):\n        self.ready = True\n\n@final\nclass Sealed:\n    pass\n\nclass Color(Enum):\n    RED = 1\n";
+
+    #[test]
+    fn an_imported_base_is_followed_only_with_the_option() {
+        let src = "from pkg.base import Base\n\nclass Child(Base):\n    def save(self, path):\n        pass\n";
+        let files = [("pkg/__init__.py", ""), ("pkg/base.py", BASE)];
+        assert!(run(&ArgumentsDiffer, src, &files, false).is_empty());
+        let got = run(&ArgumentsDiffer, src, &files, true);
+        assert_eq!(got.len(), 1, "{got:?}");
+        assert!(got[0].contains("was 2 in `Base.save` and is now 1 in overriding `Child.save`"), "{got:?}");
+    }
+
+    #[test]
+    fn relative_imports_aliases_and_re_exports_resolve() {
+        // `from . import Base as B` through the package's `__init__.py`.
+        let src = "from . import Base as B\n\nclass Child(B):\n    def close(self):\n        pass\n";
+        let files = [("pkg/__init__.py", "from .base import Base\n"), ("pkg/base.py", BASE)];
+        let got = run(&OverriddenFinalMethod, src, &files, true);
+        assert_eq!(got.len(), 1, "{got:?}");
+        assert!(got[0].ends_with("Method `close` overrides a final method of class `Base`"), "{got:?}");
+    }
+
+    #[test]
+    fn the_class_rows_read_the_imported_facts() {
+        let files = [("pkg/__init__.py", ""), ("pkg/base.py", BASE)];
+        let sealed = run(&SubclassedFinalClass, "from .base import Sealed\nclass S(Sealed):\n    pass\n", &files, true);
+        assert_eq!(sealed.len(), 1, "{sealed:?}");
+        let enum_ = run(&InvalidEnumExtension, "from .base import Color\nclass More(Color):\n    pass\n", &files, true);
+        assert_eq!(enum_.len(), 1, "{enum_:?}");
+        let abstract_ = run(&AbstractMethod, "from .base import Base\nclass Half(Base):\n    pass\n", &files, true);
+        assert!(abstract_.iter().any(|m| m.contains("Method `run` is abstract in class `Base`")), "{abstract_:?}");
+        let init = run(&SuperInitNotCalled, "from .base import Base\nclass C(Base):\n    def __init__(self):\n        self.x = 1\n    def run(self): ...\n", &files, true);
+        assert_eq!(init.len(), 1, "{init:?}");
+        let inst = run(&AbstractClassInstantiated, "from .base import Base\nBase()\n", &files, true);
+        assert_eq!(inst.len(), 1, "{inst:?}");
+        // An attribute the base's `__init__` assigns is not "before its definition".
+        let member = run(&AccessMemberBeforeDefinition, "from .base import Base\nclass C(Base):\n    def go(self):\n        print(self.ready)\n        self.ready = False\n    def run(self): ...\n", &files, true);
+        assert!(member.is_empty(), "{member:?}");
+        let plain = [("pkg/__init__.py", ""), ("pkg/base.py", "class Base:\n    def other(self):\n        self.elsewhere = 1\n")];
+        let member = run(&AccessMemberBeforeDefinition, "from .base import Base\nclass C(Base):\n    def go(self):\n        print(self.ready)\n        self.ready = False\n", &plain, true);
+        assert_eq!(member.len(), 1, "{member:?}");
+    }
+
+    #[test]
+    fn an_opaque_or_missing_base_stays_silent() {
+        let files = [("pkg/__init__.py", ""), ("pkg/base.py", "class Base(make()):\n    def save(self, a, b): ...\n")];
+        assert!(run(&ArgumentsDiffer, "from .base import Base\nclass C(Base):\n    def save(self): ...\n", &files, true).is_empty());
+        assert!(run(&ArgumentsDiffer, "from .gone import Base\nclass C(Base):\n    def save(self): ...\n", &files, true).is_empty());
+        // A base that imports a base it cannot find is open too.
+        let files = [("pkg/__init__.py", ""), ("pkg/base.py", "from elsewhere import Root\nclass Base(Root):\n    def save(self, a, b): ...\n")];
+        assert!(run(&ArgumentsDiffer, "from .base import Base\nclass C(Base):\n    def save(self): ...\n", &files, true).is_empty());
+    }
+
+    #[test]
+    fn a_cycle_of_imports_ends() {
+        let files = [("pkg/__init__.py", ""), ("pkg/a.py", "from .b import B\nclass A(B):\n    pass\n"), ("pkg/b.py", "from .a import A\nclass B(A):\n    pass\n")];
+        assert!(run(&InconsistentMro, "from .a import A\nclass C(A):\n    pass\n", &files, true).is_empty());
+        assert!(run(&ArgumentsDiffer, "from .a import A\nclass C(A):\n    def f(self): ...\n", &files, true).is_empty());
+    }
+}

@@ -8,9 +8,9 @@
 |---|---|
 | **Pack** | `snipelint-rules-python` (PyPI) |
 | **Languages** | Python |
-| **Turned on by** | `snipe:py/pylint` at `error` |
+| **Turned on by** | `snipe:py/project` at `error` · `snipe:py/pylint` at `error` |
 | **Severity when named without one** | `error` |
-| **Options** | none — severity only |
+| **Options** | `follow_imports` |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (where the attribute should first be assigned, or what the read should see before then, is the author's) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
@@ -18,7 +18,7 @@
 
 ## What it checks
 
-A method reads `self.x` on a line before the line that first assigns it in the same method, and no other method of the class or of an in-file ancestor assigns `x`, and the class has no class-level `x`. Also in `__init__`: a `self.method()` call before the line that assigns an attribute `method` reads without assigning it first. A read inside a `try` whose handler catches `AttributeError` (or everything), a read in a nested function or lambda, a bare `self.x: int` annotation, a class whose name ends in `Mixin`, and a class with a base the file imports are not read.
+A method reads `self.x` on a line before the line that first assigns it in the same method, and no other method of the class or of an in-file ancestor assigns `x`, and the class has no class-level `x`. Also in `__init__`: a `self.method()` call before the line that assigns an attribute `method` reads without assigning it first. A read inside a `try` whose handler catches `AttributeError` (or everything), a read in a nested function or lambda, a bare `self.x: int` annotation, a class whose name ends in `Mixin`, and, without the option, a class with a base the file imports are not read. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** The first read raises `AttributeError` (or reads whatever a subclass assigned), so the code only works by accident.
 
@@ -34,11 +34,11 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 pip install snipelint-rules-python
 ```
 
-**Then extend a preset that turns it on** — `snipe:py/pylint` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:py/project` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["snipe:py/pylint"]
+extends = ["snipe:py/project"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
@@ -54,9 +54,82 @@ extends = ["snipe:py/pylint"]
 - **`error`** fails the run (exit 1) · **`warn`** fails only with `--max-warnings N` · **`info`** never fails · **`off`** turns it off.
 - **Naming it with a severity turns it on** even when no preset does.
 
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
+
+**Every option at its default** — a starting point to copy:
+
+```toml
+[rules."py/access-member-before-definition"]
+severity = "error"
+
+[rules."py/access-member-before-definition".options]
+follow_imports = false
+```
+
+**The same, inline, with example values:**
+
+```toml
+[rules]
+"py/access-member-before-definition" = { severity = "error", options = { follow_imports = true } }
+```
+
+- **A table without `severity`** changes only the options: the severity stays what a preset or an earlier layer set, and a rule that is off stays off.
+- **A list option replaces its default** — copy the default entries you want to keep.
+- **An unknown option or a value of the wrong type** stops the run with exit 2 and names the nearest option.
+
+#### `follow_imports`
+
+*boolean* · default `false`
+
+also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it
+
+```toml
+[rules."py/access-member-before-definition".options]
+follow_imports = true
+```
+
+### Options in action
+
+Each case below is one of the rule's tests (`packs/python/rules/py/access-member-before-definition.cases.md`): the options, the input, and what snipe reports.
+
+#### an attribute the imported base does not set (`follow_imports`, W-205)
+
+```toml
+[rules."py/access-member-before-definition".options]
+follow_imports = true
+```
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def other(self):
+        self.elsewhere = 1
+# pkg/child.py
+from .base import Base
+
+class Child(Base):
+    def go(self):
+        print(self.ready)
+        self.ready = False
+```
+
+**Reports** at `pkg/child.py:6:15`.
+
 ### For a group of files
 
 A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
+
+```toml
+[scope.tests]
+rules = { "py/access-member-before-definition" = { options = { follow_imports = true } } }
+```
+
+Or switch it off there:
 
 ```toml
 [scope.tests]
@@ -82,14 +155,14 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 ```toml
 # pyproject.toml
 [tool.snipe.rules]
-"py/access-member-before-definition" = { severity = "warn" }
+"py/access-member-before-definition" = { severity = "warn", options = { follow_imports = true } }
 ```
 
 ```json
 {
   "snipe": {
     "rules": {
-      "py/access-member-before-definition": {"severity": "warn"}
+      "py/access-member-before-definition": {"severity": "warn", "options": {"follow_imports": true}}
     }
   }
 }

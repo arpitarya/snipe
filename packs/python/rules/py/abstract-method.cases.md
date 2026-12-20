@@ -80,3 +80,51 @@ class Square(Shape):
 ```expect
 12:7 py/abstract-method
 ```
+
+### case: an abstract method read from another file (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+import abc
+
+
+class Shape(abc.ABC):
+    @abc.abstractmethod
+    def area(self):
+        pass
+# pkg/child.py
+from .base import Shape
+
+
+class Square(Shape):
+    pass
+```
+
+```expect
+pkg/child.py:4:7 py/abstract-method
+```
+
+### case: an abstract method read from another file, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+import abc
+
+
+class Shape(abc.ABC):
+    @abc.abstractmethod
+    def area(self):
+        pass
+# pkg/child.py
+from .base import Shape
+
+
+class Square(Shape):
+    pass
+```
+
+```expect
+(none)
+```

@@ -73,3 +73,47 @@ class Child(Base):
 ```expect
 (none)
 ```
+
+### case: a property read from another file (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    @property
+    def size(self):
+        return 1
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def size(self):
+        return 2
+```
+
+```expect
+pkg/child.py:5:9 py/invalid-overridden-method
+```
+
+### case: a property read from another file, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    @property
+    def size(self):
+        return 1
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def size(self):
+        return 2
+```
+
+```expect
+(none)
+```

@@ -912,7 +912,7 @@ pub(crate) fn import_choices(ctx: &NativeContext<'_>, name: &str) -> Vec<TextEdi
 // this file (or this function) uses, read from the module itself.
 
 /// The project file a Python module names from `from` (`a.b`, `.sub`).
-fn py_module_file(ctx: &NativeContext<'_>, from: &str, module: &str) -> Option<String> {
+pub(crate) fn py_module_file(ctx: &NativeContext<'_>, from: &str, module: &str) -> Option<String> {
     let level = module.chars().take_while(|c| *c == '.').count();
     let rest = module[level..].replace('.', "/");
     let bases: Vec<String> = if level > 0 {

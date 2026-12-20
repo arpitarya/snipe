@@ -66652,11 +66652,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "error"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "error"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "shape = Shape()",
    "do": "class Square(Shape):",
    "fix_steps": [
@@ -66698,11 +66708,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "pass",
    "do": "def area(self):",
    "fix_steps": [
@@ -66786,11 +66806,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "error"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "error"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": null,
    "do": null,
    "fix_steps": [
@@ -67347,11 +67377,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "def save(self, path):",
    "do": "def save(self, path, mode, flush=False):",
    "fix_steps": [
@@ -67393,11 +67433,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "def save(self, target):",
    "do": null,
    "fix_steps": [
@@ -68884,11 +68934,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "error"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "error"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "super(Base, self).run()",
    "do": "super().run()",
    "fix_steps": [
@@ -79521,11 +79581,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "error"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "error"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "class C(A, B): ...",
    "do": "class C(B, A): ...",
    "fix_steps": [
@@ -80535,11 +80605,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "error"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "error"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "class Shade(Color):",
    "do": null,
    "fix_steps": [
@@ -81535,11 +81615,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "def fetch(self): ...",
    "do": null,
    "fix_steps": [
@@ -88262,11 +88352,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "error"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "error"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "return []",
    "do": "return iter(self.items)",
    "fix_steps": [
@@ -88400,11 +88500,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "class B:",
    "do": "class B(A):",
    "fix_steps": [
@@ -89083,11 +89193,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "error"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "error"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "@contextlib.contextmanager",
    "do": "@contextlib.asynccontextmanager",
    "fix_steps": [
@@ -90981,11 +91101,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": null,
    "do": "def start(self): ...",
    "fix_steps": [
@@ -96960,11 +97090,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "def run(self, retries, delay=None):",
    "do": null,
    "fix_steps": [
@@ -98173,11 +98313,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": "class Child(Base): ...",
    "do": "class Child:",
    "fix_steps": [
@@ -98360,11 +98510,21 @@
    "scope": "file",
    "presets": [
     {
+     "preset": "snipe:py/project",
+     "severity": "warn"
+    },
+    {
      "preset": "snipe:py/pylint",
      "severity": "warn"
     }
    ],
-   "options": {},
+   "options": {
+    "follow_imports": {
+     "type": "boolean",
+     "default": false,
+     "description": "also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it"
+    }
+   },
    "dont": null,
    "do": "super().__init__()",
    "fix_steps": [

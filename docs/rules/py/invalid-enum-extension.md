@@ -8,9 +8,9 @@
 |---|---|
 | **Pack** | `snipelint-rules-python` (PyPI) |
 | **Languages** | Python |
-| **Turned on by** | `snipe:py/pylint` at `error` |
+| **Turned on by** | `snipe:py/project` at `error` · `snipe:py/pylint` at `error` |
 | **Severity when named without one** | `error` |
-| **Options** | none — severity only |
+| **Options** | `follow_imports` |
 | **Fix** | `manual` — no automatic fix; the steps are under *How to fix* (whether the members belong in a base or the subclass should not be one is the author's) |
 | **Stability** | `preview` — runs only with `preview = true` |
 | **Since** | 0.5.0 |
@@ -18,7 +18,7 @@
 
 ## What it checks
 
-A class of this file derives from an enum class of this file that already defines members (`Enum`, `IntEnum`, `StrEnum`, `Flag` and `IntFlag` count; so do enums derived from them). Only an enum without members can be a base. Read from the classes of this file: a base the file imports makes the ancestry open, and the rule then says nothing; a base in another file is not followed (the project graph's class facts would answer it).
+A class of this file derives from an enum class of this file that already defines members (`Enum`, `IntEnum`, `StrEnum`, `Flag` and `IntFlag` count; so do enums derived from them). Only an enum without members can be a base. Read from the classes of this file; without the option, a base the file imports makes the ancestry open, and the rule then says nothing. With `follow_imports` on (`py/project` sets it), a class the file imports with `from m import Name` from a file of the project is read too, from that file's graph facts (its bases, decorators, metaclass, methods with their parameters and decorators, the names its body assigns and the attributes each method sets on `self`), followed through a package's re-exports and through the imported class's own imported bases, up to 16 files. A base that is not followed (a star import, `import m` then `m.Base`, a module outside the project, a call) leaves the ancestry open, and the rule then says nothing.
 
 **Why:** Python raises `TypeError: cannot extend enumeration`.
 
@@ -34,11 +34,11 @@ Everything below goes in `snipe.toml` at the repo root. The same keys work as `[
 pip install snipelint-rules-python
 ```
 
-**Then extend a preset that turns it on** — `snipe:py/pylint` sets it to `error`:
+**Then extend a preset that turns it on** — `snipe:py/project` sets it to `error`:
 
 ```toml
 preview = true                        # pack rules are preview today
-extends = ["snipe:py/pylint"]
+extends = ["snipe:py/project"]
 ```
 
 - **A rule exists only once its pack is loaded** through `extends`; naming it in `[rules]` without that is an unknown rule id (exit 2).
@@ -54,9 +54,81 @@ extends = ["snipe:py/pylint"]
 - **`error`** fails the run (exit 1) · **`warn`** fails only with `--max-warnings N` · **`info`** never fails · **`off`** turns it off.
 - **Naming it with a severity turns it on** even when no preset does.
 
+### Options
+
+| Option | Type | Default | What it does |
+|---|---|---|---|
+| `follow_imports` | `boolean` | `false` | also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it |
+
+**Every option at its default** — a starting point to copy:
+
+```toml
+[rules."py/invalid-enum-extension"]
+severity = "error"
+
+[rules."py/invalid-enum-extension".options]
+follow_imports = false
+```
+
+**The same, inline, with example values:**
+
+```toml
+[rules]
+"py/invalid-enum-extension" = { severity = "error", options = { follow_imports = true } }
+```
+
+- **A table without `severity`** changes only the options: the severity stays what a preset or an earlier layer set, and a rule that is off stays off.
+- **A list option replaces its default** — copy the default entries you want to keep.
+- **An unknown option or a value of the wrong type** stops the run with exit 2 and names the nearest option.
+
+#### `follow_imports`
+
+*boolean* · default `false`
+
+also read the classes the file imports from the project (`from m import Base`), from each file's graph facts; `py/project` sets it
+
+```toml
+[rules."py/invalid-enum-extension".options]
+follow_imports = true
+```
+
+### Options in action
+
+Each case below is one of the rule's tests (`packs/python/rules/py/invalid-enum-extension.cases.md`): the options, the input, and what snipe reports.
+
+#### an enum read from another file (`follow_imports`, W-205)
+
+```toml
+[rules."py/invalid-enum-extension".options]
+follow_imports = true
+```
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+from enum import Enum
+
+class Color(Enum):
+    RED = 1
+# pkg/child.py
+from .base import Color
+
+class More(Color):
+    pass
+```
+
+**Reports** at `pkg/child.py:4:7`.
+
 ### For a group of files
 
 A `[scope.<name>]` gives some files their own setting, applied after `[rules]` — the `tests` scope `snipe:py/recommended` ships (`**/tests/**`, `**/test_*.py`, `**/*_test.py`); naming it extends it, so its files stay:
+
+```toml
+[scope.tests]
+rules = { "py/invalid-enum-extension" = { options = { follow_imports = true } } }
+```
+
+Or switch it off there:
 
 ```toml
 [scope.tests]
@@ -82,14 +154,14 @@ The `ci` profile runs when `CI` is set; `local` otherwise; `--profile <name>` or
 ```toml
 # pyproject.toml
 [tool.snipe.rules]
-"py/invalid-enum-extension" = { severity = "warn" }
+"py/invalid-enum-extension" = { severity = "warn", options = { follow_imports = true } }
 ```
 
 ```json
 {
   "snipe": {
     "rules": {
-      "py/invalid-enum-extension": {"severity": "warn"}
+      "py/invalid-enum-extension": {"severity": "warn", "options": {"follow_imports": true}}
     }
   }
 }

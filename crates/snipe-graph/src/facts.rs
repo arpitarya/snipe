@@ -214,6 +214,20 @@ pub struct PyClass {
     /// The functions its body defines, in order (W-205): what a subclass in
     /// another file overrides, calls or inherits.
     pub methods: Vec<PyMethod>,
+    /// A base is something the graph cannot follow: a call, a `*bases`, a
+    /// subscript of anything but a name (W-205 step 2). A rule that needs
+    /// the whole ancestry stays silent.
+    #[serde(default)]
+    pub opaque: bool,
+    /// The bases written subscripted (`Generic` for `Generic[T]`), each
+    /// also in `bases` (W-205 step 2).
+    #[serde(default)]
+    pub subscripted: Vec<String>,
+    /// The names the class body assigns at class level (`RED = 1`,
+    /// `x: int = 0`, `a, b = …`), in order (W-205 step 2): an enum's
+    /// members, the attributes a subclass inherits.
+    #[serde(default)]
+    pub assigns: Vec<String>,
 }
 
 /// A method of a [`PyClass`] (W-205, SR-PY-INFERENCE decision 8).
@@ -225,6 +239,11 @@ pub struct PyMethod {
     /// (`staticmethod`, `abc.abstractmethod`, `typing.final`).
     pub decorators: Vec<String>,
     pub params: Vec<PyParam>,
+    /// The attributes the method assigns on its first parameter
+    /// (`self.x = …`), outside nested functions and classes, sorted
+    /// (W-205 step 2).
+    #[serde(default)]
+    pub self_stores: Vec<String>,
 }
 
 /// One parameter of a [`PyMethod`], in order.
@@ -806,16 +825,22 @@ impl<'a> Extractor<'a> {
             let Some(&span) = s.decls.first() else { continue };
             let Some(def) = self.root.descendant_for_byte_range(span.0, span.1).and_then(|n| n.parent()).filter(|p| p.kind() == "class_definition") else { continue };
             let mut bases = Vec::new();
+            let mut subscripted = Vec::new();
+            let mut opaque = false;
             if let Some(list) = def.child_by_field_name("superclasses") {
                 for b in named_children(list) {
                     match b.kind() {
                         "identifier" | "attribute" => bases.push(self.t(b).split_whitespace().collect()),
-                        "subscript" => {
-                            if let Some(v) = b.child_by_field_name("value").filter(|v| matches!(v.kind(), "identifier" | "attribute")) {
-                                bases.push(self.t(v).split_whitespace().collect());
+                        "subscript" => match b.child_by_field_name("value").filter(|v| matches!(v.kind(), "identifier" | "attribute")) {
+                            Some(v) => {
+                                let name: String = self.t(v).split_whitespace().collect();
+                                subscripted.push(name.clone());
+                                bases.push(name);
                             }
-                        }
-                        _ => {}
+                            None => opaque = true,
+                        },
+                        "keyword_argument" | "comment" => {}
+                        _ => opaque = true,
                     }
                 }
             }
@@ -830,17 +855,35 @@ impl<'a> Extractor<'a> {
             });
             let decorators = self.py_decorators(def);
             let mut methods = Vec::new();
+            let mut assigns = Vec::new();
             if let Some(body) = def.child_by_field_name("body") {
                 for st in named_children(body) {
+                    if st.kind() == "expression_statement" {
+                        for a in named_children(st).into_iter().filter(|a| a.kind() == "assignment") {
+                            let mut ids: Vec<Node<'_>> = a.child_by_field_name("left").into_iter().collect();
+                            while let Some(x) = ids.pop() {
+                                match x.kind() {
+                                    "identifier" => assigns.push(self.t(x).to_owned()),
+                                    "pattern_list" | "tuple_pattern" | "list_pattern" => ids.extend(named_children(x).into_iter().rev()),
+                                    _ => {}
+                                }
+                            }
+                        }
+                        continue;
+                    }
                     let f = if st.kind() == "decorated_definition" { st.child_by_field_name("definition") } else { Some(st) };
                     let Some(f) = f.filter(|f| f.kind() == "function_definition") else { continue };
                     let Some(name) = f.child_by_field_name("name") else { continue };
                     let is_async = f.child(0).is_some_and(|c| c.kind() == "async");
                     let params = f.child_by_field_name("parameters").map(|p| self.py_params(p)).unwrap_or_default();
-                    methods.push(PyMethod { name: self.t(name).to_owned(), is_async, decorators: self.py_decorators(f), params });
+                    let self_stores = match params.first().filter(|p| matches!(p.kind, PyParamKind::Positional | PyParamKind::PositionalOnly)) {
+                        Some(first) => self.py_self_stores(f, &first.name),
+                        None => Vec::new(),
+                    };
+                    methods.push(PyMethod { name: self.t(name).to_owned(), is_async, decorators: self.py_decorators(f), params, self_stores });
                 }
             }
-            classes.push(PyClass { name: s.name.clone(), span, top: s.scope == 0, bases, metaclass, decorators, methods });
+            classes.push(PyClass { name: s.name.clone(), span, top: s.scope == 0, bases, metaclass, decorators, methods, opaque, subscripted, assigns });
         }
         classes.sort_by_key(|c| c.span);
         self.f.py = Some(PyFacts {
@@ -867,6 +910,42 @@ impl<'a> Extractor<'a> {
                 self.t(e).split_whitespace().collect()
             })
             .collect()
+    }
+
+    /// The attributes `def` assigns on `selfname` (`self.x = …`, also as
+    /// a target of a tuple assignment, a `for` or an augmented
+    /// assignment), nested functions, lambdas and classes left out;
+    /// sorted, each once (W-205 step 2).
+    fn py_self_stores(&self, def: Node<'_>, selfname: &str) -> Vec<String> {
+        let mut out = BTreeSet::new();
+        let mut stack: Vec<Node<'_>> = def.child_by_field_name("body").into_iter().collect();
+        while let Some(x) = stack.pop() {
+            for k in named_children(x) {
+                if matches!(k.kind(), "function_definition" | "class_definition" | "lambda") {
+                    continue;
+                }
+                stack.push(k);
+                let target = match k.kind() {
+                    "assignment" | "augmented_assignment" | "for_statement" => k.child_by_field_name("left"),
+                    _ => None,
+                };
+                let mut ts: Vec<Node<'_>> = target.into_iter().collect();
+                while let Some(t) = ts.pop() {
+                    match t.kind() {
+                        "attribute" => {
+                            if t.child_by_field_name("object").is_some_and(|o| o.kind() == "identifier" && self.t(o) == selfname)
+                                && let Some(a) = t.child_by_field_name("attribute")
+                            {
+                                out.insert(self.t(a).to_owned());
+                            }
+                        }
+                        "pattern_list" | "tuple_pattern" | "list_pattern" | "list_splat_pattern" => ts.extend(named_children(t)),
+                        _ => {}
+                    }
+                }
+            }
+        }
+        out.into_iter().collect()
     }
 
     /// A function's parameters, in order, with their kinds (W-205).

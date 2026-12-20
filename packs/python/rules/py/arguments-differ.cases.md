@@ -153,3 +153,45 @@ class B(Base):
 ```expect
 (none)
 ```
+
+### case: a base method read from another file (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def save(self, path, mode):
+        pass
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def save(self, path):
+        pass
+```
+
+```expect
+pkg/child.py:5:9 py/arguments-differ
+```
+
+### case: a base method read from another file, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def save(self, path, mode):
+        pass
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def save(self, path):
+        pass
+```
+
+```expect
+(none)
+```

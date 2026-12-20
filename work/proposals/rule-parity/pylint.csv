@@ -1,12 +1,12 @@
 upstream_id,class,snipe,proposed_pack,proposed_id,proposed_fix,priority,tranche,upstream_fix,upstream_recommended,deprecated,note
-abstract-class-instantiated,port,,python,py/abstract-class-instantiated,manual,P1,A,none,yes,,"E0110, basic"
-abstract-method,port,,python,py/abstract-method,manual,P2,D,none,,,"W0223, classes"
-access-member-before-definition,port,,python,py/access-member-before-definition,manual,P1,A,none,yes,,"E0203, classes"
+abstract-class-instantiated,port,,python,py/abstract-class-instantiated,manual,P1,A,none,yes,,"E0110, basic; an imported base read with follow_imports (py/project), W-205"
+abstract-method,port,,python,py/abstract-method,manual,P2,D,none,,,"W0223, classes; an imported base read with follow_imports (py/project), W-205"
+access-member-before-definition,port,,python,py/access-member-before-definition,manual,P1,A,none,yes,,"E0203, classes; an imported base read with follow_imports (py/project), W-205"
 anomalous-backslash-in-string,port,,python,py/anomalous-backslash-in-string,manual,P2,D,none,,,"W1401, string"
 anomalous-unicode-escape-in-string,port,,python,py/anomalous-unicode-escape-in-string,manual,P2,D,none,,,"W1402, string"
-arguments-differ,port,,python,py/arguments-differ,manual,P2,D,none,,,"W0221, classes"
+arguments-differ,port,,python,py/arguments-differ,manual,P2,D,none,,,"W0221, classes; an imported base read with follow_imports (py/project), W-205"
 arguments-out-of-order,types,,,,,,,,,,W1114; needs Python type inference — snipe has no route for Python yet
-arguments-renamed,port,,python,py/arguments-renamed,manual,P2,D,none,,,"W0237, classes"
+arguments-renamed,port,,python,py/arguments-renamed,manual,P2,D,none,,,"W0237, classes; an imported base read with follow_imports (py/project), W-205"
 assert-on-string-literal,same-as,,,,,,,,,,W0129; the same rule as ruff/PLW0129: counted there
 assert-on-tuple,port,,python,py/assert-on-tuple,manual,P2,D,none,,,"W0199, basic"
 assigning-non-slot,port,,python,py/assigning-non-slot,manual,P1,A,none,yes,,"E0237, classes"
@@ -38,7 +38,7 @@ bad-reversed-sequence,port,,python,py/bad-reversed-sequence,manual,P1,A,none,yes
 bad-staticmethod-argument,same-as,,,,,,,,,,W0211; the same rule as ruff/PLW0211: counted there
 bad-str-strip-call,same-as,,,,,,,,,,E1310; the same rule as ruff/PLE1310: counted there
 bad-string-format-type,same-as,,,,,,,,,,E1307; the same rule as ruff/PLE1307: counted there
-bad-super-call,port,,python,py/bad-super-call,manual,P1,A,none,yes,,"E1003, newstyle"
+bad-super-call,port,,python,py/bad-super-call,manual,P1,A,none,yes,,"E1003, newstyle; an imported base read with follow_imports (py/project), W-205"
 bad-thread-instantiation,port,,python,py/bad-thread-instantiation,manual,P2,D,none,,,"W1506, stdlib"
 bare-except,covered,py/no-bare-except,,,,,,,,,W0702; through ruff/E722
 bare-name-capture-pattern,port,,python,py/bare-name-capture-pattern,manual,P1,A,none,yes,,"E1901, match_statements"
@@ -144,7 +144,7 @@ import-outside-toplevel,port,,python,py/import-outside-toplevel,manual,P2,D,none
 import-private-name,same-as,,,,,,,,,,C2701; the same rule as ruff/PLC2701: counted there
 import-self,same-as,,,,,,,,,,W0406; the same rule as ruff/PLW0406: counted there
 impossible-comparison,port,,python,py/impossible-comparison,manual,P2,D,none,,,"R1739, refactoring"
-inconsistent-mro,port,,python,py/inconsistent-mro,manual,P1,A,none,yes,,"E0240, classes"
+inconsistent-mro,port,,python,py/inconsistent-mro,manual,P1,A,none,yes,,"E0240, classes; an imported base read with follow_imports (py/project), W-205"
 inconsistent-quotes,layout,,,,,,,,,,"W1405, string; the formatter owns it (SR-FORMATTER decision 10)"
 inconsistent-return-statements,port,,python,py/inconsistent-return-statements,manual,P2,D,none,,,"R1710, refactoring"
 inherit-non-class,port,,python,py/inherit-non-class,manual,P1,A,none,yes,,"E0239, classes"
@@ -161,7 +161,7 @@ invalid-character-sub,same-as,,,,,,,,,,E2512; the same rule as ruff/PLE2512: cou
 invalid-character-zero-width-space,same-as,,,,,,,,,,E2515; the same rule as ruff/PLE2515: counted there
 invalid-characters-in-docstring,out-of-scope,,,,,,,none,,,"C0403, spelling; out of scope, ruled 2026-11-09"
 invalid-class-object,port,,python,py/invalid-class-object,manual,P1,A,none,yes,,"E0243, classes"
-invalid-enum-extension,port,,python,py/invalid-enum-extension,manual,P1,A,none,yes,,"E0244, classes"
+invalid-enum-extension,port,,python,py/invalid-enum-extension,manual,P1,A,none,yes,,"E0244, classes; an imported base read with follow_imports (py/project), W-205"
 invalid-envvar-default,same-as,,,,,,,,,,W1508; the same rule as ruff/PLW1508: counted there
 invalid-envvar-value,same-as,,,,,,,,,,E1507; the same rule as ruff/PLE1507: counted there
 invalid-field-call,port,,python,py/invalid-field-call,manual,P1,A,none,yes,,"E3701, dataclass"
@@ -176,7 +176,7 @@ invalid-length-returned,port,,python,py/invalid-length-returned,manual,P1,A,none
 invalid-match-args-definition,port,,python,py/invalid-match-args-definition,manual,P1,A,none,yes,,"E1902, match_statements"
 invalid-metaclass,types,,,,,,,,,,E1139; needs Python type inference — snipe has no route for Python yet
 invalid-name,port,,python,py/invalid-name,manual,P2,D,none,,,"C0103, basic"
-invalid-overridden-method,port,,python,py/invalid-overridden-method,manual,P2,D,none,,,"W0236, classes"
+invalid-overridden-method,port,,python,py/invalid-overridden-method,manual,P2,D,none,,,"W0236, classes; an imported base read with follow_imports (py/project), W-205"
 invalid-repr-returned,port,,python,py/invalid-repr-returned,manual,P1,A,none,yes,,"E0306, classes"
 invalid-sequence-index,types,,,,,,,,,,E1126; needs Python type inference — snipe has no route for Python yet
 invalid-slice-index,types,,,,,,,,,,E1127; needs Python type inference — snipe has no route for Python yet
@@ -257,21 +257,21 @@ no-value-for-parameter,types,,,,,,,,,,E1120; needs Python type inference — sni
 non-ascii-file-name,port,,python,py/non-ascii-file-name,manual,P2,D,none,,,"W2402, nonascii-checker"
 non-ascii-module-import,port,,python,py/non-ascii-module-import,manual,P2,D,none,,,"C2403, nonascii-checker"
 non-ascii-name,same-as,,,,,,,,,,C2401; the same rule as ruff/PLC2401: counted there
-non-iterator-returned,port,,python,py/non-iterator-returned,manual,P1,A,none,yes,,"E0301, classes"
-non-parent-init-called,port,,python,py/non-parent-init-called,manual,P2,D,none,,,"W0233, classes"
+non-iterator-returned,port,,python,py/non-iterator-returned,manual,P1,A,none,yes,,"E0301, classes; an imported base read with follow_imports (py/project), W-205"
+non-parent-init-called,port,,python,py/non-parent-init-called,manual,P2,D,none,,,"W0233, classes; an imported base read with follow_imports (py/project), W-205"
 non-str-assignment-to-dunder-name,types,,,,,,,,,,W1115; needs Python type inference — snipe has no route for Python yet
 nonexistent-operator,port,,python,py/nonexistent-operator,manual,P1,A,none,yes,,"E0107, basic"
 nonlocal-and-global,same-as,,,,,,,,,,E0115; the same rule as ruff/PLE0115: counted there
 nonlocal-without-binding,same-as,,,,,,,,,,E0117; the same rule as ruff/PLE0117: counted there
 not-a-mapping,types,,,,,,,,,,E1134; needs Python type inference — snipe has no route for Python yet
 not-an-iterable,types,,,,,,,,,,E1133; needs Python type inference — snipe has no route for Python yet
-not-async-context-manager,port,,python,py/not-async-context-manager,manual,P1,A,none,yes,,"E1701, async"
+not-async-context-manager,port,,python,py/not-async-context-manager,manual,P1,A,none,yes,,"E1701, async; an imported base read with follow_imports (py/project), W-205"
 not-callable,types,,,,,,,,,,E1102; needs Python type inference — snipe has no route for Python yet
 not-context-manager,types,,,,,,,,,,E1129; needs Python type inference — snipe has no route for Python yet
 not-in-loop,port,,python,py/not-in-loop,manual,P1,A,none,yes,,"E0103, basic"
 notimplemented-raised,port,,python,py/notimplemented-raised,manual,P1,A,none,yes,,"E0711, exceptions"
 overlapping-except,port,,python,py/overlapping-except,manual,P2,D,none,,,"W0714, overlap-except, an optional Pylint extension"
-overridden-final-method,port,,python,py/overridden-final-method,manual,P2,D,none,,,"W0239, classes"
+overridden-final-method,port,,python,py/overridden-final-method,manual,P2,D,none,,,"W0239, classes; an imported base read with follow_imports (py/project), W-205"
 parse-error,skip,,,,,,,,,,"F0010; a Pylint run message, not a rule"
 pointless-exception-statement,port,,python,py/pointless-exception-statement,manual,P2,D,none,,,"W0133, basic"
 pointless-statement,port,,python,py/pointless-statement,manual,P2,D,none,,,"W0104, basic"
@@ -313,7 +313,7 @@ self-assigning-variable,same-as,,,,,,,,,,W0127; the same rule as ruff/PLW0127: c
 self-cls-assignment,port,,python,py/self-cls-assignment,manual,P2,D,none,,,"W0642, variables"
 shadowed-import,port,,python,py/shadowed-import,manual,P2,D,none,,,"W0416, imports"
 shallow-copy-environ,same-as,,,,,,,,,,W1507; the same rule as ruff/PLW1507: counted there
-signature-differs,port,,python,py/signature-differs,manual,P2,D,none,,,"W0222, classes"
+signature-differs,port,,python,py/signature-differs,manual,P2,D,none,,,"W0222, classes; an imported base read with follow_imports (py/project), W-205"
 simplifiable-condition,port,,python,py/simplifiable-condition,manual,P2,D,none,,,"R1726, refactoring"
 simplifiable-if-expression,port,,python,py/simplifiable-if-expression,manual,P2,D,none,,,"R1719, refactoring"
 simplifiable-if-statement,port,,python,py/simplifiable-if-statement,manual,P2,D,none,,,"R1703, refactoring"
@@ -324,10 +324,10 @@ singledispatchmethod-function,same-as,,,,,,,,,,E1520; the same rule as ruff/PLE1
 singleton-comparison,port,,python,py/singleton-comparison,manual,P2,D,none,,,"C0121, basic"
 star-needs-assignment-target,port,,python,py/star-needs-assignment-target,manual,P1,A,none,yes,,"E0114, basic"
 stop-iteration-return,same-as,,,,,,,,,,R1708; the same rule as ruff/PLR1708: counted there
-subclassed-final-class,port,,python,py/subclassed-final-class,manual,P2,D,none,,,"W0240, classes"
+subclassed-final-class,port,,python,py/subclassed-final-class,manual,P2,D,none,,,"W0240, classes; an imported base read with follow_imports (py/project), W-205"
 subprocess-popen-preexec-fn,same-as,,,,,,,,,,W1509; the same rule as ruff/PLW1509: counted there
 subprocess-run-check,port,,python,py/subprocess-run-check,manual,P2,D,none,,,"W1510, stdlib"
-super-init-not-called,port,,python,py/super-init-not-called,manual,P2,D,none,,,"W0231, classes"
+super-init-not-called,port,,python,py/super-init-not-called,manual,P2,D,none,,,"W0231, classes; an imported base read with follow_imports (py/project), W-205"
 super-with-arguments,port,,python,py/super-with-arguments,manual,P2,D,none,,,"R1725, refactoring"
 super-without-brackets,same-as,,,,,,,,,,W0245; the same rule as ruff/PLW0245: counted there
 superfluous-parens,layout,,,,,,,,,,C0325; the formatter owns it

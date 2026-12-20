@@ -9,6 +9,9 @@ publish.workspace = true
 snipe-core.workspace = true
 snipe-lang.workspace = true
 snipe-semantic.workspace = true
+# The Python class rows read an imported class's facts (W-205 step 2,
+# SR-PY-INFERENCE decision 8): the workspace's own graph crate.
+snipe-graph.workspace = true
 # `js/no-restricted-syntax` compiles a project's patterns (W-176); the
 # workspace's ast-grep, already in the tree through snipe-lang.
 ast-grep-core.workspace = true

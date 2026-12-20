@@ -76,3 +76,45 @@ class Leaf(Mid):
 ```expect
 12:9 py/super-init-not-called
 ```
+
+### case: a base read from another file (`follow_imports`, W-205)
+
+```py options={"follow_imports":true}
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def __init__(self):
+        self.ready = True
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def __init__(self):
+        self.x = 1
+```
+
+```expect
+pkg/child.py:5:9 py/super-init-not-called
+```
+
+### case: a base read from another file, without the option
+
+```py
+# pkg/__init__.py
+# pkg/base.py
+class Base:
+    def __init__(self):
+        self.ready = True
+# pkg/child.py
+from .base import Base
+
+
+class Child(Base):
+    def __init__(self):
+        self.x = 1
+```
+
+```expect
+(none)
+```
