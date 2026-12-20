@@ -258,6 +258,7 @@ The decider asked for an SR stating that snipe has both an MCP server and a CLI.
 - **Built 2026-12-18.** The CLI and security tests' rule fixtures carry the three parts of [L12](0014_LAW-12-every-message-explains-itself.md), and the agent-format assertion expects the joined line. (W-201, 2026-12-18)
 - **Built 2026-12-19.** The CLI tests' native rule fixtures carry `why`/`after_fix`, and assertions on a native finding read its `what`. (W-201, 2026-12-19)
 - **Built 2026-12-19.** The hook test expects `js/for-direction` at its narrowed column. (W-202, 2026-12-19)
+- **Built 2026-12-20 (W-209).** `check`, `fix`, `watch` and the editor show `snipe/preview-off` when preview rules the config turns on are skipped ([SR-RULE-PACKS](0101_rule-packs.md) decision 9); under `--rule` only for the rules it names. Tests: `crates/snipe-cli/tests/preview_off.rs`.
 
 ### Alternatives considered
 

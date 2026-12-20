@@ -24,6 +24,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
+## 2026-12-20 — W-209 closed: snipe says when preview is off  ·  Claude project thread (Opus 5.5)
+
+- **Asked:** Arpit (voice, 2026-12-19): *"It should say that okay, you need to turn on preview."* Part of his *"implement everything"* in OPEN-WORK.
+- **Done:** `snipe/preview-off` (info) replaces `snipe/no-rules` when packs are loaded but preview rules the config turns on are skipped. It gives the count, names three, and says the line to add. Once per run on every surface; narrowed by `--rule`. 4 CLI tests; SR-RULE-PACKS decisions 6 and 9. W-209 archived.
+- **Decided / left open:** whether `snipe init` writes `preview = true`, or the rules move to `stable`, is the decider's (SR-RULE-PACKS decision 9).
+- **Mistakes:** the first cut fired under `--rule` for rules the run did not ask about (caught by `port_rule.rs`), so it is now narrowed. `targets.rs`'s fix case fails in this container only because a `ruff` on PATH applies its fix through the adapter; CI has none.
+- **Next:** W-206 (graph at scale) in its own session.
+
+---
+
 ## 2026-12-20 — W-202 closed: every rule flags its smallest span  ·  Claude project thread (Opus 5.5)
 
 - **Asked:** Arpit (voice, 2026-12-19): *"implement everything"* green in OPEN-WORK; his cards today: *"Let one-line findings pass"*, *"Add a regex span to at:"*.

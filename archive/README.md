@@ -28,6 +28,7 @@ Rules: [SR-WORK-ARCHIVE](../records/0057_WORK-archive.md).
 
 | file | closed | where the live answer lives now |
 |---|---|---|
+| [`W-209-say-preview-is-off.md`](open/W-209-say-preview-is-off.md) | 2026-12-20 | done — [SR-RULE-PACKS](../records/0101_rule-packs.md) decisions 6 and 9: `snipe/preview-off` names the skipped preview rules and the `preview = true` line, in place of `snipe/no-rules`; whether `init` writes `preview = true` is the decider's |
 | [`W-202-flag-the-smallest-span.md`](open/W-202-flag-the-smallest-span.md) | 2026-12-20 | done — [SR-LAW-13](../records/0015_LAW-13-flag-the-smallest-span.md) decisions 1–8: every first-party rule flags its smallest span (`at:` with a capture or a regex, SR-RULE-FORMAT 3g) and `snipe test`'s range check fails; the two-diagnostics clause is B-088 |
 | [`W-205-python-class-facts.md`](open/W-205-python-class-facts.md) | 2026-12-20 | done — [SR-PY-INFERENCE](../records/0120_python-inference.md) decision 8: the 16 class rows read an imported base with `follow_imports` (`py/project`); `graph-facts-11`; `method-hidden`'s ancestor case is B-087 |
 | [`W-204-js-flow-walk.md`](open/W-204-js-flow-walk.md) | 2026-12-19 | done — [SR-CODE-PATH-GRAPH](../records/0121_code-path-graph.md) §As built: `snipe_semantic::js_flow` and `js/no-multiple-promise-resolver-calls`; `js/require-atomic-updates` since 0.5.0 |

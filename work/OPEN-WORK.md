@@ -28,11 +28,9 @@ here. Read that record before changing anything below it.
 
 ---
 
-## Open items (8)
+## Open items (7)
 
-### build (5)
-
-🟢 **W-209** `agent` `snipe/no-rules` says "no rule pack is configured" when the packs are installed but every rule is `preview`; say to set `preview = true`, and say it too when only some rules are skipped. Filed by Arpit (Claude project voice). [detail](open/W-209-say-preview-is-off.md)
+### build (4)
 
 
 

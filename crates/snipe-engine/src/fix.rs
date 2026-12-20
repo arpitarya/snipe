@@ -389,9 +389,7 @@ pub(crate) fn fix_paths(project: &mut Project, paths: &[PathBuf], options: &FixO
         let checked: Vec<&FileEntry> = files.iter().filter(|e| !skipped.iter().any(|s| s.file == e.rel)).collect();
         crate::adapters::fix(project, &checked, options, &mut report);
     }
-    if !project.rules.has_rules() {
-        report.check.diagnostics.push(crate::lint::no_rules(project));
-    }
+    report.check.diagnostics.extend(crate::lint::rules_notice(project));
     let scopes = crate::project::scopes(project.root(), paths);
     let mut sources = None;
     if !project.graph_rules().is_empty() {

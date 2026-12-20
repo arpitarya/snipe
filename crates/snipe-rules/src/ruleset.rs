@@ -9,7 +9,7 @@ use crate::rule::{RESERVED_NAMESPACES, RuleFile, Stability};
 use snipe_cache::{Key, KeyBuilder};
 use snipe_config::{Config, Layer, PresetScope, RuleConfig, RuleSetting};
 use snipe_core::{FixClass, Severity};
-use std::collections::{BTreeMap, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -72,6 +72,10 @@ pub struct RuleSet {
     /// 11b, W-146). No pack holds an engine rule, so these are not in
     /// `rules`.
     pub engine_settings: Vec<(String, BTreeMap<String, RuleSetting>)>,
+    /// The preview rules a preset or the config turns on that do not run
+    /// because `preview = true` is not set, sorted: `snipe/preview-off`
+    /// names them (SR-RULE-PACKS decision 9, W-209).
+    pub preview_skipped: Vec<String>,
     pub fingerprint: Key,
 }
 
@@ -427,8 +431,12 @@ impl RuleSet {
         }
 
         // Every rule id the config names exists (SR-CONFIG decision 5).
+        let mut named_on: BTreeSet<String> = BTreeSet::new();
         for f in &config.files {
             let mut check = |id: &str, setting: &RuleSetting| {
+                if setting.severity() != Some("off") {
+                    named_on.insert(id.to_owned());
+                }
                 if let Some(e) = engine_rule(id) {
                     check_fix(id, e.fix, setting, &f.path, &mut errors);
                     return;
@@ -471,6 +479,8 @@ impl RuleSet {
         if !errors.is_empty() {
             return Err(errors);
         }
+        let preview_skipped: Vec<String> =
+            merged.values().filter(|r| r.preview_blocked && (r.default.is_some() || named_on.contains(&r.rule.id))).map(|r| r.rule.id.clone()).collect();
         for r in merged.values() {
             key.push(&r.rule.id);
             key.push(r.rule.hash.0);
@@ -489,6 +499,7 @@ impl RuleSet {
             engine_settings,
             packs: loaded_packs.iter().map(|(d, p)| (p.label(), d.clone())).collect(),
             warnings,
+            preview_skipped,
             fingerprint: key.key(),
         })
     }

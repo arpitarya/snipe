@@ -508,9 +508,7 @@ impl Project {
         if bom {
             lint::shift_for_bom(&mut d);
         }
-        if !self.rules.has_rules() {
-            d.push(lint::no_rules(self));
-        }
+        d.extend(lint::rules_notice(self));
         d.sort_by(|a, b| a.sort_key().cmp(&b.sort_key()));
         d
     }
@@ -616,9 +614,7 @@ impl Project {
     fn check_document_with(&self, entry: &FileEntry, text: &str, host: Option<&snipe_lang::Root>) -> Vec<Diagnostic> {
         let mut d = self.check_unsaved(entry, text, host).diagnostics;
         self.remap(&mut d);
-        if !self.rules.has_rules() {
-            d.push(lint::no_rules(self));
-        }
+        d.extend(lint::rules_notice(self));
         d.sort_by(|a, b| a.sort_key().cmp(&b.sort_key()));
         d.dedup_by(|a, b| a.file == b.file && a.start_byte == b.start_byte && a.end_byte == b.end_byte && a.rule == b.rule);
         d

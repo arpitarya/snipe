@@ -223,6 +223,50 @@ pub(crate) fn meta_diagnostic(entry_rel: &str, layers: &[Layer], id: &str, parts
     })
 }
 
+/// The run's one note about the rules themselves, if it needs one:
+/// `snipe/preview-off` when preview rules the config turns on were skipped
+/// (W-209), else `snipe/no-rules` when no rule could run at all
+/// (SR-RULE-PACKS decisions 6 and 9).
+pub(crate) fn rules_notice(project: &Project) -> Option<Diagnostic> {
+    if !preview_skipped(project).is_empty() {
+        Some(preview_off(project))
+    } else if !project.rules.has_rules() {
+        Some(no_rules(project))
+    } else {
+        None
+    }
+}
+
+/// `snipe/preview-off`, once per run: how many of the rules the config
+/// turns on were skipped as preview, and the line that runs them.
+/// The skipped preview rules this run is about: under `--rule`, only the
+/// ones it names.
+fn preview_skipped(project: &Project) -> Vec<&String> {
+    let only = project.options.rules.as_ref();
+    project.rules.preview_skipped.iter().filter(|id| only.is_none_or(|o| o.contains(id))).collect()
+}
+
+fn preview_off(project: &Project) -> Diagnostic {
+    let file = project.config.root_file().map(|f| crate::discover::rel_path(f, project.root())).unwrap_or_else(|| ".".into());
+    let skipped = preview_skipped(project);
+    let n = skipped.len();
+    let named = |k: usize| skipped.iter().take(k).map(|id| format!("`{id}`")).collect::<Vec<_>>().join(", ");
+    let examples = if n <= 3 { named(n) } else { format!("{} and {} more", named(3), n - 3) };
+    let runs = if project.rules.has_rules() { "the files were checked against the other rules only" } else { "no rule ran, so every file passed without being linted" };
+    let rules = if n == 1 { "rule" } else { "rules" };
+    meta_diagnostic(
+        &file,
+        &[],
+        "snipe/preview-off",
+        MessageParts::new(
+            format!("{n} {rules} your config turns on {} preview and did not run ({examples}); add `preview = true` to run them", if n == 1 { "is" } else { "are" }),
+            format!("a preview rule runs only when `preview = true` is set, and {runs}"),
+            "with `preview = true` at the top of `snipe.toml`, the next run checks your files against those rules too; none of your files change",
+        ),
+    )
+        .expect("an engine rule")
+}
+
 /// `snipe/no-rules`, once per run (SR-RULE-PACKS decision 6).
 pub(crate) fn no_rules(project: &Project) -> Diagnostic {
     let file = project.config.root_file().map(|f| crate::discover::rel_path(f, project.root())).unwrap_or_else(|| ".".into());

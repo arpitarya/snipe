@@ -2,7 +2,7 @@
 
 # Rule reference
 
-**One page per rule: what it checks, every way to configure it, how to fix it, and its examples.** 2974 rules in 27 packs, plus the engine's 28 own rules.
+**One page per rule: what it checks, every way to configure it, how to fix it, and its examples.** 2974 rules in 27 packs, plus the engine's 29 own rules.
 
 ## Configuring any rule — the forms
 
@@ -66,7 +66,7 @@ remap = { error = "warn" }
 | [airflow](#airflow) | — | `snipelint-rules-airflow` | 8 | 0 |
 | [numpy](#numpy) | — | `snipelint-rules-numpy` | 4 | 0 |
 | [pandas](#pandas) | — | `snipelint-rules-pandas` | 12 | 0 |
-| [engine](engine.md) | in `snipe` | in `snipe` | 28 | 0 |
+| [engine](engine.md) | in `snipe` | in `snipe` | 29 | 0 |
 
 ## js
 
