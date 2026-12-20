@@ -20,6 +20,13 @@ pub const ENGINE_RULES: &[EngineRule] = &[
         steps: &["Run `snipe init` to install the rule packs for the languages in this repo, or add a rule under `.snipe/rules/`."],
     },
     EngineRule {
+        id: "snipe/preview-off",
+        title: "Rules your config turns on are preview and were skipped",
+        severity: Severity::Info,
+        fix: FixClass::Manual,
+        steps: &["Add `preview = true` to `snipe.toml` (top level) to run the preview rules your presets and `[rules]` turn on, or turn those rules off."],
+    },
+    EngineRule {
         id: "snipe/not-utf8",
         title: "File is not valid UTF-8 and was skipped",
         severity: Severity::Info,
@@ -263,7 +270,7 @@ pub fn engine_fix_exception(id: &str) -> Option<FixException> {
     Some(match id {
         // The run, not the code: what to configure, re-encode or rerun is
         // the project's choice.
-        "snipe/no-rules" | "snipe/not-utf8" | "snipe/file-too-large" | "snipe/file-changed-during-run" | "snipe/write-failed" => Value,
+        "snipe/no-rules" | "snipe/preview-off" | "snipe/not-utf8" | "snipe/file-too-large" | "snipe/file-changed-during-run" | "snipe/write-failed" => Value,
         "format/failed" | "graph/no-deprecated-usage" | "snipe/stale-baseline" | "snipe/unknown-suppression" => Value,
         "snipe/expiring-exception" | "snipe/expired-exception" | "snipe/exception-without-expiry" | "snipe/exception-author" => Value,
         "snipe/incomplete-ignore" | "git/branch-name" => Value,

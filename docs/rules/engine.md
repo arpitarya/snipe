@@ -10,6 +10,7 @@
 | Rule | What it reports | Severity | Fix |
 |---|---|---|---|
 | [`snipe/no-rules`](#snipeno-rules) | No rule pack and no local rule is configured | `info` | `manual` |
+| [`snipe/preview-off`](#snipepreview-off) | Rules your config turns on are preview and were skipped | `info` | `manual` |
 | [`snipe/not-utf8`](#snipenot-utf8) | File is not valid UTF-8 and was skipped | `info` | `manual` |
 | [`snipe/file-too-large`](#snipefile-too-large) | File is larger than `[files] max_file_size` and was skipped | `info` | `manual` |
 | [`snipe/generated`](#snipegenerated) | File is marked generated and was skipped | `info` | `manual` |
@@ -43,6 +44,12 @@
 **No rule pack and no local rule is configured** · severity `info` · fix `manual`
 
 1. Run `snipe init` to install the rule packs for the languages in this repo, or add a rule under `.snipe/rules/`.
+
+## `snipe/preview-off`
+
+**Rules your config turns on are preview and were skipped** · severity `info` · fix `manual`
+
+1. Add `preview = true` to `snipe.toml` (top level) to run the preview rules your presets and `[rules]` turn on, or turn those rules off.
 
 ## `snipe/not-utf8`
 

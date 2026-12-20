@@ -90,7 +90,7 @@ fn project_for(loaded: &LoadedRule, keep_globs: bool, options: &std::collections
     // The compiled rule set is kept by fingerprint, and a rule compiled with
     // other options is another rule set.
     let fingerprint = if options.is_empty() && python.is_none() { Key([0; 32]) } else { snipe_cache::hash_bytes(format!("{}{}{python:?}", loaded.rule.id, serde_json::to_string(options).unwrap_or_default()).as_bytes()) };
-    let rules = RuleSet { rules: vec![lr], packs: Vec::new(), warnings: Vec::new(), preset_scopes: Vec::new(), engine_settings: Vec::new(), fingerprint };
+    let rules = RuleSet { rules: vec![lr], packs: Vec::new(), warnings: Vec::new(), preset_scopes: Vec::new(), engine_settings: Vec::new(), preview_skipped: Vec::new(), fingerprint };
     let config = match python {
         Some(p) => Config::from_toml(PathBuf::from("/snipe-test"), &format!("[targets]\npython = \"{p}\"\n")).expect("a `python=` fence value was checked at load"),
         None => Config::defaults(PathBuf::from("/snipe-test")),

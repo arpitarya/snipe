@@ -3,7 +3,7 @@
  "repository": "https://github.com/arpitarya/snipe",
  "counts": {
   "rules": 2974,
-  "engine": 28,
+  "engine": 29,
   "packs": 27
  },
  "rules": [
@@ -143437,6 +143437,34 @@
    "do": null,
    "fix_steps": [
     "Run `snipe init` to install the rule packs for the languages in this repo, or add a rule under `.snipe/rules/`."
+   ],
+   "example": null,
+   "ported_from": [],
+   "security": null,
+   "page": "https://github.com/arpitarya/snipe/blob/main/docs/rules/engine.md",
+   "source": [
+    "crates/snipe-rules/src/engine_rules.rs"
+   ]
+  },
+  {
+   "id": "snipe/preview-off",
+   "title": "Rules your config turns on are preview and were skipped",
+   "packs": [],
+   "npm": [],
+   "pypi": [],
+   "languages": [],
+   "fix": "manual",
+   "fix_reason": null,
+   "severity": "info",
+   "stability": "stable",
+   "since": null,
+   "scope": "engine",
+   "presets": [],
+   "options": {},
+   "dont": null,
+   "do": null,
+   "fix_steps": [
+    "Add `preview = true` to `snipe.toml` (top level) to run the preview rules your presets and `[rules]` turn on, or turn those rules off."
    ],
    "example": null,
    "ported_from": [],

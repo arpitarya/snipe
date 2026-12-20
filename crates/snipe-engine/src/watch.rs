@@ -95,9 +95,7 @@ impl Project {
                 checked.push(entry);
             }
         }
-        if !self.rules.has_rules() {
-            report.diagnostics.push(crate::lint::no_rules(self));
-        }
+        report.diagnostics.extend(crate::lint::rules_notice(self));
         let scopes = project::scopes(self.root(), paths);
         let mut deprecated = Vec::new();
         if let Some(g) = &parts.graph {

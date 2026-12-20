@@ -75,7 +75,7 @@ A graph rule that two packs ship counts once in each; the totals therefore may e
 
 ## The engine's own rules
 
-28 rules, 21 of them on in every run. The others:
+29 rules, 22 of them on in every run. The others:
 
 | Rule | When it runs |
 |---|---|

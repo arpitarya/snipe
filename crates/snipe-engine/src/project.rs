@@ -447,7 +447,7 @@ impl Project {
     pub fn check_files_executable(&self, files: &[(String, Language, String)], executable: &std::collections::BTreeSet<String>) -> Vec<Diagnostic> {
         let mut out = Vec::new();
         for (rel, language, text) in files {
-            out.extend(self.check_source_in(rel, *language, text, crate::files::Tree::Memory(files, executable)).into_iter().filter(|d| d.rule != "snipe/no-rules"));
+            out.extend(self.check_source_in(rel, *language, text, crate::files::Tree::Memory(files, executable)).into_iter().filter(|d| d.rule != "snipe/no-rules" && d.rule != "snipe/preview-off"));
         }
         let sources = self.virtual_sources(files);
         out.extend(self.run_graph_rules(&sources, self.graph_config().unwrap_or_default()));
