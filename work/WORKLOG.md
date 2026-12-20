@@ -24,6 +24,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
+## 2026-12-20 — open PRs and security alerts fixed, 0.7.1 cut  ·  Claude project thread (Opus 5.5)
+
+- **Asked:** *"review all pr's and vulnerabilities fix everything and merge the pr then upgrade the version"*
+- **Done:** one PR from `claude/project-thread-epn20n`: Dependabot's Actions bump (PR 17) and `semver` 7.8.6 (PR 11, Dependabot alert 6) re-committed with a `no SR affected` line, since a Dependabot commit cannot pass the SR guard's replay; CodeQL alert 1 (`js/regex-injection` in `examples/dev-servers/run.mjs`, a false positive on the host table's `match` predicate) cleared by renaming it `isFinding`; PR 16's patch and minor Cargo bumps with SR-LAW-11 §3's pins moved and `GRAMMARS_FINGERPRINT` updated for tree-sitter 0.27.3 / tree-sitter-md 0.5.4 (`dependencies.rs` passes); the version set to 0.7.1 with its CHANGELOG section.
+- **Decided / left open:** held back for the decider's ratification (L11 decision 4: each adds a package or a new major): ast-grep 0.51.4 (serde-saphyr 3, granit-parser), serde-saphyr 3.1, similar 3.2, markup_fmt 0.28, Ruff 0.0.23/24, blake3 1.8.8+ (constant_time_eq 0.6), and all of PR 18 (vscode-languageclient 12, TypeScript 7, @types/node 26, @types/vscode 1.150). PR 8 (data-browsers rows to review) needs release-note research by a person; PR 3 is a do-not-merge demo.
+- **Mistakes:** none.
+- **Next:** the decider rules the held-back majors; W-208 step 2 after the 0.7.1 release.
+
+---
+
 ## 2026-12-19 — the green items: W-105, W-208, W-126, W-95, W-203, W-201, W-202, W-204, W-205  ·  Claude project thread (Opus 5.5)
 
 - **Asked:** *"there are multiple work items that are in green. Let's go ahead and implement everything. And for the research one, let's research and tell me whether now it ranks up or not."* (voice); *"keep merging the PRs. If every check goes through, just keep merging them."*

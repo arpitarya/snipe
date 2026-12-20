@@ -4,13 +4,27 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 
 ## Unreleased
 
+## 0.7.1 — 2026-12-20
+
+**Every native rule explains itself, findings cover less, and the dependency and security fixes.** The 1,023 rules built in Rust now carry the why and the after-fix of [SR-LAW-12](records/0014_LAW-12-every-message-explains-itself.md); 65 rules flag only the part that is wrong; the editor extension moves past a `semver` advisory.
+
+```bash
+npx snipelint@0.7.1 init     # a Node repo: installs the @snipelint/rules-* it needs
+uvx snipelint@0.7.1 init     # a Python repo: installs the snipelint-rules-* it needs
+```
+
+### Fixed
+
+- **Editor extension: `semver` 7.8.6:** the extension's lockfile moves past the ReDoS in `semver`'s range parsing (GitHub advisory, Dependabot alert 6).
+- **Engine dependencies moved to their latest patch and minor releases:** tree-sitter 0.27.3 and tree-sitter-md 0.5.4, clap 4.6.10, ignore 0.4.35, globset 0.4.22, pulldown-cmark 0.13.6, regex 1.13.2, serde 1.0.230, serde_json 1.0.157 — each inside the tree [SR-LAW-11](records/0013_LAW-11-dependencies.md) ratified. The grammar change empties the result cache once.
+- **CI's actions** move to checkout 7, setup-node 7, setup-python 7, upload-artifact 7 and download-artifact 8.
+
 ### Changed
 
 - **TypeScript 7.1.2 (W-105):** the type-aware rules now run on TypeScript's 7.1.2 release instead of the release candidate.
 - **The four data packages ship with every release (W-208):** `@snipelint/data-*` and `snipelint-data-*` (browsers, polyfills, confusables, python-deprecations) are built and published by the release, each with its own dated version.
 - **Found by its name (W-203, W-95):** at 0.7.0 the extension is first for "snipe lint" on the VS Code Marketplace, on Open VSX and in VSCodium; the repository is first on GitHub.
 - **Faster CI (W-126):** the Linux build is its own job, so the checks that need it start sooner.
-
 - **The project graph knows a Python class's methods (W-205):** its methods with their parameters and decorators, and the class's decorators and metaclass, the facts the class rules will read across files. The graph's cache is rebuilt once.
 - **New preview rule `js/no-multiple-promise-resolver-calls` (W-204):** inside `new Promise((resolve, reject) => …)`, a `resolve` or `reject` that an earlier one can reach on some path is reported — a missing `return`, a call in a loop, or a `catch` reached after `resolve`. It runs on a new flow walk of each function (SR-CODE-PATH-GRAPH).
 - **Findings cover less (W-202):** a rule can say which capture its finding covers, `at: $NAME`, and 65 rules now flag only the part that is wrong (the loop's iterable, the name, the argument) instead of the whole statement; the fix is unchanged. `snipe test` no longer warns about a finding when the `Do` only adds lines elsewhere.
