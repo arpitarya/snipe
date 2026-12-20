@@ -31,6 +31,7 @@ match:
       has:
         kind: statement_block
         pattern: $B
+at: { regex: '\belse\b' }
 message:
   what: "This `else` follows an `if` block that ends in `return` (line $$LINE)"
   why: "The code after the `if` already runs exactly when the condition is false, so the `else` only adds a level of nesting that makes the function harder to read"

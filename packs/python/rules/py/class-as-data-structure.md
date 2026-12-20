@@ -29,6 +29,7 @@ match:
         nthChild: 1
         has: {field: name, regex: '^__init__$'}
         not: {has: {field: body, has: {any: [{kind: if_statement}, {kind: for_statement}, {kind: while_statement}, {kind: try_statement}, {kind: with_statement}, {kind: return_statement}, {kind: raise_statement}, {kind: expression_statement, not: {has: {kind: assignment, regex: '^self\.\w+\s*=\s*\w+$'}}}]}}}
+at: { regex: '\bdef\s+__init__\b[^\n]*' }
 message:
   what: "Class `$N` only copies its `__init__` arguments onto `self`"
   why: "A hand-written `__init__` that just stores fields gives no `__repr__` or `__eq__`, so instances print as addresses and compare by identity, and the field list is hidden in the body"

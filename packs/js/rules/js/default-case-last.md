@@ -32,6 +32,7 @@ match:
             has: { nthChild: { position: 1, reverse: true }, matches: jump }
             pattern: $LAST
     - regex: ''
+at: { regex: '\bdefault\b' }
 message:
   what: "The `default` clause is in the middle of this `switch`, not last (line $$LINE)"
   why: "A `default` in the middle is easy to miss and makes the fall-through order hard to follow, since cases after it still run for matching values"

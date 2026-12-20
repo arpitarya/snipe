@@ -52,6 +52,7 @@ match:
         has:
           field: name
           pattern: $N
+at: { regex: '\bset\b' }
 message:
   what: "The setter for `$N` is separated from its getter"
   why: "A property split across a class is easy to change in one place and forget in the other, so the getter and setter drift apart"

@@ -29,6 +29,7 @@ match:
             kind: identifier
             pattern: $I
             not: { inside: { kind: subscript_expression, pattern: '$A[$I]', not: { any: [{ inside: { kind: assignment_expression, field: left } }, { inside: { kind: augmented_assignment_expression, field: left } }, { inside: { kind: update_expression } }] } } }
+at: { regex: '\bfor\b' }
 message:
   what: "`$I` is only used to read `$A[$I]` in this loop"
   why: "The index is noise when only the element is wanted, and a counting loop can go out of bounds or skip an element, which `for…of` cannot"

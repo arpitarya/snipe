@@ -23,6 +23,7 @@ match:
 constraints:
   M: { kind: identifier }
   R: { any: [{ kind: identifier }, { kind: regex, regex: '/[a-z]*g[a-z]*$' }] }
+at: { regex: '\bwhile\b' }
 message:
   what: "`$M` is assigned from `$R.exec($S)` in a `while` condition to visit every match"
   why: "The loop only ends when `exec` returns `null`, and it depends on the regex's hidden `lastIndex`, so the reader must check that it terminates and that the regex carries the `g` flag"

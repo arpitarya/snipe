@@ -13,7 +13,7 @@ if (a) {
 ```
 
 ```expect
-1:1 js/no-duplicate-if-branches
+3:3 js/no-duplicate-if-branches
 ```
 
 ```fixed

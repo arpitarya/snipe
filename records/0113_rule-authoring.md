@@ -139,6 +139,7 @@ The decider asked that rules can be written manually or by an AI agent with a sk
 - **Built 2026-12-19.** `snipe test` runs [L12](0014_LAW-12-every-message-explains-itself.md)'s message checks on native rules too. (W-201, 2026-12-19)
 - **Built 2026-12-19.** `snipe test`'s range check finds the lines that differ by a line-level longest common subsequence, so a `Do` that only adds lines passes ([L13](0015_LAW-13-flag-the-smallest-span.md) decision 8); still a warning. (W-202, 2026-12-19)
 - **Built 2026-12-20.** `snipe test`'s range check passes a finding on one line wherever it is ([L13](0015_LAW-13-flag-the-smallest-span.md) decision 8, Arpit's ruling; W-202).
+- **Built 2026-12-20 (W-202 closed).** The L13 range check is a failure, not a warning: a `Don't` finding outside the lines that differ from its `Do` fails the rule ([L13](0015_LAW-13-flag-the-smallest-span.md) decision 8).
 
 ### Alternatives considered
 

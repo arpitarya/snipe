@@ -7,7 +7,7 @@ run(async function (x) {
 ```
 
 ```expect
-1:5 js/prefer-arrow-callback
+1:11 js/prefer-arrow-callback
 ```
 
 ```fixed

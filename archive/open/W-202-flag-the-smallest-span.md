@@ -5,7 +5,7 @@ description: "Arpit, 2026-12-16 (Cowork voice): build L13: every diagnostic flag
 item: W-202
 filed: 2026-12-16
 filed_by: "Arpit (Cowork voice, Opus 5.5)"
-updated: 2026-12-19
+updated: 2026-12-20
 updated_by: "Claude Code (Opus 5.5)"
 ball: agent
 ---
@@ -19,8 +19,8 @@ ball: agent
 | 1 | The engine refuses to emit a range covering a whole file; `scope: file` rules anchor at line 1 with an empty range | no more whole-file squiggles | ✅ |
 | 2 | `format/unformatted` emits one diagnostic per diff hunk, on that hunk's lines | each messy region flagged alone | ✅ |
 | 3 | The editor offers "Format this region" and "Format file" on each one | fix one spot or all | ✅ |
-| 4 | Audit every rule for ranges wider than their match; tighten them | the smallest span everywhere | 🟡 `at:` built 2026-12-19; 84 rules narrowed with it; one-line findings pass (2026-12-20); left: 82 `match:` (44 jsdoc in-token), 18 native (294 warnings, from 807) |
-| 5 | `snipe test` checks ranges against `Do`/`Don't` differences (decision 8) | regressions fail CI | 🟡 decision 8's rewording built 2026-12-19 (a `Do` that only adds lines passes); still a warning until step 4 is done |
+| 4 | Audit every rule for ranges wider than their match; tighten them | the smallest span everywhere | ✅ 2026-12-20: every first-party rule passes (807 warnings → 0) |
+| 5 | `snipe test` checks ranges against `Do`/`Don't` differences (decision 8) | regressions fail CI | ✅ 2026-12-20: a failure, not a warning; `laws.rs` covers it |
 
 **Arpit, 2026-12-16 (voice):** *"I don't want the whole file to be flagged. I just want particular lines or just a smallest section whatever has the error to be highlighted."* Then: *"Create work items so that L9 and L10 can be implemented for all the laws."*
 
@@ -37,8 +37,8 @@ ball: agent
 | 1 · engine | whole-file ranges refused (exit 2); `scope: file` in the rule schema | ✅ `file_wide: true` stands in for `scope: file` (that key already means something); ruled 2026-12-18 |
 | 2 · formatter | hunks from `snipe-format`'s diff; one finding each; region fix verified under L4 decision 9 | ✅ |
 | 3 · editor | two code actions per region in `snipe-lsp`; `crates/snipe-lsp/tests/server.rs` covers them | ✅ |
-| 4 · audit | rules reporting a wider range than their match listed and fixed | 🟡 `at:` built; 65 of 175 `match:` rules fixed (below) |
-| 5 · tests | `snipe test` range checks; a `laws.rs` case for L13 | 🟡 the range check warns and does not fail; the `laws.rs` case is in |
+| 4 · audit | rules reporting a wider range than their match listed and fixed | ✅ every first-party rule passes the range check |
+| 5 · tests | `snipe test` range checks; a `laws.rs` case for L13 | ✅ the range check fails; `l13_snipe_test_fails_a_finding_wider_than_the_change` |
 
 ## Blockers
 
@@ -95,5 +95,7 @@ The check stays a warning until the list is empty (step 5).
 - **19 more rules narrowed** with a new capture: a `has: {field: F, pattern: $AT_SPAN}` (or `nthChild: 1`) clause and `at: "$AT_SPAN"`, the first field that clears the check, each reviewed by hand (3 odd picks reverted, one retargeted): `css/no-self-nested-layer`, `css/use-layered-styles`, `css/use-named-layer`, `js/func-names`, `js/no-thenable`, `js/session-regeneration`, `py/cancel-scope-no-checkpoint`, `py/modified-iterating-dict`, `py/multi-line-summary-first-line`, `py/multi-line-summary-second-line`, `py/unused-async`, `py/using-constant-test`, `react/prefer-stateless-function`, `react/require-optimization`, `testing/playwright-prefer-ending-with-an-expect`, `testing/prefer-ending-with-an-expect`, `testing/valid-describe-callback`, `ts/explicit-module-boundary-types`, `py/bad-dunder-method-name`. Corpus counts unchanged (js, python, react, ts, css).
 - **17 native rules narrowed** to the name, operand or line that is wrong: `react/hook-prefix`, `stencil/ban-exported-const-enums`, `js/consistent-function-style`, `py/too-many-public-methods`, `py/unbalanced-dict-unpacking`, `py/modified-iterating-set`, `py/consider-using-namedtuple-or-dataclass`, three ruff docstring checks (DOC202, DOC403, D209), `py/contextmanager-generator-missing-cleanup`, `tanstack-query/no-void-query-fn`, the tanstack-query property-order check, `css/named-grid-areas-no-invalid` (one finding per short row), `scss/selector-nest-combinators`, `js/template-indent`. Case positions re-pinned; corpus counts unchanged (js, python, react, stencil, tanstack-query, scss, css). Warnings 294 → 257; the one native left, `js/jsdoc-check-examples`, is in-token like the jsdoc rules.
 - **Arpit, 2026-12-20 (decision card):** *"Add a regex span to at:"*. `at:` takes `{ capture: $NAME, regex: '…' }` (SR-RULE-FORMAT decision 3g), built in `snipe-rules` and `snipe-match`. The 31 JSDoc rules and `react/jsx-no-comment-textnodes` use it, each with the rule's own regex for the bad tag and its trailing context outside the group (tuned, then the six `-type` rules and `jsdoc-escape-inline-tags` reviewed by hand); `js/jsdoc-check-examples` flags the line of the example's first syntax error (`snipe_lang::first_syntax_error`). Warnings 257 → 134; every pack 0 failed; js and react corpus counts unchanged.
-- **Left:** 50 `match:` rules whose offending part is a bare keyword (`else`, `async`), which ast-grep cannot capture, or a whole statement. A keyword span could use the same `regex:` (e.g. `at: { regex: '\belse\b' }`); that is the next pass. Then step 5: the check fails.
+- **The last 50 `match:` rules** narrowed with `at:`'s `regex:` to the keyword (`else`, `async`, `except`, `default`, `export`), the tag line, or the call's first line, each pick reviewed against the rule (ten replaced by hand, e.g. `py/non-self-return-type` → `at: $R`, `py/docstring-tab-indentation` → the tabbed line, `js/no-identical-conditions` → the `else if` condition). Warnings 134 → 0; every pack 0 failed; js, python, react, ts, security-js and security-ts corpus counts unchanged.
+- **Step 5 built:** `snipe test`'s range check is a failure (`crates/snipe-test` `range_checks`), with a `laws.rs` case. **Closed 2026-12-20.**
+- **Not built, filed as B-088:** decision 8's second clause, "two separated differences produce two diagnostics" — a rule may rightly flag one problem whose `Do` edits two places (an import and a call), so it needs its own audit.
 - **Warnings: 474 → 294** (before the natives). Left: 38 `match:` rules whose offending part is a keyword (`else`, `async`) no capture can name — ast-grep cannot capture an anonymous token — or a whole statement; 18 natives; the jsdoc in-token rules.

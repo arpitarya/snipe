@@ -371,6 +371,7 @@ That's 34 rules: 9 auto, 11 suggest and 14 manual. **33 ship today** (all but `m
 - **Built 2026-12-20.** 19 more pack rules flag one child of their match with a `$AT_SPAN` capture and `at:` ([SR-RULE-FORMAT](0112_rule-format.md) decision 3g, [L13](0015_LAW-13-flag-the-smallest-span.md); W-202).
 - **Built 2026-12-20 (W-202).** Seven pack cases re-pin their expected position where a native rule now flags a smaller span (`css/named-grid-areas-no-invalid`, `js/template-indent`, five Python rules); what each case checks is unchanged.
 - **Built 2026-12-20 (W-202).** The 31 JSDoc rules and `react/jsx-no-comment-textnodes` flag the one line inside the comment that is wrong — the tag, the type, the description line — with `at:`'s `regex:` ([SR-RULE-FORMAT](0112_rule-format.md) decision 3g; Arpit's card the same day); each regex is the rule's own, its trailing context kept outside the group. Six cases re-pin their position.
+- **Built 2026-12-20 (W-202 closed).** The last 50 pack rules with a range wider than their change flag the keyword, tag or line that is wrong with `at:`'s `regex:` (or a capture); every first-party rule now passes `snipe test`'s range check ([L13](0015_LAW-13-flag-the-smallest-span.md) decision 8), which fails.
 
 ### Alternatives considered
 

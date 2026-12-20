@@ -36,6 +36,7 @@ match:
               has:
                 field: condition
                 pattern: $C
+at: { regex: '\belse\s+if\s*\([^\n]*' }
 message:
   what: "The condition `$C` is tested again later in the same `if` chain"
   why: "The first branch with this condition takes every case, so a later branch with the same test can never run and is dead code"

@@ -24,6 +24,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
+## 2026-12-20 — W-202 closed: every rule flags its smallest span  ·  Claude project thread (Opus 5.5)
+
+- **Asked:** Arpit (voice, 2026-12-19): *"implement everything"* green in OPEN-WORK; his cards today: *"Let one-line findings pass"*, *"Add a regex span to at:"*.
+- **Done:** PR 22 (squash `9cb8f21a`): one-line findings pass the range check; 19 match rules and 17 natives narrowed; `at: { capture:, regex: }` (SR-RULE-FORMAT 3g) in `snipe-rules`/`snipe-match`; the 31 JSDoc rules and `react/jsx-no-comment-textnodes` use it; `js/jsdoc-check-examples` flags the first syntax error's line. This change: the last 50 rules narrowed (warnings 134 → 0) and the range check fails (`laws.rs` case). W-202 archived.
+- **Decided / left open:** the two-diagnostics clause of L13 decision 8 is B-088, not built.
+- **Mistakes:** a JSDoc tuner first picked the first tag of a kind (wrong line when a later tag is the bad one); reordered to prefer the rule's own regex, with its trailing context outside the group. A `perf warm` red on PR 22 was runner noise — main and the branch benched the same locally; one re-run passed.
+- **Next:** W-209 (`snipe/no-rules` wording), then W-206 in its own session.
+
+---
+
 ## 2026-12-20 — the ratified major bumps ported  ·  Claude project thread (Opus 5.5)
 
 - **Asked:** the decider's cards: *"Ratify all, do them after 0.7.1"* (the held-back majors) and *"Allow BlueOak-1.0.0 in L2"*.

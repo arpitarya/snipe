@@ -112,6 +112,7 @@ match:
     - has: { field: arguments, has: { nthChild: 1, pattern: $NAME } }
     - not: { has: { field: function, regex: '\.todo$' } }
     - has: { field: arguments, all: [{ has: { nthChild: 2 } }, { not: { has: { nthChild: 3 } } }] }
+at: { regex: '^[^\n]*' }
 message:
   what: "The test $NAME has no timeout"
   why: "Without a per-test timeout the expected duration is undocumented, and a hung test waits for the global default before it fails"

@@ -17,6 +17,7 @@ An `else` block whose only statement is an `if` is written as `else if`.
 match:
   kind: else_clause
   has: { kind: statement_block, pattern: "{ if ($C) $$$BODY }" }
+at: { regex: '\belse\b' }
 message:
   what: "An `else` block holds only `if ($C)`"
   why: "The extra block and indentation say nothing the `else if` form does not, and they hide that the branches are one chain"

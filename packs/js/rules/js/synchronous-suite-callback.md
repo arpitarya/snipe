@@ -19,6 +19,7 @@ match:
   regex: '^async\b'
   inside: { kind: arguments, inside: { kind: call_expression, has: { field: function, regex: '^(describe|suite|context)(\.(only|skip))?$' } } }
   not: { has: { stopBy: { any: [{ kind: arrow_function }, { kind: function_expression }, { kind: function_declaration }] }, kind: await_expression } }
+at: { regex: '\basync\b' }
 message:
   what: "The callback of this `describe` is `async` (line $$LINE)"
   why: "`describe` collects tests synchronously, so with an `async` callback Jest warns or fails, Mocha ignores the returned promise, and tests declared after an `await` are never registered and silently go missing"

@@ -25,6 +25,7 @@ match:
       - kind: arrow_function
       - { kind: function_expression, not: { has: { field: name, regex: "." } } }
       - { kind: class, not: { has: { field: name, regex: "." } } }
+at: { regex: '\bfunction\b' }
 message:
   what: "This `export default` exports an anonymous function or class (line $$LINE)"
   why: "An anonymous export shows as `default` or `anonymous` in stack traces and cannot be found or imported by name in editors"

@@ -21,6 +21,7 @@ match:
     - { kind: type_alias_statement }
     - { kind: class_definition, has: { kind: type_parameter, field: type_parameters } }
     - { kind: function_definition, has: { kind: type_parameter, field: type_parameters } }
+at: { regex: '(?:class|def|type)\s+\w+(\[[^\]\n]*\])' }
 message:
   what: "This PEP 695 syntax (type parameters or a `type` alias) needs Python 3.12, but the target is older (line $$LINE)"
   why: "The syntax exists only from Python 3.12, so on an older supported version the file is a `SyntaxError` and cannot be imported"

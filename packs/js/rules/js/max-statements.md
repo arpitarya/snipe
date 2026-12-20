@@ -25,6 +25,7 @@ match:
     field: body
     kind: statement_block
     has: { nthChild: 11, not: { kind: comment } }
+at: { regex: '\bfunction\b' }
 message:
   what: "This function body has more than ten statements (line $$LINE)"
   why: "A long function does several things at once; split, each part can be named, read and tested on its own"

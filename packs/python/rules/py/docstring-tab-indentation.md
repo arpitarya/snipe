@@ -28,6 +28,7 @@ utils:
 match:
   matches: docstring
   regex: '\n[ ]*\t'
+at: { regex: '\n[ ]*(\t[^\n]*)' }
 message:
   what: "A line of this docstring is indented with a tab (line $$LINE)"
   why: "`inspect.cleandoc` expands tabs to eight columns, so a tab-indented docstring renders out of line with the code and the stripped indentation is wrong"

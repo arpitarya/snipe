@@ -26,6 +26,7 @@ match:
       - has: { field: declaration, kind: module }
 transform:
   HEAD: { replace: { source: $DECL, replace: '(?s)^([^{=;]*?)\s*[{=;].*$', by: '$1' } }
+at: { regex: '\bexport\b' }
 message:
   what: "`$HEAD` is exported in the middle of the file, not in the closing `export { … }` block"
   why: "The module's public API is scattered through the file, so a reader or an agent must scan every declaration to learn what it exports"

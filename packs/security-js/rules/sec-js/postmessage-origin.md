@@ -30,6 +30,7 @@ constraints:
       - kind: function_expression
     not:
       regex: 'origin|source'
+at: { regex: '^[^\n]*' }
 message:
   what: "The message exchange on `$T` does not name or check the other window's origin"
   why: "With `\"*\"` any page that holds the window receives the message, and a listener that skips the origin check accepts messages from any page that can open or frame this one (cross-origin message spoofing)"

@@ -65,6 +65,7 @@ match:
           regex: '^["'']use server["'']'
 where:
   $$MATCH: { not: { function_calls: validators } }
+at: { regex: '\basync\b' }
 message:
   what: "Server action `$N` uses its arguments without calling a validator"
   why: "A server action is a public endpoint anyone can post to, so unvalidated input of any shape or size reaches the database or other sinks (CWE-20)"

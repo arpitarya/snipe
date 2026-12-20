@@ -21,6 +21,7 @@ match:
     - any:
         - all: [{inside: {kind: block, inside: {kind: class_definition}, has: {kind: expression_statement, pattern: $ASSIGN, has: {kind: assignment, pattern: $N = classmethod($N)}}}}, {pattern: $DEF}]
         - all: [{inside: {kind: decorated_definition, pattern: $DEC, inside: {kind: block, inside: {kind: class_definition}, has: {kind: expression_statement, pattern: $ASSIGN, has: {kind: assignment, pattern: $N = classmethod($N)}}}}}]
+at: { regex: '\bdef\b' }
 message:
   what: "`$N` is made a classmethod by an assignment below its definition"
   why: "An assignment further down says the method is a classmethod only after the reader has taken it for an ordinary method"

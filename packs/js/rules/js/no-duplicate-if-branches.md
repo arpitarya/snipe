@@ -36,6 +36,7 @@ match:
 constraints:
   A: { matches: operand }
   B: { matches: operand }
+at: { regex: '\belse\b' }
 message:
   what: "The `else if ($B)` branch has exactly the same body as the `if ($A)` branch before it"
   why: "Two copies of one body have to be kept in step by hand, and when only one is edited the two conditions quietly start to behave differently"

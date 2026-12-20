@@ -40,6 +40,7 @@ match:
       - kind: call_expression
         not: { has: { field: function, kind: member_expression, has: { field: property, regex: '^(map|filter)$' } } }
         has: { field: arguments, has: { matches: complex_arg } }
+at: { regex: '\bfor\b' }
 message:
   what: "The `for...of` header iterates a nested expression instead of a name (line $$LINE)"
   why: "The loop header is where a reader looks for what is iterated, and a call inside a call, a conditional or an `await` there hides it"

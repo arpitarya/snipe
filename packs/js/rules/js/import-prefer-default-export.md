@@ -34,6 +34,7 @@ match:
       - has: { kind: export_clause, has: { kind: export_specifier, nthChild: 2 } }
 transform:
   HEAD: { replace: { source: $E, replace: '(?s)^(export\s*\{[^}]*\}|[^{=;]*?)\s*(?:[{=;].*)?$', by: '$1' } }
+at: { regex: '\bexport\b' }
 message:
   what: "`$HEAD` is the module's only export, yet it is not the default"
   why: "A one-export module reads most naturally with a default import, and a project that picks this style expects it"

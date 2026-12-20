@@ -20,6 +20,7 @@ match:
   any: [{kind: arrow_function}, {kind: function_expression}]
   regex: '^async\b'
   inside: { kind: arguments, inside: { kind: call_expression, has: { field: function, kind: member_expression, has: { field: property, regex: '^finally$' } } } }
+at: { regex: '\basync\b' }
 message:
   what: "The callback given to `.finally()` is `async` (line $$LINE)"
   why: "The chain waits for the callback's promise, but its value is dropped and a rejection from it replaces the original result or error, which is easy to miss"

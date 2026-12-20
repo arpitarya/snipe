@@ -46,6 +46,7 @@ match:
 constraints:
   M: { regex: '^(map|filter|find|findIndex|findLast|findLastIndex|every|some|reduce|reduceRight|flatMap|sort|toSorted)$' }
   CB: { matches: no-value-return }
+at: { regex: '^[^\n]*' }
 message:
   what: "This callback passed to `$M` has a block body but never returns a value"
   why: "Without a `return` the callback gives `undefined` each time, so `map` fills the array with `undefined`, `filter` keeps nothing and `find` or `some` never match"

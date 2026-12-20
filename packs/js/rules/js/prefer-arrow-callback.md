@@ -45,6 +45,7 @@ match:
       - all: [{ not: { regex: ^async } }, { not: { has: { kind: type_annotation } } }, { has: { field: parameters, pattern: $P } }, { has: { field: body, pattern: $B } }, { pattern: $PLAIN }]
       - all: [{ regex: ^async }, { not: { has: { kind: type_annotation } } }, { has: { field: parameters, pattern: $P } }, { has: { field: body, pattern: $B } }, { pattern: $ASYNC }]
       - regex: ''
+at: { regex: '\bfunction\b' }
 message:
   what: "This anonymous `function` callback does not use its own `this`, `arguments` or `super` (line $$LINE)"
   why: "A `function` expression gets its own `this`, so a reader has to check the body to learn it is unused, and it can be called with `new`; an arrow function is shorter and cannot be rebound"

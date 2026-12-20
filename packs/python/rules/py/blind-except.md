@@ -36,6 +36,7 @@ match:
           - {kind: raise_statement, regex: '\sfrom\s+\w+\s*$'}
           - {kind: call, has: {field: function, kind: attribute, regex: '\.exception$'}}
           - {kind: keyword_argument, has: {field: name, regex: '^exc_info$'}, not: {has: {field: value, regex: '^(False|None|0)$'}}}
+at: { regex: '\bexcept\b' }
 message:
   what: "This `except Exception` or `BaseException` handler neither re-raises nor logs the traceback (line $$LINE)"
   why: "A broad handler that does neither hides every error, including the bugs it was not written for, so failures vanish without a trace"

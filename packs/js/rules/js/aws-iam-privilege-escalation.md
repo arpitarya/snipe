@@ -27,6 +27,7 @@ match:
             - has: { kind: pair, has: { field: key, regex: '^["'']?actions["'']?$' }, regex: '["''](iam:(CreatePolicyVersion|SetDefaultPolicyVersion|CreateAccessKey|CreateLoginProfile|UpdateLoginProfile|AttachUserPolicy|AttachGroupPolicy|AttachRolePolicy|PutUserPolicy|PutGroupPolicy|PutRolePolicy|AddUserToGroup|UpdateAssumeRolePolicy)|iam:\*|\*)["'']' }
             - has: { kind: pair, has: { field: key, regex: '^["'']?resources["'']?$' }, regex: '["''](\*|[^"'']*/\*)["'']' }
             - not: { has: { kind: pair, has: { field: key, regex: '^["'']?effect["'']?$' }, regex: 'DENY' } }
+at: { regex: '\bnew\b' }
 message:
   what: "This policy statement allows an IAM action that raises privileges, on all resources (line $$LINE)"
   why: "Actions such as `iam:AttachRolePolicy` or `iam:CreateAccessKey` on `*` let any principal holding the policy make itself an administrator"

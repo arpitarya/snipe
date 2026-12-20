@@ -21,6 +21,7 @@ match:
   not: {has: {field: body, has: {nthChild: 1, kind: expression_statement, has: {nthChild: 1, any: [{kind: string}, {kind: concatenated_string}]}}}}
   has: {field: name, pattern: $N, regex: '^[^_]'}
   any: [{inside: {kind: module}}, {inside: {kind: decorated_definition, inside: {kind: module}}}]
+at: { regex: '\bclass\b' }
 message:
   what: "The public class `$N` has no docstring"
   why: "`help()`, editors and generated docs show the docstring; without one, users of the class must read its source to learn what it is for"

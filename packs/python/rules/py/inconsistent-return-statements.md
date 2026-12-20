@@ -20,6 +20,7 @@ match:
   all:
     - has: {field: body, has: {kind: return_statement, regex: '^return\s*\S', stopBy: {any: [{kind: function_definition}, {kind: lambda}, {kind: class_definition}]}}}
     - has: {field: body, has: {kind: return_statement, regex: '^return\s*$', stopBy: {any: [{kind: function_definition}, {kind: lambda}, {kind: class_definition}]}}}
+at: { regex: '(?m)\breturn[ \t]*$' }
 message:
   what: "This function returns a value on one path and a bare `return` on another (line $$LINE)"
   why: "A bare `return` hands back `None`, so callers get a value on some paths and `None` on others, which reads like a forgotten return value and breaks code that uses the result without checking"

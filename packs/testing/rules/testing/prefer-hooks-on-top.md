@@ -109,6 +109,7 @@ match:
   kind: expression_statement
   has: { matches: hook-call, has: { field: function, pattern: $H } }
   follows: { stopBy: end, kind: expression_statement, has: { matches: test-call } }
+at: { regex: '^[^\n]*' }
 message:
   what: "`$H` is declared after a test in the same block"
   why: "A hook applies to every test in its block, the ones above it too, so declaring it below a test hides that it also runs for that test"

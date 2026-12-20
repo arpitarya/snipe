@@ -41,6 +41,7 @@ match:
                 not: {has: {nthChild: 3}}
                 has: {nthChild: 1, kind: identifier, all: [{pattern: $N}, {pattern: $C}]}
             - not: {has: {kind: elif_clause}}
+at: { regex: '\bif\b' }
 message:
   what: "`$N` is assigned on one line and tested on the next"
   why: "The statement that assigns `$N` exists only to feed the test below it, so the name is bound one line away from where it is used"

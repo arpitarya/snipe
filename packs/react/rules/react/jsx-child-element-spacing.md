@@ -24,6 +24,7 @@ match:
     - all:
         - regex: '\S[ \t]*\n\s*$'
         - precedes: { any: [{ kind: jsx_element, has: { field: open_tag, has: { field: name, regex: '^(a|abbr|b|bdo|cite|code|dfn|em|i|kbd|q|samp|small|span|strong|sub|sup|var)$' } } }] }
+at: { regex: '^[ \t]*\n|\S[ \t]*\n' }
 message:
   what: "JSX drops this line break, so the text and the inline element beside it render glued together (line $$LINE)"
   why: "`<b>Hi</b>` on one line and `there` on the next renders `Hithere`, which the source does not show"

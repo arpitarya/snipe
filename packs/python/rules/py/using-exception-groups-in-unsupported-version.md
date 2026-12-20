@@ -19,6 +19,7 @@ An `except*` handler is reported when the project's target is below Python 3.11,
 match:
   kind: except_clause
   regex: '^except\s*\*'
+at: { regex: '\bexcept\b' }
 message:
   what: "This `except*` handler needs Python 3.11, but the project's target is older (line $$LINE)"
   why: "Exception groups exist only from Python 3.11, so on an older supported version the file is a `SyntaxError` and cannot be imported"

@@ -26,6 +26,7 @@ match:
     inside:
       kind: call_expression
       has: { field: function, pattern: $T, regex: '^(it|test|beforeEach|afterEach|beforeAll|afterAll|before|after)(\.(only|skip))?$' }
+at: { regex: '\basync\b' }
 message:
   what: "The `$T` callback is `async` and also takes a `done` parameter"
   why: "The test tells the runner it finished in two ways, so Jest and Mocha reject the mix or hang, and the test fails or times out for a reason unrelated to the code under test"

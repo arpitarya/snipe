@@ -21,6 +21,7 @@ match:
     field: condition
     pattern: $COND
     regex: '(?i)(req|request)\.(cookies|query|body|headers|params)(\.|\[\s*["''])\s*(is_?admin|admin|is_?staff|superuser|is_?superuser|role|debug|bypass|skip_?auth|authorized|authenticated|internal|test_?mode|x-admin)'
+at: { regex: '\bif\b' }
 message:
   what: "This `if` is decided by `$COND`, a value the client writes"
   why: "The client writes every cookie, query value, header and body field, so whoever sets a flag like `isAdmin` or `bypass` gets the privileged branch"

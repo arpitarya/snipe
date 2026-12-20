@@ -11,6 +11,7 @@ against this file before an item may be closed
 
 | date | item | what landed | outcome | evidence |
 |---|---|---|---|---|
+| 2026-12-20 | W-202 (closed) | the last 50 rules narrowed with `at:`'s `regex:` (or a capture); `snipe test`'s range check fails; `laws.rs` case | built — warnings 134 → 0; every pack 0 failed; corpus counts unchanged; the two-diagnostics clause is B-088 | Arpit (12-18 ruling) |
 | 2026-12-20 | W-202 (part; open) | `at:`'s map form `{ capture:, regex: }` (SR-RULE-FORMAT 3g) in `snipe-rules` and `snipe-match`; 31 JSDoc rules and `react/jsx-no-comment-textnodes` use it; `js/jsdoc-check-examples` flags the first syntax error's line | built — warnings 257 → 134; every pack 0 failed; corpus counts unchanged | Arpit (12-20 card) |
 | 2026-12-20 | W-202 (part; open) | 17 native rules flag the name, operand or line that is wrong instead of the whole node | built — warnings 294 → 257; every pack 0 failed; corpus counts unchanged | Arpit (12-18 ruling) |
 | 2026-12-20 | W-202 (part; open) | `snipe test`'s range check passes a one-line finding (Arpit's ruling, L13 decision 8); 19 rules narrowed with a new `$AT_SPAN` capture | built — warnings 474 → 294; corpus counts unchanged | Arpit (12-20 card) |

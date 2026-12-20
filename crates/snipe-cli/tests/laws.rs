@@ -556,3 +556,69 @@ b();
     assert_eq!((d["range"]["start"]["offset"].as_u64(), d["range"]["end"]["offset"].as_u64()), (Some(0), Some(0)), "{d:#}");
     let _ = fs::remove_dir_all(&repo);
 }
+
+/// SR-LAW-13 decision 8 (W-202 step 5): `snipe test` fails a `Don't`
+/// finding wider than the lines that differ from the `Do`; `at:`'s
+/// `regex:` (SR-RULE-FORMAT decision 3g) narrows it to one line and passes.
+#[test]
+fn l13_snipe_test_fails_a_finding_wider_than_the_change() {
+    let repo = temp("l13-range");
+    let rule = r#"---
+id: fixture/old-call
+title: L13 range fixture rule
+languages: [javascript]
+fix: manual
+fix_reason: "a test fixture"
+fix_exception: restructure
+stability: stable
+---
+
+A fixture rule that flags a function calling `old()`.
+
+**Why:** a test.
+
+```snipe
+match:
+  kind: function_declaration
+  regex: 'old\('
+message:
+  what: "This function calls old()"
+  why: "the rule is written to flag a call to old()"
+  after_fix: "nothing changes; this is a test fixture"
+```
+
+## How to fix
+
+1. Call `new()`.
+
+## Examples
+
+### JavaScript
+
+#### Don't
+
+```js
+function f() {
+  old();
+}
+```
+
+#### Do
+
+```js
+function f() {
+  fresh();
+}
+```
+"#;
+    fs::create_dir_all(repo.join(".snipe/rules/fixture")).unwrap();
+    let path = repo.join(".snipe/rules/fixture/old-call.md");
+    fs::write(&path, rule).unwrap();
+    let (code, out, err) = snipe(&repo, &["test", path.to_str().unwrap()]);
+    assert_ne!(code, 0, "a three-line finding for a one-line change fails: {out}{err}");
+    assert!(format!("{out}{err}").contains("L13: the finding spans lines 1–3"), "{out}{err}");
+    fs::write(&path, rule.replace("message:\n", "at: { regex: 'old\\(\\)' }\nmessage:\n")).unwrap();
+    let (code, out, err) = snipe(&repo, &["test", path.to_str().unwrap()]);
+    assert_eq!(code, 0, "narrowed with at:'s regex, it passes: {out}{err}");
+    let _ = fs::remove_dir_all(&repo);
+}

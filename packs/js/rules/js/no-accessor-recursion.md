@@ -38,6 +38,7 @@ match:
         - has:
             field: property
             pattern: $N
+at: { regex: '\bget\b' }
 message:
   what: "The accessor `$N` reads or writes `this.$N` inside its own body"
   why: "The access calls the same getter or setter again, which recurses without end and throws a stack overflow"

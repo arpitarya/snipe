@@ -46,6 +46,7 @@ match:
         - has: {field: parameters, has: {nthChild: 1, kind: typed_parameter, all: [{has: {kind: identifier, pattern: $SELF}}, {has: {field: type, pattern: $C}}], pattern: $P}}
         - regex: ''
     - has: {field: name, pattern: $M}
+at: $R
 message:
   what: "`$M` returns its own instance but is annotated with the class name"
   why: "A class-name annotation tells a type checker that a subclass's call gives back the base class (`with Circle() as c` yields a `Shape`), where `Self` gives the subclass"

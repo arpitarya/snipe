@@ -21,6 +21,7 @@ match:
     - not: {has: {stopBy: end, any: [{kind: return_statement, regex: '^return\s+\S'}, {kind: raise_statement}, {kind: yield}]}}
     - has: {field: body, kind: block, not: {regex: '^(\.\.\.|pass)$'}}
   inside: {kind: decorated_definition, has: {kind: decorator, regex: '^@(\w+\.)*(property|cached_property)$'}}
+at: { regex: '\bdef\b' }
 message:
   what: "This `@property` function has no `return` with a value, no `raise` and no `yield` (line $$LINE)"
   why: "The body never produces a value, so every read of the attribute runs the body and gives `None`, and callers get `None` where they expect the property's value"

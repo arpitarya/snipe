@@ -9,7 +9,7 @@ class Vec:
 ```
 
 ```expect
-2:5 py/non-self-return-type
+2:44 py/non-self-return-type
 ```
 
 ```fixed

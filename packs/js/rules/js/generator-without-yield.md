@@ -23,6 +23,7 @@ match:
   not: { has: { stopBy: { any: [{kind: function_declaration}, {kind: function_expression}, {kind: arrow_function}, {kind: generator_function_declaration}, {kind: generator_function}] }, kind: yield_expression } }
 transform:
   HEAD: { replace: { source: $F, replace: '(?s)^([^{]*?)\s*\{.*$', by: '$1' } }
+at: { regex: '\breturn\b' }
 message:
   what: "`$HEAD` is a generator that never yields"
   why: "A generator with no `yield` hands back an iterator over nothing, so callers that loop over it get no values and its `return` value is seen only through a manual `.next()`"

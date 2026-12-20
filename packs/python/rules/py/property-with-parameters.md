@@ -19,6 +19,7 @@ match:
   kind: function_definition
   has: {field: parameters, has: {nthChild: 2}}
   inside: {kind: decorated_definition, has: {kind: decorator, regex: '^@(functools\.cached_)?property$'}}
+at: { regex: '\bdef\b[^\n]*' }
 message:
   what: "A `@property` method takes a parameter besides `self` (line $$LINE)"
   why: "A property is read as `obj.name`, so there is no way to pass it an argument; reading it raises a `TypeError` for the missing one"

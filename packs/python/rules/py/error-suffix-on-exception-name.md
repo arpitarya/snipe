@@ -22,6 +22,7 @@ match:
     - has:
         field: superclasses
         has: {any: [{kind: identifier}, {kind: attribute}], regex: 'Exception$'}
+at: { regex: '\bclass\b' }
 message:
   what: "The exception class `$N` has no `Error` suffix"
   why: "PEP 8 asks that an exception that is an error end in `Error`, so `except` clauses and tracebacks read for what they catch"

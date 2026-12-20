@@ -27,6 +27,7 @@ match:
         - { kind: jsx_opening_element, has: { field: name, regex: '^th$' } }
         - { kind: jsx_self_closing_element, has: { field: name, regex: '^th$' } }
         - { kind: jsx_attribute, regex: '^role=["''](columnheader|rowheader)["'']$' }
+at: { regex: '^[^\n]*' }
 message:
   what: "This `<table>` has rows but no `<th>` or header role cell (line $$LINE)"
   why: "Screen readers announce each cell together with its header, so without one the table reads as a stream of values with no labels"

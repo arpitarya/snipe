@@ -22,6 +22,7 @@ match:
     - has: {nthChild: 1, regex: '^(builtins\.)?(Exception|BaseException)$'}
     - has: {kind: as_pattern, has: {nthChild: 1, regex: '^(builtins\.)?(Exception|BaseException)$'}}
   precedes: {kind: except_clause}
+at: { regex: '\bexcept\b' }
 message:
   what: "A broad `except` handler is followed by another handler that can never run (line $$LINE)"
   why: "Handlers are tried in order, and a bare, `Exception` or `BaseException` handler catches everything first, so the narrower handler after it never runs"

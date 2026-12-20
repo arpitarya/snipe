@@ -15,8 +15,8 @@ type Pair = tuple[int, int]
 ```
 
 ```expect
-1:1 py/using-generic-type-syntax-in-unsupported-version
-5:1 py/using-generic-type-syntax-in-unsupported-version
+1:10 py/using-generic-type-syntax-in-unsupported-version
+5:10 py/using-generic-type-syntax-in-unsupported-version
 9:1 py/using-generic-type-syntax-in-unsupported-version
 ```
 

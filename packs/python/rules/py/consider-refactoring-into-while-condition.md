@@ -33,6 +33,7 @@ match:
           has:
             field: consequence
             has: {nthChild: 1, kind: break_statement}
+at: { regex: '\bwhile\b' }
 message:
   what: "The `while $C` loop opens with an `if ... break`"
   why: "The loop's exit condition is hidden in its first statement; a reader looking at the header sees a loop that never ends"

@@ -26,6 +26,7 @@ match:
         any:
           - has: {nthChild: 2, not: {kind: comment}}
           - has: {nthChild: 1, any: [{kind: if_statement}, {kind: for_statement}, {kind: while_statement}, {kind: with_statement}, {kind: try_statement}]}
+at: { regex: '\bwith\b' }
 message:
   what: "This `pytest.raises` block holds more than one statement, or a compound statement (line $$LINE)"
   why: "An earlier statement that raises the same exception makes the test pass without ever reaching the line it is about"
