@@ -31,7 +31,7 @@ owns:
   - RELEASING.md
   - rust-toolchain.toml
 laws: [L0, L2, L3, L6, L7, L8]
-timestamp: 2026-11-05T12:00:00Z
+timestamp: 2026-12-20T08:15:00Z
 timestamp: 2026-10-31T09:00:00Z
 content_sha: ""
 ---
@@ -205,7 +205,7 @@ The decider asked for a record of what goes into which package, under the naming
 13. **One pinned Rust toolchain:** `rust-toolchain.toml` names the exact release (1.99.1 today) that builds, tests and releases snipe. **Ruled by Arpit, 2026-10-20.**
     - Measured the same day: GitHub's runners carried rustc 1.99.0 and 1.99.1 at once, so a build cache keyed by the floating compiler missed on one platform and rebuilt it.
     - It is bumped in a commit of its own. The MSRV stays `Cargo.toml`'s `rust-version`.
-    - **The MSRV is the dependencies' floor, and informational:** `rust-version = "1.97"` because the pinned `ruff_*` 0.0.18 crates declare 1.97 (the highest `rust-version` in `Cargo.lock`; `cargo` refuses an older compiler). It promises `cargo install` users a compiler that builds snipe; no release input reads it. `ci.yml`'s `msrv` job runs `cargo +<rust-version> check --workspace --all-targets --locked`, so the number stays true. Raise it whenever a dependency raises its own (W-27, 2026-10-24; it said 1.85 before, which no build could pass).
+    - **The MSRV is the dependencies' floor, and informational:** `rust-version = "1.98"` because the pinned `ruff_*` 0.0.23 crates declare 1.98 (1.97 for 0.0.18–0.0.21; raised 2026-12-20 with Ruff 0.0.23) (the highest `rust-version` in `Cargo.lock`; `cargo` refuses an older compiler). It promises `cargo install` users a compiler that builds snipe; no release input reads it. `ci.yml`'s `msrv` job runs `cargo +<rust-version> check --workspace --all-targets --locked`, so the number stays true. Raise it whenever a dependency raises its own (W-27, 2026-10-24; it said 1.85 before, which no build could pass).
 
 14. **The optional Fux index packages** ([L6](0008_LAW-6-python-and-node-packages.md) decision 12; W-34). One per pack that holds rules, on the registries the pack is on: nineteen npm tarballs and seventeen wheels today. **Built by `scripts/fux-index.py`, in CI only,** in `ci.yml`'s `fux-index` job, beside `package` and waiting on no build: it needs `packs/` and `package.py`'s builders, no binary (W-126, 2026-10-29):
     - **Fux is pinned** (`FUX_VERSION`, `fux-engine`, MIT; [L11's list](0013_LAW-11-dependencies.md), D-34) and the script refuses any other `fux`; CI installs exactly that version in a throwaway venv. Nothing in snipe's engine, its packages or its tests imports or runs Fux.
