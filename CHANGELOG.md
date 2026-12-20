@@ -4,6 +4,11 @@ Every user-visible change, newest first. The format follows [Keep a Changelog](h
 
 ## Unreleased
 
+### Changed
+
+- **The editor extension needs VS Code 1.91 or later:** it moves to vscode-languageclient 12, which requires it (VS Code 1.82 before). Its logs show the language client's own level for each line.
+- **Engine dependencies on their new major releases:** Ruff 0.0.23 (Python formatting), markup_fmt 0.28 (HTML), ast-grep 0.51.4, serde-saphyr 3, similar 3, blake3 1.8.9 — ratified in [SR-LAW-11](records/0013_LAW-11-dependencies.md). Formatting output can differ where those engines changed theirs.
+
 ## 0.7.1 — 2026-12-20
 
 **Every native rule explains itself, findings cover less, and the dependency and security fixes.** The 1,023 rules built in Rust now carry the why and the after-fix of [SR-LAW-12](records/0014_LAW-12-every-message-explains-itself.md); 65 rules flag only the part that is wrong; the editor extension moves past a `semver` advisory.

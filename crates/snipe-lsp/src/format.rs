@@ -27,7 +27,7 @@ pub fn range_edits(text: &str, formatted: &str, first: usize, last: usize) -> Ve
     let mut starts = vec![0];
     starts.extend(text.match_indices('\n').map(|(i, _)| i + 1));
     let at = |line: usize| starts.get(line).copied().unwrap_or(text.len()).min(text.len());
-    let new_lines = diff.new_slices();
+    let new_lines: Vec<_> = diff.iter_new_slices().collect();
     let mut out = Vec::new();
     for op in diff.ops() {
         if op.tag() == DiffTag::Equal {

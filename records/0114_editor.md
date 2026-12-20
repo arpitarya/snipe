@@ -11,7 +11,7 @@ owns:
   - crates/snipe-lsp
   - packaging/vscode
 laws: [L0, L3, L5, L6, L7, L8]
-timestamp: 2026-11-05T18:00:00Z
+timestamp: 2026-12-20T08:00:00Z
 content_sha: ""
 ---
 
@@ -80,7 +80,7 @@ The decider asked for a VS Code extension as well as an LSP. Earlier records nam
    **Quick fixes per choice (W-156, 2026-10-31).** A `suggest` finding with labelled choices ([L4](0006_LAW-4-every-rule-has-a-fix.md) decision 4) gets one quick fix per choice, titled `Fix <rule>: <label> (suggested; check the result)`, the `default` one preferred.
    - **A person's editor runs the `local` profile** ([SR-CONFIG](0110_config.md) decision 10), whether or not `CI` is set in its environment, unless `SNIPE_PROFILE` names another: its verdicts are `snipe check --profile local`'s.
 4. **The VS Code extension `snipe.snipe-vscode`:**
-   - **Source:** `packaging/vscode`, TypeScript. **Contents:** an LSP client (`vscode-languageclient`, MIT; its tree is MIT and ISC), a status-bar item, the look of decision 8, and the commands *Fix all*, *Format*, *Explain rule* (runs `snipe explain`), *Restart server* and *Show output* and *Copy debug info*. Its build and test tools (`typescript`, Apache-2.0; `@types/*`, MIT) are dev-only; `crates/snipe-cli/tests/licences.rs` checks its lockfile.
+   - **Source:** `packaging/vscode`, TypeScript. **Contents:** an LSP client (`vscode-languageclient`, MIT; its tree is MIT, ISC and, since client 12 on 2026-12-20, BlueOak-1.0.0 for `minimatch` — [L2](0004_LAW-2-foss-dependencies.md) decision 2; client 12 needs VS Code 1.91 or later, so `engines.vscode` is `^1.91.0`), a status-bar item, the look of decision 8, and the commands *Fix all*, *Format*, *Explain rule* (runs `snipe explain`), *Restart server* and *Show output* and *Copy debug info*. Its build and test tools (`typescript`, Apache-2.0; `@types/*`, MIT) are dev-only; `crates/snipe-cli/tests/licences.rs` checks its lockfile.
    - **Settings:** `snipe.enable`, `snipe.path`, `snipe.fixOnSave`, `snipe.formatOnSave`, `snipe.logLevel`, `snipe.trace.server`, and decision 8's `snipe.view.*`, `snipe.sidebar`, `snipe.badges.clean`.
    - **Choosing a binary:**
      1. `snipe.path`;

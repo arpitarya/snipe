@@ -24,6 +24,16 @@ entry is corrected by a new one. Distinct from `INTERVIEW.md`, which is the
 
 ---
 
+## 2026-12-20 — the ratified major bumps ported  ·  Claude project thread (Opus 5.5)
+
+- **Asked:** the decider's cards: *"Ratify all, do them after 0.7.1"* (the held-back majors) and *"Allow BlueOak-1.0.0 in L2"*.
+- **Done:** ast-grep 0.51.4 (`snipe-match` registers its shared regexes through `parse_global_utils`), serde-saphyr 3.1, similar 3.2 (`iter_new_slices`), markup_fmt 0.28, Ruff `=0.0.23`, blake3 1.8.9; the extension on vscode-languageclient 12 (a `LogOutputChannel` adapter), TypeScript 7.0.2, @types/node 26, @types/vscode 1.91, `engines.vscode` ^1.91.0. SR-LAW-11 D-02/03/09/12/19/21/27/28 ratified again with their trees; L2 decision 2 and `licences.rs` allow BlueOak-1.0.0; SR-FORMATTER's Ruff pin.
+- **Decided / left open:** Ruff stops at 0.0.23: 0.0.24 needs salsa 0.28.7, whose `parking_lot@0.13` would grow Biome's tree (D-01, not re-ratified). `@types/vscode` stays at the extension's floor (1.91), not Dependabot's 1.150. `snipe-cli --test targets` still fails on this machine, on main as well (see the 12-19 entry).
+- **Mistakes:** none.
+- **Next:** W-208 step 2 (the decider: first-publish the four data packages).
+
+---
+
 ## 2026-12-20 — open PRs and security alerts fixed, 0.7.1 cut  ·  Claude project thread (Opus 5.5)
 
 - **Asked:** *"review all pr's and vulnerabilities fix everything and merge the pr then upgrade the version"*

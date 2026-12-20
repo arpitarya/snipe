@@ -10,7 +10,7 @@ feature: the licence and cost of every dependency
 owns:
   - crates/snipe-cli/tests/licences.rs
 laws: [L0, L2]
-timestamp: 2026-10-29T05:00:00Z
+timestamp: 2026-12-20T07:00:00Z
 content_sha: ""
 ---
 
@@ -74,10 +74,13 @@ source, nothing paid — and no copyleft anywhere, dev tooling included.
 2. **Every dependency is permissive.** Its licence imposes no obligation to
    release a combined or derived work under the same terms. Allowed examples:
    MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, 0BSD,
-   Unicode-3.0, Artistic-2.0. Artistic-2.0 conditions only a *modified copy
+   Unicode-3.0, Artistic-2.0, BlueOak-1.0.0. Artistic-2.0 conditions only a *modified copy
    of the package itself* that is redistributed (share the changes or rename
    it); nothing that uses or aggregates it carries its terms, so it passes —
-   the decider's ruling, 2026-10-22, for npm (W-20). **Copyleft is refused, strong or weak:** GPL, AGPL, LGPL,
+   the decider's ruling, 2026-10-22, for npm (W-20). BlueOak-1.0.0 is
+   OSI-approved and asks only that its notice travel with the code, like MIT,
+   so it passes — the decider's ruling, 2026-12-20 (*"Allow BlueOak-1.0.0 in
+   L2"*), for `minimatch` 10+ in vscode-languageclient 12's tree. **Copyleft is refused, strong or weak:** GPL, AGPL, LGPL,
    MPL, EPL, CDDL, EUPL, OSL, and any licence of that kind.
 3. **Refused outright:** paid or commercial licences, proprietary code,
    freemium tiers, source-available licences (BSL, SSPL, Commons Clause,
@@ -153,6 +156,8 @@ source, nothing paid — and no copyleft anywhere, dev tooling included.
   — [`work/WORKLOG.md`](../work/WORKLOG.md), the entry of that date titled
   *npm's Artistic-2.0 ruled permissive*.
 - Artistic License 2.0 — https://opensource.org/license/artistic-2-0
+- The decider's ruling, 2026-12-20, that `BlueOak-1.0.0` passes decision 2 — [`work/WORKLOG.md`](../work/WORKLOG.md), the entry of that date titled *open PRs and security alerts fixed, 0.7.1 cut*.
+- Blue Oak Model License 1.0.0 — https://opensource.org/license/blue-oak-model-license
 - The OSI-approved licence list — https://opensource.org/licenses
 
 ### Veto condition
