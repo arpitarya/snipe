@@ -26,6 +26,9 @@ utils:
 match:
   matches: docstring
   regex: '^[rRuU]?(?:"""|'''''')[ \t]*\n[ \t]*\S[^\n]*\n'
+  all:
+    - has: {nthChild: 1, pattern: $AT_SPAN}
+at: "$AT_SPAN"
 message:
   what: "A multi-line docstring's summary starts on the line after the opening quotes (line $$LINE)"
   why: "A project keeps its docstring summaries in one place, and this one starts on the second line while the convention in use starts on the first"

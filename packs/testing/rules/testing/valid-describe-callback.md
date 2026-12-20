@@ -116,6 +116,9 @@ match:
     - has: { field: arguments, has: { nthChild: 2, any: [{ kind: arrow_function }, { kind: function_expression }], has: { field: parameters, has: { nthChild: 1 } } } }
     - has: { field: arguments, has: { nthChild: 2, any: [{ kind: arrow_function }, { kind: function_expression }], has: { field: parameter, kind: identifier } } }
     - has: { field: arguments, has: { nthChild: 2, any: [{ kind: arrow_function }, { kind: function_expression }], has: { field: body, has: { kind: return_statement } } } }
+  all:
+    - has: {field: function, pattern: $AT_SPAN}
+at: "$AT_SPAN"
 message:
   what: "`describe($NAME)` has no synchronous, parameterless callback"
   why: "The runner calls the callback synchronously to collect tests, so an `async` one registers its tests after collection is over and they never run; parameters and a returned value are ignored or error"

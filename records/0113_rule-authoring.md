@@ -138,6 +138,7 @@ The decider asked that rules can be written manually or by an AI agent with a sk
 - **Built 2026-12-18.** The `snipe test` unit tests' rules and the `port-rule` fixtures carry the three parts of [L12](0014_LAW-12-every-message-explains-itself.md). (W-201, 2026-12-18)
 - **Built 2026-12-19.** `snipe test` runs [L12](0014_LAW-12-every-message-explains-itself.md)'s message checks on native rules too. (W-201, 2026-12-19)
 - **Built 2026-12-19.** `snipe test`'s range check finds the lines that differ by a line-level longest common subsequence, so a `Do` that only adds lines passes ([L13](0015_LAW-13-flag-the-smallest-span.md) decision 8); still a warning. (W-202, 2026-12-19)
+- **Built 2026-12-20.** `snipe test`'s range check passes a finding on one line wherever it is ([L13](0015_LAW-13-flag-the-smallest-span.md) decision 8, Arpit's ruling; W-202).
 
 ### Alternatives considered
 

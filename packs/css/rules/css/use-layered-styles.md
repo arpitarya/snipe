@@ -24,6 +24,9 @@ match:
         - kind: rule_set
         - kind: at_rule
           has: { kind: at_keyword, regex: '^@layer$' }
+  all:
+    - has: {nthChild: 1, pattern: $AT_SPAN}
+at: "$AT_SPAN"
 message:
   what: "This style rule sits outside every `@layer` (line $$LINE)"
   why: "Rules outside every layer beat the rules in any layer, whatever their specificity, so one stray selector overrides the whole layer order and cannot be overridden from a layer"

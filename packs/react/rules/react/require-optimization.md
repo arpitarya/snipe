@@ -19,6 +19,9 @@ match:
   kind: class_declaration
   has: { kind: class_heritage, regex: '\b(React\.)?Component$' }
   not: { has: { field: body, has: { kind: method_definition, has: { field: name, regex: '^shouldComponentUpdate$' } } } }
+  all:
+    - has: {field: name, pattern: $AT_SPAN}
+at: "$AT_SPAN"
 message:
   what: "This class component has no `shouldComponentUpdate` and extends `Component` (line $$LINE)"
   why: "Without either, the component re-renders whenever its parent does, whether its props changed or not, which wastes work in large trees"

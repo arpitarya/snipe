@@ -25,6 +25,9 @@ match:
       has: {field: condition, matches: const}
     - kind: while_statement
       has: {field: condition, matches: const, not: {regex: '^1$'}}
+  all:
+    - has: {field: condition, pattern: $AT_SPAN}
+at: "$AT_SPAN"
 message:
   what: "This `if`, `elif` or `while` tests a constant, such as a literal or a lambda (line $$LINE)"
   why: "A constant is always true or always false, so the branch always or never runs; the test usually stands for a forgotten call or variable"

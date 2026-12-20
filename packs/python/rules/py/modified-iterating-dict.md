@@ -18,6 +18,7 @@ A `for` loop over a dict (`d`, `d.keys()`, `d.values()`, `d.items()`) does not a
 match:
   kind: for_statement
   all:
+    - has: {field: right, pattern: $AT_SPAN}
     - has: {field: right, any: [{kind: identifier, pattern: $D}, {kind: call, pattern: $D.keys()}, {kind: call, pattern: $D.values()}, {kind: call, pattern: $D.items()}]}
     - has:
         field: body
@@ -26,6 +27,7 @@ match:
           any:
             - {kind: delete_statement, has: {kind: subscript, pattern: '$D[$K]'}}
             - {kind: call, any: [{pattern: '$D.pop($$$A)'}, {pattern: '$D.popitem()'}, {pattern: '$D.clear()'}, {pattern: '$D.setdefault($$$A)'}, {pattern: '$D.update($$$A)'}]}
+at: "$AT_SPAN"
 message:
   what: "`$D` has keys added or removed inside the loop that iterates it"
   why: "Python raises `RuntimeError: dictionary changed size during iteration` as soon as the loop continues after the dict changed size"

@@ -18,6 +18,7 @@ A route that logs a user in with `passport.authenticate(…)` and keeps the sess
 match:
   kind: call_expression
   all:
+    - has: {field: function, pattern: $AT_SPAN}
     - has: { field: function, kind: member_expression, has: { field: property, regex: '^(post|get|put|all|use)$' } }
     - has:
         field: arguments
@@ -29,6 +30,7 @@ match:
           - has:
               any: [{ kind: function_expression }, { kind: arrow_function }]
               not: { has: { stopBy: end, regex: '\.session\.regenerate$' } }
+at: "$AT_SPAN"
 message:
   what: "This route logs a user in with `passport.authenticate` but never calls `req.session.regenerate` (line $$LINE)"
   why: "The session id stays the same across login, so an attacker who planted that id before the login is logged in as the user too (session fixation)"

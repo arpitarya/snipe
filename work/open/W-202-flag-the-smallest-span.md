@@ -19,7 +19,7 @@ ball: agent
 | 1 | The engine refuses to emit a range covering a whole file; `scope: file` rules anchor at line 1 with an empty range | no more whole-file squiggles | ✅ |
 | 2 | `format/unformatted` emits one diagnostic per diff hunk, on that hunk's lines | each messy region flagged alone | ✅ |
 | 3 | The editor offers "Format this region" and "Format file" on each one | fix one spot or all | ✅ |
-| 4 | Audit every rule for ranges wider than their match; tighten them | the smallest span everywhere | 🟡 `at:` built 2026-12-19; 65 rules narrowed with it; left: 110 `match:`, 87 native, 3 graph rules (474 warnings, from 807) |
+| 4 | Audit every rule for ranges wider than their match; tighten them | the smallest span everywhere | 🟡 `at:` built 2026-12-19; 84 rules narrowed with it; one-line findings pass (2026-12-20); left: 82 `match:` (44 jsdoc in-token), 18 native (294 warnings, from 807) |
 | 5 | `snipe test` checks ranges against `Do`/`Don't` differences (decision 8) | regressions fail CI | 🟡 decision 8's rewording built 2026-12-19 (a `Do` that only adds lines passes); still a warning until step 4 is done |
 
 **Arpit, 2026-12-16 (voice):** *"I don't want the whole file to be flagged. I just want particular lines or just a smallest section whatever has the error to be highlighted."* Then: *"Create work items so that L9 and L10 can be implemented for all the laws."*
@@ -88,3 +88,9 @@ SR-LAW-13, SR-FORMATTER, SR-EDITOR, SR-RULE-FORMAT (`scope: file`).
 | graph | 3 | `json/package-deps-sorted`, `yaml/gha-action-schema`, `yaml/gha-workflow-schema` |
 
 The check stays a warning until the list is empty (step 5).
+
+## What was done (2026-12-20)
+
+- **Arpit, 2026-12-20 (decision card):** *"Let one-line findings pass"* — a finding on one line passes the range check wherever it is (L13 decision 8). Built in `crates/snipe-test` (`range_checks`). With it and the 19 rules below, the warned rules went from 110 `match:`, 87 native and 3 graph to 82, 18 and 0.
+- **19 more rules narrowed** with a new capture: a `has: {field: F, pattern: $AT_SPAN}` (or `nthChild: 1`) clause and `at: "$AT_SPAN"`, the first field that clears the check, each reviewed by hand (3 odd picks reverted, one retargeted): `css/no-self-nested-layer`, `css/use-layered-styles`, `css/use-named-layer`, `js/func-names`, `js/no-thenable`, `js/session-regeneration`, `py/cancel-scope-no-checkpoint`, `py/modified-iterating-dict`, `py/multi-line-summary-first-line`, `py/multi-line-summary-second-line`, `py/unused-async`, `py/using-constant-test`, `react/prefer-stateless-function`, `react/require-optimization`, `testing/playwright-prefer-ending-with-an-expect`, `testing/prefer-ending-with-an-expect`, `testing/valid-describe-callback`, `ts/explicit-module-boundary-types`, `py/bad-dunder-method-name`. Corpus counts unchanged (js, python, react, ts, css).
+- **Warnings: 474 → 294.** Left: 38 `match:` rules whose offending part is a keyword (`else`, `async`) no capture can name — ast-grep cannot capture an anonymous token — or a whole statement; 18 natives; the jsdoc in-token rules.

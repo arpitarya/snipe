@@ -18,6 +18,7 @@ A `@layer name { … }` block that holds another `@layer name` block is reported
 match:
   kind: at_rule
   all:
+    - has: {nthChild: 1, pattern: $AT_SPAN}
     - has: { kind: at_keyword, regex: '^@layer$' }
     - has: { kind: keyword_query, pattern: $N }
     - inside:
@@ -26,6 +27,7 @@ match:
         all:
           - has: { kind: at_keyword, regex: '^@layer$' }
           - has: { kind: keyword_query, pattern: $N }
+at: "$AT_SPAN"
 message:
   what: "`@layer $N` is nested inside another `@layer $N`"
   why: "The inner block is a different layer called `$N.$N`, not a continuation of the outer one, so its rules sit in a layer that is ordered differently from what the author most likely meant"

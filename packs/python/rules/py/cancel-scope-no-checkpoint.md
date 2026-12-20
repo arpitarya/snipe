@@ -26,6 +26,9 @@ match:
       has:
         stopBy: {any: [{kind: function_definition}, {kind: lambda}]}
         any: [{kind: await}, {kind: for_statement, regex: '^async\s'}, {kind: with_statement, regex: '^async\s'}]
+  all:
+    - has: {field: body, pattern: $AT_SPAN}
+at: "$AT_SPAN"
 message:
   what: "The `$F` scope contains no `await`, `async for` or `async with`"
   why: "A timeout or cancel scope can only cancel at an await point; with none inside, the timeout never fires and the block runs as long as it likes"

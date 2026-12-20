@@ -22,8 +22,11 @@ match:
     any:
       - has: { field: name, kind: identifier }
       - inside: { kind: export_statement }
+  all:
+    - has: {field: parameters, pattern: $AT_SPAN}
 transform:
   HEAD: { replace: { source: $F, replace: '(?s)^([^{]*?)\s*\{.*$', by: '$1' } }
+at: "$AT_SPAN"
 message:
   what: "`$HEAD` is a function expression with no name"
   why: "An anonymous function shows up as `<anonymous>` in stack traces and cannot call itself by name, so errors in it are harder to trace"

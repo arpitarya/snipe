@@ -113,6 +113,9 @@ match:
     kind: expression_statement
     pattern: $S
     not: { has: { stopBy: end, matches: expect-call } }
+  all:
+    - has: {nthChild: 1, pattern: $AT_SPAN}
+at: "$AT_SPAN"
 message:
   what: "The test ends on `$S` instead of an assertion"
   why: "Work after the last `expect` is never checked: the test can pass whatever that last step did, or the step belongs before the assertion"

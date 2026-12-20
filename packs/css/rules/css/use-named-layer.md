@@ -18,9 +18,11 @@ A `@layer { … }` block without a name is reported. `@layer a, b;` statements a
 match:
   kind: at_rule
   all:
+    - has: {nthChild: 1, pattern: $AT_SPAN}
     - has: { kind: at_keyword, regex: '^@layer$' }
     - has: { kind: block }
     - not: { has: { kind: keyword_query } }
+at: "$AT_SPAN"
 message:
   what: "This `@layer` block has no name (line $$LINE)"
   why: "An anonymous layer cannot be reordered, extended or reached from another file, so it adds a level to the cascade that nobody can name or move"
