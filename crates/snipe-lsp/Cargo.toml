@@ -15,4 +15,4 @@ lsp-types.workspace = true
 serde_json.workspace = true
 # Range formatting's line diff (SR-FORMATTER decision 8); the CLI's
 # `format --diff` pins the same version. Apache-2.0.
-similar = "=3.2.0"
+similar = "=3.3.0"
